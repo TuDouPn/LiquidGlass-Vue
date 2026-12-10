@@ -11,14 +11,13 @@ import { toolbarExample } from './install'
       <div class="home-install-surface">
         <header>
           <h2 id="home-install-title">安装并开始使用</h2>
-          <p>先从源码打包，再安装到你的 Vue 3.5 项目。导入组件和样式，就可以使用。</p>
+          <p>在 Vue 3.5 项目中安装组件库，再导入组件和样式。</p>
         </header>
         <div class="home-install-columns">
           <div class="home-install-command">
             <InstallCommand />
-            <p>在 Vue 项目目录运行命令，并按实际位置调整安装包路径。</p>
-            <RouterLink class="text-link" :to="{ path: '/guide', hash: '#pack' }">
-              查看打包与安装步骤 <ArrowRight :size="15" aria-hidden="true" />
+            <RouterLink class="text-link" to="/guide">
+              查看安装步骤 <ArrowRight :size="15" aria-hidden="true" />
             </RouterLink>
           </div>
           <CodeBlock class="home-install-example" :code="toolbarExample" label="Toolbar.vue" icon-only />

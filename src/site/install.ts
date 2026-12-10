@@ -1,14 +1,13 @@
 import { name as packageName, version } from '../../package.json'
 
 export { packageName }
-export const archiveName = `${packageName}-${version}.tgz`
-const archivePath = `../LiquidGlass/${archiveName}`
+export const archiveName = `${packageName.replace(/^@/, '').replace('/', '-')}-${version}.tgz`
 
 export const installCommands = {
-  pnpm: `pnpm add ${archivePath}`,
-  npm: `npm install ${archivePath}`,
-  yarn: `yarn add ${packageName}@file:${archivePath}`,
-  bun: `bun add ${archivePath}`,
+  pnpm: `pnpm add ${packageName}`,
+  npm: `npm install ${packageName}`,
+  yarn: `yarn add ${packageName}`,
+  bun: `bun add ${packageName}`,
 }
 
 export const toolbarExample = `<script setup lang="ts">

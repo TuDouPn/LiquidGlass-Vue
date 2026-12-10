@@ -1,9 +1,17 @@
 {
-  "name": "liquidglass-vue",
+  "name": "@thegw/liquidglass-vue",
   "version": "0.1.0",
   "description": "为 Vue 3 打造的液态玻璃组件库",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TuDouPn/LiquidGlass-Vue.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "files": [
     "dist-lib",
     "LICENSE.upstream"

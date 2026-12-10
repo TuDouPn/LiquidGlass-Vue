@@ -90,7 +90,7 @@ onBeforeUnmount(() => {
       </section>
       <section id="installation" class="docs-section">
         <h2>安装</h2>
-        <p>若项目尚未安装 LiquidGlass-Vue，先<RouterLink class="docs-inline-link" :to="{ path: '/guide', hash: '#pack' }">构建本地安装包</RouterLink>，再在 Vue 项目中运行安装命令。路径按实际位置调整。</p>
+        <p>在 Vue 项目中运行以下命令安装 LiquidGlass-Vue。</p>
         <InstallCommand />
       </section>
       <section id="usage" class="docs-section">

@@ -19,26 +19,16 @@ npm run dev
 
 ## 安装到项目
 
-组件库适用于 Vue 3.5 项目，内置样式和 TypeScript 类型声明。当前可从源码构建本地安装包。
-
-在 LiquidGlass-Vue 仓库根目录构建并打包。
+组件库适用于 Vue 3.5 项目，内置样式和 TypeScript 类型声明。在 Vue 项目目录安装 npm 包。
 
 ```sh
-npm ci
-npm run build:lib
-npm pack
-```
-
-将生成的 `liquidglass-vue-0.1.0.tgz` 放到你的 Vue 项目根目录，然后在该项目中安装。如果版本号有变化，使用 `npm pack` 输出的实际文件名。
-
-```sh
-npm install ./liquidglass-vue-0.1.0.tgz
+npm install @thegw/liquidglass-vue
 ```
 
 在应用入口（例如 `src/main.ts`）引入一次组件样式。
 
 ```ts
-import 'liquidglass-vue/style.css'
+import '@thegw/liquidglass-vue/style.css'
 ```
 
 在 Vue 单文件组件中按需导入。下面的示例把卡片和按钮放在彩色背景上，点击按钮可以观察按压反馈。
@@ -46,7 +36,7 @@ import 'liquidglass-vue/style.css'
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { GlassButton, GlassCard } from 'liquidglass-vue'
+import { GlassButton, GlassCard } from '@thegw/liquidglass-vue'
 
 const count = ref(0)
 </script>
@@ -103,6 +93,8 @@ const count = ref(0)
 | `npm run preview` | 预览已构建的文档站 |
 
 组件源码在 [`src/components/`](src/components/)，玻璃渲染和动效代码在 [`src/components/upstream/`](src/components/upstream/)，文档站和示例在 [`src/site/`](src/site/)。文档站产物输出到 `dist/`，组件库产物输出到 `dist-lib/`。
+
+需要测试源码中的改动时，在仓库根目录运行 `npm run build:lib` 和 `npm pack`，再用 `npm install ./thegw-liquidglass-vue-0.1.0.tgz` 安装到 Vue 项目。文件名以 `npm pack` 的实际输出为准。[发版手册](https://github.com/TuDouPn/LiquidGlass-Vue/blob/main/RELEASE.md)
 
 ## 参与贡献
 
