@@ -1,0 +1,115 @@
+# LiquidGlass-Vue
+
+为 Vue 3 打造的液态玻璃组件库。玻璃表面会实时折射背后的颜色和图案，边缘带有高光和轻微色散。项目包含 20 个组件、扫幕转场，以及带交互演示、源码和 API 说明的中文文档站。
+
+![深蓝色背景上的液态玻璃环](public/hero-glass.webp)
+
+[本地预览](#本地预览) · [安装到项目](#安装到项目) · [组件一览](#组件一览) · [参与贡献](#参与贡献)
+
+## 本地预览
+
+下载或克隆本仓库，使用 Node.js 22.12 或更高版本。在仓库根目录安装依赖并启动文档站。
+
+```sh
+npm ci
+npm run dev
+```
+
+打开终端显示的地址，进入「组件」查看交互预览。每个组件页面都可以切换到「代码」，查看对应的 Vue 写法。想对比光学效果，可以从 [GlassCard 的移动背景示例](src/site/examples/card.vue) 和 [GlassSlider 的参数调节示例](src/site/examples/slider-variants.vue) 开始。
+
+## 安装到项目
+
+组件库适用于 Vue 3.5 项目，内置样式和 TypeScript 类型声明。当前可从源码构建本地安装包。
+
+在 LiquidGlass-Vue 仓库根目录构建并打包。
+
+```sh
+npm ci
+npm run build:lib
+npm pack
+```
+
+将生成的 `liquidglass-vue-0.1.0.tgz` 放到你的 Vue 项目根目录，然后在该项目中安装。如果版本号有变化，使用 `npm pack` 输出的实际文件名。
+
+```sh
+npm install ./liquidglass-vue-0.1.0.tgz
+```
+
+在应用入口（例如 `src/main.ts`）引入一次组件样式。
+
+```ts
+import 'liquidglass-vue/style.css'
+```
+
+在 Vue 单文件组件中按需导入。下面的示例把卡片和按钮放在彩色背景上，点击按钮可以观察按压反馈。
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { GlassButton, GlassCard } from 'liquidglass-vue'
+
+const count = ref(0)
+</script>
+
+<template>
+  <div class="scene">
+    <GlassCard class="card">
+      <p aria-live="polite">已点击 {{ count }} 次</p>
+      <GlassButton @click="count++">点一下</GlassButton>
+    </GlassCard>
+  </div>
+</template>
+
+<style scoped>
+.scene {
+  display: grid;
+  place-items: center;
+  min-height: 18rem;
+  background: linear-gradient(120deg, #95c9ff 30%, #f2ace2 50%, #ffe29d 70%);
+}
+
+.card {
+  padding: 1.5rem;
+}
+</style>
+```
+
+## 组件一览
+
+| 分类 | 组件 |
+| --- | --- |
+| 操作 | `GlassButton`、`GlassActionButton`、`GlassButtonGroup`、`GlassTabs`、`GlassSlideToConfirm`、`GlassDropdownMenu`、`GlassMenu` |
+| 展示 | `GlassCard`、`GlassBadge`、`GlassPopover`、`GlassAccordion` |
+| 表单 | `GlassInput`、`GlassSearch`、`GlassSelect`、`GlassSlider`、`GlassSwitch`、`GlassCheckbox`、`GlassDateReel` |
+| 反馈 | `GlassDialog`、`GlassToaster` 与 `toast()` |
+| 页面转场 | `sweepPage()` 与 `sweepFrom()` |
+
+查看 [交互示例源码](src/site/examples/) 或 [完整导出清单](src/components/index.ts)。
+
+## 渲染与兼容性
+
+- **背景折射**依赖 WebGL2。以 `GlassCard` 为例，浏览器无法使用 WebGL2 时会显示 CSS 磨砂样式。透过玻璃观察图案、文字或色块时，折射更容易看见。
+- **动态背景**可以通过 `GlassCard` 的 `live` 属性持续采样，例如卡片后方有滚动色带时。静态背景可使用默认设置。
+- **扫幕转场**依赖浏览器的 View Transition API。`sweepPage()` 返回 `false` 时，可直接执行原本的页面更新逻辑。[扫幕示例](src/site/examples/sweep.vue)
+
+## 开发与构建
+
+| 命令 | 用途 |
+| --- | --- |
+| `npm run dev` | 启动文档站开发服务器 |
+| `npm run check` | 检查 Vue 和 TypeScript 类型 |
+| `npm run build` | 检查类型并构建文档站与组件库 |
+| `npm run build:lib` | 生成组件库的 JavaScript、CSS 和类型声明 |
+| `npm run preview` | 预览已构建的文档站 |
+
+组件源码在 [`src/components/`](src/components/)，玻璃渲染和动效代码在 [`src/components/upstream/`](src/components/upstream/)，文档站和示例在 [`src/site/`](src/site/)。文档站产物输出到 `dist/`，组件库产物输出到 `dist-lib/`。
+
+## 参与贡献
+
+欢迎通过 GitHub Issues 报告问题或讨论功能，也欢迎提交 Pull Request。报告渲染或交互问题时，请附上组件名称、浏览器版本和复现步骤。修改组件后可以在文档站对应的示例中验证，并在提交前运行 `npm run check`。
+
+## 上游与许可
+
+LiquidGlass-Vue 是 Bilal Abdullah Gürşen 的 Liquid Glass UI 的 Vue 3 移植版，基于上游提交 `476bd84`。[上游仓库](https://github.com/bilalgursen/liquid-glass) · [移植基线](https://github.com/bilalgursen/liquid-glass/commit/476bd84cf60d344ce76c76625bfde2ece43bfe4b)
+
+本项目采用 MIT 许可，并随源码和安装包保留上游的版权声明与许可。[项目许可](LICENSE) · [上游许可](LICENSE.upstream)
