@@ -62,6 +62,8 @@ npm publish "$archive" --access public --registry=https://registry.npmjs.org/
 
 发布命令报错、超时或断开连接后，先查询该版本。发布可能已经成功，查询结果可以决定该验证还是重试。
 
+首次发布时，如果 npm 提示正在处理，registry 可能先显示 `0.0.0-stage` 占位版本。此时保留已提交的安装包，等待 registry 提供目标版本，再验证安装。
+
 ```sh
 npm view "@thegw/liquidglass-vue@$version" version dist.integrity --registry=https://registry.npmjs.org/
 npm dist-tag ls @thegw/liquidglass-vue --registry=https://registry.npmjs.org/
