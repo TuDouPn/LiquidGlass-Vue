@@ -4,6 +4,7 @@ import { Box, Menu, Moon, Search, Sun, X } from 'lucide-vue-next'
 import { useRoute, useRouter } from 'vue-router'
 import { GlassToaster, sweepFrom, sweepPage } from '../components'
 import { catalog } from './catalog'
+import GitHubLink from './GitHubLink.vue'
 import SiteFooter from './SiteFooter.vue'
 
 const router = useRouter()
@@ -122,6 +123,7 @@ onUnmounted(() => {
         <button class="header-button" type="button" :aria-label="themeLabel" :title="themeLabel" @click="toggleTheme">
           <Moon v-if="dark" :size="18" aria-hidden="true" /><Sun v-else :size="18" aria-hidden="true" />
         </button>
+        <GitHubLink />
         <button class="header-button mobile-menu" type="button" :aria-expanded="mobileOpen" :aria-label="mobileOpen ? '关闭导航' : '打开导航'" @click="mobileOpen = !mobileOpen">
           <X v-if="mobileOpen" :size="21" aria-hidden="true" /><Menu v-else :size="21" aria-hidden="true" />
         </button>

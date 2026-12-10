@@ -56,6 +56,8 @@ code, kbd, pre { font-family: var(--mono); }
 .header-button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--quiet); cursor: pointer; }
 .header-button:hover { color: var(--ink); background: var(--surface); }
 .header-button.mobile-menu { display: none; }
+.header-github { display: inline-flex; justify-content: center; gap: 6px; width: auto; min-width: 64px; padding-inline: 10px; font-size: 13px; font-weight: 560; font-variant-numeric: tabular-nums; }
+.header-github svg { flex-shrink: 0; }
 
 .hero { --hero-quiet: #394960; position: relative; min-height: calc(100svh - var(--header-height)); display: grid; overflow-x: clip; }
 .dark .hero { --hero-quiet: #dbe4f5; }
@@ -327,6 +329,13 @@ kbd { font-size: 11px; padding: 2px 4px; border: 1px solid var(--line-strong); b
   .demo-stage { min-height: 154px; }
   .detail-stage { --grid-size: 32px; min-height: 280px; }
   .search-results code { font-size: 10px; }
+}
+@media (max-width: 400px) {
+  .header-inner { width: calc(100% - 24px); }
+  .header-inner .wordmark { font-size: 15px; }
+  .header-actions { gap: 1px; }
+  .header-actions .header-button { width: 36px; }
+  .header-actions .header-github { width: auto; min-width: 44px; padding-inline: 4px; gap: 3px; font-size: 12px; }
 }
 @media (max-width: 375px) {
   .category-tabs > button { padding-inline: 10px; }
