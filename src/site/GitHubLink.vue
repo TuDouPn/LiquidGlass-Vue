@@ -2,6 +2,7 @@
 import { Github } from 'lucide-vue-next'
 import { computed, onMounted, ref } from 'vue'
 import { repository } from '../../package.json'
+import { locale, t } from './locale'
 
 const repositoryUrl = repository.url.replace(/^git\+/, '').replace(/\.git$/, '')
 const apiUrl = import.meta.env.VITE_GITHUB_STARS_ENDPOINT
@@ -9,11 +10,14 @@ const apiUrl = import.meta.env.VITE_GITHUB_STARS_ENDPOINT
 const cacheKey = `${repositoryUrl}:stars`
 const cacheLifetime = 30 * 60 * 1000
 const compactNumber = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
-const fullNumber = new Intl.NumberFormat('zh-CN')
+const fullNumber = computed(() => new Intl.NumberFormat(locale.value))
 const stars = ref<number | null>(null)
-const label = computed(() => stars.value === null
-  ? '查看 GitHub 仓库'
-  : `查看 GitHub 仓库 · ${fullNumber.format(stars.value)} 个 Star`)
+const label = computed(() => {
+  const link = t('查看 GitHub 仓库', 'View GitHub repository')
+  if (stars.value === null) return link
+  const count = fullNumber.value.format(stars.value)
+  return link + ' · ' + t(count + ' 个 Star', count + (stars.value === 1 ? ' star' : ' stars'))
+})
 
 onMounted(async () => {
   try {

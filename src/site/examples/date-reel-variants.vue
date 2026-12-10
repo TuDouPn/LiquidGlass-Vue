@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../locale'
 import { GlassButton, GlassDateReel } from '../../components'
 import { ref } from 'vue'
 
@@ -14,8 +15,8 @@ function nextHour() {
 
 <template>
   <div class="grid w-full max-w-md gap-3">
-    <GlassDateReel v-model="date" label="定时发送" mode="datetime"
-      locale="zh-CN" :hour-cycle="24" :minute-step="5" />
-    <GlassButton size="sm" @click="nextHour">一小时后</GlassButton>
+    <GlassDateReel v-model="date" :label="t('定时发送', 'Schedule send')" mode="datetime"
+      :locale="t('zh-CN', 'en-US')" :hour-cycle="24" :minute-step="5" />
+    <GlassButton size="sm" @click="nextHour">{{ t('一小时后', 'In one hour') }}</GlassButton>
   </div>
 </template>

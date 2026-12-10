@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { locale, t } from './locale'
 import { ArrowUpRight } from 'lucide-vue-next'
 import { catalog } from './catalog'
 
@@ -12,35 +13,35 @@ const moreComponents = catalog.filter(entry => more.includes(entry.slug))
   <footer class="site-footer">
     <div class="page-wrap footer-inner">
       <div class="footer-brand">
-        <RouterLink class="wordmark" to="/" aria-label="LiquidGlass-Vue 首页">LiquidGlass-Vue</RouterLink>
-        <p>基于 WebGL2 实时渲染的 Vue 3 液态玻璃组件库。</p>
+        <RouterLink class="wordmark" to="/" :aria-label="t('LiquidGlass-Vue 首页', 'LiquidGlass-Vue home')">LiquidGlass-Vue</RouterLink>
+        <p>{{ t('基于 WebGL2 实时渲染的 Vue 3 液态玻璃组件库。', 'Liquid glass components for Vue 3, rendered in real time with WebGL2.') }}</p>
       </div>
-      <nav class="footer-nav" aria-label="页脚导航">
+      <nav class="footer-nav" :aria-label="t('页脚导航', 'Footer navigation')">
         <div class="footer-docs">
-          <h2>文档</h2>
+          <h2>{{ t('文档', 'Documentation') }}</h2>
           <ul>
-            <li><RouterLink to="/guide/introduction">简介</RouterLink></li>
-            <li><RouterLink to="/guide">安装与引入</RouterLink></li>
-            <li><RouterLink to="/components/sweep">光学波浪转场</RouterLink></li>
-            <li><RouterLink :to="{ path: '/guide', hash: '#license' }">MIT 开源许可</RouterLink></li>
-            <li><a href="https://github.com/bilalgursen/liquid-glass">上游源码 <ArrowUpRight :size="13" aria-hidden="true" /></a></li>
+            <li><RouterLink to="/guide/introduction">{{ t('简介', 'Introduction') }}</RouterLink></li>
+            <li><RouterLink to="/guide">{{ t('安装与引入', 'Installation') }}</RouterLink></li>
+            <li><RouterLink to="/components/sweep">{{ t('光学波浪转场', 'Optical wave transition') }}</RouterLink></li>
+            <li><RouterLink :to="{ path: '/guide', hash: '#license' }">{{ t('MIT 开源许可', 'MIT license') }}</RouterLink></li>
+            <li><a href="https://github.com/bilalgursen/liquid-glass">{{ t('上游源码', 'Upstream source') }} <ArrowUpRight :size="13" aria-hidden="true" /></a></li>
           </ul>
         </div>
         <div>
-          <h2>核心组件</h2>
+          <h2>{{ t('核心组件', 'Core components') }}</h2>
           <ul>
             <li v-for="entry in coreComponents" :key="entry.slug">
-              <RouterLink :to="'/components/' + entry.slug"><span lang="en">{{ entry.englishName }}</span> <small>{{ entry.name }}</small></RouterLink>
+              <RouterLink :to="'/components/' + entry.slug"><span lang="en">{{ entry.englishName }}</span> <small v-if="locale === 'zh-CN'">{{ entry.name }}</small></RouterLink>
             </li>
           </ul>
         </div>
         <div>
-          <h2>更多组件</h2>
+          <h2>{{ t('更多组件', 'More components') }}</h2>
           <ul>
             <li v-for="entry in moreComponents" :key="entry.slug">
-              <RouterLink :to="'/components/' + entry.slug"><span lang="en">{{ entry.englishName }}</span> <small>{{ entry.name }}</small></RouterLink>
+              <RouterLink :to="'/components/' + entry.slug"><span lang="en">{{ entry.englishName }}</span> <small v-if="locale === 'zh-CN'">{{ entry.name }}</small></RouterLink>
             </li>
-            <li><RouterLink to="/components">全部组件</RouterLink></li>
+            <li><RouterLink to="/components">{{ t('全部组件', 'All components') }}</RouterLink></li>
           </ul>
         </div>
       </nav>

@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { t } from './locale'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, ChevronRight } from 'lucide-vue-next'
 import { useRoute } from 'vue-router'
-import { catalog } from './catalog'
+import { catalog, categoryLabel } from './catalog'
 import { componentDocs, componentExamples } from './component-docs'
 import CodeBlock from './CodeBlock.vue'
 import ExamplePanel from './ExamplePanel.vue'
@@ -12,20 +13,20 @@ import { packageName } from './install'
 const route = useRoute()
 const index = computed(() => catalog.findIndex(item => item.slug === route.params.slug))
 const entry = computed(() => catalog[index.value])
-const docs = computed(() => entry.value && componentDocs[entry.value.slug])
+const docs = computed(() => entry.value && componentDocs.value[entry.value.slug])
 const primary = computed(() => entry.value && componentExamples[entry.value.slug])
 const example = computed(() => entry.value && componentExamples[entry.value.slug + '-variants'])
 const previous = computed(() => catalog[index.value - 1])
 const next = computed(() => catalog[index.value + 1])
-const allSections = [
-  { id: 'installation', label: '安装' },
-  { id: 'usage', label: '用途' },
-  { id: 'examples', label: '例子' },
-  { id: 'api', label: 'API 参考' },
-  { id: 'accessibility', label: '可达性' },
-] as const
-const sections = computed(() => example.value ? allSections : allSections.filter(section => section.id !== 'examples'))
-const activeSection = ref<(typeof allSections)[number]['id']>('installation')
+const allSections = computed(() => [
+  { id: 'installation', label: t('安装', 'Installation') },
+  { id: 'usage', label: t('用途', 'Usage') },
+  { id: 'examples', label: t('例子', 'Examples') },
+  { id: 'api', label: t('API 参考', 'API reference') },
+  { id: 'accessibility', label: t('可达性', 'Accessibility') },
+] as const)
+const sections = computed(() => example.value ? allSections.value : allSections.value.filter(section => section.id !== 'examples'))
+const activeSection = ref<(typeof allSections.value)[number]['id']>('installation')
 const article = ref<HTMLElement>()
 let frame = 0
 let resizeObserver: ResizeObserver | undefined
@@ -68,11 +69,15 @@ onBeforeUnmount(() => {
 <template>
   <article v-if="entry && docs && primary" id="component-top" ref="article" class="docs-article">
     <header class="docs-heading">
-      <div class="breadcrumb"><RouterLink to="/components">组件</RouterLink><ChevronRight :size="14" aria-hidden="true" /><span>{{ entry.category }}</span></div>
-      <div class="page-head"><h1>{{ entry.name }}</h1><code class="component-name">{{ entry.component }}</code><p>{{ entry.description }}</p></div>
+      <div class="breadcrumb"><RouterLink to="/components">{{ t('组件', 'Components') }}</RouterLink><ChevronRight :size="14" aria-hidden="true" /><span>{{ categoryLabel(entry.category) }}</span></div>
+      <div class="page-head">
+        <h1>{{ t(entry.name, entry.englishName) }}</h1>
+        <code class="component-name">{{ entry.component }}</code>
+        <p>{{ t(entry.description, entry.descriptionEn) }}</p>
+      </div>
     </header>
-    <nav class="docs-toc" aria-label="在本页">
-      <h2>在本页</h2>
+    <nav class="docs-toc" :aria-label="t('在本页', 'On this page')">
+      <h2>{{ t('在本页', 'On this page') }}</h2>
       <ul>
         <li v-for="section in sections" :key="section.id">
           <RouterLink :to="{ path: route.path, hash: '#' + section.id }"
@@ -81,54 +86,54 @@ onBeforeUnmount(() => {
         </li>
       </ul>
       <RouterLink class="docs-to-top" :to="{ path: route.path, hash: '#component-top' }">
-        <ArrowUp :size="15" aria-hidden="true" /> 返回顶部
+        <ArrowUp :size="15" aria-hidden="true" /> {{ t('返回顶部', 'Back to top') }}
       </RouterLink>
     </nav>
     <div class="docs-body">
-      <section class="docs-primary" aria-label="主要预览">
-        <ExamplePanel :key="entry.slug" v-bind="primary" :slug="entry.slug" :filename="entry.slug + '.vue'" label="主要预览" />
+      <section class="docs-primary" :aria-label="t('主要预览', 'Main preview')">
+        <ExamplePanel :key="entry.slug" v-bind="primary" :slug="entry.slug" :filename="entry.slug + '.vue'" :label="t('主要预览', 'Main preview')" />
       </section>
       <section id="installation" class="docs-section">
-        <h2>安装</h2>
-        <p>在 Vue 项目中运行以下命令安装 LiquidGlass-Vue。</p>
+        <h2>{{ t('安装', 'Installation') }}</h2>
+        <p>{{ t('在 Vue 项目中运行以下命令安装 LiquidGlass-Vue。', 'Run this command in your Vue project to install LiquidGlass-Vue.') }}</p>
         <InstallCommand />
       </section>
       <section id="usage" class="docs-section">
-        <h2>用途</h2>
+        <h2>{{ t('用途', 'Usage') }}</h2>
         <p>{{ docs.use }}</p>
         <CodeBlock :code="importCode" language="typescript" />
       </section>
       <section v-if="example" id="examples" class="docs-section">
-        <h2>例子</h2>
+        <h2>{{ t('例子', 'Examples') }}</h2>
         <h3 v-if="'example' in docs" class="docs-example-title">{{ docs.example }}</h3>
-        <ExamplePanel :key="entry.slug" v-bind="example" :slug="entry.slug" :filename="entry.slug + '-variants.vue'" label="例子预览" />
-        <p v-if="entry.slug === 'button'">每行对比一个属性。按住一枚开启拉动的按钮，再移向同一行的相邻按钮，可以观察玻璃形变。</p>
+        <ExamplePanel :key="entry.slug" v-bind="example" :slug="entry.slug" :filename="entry.slug + '-variants.vue'" :label="t('例子预览', 'Example preview')" />
+        <p v-if="entry.slug === 'button'">{{ t('每行对比一个属性。按住一枚开启拉动的按钮，再移向同一行的相邻按钮，可以观察玻璃形变。', 'Each row compares one property. Hold a draggable button and move it toward its neighbor to see the glass deform.') }}</p>
         <a class="docs-source" :href="'https://liquidglass.onemorethink.dev/docs/' + entry.slug">
-          查看原版示例 <ArrowUpRight :size="14" aria-hidden="true" />
+          {{ t('查看原版示例', 'View original example') }} <ArrowUpRight :size="14" aria-hidden="true" />
         </a>
       </section>
       <section id="api" class="docs-section">
-        <h2>API 参考</h2>
+        <h2>{{ t('API 参考', 'API reference') }}</h2>
         <div class="api-table">
-          <table><thead><tr><th scope="col">名称</th><th scope="col">类型</th><th scope="col">说明</th></tr></thead>
+          <table><thead><tr><th scope="col">{{ t('名称', 'Name') }}</th><th scope="col">{{ t('类型', 'Type') }}</th><th scope="col">{{ t('说明', 'Description') }}</th></tr></thead>
             <tbody><tr v-for="row in docs.api" :key="row[0]"><th scope="row"><code>{{ row[0] }}</code></th><td><code>{{ row[1] }}</code></td><td>{{ row[2] }}</td></tr></tbody>
           </table>
         </div>
       </section>
       <section id="accessibility" class="docs-section">
-        <h2>可达性</h2>
+        <h2>{{ t('可达性', 'Accessibility') }}</h2>
         <ul class="docs-accessibility">
           <li v-for="note in docs.accessibility" :key="note">{{ note }}</li>
         </ul>
       </section>
-      <nav class="docs-neighbors" aria-label="相邻组件">
-        <RouterLink v-if="previous" :to="'/components/' + previous.slug"><ArrowLeft :size="16" aria-hidden="true" /> {{ previous.name }}</RouterLink>
-        <RouterLink v-if="next" :to="'/components/' + next.slug">{{ next.name }} <ArrowRight :size="16" aria-hidden="true" /></RouterLink>
+      <nav class="docs-neighbors" :aria-label="t('相邻组件', 'Adjacent components')">
+        <RouterLink v-if="previous" :to="'/components/' + previous.slug"><ArrowLeft :size="16" aria-hidden="true" /> {{ t(previous.name, previous.englishName) }}</RouterLink>
+        <RouterLink v-if="next" :to="'/components/' + next.slug">{{ t(next.name, next.englishName) }} <ArrowRight :size="16" aria-hidden="true" /></RouterLink>
       </nav>
     </div>
   </article>
   <section v-else class="listing">
-    <header class="page-head"><h1>组件不存在</h1><p>你可以回到组件目录查找。</p></header>
-    <RouterLink to="/components" class="site-button button-primary">查看全部组件</RouterLink>
+    <header class="page-head"><h1>{{ t('组件不存在', 'Component not found') }}</h1><p>{{ t('你可以回到组件目录查找。', 'Browse the component catalog to find what you need.') }}</p></header>
+    <RouterLink to="/components" class="site-button button-primary">{{ t('查看全部组件', 'View all components') }}</RouterLink>
   </section>
 </template>

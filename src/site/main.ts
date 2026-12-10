@@ -1,4 +1,4 @@
-import { createApp, nextTick } from 'vue'
+import { createApp, nextTick, watch } from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
 import App from './App.vue'
 import HomeView from './HomeView.vue'
@@ -8,6 +8,7 @@ import GuideView from './GuideView.vue'
 import IntroductionView from './IntroductionView.vue'
 import DocsLayout from './DocsLayout.vue'
 import { catalog } from './catalog'
+import { locale, t } from './locale'
 import '../components/upstream-utilities.css'
 import './site.css'
 
@@ -15,13 +16,13 @@ const router = createRouter({
   history: createWebHashHistory(),
   routes: [
     { path: '/', component: HomeView },
-    { path: '/components', component: ComponentsView, meta: { title: '组件', section: 'components' } },
+    { path: '/components', component: ComponentsView, meta: { title: '组件', titleEn: 'Components', section: 'components' } },
     {
       path: '/guide',
       component: DocsLayout,
       children: [
-        { path: '', component: GuideView, meta: { title: '安装与引入', section: 'guide' } },
-        { path: 'introduction', component: IntroductionView, meta: { title: '简介', section: 'guide' } },
+        { path: '', component: GuideView, meta: { title: '安装与引入', titleEn: 'Installation', section: 'guide' } },
+        { path: 'introduction', component: IntroductionView, meta: { title: '简介', titleEn: 'Introduction', section: 'guide' } },
         { path: '/components/:slug', component: ComponentView, meta: { section: 'components' } },
       ],
     },
@@ -35,9 +36,13 @@ const router = createRouter({
   },
 })
 
-router.afterEach(to => {
-  const title = to.meta.title ?? catalog.find(entry => entry.slug === to.params.slug)?.name
-  document.title = title ? title + ' · LiquidGlass-Vue' : 'LiquidGlass-Vue · Vue 3 液态玻璃组件库'
-})
+watch([router.currentRoute, locale], ([route]) => {
+  const entry = catalog.find(item => item.slug === route.params.slug)
+  const title = entry ? t(entry.name, entry.englishName) : locale.value === 'en' ? route.meta.titleEn : route.meta.title
+  document.title = title ? title + ' · LiquidGlass-Vue' : t(
+    'LiquidGlass-Vue · Vue 3 液态玻璃组件库',
+    'LiquidGlass-Vue · Liquid glass components for Vue 3',
+  )
+}, { immediate: true })
 
 createApp(App).use(router).mount('#app')

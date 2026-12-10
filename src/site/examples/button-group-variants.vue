@@ -1,18 +1,19 @@
 <script setup lang="ts">
+import { t } from '../locale'
 import { GlassButtonGroup } from '../../components'
 import { ref } from 'vue'
 
 const messageActions = [
-  { value: '归档', label: '归档', reveal: '归档邮件' },
-  { value: '举报', label: '举报', reveal: '举报邮件' },
-  { value: '稍后提醒', label: '稍后提醒', separator: true },
+  { value: t('归档', 'Archive'), label: t('归档', 'Archive'), reveal: t('归档邮件', 'Archive email') },
+  { value: t('举报', 'Report'), label: t('举报', 'Report'), reveal: t('举报邮件', 'Report email') },
+  { value: t('稍后提醒', 'Remind me later'), label: t('稍后提醒', 'Remind me later'), separator: true },
 ]
 const selected = ref('')
 </script>
 
 <template>
   <div class="grid justify-items-center gap-3">
-    <GlassButtonGroup label="纵向邮件操作" orientation="vertical" :options="messageActions" @select="selected = $event" />
-    <p v-if="selected" role="status">已选择 {{ selected }}</p>
+    <GlassButtonGroup :label="t('纵向邮件操作', 'Vertical email actions')" orientation="vertical" :options="messageActions" @select="selected = $event" />
+    <p v-if="selected" role="status">{{ t('已选择', 'Selected') }} {{ selected }}</p>
   </div>
 </template>

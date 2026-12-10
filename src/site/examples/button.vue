@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../locale'
 import { GlassButton } from '../../components'
 import { ref } from 'vue'
 import { Pause, Play } from 'lucide-vue-next'
@@ -8,6 +9,6 @@ const playing = ref(false)
 <template>
   <GlassButton size="xl" icon-position="start" :aria-pressed="playing" @click="playing = !playing">
     <template #icon><component :is="playing ? Pause : Play" aria-hidden="true" /></template>
-    {{ playing ? '暂停' : '播放' }}
+    {{ playing ? t('暂停', 'Pause') : t('播放', 'Play') }}
   </GlassButton>
 </template>

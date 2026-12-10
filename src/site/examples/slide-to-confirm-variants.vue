@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../locale'
 import { GlassSlideToConfirm } from '../../components'
 
 const send = () => new Promise<void>(resolve => setTimeout(resolve, 720))
@@ -6,9 +7,9 @@ const send = () => new Promise<void>(resolve => setTimeout(resolve, 720))
 
 <template>
   <div class="grid w-full max-w-xs gap-4">
-    <GlassSlideToConfirm label="滑动发送" :on-confirm="send" pending-label="正在发送"
-      success-label="已发送" :reset-after="1800" fill-class-name="bg-emerald-700 text-white" />
-    <GlassSlideToConfirm label="滑动发送（空轨道）" :on-confirm="send" :fill="false"
-      pending-label="正在发送" success-label="已发送" :reset-after="1800" />
+    <GlassSlideToConfirm :label="t('滑动发送', 'Slide to send')" :on-confirm="send" :pending-label="t('正在发送', 'Sending')"
+      :success-label="t('已发送', 'Sent')" :reset-after="1800" fill-class-name="bg-emerald-700 text-white" />
+    <GlassSlideToConfirm :label="t('滑动发送（空轨道）', 'Slide to send (empty track)')" :on-confirm="send" :fill="false"
+      :pending-label="t('正在发送', 'Sending')" :success-label="t('已发送', 'Sent')" :reset-after="1800" />
   </div>
 </template>

@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import { t } from '../locale'
 import { GlassDropdownMenu } from '../../components'
 import { ref } from 'vue'
 
 const items = [
-  { value: '重命名', label: '重命名' },
-  { value: '创建副本', label: '创建副本' },
-  { value: '删除', label: '删除', destructive: true },
+  { value: t('重命名', 'Rename'), label: t('重命名', 'Rename') },
+  { value: t('创建副本', 'Duplicate'), label: t('创建副本', 'Duplicate') },
+  { value: t('删除', 'Delete'), label: t('删除', 'Delete'), destructive: true },
 ]
 const chosen = ref('')
 </script>
@@ -13,9 +14,9 @@ const chosen = ref('')
 <template>
   <div class="grid justify-items-center gap-3">
     <div class="flex flex-wrap justify-center gap-3">
-      <GlassDropdownMenu label="从边缘展开" over="edge" from="bottom" :items="items" @select="chosen = $event" />
-      <GlassDropdownMenu label="拉伸展开" :items="items" @select="chosen = $event" />
+      <GlassDropdownMenu :label="t('从边缘展开', 'Expand from edge')" over="edge" from="bottom" :items="items" @select="chosen = $event" />
+      <GlassDropdownMenu :label="t('拉伸展开', 'Stretch to open')" :items="items" @select="chosen = $event" />
     </div>
-    <p v-if="chosen" role="status">已选择 {{ chosen }}</p>
+    <p v-if="chosen" role="status">{{ t('已选择', 'Selected') }} {{ chosen }}</p>
   </div>
 </template>

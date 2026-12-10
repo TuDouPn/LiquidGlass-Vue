@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../locale'
 import { nextTick, ref } from 'vue'
 import { GlassButton, sweepFrom, sweepPage, type SweepFrom } from '../../components'
 
@@ -22,14 +23,14 @@ function turn(event: MouseEvent) {
 
 <template>
   <div class="grid justify-items-center gap-3">
-    <strong aria-live="polite">{{ alternate ? '第二幕 · 日光' : '第一幕 · 夜色' }}</strong>
-    <label>波浪起点
+    <strong aria-live="polite">{{ alternate ? t('第二幕 · 日光', 'Scene 2 · Daylight') : t('第一幕 · 夜色', 'Scene 1 · Night') }}</strong>
+    <label>{{ t('波浪起点', 'Wave origin') }}
       <select v-model="direction">
-        <option value="left">左侧</option>
-        <option value="top">顶部</option>
-        <option value="center">按钮中心</option>
+        <option value="left">{{ t('左侧', 'Left') }}</option>
+        <option value="top">{{ t('顶部', 'Top') }}</option>
+        <option value="center">{{ t('按钮中心', 'Button center') }}</option>
       </select>
     </label>
-    <GlassButton @click="turn">切换场景</GlassButton>
+    <GlassButton @click="turn">{{ t('切换场景', 'Switch scene') }}</GlassButton>
   </div>
 </template>

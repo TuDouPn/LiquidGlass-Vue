@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { Box, Menu, Moon, Search, Sun, X } from 'lucide-vue-next'
+import { Box, ChevronDown, Languages, Menu, Moon, Search, Sun, X } from 'lucide-vue-next'
 import { useRoute, useRouter } from 'vue-router'
 import { GlassToaster, sweepFrom, sweepPage } from '../components'
-import { catalog } from './catalog'
+import { catalog, categoryLabel } from './catalog'
 import GitHubLink from './GitHubLink.vue'
+import { locale, t } from './locale'
 import SiteFooter from './SiteFooter.vue'
 
 const router = useRouter()
@@ -20,7 +21,7 @@ let savedTheme: string | null = null
 try { savedTheme = localStorage.getItem(themeKey) ?? localStorage.getItem('liuli-theme') } catch {}
 let followsSystem = savedTheme !== 'light' && savedTheme !== 'dark'
 const dark = ref(followsSystem ? systemTheme.matches : savedTheme === 'dark')
-const themeLabel = computed(() => dark.value ? '切换到日间模式' : '切换到夜间模式')
+const themeLabel = computed(() => dark.value ? t('切换到日间模式', 'Switch to light mode') : t('切换到夜间模式', 'Switch to dark mode'))
 let themeChanging = false
 
 function applyTheme(value: boolean) {
@@ -57,7 +58,7 @@ watch(dark, applyTheme, { immediate: true })
 const results = computed(() => {
   const term = query.value.trim().toLocaleLowerCase()
   if (!term) return catalog.slice(0, 6)
-  return catalog.filter(entry => [entry.name, entry.englishName, entry.component, entry.slug, entry.category].some(text => text.toLocaleLowerCase().includes(term)))
+  return catalog.filter(entry => [entry.name, entry.englishName, entry.component, entry.slug, entry.category, categoryLabel(entry.category)].some(text => text.toLocaleLowerCase().includes(term)))
 })
 
 function openSearch() {
@@ -108,23 +109,30 @@ onUnmounted(() => {
 <template>
   <header class="site-header" data-sweep-above>
     <div class="page-wrap header-inner">
-      <RouterLink class="wordmark" to="/" aria-label="LiquidGlass-Vue 首页">LiquidGlass-Vue</RouterLink>
-      <nav class="site-nav" aria-label="主导航" :data-open="mobileOpen">
-        <RouterLink to="/" active-class="" exact-active-class="nav-active">首页</RouterLink>
+      <RouterLink class="wordmark" to="/" :aria-label="t('LiquidGlass-Vue 首页', 'LiquidGlass-Vue home')">LiquidGlass-Vue</RouterLink>
+      <nav class="site-nav" :aria-label="t('主导航', 'Main navigation')" :data-open="mobileOpen">
+        <RouterLink to="/" active-class="" exact-active-class="nav-active">{{ t('首页', 'Home') }}</RouterLink>
         <RouterLink to="/components" :class="{ 'nav-active': route.meta.section === 'components' }"
-          :aria-current="route.meta.section === 'components' ? 'location' : undefined">组件</RouterLink>
+          :aria-current="route.meta.section === 'components' ? 'location' : undefined">{{ t('组件', 'Components') }}</RouterLink>
         <RouterLink to="/guide" :class="{ 'nav-active': route.meta.section === 'guide' }"
-          :aria-current="route.meta.section === 'guide' ? 'location' : undefined">快速开始</RouterLink>
+          :aria-current="route.meta.section === 'guide' ? 'location' : undefined">{{ t('快速开始', 'Quick start') }}</RouterLink>
       </nav>
       <div class="header-actions">
-        <button class="header-button" type="button" aria-label="搜索组件" title="搜索组件" @click="openSearch">
+        <div class="header-button header-language" :title="t('切换语言', 'Change language')">
+          <Languages :size="18" aria-hidden="true" /><ChevronDown :size="12" class="language-chevron" aria-hidden="true" />
+          <select v-model="locale" :aria-label="t('切换语言', 'Change language')">
+            <option value="zh-CN" lang="zh-CN">简体中文</option>
+            <option value="en" lang="en">English</option>
+          </select>
+        </div>
+        <button class="header-button" type="button" :aria-label="t('搜索组件', 'Search components')" :title="t('搜索组件', 'Search components')" @click="openSearch">
           <Search :size="18" aria-hidden="true" />
         </button>
         <button class="header-button" type="button" :aria-label="themeLabel" :title="themeLabel" @click="toggleTheme">
           <Moon v-if="dark" :size="18" aria-hidden="true" /><Sun v-else :size="18" aria-hidden="true" />
         </button>
         <GitHubLink />
-        <button class="header-button mobile-menu" type="button" :aria-expanded="mobileOpen" :aria-label="mobileOpen ? '关闭导航' : '打开导航'" @click="mobileOpen = !mobileOpen">
+        <button class="header-button mobile-menu" type="button" :aria-expanded="mobileOpen" :aria-label="mobileOpen ? t('关闭导航', 'Close navigation') : t('打开导航', 'Open navigation')" @click="mobileOpen = !mobileOpen">
           <X v-if="mobileOpen" :size="21" aria-hidden="true" /><Menu v-else :size="21" aria-hidden="true" />
         </button>
       </div>
@@ -135,24 +143,24 @@ onUnmounted(() => {
 
   <SiteFooter />
 
-  <dialog ref="searchDialog" class="site-search" aria-label="搜索组件" @click.self="closeSearch">
+  <dialog ref="searchDialog" class="site-search" :aria-label="t('搜索组件', 'Search components')" @click.self="closeSearch">
     <div class="search-shell">
       <div class="search-head">
         <Search :size="21" aria-hidden="true" />
-        <input ref="searchInput" v-model="query" type="search" placeholder="搜索名称，例如按钮、GlassCard…" aria-label="组件名称" @keydown="searchKeys" />
-        <button type="button" aria-label="关闭搜索" @click="closeSearch"><X :size="19" aria-hidden="true" /></button>
+        <input ref="searchInput" v-model="query" type="search" :placeholder="t('搜索名称，例如按钮、GlassCard…', 'Search by name, e.g. Button or GlassCard…')" :aria-label="t('组件名称', 'Component name')" @keydown="searchKeys" />
+        <button type="button" :aria-label="t('关闭搜索', 'Close search')" @click="closeSearch"><X :size="19" aria-hidden="true" /></button>
       </div>
       <ul v-if="results.length" class="search-results">
         <li v-for="(entry, index) in results" :id="'search-result-' + index" :key="entry.slug">
           <RouterLink :to="'/components/' + entry.slug" :class="{ 'search-highlight': index === highlighted }"
             @mouseenter="highlighted = index" @click="closeSearch">
-            <Box :size="17" aria-hidden="true" /><span>{{ entry.name }}</span><code>{{ entry.component }}</code>
+            <Box :size="17" aria-hidden="true" /><span>{{ t(entry.name, entry.englishName) }}</span><code>{{ entry.component }}</code>
           </RouterLink>
         </li>
       </ul>
-      <p v-else class="search-empty" role="status">没有找到匹配的组件。</p>
-      <div class="search-help"><span><kbd>↑</kbd> <kbd>↓</kbd> 切换</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+      <p v-else class="search-empty" role="status">{{ t('没有找到匹配的组件。', 'No matching components.') }}</p>
+      <div class="search-help"><span><kbd>↑</kbd> <kbd>↓</kbd> {{ t('切换', 'Navigate') }}</span><span><kbd>↵</kbd> {{ t('打开', 'Open') }}</span><span><kbd>Esc</kbd> {{ t('关闭', 'Close') }}</span></div>
     </div>
   </dialog>
-  <GlassToaster side="bottom" title="通知" />
+  <GlassToaster side="bottom" :title="t('通知', 'Notifications')" :labels="{ less: t('收起', 'Show less'), clear: t('清空', 'Clear') }" />
 </template>

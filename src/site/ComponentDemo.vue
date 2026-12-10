@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from './locale'
 import { nextTick, ref } from 'vue'
 import { ArrowUpRight, AudioLines, BookOpen, Box, Cloud, Sparkles } from 'lucide-vue-next'
 import {
@@ -12,11 +13,11 @@ import BadgeExample from './examples/badge.vue'
 defineProps<{ slug: string }>()
 
 const saved = ref(false)
-const tabs = ref('周')
+const tabs = ref(t('周', 'Week'))
 const enabled = ref(true)
 const amount = ref(68)
 const checked = ref(false)
-const selected = ref('夜色')
+const selected = ref(t('夜色', 'Night'))
 const action = ref<InstanceType<typeof GlassActionButton>>()
 const slide = ref<InstanceType<typeof GlassSlideToConfirm>>()
 const slideDone = ref(false)
@@ -31,19 +32,19 @@ const date = ref('2026-12-10')
 const alternate = ref(false)
 const sweeping = ref(false)
 const options = (...labels: string[]) => labels.map(label => ({ value: label, label }))
-const tabOptions = options('日', '周', '月')
+const tabOptions = options(t('日', 'Day'), t('周', 'Week'), t('月', 'Month'))
 const searchLayers = [
-  { value: 'components', label: '组件', icon: Box, items: [
-    { value: 'button', label: '玻璃按钮' }, { value: 'card', label: '玻璃卡片' },
-    { value: 'selection', label: '分段切换' },
+  { value: 'components', label: t('组件', 'Components'), icon: Box, items: [
+    { value: 'button', label: t('玻璃按钮', 'Glass button') }, { value: 'card', label: t('玻璃卡片', 'Glass card') },
+    { value: 'selection', label: t('分段切换', 'Segmented tabs') },
   ] },
-  { value: 'guide', label: '指南', icon: BookOpen, items: [
-    { value: 'material', label: '玻璃材质' }, { value: 'start', label: '快速开始' },
+  { value: 'guide', label: t('指南', 'Guide'), icon: BookOpen, items: [
+    { value: 'material', label: t('玻璃材质', 'Glass materials') }, { value: 'start', label: t('快速开始', 'Getting started') },
   ] },
 ]
 const sections = [
-  { value: 'motion', title: '动态折射', content: '玻璃边缘模拟光线的偏折。' },
-  { value: 'style', title: '自定义样式', content: '组件颜色通过 CSS 变量调整。' },
+  { value: 'motion', title: t('动态折射', 'Dynamic refraction'), content: t('玻璃边缘模拟光线的偏折。', 'Glass edges simulate how light bends.') },
+  { value: 'style', title: t('自定义样式', 'Custom styles'), content: t('组件颜色通过 CSS 变量调整。', 'Adjust component colors with CSS variables.') },
 ]
 
 function sweep(event: MouseEvent) {
@@ -66,63 +67,63 @@ function sweep(event: MouseEvent) {
   <div class="demo-content">
     <template v-if="slug === 'button'">
       <GlassButton @click="saved = !saved">
-        <Sparkles :size="17" aria-hidden="true" />{{ saved ? '已点亮' : '点亮灵感' }}<ArrowUpRight v-if="!saved" :size="15" aria-hidden="true" />
+        <Sparkles :size="17" aria-hidden="true" />{{ saved ? t('已点亮', 'Lit up') : t('点亮灵感', 'Spark an idea') }}<ArrowUpRight v-if="!saved" :size="15" aria-hidden="true" />
       </GlassButton>
     </template>
     <div v-else-if="slug === 'tabs'" class="demo-stack demo-segments">
-      <GlassTabs v-model="tabs" :options="tabOptions" label="时间范围" />
-      <span class="demo-state" aria-live="polite">当前视图 · {{ tabs }}</span>
+      <GlassTabs v-model="tabs" :options="tabOptions" :label="t('时间范围', 'Time range')" />
+      <span class="demo-state" aria-live="polite">{{ t('当前视图 ·', 'Current view ·') }} {{ tabs }}</span>
     </div>
     <template v-else-if="slug === 'switch'">
       <div class="demo-switch">
         <AudioLines :size="20" aria-hidden="true" :class="{ 'switch-lit': enabled }" />
-        <GlassSwitch v-model="enabled" label="环境光" />
+        <GlassSwitch v-model="enabled" :label="t('环境光', 'Ambient light')" />
       </div>
     </template>
     <GlassCard v-else-if="slug === 'card'" class="demo-weather px-4 py-3">
       <Cloud :size="21" aria-hidden="true" />
-      <strong>18°</strong><span>杭州 · 多云</span>
+      <strong>18°</strong><span>{{ t('杭州 · 多云', 'Hangzhou · Cloudy') }}</span>
     </GlassCard>
-    <GlassSlider v-else-if="slug === 'slider'" v-model="amount" label="折射强度" />
+    <GlassSlider v-else-if="slug === 'slider'" v-model="amount" :label="t('折射强度', 'Refraction')" />
     <div v-else-if="slug === 'slide-to-confirm'" class="demo-stack demo-full max-w-xs">
-      <GlassSlideToConfirm ref="slide" label="滑动解锁" @confirm="slideDone = true" />
-      <button v-if="slideDone" class="demo-reset" type="button" @click="slide?.reset(); slideDone = false">还原演示</button>
+      <GlassSlideToConfirm ref="slide" :label="t('滑动解锁', 'Slide to unlock')" :success-label="t('已确认', 'Confirmed')" @confirm="slideDone = true" />
+      <button v-if="slideDone" class="demo-reset" type="button" @click="slide?.reset(); slideDone = false">{{ t('还原演示', 'Reset demo') }}</button>
     </div>
     <div v-else-if="slug === 'action-button'" class="demo-stack">
-      <GlassActionButton ref="action" label="提交更改" pending-label="正在提交" success-label="已完成" :action="saveAction" @success="actionDone = true" />
-      <button v-if="actionDone" class="demo-reset" type="button" @click="action?.reset(); actionDone = false">还原演示</button>
+      <GlassActionButton ref="action" :label="t('提交更改', 'Submit changes')" :pending-label="t('正在提交', 'Submitting')" :success-label="t('已完成', 'Done')" :action="saveAction" @success="actionDone = true" />
+      <button v-if="actionDone" class="demo-reset" type="button" @click="action?.reset(); actionDone = false">{{ t('还原演示', 'Reset demo') }}</button>
     </div>
     <BadgeExample v-else-if="slug === 'badge'" />
-    <GlassCheckbox v-else-if="slug === 'checkbox'" v-model="checked" label="记住此设备" />
-    <GlassSelect v-else-if="slug === 'select'" v-model="selected" :options="options('夜色', '日光', '跟随系统')" label="显示主题" />
+    <GlassCheckbox v-else-if="slug === 'checkbox'" v-model="checked" :label="t('记住此设备', 'Remember this device')" />
+    <GlassSelect v-else-if="slug === 'select'" v-model="selected" :options="options(t('夜色', 'Night'), t('日光', 'Daylight'), t('跟随系统', 'System'))" :label="t('显示主题', 'Display theme')" />
     <div v-else-if="slug === 'button-group'" class="demo-stack">
-      <GlassButtonGroup :options="options('撤销', '重做', '复制')" label="编辑工具栏" @select="picked = $event" />
-      <span v-if="picked" class="demo-state" aria-live="polite">已选择 {{ picked }}</span>
+      <GlassButtonGroup :options="options(t('撤销', 'Undo'), t('重做', 'Redo'), t('复制', 'Copy'))" :label="t('编辑工具栏', 'Edit toolbar')" @select="picked = $event" />
+      <span v-if="picked" class="demo-state" aria-live="polite">{{ t('已选择', 'Selected') }} {{ picked }}</span>
     </div>
     <div v-else-if="slug === 'dropdown-menu'" class="demo-stack">
-      <GlassDropdownMenu :items="options('分享链接', '添加收藏', '创建副本')" label="更多操作" @select="picked = $event" />
-      <span v-if="picked" class="demo-state" aria-live="polite">已选择 {{ picked }}</span>
+      <GlassDropdownMenu :items="options(t('分享链接', 'Share link'), t('添加收藏', 'Add to favorites'), t('创建副本', 'Duplicate'))" :label="t('更多操作', 'More actions')" @select="picked = $event" />
+      <span v-if="picked" class="demo-state" aria-live="polite">{{ t('已选择', 'Selected') }} {{ picked }}</span>
     </div>
-    <GlassPopover v-else-if="slug === 'popover'" label="材质说明" trigger="查看材质">
-      <div class="demo-popover"><strong>透明玻璃</strong><p>微微磨砂，保留背景的层次。</p></div>
+    <GlassPopover v-else-if="slug === 'popover'" :label="t('材质说明', 'About the material')" :trigger="t('查看材质', 'View material')">
+      <div class="demo-popover"><strong>{{ t('透明玻璃', 'Clear glass') }}</strong><p>{{ t('微微磨砂，保留背景的层次。', 'A light frost keeps background details visible.') }}</p></div>
     </GlassPopover>
     <div v-else-if="slug === 'menu'" class="demo-stack">
-      <GlassMenu :items="[...options('打开', '重命名'), { value: '打开方式', label: '打开方式', items: options('预览', '文本编辑器') }, { value: '删除', label: '删除', disabled: true }]" label="文件" @select="picked = $event" />
-      <span v-if="picked" class="demo-state" aria-live="polite">已选择 {{ picked }}</span>
+      <GlassMenu :items="[...options(t('打开', 'Open'), t('重命名', 'Rename')), { value: t('打开方式', 'Open with'), label: t('打开方式', 'Open with'), items: options(t('预览', 'Preview'), t('文本编辑器', 'Text editor')) }, { value: t('删除', 'Delete'), label: t('删除', 'Delete'), disabled: true }]" :label="t('文件', 'Files')" @select="picked = $event" />
+      <span v-if="picked" class="demo-state" aria-live="polite">{{ t('已选择', 'Selected') }} {{ picked }}</span>
     </div>
-    <GlassSearch v-else-if="slug === 'search'" v-model="query" :layers="searchLayers" label="搜索组件" placeholder="试试输入「玻璃」" />
-    <GlassInput v-else-if="slug === 'input'" v-model="email" label="电子邮箱" placeholder="name@example.com"
-      type="email" :error="email && !email.includes('@') ? '请包含 @ 符号' : ''" />
+    <GlassSearch v-else-if="slug === 'search'" v-model="query" :layers="searchLayers" :empty="t('没有找到匹配项', 'No matches found')" :label="t('搜索组件', 'Search components')" :placeholder="t('试试输入「玻璃」', 'Try “glass”')" />
+    <GlassInput v-else-if="slug === 'input'" v-model="email" :label="t('电子邮箱', 'Email')" placeholder="name@example.com"
+      type="email" :clear-label="t('清空', 'Clear')" :error="email && !email.includes('@') ? t('请包含 @ 符号', 'Include an @ symbol') : ''" />
     <template v-else-if="slug === 'dialog'">
-      <GlassButton @click="dialog = true">打开对话框</GlassButton>
-      <GlassDialog v-model="dialog" title="保存更改" description="你的更改将保存在当前设备。" cancel-label="取消" confirm-label="完成" />
+      <GlassButton @click="dialog = true">{{ t('打开对话框', 'Open dialog') }}</GlassButton>
+      <GlassDialog v-model="dialog" :title="t('保存更改', 'Save changes')" :description="t('你的更改将保存在当前设备。', 'Your changes will be saved on this device.')" :cancel-label="t('取消', 'Cancel')" :confirm-label="t('完成', 'Done')" />
     </template>
     <GlassAccordion v-else-if="slug === 'accordion'" v-model="open" :items="sections" />
-    <GlassButton v-else-if="slug === 'toast'" @click="toast.success('已保存', { description: '你的更改已同步。' })">显示提示</GlassButton>
-    <GlassDateReel v-else-if="slug === 'date-reel'" v-model="date" mode="date" label="到访日期" :start-year="2020" :end-year="2040" />
+    <GlassButton v-else-if="slug === 'toast'" @click="toast.success(t('已保存', 'Saved'), { description: t('你的更改已同步。', 'Your changes are synced.') })">{{ t('显示提示', 'Show toast') }}</GlassButton>
+    <GlassDateReel v-else-if="slug === 'date-reel'" v-model="date" mode="date" :locale="t('zh-CN', 'en-US')" :label="t('到访日期', 'Visit date')" :start-year="2020" :end-year="2040" />
     <div v-else-if="slug === 'sweep'" class="demo-stack">
-      <GlassButton :disabled="sweeping" @click="sweep">切换场景</GlassButton>
-      <span class="demo-state" aria-live="polite">{{ alternate ? '场景二 · 黎明' : '场景一 · 夜色' }}</span>
+      <GlassButton :disabled="sweeping" @click="sweep">{{ t('切换场景', 'Switch scene') }}</GlassButton>
+      <span class="demo-state" aria-live="polite">{{ alternate ? t('场景二 · 黎明', 'Scene 2 · Dawn') : t('场景一 · 夜色', 'Scene 1 · Night') }}</span>
     </div>
   </div>
 </template>

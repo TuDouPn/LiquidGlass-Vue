@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../locale'
 import { GlassCard } from '../../components'
 
 const colorRows = [
@@ -17,16 +18,16 @@ const colorRows = [
       </div>
     </div>
     <div class="sample-cards">
-      <GlassCard class="sample-card weather" role="group" aria-label="杭州天气" live>
-        <strong>杭州</strong>
+      <GlassCard class="sample-card weather" role="group" :aria-label="t('杭州天气', 'Hangzhou weather')" live>
+        <strong>{{ t('杭州', 'Hangzhou') }}</strong>
         <span class="temperature">16°</span>
-        <p>多云 · 最高 19°</p>
+        <p>{{ t('多云 · 最高 19°', 'Cloudy · High 19°') }}</p>
       </GlassCard>
-      <GlassCard class="sample-card schedule" role="group" aria-label="今日行程" live>
-        <strong>今日行程</strong>
+      <GlassCard class="sample-card schedule" role="group" :aria-label="t('今日行程', 'Schedule today')" live>
+        <strong>{{ t('今日行程', 'Schedule today') }}</strong>
         <ul>
-          <li><time datetime="10:00">10:00</time> 设计评审</li>
-          <li><time datetime="14:30">14:30</time> 团队例会</li>
+          <li><time datetime="10:00">10:00</time> {{ t('设计评审', 'Design review') }}</li>
+          <li><time datetime="14:30">14:30</time> {{ t('团队例会', 'Team meeting') }}</li>
         </ul>
       </GlassCard>
     </div>

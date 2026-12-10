@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../locale'
 import { GlassCard } from '../../components'
 </script>
 
@@ -10,12 +11,12 @@ import { GlassCard } from '../../components'
     </div>
     <div class="finish-cards">
       <GlassCard class="finish-card" :tint="0.34" :blur="2" live>
-        <strong>清透</strong>
-        <p>色罩 0.34 · 模糊 2 px</p>
+        <strong>{{ t('清透', 'Clear glass') }}</strong>
+        <p>{{ t('色罩 0.34 · 模糊 2 px', 'Tint 0.34 · 2 px blur') }}</p>
       </GlassCard>
       <GlassCard class="finish-card" :tint="0.76" :blur="12" live>
-        <strong>磨砂</strong>
-        <p>色罩 0.76 · 模糊 12 px</p>
+        <strong>{{ t('磨砂', 'Frosted glass') }}</strong>
+        <p>{{ t('色罩 0.76 · 模糊 12 px', 'Tint 0.76 · 12 px blur') }}</p>
       </GlassCard>
     </div>
   </div>

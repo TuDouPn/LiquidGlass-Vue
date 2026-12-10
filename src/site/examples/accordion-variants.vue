@@ -1,24 +1,25 @@
 <script setup lang="ts">
+import { t } from '../locale'
 import { GlassAccordion } from '../../components'
 import { ref } from 'vue'
 
 const pills = ref<string[]>([])
 const tiles = ref<string[]>([])
 const items = [
-  { value: 'delivery', title: '配送需要多久？', content: '标准配送通常需要三到五个工作日。' },
-  { value: 'return', title: '可以退换货吗？', content: '收货后可从订单详情提交退换申请。' },
-  { value: 'support', title: '如何联系支持？', content: '通过订单中的帮助入口联系支持团队。' },
+  { value: 'delivery', title: t('配送需要多久？', 'How long does shipping take?'), content: t('标准配送通常需要三到五个工作日。', 'Standard shipping usually takes three to five business days.') },
+  { value: 'return', title: t('可以退换货吗？', 'Can I return or exchange an item?'), content: t('收货后可从订单详情提交退换申请。', 'Request a return or exchange from your order details after delivery.') },
+  { value: 'support', title: t('如何联系支持？', 'How do I contact support?'), content: t('通过订单中的帮助入口联系支持团队。', 'Use the help link in your order to contact support.') },
 ]
 </script>
 
 <template>
   <div class="grid w-full max-w-xl gap-5 sm:grid-cols-2">
     <div class="grid content-start gap-2">
-      <strong>胶囊</strong>
+      <strong>{{ t('胶囊', 'Pills') }}</strong>
       <GlassAccordion v-model="pills" :items="items" />
     </div>
     <div class="grid content-start gap-2">
-      <strong>卡片</strong>
+      <strong>{{ t('卡片', 'Tiles') }}</strong>
       <GlassAccordion v-model="tiles" :items="items" variant="tiles" multiple />
     </div>
   </div>

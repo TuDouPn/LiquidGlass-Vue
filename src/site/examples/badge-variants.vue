@@ -1,12 +1,13 @@
 <script setup lang="ts">
+import { t } from '../locale'
 import { GlassBadge } from '../../components'
 const statuses = [
-  { text: '新功能', color: 'bg-[#1d6dcd]' },
-  { text: '测试版', color: 'bg-violet-700' },
-  { text: '已上线', color: 'bg-emerald-700' },
-  { text: '限时', color: 'bg-rose-700' },
-  { text: '预览', color: 'bg-orange-700' },
-  { text: '归档', color: 'bg-neutral-700' },
+  { text: t('新功能', 'New feature'), color: 'bg-[#1d6dcd]' },
+  { text: t('测试版', 'Beta'), color: 'bg-violet-700' },
+  { text: t('已上线', 'Live'), color: 'bg-emerald-700' },
+  { text: t('限时', 'Limited time'), color: 'bg-rose-700' },
+  { text: t('预览', 'Preview'), color: 'bg-orange-700' },
+  { text: t('归档', 'Archive'), color: 'bg-neutral-700' },
 ]
 </script>
 

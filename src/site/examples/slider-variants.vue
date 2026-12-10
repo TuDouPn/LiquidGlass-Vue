@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../locale'
 import { GlassSlider } from '../../components'
 import { reactive, ref } from 'vue'
 
@@ -6,17 +7,17 @@ const brightness = ref(40)
 const volume = ref(65)
 const optics = reactive({ restFrost: 1, lensScale: 1, refraction: 37, dispersion: 0.12 })
 const controls = [
-  { name: 'restFrost', label: '静止磨砂', min: 0, max: 1, step: 0.01 },
-  { name: 'lensScale', label: '透镜大小', min: 0.57, max: 1, step: 0.01 },
-  { name: 'refraction', label: '折射强度', min: 0, max: 100, step: 1 },
-  { name: 'dispersion', label: '色散强度', min: 0, max: 1, step: 0.01 },
+  { name: 'restFrost', label: t('静止磨砂', 'Frost at rest'), min: 0, max: 1, step: 0.01 },
+  { name: 'lensScale', label: t('透镜大小', 'Lens scale'), min: 0.57, max: 1, step: 0.01 },
+  { name: 'refraction', label: t('折射强度', 'Refraction'), min: 0, max: 100, step: 1 },
+  { name: 'dispersion', label: t('色散强度', 'Dispersion'), min: 0, max: 1, step: 0.01 },
 ] as const
 </script>
 
 <template>
   <div class="grid w-full max-w-xs gap-5 py-3">
-    <GlassSlider v-model="brightness" label="亮度" color="#3291ff" />
-    <GlassSlider v-model="volume" label="音量" color="#0f9b70" :step="5" />
+    <GlassSlider v-model="brightness" :label="t('亮度', 'Brightness')" color="#3291ff" />
+    <GlassSlider v-model="volume" :label="t('音量', 'Volume')" color="#0f9b70" :step="5" />
 
     <div class="grid gap-4 border-t border-black/10 pt-5 dark:border-white/15">
       <div v-for="control in controls" :key="control.name" class="relative">

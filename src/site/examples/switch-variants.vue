@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../locale'
 import { GlassSwitch } from '../../components'
 import { ref } from 'vue'
 
@@ -8,7 +9,7 @@ const sounds = ref(false)
 
 <template>
   <div class="grid gap-4">
-    <GlassSwitch v-model="notifications" label="通知" description="显示通知横幅" />
-    <GlassSwitch v-model="sounds" label="声音" color="#6d49d9" />
+    <GlassSwitch v-model="notifications" :label="t('通知', 'Notifications')" :description="t('显示通知横幅', 'Show a notification banner')" />
+    <GlassSwitch v-model="sounds" :label="t('声音', 'Sound')" color="#6d49d9" />
   </div>
 </template>
