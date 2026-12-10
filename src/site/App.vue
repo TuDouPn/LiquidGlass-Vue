@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Box, ChevronDown, Languages, Menu, Moon, Search, Sun, X } from 'lucide-vue-next'
 import { useRoute, useRouter } from 'vue-router'
-import { GlassToaster, sweepFrom, sweepPage } from '../components'
+import { GlassSelect, GlassToaster, sweepFrom, sweepPage } from '../components'
 import { catalog, categoryLabel } from './catalog'
 import GitHubLink from './GitHubLink.vue'
 import { locale, t } from './locale'
@@ -15,6 +15,10 @@ const searchInput = ref<HTMLInputElement>()
 const mobileOpen = ref(false)
 const query = ref('')
 const highlighted = ref(0)
+const languageOptions = [
+  { value: 'zh-CN', label: '简体中文' },
+  { value: 'en', label: 'English' },
+]
 const themeKey = 'liquidglass-vue-theme'
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
 let savedTheme: string | null = null
@@ -54,6 +58,10 @@ function syncSystemTheme(event: MediaQueryListEvent) {
   if (followsSystem) dark.value = event.matches
 }
 watch(dark, applyTheme, { immediate: true })
+
+function changeLocale(value: string | null) {
+  if (value === 'zh-CN' || value === 'en') locale.value = value
+}
 
 const results = computed(() => {
   const term = query.value.trim().toLocaleLowerCase()
@@ -118,12 +126,14 @@ onUnmounted(() => {
           :aria-current="route.meta.section === 'guide' ? 'location' : undefined">{{ t('快速开始', 'Quick start') }}</RouterLink>
       </nav>
       <div class="header-actions">
-        <div class="header-button header-language" :title="t('切换语言', 'Change language')">
-          <Languages :size="18" aria-hidden="true" /><ChevronDown :size="12" class="language-chevron" aria-hidden="true" />
-          <select v-model="locale" :aria-label="t('切换语言', 'Change language')">
-            <option value="zh-CN" lang="zh-CN">简体中文</option>
-            <option value="en" lang="en">English</option>
-          </select>
+        <div class="header-language" :title="t('切换语言', 'Change language')">
+          <GlassSelect compact :label="t('切换语言', 'Change language')" :model-value="locale" :options="languageOptions"
+            @update:model-value="changeLocale">
+            <template #trigger>
+              <Languages :size="18" aria-hidden="true" />
+              <ChevronDown :size="12" class="language-chevron" aria-hidden="true" />
+            </template>
+          </GlassSelect>
         </div>
         <button class="header-button" type="button" :aria-label="t('搜索组件', 'Search components')" :title="t('搜索组件', 'Search components')" @click="openSearch">
           <Search :size="18" aria-hidden="true" />
