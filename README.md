@@ -1,5 +1,7 @@
 # LiquidGlass-Vue
 
+**简体中文** · [English](README.en.md)
+
 为 Vue 3 打造的液态玻璃组件库。玻璃表面会实时折射背后的颜色和图案，边缘带有高光和轻微色散。项目包含 20 个组件、扫幕转场，以及带交互演示、源码和 API 说明的中文文档站。
 
 [![LiquidGlass-Vue 官网首页，极光背景下的液态玻璃和滑动探索按钮](docs/assets/readme-preview.png)](https://www.shenduzhiyou.com/)

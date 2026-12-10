@@ -1,0 +1,109 @@
+# LiquidGlass-Vue
+
+[简体中文](README.md) · **English**
+
+An open-source Liquid Glass component library for Vue 3. Glass surfaces refract the colors and patterns behind them in real time, with highlights and subtle color dispersion around the edges. The project includes 20 components, a sweep transition, and a Chinese documentation site with interactive demos, source examples, and API references.
+
+[![The LiquidGlass-Vue homepage with an aurora background, a glass surface, and a slide-to-explore control](docs/assets/readme-preview.png)](https://www.shenduzhiyou.com/)
+
+[Live demo](https://www.shenduzhiyou.com/) · [Local preview](#local-preview) · [Installation](#installation) · [Components](#components) · [Contributing](#contributing)
+
+## Local preview
+
+Clone or download this repository and use Node.js 22.12 or later. Install dependencies and start the documentation site from the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the URL printed in your terminal and select 组件 (Components). Each component page has an interactive preview and a 代码 (Code) tab with the Vue source. To see the glass rendering in action, start with the [GlassCard animated backdrop](src/site/examples/card.vue) or the [GlassSlider optics controls](src/site/examples/slider-variants.vue).
+
+## Installation
+
+The library supports Vue 3.5 projects and ships with styles and TypeScript declarations. Install it from your Vue project directory.
+
+```sh
+npm install @thegw/liquidglass-vue
+```
+
+Import the stylesheet once in your application entry point, such as `src/main.ts`.
+
+```ts
+import '@thegw/liquidglass-vue/style.css'
+```
+
+Import the components you need in a Vue single-file component. This example places a card and button over a colored backdrop so you can see the refraction and the button's press feedback.
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { GlassButton, GlassCard } from '@thegw/liquidglass-vue'
+
+const count = ref(0)
+</script>
+
+<template>
+  <div class="scene">
+    <GlassCard class="card">
+      <p aria-live="polite">Clicks: {{ count }}</p>
+      <GlassButton @click="count++">Click me</GlassButton>
+    </GlassCard>
+  </div>
+</template>
+
+<style scoped>
+.scene {
+  display: grid;
+  place-items: center;
+  min-height: 18rem;
+  background: linear-gradient(120deg, #95c9ff 30%, #f2ace2 50%, #ffe29d 70%);
+}
+
+.card {
+  padding: 1.5rem;
+}
+</style>
+```
+
+## Components
+
+| Category | Components |
+| --- | --- |
+| Actions | `GlassButton`, `GlassActionButton`, `GlassButtonGroup`, `GlassTabs`, `GlassSlideToConfirm`, `GlassDropdownMenu`, `GlassMenu` |
+| Display | `GlassCard`, `GlassBadge`, `GlassPopover`, `GlassAccordion` |
+| Forms | `GlassInput`, `GlassSearch`, `GlassSelect`, `GlassSlider`, `GlassSwitch`, `GlassCheckbox`, `GlassDateReel` |
+| Feedback | `GlassDialog`, `GlassToaster`, and `toast()` |
+| Page transitions | `sweepPage()` and `sweepFrom()` |
+
+Browse the [interactive example source](src/site/examples/) or the [full list of exports](src/components/index.ts).
+
+## Rendering and compatibility
+
+- **Backdrop refraction** uses WebGL2. `GlassCard` falls back to CSS frosting when WebGL2 is unavailable. Refraction is easiest to see over patterns, text, or blocks of color.
+- **Moving backdrops** can be sampled continuously by setting the `live` prop on `GlassCard`. The default setting works for static backdrops.
+- **Sweep transitions** use the browser's View Transition API. When `sweepPage()` returns `false`, run the original page update directly. [Sweep example](src/site/examples/sweep.vue)
+
+## Development and builds
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the documentation site's development server |
+| `npm run check` | Check Vue and TypeScript types |
+| `npm run build` | Check types and build the documentation site and library |
+| `npm run build:lib` | Build the library's JavaScript, CSS, and type declarations |
+| `npm run preview` | Preview the built documentation site |
+
+Component source lives in [`src/components/`](src/components/). Rendering and motion code lives in [`src/components/upstream/`](src/components/upstream/), and the documentation site and examples are in [`src/site/`](src/site/). The site builds to `dist/` and the library builds to `dist-lib/`.
+
+To test changes from source, run `npm run build:lib` and `npm pack` in this repository, then install the tarball in your Vue project with `npm install ./thegw-liquidglass-vue-0.1.0.tgz`. Use the actual filename printed by `npm pack`. [Release runbook (Chinese)](RELEASE.md)
+
+## Contributing
+
+Use GitHub Issues to report bugs or discuss features. Pull requests are welcome. For a rendering or interaction issue, include the component name, browser version, and steps to reproduce it. When changing a component, use its documentation example to check the behavior and run `npm run check` before submitting.
+
+## Upstream and license
+
+LiquidGlass-Vue is a Vue 3 port of Bilal Abdullah Gürşen's Liquid Glass UI, based on upstream commit `476bd84`. [Upstream repository](https://github.com/bilalgursen/liquid-glass) · [Base commit](https://github.com/bilalgursen/liquid-glass/commit/476bd84cf60d344ce76c76625bfde2ece43bfe4b)
+
+The project is MIT-licensed. The source and npm package include the upstream copyright and license notice. [Project license](LICENSE) · [Upstream license](LICENSE.upstream)
