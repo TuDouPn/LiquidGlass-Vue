@@ -7,6 +7,7 @@ import ComponentView from './ComponentView.vue'
 import GuideView from './GuideView.vue'
 import IntroductionView from './IntroductionView.vue'
 import AgentGuideView from './AgentGuideView.vue'
+import ChangelogView from './ChangelogView.vue'
 import DocsLayout from './DocsLayout.vue'
 import { catalog } from './catalog'
 import { locale, t } from './locale'
@@ -25,6 +26,7 @@ const router = createRouter({
         { path: '', component: GuideView, meta: { title: '安装与引入', titleEn: 'Installation', section: 'guide' } },
         { path: 'introduction', component: IntroductionView, meta: { title: '简介', titleEn: 'Introduction', section: 'guide' } },
         { path: 'ai', component: AgentGuideView, meta: { title: 'AI 接入', titleEn: 'For AI', section: 'guide' } },
+        { path: 'changelog', component: ChangelogView, meta: { title: '更新日志', titleEn: 'Changelog', section: 'guide' } },
         { path: '/components/:slug', component: ComponentView, meta: { section: 'components' } },
       ],
     },

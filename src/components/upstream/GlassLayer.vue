@@ -100,6 +100,9 @@ watch(() => [
       read: '',
       /** A scroll asked for the frame being drawn: the page went by as one piece, nothing behind the glass changed. */
       scrolled: false,
+      /** Last time a box scrolled under this glass. The picture follows that motion until it rests. */
+      under: 0,
+      followTimer: 0,
       timer: 0,
       /** The glass this one melted into when the picture was taken (COHESION): left out of it. */
       near: undefined as Element[] | undefined,
@@ -526,21 +529,28 @@ watch(() => [
                     dy + h + padBottom < page.box.bottom + 0.05
                   const byScroll = page.scrolled
                   page.scrolled = false
+                  // A box scrolling under still glass (a carousel under its arrows) is not the page
+                  // going by with the glass. The picture it already has shows the page where it was,
+                  // so it is read again at the same pace as live glass until that scroll rests.
+                  const following = page.under > 0 && now - page.under < 80
                   // Glass this one melts into (COHESION) is the same body now: the picture leaves it out.
                   if (page.near !== view.near) {
                     page.near = view.near
                     page.stale = true
                   }
                   // The page is re-painted when the glass moves over it, and at most every 120 ms otherwise.
-                  // `live` reads it again every frame at 60 Hz, and every second or third frame on a faster display.
+                  // `live`, and a box scrolling under the glass, read it again every frame at 60 Hz,
+                  // and every second or third frame on a faster display.
                   // Not while the page scrolls and the glass rides along (`carried`): nothing behind it
                   // changes then, and a picture every 120 ms of a scroll is a hitch every 120 ms on a
                   // phone. It takes one once the scroll has ended instead, for what the scroll brought in.
                   // (Glass inside its picture takes the next one where it comes to rest, or at once
                   // when the colour of the page itself has changed: a theme.)
-                  const aged = now - page.at > (live ? 12 : 120)
+                  const aged = now - page.at > (live || following ? 12 : 120)
                   const carried = rides && byScroll
-                  const again = !!page.ctx && (page.stale || (holds ? recoloured : (moved && !rides) || (aged && !carried)))
+                  // Room to spare only covers glass that moved over a still page. Content moving
+                  // under it has left that picture, so the spare room is not reused.
+                  const again = !!page.ctx && (page.stale || ((holds && !following) ? recoloured : (moved && !rides) || (aged && !carried)))
                   clearTimeout(page.timer)
                   page.timer = 0
                   if (page.ctx && again) {
@@ -736,8 +746,8 @@ watch(() => [
     // scrolls with the glass inside it is another matter: the glass has moved in the window and
     // the page around that box has not, so the picture is taken again (one with room to spare,
     // read from where the glass now is, would show the page sliding the wrong way). A box that
-    // scrolls under the glass is read as the page behind still glass is, and one that scrolls
-    // elsewhere on the page is nothing to the glass: it draws nothing.
+    // scrolls under the glass changes what the glass shows, so the picture follows it (`under`)
+    // until the scroll rests. One that scrolls elsewhere on the page is nothing to the glass.
     const onScroll = (e: Event) => {
       const box = e.target instanceof Element ? e.target : null
       if (!box) page.scrolled = true
@@ -746,6 +756,15 @@ watch(() => [
         const a = box.getBoundingClientRect()
         const b = canvas.getBoundingClientRect()
         if (!(a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom)) return
+        page.under = performance.now()
+        clearTimeout(page.followTimer)
+        page.followTimer = window.setTimeout(() => {
+          page.followTimer = 0
+          page.under = 0
+          page.stale = true
+          view.repaint = true
+          engine.wake()
+        }, 48)
       }
       view.repaint = true
       engine.wake()
@@ -756,6 +775,7 @@ watch(() => [
     onCleanup(() => {
       engine.remove(view)
       clearTimeout(page.timer)
+      clearTimeout(page.followTimer)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       io.disconnect()
       ro.disconnect()

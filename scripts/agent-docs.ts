@@ -1,23 +1,25 @@
 import { existsSync, readFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
 import { name as packageName, peerDependencies } from '../package.json'
-import { catalog } from '../src/site/catalog'
+import { catalog, componentMarkdownPath } from '../src/site/catalog'
 import { getComponentDocs } from '../src/site/component-docs'
 import { formatExample } from '../src/site/example-code'
 
 type Entry = (typeof catalog)[number]
 
 const skillPath = 'skills/liquidglass-vue/SKILL.md'
+const skillFile = new URL('../public/' + skillPath, import.meta.url)
+const skillPreviewPath = 'skills/liquidglass-vue/SKILL.txt'
 const exampleDirectory = new URL('../src/site/examples/', import.meta.url)
 const languages = [
   {
-    english: true, directory: 'agent/components', heading: 'Component documentation in English',
+    english: true, heading: 'Component documentation in English',
     usage: 'Usage', api: 'API reference', accessibility: 'Accessibility', example: 'Example',
     icons: 'The example uses `lucide-vue-next` for icons.',
     translate: (_chinese: string, english: string) => english,
   },
   {
-    english: false, directory: 'agent/zh-CN/components', heading: '中文组件文档',
+    english: false, heading: '中文组件文档',
     usage: '用途', api: 'API 参考', accessibility: '可达性', example: '示例',
     icons: '图标示例使用 `lucide-vue-next`。',
     translate: (chinese: string, _english: string) => chinese,
@@ -41,7 +43,7 @@ function indexMarkdown() {
     for (const entry of catalog) {
       const label = language.english ? entry.component : `${entry.name} (${entry.component})`
       const description = language.translate(entry.description, entry.descriptionEn)
-      lines.push(`- [${label}](${language.directory}/${entry.slug}.md): ${description}`)
+      lines.push(`- [${label}](${componentMarkdownPath(entry.slug, language.english)}): ${description}`)
     }
   }
   return lines.join('\n') + '\n'
@@ -81,11 +83,17 @@ function componentMarkdown(entry: Entry, language: (typeof languages)[number], d
 }
 
 export function agentDocs(): Plugin {
-  const files = new Map<string, () => string>([['llms.txt', indexMarkdown]])
+  const files = new Map<string, () => string>([
+    ['llms.txt', indexMarkdown],
+    [skillPreviewPath, () => readFileSync(skillFile, 'utf8')],
+  ])
   for (const language of languages) {
     const docs = getComponentDocs(language.translate)
     for (const entry of catalog) {
-      files.set(`${language.directory}/${entry.slug}.md`, () => componentMarkdown(entry, language, docs))
+      const render = () => componentMarkdown(entry, language, docs)
+      files.set(componentMarkdownPath(entry.slug, language.english), render)
+      // Use a plain-text URL for browser previews and keep the Markdown URL in llms.txt.
+      files.set(componentMarkdownPath(entry.slug, language.english, 'txt'), render)
     }
   }
 

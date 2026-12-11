@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { Github } from 'lucide-vue-next'
 import { computed, onMounted, ref } from 'vue'
-import { repository } from '../../package.json'
 import { locale, t } from './locale'
+import { repositoryUrl } from './repository'
 
-const repositoryUrl = repository.url.replace(/^git\+/, '').replace(/\.git$/, '')
 const apiUrl = import.meta.env.VITE_GITHUB_STARS_ENDPOINT
   || repositoryUrl.replace('https://github.com/', 'https://api.github.com/repos/')
 const cacheKey = `${repositoryUrl}:stars`

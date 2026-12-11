@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { t } from './locale'
-import { nextTick, ref } from 'vue'
+import { defineAsyncComponent, nextTick, ref } from 'vue'
 import { ArrowUpRight, AudioLines, BookOpen, Box, Cloud, Sparkles } from 'lucide-vue-next'
 import {
   GlassAccordion, GlassActionButton, GlassButton, GlassButtonGroup, GlassCard,
@@ -9,6 +9,8 @@ import {
   GlassTabs, sweepFrom, sweepPage, toast,
 } from '../components'
 import BadgeExample from './examples/badge.vue'
+
+const CarouselExample = defineAsyncComponent(() => import('./examples/carousel.vue'))
 
 defineProps<{ slug: string }>()
 
@@ -43,8 +45,8 @@ const searchLayers = [
   ] },
 ]
 const sections = [
-  { value: 'motion', title: t('动态折射', 'Dynamic refraction'), content: t('玻璃边缘模拟光线的偏折。', 'Glass edges simulate how light bends.') },
-  { value: 'style', title: t('自定义样式', 'Custom styles'), content: t('组件颜色通过 CSS 变量调整。', 'Adjust component colors with CSS variables.') },
+  { value: 'motion', title: t('动态折射', 'Dynamic refraction'), content: t('玻璃边缘会折弯光线。', 'Glass edges bend light.') },
+  { value: 'style', title: t('自定义样式', 'Custom styles'), content: t('用 CSS 变量调整颜色。', 'Set colors with CSS variables.') },
 ]
 
 function sweep(event: MouseEvent) {
@@ -80,10 +82,11 @@ function sweep(event: MouseEvent) {
         <GlassSwitch v-model="enabled" :label="t('环境光', 'Ambient light')" />
       </div>
     </template>
-    <GlassCard v-else-if="slug === 'card'" class="demo-weather px-4 py-3">
+    <GlassCard v-else-if="slug === 'card'" class="demo-weather px-4 py-3" live>
       <Cloud :size="21" aria-hidden="true" />
       <strong>18°</strong><span>{{ t('杭州 · 多云', 'Hangzhou · Cloudy') }}</span>
     </GlassCard>
+    <CarouselExample v-else-if="slug === 'carousel'" />
     <GlassSlider v-else-if="slug === 'slider'" v-model="amount" :label="t('折射强度', 'Refraction')" />
     <div v-else-if="slug === 'slide-to-confirm'" class="demo-stack demo-full max-w-xs">
       <GlassSlideToConfirm ref="slide" :label="t('滑动解锁', 'Slide to unlock')" :success-label="t('已确认', 'Confirmed')" @confirm="slideDone = true" />

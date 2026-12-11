@@ -244,6 +244,7 @@ const chipClass =
     @query-change="type" @focusin="focused = true" @focusout="!($event.currentTarget as Element).contains($event.relatedTarget as Node) && (focused = false)"
     @pointerenter="$event.pointerType === 'mouse' && (hovered = true)" @pointerleave="hovered = false"
     :data-glass-arrive="arrive ? '' : undefined"
+    :data-glass-search-expanded="open || leaving ? '' : undefined"
     :style="arrive ? { '--glass-search-from': SEARCH.arriveScale, '--glass-search-ms': SEARCH.arriveMs + 'ms' } : undefined"
     class="relative h-12 w-80 max-w-full" :class="open || leaving ? 'z-20' : ''">
     <div ref="host" data-glass-host="" :data-state="open ? 'open' : 'closed'" @pointerdown="onPointerDown"

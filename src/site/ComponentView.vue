@@ -1,21 +1,28 @@
 <script setup lang="ts">
 import { locale, t } from './locale'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, ChevronRight } from 'lucide-vue-next'
+import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, ChevronRight, FileText, Github } from 'lucide-vue-next'
 import { useRoute } from 'vue-router'
-import { catalog, categoryLabel } from './catalog'
+import { catalog, categoryLabel, componentMarkdownPath } from './catalog'
 import { getComponentDocs } from './component-docs'
 import { componentExamples } from './component-examples'
 import CodeBlock from './CodeBlock.vue'
 import ExamplePanel from './ExamplePanel.vue'
 import InstallCommand from './InstallCommand.vue'
 import { packageName } from './install'
+import { repositoryUrl } from './repository'
 
 const route = useRoute()
+const base = import.meta.env.BASE_URL
 const index = computed(() => catalog.findIndex(item => item.slug === route.params.slug))
 const entry = computed(() => catalog[index.value])
 const componentDocs = computed(() => getComponentDocs(t))
 const docs = computed(() => entry.value && componentDocs.value[entry.value.slug])
+const sourceUrl = computed(() => {
+  if (!entry.value) return undefined
+  const file = entry.value.slug === 'sweep' ? 'upstream/glass-sweep.ts' : `${entry.value.component}.vue`
+  return `${repositoryUrl}/blob/main/src/components/${file}`
+})
 const primary = computed(() => entry.value && componentExamples[entry.value.slug])
 const example = computed(() => entry.value && componentExamples[entry.value.slug + '-variants'])
 const previous = computed(() => catalog[index.value - 1])
@@ -76,6 +83,17 @@ onBeforeUnmount(() => {
         <h1>{{ t(entry.name, entry.englishName) }}</h1>
         <code class="component-name">{{ entry.component }}</code>
         <p>{{ t(entry.description, entry.descriptionEn) }}</p>
+      </div>
+      <div class="docs-file-links">
+        <a :href="base + componentMarkdownPath(entry.slug, locale === 'en', 'txt')">
+          <FileText :size="16" aria-hidden="true" />
+          Markdown
+        </a>
+        <a :href="sourceUrl" target="_blank" rel="noopener noreferrer">
+          <Github :size="16" aria-hidden="true" />
+          {{ t('查看源码', 'Source') }}
+          <ArrowUpRight :size="14" aria-hidden="true" />
+        </a>
       </div>
     </header>
     <nav class="docs-toc" :aria-label="t('在本页', 'On this page')">
@@ -139,3 +157,30 @@ onBeforeUnmount(() => {
     <RouterLink to="/components" class="site-button button-primary">{{ t('查看全部组件', 'View all components') }}</RouterLink>
   </section>
 </template>
+
+<style scoped>
+.docs-file-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.docs-file-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--quiet);
+  font-size: 14px;
+}
+
+.docs-file-links a:hover {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+</style>

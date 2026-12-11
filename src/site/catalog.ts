@@ -17,6 +17,7 @@ export const catalog = [
   { slug: 'badge', englishName: 'Badge', name: '状态徽标', component: 'GlassBadge', category: '展示', description: '文字沿玻璃徽标中流过，边缘随之折射。', descriptionEn: 'Text flows across a glass badge while its edges refract the background.' },
   { slug: 'slide-to-confirm', englishName: 'Slide to Confirm', name: '滑动确认', component: 'GlassSlideToConfirm', category: '操作', description: '把滑块拉到轨道末端确认，提前松手时滑块会弹回。', descriptionEn: 'Drag the thumb to the end to confirm. Release early and it springs back.' },
   { slug: 'card', englishName: 'Card', name: '玻璃卡片', component: 'GlassCard', category: '展示', description: '供内容浮在上方的玻璃表面。玻璃边缘会折射卡片背后的页面内容。', descriptionEn: 'A glass surface for content, with edges that refract the page behind it.' },
+  { slug: 'carousel', englishName: 'Carousel', name: '玻璃轮播', component: 'GlassCarousel', category: '展示', description: '横向或纵向切换内容，玻璃边缘会折射经过的卡片。', descriptionEn: 'Browse slides horizontally or vertically with refracting glass edges.' },
   { slug: 'slider', englishName: 'Slider', name: '范围滑杆', component: 'GlassSlider', category: '表单', description: '沿轨道拖动玻璃滑块，用于调节连续数值。', descriptionEn: 'Drag a glass thumb along a track to adjust a continuous value.' },
   { slug: 'switch', englishName: 'Switch', name: '玻璃开关', component: 'GlassSwitch', category: '表单', description: '带弹性滑块的开关，轻触即可切换状态。', descriptionEn: 'Toggle a setting with a spring-loaded glass thumb.' },
   { slug: 'checkbox', englishName: 'Checkbox', name: '玻璃复选框', component: 'GlassCheckbox', category: '表单', description: '用玻璃勾选框呈现布尔值，支持原生表单。', descriptionEn: 'Represent a boolean value with a glass checkbox that works in native forms.' },
@@ -42,4 +43,9 @@ const categoryNames = { 全部: 'All', 操作: 'Actions', 展示: 'Display', 表
 
 export function categoryLabel(category: (typeof categories)[number], english: boolean) {
   return english ? categoryNames[category] : category
+}
+
+export function componentMarkdownPath(slug: ComponentSlug, english: boolean, extension: 'md' | 'txt' = 'md') {
+  const directory = english ? 'agent/components' : 'agent/zh-CN/components'
+  return `${directory}/${slug}.${extension}`
 }

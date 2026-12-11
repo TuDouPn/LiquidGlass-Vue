@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English**
 
-An open-source Liquid Glass component library for Vue 3. Glass surfaces refract the colors and patterns behind them in real time, with highlights and subtle color dispersion around the edges. The project includes 20 components, a sweep transition, and a Chinese documentation site with interactive demos, source examples, and API references.
+An open-source Liquid Glass component library for Vue 3. Glass surfaces refract the colors and patterns behind them in real time, with highlights and subtle color dispersion around the edges. The project includes 21 components, a sweep transition, and bilingual Chinese and English documentation with interactive demos, source examples, and API references.
 
 [![The LiquidGlass-Vue homepage with an aurora background, a glass surface, and a slide-to-explore control](docs/assets/readme-preview.png)](https://www.shenduzhiyou.com/)
 
@@ -71,7 +71,7 @@ const count = ref(0)
 | Category | Components |
 | --- | --- |
 | Actions | `GlassButton`, `GlassActionButton`, `GlassButtonGroup`, `GlassTabs`, `GlassSlideToConfirm`, `GlassDropdownMenu`, `GlassMenu` |
-| Display | `GlassCard`, `GlassBadge`, `GlassPopover`, `GlassAccordion` |
+| Display | `GlassCard`, `GlassCarousel`, `GlassBadge`, `GlassPopover`, `GlassAccordion` |
 | Forms | `GlassInput`, `GlassSearch`, `GlassSelect`, `GlassSlider`, `GlassSwitch`, `GlassCheckbox`, `GlassDateReel` |
 | Feedback | `GlassDialog`, `GlassToaster`, and `toast()` |
 | Page transitions | `sweepPage()` and `sweepFrom()` |
@@ -96,7 +96,7 @@ Browse the [interactive example source](src/site/examples/) or the [full list of
 
 Component source lives in [`src/components/`](src/components/). Rendering and motion code lives in [`src/components/upstream/`](src/components/upstream/), and the documentation site and examples are in [`src/site/`](src/site/). The site builds to `dist/` and the library builds to `dist-lib/`.
 
-To test changes from source, run `npm run build:lib` and `npm pack` in this repository, then install the tarball in your Vue project with `npm install ./thegw-liquidglass-vue-0.1.0.tgz`. Use the actual filename printed by `npm pack`. [Release runbook (Chinese)](RELEASE.md)
+To test changes from source, run `npm run build:lib` and `npm pack` in this repository, then install the tarball in your Vue project with `npm install ./thegw-liquidglass-vue-0.2.0.tgz`. Use the actual filename printed by `npm pack`. [Release runbook (Chinese)](RELEASE.md)
 
 ## Contributing
 

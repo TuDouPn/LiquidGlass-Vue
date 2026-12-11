@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ArrowUpRight, Download } from 'lucide-vue-next'
+import { ArrowUpRight } from 'lucide-vue-next'
 import CodeBlock from './CodeBlock.vue'
 import { packageName } from './install'
 import { t } from './locale'
@@ -35,10 +35,10 @@ const prompt = computed(() => t(
           </a>
         </li>
         <li>
-          <a :href="base + 'skills/liquidglass-vue/SKILL.md'" download="SKILL.md">
+          <a :href="base + 'skills/liquidglass-vue/SKILL.txt'">
             <h3><code>SKILL.md</code></h3>
-            <Download :size="16" aria-hidden="true" />
-            <p>{{ t('下载后放进 Agent 的技能目录，帮助它选组件、核对 API 并使用示例。', 'Download to your agent’s skills directory for component selection, API checks, and examples.') }}</p>
+            <ArrowUpRight :size="16" aria-hidden="true" />
+            <p>{{ t('预览技能文件，了解如何选组件、核对 API 并使用示例。', 'Preview the skill for component selection, API checks, and examples.') }}</p>
           </a>
         </li>
       </ul>

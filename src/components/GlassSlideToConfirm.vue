@@ -561,8 +561,17 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
       root.style.cursor = ''
     }
 
-    /** One step of every spring. Driven by the glass engine, or by our own loop without WebGL2. */
+    let earlyBox: DOMRect | null = null
+    let wasMoving = false
     const tick = (dt: number, still: boolean) => {
+      // Read the track before the thumb and fill write their styles for this frame.
+      earlyBox = wasMoving && lensOn ? root.getBoundingClientRect() : null
+      wasMoving = step(dt, still)
+      return wasMoving
+    }
+
+    /** One step of every spring. Driven by the glass engine, or by our own loop without WebGL2. */
+    const step = (dt: number, still: boolean) => {
       let goal = locked ? travel : 0
       if (input === 'drag') {
         // The finger may pass the start: the thumb follows it there ever less. It never passes
@@ -701,7 +710,8 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
         const padX = Math.round(d * 0.75 + 12) + OVERFLOW + spill
         const padTop = Math.round(d * 0.3 + 6) + spill
         const padBottom = Math.round(d * 1.1 + 8) + spill
-        const box = root.getBoundingClientRect()
+        const box = (!refresh && earlyBox) || root.getBoundingClientRect()
+        earlyBox = null
         const cx = pad + shown + d / 2
         const gl = engine
         return {

@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.en.md)
 
-为 Vue 3 打造的液态玻璃组件库。玻璃表面会实时折射背后的颜色和图案，边缘带有高光和轻微色散。项目包含 20 个组件、扫幕转场，以及带交互演示、源码和 API 说明的中文文档站。
+为 Vue 3 打造的液态玻璃组件库。玻璃表面会实时折射背后的颜色和图案，边缘带有高光和轻微色散。项目包含 21 个组件、扫幕转场，以及带交互演示、源码和 API 说明的中英文文档站。
 
 [![LiquidGlass-Vue 官网首页，极光背景下的液态玻璃和滑动探索按钮](docs/assets/readme-preview.png)](https://www.shenduzhiyou.com/)
 
@@ -71,7 +71,7 @@ const count = ref(0)
 | 分类 | 组件 |
 | --- | --- |
 | 操作 | `GlassButton`、`GlassActionButton`、`GlassButtonGroup`、`GlassTabs`、`GlassSlideToConfirm`、`GlassDropdownMenu`、`GlassMenu` |
-| 展示 | `GlassCard`、`GlassBadge`、`GlassPopover`、`GlassAccordion` |
+| 展示 | `GlassCard`、`GlassCarousel`、`GlassBadge`、`GlassPopover`、`GlassAccordion` |
 | 表单 | `GlassInput`、`GlassSearch`、`GlassSelect`、`GlassSlider`、`GlassSwitch`、`GlassCheckbox`、`GlassDateReel` |
 | 反馈 | `GlassDialog`、`GlassToaster` 与 `toast()` |
 | 页面转场 | `sweepPage()` 与 `sweepFrom()` |
@@ -96,7 +96,7 @@ const count = ref(0)
 
 组件源码在 [`src/components/`](src/components/)，玻璃渲染和动效代码在 [`src/components/upstream/`](src/components/upstream/)，文档站和示例在 [`src/site/`](src/site/)。文档站产物输出到 `dist/`，组件库产物输出到 `dist-lib/`。
 
-需要测试源码中的改动时，在仓库根目录运行 `npm run build:lib` 和 `npm pack`，再用 `npm install ./thegw-liquidglass-vue-0.1.0.tgz` 安装到 Vue 项目。文件名以 `npm pack` 的实际输出为准。[发版手册](https://github.com/TuDouPn/LiquidGlass-Vue/blob/main/RELEASE.md)
+需要测试源码中的改动时，在仓库根目录运行 `npm run build:lib` 和 `npm pack`，再用 `npm install ./thegw-liquidglass-vue-0.2.0.tgz` 安装到 Vue 项目。文件名以 `npm pack` 的实际输出为准。[发版手册](https://github.com/TuDouPn/LiquidGlass-Vue/blob/main/RELEASE.md)
 
 ## 参与贡献
 

@@ -84,6 +84,19 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
       [t('默认', 'default'), 'slot', t('卡片内容。', 'Card content.')],
     ],
   },
+  carousel: {
+    use: t('用于浏览一组图片或卡片。用默认插槽渲染每张卡片，用 v-model 绑定当前页。开启 bend 后，经过两端的内容会被玻璃折射。', 'Use it to browse a set of images or cards. Render each slide in the default slot and bind the current page with v-model. Enable bend to refract slides as they pass the ends.'),
+    example: t('纵向轮播', 'Vertical carousel'),
+    accessibility: [t('用 label 为轮播命名。Tab 聚焦滚动区后，使用对应方向键切换，也可以使用前后按钮或页码。', 'Name the carousel with label. Focus the viewport with Tab and use the arrow keys for its orientation, or use the controls or page indicators.'), t('自动轮播可暂停。键盘焦点进入时停止播放，开启减少动态效果时不会自动开始。', 'Rotation can be paused. It stops when keyboard focus enters and does not start automatically when reduced motion is preferred.')],
+    api: [
+      ['items / #default', '{ id: string | number; label?: string }[] / { item, index }', t('为每项提供唯一 id。插槽可读取完整数据和从 0 开始的索引。', 'Give each item a unique id. The slot receives the full item and a zero-based index.')],
+      ['v-model / defaultPage', 'number / number', t('页码从 1 开始。未绑定时可用 defaultPage 设置初始页。', 'Page numbering starts at 1. Set defaultPage to choose the initial page when uncontrolled.')],
+      ['orientation / height / slideSize', "'horizontal' | 'vertical' / number | string / number | string", t('默认横向。height 用于纵向视口，默认 20rem。slideSize 设置滑动方向上的卡片大小。数值以 px 计。', 'Defaults to horizontal. height sets the vertical viewport (20rem by default). slideSize sizes cards along the scroll axis. Numbers are pixels.')],
+      ['loop / fade / bend', 'boolean', t('循环、两端淡出、两端折射。默认只有淡出开启。', 'Looping, edge fades, and edge refraction. Only fades are enabled by default.')],
+      ['interval / autoplay', 'number / boolean', t('设置播放间隔（毫秒）会显示播放开关。autoplay 开启后默认播放，间隔默认 5000 毫秒。', 'Set an interval in milliseconds to show the play toggle. autoplay starts rotation automatically with a default interval of 5000 ms.')],
+      ['label / labels', 'string / { previous?, next?, pages?, page?, play?, pause? }', t('轮播的可访问名称与可本地化的按钮标签。', 'Accessible carousel name and localizable control labels.')],
+    ],
+  },
   slider: {
     use: t('调整连续数值，例如亮度、音量或不透明度。用 min、max、step 定义范围，v-model 返回数值。', 'Adjust a continuous value such as brightness, volume, or opacity. Use min, max, and step to define the range. v-model holds a number.'),
     example: t('亮度、音量与光学参数', 'Brightness, volume, and optics'),
