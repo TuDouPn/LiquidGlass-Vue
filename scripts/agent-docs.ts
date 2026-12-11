@@ -7,6 +7,7 @@ import { formatExample } from '../src/site/example-code'
 
 type Entry = (typeof catalog)[number]
 
+const indexPath = 'llms.txt'
 const skillPath = 'skills/liquidglass-vue/SKILL.md'
 const skillFile = new URL('../public/' + skillPath, import.meta.url)
 const skillPreviewPath = 'skills/liquidglass-vue/SKILL.txt'
@@ -84,7 +85,7 @@ function componentMarkdown(entry: Entry, language: (typeof languages)[number], d
 
 export function agentDocs(): Plugin {
   const files = new Map<string, () => string>([
-    ['llms.txt', indexMarkdown],
+    [indexPath, indexMarkdown],
     [skillPreviewPath, () => readFileSync(skillFile, 'utf8')],
   ])
   for (const language of languages) {
@@ -111,7 +112,10 @@ export function agentDocs(): Plugin {
     },
     generateBundle() {
       for (const [fileName, render] of files) {
-        this.emitFile({ type: 'asset', fileName, source: render() })
+        // Standalone previews must identify UTF-8 even if a static host omits the charset.
+        const preview = fileName.endsWith('.txt') && fileName !== indexPath
+        const content = render()
+        this.emitFile({ type: 'asset', fileName, source: preview ? '\uFEFF' + content : content })
       }
     },
   }
