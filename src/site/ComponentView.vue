@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { t } from './locale'
+import { locale, t } from './locale'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, ChevronRight } from 'lucide-vue-next'
 import { useRoute } from 'vue-router'
 import { catalog, categoryLabel } from './catalog'
-import { componentDocs, componentExamples } from './component-docs'
+import { getComponentDocs } from './component-docs'
+import { componentExamples } from './component-examples'
 import CodeBlock from './CodeBlock.vue'
 import ExamplePanel from './ExamplePanel.vue'
 import InstallCommand from './InstallCommand.vue'
@@ -13,6 +14,7 @@ import { packageName } from './install'
 const route = useRoute()
 const index = computed(() => catalog.findIndex(item => item.slug === route.params.slug))
 const entry = computed(() => catalog[index.value])
+const componentDocs = computed(() => getComponentDocs(t))
 const docs = computed(() => entry.value && componentDocs.value[entry.value.slug])
 const primary = computed(() => entry.value && componentExamples[entry.value.slug])
 const example = computed(() => entry.value && componentExamples[entry.value.slug + '-variants'])
@@ -69,7 +71,7 @@ onBeforeUnmount(() => {
 <template>
   <article v-if="entry && docs && primary" id="component-top" ref="article" class="docs-article">
     <header class="docs-heading">
-      <div class="breadcrumb"><RouterLink to="/components">{{ t('组件', 'Components') }}</RouterLink><ChevronRight :size="14" aria-hidden="true" /><span>{{ categoryLabel(entry.category) }}</span></div>
+      <div class="breadcrumb"><RouterLink to="/components">{{ t('组件', 'Components') }}</RouterLink><ChevronRight :size="14" aria-hidden="true" /><span>{{ categoryLabel(entry.category, locale === 'en') }}</span></div>
       <div class="page-head">
         <h1>{{ t(entry.name, entry.englishName) }}</h1>
         <code class="component-name">{{ entry.component }}</code>

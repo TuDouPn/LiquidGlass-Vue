@@ -1,7 +1,4 @@
-import { computed, defineAsyncComponent, type Component } from 'vue'
 import type { ComponentSlug } from './catalog'
-import { packageName } from './install'
-import { locale, t } from './locale'
 
 type ApiRow = readonly [name: string, type: string, description: string]
 interface ComponentDoc {
@@ -11,7 +8,7 @@ interface ComponentDoc {
   api: readonly ApiRow[]
 }
 
-export const componentDocs = computed(() => ({
+export const getComponentDocs = (t: (chinese: string, english: string) => string) => ({
   button: {
     use: t('适合单次操作，例如播放、保存和工具栏动作。透明玻璃会折射后方的图像与纹理，着色版本从按钮的背景色取色。', 'Use it for one-off actions such as playing, saving, or triggering a toolbar action. Clear glass refracts images and textures behind it, while tinted glass takes its color from the button background.'),
     example: t('按钮属性并排对比', 'Button props side by side'),
@@ -272,24 +269,4 @@ export const componentDocs = computed(() => ({
       ['work / change / tune', 'Promise<unknown> / () => unknown / Partial<typeof SWEEP>', t('等待工作、实际状态变更及动效参数。', 'Preparation work, the state change, and motion options.')],
     ],
   },
-} satisfies Record<ComponentSlug, ComponentDoc>))
-
-const previews = import.meta.glob<Component>('./examples/*.vue', { import: 'default' })
-const sources = import.meta.glob<string>('./examples/*.vue', { query: '?raw', import: 'default', eager: true })
-
-// Inline the chosen labels so copied examples only need the published package.
-const localizedText = /\bt\(\s*('(?:\\.|[^'\\])*')\s*,\s*('(?:\\.|[^'\\])*')\s*\)/g
-
-export const componentExamples = Object.fromEntries(Object.entries(previews).map(([path, load]) => [
-  path.slice('./examples/'.length, -'.vue'.length),
-  {
-    view: defineAsyncComponent(load),
-    get code() {
-      return sources[path]
-        .replace("import { t } from '../locale'\n", '')
-        .replace(localizedText, (_match, chinese: string, english: string) => locale.value === 'en' ? english : chinese)
-        .replace("from '../../components'", `from '${packageName}'\nimport '${packageName}/style.css'`)
-        .trim()
-    },
-  },
-]))
+} satisfies Record<ComponentSlug, ComponentDoc>)

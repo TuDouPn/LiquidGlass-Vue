@@ -1,5 +1,3 @@
-import { t } from './locale'
-
 export type Category = '操作' | '展示' | '表单' | '反馈'
 
 interface Entry {
@@ -42,6 +40,6 @@ export const categories = ['全部', '操作', '展示', '表单', '反馈'] as 
 
 const categoryNames = { 全部: 'All', 操作: 'Actions', 展示: 'Display', 表单: 'Forms', 反馈: 'Feedback' } as const
 
-export function categoryLabel(category: (typeof categories)[number]) {
-  return t(category, categoryNames[category])
+export function categoryLabel(category: (typeof categories)[number], english: boolean) {
+  return english ? categoryNames[category] : category
 }

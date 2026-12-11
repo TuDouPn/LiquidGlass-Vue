@@ -38,6 +38,7 @@ onMounted(revealCurrentPage)
           <h2>{{ t('开始使用', 'Getting started') }}</h2>
           <RouterLink to="/guide/introduction"><span>{{ t('简介', 'Introduction') }}</span><small v-if="locale === 'zh-CN'" lang="en">Introduction</small></RouterLink>
           <RouterLink to="/guide"><span>{{ t('安装与引入', 'Installation') }}</span><small v-if="locale === 'zh-CN'" lang="en">Installation</small></RouterLink>
+          <RouterLink to="/guide/ai"><span>{{ t('AI 接入', 'For AI') }}</span><small v-if="locale === 'zh-CN'" lang="en">For AI</small></RouterLink>
         </div>
         <div class="sidebar-group sidebar-components">
           <h2><RouterLink to="/components">{{ t('全部组件（', 'All components (') }}{{ catalog.length }}{{ t('）', ')') }}</RouterLink></h2>

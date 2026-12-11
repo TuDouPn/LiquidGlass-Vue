@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { t } from './locale'
+import { locale, t } from './locale'
 import { computed, ref } from 'vue'
 import { Box } from 'lucide-vue-next'
 import { GlassSearch, GlassTabs } from '../components'
 import { catalog, categories, categoryLabel } from './catalog'
 import ShowcaseCard from './ShowcaseCard.vue'
 
-const categoryOptions = computed(() => categories.map(item => ({ value: item, label: categoryLabel(item) })))
+const categoryOptions = computed(() => categories.map(item => ({ value: item, label: categoryLabel(item, locale.value === 'en') })))
 const category = ref<string | null>('全部')
 const query = ref('')
 const visible = computed(() => {

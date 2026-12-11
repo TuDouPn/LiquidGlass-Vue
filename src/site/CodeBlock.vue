@@ -6,7 +6,7 @@ import type { CodeLanguage, HighlightedToken } from './syntax-highlight'
 
 const props = withDefaults(defineProps<{
   code: string
-  language?: CodeLanguage
+  language?: CodeLanguage | 'text'
   label?: string
   iconOnly?: boolean
 }>(), { language: 'vue' })
@@ -17,6 +17,7 @@ let timer: ReturnType<typeof setTimeout> | undefined
 
 watch([() => props.code, () => props.language], async ([code, language], _, onCleanup) => {
   tokens.value = undefined
+  if (language === 'text') return
   let current = true
   onCleanup(() => { current = false })
   try {
@@ -47,7 +48,7 @@ onUnmounted(() => clearTimeout(timer))
 <template>
   <div class="code-block">
     <div class="code-head">
-      <slot name="heading"><span>{{ label ?? (language === 'shellscript' ? t('终端', 'Terminal') : labels[language]) }}</span></slot>
+      <slot name="heading"><span>{{ label ?? (language === 'text' ? t('纯文本', 'Plain text') : language === 'shellscript' ? t('终端', 'Terminal') : labels[language]) }}</span></slot>
       <button type="button" :aria-label="t('复制代码', 'Copy code')" :title="iconOnly ? t('复制代码', 'Copy code') : undefined" @click="copy">
         <Check v-if="status === 'copied'" :size="15" aria-hidden="true" /><Copy v-else :size="15" aria-hidden="true" />
         <span role="status" :class="{ 'sr-only': iconOnly && status !== 'failed' }">{{ status === 'copied' ? t('已复制', 'Copied') : status === 'failed' ? t('请手动复制', 'Copy manually') : t('复制代码', 'Copy code') }}</span>

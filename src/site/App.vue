@@ -66,7 +66,7 @@ function changeLocale(value: string | null) {
 const results = computed(() => {
   const term = query.value.trim().toLocaleLowerCase()
   if (!term) return catalog.slice(0, 6)
-  return catalog.filter(entry => [entry.name, entry.englishName, entry.component, entry.slug, entry.category, categoryLabel(entry.category)].some(text => text.toLocaleLowerCase().includes(term)))
+  return catalog.filter(entry => [entry.name, entry.englishName, entry.component, entry.slug, entry.category, categoryLabel(entry.category, locale.value === 'en')].some(text => text.toLocaleLowerCase().includes(term)))
 })
 
 function openSearch() {
