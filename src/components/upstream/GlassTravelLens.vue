@@ -68,7 +68,7 @@ function paintOptions(
     // Not a language tag: the default locale's rules apply.
   }
   const walk = (el: Element) => {
-    if (el instanceof HTMLCanvasElement || el.hasAttribute('data-glass-highlight')) return
+    if (el instanceof HTMLCanvasElement || el.hasAttribute('data-glass-highlight') || el.hasAttribute('data-glass-lens-skip')) return
     const st = getComputedStyle(el)
     if (st.display === 'none' || st.visibility === 'hidden') return
     const r = el.getBoundingClientRect()
@@ -384,7 +384,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
             height: tall,
             paint: (around, reach) => {
               drawAround(around, document.body, { left: box.left - padX, top: box.top - padTop, width: root.offsetWidth + 2 * padX, height: root.offsetHeight + padTop + padBottom }, reach, {
-                skip: (el) => el === canvas || el.hasAttribute('data-glass-skip'),
+                skip: (el) => el === canvas || el.hasAttribute('data-glass-skip') || el.hasAttribute('data-glass-lens-skip'),
                 onStale: () => {
                   view.dirty = true
                   engine.wake()

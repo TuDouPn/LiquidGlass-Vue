@@ -131,7 +131,7 @@ onUnmounted(() => {
           <a :href="href" :aria-current="activeNav === item.section ? (isExactActive ? 'page' : 'location') : undefined"
             @click="navigate">
             <span v-if="activeNav === item.section" class="site-nav-highlight" data-glass-highlight aria-hidden="true" />
-            <span class="site-nav-label">{{ t(item.label, item.labelEn) }}</span>
+            <span class="site-nav-label" data-glass-lens-skip>{{ t(item.label, item.labelEn) }}</span>
           </a>
         </RouterLink>
       </nav>

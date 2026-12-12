@@ -50,10 +50,10 @@ code, kbd, pre { font-family: var(--mono); }
 .wordmark { justify-self: start; display: inline-flex; align-items: center; font-size: clamp(17px, 3vw, 21px); font-weight: 740; letter-spacing: -.025em; white-space: nowrap; }
 .site-nav { position: relative; isolation: isolate; display: flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); box-shadow: 0 1px 2px rgb(0 0 0 / .04); }
 .site-nav a { position: relative; display: flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 16px; border-radius: 999px; color: var(--quiet); font-size: 14px; font-weight: 560; white-space: nowrap; }
-.site-nav a:is(:hover, :focus-visible), .site-nav:not([data-glass-traveling]) a[aria-current] { color: var(--ink); }
+.site-nav a:is(:hover, :focus-visible), .site-nav a[aria-current] { color: var(--ink); }
 .site-nav-highlight { position: absolute; inset: 0; border: 1px solid var(--line); border-radius: inherit; background: var(--surface); pointer-events: none; }
 .site-nav[data-glass-moving] .site-nav-highlight { opacity: 0; }
-.site-nav-label { position: relative; z-index: 20; }
+.site-nav-label { position: relative; z-index: 31; }
 .header-actions { display: flex; justify-content: end; align-items: center; gap: 3px; }
 .header-button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--quiet); cursor: pointer; }
 .header-button:hover { color: var(--ink); background: var(--surface); }
