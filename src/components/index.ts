@@ -8,11 +8,18 @@ export { default as GlassButtonGroup } from './GlassButtonGroup.vue'
 export { default as GlassCard } from './GlassCard.vue'
 export { default as GlassCarousel } from './GlassCarousel.vue'
 export { default as GlassCheckbox } from './GlassCheckbox.vue'
+export { default as GlassCounter, type GlassCounterProps } from './GlassCounter.vue'
 export { default as GlassDateReel } from './GlassDateReel.vue'
 export { default as GlassDialog } from './GlassDialog.vue'
 export { default as GlassDropdownMenu } from './GlassDropdownMenu.vue'
 export { default as GlassInput } from './GlassInput.vue'
-export { default as GlassMenu } from './GlassMenu.vue'
+export {
+  GlassMenu, GlassMenuTrigger, GlassMenuContent, GlassMenuItem, GlassMenuCheckboxItem, GlassMenuRadioGroup,
+  GlassMenuRadioItem, GlassMenuGroup, GlassMenuLabel, GlassMenuShortcut, GlassMenuSeparator,
+  GlassMenuSub, GlassMenuSubTrigger, GlassMenuSubContent, GlassButtonGroupItem,
+  type GlassMenuProps, type GlassMenuTriggerProps, type GlassMenuContentProps, type GlassMenuItemProps,
+  type GlassMenuCheckboxItemProps, type GlassMenuRadioItemProps, type GlassMenuSubTriggerProps, type GlassMenuSubContentProps,
+} from './menu-parts'
 export { default as GlassPopover } from './GlassPopover.vue'
 export { default as GlassSearch } from './GlassSearch.vue'
 export { default as GlassSelect } from './GlassSelect.vue'

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Liquid Glass UI, MIT. Original shared glass, geometry and reveal from glass-button-group.tsx.
 import { Toolbar, ToolbarButton, ToolbarSeparator } from '@ui-sdk/vue/toolbar'
-import { computed, onUnmounted, ref, useAttrs, type CSSProperties } from 'vue'
+import { computed, onUnmounted, provide, ref, shallowRef, useAttrs, type CSSProperties } from 'vue'
 import GlassLayer from './upstream/GlassLayer.vue'
 import GlassPopupAnchor from './upstream/GlassPopupAnchor.vue'
 import type { GlassPopup } from './upstream/popup'
@@ -9,6 +9,7 @@ import GlassReveal from './upstream/GlassReveal.vue'
 import GlassSwap from './upstream/GlassSwap'
 import { followGlass, type GlassMaterial } from './upstream/layer'
 import type { GlassTempo } from './upstream/engine'
+import { groupPopupKey } from './upstream/menu-context'
 
 type GlassButtonGroupSize = 'sm' | 'md' | 'lg'
 // The body: its padding, and its corners when stacked (an item's half height plus the padding,
@@ -60,6 +61,8 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits<{ select: [value: string] }>()
 const attrs = useAttrs()
 const vertical = computed(() => props.orientation === 'vertical')
+const menuPopup = shallowRef<GlassPopup>()
+const groupPopup = computed(() => props.popup ?? menuPopup.value)
 const opened = ref('')
 let closing: ReturnType<typeof setTimeout> | undefined
 onUnmounted(() => clearTimeout(closing))
@@ -72,6 +75,13 @@ const containerClasses = () => {
 }
 const reveal = 'duration-[320ms] ease-[cubic-bezier(0.4,0,0.6,1)] motion-reduce:transition-none'
 const itemLook = computed(() => `inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full ${items[props.size]} outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40 [&_svg]:shrink-0`)
+provide(groupPopupKey, {
+  itemClass: itemLook,
+  register(popup) {
+    menuPopup.value = popup
+    return () => { if (menuPopup.value === popup) menuPopup.value = undefined }
+  },
+})
 
 function turn(event: Event, value: string, next: boolean, after = 0) {
   const element = event.currentTarget as Element
@@ -90,8 +100,8 @@ function itemStyle(value: string): CSSProperties {
 
 <template>
   <Toolbar :orientation="orientation" :disabled="disabled" :loop="loop" data-glass-host="" :data-glass-tempo="tempo"
-    :aria-label="label" :class="containerClasses()" :data-glass-fill="popup && material === 'tinted' ? '' : undefined">
-    <GlassPopupAnchor v-if="popup" :popup="popup" />
+    :aria-label="label" :class="containerClasses()" :data-glass-fill="groupPopup && material === 'tinted' ? '' : undefined">
+    <GlassPopupAnchor v-if="groupPopup" :popup="groupPopup" />
     <GlassLayer v-else :material="material" :tint="tint" :optics="vertical ? STACKED : undefined" />
     <slot>
       <template v-for="option in options" :key="option.value">

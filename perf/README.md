@@ -1,0 +1,31 @@
+# perf
+
+Rendering and performance checks for the Vue site. Nothing here is imported by the site or the
+library build. It needs Chrome (`CHROME=` to point elsewhere) or Edge, and Node 22 or later.
+There are no extra packages: Chrome is driven over the DevTools protocol.
+
+The pages and the finger motion on each one live in `kit/pages.mjs`. Routes are this site's hash
+routes, and each component motion stays inside the main preview. The browser is a phone profile
+(393 × 780, touch, the processor slowed six times). Slowing the processor does not slow the GPU,
+so the numbers are counts and comparisons, not a phone's milliseconds.
+
+```bash
+npm run build
+node perf/lib/serve.mjs dist 5221
+npm run perf:measure -- --url http://127.0.0.1:5221 --runs 1 --dpr 2 --out perf/out/measure
+npm run perf:budget -- --from perf/out/measure/base --write
+npm run perf:budget -- --url http://127.0.0.1:5221 --dpr 2 --runs 3
+npm run perf:frames -- --url http://127.0.0.1:5221 --dir perf/out/frames --pages button,card --dpr 2
+npm run perf:pixels -- perf/out/frames-a perf/out/frames-b
+npm run perf:ab -- --a http://127.0.0.1:5221 --b http://127.0.0.1:5222 --pages button,card --dpr 2 --rounds 4
+```
+
+`npm run perf` builds the site, measures every page once, records the budget from that run, records
+four pages twice for a pixel comparison, and writes the summary the site shows at `/#/perf`.
+
+The Search scenario focuses the input, types `cal` one key at a time, and verifies that the
+list is open and contains Calendar. Samples without that check cannot set the Search budget.
+The Tests page shows the measurement setup, screen update intervals, and recording
+differences for this project.
+
+This does not replace functional checks such as menu keyboard behavior.

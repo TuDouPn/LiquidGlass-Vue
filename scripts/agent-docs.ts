@@ -72,7 +72,19 @@ function componentMarkdown(entry: Entry, language: (typeof languages)[number], d
   const primary = new URL(`${entry.slug}.vue`, exampleDirectory)
   const variant = new URL(`${entry.slug}-variants.vue`, exampleDirectory)
   const examples = [{ source: primary, title: language.example }]
+  if (entry.slug === 'menu') examples.push({
+    source: new URL('menu-sides.vue', exampleDirectory),
+    title: language.translate('从四个方向展开', 'Open on any side'),
+  })
   if ('example' in doc && existsSync(variant)) examples.push({ source: variant, title: doc.example })
+  if (entry.slug === 'slider') examples.push({
+    source: new URL('slider-counter.vue', exampleDirectory),
+    title: language.translate('独立数字滚轮', 'Standalone number reel'),
+  })
+  if (entry.slug === 'menu') examples.push({
+    source: new URL('menu-toolbar.vue', exampleDirectory),
+    title: language.translate('从按钮组展开', 'Open from a button group'),
+  })
 
   for (const { source, title } of examples) {
     const code = formatExample(readFileSync(source, 'utf8'), language.english)

@@ -96,7 +96,7 @@ const count = ref(0)
 
 组件源码在 [`src/components/`](src/components/)，玻璃渲染和动效代码在 [`src/components/upstream/`](src/components/upstream/)，文档站和示例在 [`src/site/`](src/site/)。文档站产物输出到 `dist/`，组件库产物输出到 `dist-lib/`。
 
-需要测试源码中的改动时，在仓库根目录运行 `npm run build:lib` 和 `npm pack`，再用 `npm install ./thegw-liquidglass-vue-0.2.0.tgz` 安装到 Vue 项目。文件名以 `npm pack` 的实际输出为准。[发版手册](https://github.com/TuDouPn/LiquidGlass-Vue/blob/main/RELEASE.md)
+需要测试源码中的改动时，在仓库根目录运行 `npm run build:lib` 和 `npm pack`，再用 `npm install ./thegw-liquidglass-vue-0.3.0.tgz` 安装到 Vue 项目。文件名以 `npm pack` 的实际输出为准。[发版手册](https://github.com/TuDouPn/LiquidGlass-Vue/blob/main/RELEASE.md)
 
 ## 参与贡献
 

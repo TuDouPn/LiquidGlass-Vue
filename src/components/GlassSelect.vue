@@ -11,7 +11,10 @@ const props = defineProps<{
   name?: string; disabled?: boolean; required?: boolean; tempo?: GlassTempo; compact?: boolean;
 }>()
 const model = defineModel<string | null>({ required: true })
-const popup = useGlassPopup(() => ({ matchWidth: !props.compact, tempo: props.tempo }))
+const popup = useGlassPopup(() => ({
+  matchWidth: !props.compact,
+  get tempo() { return props.tempo },
+}))
 </script>
 
 <template>

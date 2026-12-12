@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { locale, t } from './locale'
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, ChevronRight, FileText, Github } from 'lucide-vue-next'
 import { useRoute } from 'vue-router'
 import { catalog, categoryLabel, componentMarkdownPath } from './catalog'
@@ -11,6 +11,7 @@ import ExamplePanel from './ExamplePanel.vue'
 import InstallCommand from './InstallCommand.vue'
 import { packageName } from './install'
 import { repositoryUrl } from './repository'
+import { GlassSwitch } from '../components'
 
 const route = useRoute()
 const base = import.meta.env.BASE_URL
@@ -24,7 +25,29 @@ const sourceUrl = computed(() => {
   return `${repositoryUrl}/blob/main/src/components/${file}`
 })
 const primary = computed(() => entry.value && componentExamples[entry.value.slug])
-const example = computed(() => entry.value && componentExamples[entry.value.slug + '-variants'])
+const previewQuick = reactive({ menu: false, select: false })
+const tempoPreview = computed(() => {
+  const slug = entry.value?.slug
+  return slug === 'menu' || slug === 'select' ? slug : undefined
+})
+const examples = computed(() => {
+  if (!entry.value) return []
+  const slug = entry.value.slug
+  const variant = {
+    slug: slug + '-variants',
+    title: docs.value && 'example' in docs.value ? docs.value.example : undefined,
+  }
+  if (slug === 'menu') return [
+    { slug: 'menu-sides', title: t('从四个方向展开', 'Open on any side') },
+    variant,
+    { slug: 'menu-toolbar', title: t('从按钮组展开', 'Open from a button group') },
+  ]
+  if (slug === 'slider') return [
+    variant,
+    { slug: 'slider-counter', title: t('独立数字滚轮', 'Standalone number reel') },
+  ]
+  return componentExamples[variant.slug] ? [variant] : []
+})
 const previous = computed(() => catalog[index.value - 1])
 const next = computed(() => catalog[index.value + 1])
 const allSections = computed(() => [
@@ -34,7 +57,7 @@ const allSections = computed(() => [
   { id: 'api', label: t('API 参考', 'API reference') },
   { id: 'accessibility', label: t('可达性', 'Accessibility') },
 ] as const)
-const sections = computed(() => example.value ? allSections.value : allSections.value.filter(section => section.id !== 'examples'))
+const sections = computed(() => examples.value.length ? allSections.value : allSections.value.filter(section => section.id !== 'examples'))
 const activeSection = ref<(typeof allSections.value)[number]['id']>('installation')
 const article = ref<HTMLElement>()
 let frame = 0
@@ -43,6 +66,7 @@ let resizeObserver: ResizeObserver | undefined
 const importCode = computed(() => {
   const names = entry.value?.slug === 'sweep' ? 'sweepPage, sweepFrom'
     : entry.value?.slug === 'toast' ? 'GlassToaster, toast'
+    : entry.value?.slug === 'menu' ? 'GlassMenu, GlassMenuTrigger, GlassMenuContent, GlassMenuItem'
     : entry.value?.component
   return `import { ${names} } from '${packageName}'\nimport '${packageName}/style.css'`
 })
@@ -111,7 +135,12 @@ onBeforeUnmount(() => {
     </nav>
     <div class="docs-body">
       <section class="docs-primary" :aria-label="t('主要预览', 'Main preview')">
-        <ExamplePanel :key="entry.slug" v-bind="primary" :slug="entry.slug" :filename="entry.slug + '.vue'" :label="t('主要预览', 'Main preview')" />
+        <ExamplePanel :key="entry.slug" v-bind="primary" :slug="entry.slug" :filename="entry.slug + '.vue'"
+          :label="t('主要预览', 'Main preview')" :view-props="tempoPreview ? { quick: previewQuick[tempoPreview] } : undefined">
+          <template v-if="tempoPreview" #controls>
+            <GlassSwitch v-model="previewQuick[tempoPreview]" size="sm" :label="t('快速开合', 'Quick')" class="example-quick-switch" />
+          </template>
+        </ExamplePanel>
       </section>
       <section id="installation" class="docs-section">
         <h2>{{ t('安装', 'Installation') }}</h2>
@@ -123,12 +152,14 @@ onBeforeUnmount(() => {
         <p>{{ docs.use }}</p>
         <CodeBlock :code="importCode" language="typescript" />
       </section>
-      <section v-if="example" id="examples" class="docs-section">
+      <section v-if="examples.length" id="examples" class="docs-section">
         <h2>{{ t('例子', 'Examples') }}</h2>
-        <h3 v-if="'example' in docs" class="docs-example-title">{{ docs.example }}</h3>
-        <ExamplePanel :key="entry.slug" v-bind="example" :slug="entry.slug" :filename="entry.slug + '-variants.vue'" :label="t('例子预览', 'Example preview')" />
+        <div v-for="demo in examples" :key="demo.slug" class="docs-example">
+          <h3 v-if="demo.title" class="docs-example-title">{{ demo.title }}</h3>
+          <ExamplePanel v-bind="componentExamples[demo.slug]" :slug="entry.slug" :filename="demo.slug + '.vue'" :label="demo.title ?? t('例子预览', 'Example preview')" />
+        </div>
         <p v-if="entry.slug === 'button'">{{ t('每行对比一个属性。按住一枚开启拉动的按钮，再移向同一行的相邻按钮，可以观察玻璃形变。', 'Each row compares one property. Hold a draggable button and move it toward its neighbor to see the glass deform.') }}</p>
-        <a class="docs-source" :href="'https://liquidglass.onemorethink.dev/docs/' + entry.slug">
+        <a v-if="entry.slug !== 'menu'" class="docs-source" :href="'https://liquidglass.onemorethink.dev/docs/' + entry.slug">
           {{ t('查看原版示例', 'View original example') }} <ArrowUpRight :size="14" aria-hidden="true" />
         </a>
       </section>

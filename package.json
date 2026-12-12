@@ -1,6 +1,6 @@
 {
   "name": "@thegw/liquidglass-vue",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "为 Vue 3 打造的液态玻璃组件库",
   "type": "module",
   "license": "MIT",
@@ -29,7 +29,17 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "npm run check && vite build && npm run build:lib",
+    "build": "npm run check && vite build && node scripts/verify-static-build.mjs && npm run build:lib",
+    "perf": "node perf/publish.mjs",
+    "perf:measure": "node perf/kit/measure.mjs",
+    "perf:frames": "node perf/kit/frames.mjs",
+    "perf:pixels": "node perf/kit/pixels.mjs",
+    "perf:ab": "node perf/kit/ab.mjs",
+    "perf:budget": "node perf/kit/budget.mjs",
+    "perf:report": "node perf/kit/report.mjs",
+    "perf:noise": "node perf/kit/noise.mjs",
+    "perf:env": "node perf/kit/env.mjs",
+    "perf:gpu": "node perf/kit/gpu.mjs",
     "check": "vue-tsc --noEmit",
     "build:lib": "vite build --config vite.lib.config.ts && vue-tsc -p tsconfig.lib.json",
     "preview": "vite preview"

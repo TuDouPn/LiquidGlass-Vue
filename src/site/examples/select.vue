@@ -2,6 +2,7 @@
 import { t } from '../locale'
 import { GlassSelect } from '../../components'
 import { ref } from 'vue'
+defineProps<{ quick?: boolean }>()
 const delivery = ref<string | null>(null)
 const options = [
   { value: 'standard', label: t('标准配送', 'Standard delivery') },
@@ -12,6 +13,7 @@ const options = [
 
 <template>
   <div class="w-full max-w-xs">
-    <GlassSelect v-model="delivery" :label="t('配送方式', 'Delivery method')" :placeholder="t('选择配送速度', 'Choose delivery speed')" name="delivery" :options="options" />
+    <GlassSelect v-model="delivery" :label="t('配送方式', 'Delivery method')" :placeholder="t('选择配送速度', 'Choose delivery speed')"
+      name="delivery" :options="options" :tempo="quick ? 'quick' : 'default'" />
   </div>
 </template>

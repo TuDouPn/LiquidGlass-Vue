@@ -6,5 +6,5 @@ const brightness = ref(40)
 </script>
 
 <template>
-  <div class="w-full max-w-xs"><GlassSlider v-model="brightness" :label="t('亮度', 'Brightness')" /></div>
+  <div class="w-full max-w-xs"><GlassSlider v-model="brightness" :label="t('亮度', 'Brightness')" roll-value /></div>
 </template>

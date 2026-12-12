@@ -1,18 +1,46 @@
 <script setup lang="ts">
-import { t } from '../locale'
-import { GlassMenu, type GlassMenuEntry } from '../../components'
 import { ref } from 'vue'
-const choice = ref('')
-const items: GlassMenuEntry[] = [
-  { value: t('打开', 'Open'), label: t('打开', 'Open') },
-  { value: t('重命名', 'Rename'), label: t('重命名', 'Rename') },
-  { value: t('删除', 'Delete'), label: t('删除', 'Delete'), destructive: true },
-]
+import { Download, Ellipsis, FolderInput, Heart, Share2, Trash2 } from 'lucide-vue-next'
+import {
+  GlassMenu, GlassMenuContent, GlassMenuItem, GlassMenuSeparator,
+  GlassMenuSub, GlassMenuSubContent, GlassMenuSubTrigger, GlassMenuTrigger,
+} from '../../components'
+import { t } from '../locale'
+
+defineProps<{ quick?: boolean }>()
+const action = ref('')
 </script>
 
 <template>
-  <div class="grid justify-items-center gap-3">
-    <GlassMenu :label="t('文件菜单', 'File menu')" :items="items" @select="choice = $event" />
-    <p v-if="choice" role="status">{{ t('已选择', 'Selected') }} {{ choice }}</p>
+  <div class="grid min-h-64 place-content-center justify-items-center gap-5">
+    <GlassMenu :tempo="quick ? 'quick' : 'default'">
+      <GlassMenuTrigger :aria-label="t('更多操作', 'More actions')" class="w-12 px-0">
+        <Ellipsis aria-hidden="true" />
+      </GlassMenuTrigger>
+      <GlassMenuContent align="center">
+        <GlassMenuItem @select="action = t('已保存到资料库', 'Saved to library')">
+          <Heart aria-hidden="true" /> {{ t('保存到资料库', 'Save to library') }}
+        </GlassMenuItem>
+        <GlassMenuItem @select="action = t('已选择分享', 'Share selected')">
+          <Share2 aria-hidden="true" /> {{ t('分享', 'Share') }}
+        </GlassMenuItem>
+        <GlassMenuItem @select="action = t('已选择下载', 'Download selected')">
+          <Download aria-hidden="true" /> {{ t('下载', 'Download') }}
+        </GlassMenuItem>
+        <GlassMenuSub>
+          <GlassMenuSubTrigger><FolderInput aria-hidden="true" /> {{ t('移动到', 'Move to') }}</GlassMenuSubTrigger>
+          <GlassMenuSubContent>
+            <GlassMenuItem @select="action = t('已移到收藏夹', 'Moved to favourites')">{{ t('收藏夹', 'Favourites') }}</GlassMenuItem>
+            <GlassMenuItem @select="action = t('已移到归档', 'Moved to archive')">{{ t('归档', 'Archive') }}</GlassMenuItem>
+            <GlassMenuItem @select="action = t('已选择新建文件夹', 'New folder selected')">{{ t('新建文件夹…', 'New folder…') }}</GlassMenuItem>
+          </GlassMenuSubContent>
+        </GlassMenuSub>
+        <GlassMenuSeparator />
+        <GlassMenuItem destructive @select="action = t('已选择删除', 'Delete selected')">
+          <Trash2 aria-hidden="true" /> {{ t('删除', 'Delete') }}
+        </GlassMenuItem>
+      </GlassMenuContent>
+    </GlassMenu>
+    <p class="min-h-5 text-sm" role="status">{{ action }}</p>
   </div>
 </template>

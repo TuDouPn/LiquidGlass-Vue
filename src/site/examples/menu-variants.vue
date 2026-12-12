@@ -1,25 +1,38 @@
 <script setup lang="ts">
-import { t } from '../locale'
-import { GlassMenu, type GlassMenuEntry } from '../../components'
 import { ref } from 'vue'
+import { SlidersHorizontal } from 'lucide-vue-next'
+import {
+  GlassMenu, GlassMenuCheckboxItem, GlassMenuContent, GlassMenuGroup, GlassMenuItem,
+  GlassMenuLabel, GlassMenuRadioGroup, GlassMenuRadioItem, GlassMenuSeparator,
+  GlassMenuShortcut, GlassMenuTrigger,
+} from '../../components'
+import { t } from '../locale'
 
-const choice = ref('')
-const items: GlassMenuEntry[] = [
-  { value: t('重命名', 'Rename'), label: t('重命名', 'Rename') },
-  { value: t('移动到', 'Move to'), label: t('移动到', 'Move to'), items: [
-    { value: t('归档', 'Archive'), label: t('归档', 'Archive') },
-    { value: t('收藏', 'Favorite'), label: t('收藏', 'Favorite') },
-  ] },
-  { value: t('删除', 'Delete'), label: t('删除', 'Delete'), disabled: true },
-]
+const sidebar = ref(true)
+const preview = ref(false)
+const sort = ref('name')
 </script>
 
 <template>
-  <div class="grid justify-items-center gap-3">
-    <div class="flex flex-wrap justify-center gap-3">
-      <GlassMenu :label="t('文件菜单', 'File menu')" :items="items" @select="choice = $event" />
-      <GlassMenu :label="t('向上展开', 'Open upward')" :items="items" side="top" @select="choice = $event" />
-    </div>
-    <p v-if="choice" role="status">{{ t('已选择', 'Selected') }} {{ choice }}</p>
-  </div>
+  <GlassMenu>
+    <GlassMenuTrigger><SlidersHorizontal aria-hidden="true" /> {{ t('视图', 'View') }}</GlassMenuTrigger>
+    <GlassMenuContent align="center" class="min-w-56">
+      <GlassMenuGroup>
+        <GlassMenuLabel>{{ t('显示', 'Show') }}</GlassMenuLabel>
+        <GlassMenuCheckboxItem v-model:checked="sidebar" value="sidebar">{{ t('侧栏', 'Sidebar') }}</GlassMenuCheckboxItem>
+        <GlassMenuCheckboxItem v-model:checked="preview" value="preview">{{ t('预览', 'Preview') }}</GlassMenuCheckboxItem>
+      </GlassMenuGroup>
+      <GlassMenuSeparator />
+      <GlassMenuGroup>
+        <GlassMenuLabel>{{ t('排序方式', 'Sort by') }}</GlassMenuLabel>
+        <GlassMenuRadioGroup v-model:value="sort">
+          <GlassMenuRadioItem value="name">{{ t('名称', 'Name') }}</GlassMenuRadioItem>
+          <GlassMenuRadioItem value="date">{{ t('修改日期', 'Date modified') }}</GlassMenuRadioItem>
+          <GlassMenuRadioItem value="size">{{ t('大小', 'Size') }}</GlassMenuRadioItem>
+        </GlassMenuRadioGroup>
+      </GlassMenuGroup>
+      <GlassMenuSeparator />
+      <GlassMenuItem shortcut="Mod+R">{{ t('刷新', 'Refresh') }} <GlassMenuShortcut /></GlassMenuItem>
+    </GlassMenuContent>
+  </GlassMenu>
 </template>

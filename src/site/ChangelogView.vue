@@ -5,6 +5,50 @@ import { locale, t } from './locale'
 
 const updates = [
   {
+    date: '2026-12-12',
+    title: ['v0.3.0 菜单开合动效与组合 API', 'v0.3.0 Menu animation and composition API'],
+    description: [
+      'GlassMenu 的触发器玻璃朝菜单方向展开，略过目标后回弹，关闭时缩回触发器。新增可组合的触发器、菜单内容和菜单项，支持复选、单选、分组、子菜单、快捷键提示和按钮组触发。原有 label 和 items 写法继续可用。文档预览可用 GlassSwitch 切换常规和快速节奏。',
+      'The trigger glass travels toward the menu, overshoots and settles, then shrinks back into the trigger on close. The composable API supports checkboxes, radios, groups, submenus, shortcut hints, and triggers inside button groups. The label and items API remains available. A GlassSwitch in the docs preview lets you switch between the two tempos.',
+    ],
+    link: { path: '/components/menu', label: ['查看菜单示例', 'View the menu examples'] },
+  },
+  {
+    date: '2026-12-12',
+    title: ['数字滚轮与可选的滑杆读数动画', 'Number reel and optional slider readout animation'],
+    description: [
+      '新增 GlassCounter。只有变化的数位会滚动，连续更新时会从当前位置继续。GlassSlider 可通过 roll-value 打开滚轮，默认直接显示读数。Slider 和 Tabs 主示例均展示数字滚动，启用减少动态效果时直接显示新值。',
+      'GlassCounter rolls only the digits that change and continues from their current position on rapid updates. GlassSlider keeps its plain readout by default and enables the reel with roll-value. The main Slider and Tabs examples both demonstrate it. Reduced motion shows the new value immediately.',
+    ],
+    link: { path: '/components/slider', label: ['查看数字滚轮', 'Try the number reel'] },
+  },
+  {
+    date: '2026-12-12',
+    title: ['减少玻璃快照的样式读取', 'Fewer style reads for glass snapshots'],
+    description: [
+      'DOM 快照只在绘制需要时读取圆角，并复用布局和背景样式。主玻璃引擎、聚拢和扫幕关闭了未使用的 WebGL 深度与模板缓冲。',
+      'DOM snapshots read corner radii only when drawing needs them and reuse layout and background style values. The main glass engine, gather effect, and sweep skip unused WebGL depth and stencil buffers.',
+    ],
+  },
+  {
+    date: '2026-12-12',
+    title: ['按钮组新增展开标签示例', 'Expandable label example for button groups'],
+    description: [
+      'GlassButtonGroup 的主示例加入绿色返回按钮。按钮平时只显示箭头，悬浮或键盘聚焦时展开标签，展示选项的 reveal 用法。',
+      'A green Back button in the main GlassButtonGroup example demonstrates the reveal option. It starts as an arrow and expands to show its label on hover or keyboard focus.',
+    ],
+    link: { path: '/components/button-group', label: ['查看按钮组示例', 'View the button group example'] },
+  },
+  {
+    date: '2026-12-12',
+    title: ['官网测试页与顶部导航', 'Website test results and navigation'],
+    description: [
+      '新增测试页，公开本项目的测试环境、结果和适用范围。顶部导航用玻璃高亮标记当前栏目，窄屏可以从菜单打开各页面。',
+      'The new Tests page covers this project’s test setup, results, and what they apply to. The header highlights the active section with a glass indicator and folds into a menu on narrow screens.',
+    ],
+    link: { path: '/perf', label: ['查看测试结果', 'View test results'] },
+  },
+  {
     date: '2026-12-11',
     title: ['v0.2.0 新增玻璃轮播', 'v0.2.0 Glass carousel'],
     description: [
@@ -41,6 +85,13 @@ const updates = [
   },
 ] as const
 
+const updatesByDate = new Map<string, Array<(typeof updates)[number]>>()
+for (const update of updates) {
+  const day = updatesByDate.get(update.date)
+  if (day) day.push(update)
+  else updatesByDate.set(update.date, [update])
+}
+
 const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
   dateStyle: 'medium',
   timeZone: 'UTC',
@@ -55,16 +106,18 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
     </header>
 
     <ol class="timeline">
-      <li v-for="update in updates" :key="update.date + update.title[0]" class="timeline-entry">
-        <time :datetime="update.date">{{ dateFormat.format(new Date(update.date)) }}</time>
+      <li v-for="[date, day] in updatesByDate" :key="date" class="timeline-entry">
+        <time :datetime="date">{{ dateFormat.format(new Date(date)) }}</time>
         <span class="timeline-line" aria-hidden="true"></span>
         <div class="timeline-detail">
-          <h2>{{ t(update.title[0], update.title[1]) }}</h2>
-          <p>{{ t(update.description[0], update.description[1]) }}</p>
-          <RouterLink v-if="'link' in update" class="text-link" :to="update.link.path">
-            {{ t(update.link.label[0], update.link.label[1]) }}
-            <ArrowRight :size="16" aria-hidden="true" />
-          </RouterLink>
+          <section v-for="update in day" :key="update.title[0]" class="timeline-item">
+            <h2>{{ t(update.title[0], update.title[1]) }}</h2>
+            <p>{{ t(update.description[0], update.description[1]) }}</p>
+            <RouterLink v-if="'link' in update" class="text-link" :to="update.link.path">
+              {{ t(update.link.label[0], update.link.label[1]) }}
+              <ArrowRight :size="16" aria-hidden="true" />
+            </RouterLink>
+          </section>
         </div>
       </li>
     </ol>
@@ -124,6 +177,7 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
 
 .timeline-detail { padding-bottom: 32px; }
 .timeline-entry:last-child .timeline-detail { padding-bottom: 0; }
+.timeline-item + .timeline-item { margin-top: 24px; }
 .timeline-detail h2 { font-size: 23px; line-height: 1.3; }
 .timeline-detail p { margin-top: 8px; color: var(--quiet); font-size: 15px; line-height: 1.7; }
 .timeline-detail a { min-height: 44px; }

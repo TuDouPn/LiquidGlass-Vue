@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Box, ChevronDown, Languages, Menu, Moon, Search, Sun, X } from 'lucide-vue-next'
 import { useRoute, useRouter } from 'vue-router'
-import { GlassSelect, GlassToaster, sweepFrom, sweepPage } from '../components'
+import { GlassLens, GlassSelect, GlassToaster, sweepFrom, sweepPage } from '../components'
 import { catalog, categoryLabel } from './catalog'
 import GitHubLink from './GitHubLink.vue'
 import { locale, t } from './locale'
@@ -10,6 +10,13 @@ import SiteFooter from './SiteFooter.vue'
 
 const router = useRouter()
 const route = useRoute()
+const navItems = [
+  { section: 'home', to: '/', label: '首页', labelEn: 'Home' },
+  { section: 'components', to: '/components', label: '组件', labelEn: 'Components' },
+  { section: 'guide', to: '/guide', label: '快速开始', labelEn: 'Quick start' },
+  { section: 'perf', to: '/perf', label: '测试', labelEn: 'Tests' },
+]
+const activeNav = computed(() => navItems.find(item => item.section === (route.path === '/' ? 'home' : route.meta.section))?.section ?? null)
 const searchDialog = ref<HTMLDialogElement>()
 const searchInput = ref<HTMLInputElement>()
 const mobileOpen = ref(false)
@@ -119,11 +126,14 @@ onUnmounted(() => {
     <div class="page-wrap header-inner">
       <RouterLink class="wordmark" to="/" :aria-label="t('LiquidGlass-Vue 首页', 'LiquidGlass-Vue home')">LiquidGlass-Vue</RouterLink>
       <nav class="site-nav" :aria-label="t('主导航', 'Main navigation')" :data-open="mobileOpen">
-        <RouterLink to="/" active-class="" exact-active-class="nav-active">{{ t('首页', 'Home') }}</RouterLink>
-        <RouterLink to="/components" :class="{ 'nav-active': route.meta.section === 'components' }"
-          :aria-current="route.meta.section === 'components' ? 'location' : undefined">{{ t('组件', 'Components') }}</RouterLink>
-        <RouterLink to="/guide" :class="{ 'nav-active': route.meta.section === 'guide' }"
-          :aria-current="route.meta.section === 'guide' ? 'location' : undefined">{{ t('快速开始', 'Quick start') }}</RouterLink>
+        <GlassLens :value="activeNav" orientation="horizontal" :disabled="mobileOpen" />
+        <RouterLink v-for="item in navItems" :key="item.section" :to="item.to" custom v-slot="{ href, navigate, isExactActive }">
+          <a :href="href" :aria-current="activeNav === item.section ? (isExactActive ? 'page' : 'location') : undefined"
+            @click="navigate">
+            <span v-if="activeNav === item.section" class="site-nav-highlight" data-glass-highlight aria-hidden="true" />
+            <span class="site-nav-label">{{ t(item.label, item.labelEn) }}</span>
+          </a>
+        </RouterLink>
       </nav>
       <div class="header-actions">
         <div class="header-language" :title="t('切换语言', 'Change language')">

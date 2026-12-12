@@ -3,7 +3,7 @@ import { locale, t } from './locale'
 import { nextTick, ref, useId, type Component } from 'vue'
 import CodeBlock from './CodeBlock.vue'
 
-defineProps<{ view: Component; code: string; filename: string; slug: string; label: string }>()
+defineProps<{ view: Component; viewProps?: Record<string, unknown>; code: string; filename: string; slug: string; label: string }>()
 
 const id = useId()
 const tabs = ['preview', 'code'] as const
@@ -31,12 +31,15 @@ async function tabKeys(event: KeyboardEvent) {
           :aria-selected="activeTab === tab" :tabindex="activeTab === tab ? 0 : -1"
           :aria-controls="id + '-panel-' + tab" @click="activeTab = tab">{{ tab === 'preview' ? t('预览', 'Preview') : t('代码', 'Code') }}</button>
       </div>
-      <code class="example-filename">{{ filename }}</code>
+      <div class="example-toolbar-end">
+        <code class="example-filename">{{ filename }}</code>
+        <slot name="controls" />
+      </div>
     </div>
     <div v-show="activeTab === 'preview'" :id="id + '-panel-preview'" class="demo-stage detail-stage"
       :data-stage="slug" role="tabpanel" :aria-labelledby="id + '-tab-preview'">
       <div class="demo-backdrop" aria-hidden="true"></div>
-      <div class="demo-content"><component :is="view" :key="locale" /></div>
+      <div class="demo-content"><component :is="view" :key="locale" v-bind="viewProps" /></div>
     </div>
     <div v-show="activeTab === 'code'" :id="id + '-panel-code'" class="example-code"
       role="tabpanel" :aria-labelledby="id + '-tab-code'">

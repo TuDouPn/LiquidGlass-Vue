@@ -3,6 +3,7 @@
 import { Field, FieldLabel } from '@ui-sdk/vue/field'
 import { Slider, SliderThumb, SliderTrack } from '@ui-sdk/vue/slider'
 import { computed, ref, watch } from 'vue'
+import GlassCounter from './GlassCounter.vue'
 import { drawTrack, scaleOptics } from './upstream/controls/glass/draw'
 import { PRESS, pressedLens, sliderOptics, stepSpring, saturate, type Spring } from './upstream/controls/glass/physics'
 import { useGlassCanvas } from './upstream/controls/glass/useGlassCanvas'
@@ -16,11 +17,13 @@ const PRESS_LEAD = 22
 const MIN_LENS = REST.h / LENS.h
 const MARGIN = { x: 80, top: 80, bottom: 220 }
 const trackHeights = { sm: 8, md: 12, lg: 18, xl: 26 }
+const valueFormat = { useGrouping: false }
 
 
 const props = withDefaults(defineProps<{
   label?: string; min?: number; max?: number; step?: number; name?: string; disabled?: boolean;
   theme?: 'light' | 'dark'; color?: string; size?: 'sm' | 'md' | 'lg' | 'xl'; showValue?: boolean;
+  rollValue?: boolean
   restFrost?: number; lensScale?: number; refraction?: number; dispersion?: number; rimIntensity?: number;
   magnification?: number; motionStretch?: number; motionSmoothing?: number; pressSpeed?: number; pressBounce?: number;
 }>(), { label: '音量', min: 0, max: 100, step: 1, size: 'md', showValue: true, restFrost: 1, lensScale: 1,
@@ -28,6 +31,10 @@ const props = withDefaults(defineProps<{
   pressSpeed: PRESS.omega, pressBounce: 1 - PRESS.zeta,
 })
 const current = defineModel<number>({ required: true })
+const displayValue = computed(() => {
+  const rounded = Math.round(current.value)
+  return rounded === 0 ? 0 : rounded
+})
 const width = ref(0)
 const layout = computed(() => {
   const { size, min, max, lensScale, refraction, dispersion, rimIntensity, magnification } = props
@@ -169,7 +176,9 @@ watch(canvasRef, (canvas, _, cleanup) => {
   <Field :data-theme="theme" class="flex w-full max-w-md flex-col gap-2">
     <div v-if="label || showValue" class="flex items-center justify-between px-1 text-[13px] font-medium">
       <FieldLabel class="text-neutral-900 dark:text-white">{{ label }}</FieldLabel>
-      <span v-if="showValue" class="text-neutral-500 tabular-nums">{{ Math.round(current) }}</span>
+      <GlassCounter v-if="showValue && rollValue" :value="displayValue" follow
+        :format="valueFormat" class="text-neutral-500" />
+      <span v-else-if="showValue" class="text-neutral-500 tabular-nums">{{ displayValue }}</span>
     </div>
     <Slider :value="current" :min="min" :max="max" :step="step" :large-step="(max - min) / 10" :name="name" :disabled="disabled"
       class="flex items-center gap-4 text-neutral-500" @value-change="current = Number($event)">

@@ -1,0 +1,150 @@
+{
+  "note": "Limits per page and dpr, set from a known-good build by perf/kit/budget.mjs --write. Checked by pnpm perf:budget.",
+  "profile": "phone 393x780, CPU slowed 6x",
+  "pages": {
+    "accordion@2x": {
+      "pictures": 83,
+      "uploads": 113,
+      "contexts": 1,
+      "lateFrames": 26
+    },
+    "action-button@2x": {
+      "pictures": 90,
+      "uploads": 93,
+      "contexts": 1,
+      "lateFrames": 45
+    },
+    "badge@2x": {
+      "pictures": 30,
+      "uploads": 1096,
+      "contexts": 1,
+      "lateFrames": 3
+    },
+    "button-group@2x": {
+      "pictures": 14,
+      "uploads": 16,
+      "contexts": 1,
+      "lateFrames": 7
+    },
+    "button@2x": {
+      "pictures": 39,
+      "uploads": 41,
+      "contexts": 1,
+      "lateFrames": 8
+    },
+    "card@2x": {
+      "pictures": 605,
+      "uploads": 608,
+      "contexts": 1,
+      "lateFrames": 81
+    },
+    "carousel@2x": {
+      "pictures": 151,
+      "uploads": 154,
+      "contexts": 1,
+      "lateFrames": 58
+    },
+    "checkbox@2x": {
+      "pictures": 13,
+      "uploads": 880,
+      "contexts": 2,
+      "lateFrames": 5
+    },
+    "components@2x": {
+      "pictures": 36,
+      "uploads": 51,
+      "contexts": 2,
+      "lateFrames": 5
+    },
+    "date-reel@2x": {
+      "pictures": 13,
+      "uploads": 15,
+      "contexts": 1,
+      "lateFrames": 8
+    },
+    "dialog@2x": {
+      "pictures": 54,
+      "uploads": 56,
+      "contexts": 1,
+      "lateFrames": 15
+    },
+    "dropdown-menu@2x": {
+      "pictures": 45,
+      "uploads": 48,
+      "contexts": 1,
+      "lateFrames": 45
+    },
+    "home@2x": {
+      "pictures": 210,
+      "uploads": 309,
+      "contexts": 3,
+      "lateFrames": 26
+    },
+    "input@2x": {
+      "pictures": 49,
+      "uploads": 51,
+      "contexts": 1,
+      "lateFrames": 13
+    },
+    "menu@2x": {
+      "pictures": 28,
+      "uploads": 35,
+      "contexts": 2,
+      "lateFrames": 26
+    },
+    "popover@2x": {
+      "pictures": 34,
+      "uploads": 36,
+      "contexts": 1,
+      "lateFrames": 28
+    },
+    "search@2x": {
+      "pictures": 50,
+      "uploads": 53,
+      "contexts": 1,
+      "lateFrames": 37
+    },
+    "select@2x": {
+      "pictures": 25,
+      "uploads": 33,
+      "contexts": 2,
+      "lateFrames": 37
+    },
+    "slide-to-confirm@2x": {
+      "pictures": 298,
+      "uploads": 299,
+      "contexts": 1,
+      "lateFrames": 62
+    },
+    "slider@2x": {
+      "pictures": 13,
+      "uploads": 630,
+      "contexts": 2,
+      "lateFrames": 28
+    },
+    "sweep@2x": {
+      "pictures": 94,
+      "uploads": 104,
+      "contexts": 3,
+      "lateFrames": 70
+    },
+    "switch@2x": {
+      "pictures": 13,
+      "uploads": 1170,
+      "contexts": 2,
+      "lateFrames": 5
+    },
+    "tabs@2x": {
+      "pictures": 930,
+      "uploads": 475,
+      "contexts": 1,
+      "lateFrames": 6
+    },
+    "toast@2x": {
+      "pictures": 65,
+      "uploads": 83,
+      "contexts": 2,
+      "lateFrames": 23
+    }
+  }
+}

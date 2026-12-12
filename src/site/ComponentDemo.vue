@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { t } from './locale'
 import { defineAsyncComponent, nextTick, ref } from 'vue'
-import { ArrowUpRight, AudioLines, BookOpen, Box, Cloud, Sparkles } from 'lucide-vue-next'
+import { ArrowUpRight, AudioLines, BookOpen, Box, Cloud, Ellipsis, Sparkles } from 'lucide-vue-next'
 import {
   GlassAccordion, GlassActionButton, GlassButton, GlassButtonGroup, GlassCard,
   GlassCheckbox, GlassDateReel, GlassDialog, GlassDropdownMenu, GlassInput, GlassMenu,
+  GlassMenuContent, GlassMenuItem, GlassMenuSeparator, GlassMenuTrigger,
   GlassPopover, GlassSearch, GlassSelect, GlassSlider, GlassSlideToConfirm, GlassSwitch,
   GlassTabs, sweepFrom, sweepPage, toast,
 } from '../components'
@@ -111,7 +112,15 @@ function sweep(event: MouseEvent) {
       <div class="demo-popover"><strong>{{ t('透明玻璃', 'Clear glass') }}</strong><p>{{ t('微微磨砂，保留背景的层次。', 'A light frost keeps background details visible.') }}</p></div>
     </GlassPopover>
     <div v-else-if="slug === 'menu'" class="demo-stack">
-      <GlassMenu :items="[...options(t('打开', 'Open'), t('重命名', 'Rename')), { value: t('打开方式', 'Open with'), label: t('打开方式', 'Open with'), items: options(t('预览', 'Preview'), t('文本编辑器', 'Text editor')) }, { value: t('删除', 'Delete'), label: t('删除', 'Delete'), disabled: true }]" :label="t('文件', 'Files')" @select="picked = $event" />
+      <GlassMenu>
+        <GlassMenuTrigger :aria-label="t('更多操作', 'More actions')" class="w-12 px-0"><Ellipsis aria-hidden="true" /></GlassMenuTrigger>
+        <GlassMenuContent align="center">
+          <GlassMenuItem @select="picked = t('保存到资料库', 'Save to library')">{{ t('保存到资料库', 'Save to library') }}</GlassMenuItem>
+          <GlassMenuItem @select="picked = t('分享', 'Share')">{{ t('分享', 'Share') }}</GlassMenuItem>
+          <GlassMenuSeparator />
+          <GlassMenuItem destructive @select="picked = t('删除', 'Delete')">{{ t('删除', 'Delete') }}</GlassMenuItem>
+        </GlassMenuContent>
+      </GlassMenu>
       <span v-if="picked" class="demo-state" aria-live="polite">{{ t('已选择', 'Selected') }} {{ picked }}</span>
     </div>
     <GlassSearch v-else-if="slug === 'search'" v-model="query" :layers="searchLayers" :empty="t('没有找到匹配项', 'No matches found')" :label="t('搜索组件', 'Search components')" :placeholder="t('试试输入「玻璃」', 'Try “glass”')" />

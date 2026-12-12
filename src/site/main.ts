@@ -8,6 +8,7 @@ import GuideView from './GuideView.vue'
 import IntroductionView from './IntroductionView.vue'
 import AgentGuideView from './AgentGuideView.vue'
 import ChangelogView from './ChangelogView.vue'
+import PerfView from './PerfView.vue'
 import DocsLayout from './DocsLayout.vue'
 import { catalog } from './catalog'
 import { locale, t } from './locale'
@@ -19,6 +20,7 @@ const router = createRouter({
   routes: [
     { path: '/', component: HomeView },
     { path: '/components', component: ComponentsView, meta: { title: '组件', titleEn: 'Components', section: 'components' } },
+    { path: '/perf', component: PerfView, meta: { title: '测试', titleEn: 'Tests', section: 'perf' } },
     {
       path: '/guide',
       component: DocsLayout,
