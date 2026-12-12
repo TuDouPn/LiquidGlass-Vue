@@ -1,0 +1,23 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../../src/components/GlassCard.vue";
+@source "../../src/components/GlassButton.vue";
+@source "../../src/components/GlassSlider.vue";
+@source "../../src/components/GlassSwitch.vue";
+@source "../../src/components/upstream/GlassSwap.ts";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  .glass-native {
+    font: inherit;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+    border: 0 solid;
+    background: transparent;
+  }
+  *, ::before, ::after { box-sizing: border-box; }
+}
+.lg-fill { width: 100%; height: 100%; }
+.lg-track { max-width: none; }
