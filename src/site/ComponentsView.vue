@@ -6,6 +6,8 @@ import { GlassSearch, GlassTabs } from '../components'
 import { catalog, categories, categoryLabel } from './catalog'
 import ShowcaseCard from './ShowcaseCard.vue'
 
+// The first row is part of the incoming page picture. Mount the demos below it on approach.
+const enteringWithSweep = document.documentElement.hasAttribute('data-sweep')
 const categoryOptions = computed(() => categories.map(item => ({ value: item, label: categoryLabel(item, locale.value === 'en') })))
 const category = ref<string | null>('全部')
 const query = ref('')
@@ -41,7 +43,8 @@ const searchLayers = computed(() => [{ value: 'components', label: t('组件', '
       </div>
       <ShowcaseCard v-if="featured" :entry="featured" featured />
       <div v-if="tiles.length" class="showcase-grid">
-        <ShowcaseCard v-for="entry in tiles" :key="entry.slug" :entry="entry" />
+        <ShowcaseCard v-for="(entry, index) in tiles" :key="entry.slug" :entry="entry"
+          :defer-demo="enteringWithSweep && index >= 3" />
       </div>
       <div v-if="!visible.length" class="catalog-empty" role="status">
         <p>{{ t('没有找到匹配的组件。', 'No matching components.') }}</p>

@@ -66,7 +66,6 @@ function sweep(event: MouseEvent) {
 </script>
 
 <template>
-  <div class="demo-backdrop" aria-hidden="true"></div>
   <div class="demo-content">
     <template v-if="slug === 'button'">
       <GlassButton @click="saved = !saved">

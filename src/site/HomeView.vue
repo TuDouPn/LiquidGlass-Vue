@@ -12,6 +12,8 @@ import HomeInstall from './HomeInstall.vue'
 const router = useRouter()
 const entrance = ref<HTMLElement>()
 const sweepOrigin = 'center'
+// The component catalog is already loaded, so the landing turn only needs a brief lean.
+const exploreSweep = { gather: 320, snap: 300 }
 let stopPull: (() => void) | undefined
 const features = computed(() => [
   { value: 'UI SDK', title: t('键盘与焦点管理', 'Keyboard and focus'), description: t('Vue 版 UI SDK 为控件提供键盘操作、焦点管理和 ARIA 语义。', 'The Vue UI SDK handles keyboard interaction, focus, and ARIA semantics.') },
@@ -38,7 +40,7 @@ function explore() {
     document.getElementById('main')?.focus({ preventScroll: true })
   }
 
-  if (slider && sweepPage({ ...sweepFrom(slider, sweepOrigin), work: Promise.resolve(), change })) return
+  if (slider && sweepPage({ ...sweepFrom(slider, sweepOrigin), tune: exploreSweep, work: Promise.resolve(), change })) return
   return change()
 }
 </script>
