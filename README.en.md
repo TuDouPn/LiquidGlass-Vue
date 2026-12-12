@@ -96,7 +96,7 @@ Browse the [interactive example source](src/site/examples/) or the [full list of
 
 Component source lives in [`src/components/`](src/components/). Rendering and motion code lives in [`src/components/upstream/`](src/components/upstream/), and the documentation site and examples are in [`src/site/`](src/site/). The site builds to `dist/` and the library builds to `dist-lib/`.
 
-To test changes from source, run `npm run build:lib` and `npm pack` in this repository, then install the tarball in your Vue project with `npm install ./thegw-liquidglass-vue-0.3.0.tgz`. Use the actual filename printed by `npm pack`. [Release runbook (Chinese)](RELEASE.md)
+To test changes from source, run `npm run build:lib` and `npm pack` in this repository, then install the tarball in your Vue project with `npm install ./thegw-liquidglass-vue-0.4.0.tgz`. Use the actual filename printed by `npm pack`. [Release runbook (Chinese)](RELEASE.md)
 
 ## Contributing
 
