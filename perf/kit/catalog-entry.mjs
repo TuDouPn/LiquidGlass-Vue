@@ -64,7 +64,7 @@ export const FIRST_SCROLL_WINDOW = 1500
 
 export const catalogEntry = {
   slug: 'home-to-catalog',
-  path: '/#/',
+  path: '/',
   settle: 5200,
   after: FIRST_SCROLL_WINDOW,
   steps: [
@@ -75,7 +75,7 @@ export const catalogEntry = {
   verify: () => {
     const { times, fromScroll } = window.__catalogEntry
     const scroll = Math.round(window.scrollY - fromScroll)
-    const catalog = location.hash === '#/components' && !!document.querySelector('.component-catalog #catalog-title')
+    const catalog = location.pathname === '/components' && !!document.querySelector('.component-catalog #catalog-title')
     const order = ['start', 'update-start', 'updated', 'ready', 'fling', 'first-scroll']
     // Reaching the end of the slider can start the transition before the finger lifts.
     const timed = times.release <= times.fling && order.every((name, i) => Number.isFinite(times[name]) && (!i || times[name] >= times[order[i - 1]]))

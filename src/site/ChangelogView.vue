@@ -6,6 +6,15 @@ import { locale, t } from './locale'
 const updates = [
   {
     date: '2026-12-12',
+    title: ['官网启用直接访问的页面路径', 'Direct links to site pages'],
+    description: [
+      '指南、组件详情和测试页使用普通路径，可以直接打开、刷新和分享。旧版带 # 的链接仍会跳到对应页面。',
+      'Guides, component pages, and tests use direct URLs that can be opened, refreshed, and shared. Older links with a hash still open the corresponding page.',
+    ],
+    link: { path: '/guide', label: ['打开指南', 'Open the guide'] },
+  },
+  {
+    date: '2026-12-12',
     title: ['新增滑动操作列表', 'Swipeable action list'],
     description: [
       '新增 GlassSwipeList。每行可显示标题和正文，向左滑动或点按更多按钮可展开操作。同一时间只展开一行，行距和操作按钮圆角可调。官网示例可以切换动态背景，查看拖动和悬停时的玻璃效果。',
@@ -24,10 +33,10 @@ const updates = [
   },
   {
     date: '2026-12-12',
-    title: ['首页滑动进入目录时分批加载预览', 'Catalog previews load in stages after the home swipe'],
+    title: ['首页滑入目录时提前绘制首屏玻璃', 'The home swipe starts rendering glass in the first viewport'],
     description: [
-      '首页滑动进入组件目录时，先显示页面布局。转场结束后逐个加载视口附近的交互预览，正在滚动时暂缓加载。性能测试加入了转场后立刻下滑的场景。',
-      'Swiping from the homepage into the catalog shows the page layout first. After the transition, interactive previews near the viewport load one at a time and wait while you scroll. The performance suite now measures a swipe followed immediately by a scroll.',
+      '从首页滑入目录时，首屏直接挂载真实组件并启动实时折射。下方卡片提前准备预览，滚动停下来再逐个启用交互。转场期间开始滚动会提前结束扫幕，省去一次页面取样。性能测试覆盖了转场后立刻下滑的场景。',
+      'Swiping into the catalog mounts the real demos in the first viewport and starts rendering refraction. Cards farther down prepare previews before they enter view, then become interactive one at a time as scrolling settles. Starting to scroll during the transition ends the sweep and saves a page capture. The performance suite covers swiping in and immediately scrolling.',
     ],
     link: { path: '/components', label: ['浏览组件目录', 'Browse the component catalog'] },
   },

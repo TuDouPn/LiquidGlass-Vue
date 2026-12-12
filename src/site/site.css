@@ -271,18 +271,9 @@ code, kbd, pre { font-family: var(--mono); }
   padding: 16px clamp(12px, 2.5vw, 30px);
   border-radius: 20px;
 }
-.catalog-carousel-preview {
-  display: grid;
-  align-items: end;
-  width: min(72%, 425px);
-  height: var(--carousel-slide-height);
-  margin-bottom: 58px;
-  padding: clamp(16px, 3vw, 28px);
-  border-radius: 22px;
-  color: #fff;
-  background: linear-gradient(0deg, rgb(0 0 0 / 58%), transparent 48%), radial-gradient(ellipse at 76% 9%, #cda8ff, transparent 62%), #231348;
-}
-.catalog-carousel-preview strong { font-size: clamp(21px, 4vw, 38px); line-height: 1.1; font-weight: 650; }
+.showcase-card > .demo-stage > :is(.catalog-demo-preview, .demo-content) { grid-area: 1 / 1; }
+/* Keep the still visible until the asynchronous example has rendered its content. */
+.showcase-card > .demo-stage:has(> .demo-content:not(:empty)) > .catalog-demo-preview { display: none; }
 .demo-content { width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; font-size: 14px; }
 .demo-stack { display: grid; justify-items: center; gap: 8px; }
 .demo-full { width: 100%; }

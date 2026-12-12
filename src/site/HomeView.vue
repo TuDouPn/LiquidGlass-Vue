@@ -3,16 +3,17 @@ import { t } from './locale'
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { ArrowRight } from 'lucide-vue-next'
 import { useRouter } from 'vue-router'
-import { GlassSlideToConfirm, sweepFrom, sweepPage } from '../components'
-import { pullPage } from '../components/upstream/glass-sweep'
+import { GlassSlideToConfirm, sweepFrom } from '../components'
+import { pullPage, sweepPageForNavigation } from '../components/upstream/glass-sweep'
 import { catalog } from './catalog'
+import { catalogDemos } from './catalog-demos'
 import HeroGlass from './HeroGlass.vue'
 import HomeInstall from './HomeInstall.vue'
 
 const router = useRouter()
 const entrance = ref<HTMLElement>()
 const sweepOrigin = 'center'
-// The component catalog is already loaded, so the landing turn only needs a brief lean.
+// The catalog route is already loaded. Its split demos preload during the lean.
 const exploreSweep = { gather: 320, snap: 300 }
 let stopPull: (() => void) | undefined
 const features = computed(() => [
@@ -31,6 +32,10 @@ onMounted(() => {
 })
 onUnmounted(() => stopPull?.())
 
+function preloadCatalogDemos() {
+  return Promise.allSettled(Object.values(catalogDemos).map(demo => demo.preload()))
+}
+
 function explore() {
   const slider = sliderElement()
   const change = async () => {
@@ -40,7 +45,7 @@ function explore() {
     document.getElementById('main')?.focus({ preventScroll: true })
   }
 
-  if (slider && sweepPage({ ...sweepFrom(slider, sweepOrigin), tune: exploreSweep, work: Promise.resolve(), change })) return
+  if (slider && sweepPageForNavigation({ ...sweepFrom(slider, sweepOrigin), tune: exploreSweep, work: preloadCatalogDemos(), change })) return
   return change()
 }
 </script>
@@ -51,7 +56,7 @@ function explore() {
     <div class="page-wrap hero-inner">
       <h1 id="hero-title">{{ t('让界面流动起来。', 'Make your interface flow.') }}</h1>
       <p>{{ t('Vue 3 液态玻璃组件，实时折射背景。', 'Liquid glass components for Vue 3 with real-time refraction.') }}</p>
-      <div ref="entrance" class="hero-entrance">
+      <div ref="entrance" class="hero-entrance" @pointerdown.once.passive="preloadCatalogDemos" @focusin.once="preloadCatalogDemos">
         <div data-sweep-keep>
           <GlassSlideToConfirm
             :label="t('滑动探索', 'Slide to explore')"

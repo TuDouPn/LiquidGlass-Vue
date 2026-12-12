@@ -2828,7 +2828,10 @@ function createEngine(): GlassEngine | null {
         if (a.since && now - a.since >= a.over) settle(a)
         const over = Math.max(0, f.live ? Math.min(MIRROR.fade, AROUND_EVERY) : MIRROR.fade)
         const same = a.pic.tex !== null && a.w === aw && a.h === ah && a.reach === reach
-        const glanced = over > 0 ? glanceOf(around.canvas) : null
+        // Show the actual rim during a page reveal. Reading pixels back to compare
+        // two reflection textures for a crossfade can wait until navigation settles.
+        const compareReflections = document.documentElement.getAttribute('data-sweep') !== 'navigation'
+        const glanced = over > 0 && compareReflections ? glanceOf(around.canvas) : null
         if (same && glanced && a.glance && unlike(glanced, a.glance) && mixerOf()) {
           begun = true
           a.since = now

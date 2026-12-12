@@ -1,5 +1,5 @@
 // Build the site, measure it the way the upstream kit does, and write the summary the
-// site shows at /#/perf.
+// site shows at /perf.
 //
 //   node perf/publish.mjs
 //

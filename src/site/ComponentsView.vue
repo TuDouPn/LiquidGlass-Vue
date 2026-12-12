@@ -9,6 +9,7 @@ import ShowcaseCard from './ShowcaseCard.vue'
 const enteringWithSweep = document.documentElement.hasAttribute('data-sweep')
 const catalogElement = ref<HTMLElement>()
 const toolsReady = ref(!enteringWithSweep)
+const showAllPreviews = ref(false)
 const mountedDemos = reactive(new Set<string>())
 const categoryOptions = computed(() => categories.map(item => ({ value: item, label: categoryLabel(item, locale.value === 'en') })))
 const category = ref<string | null>('全部')
@@ -30,11 +31,12 @@ const searchItems = computed(() => visible.value.map(entry => ({
 })))
 const searchLayers = computed(() => [{ value: 'components', label: t('组件', 'Components'), items: searchItems.value }])
 
-// The incoming picture needs the layout, but the live glass can wait until the wave leaves.
-// After that, mount nearby previews one at a time and yield while the page is scrolling.
+// Mount the visible demos in the sweep's destination. Show stills farther down.
+// Mount interactive demos one at a time after scrolling settles.
 const nearby = new Set<HTMLElement>()
 let revealing = enteringWithSweep
 let stages: IntersectionObserver | undefined
+let deferredPreviews: IntersectionObserver | undefined
 let sweep: MutationObserver | undefined
 let frame = 0
 let scrolling = 0
@@ -65,6 +67,23 @@ function pauseMounts() {
   }, 120)
 }
 
+function observeDeferredPreviews() {
+  if (revealing || showAllPreviews.value) return
+  if (typeof IntersectionObserver === 'undefined') {
+    showAllPreviews.value = true
+    return
+  }
+  deferredPreviews ??= new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting && entry.target.isConnected)) return
+    showAllPreviews.value = true
+    deferredPreviews?.disconnect()
+  }, { rootMargin: '640px 0px' })
+  deferredPreviews.disconnect()
+  for (const stage of catalogElement.value?.querySelectorAll('[data-deferred-preview]') ?? []) {
+    deferredPreviews.observe(stage)
+  }
+}
+
 function observeStages() {
   stages?.disconnect()
   nearby.clear()
@@ -73,13 +92,29 @@ function observeStages() {
     if (stages) stages.observe(stage)
     else nearby.add(stage)
   }
+  observeDeferredPreviews()
   scheduleMount()
+}
+
+function mountFirstScreen() {
+  const viewport = window.innerHeight
+  const scrollBeforeNavigation = window.scrollY
+  for (const stage of catalogElement.value?.querySelectorAll<HTMLElement>('.showcase-card > [data-stage]') ?? []) {
+    const slug = stage.dataset.stage
+    if (!slug) continue
+    const bounds = stage.getBoundingClientRect()
+    // The router scrolls this route to the top as the page changes.
+    if (bounds.bottom + scrollBeforeNavigation > 0 && bounds.top + scrollBeforeNavigation < viewport) {
+      mountedDemos.add(slug)
+    }
+  }
 }
 
 function afterSweep() {
   if (document.documentElement.hasAttribute('data-sweep')) return
   revealing = false
   sweep?.disconnect()
+  observeDeferredPreviews()
   // Give a swipe that follows immediately after the transition the first frame.
   pauseMounts()
 }
@@ -87,6 +122,7 @@ function afterSweep() {
 if (enteringWithSweep) {
   watch(visible, observeStages, { flush: 'post' })
   onMounted(() => {
+    mountFirstScreen()
     if (typeof IntersectionObserver !== 'undefined') {
       stages = new IntersectionObserver(entries => {
         for (const { isIntersecting, target } of entries) {
@@ -106,6 +142,7 @@ if (enteringWithSweep) {
   })
   onUnmounted(() => {
     stages?.disconnect()
+    deferredPreviews?.disconnect()
     sweep?.disconnect()
     window.removeEventListener('scroll', pauseMounts)
     window.removeEventListener('touchstart', pauseMounts)
@@ -135,7 +172,8 @@ if (enteringWithSweep) {
       </div>
       <ShowcaseCard v-if="featured" :entry="featured" featured :show-demo="!enteringWithSweep || mountedDemos.has(featured.slug)" />
       <div v-if="tiles.length" class="showcase-grid">
-        <ShowcaseCard v-for="entry in tiles" :key="entry.slug" :entry="entry" :show-demo="!enteringWithSweep || mountedDemos.has(entry.slug)" />
+        <ShowcaseCard v-for="entry in tiles" :key="entry.slug" :entry="entry" :show-all-previews="showAllPreviews"
+          :show-demo="!enteringWithSweep || mountedDemos.has(entry.slug)" />
       </div>
       <div v-if="!visible.length" class="catalog-empty" role="status">
         <p>{{ t('没有找到匹配的组件。', 'No matching components.') }}</p>

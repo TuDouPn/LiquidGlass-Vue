@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { t } from './locale'
-import { defineAsyncComponent, nextTick, ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import { ArrowUpRight, AudioLines, BookOpen, Box, Ellipsis, Sparkles } from 'lucide-vue-next'
 import {
   GlassAccordion, GlassActionButton, GlassButton, GlassButtonGroup,
@@ -10,10 +10,11 @@ import {
   GlassTabs, sweepFrom, sweepPage, toast,
 } from '../components'
 import BadgeExample from './examples/badge.vue'
+import { catalogDemos } from './catalog-demos'
 
-const CarouselExample = defineAsyncComponent(() => import('./examples/carousel.vue'))
-const CardExample = defineAsyncComponent(() => import('./examples/card.vue'))
-const SwipeListPreview = defineAsyncComponent(() => import('./SwipeListPreview.vue'))
+const CarouselExample = catalogDemos.carousel.component
+const CardExample = catalogDemos.card.component
+const SwipeListPreview = catalogDemos.swipeList.component
 
 defineProps<{ slug: string }>()
 

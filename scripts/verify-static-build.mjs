@@ -1,8 +1,7 @@
 // Fail the site build when the Vite output cannot be opened as a single-page app.
 //
-// This site is not prerendered per route (the router is a hash router), so the check is the
-// emitted index and the local assets it points at. A missing script would still make `vite build`
-// look successful while the published page stays blank.
+// The server serves this index at each site route. The base URL keeps relative assets
+// resolvable there, including when visitors open or reload a nested route.
 import { existsSync, readFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -16,6 +15,10 @@ if (!existsSync(indexPath)) {
 const html = readFileSync(indexPath, 'utf8')
 if (!html.includes('id="app"')) {
   console.error('[verify-static-build] dist/index.html has no #app root.')
+  process.exit(1)
+}
+if (!html.includes('<base href="/"')) {
+  console.error('[verify-static-build] Built HTML must resolve relative assets from the site root.')
   process.exit(1)
 }
 const refs = [...html.matchAll(/\b(?:src|href)="(\.\/[^"]+)"/g)].map((match) => match[1])

@@ -4,8 +4,8 @@ Rendering and performance checks for the Vue site. Nothing here is imported by t
 library build. It needs Chrome (`CHROME=` to point elsewhere) or Edge, and Node 22 or later.
 There are no extra packages: Chrome is driven over the DevTools protocol.
 
-The pages and the finger motion on each one live in `kit/pages.mjs`. Routes are this site's hash
-routes, and each component motion stays inside the main preview. The browser is a phone profile
+The pages and the finger motion on each one live in `kit/pages.mjs`. Each component motion stays
+inside the main preview. The browser is a phone profile
 (393 × 780, touch, the processor slowed six times). Slowing the processor does not slow the GPU,
 so the numbers are counts and comparisons, not a phone's milliseconds.
 
@@ -21,7 +21,7 @@ npm run perf:ab -- --a http://127.0.0.1:5221 --b http://127.0.0.1:5222 --pages b
 ```
 
 `npm run perf` builds the site, measures every page once, records the budget from that run, records
-four pages twice for a pixel comparison, and writes the summary the site shows at `/#/perf`.
+four pages twice for a pixel comparison, and writes the summary the site shows at `/perf`.
 
 The Search scenario focuses the input, types `cal` one key at a time, and verifies that the
 list is open and contains Calendar. Samples without that check cannot set the Search budget.

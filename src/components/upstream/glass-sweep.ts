@@ -623,12 +623,13 @@ type WaveTurn = Pick<SweepOptions, 'keep' | 'under' | 'span' | 'above' | 'work' 
   from: SweepFrom
   colors: readonly string[] | null
   taken: Pulled | null
+  finishOnInput: boolean
   engine: NonNullable<ReturnType<typeof getGlassEngine>>
   w: Wave
 }
 
 /** The page turns behind the wave: the lean and the blow are the band's own, to the number; what crosses the screen after them is the wave. */
-function turnBehindWave({ point, keep, under, span, above, work, change, S, from, colors, taken, engine, w }: WaveTurn) {
+function turnBehindWave({ point, keep, under, span, above, work, change, S, from, colors, taken, finishOnInput, engine, w }: WaveTurn) {
   playing = true
   // What was pressed takes no second press until the page has turned. (It gets the focus back if it had it.)
   const pressed = keep instanceof HTMLElement ? keep : null
@@ -776,7 +777,8 @@ function turnBehindWave({ point, keep, under, span, above, work, change, S, from
     }
   }
   const release_ = (event: Event) => {
-    leave()
+    if (finishOnInput) finish()
+    else leave()
     if (event instanceof PointerEvent && event.isPrimary && event.button === 0) handOn(event)
   }
   const settle = () => {
@@ -811,7 +813,7 @@ function turnBehindWave({ point, keep, under, span, above, work, change, S, from
     take(0, 'content')
     document.body.appendChild(canvas)
     unname(unnamed)
-    root.setAttribute('data-sweep', '')
+    root.setAttribute('data-sweep', finishOnInput ? 'navigation' : '')
     // What a ring comes out from under is a layer of its own, over the wave.
     if (over) keep?.setAttribute('data-sweep-kept', '')
     let changed: Promise<unknown> = Promise.resolve()
@@ -1113,7 +1115,16 @@ export type SweepOptions = {
  * Turns the page behind a band. `false` when nothing plays (reduced motion, no WebGL, no view
  * transitions, a hidden page, or a sweep already on the screen): `change` is not called then.
  */
-export function sweepPage({ at: point, keep, under = keep, span, above, tune, work, change, ...own }: SweepOptions): boolean {
+export function sweepPage(options: SweepOptions): boolean {
+  return startSweep(options, false)
+}
+
+/** Site navigation lets input end the wave without taking another picture of the destination. */
+export function sweepPageForNavigation(options: SweepOptions): boolean {
+  return startSweep(options, true)
+}
+
+function startSweep({ at: point, keep, under = keep, span, above, tune, work, change, ...own }: SweepOptions, finishOnInput: boolean): boolean {
   /** The numbers of this turn: `SWEEP`'s, with what this call brings of its own. */
   const S = { ...SWEEP, ...tune }
   const from = own.from ?? S.from
@@ -1124,7 +1135,7 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
   const engine = canSweep() && !playing ? getGlassEngine() : null
   // The wave, where it can be drawn (WebGL2); the band where it cannot.
   const w = engine && S.look === 'wave' ? waveOf() : null
-  if (engine && w) return turnBehindWave({ point, keep, under, span, above, work, change, S, from, colors: given?.length ? given : null, taken, engine, w })
+  if (engine && w) return turnBehindWave({ point, keep, under, span, above, work, change, S, from, colors: given?.length ? given : null, taken, finishOnInput, engine, w })
   const b = engine && bandOf()
   if (!engine || !b) {
     taken?.lean.end()
@@ -1289,7 +1300,8 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
     lean = null
   }
   const release = (event: Event) => {
-    leave()
+    if (finishOnInput) finish()
+    else leave()
     if (event instanceof PointerEvent && event.isPrimary && event.button === 0) handOn(event)
   }
   /** The transition is over: its pictures have gone, and the page is the page again. */
@@ -1316,7 +1328,7 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
     // The page under the lean is about to be another page: its picture stays as it is.
     lean?.still()
     unname(unnamed)
-    root.setAttribute('data-sweep', '')
+    root.setAttribute('data-sweep', finishOnInput ? 'navigation' : '')
     // What a ring comes out from under is a layer of its own, over the band.
     if (over) keep?.setAttribute('data-sweep-kept', '')
     let changed: Promise<unknown> = Promise.resolve()

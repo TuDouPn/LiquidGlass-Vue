@@ -1,6 +1,6 @@
 // The pages the kit's measurements visit, and each one's main motion as a finger does it.
 //
-// Adapted from the React kit: routes are the Vue site's hash routes, and the motion stays inside
+// Adapted from the React kit: routes are the Vue site's paths, and the motion stays inside
 // the component page's main preview (`.docs-primary .demo-stage`). Labels are the English copy.
 // The measuring browser sets that language before the page starts (see lib/cdp.mjs).
 //
@@ -26,7 +26,7 @@ import { flingOnCatalogEntry, watchCatalogEntry } from './catalog-entry.mjs'
 const tap = (sel, extra = {}) => ['tap', { sel, ...extra }]
 const preview = (slug, extra) => ({
   slug,
-  path: `/#/components/${slug}`,
+  path: `/components/${slug}`,
   settle: 2800,
   after: 1800,
   ...extra,
@@ -35,13 +35,13 @@ const preview = (slug, extra) => ({
 export const PAGES = [
   {
     slug: 'home',
-    path: '/#/',
+    path: '/',
     settle: 5200,
     after: 2200,
     steps: [['drag', { sel: '[role=slider]', page: true }, [0.12, 0.5], [0.72, 0.5], 24, 22]],
     frameSteps: [['focus', { sel: '[role=slider]', page: true }], ['key', 'End']],
   },
-  { slug: 'components', path: '/#/components', settle: 2800, after: 2000, steps: [['fling', 600]] },
+  { slug: 'components', path: '/components', settle: 2800, after: 2000, steps: [['fling', 600]] },
   preview('button', { steps: [tap('button')] }),
   preview('action-button', { steps: [tap('button')], after: 3500 }),
   preview('tabs', { steps: [tap('[role=radio]', { text: 'Month' }), ['wait', 900], tap('[role=radio]', { text: 'Day' })] }),

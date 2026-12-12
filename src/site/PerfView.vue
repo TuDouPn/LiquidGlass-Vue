@@ -123,7 +123,7 @@ function showResults() {
             <tbody>
               <tr v-for="page in shown" :key="page.slug">
                 <th scope="row">
-                  <RouterLink :to="page.path.replace(/^\/#/, '')">{{ nameOf(page.slug) }}</RouterLink>
+                  <RouterLink :to="page.path">{{ nameOf(page.slug) }}</RouterLink>
                   <small v-if="page.verified && page.samples">{{ t(`${page.samples} 次验证的中位数`, `Median of ${page.samples} verified runs`) }}</small>
                 </th>
                 <td v-if="page.ok && page.gapP95 !== null" class="perf-gap">

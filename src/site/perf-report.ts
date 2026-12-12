@@ -21,7 +21,7 @@ export const perfReport = {
   "pages": [
     {
       "slug": "home",
-      "path": "/#/",
+      "path": "/",
       "ok": true,
       "error": null,
       "pictures": 167,
@@ -42,7 +42,7 @@ export const perfReport = {
     },
     {
       "slug": "components",
-      "path": "/#/components",
+      "path": "/components",
       "ok": true,
       "error": null,
       "pictures": 28,
@@ -63,7 +63,7 @@ export const perfReport = {
     },
     {
       "slug": "button",
-      "path": "/#/components/button",
+      "path": "/components/button",
       "ok": true,
       "error": null,
       "pictures": 30,
@@ -84,7 +84,7 @@ export const perfReport = {
     },
     {
       "slug": "action-button",
-      "path": "/#/components/action-button",
+      "path": "/components/action-button",
       "ok": true,
       "error": null,
       "pictures": 71,
@@ -105,7 +105,7 @@ export const perfReport = {
     },
     {
       "slug": "tabs",
-      "path": "/#/components/tabs",
+      "path": "/components/tabs",
       "ok": true,
       "error": null,
       "pictures": 743,
@@ -126,7 +126,7 @@ export const perfReport = {
     },
     {
       "slug": "badge",
-      "path": "/#/components/badge",
+      "path": "/components/badge",
       "ok": true,
       "error": null,
       "pictures": 23,
@@ -147,7 +147,7 @@ export const perfReport = {
     },
     {
       "slug": "slide-to-confirm",
-      "path": "/#/components/slide-to-confirm",
+      "path": "/components/slide-to-confirm",
       "ok": true,
       "error": null,
       "pictures": 237,
@@ -168,7 +168,7 @@ export const perfReport = {
     },
     {
       "slug": "card",
-      "path": "/#/components/card",
+      "path": "/components/card",
       "ok": true,
       "error": null,
       "pictures": 483,
@@ -189,7 +189,7 @@ export const perfReport = {
     },
     {
       "slug": "carousel",
-      "path": "/#/components/carousel",
+      "path": "/components/carousel",
       "ok": true,
       "error": null,
       "pictures": 120,
@@ -210,7 +210,7 @@ export const perfReport = {
     },
     {
       "slug": "slider",
-      "path": "/#/components/slider",
+      "path": "/components/slider",
       "ok": true,
       "error": null,
       "pictures": 9,
@@ -231,7 +231,7 @@ export const perfReport = {
     },
     {
       "slug": "switch",
-      "path": "/#/components/switch",
+      "path": "/components/switch",
       "ok": true,
       "error": null,
       "pictures": 9,
@@ -252,7 +252,7 @@ export const perfReport = {
     },
     {
       "slug": "checkbox",
-      "path": "/#/components/checkbox",
+      "path": "/components/checkbox",
       "ok": true,
       "error": null,
       "pictures": 9,
@@ -273,7 +273,7 @@ export const perfReport = {
     },
     {
       "slug": "select",
-      "path": "/#/components/select",
+      "path": "/components/select",
       "ok": true,
       "error": null,
       "pictures": 19,
@@ -294,7 +294,7 @@ export const perfReport = {
     },
     {
       "slug": "button-group",
-      "path": "/#/components/button-group",
+      "path": "/components/button-group",
       "ok": true,
       "error": null,
       "pictures": 10,
@@ -315,7 +315,7 @@ export const perfReport = {
     },
     {
       "slug": "dropdown-menu",
-      "path": "/#/components/dropdown-menu",
+      "path": "/components/dropdown-menu",
       "ok": true,
       "error": null,
       "pictures": 35,
@@ -336,7 +336,7 @@ export const perfReport = {
     },
     {
       "slug": "popover",
-      "path": "/#/components/popover",
+      "path": "/components/popover",
       "ok": true,
       "error": null,
       "pictures": 26,
@@ -357,7 +357,7 @@ export const perfReport = {
     },
     {
       "slug": "menu",
-      "path": "/#/components/menu",
+      "path": "/components/menu",
       "ok": true,
       "error": null,
       "pictures": 21,
@@ -378,7 +378,7 @@ export const perfReport = {
     },
     {
       "slug": "search",
-      "path": "/#/components/search",
+      "path": "/components/search",
       "ok": true,
       "error": null,
       "pictures": 39,
@@ -401,7 +401,7 @@ export const perfReport = {
     },
     {
       "slug": "input",
-      "path": "/#/components/input",
+      "path": "/components/input",
       "ok": true,
       "error": null,
       "pictures": 38,
@@ -422,7 +422,7 @@ export const perfReport = {
     },
     {
       "slug": "dialog",
-      "path": "/#/components/dialog",
+      "path": "/components/dialog",
       "ok": true,
       "error": null,
       "pictures": 42,
@@ -443,7 +443,7 @@ export const perfReport = {
     },
     {
       "slug": "accordion",
-      "path": "/#/components/accordion",
+      "path": "/components/accordion",
       "ok": true,
       "error": null,
       "pictures": 65,
@@ -464,7 +464,7 @@ export const perfReport = {
     },
     {
       "slug": "toast",
-      "path": "/#/components/toast",
+      "path": "/components/toast",
       "ok": true,
       "error": null,
       "pictures": 51,
@@ -485,7 +485,7 @@ export const perfReport = {
     },
     {
       "slug": "date-reel",
-      "path": "/#/components/date-reel",
+      "path": "/components/date-reel",
       "ok": true,
       "error": null,
       "pictures": 9,
@@ -506,7 +506,7 @@ export const perfReport = {
     },
     {
       "slug": "sweep",
-      "path": "/#/components/sweep",
+      "path": "/components/sweep",
       "ok": true,
       "error": null,
       "pictures": 74,
