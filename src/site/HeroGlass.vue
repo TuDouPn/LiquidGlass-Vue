@@ -6,18 +6,15 @@ const field = ref<HTMLCanvasElement>()
 const stage = ref<HTMLDivElement>()
 const canvas = ref<HTMLCanvasElement>()
 const ready = ref(false)
-// The background can use a softer raster than the controls above it.
-const resolution = 0.7
+// The hero has its own pixel budget. The interactive controls keep their normal resolution.
+const maxResolution = 0.7
+const maxLensPixels = 900_000
 const turn = Math.PI * 2
-const frameInterval = 1000 / 24
-const auroraInterval = 80
+const frameInterval = 1000 / 20
 const curtains = [
-  { x: 0.35, y: 0.03, width: 0.13, height: 0.87, angle: 0.29, color: '115, 129, 247', opacity: 0.51 },
-  { x: 0.53, y: 0.14, width: 0.13, height: 0.85, angle: 0.29, color: '107, 224, 222', opacity: 0.51 },
-  { x: 0.66, y: 0.04, width: 0.12, height: 1.14, angle: 0.26, color: '91, 148, 255', opacity: 0.68 },
-  { x: 0.77, y: 0.08, width: 0.15, height: 0.97, angle: 0.32, color: '183, 150, 248', opacity: 0.55 },
-  { x: 0.94, y: 0.09, width: 0.11, height: 0.86, angle: 0.27, color: '255, 210, 139', opacity: 0.49 },
-  { x: 1.06, y: 0.06, width: 0.16, height: 0.99, angle: 0.33, color: '121, 188, 254', opacity: 0.55 },
+  { x: 0.37, y: 0.53, width: 0.28, height: 0.40, angle: 0.36, color: '109, 197, 209', opacity: 0.32 },
+  { x: 0.52, y: 0.42, width: 0.30, height: 0.39, angle: 0.30, color: '115, 160, 232', opacity: 0.38 },
+  { x: 0.65, y: 0.50, width: 0.23, height: 0.32, angle: 0.31, color: '158, 147, 224', opacity: 0.22 },
 ]
 let dispose: (() => void) | undefined
 
@@ -31,9 +28,10 @@ onMounted(() => {
   if (!backdrop || !host || !output || !ctx || !aurora) return
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)')
+  let resolution = maxResolution
   let phase = 0
   let clock = 0
-  let lastAurora = 0
   let timer = 0
   let gpuAvailable = !!engine
   let revision = 0
@@ -45,18 +43,16 @@ onMounted(() => {
   let tint: Rgb = [1, 1, 1]
   let dark = false
 
-  const drawAurora = (now: number) => {
-    lastAurora = now
-    // The soft light needs fewer pixels than the glass edge. This canvas is also the lens texture.
+  const drawAurora = () => {
+    // The stationary light is reused as the lens texture while the surface moves across it.
     const { width, height } = backdrop
     aurora.setTransform(width, 0, 0, height, 0, 0)
     aurora.clearRect(0, 0, 1, 1)
-    for (const [index, curtain] of curtains.entries()) {
-      const sway = phase + index * 0.68
+    for (const curtain of curtains) {
       const lit = curtain.opacity * (dark ? 0.55 : 1)
       aurora.save()
-      aurora.translate(curtain.x + 0.071 * Math.sin(sway), curtain.y + 0.06 * Math.cos(sway))
-      aurora.rotate(curtain.angle + 0.09 * Math.sin(sway - 0.7))
+      aurora.translate(curtain.x, curtain.y)
+      aurora.rotate(curtain.angle)
       aurora.scale(curtain.width, curtain.height)
       const glow = aurora.createRadialGradient(0, 0, 0, 0, 0, 1)
       glow.addColorStop(0, `rgba(${curtain.color}, ${lit})`)
@@ -121,19 +117,19 @@ onMounted(() => {
           x: -width * 0.19, y: height * (0.15 + 0.032 * Math.sin(phase - 1)),
           r: height * 0.13, k: height * 0.16,
         }],
-        bevel: 41, shadow: dark ? 0.26 : 0.14, shadowSoftness: 18, shadowOffset: 8,
+        bevel: 36, shadow: dark ? 0.19 : 0.085, shadowSoftness: 18, shadowOffset: 8,
         strength: 0.95, color: tint, surface, edgeClear: 0,
         border: dark ? [0.71, 0.83, 1] : [1, 1, 1],
-        borderAlpha: dark ? 0.37 : 0.75,
+        borderAlpha: dark ? 0.48 : 0.8,
         refraction: {
-          paint, refract: 46, magnify: 0.11, dispersion: 0.64,
-          blurCenter: 0.6, blurEdge: 2.2, frost: dark ? 0.24 : 0.17,
+          paint, refract: 60, magnify: 0.14, dispersion: 0.33,
+          blurCenter: 0.2, blurEdge: 1.3, frost: dark ? 0.12 : 0.07,
         },
         tune: {
-          rim: 1.4, rimWidth: 1.15, inner: 0.68, reflection: 1.06, caustic: 0.62,
-          iridescence: { intensity: dark ? 0.81 : 0.86, angle: -1.96 + 0.4 * Math.sin(phase + 0.55) },
+          rim: 1.65, rimWidth: 0.8, inner: 0.46, reflection: 1.12, caustic: 0.62,
+          iridescence: { intensity: 0.36, angle: -1.96 + 0.4 * Math.sin(phase + 0.55) },
         },
-        cursorLight: true, pointerLight: false,
+        cursorLight: finePointer.matches, pointerLight: false,
         screenX: box.left + cx / resolution,
         screenY: box.top + cy / resolution,
         scale: 1 / resolution,
@@ -143,6 +139,7 @@ onMounted(() => {
     lost: () => {
       gpuAvailable = false
       ready.value = false
+      syncAnimation()
     },
   }
 
@@ -153,15 +150,12 @@ onMounted(() => {
     // Hold the scene still while the page sweep takes its picture.
     if (document.documentElement.hasAttribute('data-sweep') || document.querySelector('[data-glass-gather]')) return
     phase = (phase + delta * turn / 17) % turn
-    if (now - lastAurora >= auroraInterval) drawAurora(now)
-    if (gpuAvailable) {
-      view.repaint = true
-      engine?.wake()
-    }
+    view.repaint = true
+    engine?.wake()
   }
 
   function syncAnimation() {
-    if (view.visible && !document.hidden && !reducedMotion.matches) {
+    if (gpuAvailable && view.visible && !document.hidden && finePointer.matches && !reducedMotion.matches) {
       if (timer) return
       clock = performance.now()
       timer = window.setInterval(advance, frameInterval)
@@ -174,6 +168,10 @@ onMounted(() => {
   const invalidate = () => {
     page = getComputedStyle(document.documentElement).getPropertyValue('--page').trim()
     dark = document.documentElement.classList.contains('dark')
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const stagePixels = Math.max(1, host.clientWidth * host.clientHeight) * dpr ** 2
+    resolution = Math.min(maxResolution, Math.sqrt(maxLensPixels / stagePixels))
+    output.style.transform = `scale(${1 / resolution})`
     const fieldWidth = backdrop.clientWidth
     const fieldHeight = backdrop.clientHeight
     const scale = Math.min(1, 680 / Math.max(1, fieldWidth), 440 / Math.max(1, fieldHeight))
@@ -181,7 +179,7 @@ onMounted(() => {
     const rasterHeight = Math.max(1, Math.round(fieldHeight * scale))
     if (backdrop.width !== rasterWidth) backdrop.width = rasterWidth
     if (backdrop.height !== rasterHeight) backdrop.height = rasterHeight
-    drawAurora(performance.now())
+    drawAurora()
     view.dirty = true
     if (gpuAvailable) engine?.wake()
   }
@@ -198,6 +196,7 @@ onMounted(() => {
   theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
   document.addEventListener('visibilitychange', syncAnimation)
   reducedMotion.addEventListener('change', syncAnimation)
+  finePointer.addEventListener('change', syncAnimation)
   engine?.add(view)
 
   dispose = () => {
@@ -207,6 +206,7 @@ onMounted(() => {
     theme.disconnect()
     document.removeEventListener('visibilitychange', syncAnimation)
     reducedMotion.removeEventListener('change', syncAnimation)
+    finePointer.removeEventListener('change', syncAnimation)
     engine?.remove(view)
   }
 })
@@ -219,7 +219,7 @@ onUnmounted(() => dispose?.())
     <canvas ref="field" class="hero-glass-field" width="0" height="0" />
     <div ref="stage" class="hero-glass-stage">
       <div v-if="!ready" class="hero-glass-fallback" />
-      <canvas ref="canvas" class="hero-glass-canvas" :style="{ transform: `scale(${1 / resolution})` }" />
+      <canvas ref="canvas" class="hero-glass-canvas" />
     </div>
   </div>
 </template>
@@ -233,27 +233,28 @@ onUnmounted(() => dispose?.())
 }
 
 .hero-glass-field {
-  --sky: rgb(96 157 255 / 0.48);
-  --violet: rgb(172 137 242 / 0.32);
-  --teal: rgb(108 211 212 / 0.3);
+  --sky: rgb(115 160 232 / 0.38);
+  --violet: rgb(158 147 224 / 0.22);
+  --teal: rgb(109 197 209 / 0.32);
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: 50% auto auto 50%;
+  width: min(1280px, 100%);
+  height: min(820px, 100%);
+  transform: translate(-50%, -50%);
   background-color: var(--page);
 }
 
 .hero-glass-field[width='0'] {
   background-image:
-    radial-gradient(ellipse 22% 92% at 72% 5%, var(--violet), transparent 100%),
-    radial-gradient(ellipse 28% 84% at 59% 11%, var(--sky), transparent 100%),
-    radial-gradient(ellipse 25% 69% at 43% 18%, var(--teal), transparent 100%);
+    radial-gradient(ellipse 23% 32% at 65% 50%, var(--violet), transparent 100%),
+    radial-gradient(ellipse 30% 39% at 52% 42%, var(--sky), transparent 100%),
+    radial-gradient(ellipse 28% 40% at 37% 53%, var(--teal), transparent 100%);
 }
 
 .dark .hero-glass-field {
-  --sky: rgb(91 148 255 / 0.35);
-  --violet: rgb(183 150 248 / 0.22);
-  --teal: rgb(107 224 222 / 0.2);
+  --sky: rgb(115 160 232 / 0.21);
+  --violet: rgb(158 147 224 / 0.12);
+  --teal: rgb(109 197 209 / 0.18);
 }
 
 .hero-glass-stage {
@@ -263,6 +264,13 @@ onUnmounted(() => dispose?.())
   width: min(1150px, max(100%, 590px));
   height: min(730px, 100%);
   transform: translate(-50%, -50%);
+}
+
+@media (max-width: 700px) {
+  .hero-glass-stage {
+    width: calc(100% + 56px);
+    height: min(640px, 100%);
+  }
 }
 
 .hero-glass-canvas {
@@ -276,19 +284,18 @@ onUnmounted(() => dispose?.())
   position: absolute;
   inset: 25% 17% 18% 13%;
   border: 1px solid rgb(255 255 255 / 0.55);
-  border-inline-start-color: rgb(86 212 244 / 0.64);
-  border-block-end-color: rgb(248 204 96 / 0.56);
+  border-inline-start-color: rgb(123 197 224 / 0.54);
+  border-block-end-color: rgb(166 162 225 / 0.4);
   border-radius: 40% 57% 46% 56% / 54% 49% 55% 44%;
   background: linear-gradient(145deg, rgb(255 255 255 / 0.42), transparent 61%, rgb(143 180 241 / 0.25));
   box-shadow: 0 22px 50px rgb(47 82 132 / 0.12), inset 0 3px 16px rgb(255 255 255 / 0.55);
-  backdrop-filter: blur(4px);
   transform: rotate(-11deg);
 }
 
 .dark .hero-glass-fallback {
   border-color: rgb(179 206 255 / 0.36);
-  border-inline-start-color: rgb(95 206 242 / 0.55);
-  border-block-end-color: rgb(252 196 111 / 0.5);
+  border-inline-start-color: rgb(123 197 224 / 0.42);
+  border-block-end-color: rgb(166 162 225 / 0.34);
   background: linear-gradient(145deg, rgb(153 190 255 / 0.23), transparent 58%, rgb(86 133 220 / 0.2));
   box-shadow: 0 22px 50px rgb(0 0 0 / 0.24), inset 0 3px 16px rgb(133 177 255 / 0.29);
 }

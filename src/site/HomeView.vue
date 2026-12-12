@@ -49,8 +49,8 @@ function explore() {
   <section class="hero" aria-labelledby="hero-title">
     <HeroGlass />
     <div class="page-wrap hero-inner">
-      <h1 id="hero-title">{{ t('让界面流动起来。', 'Bring your interface to life.') }}</h1>
-      <p>{{ t('用 WebGL2 绘制的 Vue 3 液态玻璃组件。', 'Liquid glass components for Vue 3, rendered with WebGL2.') }}</p>
+      <h1 id="hero-title">{{ t('让界面流动起来。', 'Make your interface flow.') }}</h1>
+      <p>{{ t('Vue 3 液态玻璃组件，实时折射背景。', 'Liquid glass components for Vue 3 with real-time refraction.') }}</p>
       <div ref="entrance" class="hero-entrance">
         <div data-sweep-keep>
           <GlassSlideToConfirm
