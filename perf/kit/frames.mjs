@@ -191,7 +191,7 @@ for (const page of pages) {
     const browser = await launch()
     try {
       const tab = await openTab(browser, { phone: mobile ? { ...PHONE, dpr } : { ...DESKTOP, dpr }, inject: [PRELUDE, CLOCK], patch })
-      await tab.send('Network.setBlockedURLs', { urls: ['*v.akalan.dev*', '*api.github.com*'] })
+      await tab.send('Network.setBlockedURLs', { urls: ['*v.akalan.dev*', '*api.github.com*', '*api.open-meteo.com*'] })
       const problems = []
       tab.on('Runtime.exceptionThrown', (e) => problems.push((e.exceptionDetails.exception?.description ?? e.exceptionDetails.text).slice(0, 200)))
       await tab.goto(url + page.path)

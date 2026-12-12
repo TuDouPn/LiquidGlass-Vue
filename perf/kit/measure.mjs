@@ -18,6 +18,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PHONE, launch, needWebSocket, openTab, sleep, traceToFile } from '../lib/cdp.mjs'
 import { centre, pagesOf, perform, verifyPage } from './pages.mjs'
+import { catalogEntry, catalogMeasures } from './catalog-entry.mjs'
 import { median, quantile, round, summarise } from './stats.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -32,8 +33,8 @@ export async function runOnce({ url, page, dpr = 2, cpu = 6, idleMs = 3000, trac
   const log = []
   try {
     const tab = await openTab(browser, { phone: { ...PHONE, dpr, cpu }, inject: [PROBE, ...inject], patch })
-    // Nothing of the run depends on the network outside the build: the analytics and the star count are held back.
-    await tab.send('Network.setBlockedURLs', { urls: ['*v.akalan.dev*', '*api.github.com*'] })
+    // Keep analytics, the star count and the live weather demo out of the measurement.
+    await tab.send('Network.setBlockedURLs', { urls: ['*v.akalan.dev*', '*api.github.com*', '*api.open-meteo.com*'] })
     await tab.send('Log.enable')
     tab.on('Log.entryAdded', (e) => /warning|error/.test(e.entry.level) && log.push({ level: e.entry.level, source: e.entry.source, text: e.entry.text.slice(0, 300), url: e.entry.url }))
     tab.on('Runtime.consoleAPICalled', (e) => /warning|error/.test(e.type) && log.push({ level: e.type, source: 'console', text: e.args.map((a) => a.value ?? a.description ?? '').join(' ').slice(0, 300) }))
@@ -160,6 +161,7 @@ export function measuresOf(run) {
   m['input.eventMax'] = inWindow.length ? Math.max(...inWindow.map((e) => e[4])) : NaN
   m['errors.gl'] = run.errors.length
   m['errors.console'] = run.log.length
+  if (run.page === catalogEntry.slug) Object.assign(m, catalogMeasures(run, LATE))
   for (const k of Object.keys(m)) if (typeof m[k] === 'number' && Number.isFinite(m[k])) m[k] = round(m[k], 3)
   return m
 }
@@ -174,7 +176,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2)
   const opt = (name, fallback) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : fallback)
   const url = opt('url', 'http://127.0.0.1:5221').replace(/\/$/, '')
-  const pages = pagesOf(opt('pages', 'all'))
+  const pages = pagesOf(opt('pages', 'all'), [catalogEntry])
   const dprs = opt('dpr', '1,2').split(',').map(Number)
   const runs = Number(opt('runs', 1))
   const out = opt('out', null)
@@ -211,7 +213,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       }
       const s = summarise(all)
       console.log(`\n${page.slug} @${dpr}x   ${all.length} run(s)`)
-      for (const k of HEADLINE) if (s[k]) console.log(`  ${k.padEnd(22)} ${String(s[k].median).padStart(10)}${all.length > 1 ? `  ± ${s[k].mad} (MAD)   ${s[k].min} … ${s[k].max}` : ''}`)
+      const headline = page === catalogEntry ? [...Object.keys(s).filter((key) => key.startsWith('catalog.')), ...HEADLINE] : HEADLINE
+      for (const k of headline) if (s[k]) console.log(`  ${k.padEnd(26)} ${String(s[k].median).padStart(10)}${all.length > 1 ? `  ± ${s[k].mad} (MAD)   ${s[k].min} … ${s[k].max}` : ''}`)
     }
   }
 }

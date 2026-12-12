@@ -6,6 +6,33 @@ import { locale, t } from './locale'
 const updates = [
   {
     date: '2026-12-12',
+    title: ['新增滑动操作列表', 'Swipeable action list'],
+    description: [
+      '新增 GlassSwipeList。每行可显示标题和正文，向左滑动或点按更多按钮可展开操作。同一时间只展开一行，行距和操作按钮圆角可调。官网示例可以切换动态背景，查看拖动和悬停时的玻璃效果。',
+      'GlassSwipeList shows a title and description per row. Swipe left or use the More button to reveal actions, one row at a time. Row spacing and action corner radii are configurable. Turn on the moving background in the demo to see how the glass responds to dragging and hovering.',
+    ],
+    link: { path: '/components/swipe-list', label: ['试用滑动操作列表', 'Try the swipe list'] },
+  },
+  {
+    date: '2026-12-12',
+    title: ['组件目录的玻璃卡片跟随背景', 'Catalog glass cards follow the moving background'],
+    description: [
+      'GlassCard 示例使用 Open-Meteo 显示洛阳的当前温度和当天预报。组件目录里的色带移动时，天气卡片内的折射会同步更新。卡片滚出可视区域后暂停连续刷新。',
+      'The GlassCard demo uses Open-Meteo to show the current temperature and today’s forecast in Luoyang. Refraction follows the moving color bands in the catalog and pauses when the card scrolls out of view.',
+    ],
+    link: { path: '/components/card', label: ['查看天气卡片', 'View the weather card'] },
+  },
+  {
+    date: '2026-12-12',
+    title: ['首页滑动进入目录时分批加载预览', 'Catalog previews load in stages after the home swipe'],
+    description: [
+      '首页滑动进入组件目录时，先显示页面布局。转场结束后逐个加载视口附近的交互预览，正在滚动时暂缓加载。性能测试加入了转场后立刻下滑的场景。',
+      'Swiping from the homepage into the catalog shows the page layout first. After the transition, interactive previews near the viewport load one at a time and wait while you scroll. The performance suite now measures a swipe followed immediately by a scroll.',
+    ],
+    link: { path: '/components', label: ['浏览组件目录', 'Browse the component catalog'] },
+  },
+  {
+    date: '2026-12-12',
     title: ['v0.3.0 菜单开合动效与组合 API', 'v0.3.0 Menu animation and composition API'],
     description: [
       'GlassMenu 的触发器玻璃朝菜单方向展开，略过目标后回弹，关闭时缩回触发器。新增可组合的触发器、菜单内容和菜单项，支持复选、单选、分组、子菜单、快捷键提示和按钮组触发。原有 label 和 items 写法继续可用。文档预览可用 GlassSwitch 切换常规和快速节奏。',

@@ -20,6 +20,9 @@
 // preview, or anywhere in the document with `page: true` (what a popup portals out), whose label
 // or text starts with `text`.
 
+import { setTimeout as sleep } from 'node:timers/promises'
+import { flingOnCatalogEntry, watchCatalogEntry } from './catalog-entry.mjs'
+
 const tap = (sel, extra = {}) => ['tap', { sel, ...extra }]
 const preview = (slug, extra) => ({
   slug,
@@ -92,14 +95,18 @@ export const PAGES = [
   preview('sweep', { steps: [tap('button')], after: 4500 }),
 ]
 
-export const pageOf = (slug) => {
-  const page = PAGES.find((item) => item.slug === slug)
-  if (!page) throw new Error(`no page "${slug}" (one of: ${PAGES.map((item) => item.slug).join(', ')})`)
+export const pageOf = (slug, pages = PAGES) => {
+  const page = pages.find((item) => item.slug === slug)
+  if (!page) throw new Error(`no page "${slug}" (one of: ${pages.map((item) => item.slug).join(', ')})`)
   return page
 }
 
 /** `--pages a,b` (or `all`) as pages. */
-export const pagesOf = (list) => (!list || list === 'all' ? PAGES : list.split(',').map(pageOf))
+export function pagesOf(list, extra = []) {
+  if (!list || list === 'all') return PAGES
+  const pages = [...PAGES, ...extra]
+  return list.split(',').map((slug) => pageOf(slug, pages))
+}
 
 /** The main preview on a component page. Home uses the hero control; the catalog uses the page. */
 export const HERO = `(document.querySelector('.docs-primary .demo-stage') ?? document.querySelector('.hero-entrance') ?? document.querySelector('main'))`
@@ -125,7 +132,6 @@ const boxOf = (tab, target, focus = false) =>
   })()`)
 
 const KEYS = { Escape: 27, Enter: 13, End: 35, Tab: 9, ArrowRight: 39, ArrowDown: 40 }
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 /** Does the page's steps with a finger. Throws when a target is not on the page. */
 export async function perform(tab, page) {
@@ -166,6 +172,10 @@ export async function perform(tab, page) {
       await tab.send('Input.dispatchKeyEvent', { type: 'keyUp', key: a, code: a, windowsVirtualKeyCode: code, nativeVirtualKeyCode: code })
     } else if (kind === 'fling') {
       await tab.send('Input.synthesizeScrollGesture', { x: 196, y: 600, yDistance: -a, speed: 3000, gestureSourceType: 'touch' })
+    } else if (kind === 'watch-catalog') {
+      await tab.evaluate(`(${watchCatalogEntry})()`)
+    } else if (kind === 'fling-catalog') {
+      await flingOnCatalogEntry(tab, sleep)
     } else throw new Error(`${page.slug}: unknown step "${kind}"`)
   }
 }

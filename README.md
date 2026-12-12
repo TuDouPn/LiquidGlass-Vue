@@ -70,7 +70,7 @@ const count = ref(0)
 
 | 分类 | 组件 |
 | --- | --- |
-| 操作 | `GlassButton`、`GlassActionButton`、`GlassButtonGroup`、`GlassTabs`、`GlassSlideToConfirm`、`GlassDropdownMenu`、`GlassMenu` |
+| 操作 | `GlassButton`、`GlassActionButton`、`GlassButtonGroup`、`GlassTabs`、`GlassSlideToConfirm`、`GlassSwipeList`、`GlassDropdownMenu`、`GlassMenu` |
 | 展示 | `GlassCard`、`GlassCarousel`、`GlassBadge`、`GlassPopover`、`GlassAccordion` |
 | 表单 | `GlassInput`、`GlassSearch`、`GlassSelect`、`GlassSlider`、`GlassSwitch`、`GlassCheckbox`、`GlassDateReel` |
 | 反馈 | `GlassDialog`、`GlassToaster` 与 `toast()` |

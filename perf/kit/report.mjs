@@ -22,6 +22,7 @@ import path from 'node:path'
 import { createInterface } from 'node:readline'
 import { createGunzip } from 'node:zlib'
 import { median, quantile, round } from './stats.mjs'
+import { FIRST_SCROLL_WINDOW } from './catalog-entry.mjs'
 
 const args = process.argv.slice(2)
 const files = args.filter((a, i) => !a.startsWith('--') && !['--out', '--top'].includes(args[i - 1]))
@@ -104,6 +105,12 @@ async function reportOf(file) {
   const at = (name) => stamps.find((e) => e.name === `kit:${name}`)?.ts
   const nav = events.filter((e) => e.name === 'navigationStart' && e.pid === pid && e.args?.data?.isOutermostMainFrame !== false && /^http/.test(e.args?.data?.documentLoaderURL ?? '')).pop()?.ts ?? events.find((e) => e.pid === pid && e.ph === 'X')?.ts
   const windows = { load: [nav, at('idle')], idle: [at('idle'), at('motion')], motion: [at('motion'), at('rest')] }
+  const catalogFling = at('catalog-fling')
+  if (catalogFling !== undefined) {
+    windows['catalog-transition'] = [at('catalog-start'), at('catalog-ready')]
+    windows['catalog-update'] = [at('catalog-update-start'), at('catalog-updated')]
+    windows['catalog-first-scroll'] = [catalogFling, catalogFling + FIRST_SCROLL_WINDOW * 1000]
+  }
   const main = events.filter((e) => e.pid === pid && e.tid === tid)
   const gpuPid = [...procs].find(([, n]) => /GPU/i.test(n))?.[0]
   const gpuMainTid = [...threads].find(([k, n]) => k.startsWith(`${gpuPid}:`) && /CrGpuMain/.test(n))?.[0].split(':')[1]

@@ -28,4 +28,20 @@ list is open and contains Calendar. Samples without that check cannot set the Se
 The Tests page shows the measurement setup, screen update intervals, and recording
 differences for this project.
 
+To measure the home slider followed by an immediate swipe down the component catalog, run this
+scenario separately. It uses the real view transition and a touch gesture, so use the real-time
+measurement tools. A sample must reach the catalog and scroll at least 300 CSS px.
+
+```bash
+npm run perf:measure -- --pages home-to-catalog --runs 5 --dpr 2 --out perf/out/catalog-entry
+npm run perf:measure -- --pages home-to-catalog --runs 1 --dpr 2 --trace --out perf/out/catalog-entry --label trace
+npm run perf:report -- perf/out/catalog-entry/trace/home-to-catalog@2x-00.trace.json.gz
+npm run perf:ab -- --a http://127.0.0.1:5221 --b http://127.0.0.1:5222 --pages home-to-catalog --rounds 3 --dpr 2 --out perf/out/catalog-entry-ab
+```
+
+The result separates release to view-transition readiness from the first 1.5 seconds after the
+scroll gesture starts. Readiness means the browser can start revealing the catalog. Use the trace's
+`catalog-transition` and `catalog-first-scroll` windows to find where the time goes. Use runs without
+`--trace` for timing comparisons because tracing adds overhead.
+
 This does not replace functional checks such as menu keyboard behavior.

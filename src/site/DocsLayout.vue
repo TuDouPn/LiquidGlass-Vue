@@ -43,8 +43,10 @@ onMounted(revealCurrentPage)
         </div>
         <div class="sidebar-group sidebar-components">
           <h2><RouterLink to="/components">{{ t('全部组件（', 'All components (') }}{{ catalog.length }}{{ t('）', ')') }}</RouterLink></h2>
-          <RouterLink v-for="item in catalog" :key="item.slug" :to="'/components/' + item.slug">
+          <RouterLink v-for="item in catalog" :key="item.slug" :to="'/components/' + item.slug"
+            :class="{ 'sidebar-has-new': item.slug === 'swipe-list' }">
             <span lang="en">{{ item.englishName }}</span><small v-if="locale === 'zh-CN'">{{ item.name }}</small>
+            <small v-if="item.slug === 'swipe-list'" class="sidebar-new" lang="en">NEW</small>
           </RouterLink>
         </div>
       </div>

@@ -26,10 +26,15 @@ const sourceUrl = computed(() => {
 })
 const primary = computed(() => entry.value && componentExamples[entry.value.slug])
 const previewQuick = reactive({ menu: false, select: false })
+const swipeBackground = ref(false)
+const swipePreview = computed(() => entry.value?.slug === 'swipe-list')
+watch(swipePreview, () => { swipeBackground.value = false })
 const tempoPreview = computed(() => {
   const slug = entry.value?.slug
   return slug === 'menu' || slug === 'select' ? slug : undefined
 })
+const previewProps = computed(() => swipePreview.value ? { animatedBackground: swipeBackground.value }
+  : tempoPreview.value ? { quick: previewQuick[tempoPreview.value] } : undefined)
 const examples = computed(() => {
   if (!entry.value) return []
   const slug = entry.value.slug
@@ -136,9 +141,10 @@ onBeforeUnmount(() => {
     <div class="docs-body">
       <section class="docs-primary" :aria-label="t('主要预览', 'Main preview')">
         <ExamplePanel :key="entry.slug" v-bind="primary" :slug="entry.slug" :filename="entry.slug + '.vue'"
-          :label="t('主要预览', 'Main preview')" :view-props="tempoPreview ? { quick: previewQuick[tempoPreview] } : undefined">
-          <template v-if="tempoPreview" #controls>
-            <GlassSwitch v-model="previewQuick[tempoPreview]" size="sm" :label="t('快速开合', 'Quick')" class="example-quick-switch" />
+          :label="t('主要预览', 'Main preview')" :view-props="previewProps">
+          <template v-if="tempoPreview || swipePreview" #controls>
+            <GlassSwitch v-if="tempoPreview" v-model="previewQuick[tempoPreview]" size="sm" :label="t('快速开合', 'Quick')" class="example-quick-switch" />
+            <GlassSwitch v-else v-model="swipeBackground" size="sm" :label="t('动态背景', 'Moving background')" class="example-quick-switch" />
           </template>
         </ExamplePanel>
       </section>

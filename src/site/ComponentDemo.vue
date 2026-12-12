@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { t } from './locale'
 import { defineAsyncComponent, nextTick, ref } from 'vue'
-import { ArrowUpRight, AudioLines, BookOpen, Box, Cloud, Ellipsis, Sparkles } from 'lucide-vue-next'
+import { ArrowUpRight, AudioLines, BookOpen, Box, Ellipsis, Sparkles } from 'lucide-vue-next'
 import {
-  GlassAccordion, GlassActionButton, GlassButton, GlassButtonGroup, GlassCard,
+  GlassAccordion, GlassActionButton, GlassButton, GlassButtonGroup,
   GlassCheckbox, GlassDateReel, GlassDialog, GlassDropdownMenu, GlassInput, GlassMenu,
   GlassMenuContent, GlassMenuItem, GlassMenuSeparator, GlassMenuTrigger,
   GlassPopover, GlassSearch, GlassSelect, GlassSlider, GlassSlideToConfirm, GlassSwitch,
@@ -12,6 +12,8 @@ import {
 import BadgeExample from './examples/badge.vue'
 
 const CarouselExample = defineAsyncComponent(() => import('./examples/carousel.vue'))
+const CardExample = defineAsyncComponent(() => import('./examples/card.vue'))
+const SwipeListPreview = defineAsyncComponent(() => import('./SwipeListPreview.vue'))
 
 defineProps<{ slug: string }>()
 
@@ -82,10 +84,7 @@ function sweep(event: MouseEvent) {
         <GlassSwitch v-model="enabled" :label="t('环境光', 'Ambient light')" />
       </div>
     </template>
-    <GlassCard v-else-if="slug === 'card'" class="demo-weather px-4 py-3" live>
-      <Cloud :size="21" aria-hidden="true" />
-      <strong>18°</strong><span>{{ t('杭州 · 多云', 'Hangzhou · Cloudy') }}</span>
-    </GlassCard>
+    <CardExample v-else-if="slug === 'card'" compact />
     <CarouselExample v-else-if="slug === 'carousel'" />
     <GlassSlider v-else-if="slug === 'slider'" v-model="amount" :label="t('折射强度', 'Refraction')" />
     <div v-else-if="slug === 'slide-to-confirm'" class="demo-stack demo-full max-w-xs">
@@ -97,6 +96,7 @@ function sweep(event: MouseEvent) {
       <button v-if="actionDone" class="demo-reset" type="button" @click="action?.reset(); actionDone = false">{{ t('还原演示', 'Reset demo') }}</button>
     </div>
     <BadgeExample v-else-if="slug === 'badge'" />
+    <SwipeListPreview v-else-if="slug === 'swipe-list'" />
     <GlassCheckbox v-else-if="slug === 'checkbox'" v-model="checked" :label="t('记住此设备', 'Remember this device')" />
     <GlassSelect v-else-if="slug === 'select'" v-model="selected" :options="options(t('夜色', 'Night'), t('日光', 'Daylight'), t('跟随系统', 'System'))" :label="t('显示主题', 'Display theme')" />
     <div v-else-if="slug === 'button-group'" class="demo-stack">

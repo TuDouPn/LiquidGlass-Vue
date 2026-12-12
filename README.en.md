@@ -70,7 +70,7 @@ const count = ref(0)
 
 | Category | Components |
 | --- | --- |
-| Actions | `GlassButton`, `GlassActionButton`, `GlassButtonGroup`, `GlassTabs`, `GlassSlideToConfirm`, `GlassDropdownMenu`, `GlassMenu` |
+| Actions | `GlassButton`, `GlassActionButton`, `GlassButtonGroup`, `GlassTabs`, `GlassSlideToConfirm`, `GlassSwipeList`, `GlassDropdownMenu`, `GlassMenu` |
 | Display | `GlassCard`, `GlassCarousel`, `GlassBadge`, `GlassPopover`, `GlassAccordion` |
 | Forms | `GlassInput`, `GlassSearch`, `GlassSelect`, `GlassSlider`, `GlassSwitch`, `GlassCheckbox`, `GlassDateReel` |
 | Feedback | `GlassDialog`, `GlassToaster`, and `toast()` |

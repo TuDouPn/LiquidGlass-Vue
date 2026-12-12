@@ -8,7 +8,7 @@ const sources = import.meta.glob<string>('./examples/*.vue', { query: '?raw', im
 export const componentExamples = Object.fromEntries(Object.entries(previews).map(([path, load]) => [
   path.slice('./examples/'.length, -'.vue'.length),
   {
-    view: defineAsyncComponent(load),
+    view: defineAsyncComponent(path === './examples/swipe-list.vue' ? () => import('./SwipeListPreview.vue') : load),
     get code() {
       return formatExample(sources[path], locale.value === 'en')
     },

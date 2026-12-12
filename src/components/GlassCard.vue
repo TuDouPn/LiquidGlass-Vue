@@ -45,8 +45,8 @@ const fallback: Record<GlassMaterial, string> = {
 }
 
 const props = withDefaults(defineProps<{
-  material?: GlassMaterial; tint?: number; blur?: number; live?: boolean; optics?: GlassOptics;
-}>(), { material: 'clear', blur: BLUR, live: false })
+  material?: GlassMaterial; tint?: number; blur?: number; live?: boolean; swell?: boolean; optics?: GlassOptics; except?: string;
+}>(), { material: 'clear', blur: BLUR, live: false, swell: false })
 const attrs = useAttrs()
 const corners = () => /(^|\s)!?rounded-/.test(String(attrs.class ?? '')) ? '' : 'rounded-[28px]'
 const look = computed(() => ({
@@ -72,8 +72,9 @@ const glass = computed<GlassOptics>(() => ({
 
 <template>
   <div data-glass-host="" :class="[corners(), fallback[material]]" :style="look">
-    <GlassLayer :material="material" :tint="tint ?? TINT" :blur="blur" :live="live" :swell="false" :optics="glass" />
-    <span aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-[inherit]" :style="{ zIndex: -2, boxShadow: SHADOW }" />
+    <GlassLayer :material="material" :tint="tint ?? TINT" :blur="blur" :live="live" :swell="swell" :pull="false" :optics="glass" :except="except" />
+    <span aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-[inherit]"
+      :style="{ zIndex: -2, boxShadow: `var(--glass-card-shadow, ${SHADOW})` }" />
     <slot />
   </div>
 </template>

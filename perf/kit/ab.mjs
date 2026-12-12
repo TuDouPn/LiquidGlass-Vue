@@ -11,6 +11,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { needWebSocket } from '../lib/cdp.mjs'
 import { HEADLINE, measuresOf, nameOf, runOnce } from './measure.mjs'
+import { catalogEntry } from './catalog-entry.mjs'
 import { pagesOf } from './pages.mjs'
 import { compare } from './stats.mjs'
 
@@ -19,7 +20,7 @@ const args = process.argv.slice(2)
 const opt = (name, fallback) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : fallback)
 const urls = { a: opt('a', null)?.replace(/\/$/, ''), b: opt('b', null)?.replace(/\/$/, '') }
 if (!urls.a || !urls.b) throw new Error('--a <url> --b <url>')
-const pages = pagesOf(opt('pages', 'all'))
+const pages = pagesOf(opt('pages', 'all'), [catalogEntry])
 const dprs = opt('dpr', '1,2').split(',').map(Number)
 const rounds = Number(opt('rounds', 10))
 const out = opt('out', null)
@@ -50,7 +51,8 @@ for (const page of pages) {
     const c = compare(runs.a, runs.b)
     result[`${page.slug}@${dpr}x`] = c
     console.log(`\n${page.slug} @${dpr}x   ${rounds} pairs`)
-    for (const k of all ? Object.keys(c).sort() : [...new Set([...HEADLINE, ...Object.keys(c).filter((k) => c[k].verdict !== 'same')])]) {
+    const headline = Object.keys(c).filter((k) => k.startsWith('catalog.'))
+    for (const k of all ? Object.keys(c).sort() : [...new Set([...headline, ...HEADLINE, ...Object.keys(c).filter((k) => c[k].verdict !== 'same')])]) {
       const r = c[k]
       if (!r) continue
       if (r.verdict !== 'same') moved++
