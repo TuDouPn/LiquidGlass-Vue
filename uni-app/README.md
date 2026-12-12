@@ -1,6 +1,19 @@
 # LiquidGlass · uni-app 实验版
 
-目标为 Vue 3 的 H5 和 App-Vue。示例位于 [pages/index](src/pages/index/index.vue)，通过 easycom 加载四个组件。当前不支持小程序、nvue 或 uni-app x。
+目标为 Vue 3 的 H5 和 App-Vue。默认打开 [漫游](src/pages/roam/index.vue)，原来的 [波形示例](src/pages/index/index.vue) 保留在 `/#/pages/index/index`。当前不支持小程序、nvue 或 uni-app x。
+
+## 漫游
+
+这是离线旅行计划示例。路线和里程为演示数据，计划只存储在当前 WebView 的 localStorage 中。右上角菜单可以切换游览顺序、隐藏时间或重置示例数据。
+
+| 页面 | 试用方法 | 主要组件 |
+| --- | --- | --- |
+| 全局 | 切换目的地、查看总预算、打开右上角菜单和关于对话框 | GlassTabs、GlassCarousel、GlassCard、GlassCounter、GlassMenu、GlassDialog |
+| 路线 | 搜索月亮湾、左滑景点打卡、切换出行方式 | GlassSearch、GlassBadge、GlassSwipeList、GlassToaster、GlassPopover、GlassButton |
+| 行囊 | 添加物品、勾选或批量操作、滑动确认 | GlassInput、GlassCheckbox、GlassDropdownMenu、GlassSlideToConfirm |
+| 计划 | 修改日期、人数、交通和预算，展开说明，保存后返回路线 | GlassDateReel、GlassButtonGroup、GlassSelect、GlassSlider、GlassSwitch、GlassAccordion、GlassActionButton |
+
+[漫游视图](../scripts/uni/roam/Roam.vue) 通过 renderjs 在同一个视图层 Vue 树内组合组件。菜单部件、滑动高亮和弹层底层组件由对应的组合控件使用。此处验证的是整页使用场景，当前可在普通 uni-app 模板中通过 easycom 直接使用的独立组件仍为下文四个。
 
 ## 本地运行
 
@@ -22,7 +35,9 @@ npm run dev:h5
 | `npm run build:app` | 输出到 `dist/build/app`，用 HBuilderX 导入此目录运行到手机 |
 | `npm run renderer` | 单独更新视图层脚本，修改原 Vue 组件后需重新生成并刷新 |
 
-## 组件
+真机调试前在 `uni-app/` 执行 `npm run renderer`，再将该目录导入 HBuilderX 并运行到 Android 标准基座。要隔离测试数据，可在仓库根目录执行 `node scripts/uni/roam/build.mjs --test`，左上角会显示「测试中」，期间不读写已保存的计划。执行 `node scripts/uni/roam/build.mjs` 即可恢复。
+
+## 独立组件
 
 ```vue
 <template>

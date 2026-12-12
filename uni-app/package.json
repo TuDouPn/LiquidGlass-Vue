@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "test": "npm run build:h5 && node test.mjs",
-    "renderer": "node ../scripts/uni/build.mjs",
+    "renderer": "node ../scripts/uni/build.mjs && node ../scripts/uni/roam/build.mjs",
     "dev:h5": "npm run renderer && uni -p h5",
     "build:h5": "npm run renderer && uni build -p h5",
     "build:app": "npm run renderer && uni build -p app"
