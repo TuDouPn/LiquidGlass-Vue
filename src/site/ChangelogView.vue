@@ -6,15 +6,6 @@ import { locale, t } from './locale'
 const updates = [
   {
     date: '2026-12-12',
-    title: ['官网启用直接访问的页面路径', 'Direct links to site pages'],
-    description: [
-      '指南、组件详情和测试页使用普通路径，可以直接打开、刷新和分享。旧版带 # 的链接仍会跳到对应页面。',
-      'Guides, component pages, and tests use direct URLs that can be opened, refreshed, and shared. Older links with a hash still open the corresponding page.',
-    ],
-    link: { path: '/guide', label: ['打开指南', 'Open the guide'] },
-  },
-  {
-    date: '2026-12-12',
     title: ['新增滑动操作列表', 'Swipeable action list'],
     description: [
       '新增 GlassSwipeList。每行可显示标题和正文，向左滑动或点按更多按钮可展开操作。同一时间只展开一行，行距和操作按钮圆角可调。官网示例可以切换动态背景，查看拖动和悬停时的玻璃效果。',
