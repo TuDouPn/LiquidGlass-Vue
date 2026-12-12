@@ -135,10 +135,14 @@ const tips = [
           <div><small>总预算</small><b>¥<GlassCounter :value="trip.budget*trip.people" follow /></b></div>
         </GlassCard>
       </aside>
-      <section v-if="tab==='route'" class="panel" data-page="route">
+      <!-- Preserve measured canvas sizes across tab changes. Only the active panel
+           participates in page height, focus and pointer handling. -->
+      <div class="panels">
+      <section :inert="tab!=='route'" data-page="route">
+        <div class="panel" data-glass-plane>
         <div class="line">
           <h2>{{place.label}} · 一日路线</h2>
-          <GlassBadge :text="place.region+' · '+place.km+' km'" class="w-24 bg-teal-700" />
+          <GlassBadge v-show="tab==='route'" :text="place.region+' · '+place.km+' km'" class="w-24 bg-teal-700" />
         </div>
         <div class="searchbox">
           <GlassSearch label="查找目的地" placeholder="搜索目的地或景点" :layers="layers" :on-action="find" empty="没找到这处景点" />
@@ -156,8 +160,10 @@ const tips = [
           </GlassPopover>
           <GlassButton class="cta" material="tinted" @click="tab='plan'">安排出发</GlassButton>
         </div>
+        </div>
       </section>
-      <section v-else-if="tab==='pack'" class="panel" data-page="pack">
+      <section :inert="tab!=='pack'" data-page="pack">
+        <div class="panel" data-glass-plane>
         <div class="line"><h2>行李清单</h2>
           <GlassDropdownMenu label="批量操作" :items="[{value:'all',label:'全部装好'},{value:'none',label:'全部取消'},{value:'remove',label:'移除已装物品',destructive:true}]" @select="batch"/>
         </div>
@@ -173,9 +179,12 @@ const tips = [
           </div>
           <div v-if="!trip.bag.length" class="note">在上方添加第一件物品</div>
         </div>
-        <GlassSlideToConfirm :label="packed?'滑动确认行囊':'请先勾选已装物品'" :disabled="!packed" :on-confirm="finish" success-label="已确认" :reset-after="1800" />
+        <GlassSlideToConfirm :label="packed?'滑动确认行囊':'请先勾选已装物品'" :disabled="!packed"
+          :hint="tab==='pack'" :shimmer="tab==='pack'" :on-confirm="finish" success-label="已确认" :reset-after="1800" />
+        </div>
       </section>
-      <section v-else class="panel" data-page="plan">
+      <section :inert="tab!=='plan'" data-page="plan">
+        <div class="panel" data-glass-plane>
         <div class="line"><h2>出发计划</h2>
           <GlassButtonGroup label="同行人数">
             <GlassButtonGroupItem aria-label="减少人数" :disabled="trip.people<=1" @click="trip.people--"><Minus/></GlassButtonGroupItem>
@@ -190,7 +199,9 @@ const tips = [
         <GlassActionButton label="保存计划" :action="savePlan" pending-label="保存中" success-label="已保存" :reset-after="1600"
           :sweep="{from:'center',change:()=>{tab='route'}}"/>
         <GlassAccordion v-model="expanded" :items="tips" variant="tiles" />
+        </div>
       </section>
+      </div>
     </div>
     <GlassDialog v-model="about" title="关于漫游" description="一个离线旅行计划本，用 LiquidGlass 和 uni-app 构建。滑动封面切换目的地，左滑景点记录到访，行囊和计划随时可改。" confirm-label="知道了" />
     <GlassDialog v-model="reset" title="重置本机行程？" description="打卡、行囊和出发计划都会恢复为初始值。">
@@ -217,6 +228,10 @@ body { background:#f5f7f4; }
 .brand small {font-size:10px;letter-spacing:3px}
 .workspace { grid-template-columns:1.12fr 1fr;align-items:start;gap:30px }
 .workspace aside,.panel {min-width:0}
+.panels {position:relative;min-width:0}
+.panels > section {will-change:opacity}
+.panels > section[inert] {position:absolute;inset:0 0 auto;opacity:0;pointer-events:none}
+#roam {overflow:clip}
 #roam .glass-carousel-controls {position:absolute; bottom:14px;left:0;right:0;pointer-events:none;padding:0}
 #roam .glass-carousel-control-shell {pointer-events:auto}
 #roam .glass-carousel-arrow {margin-inline:12px}

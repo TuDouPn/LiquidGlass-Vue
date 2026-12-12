@@ -20,6 +20,18 @@ try {
   const tab = name => page.getByRole('radio', {name}).tap()
   const heading = text => page.getByRole('heading', {name:text}).waitFor()
   await heading('泸沽湖 · 一日路线')
+  const canvas = await page.locator('[data-page=route] .glass-swipe-card canvas').first().elementHandle()
+  for (const [name, panel] of [['行囊','pack'], ['计划','plan'], ['路线','route']]) {
+    await tab(name)
+    await page.locator(`[data-page=${panel}]:not([inert])`).waitFor()
+    assert.equal(await page.locator('.panels > [inert]').count(), 2)
+    assert.equal(await page.evaluate(() => {
+      const panel = document.querySelector('.panels > :not([inert])')
+      const rect = panel.getBoundingClientRect()
+      return panel.contains(document.elementFromPoint(rect.x + 40, rect.y + 38))
+    }), true)
+  }
+  assert.ok(await canvas.evaluate(c => c.isConnected))
   await page.getByRole('button',{name:'下一站'}).tap()
   await heading('大理 · 一日路线')
   await page.locator('input[role=combobox]').fill('月亮湾')

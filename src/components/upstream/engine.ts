@@ -225,6 +225,8 @@ export type GlassView = {
    * whoever changes the surroundings some other way sets `'changed'`.
    */
   around?: 'moving' | 'changed'
+  /** Overlapping cached panels paint and merge their glass independently. */
+  plane?: Element | null
   visible: boolean
   /** Advance springs; return true while anything still moves. */
   step: (dt: number, reducedMotion: boolean) => boolean
@@ -2528,7 +2530,7 @@ function createEngine(): GlassEngine | null {
     for (const a of pool) {
       const found: { b: Melt; gap: number; k: number; join: number }[] = []
       for (const b of pool) {
-        if (b === a || a.host.contains(b.host) || b.host.contains(a.host)) continue
+        if (b === a || (a.v.plane ?? null) !== (b.v.plane ?? null) || a.host.contains(b.host) || b.host.contains(a.host)) continue
         const soft = cohesionSoftness(Math.min(a.rest, b.rest))
         if (soft <= 0) continue
         const gap = Math.max(Math.abs(b.x - a.x) - a.hx - b.hx, Math.abs(b.y - a.y) - a.hy - b.hy)

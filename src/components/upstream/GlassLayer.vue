@@ -41,6 +41,8 @@ watch(() => [
     if (!canvas || !host || !ctx || !engine) return
 
     const clear = material === 'clear'
+    const plane = host.closest('[data-glass-plane]')
+    const backdropRoot = () => (backdrop ? host.closest(backdrop) : plane) ?? document.body
     let w = 0
     let h = 0
     let hasDroplet = false
@@ -163,6 +165,7 @@ watch(() => [
     const maxScale = () => 1 + (2 * MAX_GROW_PX) / Math.max(w, 1)
     const view: GlassView = {
       canvas,
+      plane,
       ctx,
       dirty: true,
       visible: false,
@@ -466,7 +469,7 @@ watch(() => [
             paint: (around, reach) => {
               const r = host.getBoundingClientRect()
               const box = { left: r.left + (r.width - w) / 2 - padX, top: r.top + (r.height - h) / 2 - padTop, width: w + 2 * padX + spare, height: h + padTop + padBottom }
-              drawAround(around, (backdrop ? host.closest(backdrop) : null) ?? document.body, box, reach, {
+              drawAround(around, backdropRoot(), box, reach, {
                 skip: (el) => el === host || el.hasAttribute('data-glass-skip') || (!!except && el.matches(except)),
                 onStale: dirty,
               })
@@ -481,7 +484,7 @@ watch(() => [
                   page.fill = fill
                   back.fillStyle = fill
                   back.fillRect(-padX, -padTop, w + 2 * padX + spare, h + padTop + padBottom)
-                  const root = (backdrop ? host.closest(backdrop) : null) ?? document.body
+                  const root = backdropRoot()
                   const r = host.getBoundingClientRect()
                   const lx = r.left + (r.width - w) / 2
                   const ly = r.top + (r.height - h) / 2
