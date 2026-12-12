@@ -34,7 +34,7 @@ function actionStyle(action: GlassSwipeListAction): CSSProperties {
   }
 }
 
-let gesture: { pointer: number; x: number; y: number; reveal: number; start: number; offset: number; dragging: boolean } | undefined
+let gesture: { pointer: number; touch: boolean; x: number; y: number; reveal: number; start: number; offset: number; dragging: boolean } | undefined
 
 watch(() => props.open, open => {
   if (open) activated.value = true
@@ -51,7 +51,7 @@ function begin(event: PointerEvent) {
   const transform = getComputedStyle(element).transform
   const offset = transform === 'none' ? 0 : -new DOMMatrixReadOnly(transform).m41
   const start = Math.max(0, Math.min(reveal, offset))
-  gesture = { pointer: event.pointerId, x: event.clientX, y: event.clientY, reveal, start, offset: start, dragging: false }
+  gesture = { pointer: event.pointerId, touch: event.pointerType === 'touch', x: event.clientX, y: event.clientY, reveal, start, offset: start, dragging: false }
 }
 
 function move(event: PointerEvent) {
@@ -62,7 +62,7 @@ function move(event: PointerEvent) {
   const dy = event.clientY - drag.y
   if (!drag.dragging) {
     if (Math.max(Math.abs(dx), Math.abs(dy)) < AXIS_THRESHOLD) return
-    if (Math.abs(dx) <= Math.abs(dy) || (drag.start === 0 && dx > 0)) {
+    if (Math.abs(dx) <= Math.abs(dy)) {
       gesture = undefined
       return
     }
@@ -75,6 +75,17 @@ function move(event: PointerEvent) {
   drag.offset = Math.max(0, Math.min(drag.reveal, drag.start - dx))
   element.style.transform = `translateX(${-drag.offset}px)`
   if (!props.live) followGlass(element)
+}
+
+function keepHorizontalGesture(event: TouchEvent) {
+  const drag = gesture
+  if (!drag?.touch || !event.cancelable || event.touches.length !== 1) return
+  const touch = event.touches[0]
+  const dx = Math.abs(touch.clientX - drag.x)
+  const dy = Math.abs(touch.clientY - drag.y)
+  // Pointer capture keeps events on the row. Cancel the browser's pan separately
+  // once a horizontal swipe wins, regardless of the finger's later direction.
+  if (drag.dragging || (dx >= AXIS_THRESHOLD && dx > dy)) event.preventDefault()
 }
 
 function finish(event: PointerEvent) {
@@ -114,7 +125,7 @@ function select(action: GlassSwipeListAction) {
   <li class="glass-swipe-row" :data-open="open || undefined"
     :style="{ '--glass-swipe-actions-width': `${actions.length * (ACTION_WIDTH + ACTION_GAP)}px` }"
     @keydown.esc="close">
-    <div ref="track" class="glass-swipe-track" @pointermove="move" @pointerup="finish" @pointercancel="finish"
+    <div ref="track" class="glass-swipe-track" @pointermove="move" @touchmove="keepHorizontalGesture" @pointerup="finish" @pointercancel="finish"
       @lostpointercapture.self="finish" @pointerleave="leave">
       <GlassCard class="glass-swipe-card" except=".glass-swipe-actions" :tint="tint" :blur="blur" :live="live" swell
         :style="{ borderRadius: px(radius) }" @pointerdown="begin">
