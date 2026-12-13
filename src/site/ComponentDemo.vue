@@ -3,7 +3,7 @@ import { t } from './locale'
 import { nextTick, ref } from 'vue'
 import { ArrowUpRight, AudioLines, BookOpen, Box, Ellipsis, Sparkles } from 'lucide-vue-next'
 import {
-  GlassAccordion, GlassActionButton, GlassButton, GlassButtonGroup,
+  GlassAccordion, GlassThinkingOrbs, GlassActionButton, GlassButton, GlassButtonGroup,
   GlassCheckbox, GlassDateReel, GlassDialog, GlassDropdownMenu, GlassInput, GlassMenu,
   GlassMenuContent, GlassMenuItem, GlassMenuSeparator, GlassMenuTrigger,
   GlassPopover, GlassSearch, GlassSelect, GlassSlider, GlassSlideToConfirm, GlassSwitch,
@@ -97,6 +97,7 @@ function sweep(event: MouseEvent) {
       <button v-if="actionDone" class="demo-reset" type="button" @click="action?.reset(); actionDone = false">{{ t('还原演示', 'Reset demo') }}</button>
     </div>
     <BadgeExample v-else-if="slug === 'badge'" />
+    <GlassThinkingOrbs v-else-if="slug === 'thinking-orbs'" :size="44" :label="t('正在思考…', 'Thinking…')" />
     <SwipeListPreview v-else-if="slug === 'swipe-list'" />
     <GlassCheckbox v-else-if="slug === 'checkbox'" v-model="checked" :label="t('记住此设备', 'Remember this device')" />
     <GlassSelect v-else-if="slug === 'select'" v-model="selected" :options="options(t('夜色', 'Night'), t('日光', 'Daylight'), t('跟随系统', 'System'))" :label="t('显示主题', 'Display theme')" />

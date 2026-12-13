@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { heroCovered } from './brand-intro'
-import { getGlassEngine, type GlassView, type Rgb } from '../components/upstream/engine'
+import { getGlassEngine, type GlassView } from '../components'
+import type { Rgb } from '../components/upstream/engine'
 
 const field = ref<HTMLCanvasElement>()
 const stage = ref<HTMLDivElement>()

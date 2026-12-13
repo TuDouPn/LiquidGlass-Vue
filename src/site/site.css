@@ -362,7 +362,6 @@ code, kbd, pre { font-family: var(--mono); }
 .example-tabs button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; color: var(--quiet); background: transparent; cursor: pointer; }
 .example-tabs button:hover, .example-tabs button[aria-selected="true"] { color: var(--ink); }
 .example-tabs button[aria-selected="true"] { background: var(--surface); font-weight: 620; }
-.example-filename { min-width: 0; color: var(--quiet); font-size: 12px; overflow-wrap: anywhere; text-align: end; }
 .detail-stage { --grid-size: 40px; min-height: clamp(292px, 35vw, 385px); border-radius: 0 0 15px 15px; }
 .detail-stage .demo-content { font-size: 15px; }
 .detail-stage[data-stage="card"] { display: block; min-height: 0; padding: 0; overflow: hidden; }

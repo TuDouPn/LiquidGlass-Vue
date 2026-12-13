@@ -73,7 +73,7 @@ const count = ref(0)
 | Actions | `GlassButton`, `GlassActionButton`, `GlassButtonGroup`, `GlassTabs`, `GlassSlideToConfirm`, `GlassSwipeList`, `GlassDropdownMenu`, `GlassMenu` |
 | Display | `GlassCard`, `GlassCarousel`, `GlassBadge`, `GlassPopover`, `GlassAccordion` |
 | Forms | `GlassInput`, `GlassSearch`, `GlassSelect`, `GlassSlider`, `GlassSwitch`, `GlassCheckbox`, `GlassDateReel` |
-| Feedback | `GlassDialog`, `GlassToaster`, and `toast()` |
+| Feedback | `GlassThinkingOrbs`, `GlassDialog`, `GlassToaster`, and `toast()` |
 | Page transitions | `sweepPage()` and `sweepFrom()` |
 
 Browse the [interactive example source](src/site/examples/) or the [full list of exports](src/components/index.ts).
@@ -83,6 +83,24 @@ Browse the [interactive example source](src/site/examples/) or the [full list of
 - **Backdrop refraction** uses WebGL2. `GlassCard` falls back to CSS frosting when WebGL2 is unavailable. Refraction is easiest to see over patterns, text, or blocks of color.
 - **Moving backdrops** can be sampled continuously by setting the `live` prop on `GlassCard`. The default setting works for static backdrops.
 - **Sweep transitions** use the browser's View Transition API. When `sweepPage()` returns `false`, run the original page update directly. [Sweep example](src/site/examples/sweep.vue)
+
+### Custom animated glass (experimental API)
+
+Import `getGlassEngine`, `GlassEngine`, and `GlassView` from the package root to share the renderer with components using the same copy of the library. This API may change in future releases.
+
+```ts
+import { getGlassEngine, type GlassEngine, type GlassView } from '@thegw/liquidglass-vue'
+
+// Call in onMounted and run the returned cleanup in onUnmounted.
+function attachGlass(view: GlassView) {
+  const engine: GlassEngine | null = getGlassEngine()
+  if (!engine) return
+  engine.add(view)
+  return () => engine.remove(view)
+}
+```
+
+`getGlassEngine()` returns `null` during SSR or when WebGL2 is unavailable. Keep a static fallback and restore it in `view.lost()`. For continuous motion, update geometry in `step(dt, reducedMotion)` and return `true` while animating. Return `false` when offscreen or when reduced motion is requested. For externally timed updates, set `view.repaint = true` and call `engine.wake()`. See the [homepage example](src/site/HeroGlass.vue).
 
 ## Development and builds
 

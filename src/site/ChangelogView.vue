@@ -5,6 +5,48 @@ import { locale, t } from './locale'
 
 const updates = [
   {
+    date: '2026-12-13',
+    title: ['开放共享玻璃引擎（实验性 API）', 'Shared glass engine (experimental API)'],
+    description: [
+      '从 0.5.0 起，可从包入口导入 getGlassEngine 函数和 GlassEngine、GlassView 类型。自定义动画玻璃体可与内置组件共用渲染引擎，无需复制引擎源码。该接口仍处于实验阶段，后续版本可能调整。',
+      'Version 0.5.0 exports getGlassEngine and the GlassEngine and GlassView types from the package root. Custom animated glass can share the renderer with built-in components without copying the engine source. This experimental API may change in future releases.',
+    ],
+  },
+  {
+    date: '2026-12-13',
+    title: ['新增思考球（Thinking orbs）', 'Introducing Thinking orbs'],
+    description: [
+      'GlassThinkingOrbs 用九种粒子动效展示 Agent 的工作阶段。切换状态时，粒子会从思考时的球体变成检索时的雷达，或在撰写回复时逐行排列。传入 label 即可显示带文字扫光的玻璃胶囊，可分别调节玻璃透明度和动画速度。',
+      'GlassThinkingOrbs animates nine agent states. Particles morph from a sphere while thinking into a radar sweep while searching, then form lines as the agent writes. Set label to show a glass pill with shimmering text. Glass tint and animation speed are independently adjustable.',
+    ],
+    link: { path: '/components/thinking-orbs', label: ['试用思考球', 'Try Thinking orbs'] },
+  },
+  {
+    date: '2026-12-13',
+    title: ['思考球共享动画帧，离屏时暂停绘制', 'Thinking orbs share an animation loop and pause offscreen'],
+    description: [
+      '同一页面的思考球共用一个绘制循环，目标帧率为 60 FPS。文字扫光与粒子同步刷新，撰写状态会跳过画面没有变化的帧。切到后台或滚出视口后暂停绘制，开启系统的减少动态效果选项后显示静态图形。',
+      'All visible orbs share one animation loop targeting 60 FPS. Text shimmer follows the particle updates, and the writing state skips identical frames. Drawing pauses offscreen and in background tabs. Reduced motion shows a still frame.',
+    ],
+  },
+  {
+    date: '2026-12-13',
+    title: ['首页新增互动音量卡和思考球', 'Interactive volume card and Thinking orbs on the homepage'],
+    description: [
+      '首页「动手试试」区域的玻璃卡片会实时折射两条反向流动的彩色色带。拖动滑杆或点击 ±10 按钮，卡片上的音量会同步更新。点按右下角的思考球，可依次体验思考、检索、执行和撰写四种状态。',
+      'In “Try them out”, the volume card refracts two bands of color moving in opposite directions. Drag the slider or use the ±10 buttons to update the volume. Tap the orb to cycle through thinking, searching, working and writing.',
+    ],
+    link: { path: '/', label: ['前往首页体验', 'Try it on the homepage'] },
+  },
+  {
+    date: '2026-12-13',
+    title: ['精简组件示例工具栏', 'Simpler example toolbars'],
+    description: [
+      '组件示例右上角不再显示 .vue 文件名。预览和代码切换、动态背景等示例开关仍可使用。',
+      'Component examples no longer show the .vue filename. The Preview and Code tabs and controls such as the moving background toggle remain available.',
+    ],
+  },
+  {
     date: '2026-12-12',
     title: ['新增滑动操作列表', 'Swipeable action list'],
     description: [

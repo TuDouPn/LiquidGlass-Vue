@@ -1,24 +1,34 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
-import { Pause, Play } from 'lucide-vue-next'
-import { GlassActionButton, GlassButton, GlassButtonGroup, GlassCheckbox, GlassCounter, GlassInput, GlassSlider, GlassSwitch, GlassTabs } from '../components'
+import { Pause, Play, Volume2, VolumeX } from 'lucide-vue-next'
+import { GlassActionButton, GlassButton, GlassButtonGroup, GlassCard, GlassCheckbox, GlassThinkingOrbs, GlassSlider, GlassSwitch, GlassTabs } from '../components'
 import { t } from './locale'
 import GlassMark from './GlassMark.vue'
 
 const track = ref<HTMLElement>()
 const grid = ref<HTMLElement>()
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const animateColors = ref(!reducedMotion.matches)
+function updateMotion() {
+  animateColors.value = !reducedMotion.matches
+}
 const staticLayout = matchMedia('(max-width: 760px), (pointer: coarse), (prefers-reduced-motion: reduce), (max-height: 590px)')
 const isStatic = ref(staticLayout.matches)
 const ready = ref(isStatic.value)
 const settled = ref(isStatic.value)
 const notifications = ref(true)
 const playing = ref(false)
-const nickname = ref('')
+const phase = ref(0)
+const phases = [
+  ['thinking', '正在思考…', 'Thinking…'],
+  ['searching', '检索资料…', 'Searching…'],
+  ['working', '执行任务…', 'Working…'],
+  ['writing', '撰写回复…', 'Writing…'],
+] as const
 const volume = ref(68)
 const period = ref<string | null>('day')
 const checked = ref(true)
-const likes = ref(12846)
-const names = ['Switch', 'Tabs', 'Button', 'Checkbox', 'Counter', 'Slider', 'Action Button', 'Button Group', 'Input']
+const names = ['Switch', 'Tabs', 'Button', 'Checkbox', 'Card', 'Slider', 'Action Button', 'Button Group', 'Thinking orbs']
 const save = () => new Promise<void>(resolve => setTimeout(resolve, 650))
 let cleanup: (() => void) | undefined
 
@@ -117,8 +127,10 @@ onMounted(() => {
     window.addEventListener('scroll', schedule, { passive: true })
   }
   updateLayout()
+  reducedMotion.addEventListener('change', updateMotion)
   staticLayout.addEventListener('change', updateLayout)
   cleanup = () => {
+    reducedMotion.removeEventListener('change', updateMotion)
     staticLayout.removeEventListener('change', updateLayout)
     stopOrbit()
   }
@@ -145,15 +157,24 @@ onUnmounted(() => cleanup?.())
                 <template #icon><component :is="playing ? Pause : Play" /></template>{{ playing ? t('暂停', 'Pause') : t('播放', 'Play') }}
               </GlassButton>
               <GlassCheckbox v-else-if="i === 3" v-model="checked" :label="t('已完成', 'Done')" />
-              <button v-else-if="i === 4" class="count" :aria-label="t('计数加一', 'Add one')" @click="likes++">
-                <GlassCounter :value="likes" /> +
-              </button>
+              <template v-else-if="i === 4">
+                <div class="card-colors" aria-hidden="true">
+                  <div class="color-band"><span></span><span></span></div>
+                  <div class="color-band"><span></span><span></span></div>
+                </div>
+                <GlassCard class="volume-card rounded-[20px]" :live="animateColors">
+                  <component :is="volume ? Volume2 : VolumeX" :size="24" aria-hidden="true" />
+                  <div>{{ t('音量', 'Volume') }}<strong>{{ volume }}%</strong></div>
+                </GlassCard>
+              </template>
               <div v-else-if="i === 5" class="range"><GlassSlider v-model="volume" :label="t('音量', 'Volume')" roll-value /></div>
               <GlassActionButton v-else-if="i === 6" :label="t('保存', 'Save')" :action="save" :pending-label="t('保存中', 'Saving')" :success-label="t('已保存', 'Saved')" />
-              <GlassButtonGroup v-else-if="i === 7" :label="t('调整计数', 'Adjust counter')"
+              <GlassButtonGroup v-else-if="i === 7" :label="t('调整音量', 'Adjust volume')"
                 :options="[{ value: '-10', label: '−10' }, { value: '10', label: '+10' }]"
-                @select="likes += Number($event)" />
-              <div v-else class="range"><GlassInput v-model="nickname" :label="t('昵称', 'Name')" :clear-label="t('清空', 'Clear')" placeholder="LiquidGlass" /></div>
+                @select="volume = Math.max(0, Math.min(100, volume + Number($event)))" />
+              <button v-else class="orb-toggle" :aria-label="t('切换思考球状态', 'Change orb state')" @click="phase = (phase + 1) % phases.length">
+                <GlassThinkingOrbs :state="phases[phase][0]" :label="t(phases[phase][1], phases[phase][2])" :size="34" :paused="!settled" />
+              </button>
             </template>
           </div>
         </div>
@@ -171,7 +192,21 @@ h2 { font-size: clamp(23px,4vw,48px); letter-spacing: -.045em; text-align: cente
 .tile { position: relative; display: grid; grid-template-columns: minmax(0,1fr); place-items: center; padding: 22px 10px 0; border: 1px solid var(--line); border-radius: 19px; background: color-mix(in srgb,var(--panel) 90%,transparent); box-shadow: inset 0 1px 1px #ffffff45,0 6px 22px #32457409; }
 .tile small { position: absolute; top: 12px; left: 16px; color: var(--quiet); font-size: 12px; font-weight: 560; }
 .range { width: 86%; }
-.count { font-weight: 680; font-size: clamp(20px,3vw,34px); cursor: pointer; background: none; border: 0; }
+.card-colors {
+  position: absolute; inset: 22px 0 0; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: center; gap: 6px; overflow: hidden;
+}
+.color-band { display: flex; width: 200%; }
+.color-band span { flex: 0 0 50%; height: 22px; background: linear-gradient(115deg, #438de5 15%, #e79a62 15% 36%, #6fbeaf 36% 59%, #9d83dd 59% 89%, #438de5 89%); }
+.color-band + .color-band span { background: linear-gradient(115deg, #9d83dd 12%, #75baef 12% 38%, #e68698 38% 58%, #eac275 58% 90%, #9d83dd 90%); }
+@media (prefers-reduced-motion: no-preference) {
+  .color-band { animation: band-flow 8s linear infinite; }
+  .color-band + .color-band { animation-duration: 10s; animation-direction: reverse; }
+}
+@keyframes band-flow { to { transform: translateX(-50%); } }
+.volume-card { display: flex; align-items: center; justify-content: center; gap: 12px; width: min(152px, 88%); padding: 13px 0; font-size: 12px; font-weight: 550; }
+.volume-card strong { display: block; font-size: 24px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.orb-toggle { cursor: pointer; padding: 0; border: 0; border-radius: 999px; background: none; font-size: 14px; }
 .emblem { pointer-events: none; position: absolute; inset: 0; display: grid; place-items: center; opacity: var(--mark,1); }
 .emblem::before { content: ''; position: absolute; inset: -20%; background: radial-gradient(ellipse,#8490ff45,transparent 61%); }
 .orb { width: min(26%,31svh); transform: rotate(var(--turn,0deg)) scale(var(--mark,1)); filter: drop-shadow(0 16px 28px #5261cd40); }

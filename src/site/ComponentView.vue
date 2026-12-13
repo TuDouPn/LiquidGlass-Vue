@@ -140,7 +140,7 @@ onBeforeUnmount(() => {
     </nav>
     <div class="docs-body">
       <section class="docs-primary" :aria-label="t('主要预览', 'Main preview')">
-        <ExamplePanel :key="entry.slug" v-bind="primary" :slug="entry.slug" :filename="entry.slug + '.vue'"
+        <ExamplePanel :key="entry.slug" v-bind="primary" :slug="entry.slug"
           :label="t('主要预览', 'Main preview')" :view-props="previewProps">
           <template v-if="tempoPreview || swipePreview" #controls>
             <GlassSwitch v-if="tempoPreview" v-model="previewQuick[tempoPreview]" size="sm" :label="t('快速开合', 'Quick')" class="example-quick-switch" />
@@ -162,10 +162,10 @@ onBeforeUnmount(() => {
         <h2>{{ t('例子', 'Examples') }}</h2>
         <div v-for="demo in examples" :key="demo.slug" class="docs-example">
           <h3 v-if="demo.title" class="docs-example-title">{{ demo.title }}</h3>
-          <ExamplePanel v-bind="componentExamples[demo.slug]" :slug="entry.slug" :filename="demo.slug + '.vue'" :label="demo.title ?? t('例子预览', 'Example preview')" />
+          <ExamplePanel v-bind="componentExamples[demo.slug]" :slug="entry.slug" :label="demo.title ?? t('例子预览', 'Example preview')" />
         </div>
         <p v-if="entry.slug === 'button'">{{ t('每行对比一个属性。按住一枚开启拉动的按钮，再移向同一行的相邻按钮，可以观察玻璃形变。', 'Each row compares one property. Hold a draggable button and move it toward its neighbor to see the glass deform.') }}</p>
-        <a v-if="entry.slug !== 'menu'" class="docs-source" :href="'https://liquidglass.onemorethink.dev/docs/' + entry.slug">
+        <a v-if="entry.slug !== 'menu' && entry.slug !== 'thinking-orbs'" class="docs-source" :href="'https://liquidglass.onemorethink.dev/docs/' + entry.slug">
           {{ t('查看原版示例', 'View original example') }} <ArrowUpRight :size="14" aria-hidden="true" />
         </a>
       </section>

@@ -1,6 +1,8 @@
 import './upstream-utilities.css'
 
 export { default as GlassAccordion } from './GlassAccordion.vue'
+export { default as GlassThinkingOrbs } from './GlassThinkingOrbs.vue'
+export type { ThinkingOrbState } from './thinking-orbs'
 export { default as GlassActionButton } from './GlassActionButton.vue'
 export { default as GlassBadge } from './GlassBadge.vue'
 export { default as GlassButton } from './GlassButton.vue'
@@ -36,6 +38,8 @@ export { sweepPage, sweepFrom, SWEEP, type SweepOptions, type SweepFrom } from '
 export { default as GlassLayer } from './upstream/GlassLayer.vue'
 export { default as GlassLens } from './upstream/GlassTravelLens.vue'
 export { setGlassTempo, glassTempo, QUICK, type GlassTempo } from './upstream/engine'
+/** @experimental Shared renderer for custom animated glass views. */
+export { getGlassEngine, type GlassEngine, type GlassView } from './upstream/engine'
 export type { GlassLayerProps, GlassMaterial, GlassOptics, GlassDroplet } from './upstream/layer'
 export { DATE_REEL, type GlassDateReelMode } from './upstream/date-reel'
 export { SEARCH, SEARCH_QUICK } from './upstream/search-motion'

@@ -51,6 +51,22 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
       ['highlightClassName', 'string', t('静止时选中背景的样式类。', 'CSS class for the selected background at rest.')],
     ],
   },
+  'thinking-orbs': {
+    use: t('将 state 绑定到 Agent 的实际运行阶段，label 显示当前任务。收到第一段回复后可切换到 writing，结束时切到 idle 或卸载组件。', 'Bind state to the current agent phase and describe the task with label. Switch to writing when the first response arrives, then use idle or unmount on completion.'),
+    example: t('行内提示与独立粒子球', 'Inline status and standalone orb'),
+    accessibility: [t('状态变化通过 role="status" 播报。建议提供本地化的 label，省略时使用英文状态名。', 'Status changes are announced using role="status". Provide a localized label or the English state name is used.'), t('系统开启减少动态效果时显示静态图形。', 'Respects reduced motion by displaying a still frame.')],
+    api: [
+      ['state', 'ThinkingOrbState', t('默认 thinking。支持 idle、listening、thinking、planning、searching、connecting、working、solving、writing。', 'Defaults to thinking. Options are idle, listening, thinking, planning, searching, connecting, working, solving and writing.')],
+      ['label', 'string', t('显示带文字的玻璃胶囊。省略时仅显示粒子球。', 'Show a glass pill with text. Omit for a standalone orb.')],
+      ['tint', 'number', t('胶囊的玻璃色罩强度，范围 0–1，默认 0.6。', 'Glass pill tint strength from 0 to 1. Defaults to 0.6.')],
+      ['live', 'boolean', t('背景持续变化时开启实时采样，默认关闭。', 'Enable continuous sampling for moving backgrounds. Off by default.')],
+      ['size', 'number', t('直径 12–256 px，默认 40。', 'Diameter in px from 12 to 256. Defaults to 40.')],
+      ['color', 'string', t('粒子颜色，默认继承文字颜色。', 'Particle color. Inherits text color by default.')],
+      ['speed', 'number', t('播放倍速，默认 1，设为 0 暂停。', 'Speed multiplier. Defaults to 1. Set to 0 to pause.')],
+      ['shimmer', 'boolean', t('文字从左向右扫光，默认开启，速度跟随 speed。', 'Sweep light across the label from left to right. Enabled by default and follows speed.')],
+      ['paused', 'boolean', t('暂停粒子和文字扫光，默认 false。', 'Pause particles and label shimmer. Defaults to false.')],
+    ],
+  },
   badge: {
     use: t('在卡片或列表标题旁标记短状态，例如新功能、测试版或已上线。把关键状态同时写在正文中，方便快速阅读。', 'Show a short status beside a card or list heading, such as New, Beta, or Live. Repeat essential status information in the main text.'),
     example: t('六种状态色', 'Six status colors'),

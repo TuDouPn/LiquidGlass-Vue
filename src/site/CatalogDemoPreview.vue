@@ -2,6 +2,7 @@
 import { ArrowRight, ArrowUpRight, AudioLines, ChevronDown, ChevronLeft, ChevronRight, Ellipsis, Mail, Package, Play, Search, Sparkles } from 'lucide-vue-next'
 import { t } from './locale'
 import type { ComponentSlug } from './catalog'
+import { GlassThinkingOrbs } from '../components'
 
 defineProps<{ slug: ComponentSlug }>()
 
@@ -21,7 +22,10 @@ function triggerLabel(slug: ComponentSlug) {
 </script>
 
 <template>
-  <div v-if="slug === 'carousel'" class="catalog-demo-preview carousel-preview" aria-hidden="true">
+  <div v-if="slug === 'thinking-orbs'" class="catalog-demo-preview" aria-hidden="true">
+    <GlassThinkingOrbs paused :size="44" :label="t('正在思考…', 'Thinking…')" />
+  </div>
+  <div v-else-if="slug === 'carousel'" class="catalog-demo-preview carousel-preview" aria-hidden="true">
     <div class="carousel-preview-frame">
       <div class="carousel-preview-slides">
         <span /><strong>{{ t('极光紫', 'Aurora violet') }}</strong><span />

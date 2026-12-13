@@ -73,7 +73,7 @@ const count = ref(0)
 | 操作 | `GlassButton`、`GlassActionButton`、`GlassButtonGroup`、`GlassTabs`、`GlassSlideToConfirm`、`GlassSwipeList`、`GlassDropdownMenu`、`GlassMenu` |
 | 展示 | `GlassCard`、`GlassCarousel`、`GlassBadge`、`GlassPopover`、`GlassAccordion` |
 | 表单 | `GlassInput`、`GlassSearch`、`GlassSelect`、`GlassSlider`、`GlassSwitch`、`GlassCheckbox`、`GlassDateReel` |
-| 反馈 | `GlassDialog`、`GlassToaster` 与 `toast()` |
+| 反馈 | `GlassThinkingOrbs`、`GlassDialog`、`GlassToaster` 与 `toast()` |
 | 页面转场 | `sweepPage()` 与 `sweepFrom()` |
 
 查看 [交互示例源码](src/site/examples/) 或 [完整导出清单](src/components/index.ts)。
@@ -83,6 +83,24 @@ const count = ref(0)
 - **背景折射**依赖 WebGL2。以 `GlassCard` 为例，浏览器无法使用 WebGL2 时会显示 CSS 磨砂样式。透过玻璃观察图案、文字或色块时，折射更容易看见。
 - **动态背景**可以通过 `GlassCard` 的 `live` 属性持续采样，例如卡片后方有滚动色带时。静态背景可使用默认设置。
 - **扫幕转场**依赖浏览器的 View Transition API。`sweepPage()` 返回 `false` 时，可直接执行原本的页面更新逻辑。[扫幕示例](src/site/examples/sweep.vue)
+
+### 自定义动画玻璃体（实验性 API）
+
+从包入口导入 `getGlassEngine`、`GlassEngine` 和 `GlassView`，让自定义玻璃体与同一份库中的组件共享渲染引擎。此接口可能在后续版本中调整。
+
+```ts
+import { getGlassEngine, type GlassEngine, type GlassView } from '@thegw/liquidglass-vue'
+
+// 在 onMounted 中调用，在 onUnmounted 中调用返回的清理函数。
+function attachGlass(view: GlassView) {
+  const engine: GlassEngine | null = getGlassEngine()
+  if (!engine) return
+  engine.add(view)
+  return () => engine.remove(view)
+}
+```
+
+服务端或 WebGL2 不可用时，`getGlassEngine()` 返回 `null`。请保留静态回退，并在 `view.lost()` 中恢复它。连续动画可在 `step(dt, reducedMotion)` 中更新几何参数并返回 `true`，离屏或减少动态效果时返回 `false`。若由外部时钟更新，设置 `view.repaint = true` 后调用 `engine.wake()`。详见[首页玻璃体示例](src/site/HeroGlass.vue)。
 
 ## 开发与构建
 
