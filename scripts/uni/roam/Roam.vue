@@ -9,7 +9,7 @@ import {
   GlassMenuSeparator, GlassMenuSub, GlassMenuSubTrigger, GlassMenuSubContent, GlassPopover,
   GlassSearch, GlassSelect, GlassSlider, GlassSlideToConfirm, GlassSwipeList, GlassSwitch, GlassTabs,
   GlassToaster, createToaster,
-} from '../../../src/components'
+} from '../components'
 import Scene from './Scene.vue'
 
 const places = [
@@ -36,14 +36,19 @@ if (!testing) {
 if (!trip.date) trip.date = today
 if (!places[trip.page - 1]) trip.page = 1
 const tab = ref('route'), draft = ref(''), pop = ref(false), about = ref(false), reset = ref(false)
+// Older Android WebViews serialize false as inert="false", which still matches [inert].
+const nativeInert = 'inert' in HTMLElement.prototype
 const expanded = ref([])
 const toaster = createToaster()
 const place = computed(()=>places[trip.page - 1] || places[0])
 const packed = computed(()=>trip.bag.filter(item=>item.checked).length)
+// Each row represents a time slot. Keep its glass mounted when its place changes.
+const openStop = ref(null)
+watch(() => [trip.page, trip.order], () => { openStop.value = null })
 const stops = computed(()=>{
   const list = [...place.value.stops]
   if (trip.order === 'reverse') list.reverse()
-  return list.map((name,i)=>({id:name,title:name,description:trip.showTime?['09:00 · 上午','13:00 · 午后','17:00 · 傍晚'][i]:''}))
+  return list.map((name,i)=>({id:i,title:name,description:trip.showTime?['09:00 · 上午','13:00 · 午后','17:00 · 傍晚'][i]:''}))
 })
 const results = places.flatMap((p,i)=>[p.label,...p.stops].map(label=>({value:String(i)+'-'+label,label,description:p.region+' · '+p.label,icon:MapPin})))
 const layers = [{value:'places',label:'景点',items:results,icon:MapPin}]
@@ -52,8 +57,8 @@ function find(item) {
   toaster.success('已定位至' + place.value.label, { description:item.label })
 }
 function visit(action,item) {
-  const idx=trip.done.indexOf(item.id)
-  if(idx===-1) trip.done.push(item.id)
+  const idx=trip.done.indexOf(item.title)
+  if(idx===-1) trip.done.push(item.title)
   else trip.done.splice(idx,1)
   toaster.success(idx===-1?'已打卡':'已取消打卡',{description:item.title})
 }
@@ -102,8 +107,8 @@ const tips = [
         <template #icon="{option}"><component :is="icons[option.value]" :size="16" /></template>
       </GlassTabs>
       <GlassMenu>
-        <GlassMenuTrigger aria-label="更多选项" class="w-11 px-0"><Ellipsis /></GlassMenuTrigger>
-        <GlassMenuContent align="end" class="min-w-48">
+        <GlassMenuTrigger aria-label="更多选项" class="roam-icon-button px-0"><Ellipsis /></GlassMenuTrigger>
+        <GlassMenuContent align="end" class="roam-menu">
           <GlassMenuGroup>
             <GlassMenuLabel>路线显示</GlassMenuLabel>
             <GlassMenuCheckboxItem v-model:checked="trip.showTime" value="time">显示时间</GlassMenuCheckboxItem>
@@ -137,20 +142,20 @@ const tips = [
       </aside>
       <!-- Preserve measured canvas sizes across tab changes. Only the active panel
            participates in page height, focus and pointer handling. -->
-      <div class="panels">
-      <section :inert="tab!=='route'" data-page="route">
+      <div class="panels" :class="{ 'no-inert': !nativeInert }">
+      <section :inert="tab==='route' ? null : true" data-glass-panel data-page="route">
         <div class="panel" data-glass-plane>
         <div class="line">
           <h2>{{place.label}} · 一日路线</h2>
-          <GlassBadge v-show="tab==='route'" :text="place.region+' · '+place.km+' km'" class="w-24 bg-teal-700" />
+          <GlassBadge :text="place.region+' · '+place.km+' km'" class="roam-badge" />
         </div>
         <div class="searchbox">
           <GlassSearch label="查找目的地" placeholder="搜索目的地或景点" :layers="layers" :on-action="find" empty="没找到这处景点" />
         </div>
-        <div class="line note"><span>左滑景点打卡</span><span>{{stops.filter(s=>trip.done.includes(s.id)).length}} / {{stops.length}} 已到访</span></div>
-        <GlassSwipeList :items="stops" :actions="[{id:'visit',label:'切换打卡',color:'#64dbc4',radius:20}]" :gap="10" :radius="22"
+        <div class="line note"><span>左滑景点打卡</span><span>{{stops.filter(s=>trip.done.includes(s.title)).length}} / {{stops.length}} 已到访</span></div>
+        <GlassSwipeList v-model:open-item="openStop" :items="stops" :actions="[{id:'visit',label:'切换打卡',color:'#64dbc4',radius:20}]" :gap="10" :radius="22"
           :tint=".44" open-label="展开操作" close-label="收起操作" aria-label="景点" @action="visit">
-          <template #leading="{item}"><span class="pin" :class="{visited:trip.done.includes(item.id)}"><Check v-if="trip.done.includes(item.id)" :size="18"/><MapPin v-else :size="17"/></span></template>
+          <template #leading="{item}"><span class="pin" :class="{visited:trip.done.includes(item.title)}"><Check v-if="trip.done.includes(item.title)" :size="18"/><MapPin v-else :size="17"/></span></template>
         </GlassSwipeList>
         <div class="line">
           <GlassPopover v-model="pop" label="出行方式" :trigger="methods.find(m=>m.value===trip.mode).label">
@@ -162,14 +167,14 @@ const tips = [
         </div>
         </div>
       </section>
-      <section :inert="tab!=='pack'" data-page="pack">
+      <section :inert="tab==='pack' ? null : true" data-glass-panel data-page="pack">
         <div class="panel" data-glass-plane>
         <div class="line"><h2>行李清单</h2>
           <GlassDropdownMenu label="批量操作" :items="[{value:'all',label:'全部装好'},{value:'none',label:'全部取消'},{value:'remove',label:'移除已装物品',destructive:true}]" @select="batch"/>
         </div>
         <form class="line" @submit.prevent="add">
           <GlassInput class="flex-1 min-w-0" label="添加物品" v-model="draft" placeholder="例如，相机" clear-label="清空" />
-          <GlassButton type="submit" aria-label="添加" class="cta w-11 px-0" material="tinted" :disabled="!draft.trim()"><Plus/></GlassButton>
+          <GlassButton type="submit" aria-label="添加" class="cta roam-icon-button px-0" material="tinted" :disabled="!draft.trim()"><Plus/></GlassButton>
         </form>
         <div class="line note"><span>{{trip.packed?'行囊已确认':'已装物品'}}</span><span>{{packed}} / {{trip.bag.length}}</span></div>
         <div class="packing">
@@ -183,7 +188,7 @@ const tips = [
           :hint="tab==='pack'" :shimmer="tab==='pack'" :on-confirm="finish" success-label="已确认" :reset-after="1800" />
         </div>
       </section>
-      <section :inert="tab!=='plan'" data-page="plan">
+      <section :inert="tab==='plan' ? null : true" data-glass-panel data-page="plan">
         <div class="panel" data-glass-plane>
         <div class="line"><h2>出发计划</h2>
           <GlassButtonGroup label="同行人数">
@@ -212,6 +217,9 @@ const tips = [
 </template>
 
 <style>
+.roam-icon-button {width:2.75rem}
+.roam-menu {min-width:12rem}
+.roam-badge {width:6rem;background-color:#0f766e}
 @layer base {
   *,::before,::after { box-sizing:border-box; border:0 solid }
   button,input { font:inherit; color:inherit; background:transparent; padding:0 }
@@ -231,6 +239,7 @@ body { background:#f5f7f4; }
 .panels {position:relative;min-width:0}
 .panels > section {will-change:opacity}
 .panels > section[inert] {position:absolute;inset:0 0 auto;opacity:0;pointer-events:none}
+.panels.no-inert > section[inert] {visibility:hidden}
 #roam {overflow:clip}
 #roam .glass-carousel-controls {position:absolute; bottom:14px;left:0;right:0;pointer-events:none;padding:0}
 #roam .glass-carousel-control-shell {pointer-events:auto}

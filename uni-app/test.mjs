@@ -15,15 +15,42 @@ try {
   page.on('pageerror', error => { console.error(error); errors.push(error.message) })
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()) })
   page.setDefaultTimeout(5000)
+  // A new Chrome profile compiles the WebGL2 programs from a cold shader
+  // cache. Measure this separately from the five-second interaction checks.
+  const start = performance.now()
   await page.goto(server.resolvedUrls.local[0])
-  await page.locator('[data-page=route] [data-glass-ready]').first().waitFor()
+  await page.locator('[data-page=route] [data-glass-ready]').first().waitFor({ timeout: 12000 })
+  console.log('Roam first glass ready in', Math.round(performance.now()-start), 'ms')
   const tab = name => page.getByRole('radio', {name}).tap()
   const heading = text => page.getByRole('heading', {name:text}).waitFor()
   await heading('泸沽湖 · 一日路线')
   const canvas = await page.locator('[data-page=route] .glass-swipe-card canvas').first().elementHandle()
+  // Check real WebGL animation as well as the retained DOM. Avoid FPS limits
+  // here since the desktop test can use a software WebGL renderer.
+  await page.evaluate(() => {
+    const ctx = CanvasRenderingContext2D.prototype
+    const draw = ctx.drawImage, fill = ctx.fillText
+    let hidden = 0, labels = 0, frames = 0
+    ctx.drawImage = function(...args) {
+      if (this.canvas.closest('[data-glass-panel][inert]')) hidden++
+      if (this.canvas.matches('header [role=radiogroup] > canvas')) frames++
+      return draw.apply(this,args)
+    }
+    ctx.fillText = function(text,...args) {
+      if (text==='行囊') labels++
+      return fill.call(this,text,...args)
+    }
+    window.lensStats = () => ({hidden,labels,frames})
+    window.unhookLens = () => { ctx.drawImage = draw; ctx.fillText = fill }
+  })
   for (const [name, panel] of [['行囊','pack'], ['计划','plan'], ['路线','route']]) {
     await tab(name)
     await page.locator(`[data-page=${panel}]:not([inert])`).waitFor()
+    if (panel==='pack') {
+      await page.waitForFunction(() => window.lensStats().frames >= 12)
+      const {frames,labels} = await page.evaluate(() => window.lensStats())
+      assert.ok(labels > 0 && labels < frames*2, 'Moving the lens should reuse its label textures')
+    }
     assert.equal(await page.locator('.panels > [inert]').count(), 2)
     assert.equal(await page.evaluate(() => {
       const panel = document.querySelector('.panels > :not([inert])')
@@ -31,9 +58,64 @@ try {
       return panel.contains(document.elementFromPoint(rect.x + 40, rect.y + 38))
     }), true)
   }
+  assert.equal(await page.evaluate(() => window.lensStats().hidden), 0)
+  await page.evaluate(() => window.unhookLens())
   assert.ok(await canvas.evaluate(c => c.isConnected))
+  const openStop = page.locator('[aria-label^="展开操作"]').first()
+  const reached = async number => {
+    await page.waitForFunction(n => {
+      const rect = selector => document.querySelector(selector)?.getBoundingClientRect()
+      const slide = rect('.glass-carousel-item[data-active]')
+      const view = rect('.glass-carousel-viewport')
+      const marker = rect('.glass-carousel-indicator[data-positioned]')
+      const dot = rect('[data-carousel-page="' + n + '"]')
+      return !document.querySelector('[data-glass-glide], [data-glass-handoff]') &&
+        slide && view && marker && dot && Math.abs(slide.left - view.left) < 2 &&
+        Math.abs(marker.left + marker.width / 2 - dot.left - dot.width / 2) < 1
+    }, number)
+  }
+  await openStop.tap()
+  await page.locator('[data-open] .glass-swipe-action').tap()
+  await page.getByText('1 / 3 已到访').waitFor()
+  await openStop.tap()
+  await page.locator('.glass-swipe-row[data-open]').waitFor()
   await page.getByRole('button',{name:'下一站'}).tap()
   await heading('大理 · 一日路线')
+  await reached(2)
+  await page.getByText('0 / 3 已到访').waitFor()
+  assert.equal(await page.locator('.glass-swipe-row[data-open]').count(), 0)
+  assert.ok(await canvas.evaluate(c => c.isConnected), 'Switching places should reuse the time slot glass')
+  await page.getByRole('button',{name:'上一站'}).tap()
+  await reached(1)
+  await heading('泸沽湖 · 一日路线')
+  await page.getByText('1 / 3 已到访').waitFor()
+  // Reverse a running transition without snapping to the destination first.
+  const reversed = await page.evaluate(async () => {
+    const item = document.querySelector('.glass-carousel-item')
+    const x = () => item.getBoundingClientRect().left
+    const start = x()
+    document.querySelector('.glass-carousel-arrow.is-next').click()
+    const track = document.querySelector('.glass-carousel-track')
+    const animation = track.getAnimations()[0]
+    if (!animation) return false
+    await animation.ready
+    animation.pause()
+    // A pending compositor animation must still cover the new scroll offset.
+    animation.currentTime = -20
+    if (Math.abs(x() - start) >= 2) return false
+    animation.currentTime = 190
+    const middle = x()
+    document.querySelector('.glass-carousel-arrow.is-previous').click()
+    return start - middle > 5 && start - middle < item.offsetWidth - 5 && Math.abs(x() - middle) < 2
+  })
+  assert.ok(reversed, 'Pending motion and reversals must start at the visible position')
+  await reached(1)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.getByRole('button',{name:'下一站'}).tap()
+  await heading('大理 · 一日路线')
+  assert.equal(await page.locator('[data-glass-glide]').count(), 0)
+  await reached(2)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.locator('input[role=combobox]').fill('月亮湾')
   await page.locator('[data-slot=command-item]').first().tap()
   await heading('喀纳斯 · 一日路线')

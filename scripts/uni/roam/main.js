@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-import '../../../src/components/upstream-utilities.css'
+import '../components/upstream-utilities.css'
 import Roam from './Roam.vue'
 
 export function mount(host) {

@@ -1,11 +1,11 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
-@source "../../src/components/GlassCard.vue";
-@source "../../src/components/GlassButton.vue";
-@source "../../src/components/GlassSlider.vue";
-@source "../../src/components/GlassSwitch.vue";
-@source "../../src/components/upstream/GlassSwap.ts";
+@source "./components/GlassCard.vue";
+@source "./components/GlassButton.vue";
+@source "./components/GlassSlider.vue";
+@source "./components/GlassSwitch.vue";
+@source "./components/upstream/GlassSwap.ts";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {

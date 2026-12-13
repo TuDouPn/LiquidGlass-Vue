@@ -1,3 +1,4 @@
+import { uniBoundary } from './boundary.mjs'
 import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
 import vue from '@vitejs/plugin-vue'
@@ -8,7 +9,7 @@ process.chdir(fileURLToPath(new URL('../../', import.meta.url)))
 await build({
   configFile: false,
   publicDir: false,
-  plugins: [vue(), tailwindcss()],
+  plugins: [uniBoundary(), vue(), tailwindcss()],
   // Keep Tailwind utility names and resets out of the host application's styles.
   css: {
     postcss: {

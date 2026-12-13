@@ -1,8 +1,8 @@
 import { createApp, h, onUnmounted, shallowRef } from 'vue'
-import GlassCard from '../../src/components/GlassCard.vue'
-import GlassButton from '../../src/components/GlassButton.vue'
-import GlassSwitch from '../../src/components/GlassSwitch.vue'
-import GlassSlider from '../../src/components/GlassSlider.vue'
+import GlassCard from './components/GlassCard.vue'
+import GlassButton from './components/GlassButton.vue'
+import GlassSwitch from './components/GlassSwitch.vue'
+import GlassSlider from './components/GlassSlider.vue'
 import css from './renderer.css?inline'
 
 const style = document.createElement('style')

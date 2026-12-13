@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": ["components/**/*.ts", "components/**/*.vue"],
+  "compilerOptions": { "noEmit": true }
+}
