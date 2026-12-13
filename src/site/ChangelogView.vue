@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { ArrowRight } from 'lucide-vue-next'
+import { version } from '../../package.json'
 import { locale, t } from './locale'
 
 const updates = [
@@ -171,7 +172,10 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
   <article class="guide">
     <header class="page-head">
       <div class="breadcrumb">{{ t('开始使用', 'Getting started') }}</div>
-      <h1>{{ t('更新日志', 'Changelog') }}</h1>
+      <div class="changelog-title">
+        <h1>{{ t('更新日志', 'Changelog') }}</h1>
+        <span class="version"><span class="sr-only">{{ t('当前版本', 'Current version') }} </span>v{{ version }}</span>
+      </div>
     </header>
 
     <ol class="timeline">
@@ -194,6 +198,22 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
 </template>
 
 <style scoped>
+.changelog-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px clamp(12px, 1.4vw, 20px);
+}
+
+.version {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font: 600 14px/1.3 var(--mono);
+  color: var(--focus);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
 .timeline {
   margin: 32px 0 0;
   padding: 0;
