@@ -161,6 +161,7 @@ watch(() => [
       else host.style.removeProperty('--glass-bend')
     }
     const maxScale = () => 1 + (2 * MAX_GROW_PX) / Math.max(w, 1)
+    const scrollPanel = host.closest<HTMLElement>('[data-glass-scroll="settled"]')
     const view: GlassView = {
       canvas,
       ctx,
@@ -173,7 +174,8 @@ watch(() => [
       pull: pull && swell,
       grow: 1,
       step: (dt, still) => {
-        if (still) {
+        // A panel in transit already animates its entire inert preview.
+        if (still || scrollPanel?.inert) {
           press.x = growX.x = growY.x = press.v = growX.v = growY.v = 0
           drop.x = hasDroplet && props.droplet === 'apart' ? 1 : 0
           drop.v = 0
@@ -748,8 +750,21 @@ watch(() => [
     // read from where the glass now is, would show the page sliding the wrong way). A box that
     // scrolls under the glass changes what the glass shows, so the picture follows it (`under`)
     // until the scroll rests. One that scrolls elsewhere on the page is nothing to the glass.
+    // An opt-in panel can move as one surface with its contents. Keep its cached
+    // reflection during page scroll, but still follow scrolls inside the panel.
+    let scrollTimer = 0
+    const refreshAfterScroll = () => {
+      page.stale = true
+      view.repaint = true
+      engine.wake()
+    }
     const onScroll = (e: Event) => {
       const box = e.target instanceof Element ? e.target : null
+      if (!box && scrollPanel) {
+        clearTimeout(scrollTimer)
+        if (view.visible) scrollTimer = window.setTimeout(refreshAfterScroll, 100)
+        return
+      }
       if (!box) page.scrolled = true
       else if (box.contains(host)) page.stale = true
       else {
@@ -774,6 +789,7 @@ watch(() => [
 
     onCleanup(() => {
       engine.remove(view)
+      clearTimeout(scrollTimer)
       clearTimeout(page.timer)
       clearTimeout(page.followTimer)
       ctx.clearRect(0, 0, canvas.width, canvas.height)

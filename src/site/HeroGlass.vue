@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { heroCovered } from './brand-intro'
 import { getGlassEngine, type GlassView, type Rgb } from '../components/upstream/engine'
 
 const field = ref<HTMLCanvasElement>()
@@ -127,7 +128,7 @@ onMounted(() => {
         },
         tune: {
           rim: 1.65, rimWidth: 0.8, inner: 0.46, reflection: 1.12, caustic: 0.62,
-          iridescence: { intensity: 0.36, angle: -1.96 + 0.4 * Math.sin(phase + 0.55) },
+          iridescence: { intensity: 0.27 + 0.08 * Math.cos(phase * 2), angle: -1.96 + 0.88 * Math.sin(phase + 0.55) },
         },
         cursorLight: finePointer.matches, pointerLight: false,
         screenX: box.left + cx / resolution,
@@ -155,7 +156,7 @@ onMounted(() => {
   }
 
   function syncAnimation() {
-    if (gpuAvailable && view.visible && !document.hidden && finePointer.matches && !reducedMotion.matches) {
+    if (gpuAvailable && view.visible && !heroCovered.value && !document.hidden && finePointer.matches && !reducedMotion.matches) {
       if (timer) return
       clock = performance.now()
       timer = window.setInterval(advance, frameInterval)
@@ -195,6 +196,7 @@ onMounted(() => {
   const theme = new MutationObserver(invalidate)
   theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
   document.addEventListener('visibilitychange', syncAnimation)
+  watch(heroCovered, syncAnimation)
   reducedMotion.addEventListener('change', syncAnimation)
   finePointer.addEventListener('change', syncAnimation)
   engine?.add(view)
@@ -241,7 +243,6 @@ onUnmounted(() => dispose?.())
   width: min(1280px, 100%);
   height: min(820px, 100%);
   transform: translate(-50%, -50%);
-  background-color: var(--page);
 }
 
 .hero-glass-field[width='0'] {

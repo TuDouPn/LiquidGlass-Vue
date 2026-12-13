@@ -7,9 +7,15 @@ import { catalog, categoryLabel } from './catalog'
 import GitHubLink from './GitHubLink.vue'
 import { locale, t } from './locale'
 import SiteFooter from './SiteFooter.vue'
+import GlassMark from './GlassMark.vue'
+import SiteLight from './SiteLight.vue'
+import { playBrandIntro } from './brand-intro'
 
 const router = useRouter()
 const route = useRoute()
+const brand = ref<HTMLElement>()
+const curtain = ref<HTMLElement>()
+let stopIntro: (() => void) | undefined
 const navItems = [
   { section: 'home', to: '/', label: '首页', labelEn: 'Home' },
   { section: 'components', to: '/components', label: '组件', labelEn: 'Components' },
@@ -110,12 +116,19 @@ function shortcuts(event: KeyboardEvent) {
   if (event.key === 'Escape') mobileOpen.value = false
 }
 watch(query, () => { highlighted.value = 0 })
-watch(() => route.path, () => { mobileOpen.value = false })
+watch(() => route.path, () => {
+  stopIntro?.()
+  mobileOpen.value = false
+})
 onMounted(() => {
+  if (location.pathname === '/' && !location.hash && brand.value && curtain.value) {
+    stopIntro = playBrandIntro(brand.value, curtain.value)
+  }
   window.addEventListener('keydown', shortcuts)
   systemTheme.addEventListener('change', syncSystemTheme)
 })
 onUnmounted(() => {
+  stopIntro?.()
   window.removeEventListener('keydown', shortcuts)
   systemTheme.removeEventListener('change', syncSystemTheme)
 })
@@ -124,7 +137,16 @@ onUnmounted(() => {
 <template>
   <header class="site-header" data-sweep-above>
     <div class="page-wrap header-inner">
-      <RouterLink class="wordmark" to="/" :aria-label="t('LiquidGlass-Vue 首页', 'LiquidGlass-Vue home')">LiquidGlass-Vue</RouterLink>
+      <div ref="curtain" class="brand-curtain" aria-hidden="true" />
+      <RouterLink class="wordmark" to="/" :aria-label="t('LiquidGlass-Vue 首页', 'LiquidGlass-Vue home')">
+        <span ref="brand" class="brand">
+          <GlassMark />
+          <span class="brand-name">
+            <span>LiquidGlass-Vue</span>
+            <svg aria-hidden="true"><text y="50%" dy=".35em">LiquidGlass-Vue</text></svg>
+          </span>
+        </span>
+      </RouterLink>
       <nav class="site-nav" :aria-label="t('主导航', 'Main navigation')" :data-open="mobileOpen">
         <GlassLens :value="activeNav" orientation="horizontal" :disabled="mobileOpen" />
         <RouterLink v-for="item in navItems" :key="item.section" :to="item.to" custom v-slot="{ href, navigate, isExactActive }">
@@ -159,6 +181,7 @@ onUnmounted(() => {
     </div>
   </header>
 
+  <SiteLight v-if="activeNav === 'home' || activeNav === 'components' || activeNav === 'guide'" />
   <main id="main" tabindex="-1"><RouterView /></main>
 
   <SiteFooter />
