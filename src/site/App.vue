@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { Box, ChevronDown, Languages, Menu, Moon, Search, Sun, X } from 'lucide-vue-next'
+import { Box, Check, ChevronDown, Languages, Menu, Moon, Search, Sun, X } from 'lucide-vue-next'
+import { Select, SelectContent, SelectItem, SelectLabel, SelectList, SelectTrigger, SelectValue } from '@ui-sdk/vue/select'
 import { useRoute, useRouter } from 'vue-router'
-import { GlassLens, GlassSelect, GlassToaster, sweepFrom, sweepPage } from '../components'
+import { GlassLens, GlassToaster, sweepFrom, sweepPage } from '../components'
 import { catalog, categoryLabel } from './catalog'
 import GitHubLink from './GitHubLink.vue'
 import { locale, t } from './locale'
@@ -158,15 +159,22 @@ onUnmounted(() => {
         </RouterLink>
       </nav>
       <div class="header-actions">
-        <div class="header-language" :title="t('切换语言', 'Change language')">
-          <GlassSelect compact :label="t('切换语言', 'Change language')" :model-value="locale" :options="languageOptions"
-            @update:model-value="changeLocale">
-            <template #trigger>
-              <Languages :size="18" aria-hidden="true" />
-              <ChevronDown :size="12" class="language-chevron" aria-hidden="true" />
-            </template>
-          </GlassSelect>
-        </div>
+        <Select :value="locale" :items="languageOptions" @value-change="changeLocale">
+          <SelectLabel class="sr-only">{{ t('切换语言', 'Change language') }}</SelectLabel>
+          <SelectTrigger class="header-button header-language" :title="t('切换语言', 'Change language')">
+            <SelectValue class="sr-only" />
+            <Languages :size="18" aria-hidden="true" />
+            <ChevronDown :size="12" class="language-chevron" aria-hidden="true" />
+          </SelectTrigger>
+          <SelectContent class="language-menu" :side-offset="8">
+            <SelectList>
+              <SelectItem v-for="option in languageOptions" :key="option.value" :value="option.value" :lang="option.value">
+                {{ option.label }}
+                <Check v-if="locale === option.value" :size="15" aria-hidden="true" />
+              </SelectItem>
+            </SelectList>
+          </SelectContent>
+        </Select>
         <button class="header-button" type="button" :aria-label="t('搜索组件', 'Search components')" :title="t('搜索组件', 'Search components')" @click="openSearch">
           <Search :size="18" aria-hidden="true" />
         </button>

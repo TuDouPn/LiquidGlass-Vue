@@ -240,10 +240,11 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
 }
 
 .timeline-entry time {
-  padding-top: 4px;
+  padding-top: 2px;
   color: var(--quiet);
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 15px;
+  line-height: 20px;
 }
 
 .timeline-line {
