@@ -189,7 +189,8 @@ onUnmounted(() => {
     </div>
   </header>
 
-  <SiteLight v-if="activeNav === 'home' || activeNav === 'components' || activeNav === 'guide'" />
+  <SiteLight v-if="activeNav === 'home' || activeNav === 'components' || activeNav === 'guide'"
+    :class="{ 'site-light-still': route.path === '/components' }" />
   <main id="main" tabindex="-1"><RouterView /></main>
 
   <SiteFooter />

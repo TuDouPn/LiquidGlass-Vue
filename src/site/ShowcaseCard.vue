@@ -14,7 +14,7 @@ defineProps<{ entry: (typeof catalog)[number]; featured?: boolean; showDemo: boo
 </script>
 
 <template>
-  <article class="showcase-card" :class="{ 'showcase-featured': featured }">
+  <article class="showcase-card" :class="{ 'showcase-featured': featured }" data-glass-snapshot-root>
     <div class="showcase-caption">
       <code v-if="featured" class="showcase-identifier">{{ entry.component }}</code>
       <h2>

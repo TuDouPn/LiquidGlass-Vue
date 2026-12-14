@@ -162,6 +162,14 @@ watch(() => [
     }
     const maxScale = () => 1 + (2 * MAX_GROW_PX) / Math.max(w, 1)
     const scrollPanel = host.closest<HTMLElement>('[data-glass-scroll="settled"]')
+    // An opaque panel can supply the whole picture while the glass stays inside it.
+    const snapshotRoot = (r: DOMRect) => {
+      if (backdrop) return host.closest(backdrop) ?? document.body
+      const root = host.closest('[data-glass-snapshot-root]')
+      if (!root) return document.body
+      const b = root.getBoundingClientRect()
+      return r.left >= b.left && r.top >= b.top && r.right <= b.right && r.bottom <= b.bottom ? root : document.body
+    }
     const view: GlassView = {
       canvas,
       ctx,
@@ -472,7 +480,7 @@ watch(() => [
             paint: (around, reach) => {
               const r = host.getBoundingClientRect()
               const box = { left: r.left + (r.width - w) / 2 - padX, top: r.top + (r.height - h) / 2 - padTop, width: w + 2 * padX + spare, height: h + padTop + padBottom }
-              drawAround(around, (backdrop ? host.closest(backdrop) : null) ?? document.body, box, reach, {
+              drawAround(around, snapshotRoot(r), box, reach, {
                 skip: (el) => el === host || el.hasAttribute('data-glass-skip') || (!!except && el.matches(except)),
                 onStale: dirty,
               })
@@ -487,7 +495,6 @@ watch(() => [
                   page.fill = fill
                   back.fillStyle = fill
                   back.fillRect(-padX, -padTop, w + 2 * padX + spare, h + padTop + padBottom)
-                  const root = (backdrop ? host.closest(backdrop) : null) ?? document.body
                   const r = host.getBoundingClientRect()
                   const lx = r.left + (r.width - w) / 2
                   const ly = r.top + (r.height - h) / 2
@@ -589,7 +596,7 @@ watch(() => [
                     pc2.clearRect(0, 0, page.canvas.width, page.canvas.height)
                     pc2.setTransform(at.a, at.b, at.c, at.d, at.e + ex, at.f + ey)
                     const found = { pinned: [] as Element[], touched: false, loose: false }
-                    drawDom(pc2, root, {
+                    drawDom(pc2, snapshotRoot(r), {
                       origin: { left: lx, top: ly },
                       region: reach,
                       // (What is pinned to the viewport is pictured where the glass itself is, not in the room around it.)

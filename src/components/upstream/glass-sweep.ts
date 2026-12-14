@@ -96,7 +96,7 @@
 
 import { drawDom } from './dom-snapshot'
 import { clamp, getGlassEngine, surfaceColorOf } from './engine'
-import { GATHER, leanPage, warmLean, type PageLean } from './glass-gather'
+import { GATHER, leanPage, transitionScale, warmLean, type PageLean } from './glass-gather'
 import { COVER_ZONE, defaultStyle, duration, lightStyle, makeParticles, newFront, particleAt, rimLumps, waveFront, type Palette, type Rect, type RGB, type WaveStyle, type WaveType } from './glass-wave-model'
 import { WaveRenderer, type DotBuffer } from './glass-wave-renderer'
 
@@ -545,13 +545,14 @@ function rename(marked: Set<Element>) {
 //     or the right it is the same wave in a mirror: the pictures are taken mirrored and the canvas
 //     is turned over.
 
-type Wave = { canvas: HTMLCanvasElement; renderer: WaveRenderer; pictures: [HTMLCanvasElement, HTMLCanvasElement]; cut: [CSSStyleRule, CSSStyleRule] | null }
+type Wave = { canvas: HTMLCanvasElement; renderer: WaveRenderer; picture: HTMLCanvasElement; cut: [CSSStyleRule, CSSStyleRule] | null }
 let wave: Wave | null | undefined
 
 /** The screen the wave was tuned on: a point is as many CSS px as this screen is larger. */
 const PHONE = 393 * 852
-/** The most pixels a picture of the page is taken at. */
-const MOST = 9_000_000
+/** Above this physical viewport pixel count, render the wave directly in WebGL without startViewTransition
+ * so Chrome does not allocate full-DPR root snapshots and duplicate page tile trees (~500+ MiB on HiDPI desktops). */
+const VT_MAX_PIXELS = 2_000_000
 /**
  * The wave gathers first, as his does (`anticipation`): the page is drawn towards where it will
  * leave from (what was pressed, for a ring; an edge of the screen, where light gathers and
@@ -560,7 +561,7 @@ const MOST = 9_000_000
  */
 const AT_ONCE: SweepWave = { anticipation: 0, pull: 0, inhale: 0, gatherGlow: 0, gatherDots: 0 }
 
-/** The wave's canvas, its renderer and its two pictures of the page, made on the first sweep. `null`: no WebGL2. */
+/** The wave's canvas, its renderer and a shared snapshot canvas, made on the first sweep. `null`: no WebGL2. */
 function waveOf(): Wave | null {
   if (wave !== undefined) return wave
   wave = null
@@ -572,19 +573,17 @@ function waveOf(): Wave | null {
   canvas.setAttribute('data-sweep-band', '')
   canvas.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;margin:0'
   // Text drawn in a canvas takes its smoothing from the canvas's place in the document: one that
-  // is not in it draws every letter heavier than the page does. So the pictures lie, unseen, in the page.
-  const picture = () => {
-    const made = document.createElement('canvas')
-    made.setAttribute('aria-hidden', 'true')
-    made.setAttribute('data-glass-skip', '')
-    made.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none'
-    return made
-  }
-  const made: Wave = { canvas, renderer, pictures: [picture(), picture()], cut: null }
+  // is not in it draws every letter heavier than the page does. Attach the capture canvas while painting.
+  // setScreen uploads each capture to its own texture before the next capture starts.
+  const picture = document.createElement('canvas')
+  picture.setAttribute('aria-hidden', 'true')
+  picture.setAttribute('data-glass-skip', '')
+  picture.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none'
+  const made: Wave = { canvas, renderer, picture, cut: null }
   // A context the GPU took back is made again on the next sweep.
   canvas.addEventListener('webglcontextlost', () => {
     canvas.remove()
-    for (const p of made.pictures) p.remove()
+    picture.remove()
     wave = undefined
   })
   bringCss()
@@ -668,10 +667,12 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
     pressed.inert = false
     if (focused?.isConnected && document.activeElement === document.body) focused.focus({ preventScroll: true })
   }
-  const { canvas, renderer, pictures } = w
+  const { canvas, renderer, picture } = w
   const root = document.documentElement
   const W = innerWidth
   const H = innerHeight
+  const dpr = devicePixelRatio || 1
+  const useVt = typeof document.startViewTransition === 'function' && W * H * dpr * dpr <= VT_MAX_PIXELS
 
   const held = taken?.lean.canvas.isConnected ? taken : null
   // The wave brings its own way in (it gathers: see AT_ONCE), a ring as a front from an edge: the
@@ -731,12 +732,15 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
   const src: Rect = { x: css.x / k, y: css.y / k, w: css.w / k, h: css.h / k }
 
   // The pictures the lens reads: the viewport, as the page is in it now.
-  const bs = Math.min(2, devicePixelRatio || 1, Math.sqrt(MOST / (W * H)))
+  const bs = transitionScale(W, H)
   const PW = Math.max(1, Math.round(W * bs))
   const PH = Math.max(1, Math.round(H * bs))
-  const skip = (el: Element) => el.hasAttribute('data-glass-skip') || el === keep
-  const take = (which: 0 | 1, slot: 'content' | 'revealed') => {
-    const picture = pictures[which]
+  const skip = (el: Element) => el.hasAttribute('data-glass-skip') || (useVt && el === keep)
+  const releasePicture = () => {
+    picture.remove()
+    picture.width = picture.height = 0
+  }
+  const take = (slot: 'content' | 'revealed') => {
     if (!picture.isConnected) document.body.appendChild(picture)
     if (picture.width !== PW || picture.height !== PH) {
       picture.width = PW
@@ -803,14 +807,21 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
   }
   /** The old page goes, and the lean with it: only the transition's cut keeps the new page clear of them. From here on the wave bends the new page alone. */
   const leave = () => {
-    const early = !!transition && !front.hasCleared
-    transition?.skipTransition()
+    const active = transition
+    const early = (!!active || (!useVt && two)) && !front.hasCleared
+    transition = null
+    active?.skipTransition()
+    if (!useVt) {
+      settle()
+      if (!early) renderer.clearScreen('content')
+    }
     lean?.end()
     lean = null
     giveBack()
     if (early && two) {
       two = false
-      take(1, 'content')
+      take('content')
+      releasePicture()
     }
   }
   const release_ = (event: Event) => {
@@ -819,6 +830,7 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
     if (event instanceof PointerEvent && event.isPrimary && event.button === 0) handOn(event)
   }
   const settle = () => {
+    const hadTransition = !!transition
     transition = null
     keptFade?.cancel()
     keptFade = null
@@ -828,7 +840,7 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
     rename(unnamed)
     keep?.removeAttribute('data-sweep-kept')
     // (Ended by the browser itself while the wave ran: the old page has gone all the same.)
-    if (phase === 'run') leave()
+    if (hadTransition && phase === 'run') leave()
   }
   const run = () => {
     runAt = performance.now()
@@ -838,16 +850,44 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
   /** The wave over the page that is there, with no old page to carry: the new one took too long, or the browser gave no transition. */
   const alone = (changed: Promise<unknown>) =>
     changed.catch(() => {}).then(() => {
+      if (!playing) return
       leave()
       two = false
-      take(0, 'content')
+      take('content')
+      releasePicture()
       requestAnimationFrame(run)
     })
   const turn = () => {
     phase = 'turn'
     // The page under the lean is about to be another page: its picture stays as it is.
     lean?.still()
-    take(0, 'content')
+    take('content')
+    if (!useVt) {
+      renderer.setSize(vw, vh)
+      renderer.render(null, style, rimLumps(0, vw, vh, 0, style.rimPulse), null, { floor: 1 })
+      document.body.appendChild(canvas)
+      // Release the gather surface before mounting the next route so both full-page surfaces do not coexist.
+      lean?.end()
+      lean = null
+      root.setAttribute('data-sweep', finishOnInput ? 'navigation' : '')
+      let changed: Promise<unknown> = Promise.resolve()
+      let late = false
+      void (async () => {
+        changed = Promise.resolve().then(change)
+        late = !(await Promise.race([changed.then(() => true, () => true), wait(FREEZE).then(() => false)]))
+        if (!playing) return
+        if (late) {
+          releasePicture()
+          void alone(changed)
+          return
+        }
+        two = take('revealed')
+        releasePicture()
+        for (const type of INPUT) addEventListener(type, release_, { capture: true, passive: true })
+        run()
+      })()
+      return
+    }
     document.body.appendChild(canvas)
     unname(unnamed)
     root.setAttribute('data-sweep', finishOnInput ? 'navigation' : '')
@@ -860,7 +900,8 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
       late = !(await Promise.race([changed.then(() => true, () => true), wait(FREEZE).then(() => false)]))
       // The new page is there, under the browser's picture of the old one: its own picture is taken now.
       if (!late) {
-        two = take(1, 'revealed')
+        two = take('revealed')
+        releasePicture()
         unname(unnamed)
       }
     })
@@ -870,6 +911,7 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
       () => {
         if (late) {
           vt.skipTransition()
+          releasePicture()
           void alone(changed)
           return
         }
@@ -884,7 +926,10 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
         for (const type of INPUT) addEventListener(type, release_, { capture: true, passive: true })
         run()
       },
-      () => void alone(changed),
+      () => {
+        releasePicture()
+        void alone(changed)
+      },
     )
   }
 
@@ -893,9 +938,12 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
     lean = null
     sunk.end()
     transition?.skipTransition()
+    if (!useVt) settle()
     uncut()
-    if (!renderer.lost) renderer.clear()
     canvas.remove()
+    releasePicture()
+    renderer.releaseScreens()
+    canvas.width = canvas.height = 1
     playing = false
     giveBack()
   }
@@ -969,6 +1017,8 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
           w.cut[1].style.clipPath = box ? ahead(box.left, box.top) : ''
         }
         if (keptFade) keptFade.currentTime = ease(clamp((front.radius * k - farthest - 24) / (0.3 * H))) * 1000
+      } else if (!useVt && root.hasAttribute('data-sweep') && front.hasCleared) {
+        leave()
       }
       let count = 0
       for (const particle of particles) {
@@ -982,7 +1032,7 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
       dots.count = count
       renderer.setSize(vw, vh)
       renderer.setBlur(style.blur)
-      renderer.render(front, style, rimLumps(p * total, vw, vh, 0, style.rimPulse), dots, { floor: 0, gain: 1, round: true, same: !two, light, release: two ? release : 0 })
+      renderer.render(front, style, rimLumps(p * total, vw, vh, 0, style.rimPulse), dots, { floor: 0, gain: 1, round: true, same: !two, light, release: two ? release : 0, carryOld: !useVt && two })
     }
     now = { gather, haze }
     lean?.lean(gather, haze)
@@ -1193,7 +1243,7 @@ function startSweep({ at: point, keep, under = keep, span, above, tune, work, ch
   const root = document.documentElement
   const W = innerWidth
   const H = innerHeight
-  const dpr = Math.min(2, devicePixelRatio || 1)
+  const dpr = transitionScale(W, H)
 
   // (A lean that a scroll ended on the way has left the page: the sweep starts one of its own, flat.)
   const held = taken?.lean.canvas.isConnected ? taken : null
@@ -1457,6 +1507,7 @@ function startSweep({ at: point, keep, under = keep, span, above, tune, work, ch
     sunk.end()
     transition?.skipTransition()
     canvas.remove()
+    canvas.width = canvas.height = 1
     playing = false
     if (pressed) {
       pressed.inert = false

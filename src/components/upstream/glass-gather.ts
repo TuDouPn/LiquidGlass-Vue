@@ -286,6 +286,19 @@ type Run = { end: () => void; gather: number }
 /** The gather that is on the page now. */
 let running: Run | null = null
 
+// Only transient full-page effects use this budget. Controls keep their original DPR.
+// At 2x a 1440 × 900 viewport otherwise needs ~20 MiB per RGBA surface before blur or mipmaps.
+export const transitionScale = (width: number, height: number) =>
+  Math.min(2, devicePixelRatio || 1, Math.sqrt(1_500_000 / (width * height)))
+
+function releaseField(f: Field) {
+  if (f.tex) f.gl.deleteTexture(f.tex)
+  f.tex = null
+  f.tw = f.th = 0
+  f.canvas.width = f.canvas.height = 1
+  f.picture.width = f.picture.height = 0
+}
+
 const ease = (t: number) => t * t * (3 - 2 * t)
 
 export type GatherOptions = {
@@ -340,7 +353,7 @@ function play(
   const w = right - left
   const h = bottom - top
   if (w < 8 || h < 8) return null
-  const dpr = Math.min(2, devicePixelRatio || 1)
+  const dpr = transitionScale(w, h)
 
   // The page takes over from where the last gather had it.
   const from = running?.gather ?? 0
@@ -355,12 +368,16 @@ function play(
   let stale = false
   const take = () => {
     stale = false
+    if (picture.width !== widthPx) picture.width = widthPx
+    if (picture.height !== heightPx) picture.height = heightPx
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.fillStyle = surfaceColorOf(document.body)
     ctx.fillRect(0, 0, w, h)
     drawDom(ctx, document.body, { origin: { left, top }, region: { left, top, right, bottom }, skip, onStale: warming ?? (() => void (stale = true)) })
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, picture)
     gl.generateMipmap(gl.TEXTURE_2D)
+    // Drop the 2D staging buffer after idle warming; active drags keep it across 120 ms retakes until end().
+    if (warming) picture.width = picture.height = 0
   }
   // Whether something in the field moves by itself right now: an animation or a transition that
   // is running, on an element that is in the picture and reaches the field.
@@ -373,10 +390,10 @@ function play(
       const box = target.getBoundingClientRect()
       return box.width > 0 && box.height > 0 && box.right > left && box.left < right && box.bottom > top && box.top < bottom
     })
-  picture.width = Math.round(w * dpr)
-  picture.height = Math.round(h * dpr)
-  canvas.width = picture.width
-  canvas.height = picture.height
+  const widthPx = Math.max(1, Math.round(w * dpr))
+  const heightPx = Math.max(1, Math.round(h * dpr))
+  if (canvas.width !== widthPx) canvas.width = widthPx
+  if (canvas.height !== heightPx) canvas.height = heightPx
   canvas.style.left = `${left}px`
   canvas.style.top = `${top}px`
   canvas.style.width = `${w}px`
@@ -384,7 +401,7 @@ function play(
   gl.viewport(0, 0, canvas.width, canvas.height)
   gl.activeTexture(gl.TEXTURE0)
   // Storage is made once for a size, with every mip level (the haze reads them), and written in place.
-  if (!f.tex || f.tw !== picture.width || f.th !== picture.height) {
+  if (!f.tex || f.tw !== widthPx || f.th !== heightPx) {
     if (f.tex) gl.deleteTexture(f.tex)
     f.tex = gl.createTexture()
     gl.bindTexture(gl.TEXTURE_2D, f.tex)
@@ -392,9 +409,9 @@ function play(
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
-    gl.texStorage2D(gl.TEXTURE_2D, Math.floor(Math.log2(Math.max(picture.width, picture.height))) + 1, gl.RGBA8, picture.width, picture.height)
-    f.tw = picture.width
-    f.th = picture.height
+    gl.texStorage2D(gl.TEXTURE_2D, Math.floor(Math.log2(Math.max(widthPx, heightPx))) + 1, gl.RGBA8, widthPx, heightPx)
+    f.tw = widthPx
+    f.th = heightPx
   } else gl.bindTexture(gl.TEXTURE_2D, f.tex)
   if (!reuse) take()
   // Canvas animations can change pixels without triggering DOM mutations.
@@ -450,7 +467,10 @@ function play(
     removeEventListener('scroll', scrolled, { capture: true })
     removeEventListener('resize', end)
     canvas.remove()
-    if (running === run) running = null
+    if (running === run) {
+      running = null
+      if (!prepared) releaseField(f)
+    }
   }
   // (Once the picture is fixed the page under it is changing, and may scroll as it does: its caller ends it.)
   const scrolled = () => {
@@ -564,9 +584,14 @@ export function warmLean(point: { x: number; y: number }, options: GatherOptions
   if (running || !keep || typeof MutationObserver === 'undefined') return () => {}
   let stopped = false
   let timer = 0
+  const discard = () => {
+    if (prepared?.keep !== keep) return
+    prepared = null
+    if (!running && field) releaseField(field)
+  }
   const invalidate = () => {
     if (stopped) return
-    if (prepared?.keep === keep) prepared = null
+    discard()
     window.clearTimeout(timer)
     timer = window.setTimeout(again, 500)
   }
@@ -592,7 +617,7 @@ export function warmLean(point: { x: number; y: number }, options: GatherOptions
     observer.disconnect()
     for (const type of events) removeEventListener(type, invalidate, true)
     window.clearTimeout(timer)
-    if (prepared?.keep === keep) prepared = null
+    discard()
   }
 }
 

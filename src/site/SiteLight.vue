@@ -33,7 +33,7 @@
 }
 .dark .site-light::before { opacity: .16; }
 @media (prefers-reduced-motion: no-preference) {
-  .site-light::before { animation: refocus 5s ease-in-out infinite alternate; }
+  .site-light:not(.site-light-still)::before { animation: refocus 5s ease-in-out infinite alternate; }
   @keyframes refocus {
     from { transform: rotate(-24deg) scale(.96); }
     to { transform: rotate(-17deg) scale(1.05); }

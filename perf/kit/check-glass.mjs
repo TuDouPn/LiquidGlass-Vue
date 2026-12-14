@@ -148,6 +148,14 @@ try {
       const set = proto.uniform1f
       const flags = new WeakSet()
       const values = new Set()
+      // Keep references so detached canvases still holding full-size buffers fail the check.
+      const surfaces = new Set()
+      const observer = new MutationObserver(records => {
+        for (const record of records) for (const node of record.addedNodes) {
+          if (node instanceof HTMLCanvasElement && node.hasAttribute('data-glass-skip')) surfaces.add(node)
+        }
+      })
+      observer.observe(document.body, { childList: true })
       proto.getUniformLocation = function (program, name) {
         const location = locate.call(this, program, name)
         if (location && name === 'uLight') flags.add(location)
@@ -163,18 +171,28 @@ try {
         const accepted = window.sweepPage({ ...options, work: Promise.reject(new Error('cancel')) })
         await new Promise(resolve => setTimeout(resolve, 120))
         if (!accepted || changes || button.inert) throw new Error('Failed work must unlock without changing the page')
-        if (!window.sweepPage({ ...options, work: Promise.resolve() })) throw new Error('No sweep')
-        const start = performance.now()
-        while ((!changes || button.inert || document.querySelector('[data-sweep-band]')) && performance.now() - start < 8000)
-          await new Promise(requestAnimationFrame)
-        return { flags: [...values], changes, finished: !button.inert && !document.querySelector('[data-sweep-band]') }
+        // A second turn has to recreate its textures on the same renderer.
+        for (let turn = 1; turn <= 2; turn++) {
+          surfaces.clear()
+          if (!window.sweepPage({ ...options, work: Promise.resolve() })) throw new Error('No sweep')
+          const start = performance.now()
+          while (changes < turn || button.inert || document.querySelector('[data-sweep-band], html[data-sweep]')) {
+            if (performance.now() - start > 8000) throw new Error('Sweep did not finish')
+            await new Promise(requestAnimationFrame)
+          }
+          if (!surfaces.size || [...surfaces].some(canvas => canvas.isConnected || canvas.width * canvas.height > 1)) {
+            throw new Error('Expected all sweep canvases to be detached and released')
+          }
+        }
+        return { flags: [...values], changes }
       } finally {
+        observer.disconnect()
         proto.getUniformLocation = locate
         proto.uniform1f = set
       }
     })
-    assert.deepEqual(result, { flags: [light], changes: 1, finished: true })
-    console.log(color, from, 'wave and rejected work OK')
+    assert.deepEqual(result, { flags: [light], changes: 2 })
+    console.log(color, from, 'wave, rejected work and buffer cleanup OK')
   }
   let shortListMs
   for (const rows of [8, 40, 80]) {

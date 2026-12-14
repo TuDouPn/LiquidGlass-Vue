@@ -1,7 +1,7 @@
 // glass-wave-renderer — the WebGL2 renderer of the wave that Sweep turns a page behind: the lens, the progressive blur, the colour on the front and on the edges, the particles.
 //
 // Not ours: taken whole from Distortion Waves 0.1.0 by Jakub Antalik (libraries.dev/waves),
-// github.com/Jakubantalik/Libraries.dev, packages/distortion-waves/src/renderer.ts, as of 10 December 2026 (2ac798e: the look for a light surface). Changed: the formatting, one option of ours, `release` (uRelease in the shader, marked there), and three squares that go through abs() first (pow() of a negative base is undefined in GLSL; the value is the same).
+// github.com/Jakubantalik/Libraries.dev, packages/distortion-waves/src/renderer.ts, as of 10 December 2026 (2ac798e: the look for a light surface). Changed: explicit screen buffer cleanup, `carryOld` option for WebGL-only transitions without View Transition snapshots, the formatting, one option of ours, `release` (uRelease in the shader, marked there), and three squares that go through abs() first (pow() of a negative base is undefined in GLSL; the value is the same).
 // It is driven by glass-sweep.ts (a page that turns behind the wave).
 // COPY THIS FILE VERBATIM, this notice included.
 //
@@ -97,6 +97,7 @@ uniform int uSame;
 uniform int uRound;
 uniform float uFloor;
 uniform float uRelease;
+uniform int uCarryOld;
 uniform float uAmplitude;
 uniform float uLensWidth;
 uniform float uAberration;
@@ -316,7 +317,7 @@ void main() {
     // (Ours, for a whole page: behind the front the page itself is the revealed screen already, so
     // the canvas lets go of it uRelease points behind the front. 0: it keeps all of it, as the package does.)
     float kept = uRelease > 0.0 ? smoothstep(-uRelease - 40.0, -uRelease, w.d) : 1.0;
-    if (uSame == 0 && uContent == 1) own = max(own, (1.0 - smoothstep(0.9, 1.0, cover)) * kept);
+    if (uSame == 0 && uContent == 1) own = max(own, (uCarryOld == 1 ? 1.0 : (1.0 - smoothstep(0.9, 1.0, cover))) * kept);
   }
 
   vec3 col = vec3(0.0);
@@ -515,6 +516,8 @@ export interface FrameOptions {
   /** Ours: how far behind the front the canvas lets go of the revealed screen, in points (the
       page under it is that screen already). Default 0: it keeps all of it. */
   release?: number
+  /** Ours: hold the old screen opaque ahead of the wave front instead of relying on View Transition snapshots. */
+  carryOld?: boolean
 }
 
 /** Near copy's blur radius, pt, as the SwiftUI stage's. */
@@ -809,7 +812,7 @@ export class WaveRenderer {
     if (!this.ok) return
     const content = this.screens.content
     if (!content && !this.alpha) return
-    if (!front && this.alpha) {
+    if (!front && this.alpha && (options.floor ?? 0) < 1) {
       this.clear()
       return
     }
@@ -871,6 +874,7 @@ export class WaveRenderer {
     gl.uniform1i(m.loc('uRound'), options.round ? 1 : 0)
     gl.uniform1f(m.loc('uFloor'), Math.min(Math.max(options.floor ?? (this.alpha ? 0 : 1), 0), 1))
     gl.uniform1f(m.loc('uRelease'), Math.max(options.release ?? 0, 0))
+    gl.uniform1i(m.loc('uCarryOld'), options.carryOld ? 1 : 0)
     gl.uniform1f(m.loc('uAmplitude'), style.amplitude)
     gl.uniform1f(m.loc('uLensWidth'), style.lensWidth)
     gl.uniform1f(m.loc('uAberration'), style.aberration)
@@ -943,19 +947,23 @@ export class WaveRenderer {
     this.clear()
   }
 
+  /** Release page-sized textures between turns, keeping compiled programs for the next one. */
+  releaseScreens() {
+    this.clearScreen('content')
+    this.clearScreen('revealed')
+    for (const target of this.scratches.values()) this.drop(target)
+    this.scratches.clear()
+  }
+
   /* Frees the textures and programs, but keeps the context: React's strict
      mode mounts the same canvas again straight after, and a lost context
      would not come back. The canvas going away frees it. */
   dispose() {
     if (!this.ok) return
     const gl = this.gl
-    this.dropScreen(this.screens.content)
-    this.dropScreen(this.screens.revealed)
-    this.screens = { content: null, revealed: null }
+    this.releaseScreens()
     if (this.blank) gl.deleteTexture(this.blank)
     this.blank = null
-    for (const t of this.scratches.values()) this.drop(t)
-    this.scratches.clear()
     for (const p of [this.main, this.blur, this.copy, this.dot]) gl.deleteProgram(p.p)
     gl.deleteBuffer(this.quad)
     gl.deleteBuffer(this.dots)

@@ -7,6 +7,18 @@ import { locale, t } from './locale'
 const updates = [
   {
     date: '2026-12-14',
+    title: ['v0.5.2 大视口扫幕显存优化与组件目录滚动提速', 'v0.5.2 Lower sweep GPU memory on large displays and smoother catalog scrolling'],
+    description: [
+      '高分桌面和大窗口下触发 sweepPage 时改为由 WebGL 波浪直接完成过渡，绕过全屏 View Transition 快照，并及时释放聚拢画布、临时截图画布和转场纹理，显著降低转场瞬间的 GPU 显存峰值。组件目录页静止背景光，滚动期间复用随卡片移动的玻璃缓存并在不透明卡片内限定背景采样范围（组件展开超出卡片时自动回退整页采样）。',
+      'On high-DPI and large desktop viewports, sweepPage now renders the transition directly in the WebGL wave without full-screen View Transition snapshots, and releases gather, capture and transition buffers promptly to cut peak GPU memory. The component catalog keeps its ambient light still, reuses glass reflections while scrolling until motion settles, and scopes snapshots to opaque cards with automatic full-page fallback when a control expands past the card.',
+    ],
+    links: [
+      { path: '/components/sweep', label: ['查看扫幕转场', 'View Sweep'] },
+      { path: '/components', label: ['浏览组件目录', 'Browse Components'] },
+    ],
+  },
+  {
+    date: '2026-12-14',
     title: ['v0.5.1 长列表、扫幕转场与玻璃渲染优化', 'v0.5.1 Faster lists, smoother transitions and glass rendering fixes'],
     description: [
       '下拉列表从第八项起同时展开，长列表可以更早滚动。拖动按钮时阴影不再跳动，玻璃背后的多行高亮和边框也会逐行绘制。按钮操作完成后直接展开波浪，浅色页面的波浪边缘更清晰。首页首次滑动时会复用未变化的背景快照，大幅背景图则异步解码，减少卡顿。',
