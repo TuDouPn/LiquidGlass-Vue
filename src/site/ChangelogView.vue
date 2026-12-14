@@ -6,6 +6,15 @@ import { locale, t } from './locale'
 
 const updates = [
   {
+    date: '2026-12-14',
+    title: ['v0.5.1 长列表滚动与玻璃绘制修复', 'v0.5.1 Long lists, shadows and wrapped highlights'],
+    description: [
+      '下拉列表从第八项起同时出现，长列表不再需要等每一项依次入场才能滚动。拖动按钮时阴影边缘保持稳定。玻璃背后换行的文字高亮和边框会按行绘制。',
+      'Options from the eighth onward appear together so long lists unlock scrolling sooner. Button shadows stay steady when a drag begins. Glass now renders wrapped inline backgrounds and borders line by line.',
+    ],
+    link: { path: '/components/select', label: ['查看选择器', 'View Select'] },
+  },
+  {
     date: '2026-12-13',
     title: ['开放共享玻璃引擎（实验性 API）', 'Shared glass engine (experimental API)'],
     description: [
