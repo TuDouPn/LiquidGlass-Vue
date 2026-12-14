@@ -63,6 +63,119 @@ try {
   await tab.touch('touchEnd', x + 110, y)
   await tab.waitFor(`document.querySelector('button canvas').width === ${start}`, 3000)
   console.log('Button canvas stretches and settles OK')
+  // Instrument only the gather field, not other components sharing the renderer.
+  const uploads = await check(async () => {
+    const keep = document.querySelector('button')
+    const point = { x: 160, y: 200 }
+    const options = { keep, skip: element => element === keep }
+    const proto = WebGL2RenderingContext.prototype
+    const upload = proto.texSubImage2D
+    let count = 0
+    proto.texSubImage2D = function (...args) {
+      if (this.canvas.hasAttribute('data-glass-gather')) count++
+      return upload.apply(this, args)
+    }
+    const results = []
+    try {
+      for (const changed of [false, true]) {
+        const stop = window.warmLean(point, options, () => {})
+        const before = count
+        if (changed) document.querySelector('#mark').textContent = 'New text'
+        await Promise.resolve()
+        const lean = window.leanPage(point, options)
+        results.push({ active: !!lean, extra: count - before })
+        lean?.end()
+        stop()
+      }
+    } finally {
+      proto.texSubImage2D = upload
+    }
+    return results
+  })
+  assert.deepEqual(uploads, [{ active: true, extra: 0 }, { active: true, extra: 1 }])
+  console.log('First pull reuses the texture, then a text change invalidates it')
+  const photo = await check(async () => {
+    const source = document.createElement('canvas')
+    source.width = 4096
+    source.height = 6144
+    const brush = source.getContext('2d')
+    brush.fillStyle = '#08c'
+    brush.fillRect(0, 0, source.width, source.height)
+    const blob = await new Promise(resolve => source.toBlob(resolve, 'image/jpeg'))
+    source.width = source.height = 0
+    const url = URL.createObjectURL(blob)
+    const box = document.createElement('div')
+    box.style.cssText = 'width:180px;height:120px;background:center / cover no-repeat url(' + url + ')'
+    document.body.prepend(box)
+    const canvas = document.createElement('canvas')
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })
+    const draw = ctx.drawImage.bind(ctx)
+    const sizes = []
+    ctx.drawImage = (image, ...args) => {
+      if (image instanceof ImageBitmap) sizes.push(image.width * image.height)
+      draw(image, ...args)
+    }
+    try {
+      const sample = () => new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => reject(new Error('Large image was never painted')), 8000)
+        const paint = () => {
+          ctx.clearRect(0, 0, 300, 150)
+          window.drawDom(ctx, box, { origin: box.getBoundingClientRect(), onStale: paint })
+          if (ctx.getImageData(10, 10, 1, 1).data[2] > 190) {
+            clearTimeout(timeout)
+            resolve()
+          }
+        }
+        paint()
+      })
+      await sample()
+      await sample()
+      return sizes
+    } finally {
+      box.remove()
+      URL.revokeObjectURL(url)
+    }
+  })
+  assert.ok(photo.length === 2 && photo.every(pixels => pixels <= 4_000_000), JSON.stringify(photo))
+  console.log('4096×6144 JPEG painted twice from a', photo[0], 'pixel bitmap')
+  for (const [color, from, light] of [['white', 'center', 1], ['black', 'left', 0]]) {
+    await open('')
+    await tab.evaluate(`document.body.style.backgroundColor = '${color}'; window.direction = '${from}'`)
+    const result = await check(async () => {
+      const button = document.querySelector('button')
+      const proto = WebGL2RenderingContext.prototype
+      const locate = proto.getUniformLocation
+      const set = proto.uniform1f
+      const flags = new WeakSet()
+      const values = new Set()
+      proto.getUniformLocation = function (program, name) {
+        const location = locate.call(this, program, name)
+        if (location && name === 'uLight') flags.add(location)
+        return location
+      }
+      proto.uniform1f = function (location, value) {
+        if (flags.has(location)) values.add(value)
+        return set.call(this, location, value)
+      }
+      let changes = 0
+      try {
+        const options = { ...window.sweepFrom(button, window.direction), change: () => { changes++ } }
+        const accepted = window.sweepPage({ ...options, work: Promise.reject(new Error('cancel')) })
+        await new Promise(resolve => setTimeout(resolve, 120))
+        if (!accepted || changes || button.inert) throw new Error('Failed work must unlock without changing the page')
+        if (!window.sweepPage({ ...options, work: Promise.resolve() })) throw new Error('No sweep')
+        const start = performance.now()
+        while ((!changes || button.inert || document.querySelector('[data-sweep-band]')) && performance.now() - start < 8000)
+          await new Promise(requestAnimationFrame)
+        return { flags: [...values], changes, finished: !button.inert && !document.querySelector('[data-sweep-band]') }
+      } finally {
+        proto.getUniformLocation = locate
+        proto.uniform1f = set
+      }
+    })
+    assert.deepEqual(result, { flags: [light], changes: 1, finished: true })
+    console.log(color, from, 'wave and rejected work OK')
+  }
   let shortListMs
   for (const rows of [8, 40, 80]) {
     await open('?rows=' + rows)

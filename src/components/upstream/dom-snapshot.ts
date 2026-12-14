@@ -164,6 +164,76 @@ function imageCopy(src: string) {
   return image
 }
 
+// Large CSS photos can be decoded again on the main thread on each drawImage.
+// Cache only the resized bitmaps. One-shot captures without a repaint callback
+// still draw the original until a bitmap exists.
+const PHOTO_PIXELS = 4_000_000
+const CACHE_PIXELS = 8_000_000
+const photos = new Map<HTMLImageElement, ImageBitmap>()
+const decoding = new WeakMap<HTMLImageElement, Set<() => void>>()
+const unsupported = new WeakSet<HTMLImageElement>()
+// Avoid evict/decode/repaint cycles if one viewport contains more photos than fit.
+const evicted = new WeakMap<HTMLImageElement, number>()
+let retained = 0
+let pending = 0
+
+function backgroundSource(image: HTMLImageElement, onStale?: () => void) {
+  const { naturalWidth: w, naturalHeight: h, src } = image
+  if (w * h > 1_000_000 && typeof createImageBitmap === 'function' && !unsupported.has(image)) {
+    const bitmap = photos.get(image)
+    if (bitmap) {
+      photos.delete(image)
+      photos.set(image, bitmap)
+      return bitmap
+    }
+    const waiting = decoding.get(image)
+    if (onStale && waiting) {
+      waiting.add(onStale)
+      return null
+    }
+    if (onStale && pending < 2 && typeof fetch === 'function' && performance.now() >= (evicted.get(image) ?? 0)) {
+      const callbacks = new Set([onStale])
+      decoding.set(image, callbacks)
+      pending++
+      const scale = Math.min(1, Math.sqrt(PHOTO_PIXELS / (w * h)))
+      void fetch(src, { credentials: isSameOrigin(src) ? 'same-origin' : 'omit', cache: 'force-cache' })
+        .then(response => response.ok ? response.blob() : Promise.reject())
+        .then(blob => createImageBitmap(blob, {
+          resizeWidth: Math.max(1, Math.floor(w * scale)),
+          resizeHeight: Math.max(1, Math.floor(h * scale)),
+          resizeQuality: 'medium',
+        }))
+        .then(copy => {
+          const pixels = copy.width * copy.height
+          if (pixels > PHOTO_PIXELS) {
+            copy.close()
+            unsupported.add(image)
+            return
+          }
+          while (retained + pixels > CACHE_PIXELS) {
+            const oldest = photos.entries().next().value
+            if (!oldest) break
+            const [key, previous] = oldest
+            retained -= previous.width * previous.height
+            photos.delete(key)
+            evicted.set(key, performance.now() + 5000)
+            previous.close()
+          }
+          photos.set(image, copy)
+          retained += pixels
+        })
+        .catch(() => unsupported.add(image))
+        .finally(() => {
+          pending--
+          decoding.delete(image)
+          callbacks.forEach(notify => notify())
+        })
+      return null
+    }
+  }
+  return isClean(image) ? image : null
+}
+
 /** Draws an image or a video frame into its box the way `object-fit` and `object-position` place it. */
 function drawFitted(ctx: CanvasRenderingContext2D, source: Drawable, sw: number, sh: number, box: Box, radius: Radius, style: CSSStyleDeclaration) {
   const fit = style.objectFit
@@ -434,14 +504,16 @@ function paintBackgrounds(ctx: CanvasRenderingContext2D, style: CSSStyleDeclarat
   for (let n = images.length - 1; n >= 0; n--) {
     const image = images[n]
     if (!image) continue
-    let source: HTMLImageElement | null = null
+    let source: HTMLImageElement | ImageBitmap | null = null
     let tw = area.w
     let th = area.h
     if (image.kind === 'url') {
-      source = imageCopy(image.src)
-      if (!isLoaded(source, onStale) || !isClean(source)) continue
-      tw = source.naturalWidth
-      th = source.naturalHeight
+      const original = imageCopy(image.src)
+      if (!isLoaded(original, onStale)) continue
+      source = backgroundSource(original, onStale)
+      if (!source) continue
+      tw = original.naturalWidth
+      th = original.naturalHeight
     }
     // Tile size: gradients have no size of their own and fill the area.
     const size = sizes[n % sizes.length] ?? 'auto'

@@ -325,7 +325,7 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
       ['sweepFrom(element, from?)', '(Element, SweepFrom?) => object', t('根据触发元素计算起点与保留区域。', 'Calculate the origin and retained area from a trigger element.')],
       ['at / from / colors', '{ x: number; y: number } / SweepFrom / readonly string[] | null', t('起点、展开方向和调色。', 'Starting point, direction, and colors.')],
       ['keep / under / span / above', 'Element / Element | null / number / number', t('保留控件、波浪经过时保持清晰的元素、弯曲范围及其上边界。', 'The retained control, the region that stays visible, and the bounds and upper limit of the curve.')],
-      ['work / change / tune', 'Promise<unknown> / () => unknown / Partial<typeof SWEEP>', t('等待工作、实际状态变更及动效参数。', 'Preparation work, the state change, and motion options.')],
+      ['work / change / tune', 'Promise<unknown> / () => unknown / Partial<typeof SWEEP>', t('work 成功后触发转场并调用 change。普通波浪用 tune.wave.anticipation 设置蓄势秒数。滑动聚拢和光带模式仍使用 tune.gather（毫秒）。', 'When work succeeds, the transition calls change. Use tune.wave.anticipation in seconds for ordinary waves. Slider pulls and band transitions use tune.gather in milliseconds.')],
     ],
   },
 } satisfies Record<ComponentSlug, ComponentDoc>)

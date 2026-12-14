@@ -157,11 +157,14 @@ onMounted(() => {
   }
 
   function syncAnimation() {
+    if (!output) return
     if (gpuAvailable && view.visible && !heroCovered.value && !document.hidden && finePointer.matches && !reducedMotion.matches) {
       if (timer) return
+      output.toggleAttribute('data-sweep-live', true)
       clock = performance.now()
       timer = window.setInterval(advance, frameInterval)
     } else {
+      output.removeAttribute('data-sweep-live')
       window.clearInterval(timer)
       timer = 0
     }

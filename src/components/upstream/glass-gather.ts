@@ -229,6 +229,7 @@ type Field = {
 }
 
 let field: Field | null | undefined
+let prepared: { key: string; keep: Element } | null = null
 
 /** The one field of the page: its canvas, its context and its program, made on the first gather. `null`: no WebGL2. */
 function fieldOf(): Field | null {
@@ -274,6 +275,7 @@ function fieldOf(): Field | null {
   // A context the GPU took back draws nothing, and gets no second try.
   canvas.addEventListener('webglcontextlost', () => {
     running?.end()
+    prepared = null
     field = null
   })
   field = { canvas, gl, at, tex: null, tw: 0, th: 0, picture, ctx }
@@ -320,6 +322,7 @@ function play(
   options: GatherOptions,
   frame: (t: number, from: number, reach: number) => Frame | null,
   fixed?: () => boolean,
+  warming?: () => void,
 ): { end: () => void; canvas: HTMLCanvasElement } | null {
   if (!canGather()) return null
   const engine = getGlassEngine()
@@ -345,14 +348,17 @@ function play(
 
   // A picture of the page, the field alone, as it is now.
   const skip = (el: Element) => el.hasAttribute('data-glass-skip') || !!options.skip?.(el)
-  /** An icon or an image was not ready when the picture was taken, and has loaded since. */
+  const key = [left, top, w, h, dpr, scrollX, scrollY].join(',')
+  const reuse = !!fixed && prepared?.key === key && prepared.keep === options.keep
+  prepared = null
+  /** An icon or an image that was missing has loaded since capture. */
   let stale = false
   const take = () => {
     stale = false
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.fillStyle = surfaceColorOf(document.body)
     ctx.fillRect(0, 0, w, h)
-    drawDom(ctx, document.body, { origin: { left, top }, region: { left, top, right, bottom }, skip, onStale: () => void (stale = true) })
+    drawDom(ctx, document.body, { origin: { left, top }, region: { left, top, right, bottom }, skip, onStale: warming ?? (() => void (stale = true)) })
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, picture)
     gl.generateMipmap(gl.TEXTURE_2D)
   }
@@ -390,7 +396,9 @@ function play(
     f.tw = picture.width
     f.th = picture.height
   } else gl.bindTexture(gl.TEXTURE_2D, f.tex)
-  take()
+  if (!reuse) take()
+  // Canvas animations can change pixels without triggering DOM mutations.
+  if (warming && options.keep && !document.querySelector('[data-sweep-live]')) prepared = { key, keep: options.keep }
   let takenAt = performance.now()
 
   const scale = clamp(span / 600, 0.25, 1)
@@ -547,15 +555,45 @@ export function gatherPage(point: { x: number; y: number }, options: GatherOptio
 }
 
 /**
- * What a lean makes the first time it is asked for, made ahead of it while nothing moves: the
- * field's context and program, the storage of its picture, and one picture of the page (which
- * also reads the page's fonts and icons for the first time). Nothing is put on the page: the
- * field is taken away again in the same task. A lean that begins later takes its own picture as
- * always: this one is thrown away. Nothing happens while a gather is on the page.
+ * Prepare the first pull's texture while idle. Only the matching control may
+ * consume it, once. Scope observers to the pending pull so leaving the page
+ * releases the DOM, timers and listeners even if the slider was never used.
  */
-export function warmLean(point: { x: number; y: number }, options: GatherOptions = {}): void {
-  if (running) return
-  play(point, options, () => null)?.end()
+export function warmLean(point: { x: number; y: number }, options: GatherOptions, again: () => void) {
+  const { keep } = options
+  if (running || !keep || typeof MutationObserver === 'undefined') return () => {}
+  let stopped = false
+  let timer = 0
+  const invalidate = () => {
+    if (stopped) return
+    if (prepared?.keep === keep) prepared = null
+    window.clearTimeout(timer)
+    timer = window.setTimeout(again, 500)
+  }
+  const observer = new MutationObserver(records => {
+    if (records.some(record => {
+      const target = record.target
+      if (keep.contains(target)) return false
+      if (record.type === 'attributes' && record.attributeName?.startsWith('data-glass-')) return false
+      if (record.type === 'childList' && [...record.addedNodes, ...record.removedNodes].every(
+        n => n instanceof Element && n.hasAttribute('data-glass-skip'),
+      )) return false
+      const element = target instanceof Element ? target : target.parentElement
+      return !element?.closest('[data-glass-skip]')
+    })) invalidate()
+  })
+  play(point, options, () => null, undefined, invalidate)?.end()
+  observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true })
+  observer.observe(document.documentElement, { attributes: true })
+  const events = ['scroll', 'resize', 'input', 'load', 'visibilitychange'] as const
+  for (const type of events) addEventListener(type, invalidate, { capture: true, passive: true })
+  return () => {
+    stopped = true
+    observer.disconnect()
+    for (const type of events) removeEventListener(type, invalidate, true)
+    window.clearTimeout(timer)
+    if (prepared?.keep === keep) prepared = null
+  }
 }
 
 /** The furthest a lean goes: twice the gather's own. Past 1 the page is drawn in harder than a gather draws it (a blow, before it is let go). */

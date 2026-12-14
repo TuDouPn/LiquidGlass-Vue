@@ -7,6 +7,15 @@ import { locale, t } from './locale'
 const updates = [
   {
     date: '2026-12-14',
+    title: ['v0.5.2 浅色波浪、转场与大图背景优化', 'v0.5.2 Light waves, transitions and large backgrounds'],
+    description: [
+      '浅色页面使用更深的波浪边线。按钮触发的波浪在操作完成后直接展开，滑动进入目录时保留跟手效果。页面未变化时，首次拖动会复用预先绘制的背景。玻璃会为大幅 CSS 背景图异步生成缩略图，减少重复解码。',
+      'Waves use a darker edge on light pages. A button starts its wave when the action completes. The home slider keeps its pull gesture and reuses the prepared snapshot when the page is unchanged. Large CSS backgrounds use asynchronously decoded copies.',
+    ],
+    link: { path: '/components/sweep', label: ['查看扫幕转场', 'View Sweep'] },
+  },
+  {
+    date: '2026-12-14',
     title: ['v0.5.1 长列表滚动与玻璃绘制修复', 'v0.5.1 Long lists, shadows and wrapped highlights'],
     description: [
       '下拉列表从第八项起同时出现，长列表不再需要等每一项依次入场才能滚动。拖动按钮时阴影边缘保持稳定。玻璃背后换行的文字高亮和边框会按行绘制。',

@@ -13,8 +13,9 @@
 <script type="module">
   import '../../src/components/upstream-utilities.css'
   import { createApp, h, ref } from 'vue'
-  import { GlassButton, GlassSelect } from '../../src/components'
+  import { GlassButton, GlassSelect, sweepPage, sweepFrom } from '../../src/components'
   import { drawDom } from '../../src/components/upstream/dom-snapshot'
+  import { warmLean, leanPage } from '../../src/components/upstream/glass-gather'
   const params = new URLSearchParams(location.search)
   const options = Array.from({ length: Number(params.get('rows') || 80) }, (_, i) => ({ label: 'Row ' + i, value: String(i) }))
   const value = ref(null)
@@ -24,5 +25,5 @@
       h(GlassSelect, { modelValue: value.value, 'onUpdate:modelValue': v => { value.value = v }, label: 'Choose', options, tempo: params.get('tempo') || 'quick' }),
     ],
   }).mount('#app')
-  window.drawDom = drawDom
+  Object.assign(window, { drawDom, warmLean, leanPage, sweepPage, sweepFrom })
 </script>
