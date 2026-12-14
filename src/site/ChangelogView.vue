@@ -7,21 +7,15 @@ import { locale, t } from './locale'
 const updates = [
   {
     date: '2026-12-14',
-    title: ['v0.5.2 浅色波浪、转场与大图背景优化', 'v0.5.2 Light waves, transitions and large backgrounds'],
+    title: ['v0.5.1 长列表、扫幕转场与玻璃渲染优化', 'v0.5.1 Faster lists, smoother transitions and glass rendering fixes'],
     description: [
-      '浅色页面使用更深的波浪边线。按钮触发的波浪在操作完成后直接展开，滑动进入目录时保留跟手效果。页面未变化时，首次拖动会复用预先绘制的背景。玻璃会为大幅 CSS 背景图异步生成缩略图，减少重复解码。',
-      'Waves use a darker edge on light pages. A button starts its wave when the action completes. The home slider keeps its pull gesture and reuses the prepared snapshot when the page is unchanged. Large CSS backgrounds use asynchronously decoded copies.',
+      '下拉列表从第八项起同时展开，长列表可以更早滚动。拖动按钮时阴影不再跳动，玻璃背后的多行高亮和边框也会逐行绘制。按钮操作完成后直接展开波浪，浅色页面的波浪边缘更清晰。首页首次滑动时会复用未变化的背景快照，大幅背景图则异步解码，减少卡顿。',
+      'Long lists unlock scrolling sooner because options from the eighth onward appear together. Button shadows stay steady during drags, and wrapped highlights and borders render line by line. Waves start when an action completes and have clearer edges on light pages. The home slider reuses an unchanged background on first pull, and large background images decode asynchronously.',
     ],
-    link: { path: '/components/sweep', label: ['查看扫幕转场', 'View Sweep'] },
-  },
-  {
-    date: '2026-12-14',
-    title: ['v0.5.1 长列表滚动与玻璃绘制修复', 'v0.5.1 Long lists, shadows and wrapped highlights'],
-    description: [
-      '下拉列表从第八项起同时出现，长列表不再需要等每一项依次入场才能滚动。拖动按钮时阴影边缘保持稳定。玻璃背后换行的文字高亮和边框会按行绘制。',
-      'Options from the eighth onward appear together so long lists unlock scrolling sooner. Button shadows stay steady when a drag begins. Glass now renders wrapped inline backgrounds and borders line by line.',
+    links: [
+      { path: '/components/select', label: ['查看选择器', 'View Select'] },
+      { path: '/components/sweep', label: ['查看扫幕转场', 'View Sweep'] },
     ],
-    link: { path: '/components/select', label: ['查看选择器', 'View Select'] },
   },
   {
     date: '2026-12-13',
@@ -204,8 +198,9 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
           <section v-for="update in day" :key="update.title[0]" class="timeline-item">
             <h2>{{ t(update.title[0], update.title[1]) }}</h2>
             <p>{{ t(update.description[0], update.description[1]) }}</p>
-            <RouterLink v-if="'link' in update" class="text-link" :to="update.link.path">
-              {{ t(update.link.label[0], update.link.label[1]) }}
+            <RouterLink v-for="link in ('links' in update ? update.links : 'link' in update ? [update.link] : [])"
+              :key="link.path" class="text-link" :to="link.path">
+              {{ t(link.label[0], link.label[1]) }}
               <ArrowRight :size="16" aria-hidden="true" />
             </RouterLink>
           </section>
@@ -284,6 +279,7 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
 
 .timeline-detail { padding-bottom: 32px; }
 .timeline-entry:last-child .timeline-detail { padding-bottom: 0; }
+.timeline-item .text-link + .text-link { margin-inline-start: 20px; }
 .timeline-item + .timeline-item { margin-top: 24px; }
 .timeline-detail h2 { font-size: 23px; line-height: 1.3; }
 .timeline-detail p { margin-top: 8px; color: var(--quiet); font-size: 15px; line-height: 1.7; }

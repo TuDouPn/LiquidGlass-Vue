@@ -51,5 +51,5 @@ It checks wrapped inline decorations, button drag and release, and opening, scro
 selecting the final entry of 8-, 40- and 80-row lists. It builds in a temporary directory.
 
 The fixture also checks first-pull texture reuse and invalidation, large JPEG backgrounds,
-light and dark waves, and rejected work. See the [v0.5.1 and v0.5.2 results](results/v0.5.2.md)
-and [per-round measurements](results/v0.5.2.csv).
+light and dark waves, and rejected work. See the [v0.5.1 results](results/v0.5.1.md)
+and [per-round measurements](results/v0.5.1.csv).
