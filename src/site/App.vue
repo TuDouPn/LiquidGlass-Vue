@@ -10,10 +10,14 @@ import { locale, t } from './locale'
 import SiteFooter from './SiteFooter.vue'
 import GlassMark from './GlassMark.vue'
 import SiteLight from './SiteLight.vue'
+import { playBrandIntro } from './brand-intro'
 import { siteSweep } from './site-sweep'
 
 const router = useRouter()
 const route = useRoute()
+const brand = ref<HTMLElement>()
+const curtain = ref<HTMLElement>()
+let stopIntro: (() => void) | undefined
 const navItems = [
   { section: 'home', to: '/', label: '首页', labelEn: 'Home' },
   { section: 'components', to: '/components', label: '组件', labelEn: 'Components' },
@@ -116,13 +120,18 @@ function shortcuts(event: KeyboardEvent) {
 }
 watch(query, () => { highlighted.value = 0 })
 watch(() => route.path, () => {
+  stopIntro?.()
   mobileOpen.value = false
 })
 onMounted(() => {
+  if (location.pathname === '/' && !location.hash && brand.value && curtain.value) {
+    stopIntro = playBrandIntro(brand.value, curtain.value)
+  }
   window.addEventListener('keydown', shortcuts)
   systemTheme.addEventListener('change', syncSystemTheme)
 })
 onUnmounted(() => {
+  stopIntro?.()
   window.removeEventListener('keydown', shortcuts)
   systemTheme.removeEventListener('change', syncSystemTheme)
 })
@@ -131,8 +140,15 @@ onUnmounted(() => {
 <template>
   <header class="site-header" data-sweep-above>
     <div class="page-wrap header-inner">
+      <div ref="curtain" class="brand-curtain" aria-hidden="true" />
       <RouterLink class="wordmark" to="/" :aria-label="t('LiquidGlass-Vue 首页', 'LiquidGlass-Vue home')">
-        <GlassMark /> LiquidGlass-Vue
+        <span ref="brand" class="brand">
+          <GlassMark />
+          <span class="brand-name">
+            <span>LiquidGlass-Vue</span>
+            <svg aria-hidden="true"><text y="50%" dy=".35em">LiquidGlass-Vue</text></svg>
+          </span>
+        </span>
       </RouterLink>
       <nav class="site-nav" :aria-label="t('主导航', 'Main navigation')" :data-open="mobileOpen">
         <GlassLens :value="activeNav" orientation="horizontal" :disabled="mobileOpen" />

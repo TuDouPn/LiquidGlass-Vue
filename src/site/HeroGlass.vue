@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { heroCovered } from './brand-intro'
 import { getGlassEngine, type GlassView } from '../components'
 import type { Rgb } from '../components/upstream/engine'
 
@@ -157,7 +158,7 @@ onMounted(() => {
 
   function syncAnimation() {
     if (!output) return
-    if (gpuAvailable && view.visible && !document.hidden && finePointer.matches && !reducedMotion.matches) {
+    if (gpuAvailable && view.visible && !heroCovered.value && !document.hidden && finePointer.matches && !reducedMotion.matches) {
       if (timer) return
       output.toggleAttribute('data-sweep-live', true)
       clock = performance.now()
@@ -199,6 +200,7 @@ onMounted(() => {
   const theme = new MutationObserver(invalidate)
   theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
   document.addEventListener('visibilitychange', syncAnimation)
+  watch(heroCovered, syncAnimation)
   reducedMotion.addEventListener('change', syncAnimation)
   finePointer.addEventListener('change', syncAnimation)
   engine?.add(view)

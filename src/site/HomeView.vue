@@ -14,6 +14,8 @@ import HomeInstall from './HomeInstall.vue'
 
 const router = useRouter()
 const entrance = ref<HTMLElement>()
+const headline = computed(() => t('让界面流动起来。', 'Make your interface flow.'))
+const parts = computed(() => headline.value.match(/[a-zA-Z.]+|./gu) ?? [])
 const sweepOrigin = 'center'
 let stopPull: (() => void) | undefined
 const features = computed(() => [
@@ -54,7 +56,7 @@ function explore() {
   <section class="hero" aria-labelledby="hero-title">
     <HeroGlass />
     <div class="page-wrap hero-inner">
-      <h1 id="hero-title">{{ t('让界面流动起来。', 'Make your interface flow.') }}</h1>
+      <h1 id="hero-title" :aria-label="headline"><span v-for="(part, i) in parts" :key="i">{{ part }}</span></h1>
       <p>{{ t('Vue 3 液态玻璃组件，实时折射背景。', 'Liquid glass components for Vue 3 with real-time refraction.') }}</p>
       <div ref="entrance" class="hero-entrance" @pointerdown.once.passive="preloadCatalogDemos" @focusin.once="preloadCatalogDemos">
         <div data-sweep-keep>
