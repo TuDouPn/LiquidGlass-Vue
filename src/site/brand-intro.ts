@@ -8,9 +8,11 @@ export function playBrandIntro(brand: HTMLElement, curtain: HTMLElement) {
   if (reduced.matches || scrollY || !brand.animate) return
 
   const box = brand.getBoundingClientRect()
-  const dx = document.documentElement.clientWidth / 2 - box.left - box.width / 2
-  const dy = innerHeight / 2 - box.top - box.height / 2
-  const scale = Math.min(4, innerWidth * .82 / box.width, innerHeight * .24 / box.height)
+  const width = document.documentElement.clientWidth
+  const height = innerHeight
+  const dx = width / 2 - box.left - box.width / 2
+  const dy = height / 2 - box.top - box.height / 2
+  const scale = Math.min(4, innerWidth * .82 / box.width, height * .24 / box.height)
   const center = `translate(${dx}px,${dy}px) scale(${scale})`
   const duration = 2100
   const flight = brand.animate([
@@ -86,7 +88,11 @@ export function playBrandIntro(brand: HTMLElement, curtain: HTMLElement) {
     for (const animation of animations) animation.cancel()
   }
 
-  for (const type of ['pointerdown', 'keydown', 'scroll', 'resize', 'pagehide']) {
+  // Mobile browsers can deliver the initial resize after mount on a cached visit.
+  window.addEventListener('resize', () => {
+    if (document.documentElement.clientWidth !== width || innerHeight !== height) stop()
+  }, { signal: events.signal })
+  for (const type of ['pointerdown', 'keydown', 'scroll', 'pagehide']) {
     window.addEventListener(type, stop, { passive: true, signal: events.signal })
   }
   reduced.addEventListener('change', stop, { signal: events.signal })
