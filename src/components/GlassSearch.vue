@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Liquid Glass UI, MIT. Original layer droplets, ranking and expansion from glass-search.tsx at 476bd84.
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList, createCommandController } from '@ui-sdk/vue/command'
-import { computed, onMounted, ref, shallowRef, watch, type Component } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch, type Component } from 'vue'
 import { getGlassEngine, stepSpring, type GlassTempo, type Spring } from './upstream/engine'
 import GlassLayer from './upstream/GlassLayer.vue'
 import { useGlassTempo, type GlassMaterial, type GlassOptics } from './upstream/layer'
@@ -51,6 +51,11 @@ const layer = ref(props.defaultLayer)
 const layers = computed(() => props.layers ?? [{ value: 'components', label: '组件', items: props.items }])
 const chosen = computed(() => layers.value.find(entry => entry.value === layer.value) ?? null)
 const active = computed(() => query.value !== '' || chosen.value !== null)
+
+// Include external v-model edits and edits that return to the same query.
+let revision = 0
+watch([query, layer], () => { revision++ }, { flush: 'sync' })
+onUnmounted(() => { revision++ })
 
 function pick(next: string | null) {
   layer.value = next
@@ -228,8 +233,13 @@ function onPointerDown(event: PointerEvent) {
 function select(value: string) {
   const row = rows.value.find(row => row.key === value)
   if (!row) return
+  const selected = ++revision
   const result = props.onAction?.(row.item, row.layer)
-  void Promise.resolve(result).then(() => { emit('select', row.item.value); type('') }, () => {})
+  void Promise.resolve(result).then(async () => {
+    emit('select', row.item.value)
+    await nextTick()
+    if (selected === revision) type('')
+  }, () => {})
   return result
 }
 

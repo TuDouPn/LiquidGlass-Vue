@@ -15,7 +15,7 @@ export const catalog = [
   { slug: 'action-button', englishName: 'Action Button', name: '动作按钮', component: 'GlassActionButton', category: '操作', description: '在提交动作时依次呈现进行中、完成和可重试状态。', descriptionEn: 'Show pending, success, and retry states as an action runs.' },
   { slug: 'tabs', englishName: 'Tabs', name: '分段切换', component: 'GlassTabs', category: '操作', description: '像透镜一样滑动的选中态，用来在几种视图之间切换。', descriptionEn: 'A lens-like highlight slides from one view to the next.' },
   { slug: 'badge', englishName: 'Badge', name: '状态徽标', component: 'GlassBadge', category: '展示', description: '文字沿玻璃徽标中流过，边缘随之折射。', descriptionEn: 'Text flows across a glass badge while its edges refract the background.' },
-  { slug: 'thinking-orbs', englishName: 'Thinking orbs', name: '思考球', component: 'GlassThinkingOrbs', category: '反馈', description: '用粒子球展示 Agent 的思考、检索、执行和撰写过程。', descriptionEn: 'A particle orb for thinking, searching, working and writing.' },
+  { slug: 'thinking-orbs', englishName: 'Thinking Orbs', name: '思考球', component: 'GlassThinkingOrbs', category: '反馈', description: '用粒子球展示 Agent 的思考、检索、执行和撰写过程。', descriptionEn: 'A particle orb for thinking, searching, working and writing.' },
   { slug: 'slide-to-confirm', englishName: 'Slide to Confirm', name: '滑动确认', component: 'GlassSlideToConfirm', category: '操作', description: '把滑块拉到轨道末端确认，提前松手时滑块会弹回。', descriptionEn: 'Drag the thumb to the end to confirm. Release early and it springs back.' },
   { slug: 'swipe-list', englishName: 'Swipe List', name: '滑动操作列表', component: 'GlassSwipeList', category: '操作', description: '每行显示标题和正文，向左滑动可露出玻璃操作按钮。', descriptionEn: 'Show a title and description on each row. Swipe left to reveal glass action buttons.' },
   { slug: 'card', englishName: 'Card', name: '玻璃卡片', component: 'GlassCard', category: '展示', description: '供内容浮在上方的玻璃表面。玻璃边缘会折射卡片背后的页面内容。', descriptionEn: 'A glass surface for content, with edges that refract the page behind it.' },
@@ -45,6 +45,15 @@ const categoryNames = { 全部: 'All', 操作: 'Actions', 展示: 'Display', 表
 
 export function categoryLabel(category: (typeof categories)[number], english: boolean) {
   return english ? categoryNames[category] : category
+}
+
+export const componentGroups = categories
+  .filter(category => category !== '全部')
+  .map(category => ({ category, items: catalog.filter(item => item.category === category) }))
+
+export function matchesComponent(item: Entry, term: string) {
+  return [item.name, item.englishName, item.component, item.slug, item.category, categoryNames[item.category]]
+    .some(value => value.toLowerCase().includes(term))
 }
 
 export function componentMarkdownPath(slug: ComponentSlug, english: boolean, extension: 'md' | 'txt' = 'md') {

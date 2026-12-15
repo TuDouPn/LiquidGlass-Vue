@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, useId, watch, type CSSProperties } from 'vue'
+import { onBeforeUnmount, ref, useId, watch, type CSSProperties } from 'vue'
 import GlassButton from './GlassButton.vue'
 import GlassCard from './GlassCard.vue'
 import type { GlassSwipeListAction, GlassSwipeListItem } from './swipe-list'
@@ -17,7 +17,9 @@ const lane = ref<HTMLElement>()
 const toggle = ref<HTMLButtonElement>()
 const activated = ref(false)
 const px = (value: number | string) => typeof value === 'number' ? `${value}px` : value
-const AXIS_THRESHOLD = 8
+const MOUSE_THRESHOLD = 4
+const TOUCH_THRESHOLD = 8
+const REVERSE_THRESHOLD = 16
 const ACTION_WIDTH = 84
 const ACTION_GAP = 8
 
@@ -34,7 +36,19 @@ function actionStyle(action: GlassSwipeListAction): CSSProperties {
   }
 }
 
-let gesture: { pointer: number; touch: boolean; x: number; y: number; reveal: number; start: number; offset: number; dragging: boolean } | undefined
+interface Gesture {
+  listeners: AbortController
+  pointer: number
+  pointerType: string
+  x: number
+  y: number
+  reveal: number
+  start: number
+  extreme: number
+  targetOpen?: boolean
+}
+let gesture: Gesture | undefined
+onBeforeUnmount(() => gesture?.listeners.abort())
 
 watch(() => props.open, open => {
   if (open) activated.value = true
@@ -44,68 +58,108 @@ watch(() => props.open, open => {
 function begin(event: PointerEvent) {
   const element = track.value
   if (gesture || !event.isPrimary || event.button !== 0 || !lane.value || !element) return
-  if (event.target instanceof Element && event.target.closest('button, a, input, textarea, select, [contenteditable]')) return
+  const control = event.target instanceof Element && event.target.closest('button, a, input, textarea, select, [contenteditable]')
+  if (control && control !== toggle.value) return
   const reveal = lane.value.getBoundingClientRect().width + ACTION_GAP
   if (reveal <= ACTION_GAP) return
+  // Starting a text selection can steal pointer capture before the first horizontal move.
+  if (event.pointerType === 'mouse' && !control) {
+    event.preventDefault()
+    element.setPointerCapture(event.pointerId)
+  }
   // Continue from the visible position even if the finger catches a row while it settles.
   const transform = getComputedStyle(element).transform
   const offset = transform === 'none' ? 0 : -new DOMMatrixReadOnly(transform).m41
   const start = Math.max(0, Math.min(reveal, offset))
-  gesture = { pointer: event.pointerId, touch: event.pointerType === 'touch', x: event.clientX, y: event.clientY, reveal, start, offset: start, dragging: false }
+  const listeners = new AbortController()
+  gesture = {
+    listeners, pointer: event.pointerId, pointerType: event.pointerType,
+    x: event.clientX, y: event.clientY, reveal, start, extreme: start,
+  }
+
+  // Desktop Chrome can release capture before pointerup. Keep following the mouse
+  // across the window until the button is actually released, even outside the row.
+  const options = { signal: listeners.signal, capture: true }
+  const target: GlobalEventHandlers = event.pointerType === 'mouse' ? window : element
+  target.addEventListener('pointermove', move, options)
+  target.addEventListener('pointerup', finish, options)
+  target.addEventListener('pointercancel', finish, options)
+  window.addEventListener('blur', endGesture, { signal: listeners.signal })
+}
+
+function swipeOffset(drag: Gesture, event: PointerEvent) {
+  const dx = event.clientX - drag.x
+  const offset = Math.max(0, Math.min(drag.reveal, drag.start - dx))
+  if (drag.targetOpen === undefined) {
+    const dy = event.clientY - drag.y
+    if (Math.abs(dx) <= Math.abs(dy)) {
+      if (Math.abs(dy) >= TOUCH_THRESHOLD && drag.pointerType !== 'mouse') endGesture()
+      return
+    }
+    if (Math.abs(dx) < (drag.pointerType === 'mouse' ? MOUSE_THRESHOLD : TOUCH_THRESHOLD)) return
+    drag.targetOpen = dx < 0
+  }
+
+  // Follow the last deliberate direction. Ignore small jitters as the finger lifts.
+  const delta = offset - drag.extreme
+  const threshold = drag.pointerType === 'mouse' && drag.extreme === drag.start ? MOUSE_THRESHOLD : REVERSE_THRESHOLD
+  if (Math.abs(delta) >= threshold) drag.targetOpen = delta > 0
+  drag.extreme = drag.targetOpen ? Math.max(drag.extreme, offset) : Math.min(drag.extreme, offset)
+  return offset
 }
 
 function move(event: PointerEvent) {
   const drag = gesture
   const element = track.value
   if (!drag || !element || drag.pointer !== event.pointerId) return
-  const dx = event.clientX - drag.x
-  const dy = event.clientY - drag.y
-  if (!drag.dragging) {
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < AXIS_THRESHOLD) return
-    if (Math.abs(dx) <= Math.abs(dy)) {
-      gesture = undefined
-      return
-    }
-    drag.dragging = true
+  // Chrome may report a final move with buttons=0 before delivering pointerup.
+  if (drag.pointerType === 'mouse' && !(event.buttons & 1)) return
+  const starting = drag.targetOpen === undefined
+  const offset = swipeOffset(drag, event)
+  if (offset === undefined) return
+  if (starting) {
     activated.value = true
     element.dataset.dragging = ''
-    element.setPointerCapture(event.pointerId)
+    if (!element.hasPointerCapture(event.pointerId)) element.setPointerCapture(event.pointerId)
   }
-  if (event.pointerType === 'mouse') event.preventDefault()
-  drag.offset = Math.max(0, Math.min(drag.reveal, drag.start - dx))
-  element.style.transform = `translateX(${-drag.offset}px)`
+  element.style.transform = `translateX(${-offset}px)`
   if (!props.live) followGlass(element)
 }
 
 function keepHorizontalGesture(event: TouchEvent) {
   const drag = gesture
-  if (!drag?.touch || !event.cancelable || event.touches.length !== 1) return
+  if (drag?.pointerType !== 'touch' || !event.cancelable || event.touches.length !== 1) return
   const touch = event.touches[0]
   const dx = Math.abs(touch.clientX - drag.x)
   const dy = Math.abs(touch.clientY - drag.y)
   // Pointer capture keeps events on the row. Cancel the browser's pan separately
   // once a horizontal swipe wins, regardless of the finger's later direction.
-  if (drag.dragging || (dx >= AXIS_THRESHOLD && dx > dy)) event.preventDefault()
+  if (drag.targetOpen !== undefined || (dx >= TOUCH_THRESHOLD && dx > dy)) event.preventDefault()
 }
 
-function finish(event: PointerEvent) {
-  const drag = gesture
-  const element = track.value
-  if (!drag || drag.pointer !== event.pointerId) return
+function endGesture() {
+  gesture?.listeners.abort()
   gesture = undefined
-  if (!drag.dragging || !element) return
-
-  if (event.type === 'pointerup') {
-    const threshold = drag.reveal * (props.open ? 0.7 : 0.3)
-    emit('update:open', drag.offset >= threshold)
-  }
+  const element = track.value
+  if (!element?.hasAttribute('data-dragging')) return
   delete element.dataset.dragging
   element.style.removeProperty('transform')
   if (!props.live) followGlass(element)
 }
 
+function finish(event: PointerEvent) {
+  const drag = gesture
+  if (!drag || drag.pointer !== event.pointerId) return
+  if (event.type === 'lostpointercapture' && drag.pointerType === 'mouse') return
+  // A very quick flick may only deliver its displacement on pointerup. Once dragging,
+  // keep the direction from the last move instead of interpreting release drift as a turn.
+  if (event.type === 'pointerup' && drag.targetOpen === undefined) swipeOffset(drag, event)
+  endGesture()
+  if (event.type === 'pointerup' && drag.targetOpen !== undefined) emit('update:open', drag.targetOpen)
+}
+
 function leave(event: PointerEvent) {
-  if (gesture?.pointer === event.pointerId && !gesture.dragging) gesture = undefined
+  if (gesture?.pointer === event.pointerId && gesture.pointerType !== 'mouse' && gesture.targetOpen === undefined) endGesture()
 }
 
 function close(event: KeyboardEvent) {
@@ -125,7 +179,7 @@ function select(action: GlassSwipeListAction) {
   <li class="glass-swipe-row" :data-open="open || undefined"
     :style="{ '--glass-swipe-actions-width': `${actions.length * (ACTION_WIDTH + ACTION_GAP)}px` }"
     @keydown.esc="close">
-    <div ref="track" class="glass-swipe-track" @pointermove="move" @touchmove="keepHorizontalGesture" @pointerup="finish" @pointercancel="finish"
+    <div ref="track" class="glass-swipe-track" @touchmove="keepHorizontalGesture"
       @lostpointercapture.self="finish" @pointerleave="leave">
       <GlassCard class="glass-swipe-card" except=".glass-swipe-actions" :tint="tint" :blur="blur" :live="live" swell
         :style="{ borderRadius: px(radius) }" @pointerdown="begin">

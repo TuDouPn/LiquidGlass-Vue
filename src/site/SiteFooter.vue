@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { locale, t } from './locale'
+import { t } from './locale'
 import { ArrowUpRight } from 'lucide-vue-next'
 import { catalog } from './catalog'
 
@@ -31,7 +31,7 @@ const moreComponents = catalog.filter(entry => more.includes(entry.slug))
           <h2>{{ t('核心组件', 'Core components') }}</h2>
           <ul>
             <li v-for="entry in coreComponents" :key="entry.slug">
-              <RouterLink :to="'/components/' + entry.slug"><span lang="en">{{ entry.englishName }}</span> <small v-if="locale === 'zh-CN'">{{ entry.name }}</small></RouterLink>
+              <RouterLink :to="'/components/' + entry.slug">{{ t(entry.name, entry.englishName) }}</RouterLink>
             </li>
           </ul>
         </div>
@@ -39,7 +39,7 @@ const moreComponents = catalog.filter(entry => more.includes(entry.slug))
           <h2>{{ t('更多组件', 'More components') }}</h2>
           <ul>
             <li v-for="entry in moreComponents" :key="entry.slug">
-              <RouterLink :to="'/components/' + entry.slug"><span lang="en">{{ entry.englishName }}</span> <small v-if="locale === 'zh-CN'">{{ entry.name }}</small></RouterLink>
+              <RouterLink :to="'/components/' + entry.slug">{{ t(entry.name, entry.englishName) }}</RouterLink>
             </li>
             <li><RouterLink to="/components">{{ t('全部组件', 'All components') }}</RouterLink></li>
           </ul>

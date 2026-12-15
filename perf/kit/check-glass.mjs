@@ -7,6 +7,7 @@ import vue from '@vitejs/plugin-vue'
 import tailwind from '@tailwindcss/vite'
 import { build, preview } from 'vite'
 import { PHONE, launch, openTab, sleep } from '../lib/cdp.mjs'
+import { checkInteractions } from './check-interactions.mjs'
 
 const outDir = mkdtempSync(join(tmpdir(), 'glass-check-'))
 const fixture = 'perf/fixtures/glass.html'
@@ -231,6 +232,53 @@ try {
     await tab.waitFor(`document.querySelector('[role=combobox]').textContent.includes('Row ${rows - 1}')`, 3000)
     await tab.waitFor("document.querySelector('[role=combobox]').getAttribute('aria-expanded') === 'false'", 4000)
   }
+
+  await open('?swipe')
+  // Stay on the visible part of the card, even with both actions exposed.
+  const [origin, rowY] = await check(() => {
+    const rect = document.querySelector('.glass-swipe-card').getBoundingClientRect()
+    return [rect.left + 18, rect.top + rect.height / 2]
+  })
+  async function swipe(input, distances, expected, releaseMove = false) {
+    const mouse = (type, dx) => tab.send('Input.dispatchMouseEvent', {
+      type, x: origin + dx, y: rowY, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1,
+    })
+    const touch = (type, dx) => tab.touch(type, origin + dx, rowY)
+    await (input === 'mouse' ? mouse('mousePressed', 0) : touch('touchStart', 0))
+    for (const dx of distances) {
+      await (input === 'mouse' ? mouse('mouseMoved', dx) : touch('touchMove', dx))
+      await sleep(50)
+    }
+    const end = distances.at(-1)
+    // Some desktop drags deliver one last move with buttons=0 before pointerup.
+    if (releaseMove) await tab.mouse('mouseMoved', origin + end, rowY)
+    await (input === 'mouse' ? mouse('mouseReleased', end) : touch('touchEnd', end))
+    await sleep(350)
+    assert.equal(await tab.evaluate("document.querySelector('.glass-swipe-toggle').ariaExpanded"), String(expected), input + ' ' + distances)
+  }
+  await swipe('touch', [-24, -21], true)
+  await swipe('touch', [24], false)
+  await swipe('touch', [-32, -12], false)
+  await swipe('mouse', [-2, -3], false)
+  await swipe('mouse', [-6], true)
+  await swipe('mouse', [6], false)
+  await swipe('mouse', [-48, -39], true)
+  await swipe('mouse', [22, 10], false)
+  await swipe('mouse', [5, -9], true)
+  await swipe('mouse', [14], false)
+
+  // Reproduce desktop Chrome losing capture before it delivers the button release.
+  await check(() => {
+    const track = document.querySelector('.glass-swipe-track')
+    window.releaseOrder = []
+    track.addEventListener('pointermove', event => track.releasePointerCapture(event.pointerId), { once: true })
+    track.addEventListener('lostpointercapture', () => window.releaseOrder.push('lost'), { once: true })
+    window.addEventListener('pointerup', () => window.releaseOrder.push('up'), { once: true, capture: true })
+  })
+  await swipe('mouse', [-20, -32], true, true)
+  assert.deepEqual(await check(() => window.releaseOrder), ['lost', 'up'])
+  console.log('Short mouse and touch swipes, release jitter and direction changes OK')
+  await checkInteractions(browser, url)
 } finally {
   await browser?.close()
   await server?.close()

@@ -9,15 +9,12 @@ import { catalog } from './catalog'
 import { catalogDemos } from './catalog-demos'
 import HeroGlass from './HeroGlass.vue'
 import HomeOrbit from './HomeOrbit.vue'
+import { siteSweep } from './site-sweep'
 import HomeInstall from './HomeInstall.vue'
 
 const router = useRouter()
 const entrance = ref<HTMLElement>()
-const headline = computed(() => t('让界面流动起来。', 'Make your interface flow.'))
-const parts = computed(() => headline.value.match(/[a-zA-Z.]+|./gu) ?? [])
 const sweepOrigin = 'center'
-// The catalog route is already loaded. Its split demos preload during the lean.
-const exploreSweep = { gather: 320, snap: 300 }
 let stopPull: (() => void) | undefined
 const features = computed(() => [
   { value: 'UI SDK', title: t('键盘与焦点管理', 'Keyboard and focus'), description: t('Vue 版 UI SDK 为控件提供键盘操作、焦点管理和 ARIA 语义。', 'The Vue UI SDK handles keyboard interaction, focus, and ARIA semantics.') },
@@ -48,7 +45,7 @@ function explore() {
     document.getElementById('main')?.focus({ preventScroll: true })
   }
 
-  if (slider && sweepPageForNavigation({ ...sweepFrom(slider, sweepOrigin), tune: exploreSweep, work: preloadCatalogDemos(), change })) return
+  if (slider && sweepPageForNavigation({ ...sweepFrom(slider, sweepOrigin), tune: siteSweep, work: preloadCatalogDemos(), change })) return
   return change()
 }
 </script>
@@ -57,16 +54,17 @@ function explore() {
   <section class="hero" aria-labelledby="hero-title">
     <HeroGlass />
     <div class="page-wrap hero-inner">
-      <h1 id="hero-title" :aria-label="headline"><span v-for="(part, i) in parts" :key="i">{{ part }}</span></h1>
+      <h1 id="hero-title">{{ t('让界面流动起来。', 'Make your interface flow.') }}</h1>
       <p>{{ t('Vue 3 液态玻璃组件，实时折射背景。', 'Liquid glass components for Vue 3 with real-time refraction.') }}</p>
       <div ref="entrance" class="hero-entrance" @pointerdown.once.passive="preloadCatalogDemos" @focusin.once="preloadCatalogDemos">
         <div data-sweep-keep>
           <GlassSlideToConfirm
-            :label="t('滑动探索', 'Slide to explore')"
+            :label="t('滑动探索组件', 'Slide to explore')"
             :pending-label="t('正在打开', 'Opening')"
             :success-label="t('正在打开', 'Opening')"
             :fill="false"
             :hint="false"
+            :shimmer="false"
             size="lg"
             :on-confirm="explore"
           />

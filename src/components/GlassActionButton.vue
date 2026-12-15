@@ -93,6 +93,7 @@ const labelWidth = ref<number>()
 const sizer = shallowRef<HTMLSpanElement>()
 let alive = true
 let runId = 0
+let cancelWait: (() => void) | undefined
 
 const s = computed(() => sizes[props.size])
 const label = computed(() => {
@@ -115,7 +116,10 @@ onMounted(() => {
   style.textContent = LETTERS_CSS
   document.head.append(style)
 })
-onUnmounted(() => { alive = false })
+onUnmounted(() => {
+  alive = false
+  cancelWait?.()
+})
 watch(sizer, (element, _, cleanup) => {
   if (!element) return
   const resize = new ResizeObserver(() => { labelWidth.value = element.offsetWidth })
@@ -129,6 +133,8 @@ watch([state, () => props.resetAfter], ([phase, delay], _, cleanup) => {
 })
 function reset() {
   runId++
+  cancelWait?.()
+  cancelWait = undefined
   state.value = 'idle'
   failed.value = false
 }
@@ -144,18 +150,24 @@ function run(event: MouseEvent) {
   touched.value = true
   failed.value = false
   state.value = 'pending'
-  const work = new Promise<unknown>(done => done(action()))
+  // Let a waiting sweep release the button on reset, even if the request never settles.
+  // The caller still owns the request. Its eventual result is safely consumed.
+  const work = new Promise<unknown>((resolve, reject) => {
+    cancelWait = () => reject(new Error('Action reset'))
+    Promise.resolve(action()).then(resolve, reject)
+  })
   const land = () => {
     if (!current()) return
+    cancelWait = undefined
     state.value = 'success'
     landed.value++
     emit('success')
   }
   const fail = (error: unknown) => {
-    if (current()) {
-      state.value = 'idle'
-      failed.value = true
-    }
+    if (!current()) return
+    cancelWait = undefined
+    state.value = 'idle'
+    failed.value = true
     emit('actionError', error)
     emit('error', error)
   }
@@ -163,6 +175,7 @@ function run(event: MouseEvent) {
   if (!turn) return void work.then(land, fail)
   const change = async () => {
     land()
+    if (!current()) return
     const result = await turn.change?.()
     await nextTick()
     return result

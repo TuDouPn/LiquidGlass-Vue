@@ -2,9 +2,31 @@
 import { computed } from 'vue'
 import { ArrowRight } from 'lucide-vue-next'
 import { version } from '../../package.json'
+import { GlassAccordion } from '../components'
 import { locale, t } from './locale'
+import { componentUpdates } from './component-updates'
+
+const releases = new Map<string, Array<(typeof componentUpdates)[number]>>()
+for (const update of componentUpdates) {
+  const release = releases.get(update.version)
+  if (release) release.push(update)
+  else releases.set(update.version, [update])
+}
+
+function accordionItems(changes: typeof componentUpdates) {
+  return changes.map(change => ({
+    value: change.component,
+    title: t(...change.title),
+    content: t(...change.description),
+  }))
+}
 
 const updates = [
+  ...Array.from(releases, ([release, changes]) => ({
+    date: changes[0].date,
+    title: [`v${release} 组件交互修复`, `v${release} Component interaction fixes`],
+    changes,
+  })),
   {
     date: '2026-12-14',
     title: ['v0.5.2 大视口扫幕显存优化与组件目录滚动提速', 'v0.5.2 Lower sweep GPU memory on large displays and smoother catalog scrolling'],
@@ -180,7 +202,7 @@ const updates = [
 ] as const
 
 const updatesByDate = new Map<string, Array<(typeof updates)[number]>>()
-for (const update of updates) {
+for (const update of [...updates].sort((a, b) => b.date.localeCompare(a.date))) {
   const day = updatesByDate.get(update.date)
   if (day) day.push(update)
   else updatesByDate.set(update.date, [update])
@@ -209,7 +231,9 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
         <div class="timeline-detail">
           <section v-for="update in day" :key="update.title[0]" class="timeline-item">
             <h2>{{ t(update.title[0], update.title[1]) }}</h2>
-            <p>{{ t(update.description[0], update.description[1]) }}</p>
+            <GlassAccordion v-if="'changes' in update" class="release-changes" data-glass-snapshot-root
+              variant="tiles" multiple :items="accordionItems(update.changes)" />
+            <p v-else>{{ t(update.description[0], update.description[1]) }}</p>
             <RouterLink v-for="link in ('links' in update ? update.links : 'link' in update ? [update.link] : [])"
               :key="link.path" class="text-link" :to="link.path">
               {{ t(link.label[0], link.label[1]) }}
@@ -292,11 +316,19 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
 
 .timeline-detail { padding-bottom: 32px; }
 .timeline-entry:last-child .timeline-detail { padding-bottom: 0; }
-.timeline-item .text-link + .text-link { margin-inline-start: 20px; }
+.timeline-item { display: flex; flex-wrap: wrap; column-gap: 20px; }
+.timeline-item > :is(h2, p) { flex-basis: 100%; min-width: 0; }
 .timeline-item + .timeline-item { margin-top: 24px; }
 .timeline-detail h2 { font-size: 23px; line-height: 1.3; }
-.timeline-detail p { margin-top: 8px; color: var(--quiet); font-size: 15px; line-height: 1.7; }
+.timeline-detail p { margin-top: 8px; color: var(--quiet); font-size: 16px; line-height: 1.7; }
 .timeline-detail a { min-height: 44px; }
+
+.release-changes {
+  flex-basis: 100%;
+  min-width: 0;
+  max-width: none;
+  margin-top: 14px;
+}
 
 @media (max-width: 530px) {
   .timeline { margin-top: 27px; padding-inline-start: 4px; }

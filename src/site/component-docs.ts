@@ -33,7 +33,7 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
       ['action / onAction', '() => unknown | Promise<unknown>', t('要执行的操作。返回 Promise 时等待结果。', 'The action to run. A returned Promise is awaited.')],
       ['label / pendingLabel / successLabel', 'string', t('操作前、等待中和成功后的文字。', 'Text shown before, during, and after the action.')],
       ['errorLabel / retryLabel', 'string', t('失败状态和重试操作的文字。', 'Text for failures and retries.')],
-      ['resetAfter / resetKey / reset()', 'number / unknown / () => void', t('成功后自动重置的毫秒数、外部重置标识和实例方法。', 'Automatic reset delay in milliseconds, external reset key, and instance method.')],
+      ['resetAfter / resetKey / reset()', 'number / unknown / () => void', t('成功后自动重置的毫秒数、外部重置标识和实例方法。手动重置会忽略旧操作的结果，底层请求仍会继续。', 'Automatic reset delay in milliseconds, external reset key, and instance method. A manual reset ignores earlier results without cancelling the underlying request.')],
       ['sweep', 'boolean | GlassActionSweep', t('成功时播放页面过渡，可设置 from、colors、tune 和 change。', 'Play a page transition on success, with optional from, colors, tune, and change settings.')],
       ['material / tint / size', 'GlassMaterial / number / sm | md | lg', t('玻璃材质、色罩和尺寸。', 'Glass material, tint, and size.')],
       ['type / disabled', "'button' | 'submit' | 'reset' / boolean", t('原生按钮选项。', 'Native button options.')],
@@ -87,7 +87,7 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
       ['errorLabel', 'string', t('确认失败后显示的提示。', 'Text displayed after a failed confirmation.')],
       ['threshold / resetAfter', 'number', t('允许松手确认的比例默认 0.9。resetAfter 是成功后复位毫秒数。', 'The release-to-confirm threshold defaults to 0.9. resetAfter is the reset delay in milliseconds after success.')],
       ['fill / fillClassName / mirror', 'boolean / string / boolean', t('轨道填充、填充颜色样式和拖动时镜面反射。', 'Track fill, fill styling, and mirrored reflections while dragging.')],
-      ['hint / shimmer / disabled', 'boolean', t('提示动作、文字闪光、禁用滑块。', 'Gesture hint, shimmering text, and disabled state.')],
+      ['hint / shimmer / disabled', 'boolean', t('提示动作、文字闪光、禁用滑块。禁用时取消尚未完成的确认手势。', 'Gesture hint, shimmering text, and disabled state. Disabling cancels an unfinished gesture.')],
       ['size / icon / reset()', "sm | md | lg | xl / slot / () => void", t('轨道尺寸、箭头插槽和恢复方法。', 'Track size, arrow slot, and reset method.')],
     ],
   },
@@ -122,7 +122,7 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
     example: t('亮度、音量与光学参数', 'Brightness, volume, and optics'),
     accessibility: [t('实际控制使用原生范围输入。聚焦后可以用方向键调整，Home 和 End 到达边界。', 'The control uses a native range input. Use the arrow keys to adjust it, or Home and End to reach the limits.'), t('label 应注明调整的项目。需要单位时，可在外层提供文字说明。', 'Name what the slider adjusts with label. Use surrounding text to explain the unit when needed.')],
     api: [
-      ['v-model / min / max / step', 'number', t('当前值、下限、上限及步长。范围默认 0 到 100，步长 1。', 'Current value, minimum, maximum, and step. The default range is 0 to 100, with a step of 1.')],
+      ['v-model / min / max / step', 'number', t('当前值、下限、上限及步长。默认范围为 0 到 100，步长为 1。步长从 min 起算，支持小数。', 'Current value, minimum, maximum, and step. Defaults to 0–100 in steps of 1. Steps start at min and may be fractional.')],
       ['label / name', 'string', t('语义标签及表单字段名。', 'Accessible label and form field name.')],
       ['color / theme / size', "string / light | dark / sm | md | lg | xl", t('轨道填充、配色和尺寸。', 'Track fill, color, and size.')],
       ['showValue / disabled', 'boolean', t('是否显示读数与是否禁用。', 'Whether to show the value or disable the control.')],
@@ -231,7 +231,7 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
     api: [
       ['v-model / label / placeholder', 'string', t('搜索词、名称与占位文字。', 'Query, accessible name, and placeholder.')],
       ['layers / items', 'GlassSearchLayer[] / GlassSearchItem[]', t('分层来源或单组结果。', 'Multiple source layers or a single group of results.')],
-      ['onAction / @select', '(item, layer) => unknown / (value: string) => void', t('结果激活回调及选择事件。', 'Result activation callback and selection event.')],
+      ['onAction / @select', '(item, layer) => unknown / (value: string) => void', t('选中结果时调用 onAction，成功后触发 select。等待期间输入的新关键词会保留。', 'Choosing a result calls onAction. On success, select fires and any newer query is preserved.')],
       ['defaultLayer / layersAfter / arrive', 'string | null / number / boolean', t('初始层、层按钮延时与入场效果。', 'Initial layer, layer button delay, and entrance effect.')],
       ['empty / limit', 'string / number', t('空结果提示与条目上限。', 'Empty state message and result limit.')],
       ['material / tint / blur / optics / tempo', 'GlassMaterial / number / number / GlassOptics / GlassTempo', t('玻璃材质与动效参数。', 'Glass material and motion options.')],
@@ -306,7 +306,7 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
   'date-reel': {
     use: t('用滚轮选一个临近的日期或时间，例如定时发送。用 mode 选择日期、时间或两者，用 minuteStep 控制步进。', 'Spin the reels to pick a nearby date or time, such as a scheduled send. Choose date, time, or both with mode, and set minute increments with minuteStep.'),
     example: t('定时发送与快捷时间', 'Scheduled sending and time shortcuts'),
-    accessibility: [t('日期和时间片段可以逐个获得焦点。用方向键调整当前片段，也可输入数字。', 'Focus each date or time segment separately. Adjust the focused segment with the arrow keys or type digits.'), t('提供 label，给必要的时间限制加文字说明，并用 min、max 或 unavailable 设置限制。', 'Provide a label, explain relevant limits in text, and use min, max, or unavailable to enforce them.')],
+    accessibility: [t('日期和时间片段可以逐个获得焦点。用方向键调整当前片段，也可输入数字。开启“减少动态效果”后仍可用滚轮调整。', 'Focus each date or time segment separately. Adjust the focused segment with the arrow keys or type digits. Wheel input also works with reduced motion.'), t('提供 label，给必要的时间限制加文字说明，并用 min、max 或 unavailable 设置限制。', 'Provide a label, explain relevant limits in text, and use min, max, or unavailable to enforce them.')],
     api: [
       ['v-model / defaultValue', 'string | null', t('日期、时间或日期时间的 ISO 字符串，未选中时为空。', 'An ISO date, time, or datetime string. Empty when no value is selected.')],
       ['label / mode', 'string / datetime | date | time', t('标签和显示模式。', 'Label and display mode.')],
