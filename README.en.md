@@ -4,7 +4,7 @@
 
 [![Watch the LiquidGlass-Vue demo video](docs/assets/readme-preview.png)](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4)
 
-An open-source Liquid Glass component library for Vue 3. Glass surfaces refract the colors and patterns behind them in real time, with highlights and subtle color dispersion around the edges. The project includes 21 components, a sweep transition, and bilingual Chinese and English documentation with interactive demos, source examples, and API references.
+An open-source Liquid Glass component library for Vue 3. Glass surfaces refract the colors and patterns behind them in real time, with highlights and subtle color dispersion around the edges. The project includes 24 components, a sweep transition, and bilingual Chinese and English documentation with interactive demos, source examples, and API references.
 
 [Watch the video](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4) · [Live demo](https://www.shenduzhiyou.com/) · [Local preview](#local-preview) · [Installation](#installation) · [Components](#components) · [Contributing](#contributing)
 
@@ -70,13 +70,15 @@ const count = ref(0)
 
 | Category | Components |
 | --- | --- |
-| Actions | `GlassButton`, `GlassActionButton`, `GlassButtonGroup`, `GlassTabs`, `GlassSlideToConfirm`, `GlassSwipeList`, `GlassDropdownMenu`, `GlassMenu` |
+| Actions | `GlassButton`, `GlassActionButton`, `GlassButtonGroup`, [GlassTabBar](src/site/examples/tab-bar.vue), `GlassTabs`, `GlassSlideToConfirm`, `GlassSwipeList`, `GlassDropdownMenu`, `GlassMenu` |
 | Display | `GlassCard`, `GlassCarousel`, `GlassBadge`, `GlassPopover`, `GlassAccordion` |
 | Forms | `GlassInput`, `GlassSearch`, `GlassSelect`, `GlassSlider`, `GlassSwitch`, `GlassCheckbox`, `GlassDateReel` |
 | Feedback | `GlassThinkingOrbs`, `GlassDialog`, `GlassToaster`, and `toast()` |
 | Page transitions | `sweepPage()` and `sweepFrom()` |
 
 Browse the [interactive example source](src/site/examples/) or the [full list of exports](src/components/index.ts).
+
+[GlassTabBar](src/site/examples/tab-bar.vue) supports `mode="both"` (icons and labels, the default), `mode="icon"`, and `mode="text"`. Scrolling down collapses the default to icons. Icon-only and text-only modes keep their content. Use `:mode="{ expanded: 'both', collapsed: 'text' }"` to set each state independently. Supply a `label` for every item. Items without icons display their labels.
 
 ## Rendering and compatibility
 
@@ -114,7 +116,7 @@ function attachGlass(view: GlassView) {
 
 Component source lives in [`src/components/`](src/components/). Rendering and motion code lives in [`src/components/upstream/`](src/components/upstream/), and the documentation site and examples are in [`src/site/`](src/site/). The site builds to `dist/` and the library builds to `dist-lib/`.
 
-To test changes from source, run `npm run build:lib` and `npm pack` in this repository, then install the tarball in your Vue project with `npm install ./thegw-liquidglass-vue-0.5.3.tgz`. Use the actual filename printed by `npm pack`. [Release runbook (Chinese)](RELEASE.md)
+To test changes from source, run `npm run build:lib` and `npm pack` in this repository, then install the tarball in your Vue project with `npm install ./thegw-liquidglass-vue-0.6.0.tgz`. Use the actual filename printed by `npm pack`. [Release runbook (Chinese)](RELEASE.md)
 
 ## Contributing
 

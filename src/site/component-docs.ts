@@ -40,6 +40,25 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
       ['@success / @error / @action-error', '() => void / (error: unknown) => void', t('异步操作的完成或失败事件。', 'Success and failure events for the asynchronous action.')],
     ],
   },
+  'tab-bar': {
+    use: t('按下时，玻璃透镜立即滑到目标项并浮起。横拖可更换目标，松手后切换页面，移出导航栏松手可取消。滚动歌曲列表可以观察收起效果。固定使用时，给页面底部留出导航栏的高度。接入 Vue Router 时，把每项的 value 设为路径，绑定 :model-value="route.path" 和 @update:model-value="router.push"。', 'Press a destination to lift the glass lens over it. Drag to another destination, then release to navigate or release outside the bar to cancel. Scroll the songs to see the bar collapse. Reserve bottom padding for a fixed bar. For Vue Router, set each value to a path and bind :model-value="route.path" and @update:model-value="router.push".'),
+    example: t('四个入口，不带搜索', 'Four destinations without search'),
+    accessibility: [
+      t('提供简短的导航名称和每项的文字。收起时保留可访问名称，当前项用 aria-current 标识。', 'Give the navigation and each item a short label. Accessible names remain when collapsed. aria-current identifies the active page.'),
+      t('Tab 或左右键移动焦点，Home 和 End 跳到首尾，Enter 或空格确认。禁用项会被跳过。', 'Use Tab or the arrow keys to focus a destination, Home or End to jump, and Enter or Space to select. Disabled items are skipped.'),
+    ],
+    api: [
+      ['v-model', 'string | null', t('当前页面的 value，未选中时传 null。', 'Current destination value, or null for no selection.')],
+      ['items', 'readonly GlassTabBarItem[]', t('每项包含唯一的 value、label 和可选的 disabled，建议放 3 到 5 项。', 'Each item has a unique value, a label and optional disabled flag. Use three to five items.')],
+      ['mode', "GlassTabBarMode | { expanded?: GlassTabBarMode; collapsed?: GlassTabBarMode }", t('both 显示图标和文字，icon 仅显示图标，text 仅显示文字。默认展开为 both，收起为 icon。单独传 icon 或 text 时两种状态保持一致。也可传 :mode="{ expanded: \'both\', collapsed: \'text\' }" 分别指定。缺少图标的选项始终显示文字。', 'Use both for icons and labels, icon for icons only, or text for labels only. By default, both collapses to icon. A single icon or text setting applies in both states. Set each state independently with :mode="{ expanded: \'both\', collapsed: \'text\' }". Items without icons always show their labels.')],
+      ['label', 'string', t('导航区域的可访问名称。', 'Accessible name of the navigation landmark.')],
+      ['inline', 'boolean', t('默认固定在底部并留出安全区。开启后由外层容器定位。', 'Fixed above the bottom safe area by default. Enable to position it in a container.')],
+      ['collapseOnScroll / scrollTarget', 'boolean / HTMLElement | null', t('默认跟随页面滚动收起，向上滚动恢复。内嵌时传入滚动容器才会收起。', 'Collapse on scroll down and expand on scroll up by default. For inline bars pass the scrolling element to enable this.')],
+      ['searchLabel / searchActive / @search', 'string / boolean / () => void', t('提供名称显示搜索按钮，点击触发 search。搜索激活、导航栏收起或宽度不足时，按钮并入主栏。', 'Supply a label to show the search button. It emits search and joins the bar when search is active, the bar collapses, or space is tight.')],
+      ['#icon / #search', '{ item, index, active } / —', t('自定义图标和搜索按钮。active 跟随按压预览，当前页面以 v-model 为准。无图标时收起仍保留文字。', 'Customize icons and search. active follows the pressed destination while v-model tracks the current page. Text-only items keep their labels when collapsed.')],
+      ['tint / blur / live', 'number / number / boolean', t('默认色罩 0.7、模糊 7px。两项都设为 0 可看清背景。文字密集时可参考音乐示例，只柔化导航栏背后的内容。滚动时自动采样，视频等持续变化的背景可开启 live。', 'Defaults to 0.7 tint and 7px blur. Set both to 0 for a clear backdrop. For dense text, the music example shows how to soften just the content behind the bar. Scroll updates automatically. Enable live for continuously changing backgrounds such as video.')],
+    ],
+  },
   tabs: {
     use: t('在同一处切换少量互斥视图，例如距离统计的日、周、月、年。用 v-model 保存选中项的 value，方向可设为水平或垂直。', 'Switch between a small set of mutually exclusive views, such as daily, weekly, monthly, and yearly stats. Bind the selected value with v-model and choose horizontal or vertical orientation.'),
     example: t('纵向工具组', 'Vertical tool group'),

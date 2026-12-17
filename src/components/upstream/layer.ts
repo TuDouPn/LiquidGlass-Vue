@@ -27,6 +27,9 @@ import {
 export type GlassMaterial = 'clear' | 'tinted'
 export type GlassDroplet = 'none' | 'apart' | 'merged'
 
+/** An overlaid lens can stay still while the glass it samples changes underneath. */
+export const layerRedraws = new WeakMap<HTMLCanvasElement, () => void>()
+
 /**
  * Fine-tuning of the glass. Read on every frame: changing a value redraws the glass without
  * rebuilding it, so it can follow a slider. Colours and frost apply to clear glass.

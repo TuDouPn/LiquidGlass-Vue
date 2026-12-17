@@ -19,6 +19,7 @@ function lazyDemo(load: () => Promise<{ default: Component }>) {
 }
 
 export const catalogDemos = {
+  tabBar: lazyDemo(() => import('./examples/tab-bar-variants.vue')),
   carousel: lazyDemo(() => import('./examples/carousel.vue')),
   card: lazyDemo(() => import('./examples/card.vue')),
   swipeList: lazyDemo(() => import('./SwipeListPreview.vue')),

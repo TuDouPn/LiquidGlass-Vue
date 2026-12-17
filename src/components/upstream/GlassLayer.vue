@@ -7,7 +7,7 @@ import {
   lerp, mixRgb, rgbCss, smooth, stepSpring, surfaceColorOf, tempoOf,
   type GlassView, type Rgb, type Spring,
 } from './engine'
-import { installGlassStyles, whenSettled, layerMotion, type GlassLayerProps } from './layer'
+import { installGlassStyles, whenSettled, layerMotion, layerRedraws, type GlassLayerProps } from './layer'
 
 const { PRESS_SCALE, HOVER_SCALE, HOVER_GROW, MAX_GROW_PX, DROPLET_GAP, PULSE,
   NOD_AT, PULSE_KICK, PULSE_BEND, SETTLE, GROW, GROW_WIDE, lightOf } = layerMotion
@@ -669,6 +669,7 @@ watch(() => [
         }
       },
       drawn: () => {
+        layerRedraws.get(canvas)?.()
         if (ready) return
         ready = true
         host.dataset.glassReady = ''
@@ -764,7 +765,7 @@ watch(() => [
     // An opt-in panel can move as one surface with its contents. Keep its cached
     // reflection during page scroll, but still follow scrolls inside the panel.
     let scrollTimer = 0
-    const refreshAfterScroll = () => {
+    const refreshBackdrop = () => {
       page.stale = true
       view.repaint = true
       engine.wake()
@@ -773,7 +774,7 @@ watch(() => [
       const box = e.target instanceof Element ? e.target : null
       if (!box && scrollPanel) {
         clearTimeout(scrollTimer)
-        if (view.visible) scrollTimer = window.setTimeout(refreshAfterScroll, 100)
+        if (view.visible) scrollTimer = window.setTimeout(refreshBackdrop, 100)
         return
       }
       if (!box) page.scrolled = true
@@ -795,7 +796,10 @@ watch(() => [
       view.repaint = true
       engine.wake()
     }
-    if (clear) addEventListener('scroll', onScroll, { passive: true, capture: true })
+    if (clear) {
+      addEventListener('scroll', onScroll, { passive: true, capture: true })
+      host.addEventListener('glass-refresh', refreshBackdrop)
+    }
     engine.add(view)
 
     onCleanup(() => {
@@ -809,6 +813,7 @@ watch(() => [
       host.removeEventListener('glass-measure', dirty)
       mo.disconnect()
       removeEventListener('scroll', onScroll, { capture: true })
+      host.removeEventListener('glass-refresh', refreshBackdrop)
       target.removeEventListener('pointerdown', onDown)
       target.removeEventListener('pointerup', onUp)
       target.removeEventListener('pointercancel', onUp)

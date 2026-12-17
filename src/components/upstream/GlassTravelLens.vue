@@ -2,8 +2,8 @@
 // Liquid Glass UI, MIT. Lens math, DOM painting and pointer handling from glass-lens.tsx at 476bd84.
 import { onMounted, shallowRef, watch } from 'vue'
 import { drawAround } from './dom-snapshot'
-import { installGlassStyles } from './layer'
-import { SPRINGS, clamp, getGlassEngine, lerp, stepSpring, surfaceColorOf, type GlassView, type Rgb, type Spring } from './engine'
+import { installGlassStyles, layerRedraws } from './layer'
+import { SPRINGS, clamp, getGlassEngine, lerp, smooth, stepSpring, surfaceColorOf, type GlassView, type Rgb, type Spring } from './engine'
 
 /** One option is designed 80 units tall; the optics are scaled to the slider's 120-unit lens. */
 const OPTION_UNITS = 80
@@ -11,10 +11,13 @@ const OPTICS = (OPTION_UNITS * 1.35) / 120
 /** The lens swells while it travels: width +12 %, height +35 %. */
 const TRAVEL_W = 0.12
 const TRAVEL_H = 0.35
+const MAX_PRESS = 1.15
 /** A press on another option is held this long (ms) before glass appears under it; a quicker click sends the lens travelling. */
 const HOLD = 100
 /** The click that chooses comes right after the press is let go: this long (ms) without one, and the glass that appeared goes out. */
 const GRACE = 80
+// Navigation buttons own their release so they work even when the lens is unavailable.
+const OPTIONS = '[role="radio"], [role="tab"], [data-glass-option]'
 
 /** An option's centre and size; `r` = its corner radius in px, null for a pill. */
 type Box = { x: number; y: number; w: number; h: number; r: number | null }
@@ -70,7 +73,8 @@ function paintOptions(
   const walk = (el: Element) => {
     if (el instanceof HTMLCanvasElement || el.hasAttribute('data-glass-highlight') || el.hasAttribute('data-glass-lens-skip')) return
     const st = getComputedStyle(el)
-    if (st.display === 'none' || st.visibility === 'hidden') return
+    // A collapsed tab label still has a text range even when it is invisible.
+    if (st.display === 'none' || st.visibility === 'hidden' || st.opacity === '0') return
     const r = el.getBoundingClientRect()
     const x = r.left - o.left
     const y = r.top - o.top
@@ -117,7 +121,10 @@ function paintOptions(
           ctx.textBaseline = 'alphabetic'
           const mt = ctx.measureText(text)
           ctx.fillStyle = color
+          const alpha = ctx.globalAlpha
+          ctx.globalAlpha = alpha * Number(st.opacity)
           ctx.fillText(text, m.left - o.left, m.top - o.top + (m.height - mt.fontBoundingBoxAscent - mt.fontBoundingBoxDescent) / 2 + mt.fontBoundingBoxAscent)
+          ctx.globalAlpha = alpha
         }
       }
     }
@@ -146,6 +153,8 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
     const engine = disabled ? null : getGlassEngine()
     if (!canvas || !root || !ctx || !engine) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const tabBar = root.hasAttribute('data-glass-tab-track')
+    const backdrop = tabBar ? root.parentElement?.querySelector<HTMLCanvasElement>(':scope > canvas') : null
 
     let target: Box | null = null
     let active = false
@@ -167,6 +176,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
     /** The selected highlight, faded out while the glass is apart from it. */
     let fade: Animation | null = null
     let color: Rgb = [0, 0, 0]
+    let highlightAlpha = 1
     let surface: Rgb = [1, 1, 1]
     let selectedColor = 'white'
     /** The track the options sit on, as the clear lens shows it. */
@@ -192,6 +202,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
     /** Corner radius (px) of a rounded-rectangle lens; it travels with the size. */
     const mr: Spring = { x: 0, v: 0 }
     const press: Spring = { x: 0, v: 0 }
+    const stretch: Spring = { x: 0, v: 0 }
     /** The size of glass that appears apart from the selection: it grows out of the press, 0 to 1. */
     const bud: Spring = { x: 1, v: 0 }
     const place = (b: Box) => {
@@ -203,7 +214,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
       mx.v = my.v = mw.v = mh.v = mr.v = 0
     }
     const options = () =>
-      [...root.querySelectorAll<HTMLElement>('[role="radio"], [role="tab"]')].map((el) => {
+      [...root.querySelectorAll<HTMLElement>(OPTIONS)].map((el) => {
         const a = root.getBoundingClientRect()
         const b = el.getBoundingClientRect()
         return { el, x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, w: b.width, h: b.height }
@@ -246,6 +257,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
     const stop = () => {
       active = false
       press.x = press.v = 0
+      stretch.x = stretch.v = 0
       apart = leaving = false
       bud.x = 1
       bud.v = 0
@@ -279,7 +291,10 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
           return false
         }
         let goal: Box = target
-        const dragging = dragX !== null || dragY !== null
+        // The bar owns hit testing, including disabled tabs and the release margin.
+        // Keep capture outside so a drag can return, but let the lens settle back.
+        const tracking = !tabBar || root.hasAttribute('data-glass-preview')
+        const dragging = tracking && (dragX !== null || dragY !== null)
         if (dragging) {
           const all = options()
           const px = dragX ?? mx.x
@@ -287,19 +302,25 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
           const near = nearest(px, py, all)
           if (near && all.length) goal = clampGoal(px, py, all, near, target.r)
         } else if (apart) goal = { x: mx.x, y: my.x, w: mw.x, h: mh.x, r: target.r } // Let go, it stays where it appeared.
-        const spring = dragging ? SPRINGS.drag : SPRINGS.slide
-        const a = stepSpring(mx, goal.x, spring, dt)
+        const spring = dragging || (tabBar && pressed) ? SPRINGS.drag : SPRINGS.slide
+        // Keep braking at the same rate on release. Switching to the slower slide
+        // mid-flight carries a quick tap past the first or last tab.
+        const a = stepSpring(mx, goal.x, tabBar ? SPRINGS.drag : spring, dt)
+        // Stretch the moving tab, never its centre. On release the shape can
+        // rebound without carrying the selection past either end of the bar.
+        const stretching = tabBar && stepSpring(stretch, dragging ? clamp(Math.abs(mx.v) / 1600) : 0,
+          dragging ? SPRINGS.drag : SPRINGS.press, dt)
         const b = stepSpring(my, goal.y, spring, dt)
         const c = stepSpring(mw, goal.w, spring, dt)
         const d = stepSpring(mh, goal.h, spring, dt)
         const f = goal.r !== null && stepSpring(mr, goal.r, spring, dt)
         // The lens stays clear until it is within 6 % of an option's size along its axis from its target.
         const traveling = !dragging && Math.hypot(mx.x - goal.x, my.x - goal.y) > (vertical ? target.h : target.w) * 0.06
-        // A lens that arrives by itself is lit softly as it lands (the engine's rule, above GLOW).
-        if (wasTraveling && !traveling && !pressed && !apart && !leaving) engine.light(view, { brief: true })
+        // A tab bar already lights on press. Repeated landing flashes would stack on quick taps.
+        if (!tabBar && wasTraveling && !traveling && !pressed && !apart && !leaving) engine.light(view, { brief: true })
         wasTraveling = traveling
         // Glass apart from the selection stays clear, on its way out too.
-        const open = pressed || traveling || apart
+        const open = (pressed && tracking) || traveling || apart
         if (!open || leaving) delete root.dataset.glassTraveling
         else if ('glassMoving' in root.dataset) root.dataset.glassTraveling = ''
         const e = stepSpring(press, open ? 1 : 0, SPRINGS.press, dt)
@@ -308,7 +329,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
           stop()
           return false
         }
-        const moving = a || b || c || d || e || f || g
+        const moving = a || b || c || d || e || f || g || stretching
         // The lens has landed, and stays for as long as its light does: handed back to the flat
         // highlight sooner, the rest of the light would go out in one frame.
         if (!moving && !pressed && !apart && !engine.lit(view)) stop()
@@ -320,20 +341,34 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
         // clear: the open lens, scaled about its centre.
         const s = clamp(bud.x, 0, 1.15)
         if (s < 0.02) return null
-        const p = clamp(press.x, -0.12, 1.15)
+        const p = clamp(press.x, -0.12, MAX_PRESS)
         const pc = clamp(press.x)
-        const frost = 1 - pc
-        const padX = 16
+        // Hide the original tab text before refraction moves its copy far enough
+        // to see both. A shallow tap still shows mostly the live label.
+        const clear = tabBar ? smooth(0.1, 0.8, pc) : pc
+        const frost = 1 - clear
+        // Reserve the full swell for wide tabs without resizing the canvas on each frame.
+        const padX = tabBar ? Math.max(16, Math.ceil(target.w / 2 * TRAVEL_W * MAX_PRESS) + 6) : 16
         // Room for the larger of the lens and its target: it may travel between sizes.
         const tall = Math.max(target.h, mh.x)
         const padTop = Math.round(tall * 0.3 + 6)
         const padBottom = Math.round(tall * 1.1 + 8)
         const box = root.getBoundingClientRect()
+        // Crossfade the clear lens into the CSS highlight over the actual backdrop.
+        // The shader mixes opaque colours, so give it only the tint's share of the visible layer.
+        const tint = frost * highlightAlpha
+        const opacity = clear + tint
+        if (highlightAlpha < 1 || canvas.style.opacity) canvas.style.opacity = opacity < 1 ? String(opacity) : ''
         // The optics follow the lens's own height, so they scale as it changes size.
         const unit = (mh.x / OPTION_UNITS) * s
         const swell = 1 + TRAVEL_H * p
-        const hx = (mw.x / 2) * (1 + TRAVEL_W * p) * s
-        const hy = (mh.x / 2) * swell * s
+        const extension = Math.min(4, mw.x * 0.04) * stretch.x * pc
+        const hx = (mw.x / 2) * (1 + TRAVEL_W * p) * s + extension
+        const hy = (mh.x / 2) * swell * s - extension * 0.4
+        // Spread the tab lens's bend over a wider band so the rim doesn't
+        // sample the same icon or label twice. Ease it out as the DOM shows through.
+        const tabBand = 0.6 * Math.min(hx, hy) / unit
+        const lift = tabBar ? pc * pc : pc
         const bevel = lerp(OPTION_UNITS * 0.42, 62 * OPTICS, pc)
         const pill = target.r === null
         // The highlight's corners, growing with the glass; a pill stays a pill.
@@ -353,11 +388,13 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
           // Shading deeper than a square corner would meet in diagonal seams: the bevel stays
           // within the corner, and the bend keeps the depth it has on a pill.
           bevel: pill ? bevel : Math.min(bevel, (radius / unit) * 1.2),
-          band: pill ? undefined : bevel * 0.35,
+          band: tabBar ? tabBand : pill ? undefined : bevel * 0.35,
           shadow: 0.12 * lerp(0.55, 1, pc),
           shadowSoftness: 34 * OPTICS * lerp(0.6, 1, pc),
           shadowOffset: 22 * OPTICS * lerp(0.5, 1, pc),
           strength: pc,
+          // A narrow glint keeps the rim visible even over a blank part of the bar.
+          tune: tabBar ? { iridescence: { intensity: 0.32 * pc, angle: -0.35, width: 3 } } : undefined,
           color,
           surface,
           edgeClear: 0,
@@ -365,20 +402,28 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
             paint: (back, front) => {
               back.translate(padX, padTop)
               front.translate(padX, padTop)
+              // The bar already drew the page with its tint and blur. Refract that
+              // layer beneath the icons, without capturing the moving lens itself.
+              if (backdrop) {
+                const rect = backdrop.getBoundingClientRect()
+                back.drawImage(backdrop, rect.left - box.left, rect.top - box.top, rect.width, rect.height)
+              }
               paintOptions(back, front, root, selectedColor, through, () => {
                 view.dirty = true
                 engine.wake()
               })
             },
-            refract: lerp(6, 37, pc) * OPTICS * lerp(0.06, 1, pc),
-            magnify: 0.12 * pc,
-            dispersion: 0.12 * pc,
-            blurCenter: lerp(0.35, 4, frost),
-            blurEdge: lerp(2.2, 4, frost),
-            frost,
+            refract: tabBar ? tabBand * 0.31 * lift : lerp(6, 37, pc) * OPTICS * lerp(0.06, 1, pc),
+            magnify: 0.12 * lift,
+            dispersion: (tabBar ? 0.2 : 0.12) * lift,
+            // The tab bar fades back to live text. Keep its texture sharp through
+            // that handoff and soften only the bent pixels at the rim.
+            blurCenter: tabBar ? 0 : lerp(0.35, 4, frost),
+            blurEdge: tabBar ? 0.8 : lerp(2.2, 4, frost),
+            frost: opacity > 0 ? tint / opacity : 0,
           },
           cursorLight: true,
-          pointerLight: true,
+          pointerLight: tabBar ? 'follow' : true,
           // What the lens's rim mirrors while it travels (clear): the page around the options.
           reflection: {
             height: tall,
@@ -421,6 +466,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
       if (b.width < 2 || b.height < 2) return null
       const c = engine.resolveColor(getComputedStyle(hl).backgroundColor)
       color = [c[0], c[1], c[2]]
+      highlightAlpha = c[3]
       const s = engine.resolveColor(surfaceColorOf(root.parentElement))
       surface = [s[0], s[1], s[2]]
       const t = engine.resolveColor(getComputedStyle(root).backgroundColor)
@@ -447,6 +493,20 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
         Math.abs(next.h - old.h) < 0.5 &&
         next.r === old.r
       if (same) return
+      // The bar can collapse or expand while the lens is travelling or still lit.
+      // Carry the springs with the layout, preserving their remaining trip to the selection.
+      if (!slide && active && old && next) {
+        if (dragX === null && dragY === null && !apart) {
+          mx.x += next.x - old.x
+          my.x += next.y - old.y
+          mw.x += next.w - old.w
+          mh.x += next.h - old.h
+        }
+        target = next
+        view.repaint = true
+        engine.wake()
+        return
+      }
       // Glass that appeared under the press is the selection's lens from here on: it settles.
       if (apart) {
         apart = leaving = false
@@ -456,7 +516,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
       }
       if (!slide || byKey || !next || !old || !view.visible || reduced.matches) {
         target = next
-        if (active && !pressed) stop()
+        if (active && (!pressed || (tabBar && !next))) stop()
         return
       }
       selectedColor = keepColor
@@ -530,7 +590,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
       pressed = false
       if (moved && (dragX !== null || dragY !== null) && e.type === 'pointerup') {
         const near = nearest(dragX ?? mx.x, dragY ?? my.x)
-        if (near && !near.el.querySelector('[data-glass-highlight]')) {
+        if (near && !near.el.hasAttribute('data-glass-option') && !near.el.querySelector('[data-glass-highlight]')) {
           near.el.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }))
           near.el.click()
         } else apart = false // Dragged back over the selected option, the glass settles on it like any dragged lens.
@@ -546,9 +606,9 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
     }
     const onDown = (e: PointerEvent) => {
       byKey = false
-      if (e.button !== 0 || finger !== -1 || reduced.matches || !target || !view.visible) return
-      const option = e.target instanceof Element ? e.target.closest('[role="radio"], [role="tab"]') : null
-      if (!option) return
+      if (e.button !== 0 || finger !== -1 || reduced.matches || !target || !view.visible || (tabBar && !e.isPrimary)) return
+      const option = e.target instanceof Element ? e.target.closest(OPTIONS) : null
+      if (!option || option.matches('[data-glass-option]:disabled')) return
       clearTimeout(holdTimer)
       clearTimeout(graceTimer)
       // A new press ends glass that was on its way out.
@@ -562,7 +622,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
       // The glass opens where the press lands. On the selected option the lens opens in place,
       // at once. On another, a quick click sends the lens travelling as ever; held (HOLD) or
       // dragged, the press has glass appear under it.
-      const other = !active && !option.querySelector('[data-glass-highlight]') && !option.matches(':disabled, [aria-disabled="true"], [data-disabled]')
+      const other = !tabBar && !active && !option.querySelector('[data-glass-highlight]') && !option.matches(':disabled, [aria-disabled="true"], [data-disabled]')
       if (other) holdTimer = window.setTimeout(appear, HOLD)
       else start()
       addEventListener('pointermove', onMove)
@@ -577,6 +637,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
       if (finger !== -1) e.preventDefault()
     }
     root.addEventListener('pointerdown', onDown)
+    if (tabBar) root.addEventListener('lostpointercapture', onUp)
     root.addEventListener('keydown', onKey, { capture: true })
     root.addEventListener('dragstart', onDragStart)
     const touchAction = root.style.touchAction
@@ -589,18 +650,26 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
     io.observe(root)
     const ro = new ResizeObserver(() => {
       syncOrientation()
-      if (!active) sync(false)
+      sync(false)
     })
     ro.observe(root)
     engine.add(view)
+    if (backdrop) layerRedraws.set(backdrop, () => {
+      if (!active) return
+      view.repaint = true
+      engine.wake()
+    })
 
     onCleanup(() => {
+      if (backdrop) layerRedraws.delete(backdrop)
       engine.remove(view)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
+      canvas.style.opacity = ''
       io.disconnect()
       ro.disconnect()
       mo.disconnect()
       root.removeEventListener('pointerdown', onDown)
+      if (tabBar) root.removeEventListener('lostpointercapture', onUp)
       root.removeEventListener('keydown', onKey, { capture: true })
       root.removeEventListener('dragstart', onDragStart)
       removeEventListener('pointermove', onMove)

@@ -12,6 +12,7 @@ import {
 import BadgeExample from './examples/badge.vue'
 import { catalogDemos } from './catalog-demos'
 
+const TabBarExample = catalogDemos.tabBar.component
 const CarouselExample = catalogDemos.carousel.component
 const CardExample = catalogDemos.card.component
 const SwipeListPreview = catalogDemos.swipeList.component
@@ -75,6 +76,7 @@ function sweep(event: MouseEvent) {
         <Sparkles :size="17" aria-hidden="true" />{{ saved ? t('已点亮', 'Lit up') : t('点亮灵感', 'Spark an idea') }}<ArrowUpRight v-if="!saved" :size="15" aria-hidden="true" />
       </GlassButton>
     </template>
+    <TabBarExample v-else-if="slug === 'tab-bar'" hide-controls />
     <div v-else-if="slug === 'tabs'" class="demo-stack demo-segments">
       <GlassTabs v-model="tabs" :options="tabOptions" :label="t('时间范围', 'Time range')" />
       <span class="demo-state" aria-live="polite">{{ t('当前视图 ·', 'Current view ·') }} {{ tabs }}</span>

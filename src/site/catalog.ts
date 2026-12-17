@@ -13,6 +13,7 @@ interface Entry {
 export const catalog = [
   { slug: 'button', englishName: 'Button', name: '玻璃按钮', component: 'GlassButton', category: '操作', description: '通透的玻璃按钮，悬停时轻轻鼓起，按压时弹性形变。', descriptionEn: 'A clear glass button that gently swells on hover and deforms elastically when pressed.' },
   { slug: 'action-button', englishName: 'Action Button', name: '动作按钮', component: 'GlassActionButton', category: '操作', description: '在提交动作时依次呈现进行中、完成和可重试状态。', descriptionEn: 'Show pending, success, and retry states as an action runs.' },
+  { slug: 'tab-bar', englishName: 'Tab Bar', name: '底部导航栏', component: 'GlassTabBar', category: '操作', description: '拖动玻璃透镜切换页面。向下滚动时，搜索按钮与导航栏合并。', descriptionEn: 'Drag the glass lens to switch pages. Search joins the bar as you scroll down.' },
   { slug: 'tabs', englishName: 'Tabs', name: '分段切换', component: 'GlassTabs', category: '操作', description: '像透镜一样滑动的选中态，用来在几种视图之间切换。', descriptionEn: 'A lens-like highlight slides from one view to the next.' },
   { slug: 'badge', englishName: 'Badge', name: '状态徽标', component: 'GlassBadge', category: '展示', description: '文字沿玻璃徽标中流过，边缘随之折射。', descriptionEn: 'Text flows across a glass badge while its edges refract the background.' },
   { slug: 'thinking-orbs', englishName: 'Thinking Orbs', name: '思考球', component: 'GlassThinkingOrbs', category: '反馈', description: '用粒子球展示 Agent 的思考、检索、执行和撰写过程。', descriptionEn: 'A particle orb for thinking, searching, working and writing.' },

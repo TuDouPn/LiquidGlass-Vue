@@ -174,8 +174,8 @@ export type GlassLens = {
     inner?: number
     reflection?: number
     caustic?: number
-    /** Coloured bevel highlights (off by default). Angle in radians, before the cursor bends the light. */
-    iridescence?: { intensity: number; angle: number }
+    /** Coloured bevel highlights (off by default). Angle in radians, width in CSS px [8.5]. */
+    iridescence?: { intensity: number; angle: number; width?: number }
     /** × what the rim of clear glass mirrors of its surroundings [1] (see `reflection` above; 0 = nothing). */
     mirror?: number
     /** Falloff of the bend from the rim inwards, an exponent [1.6]; × how far in it reaches [1]. */
@@ -195,8 +195,8 @@ export type GlassLens = {
    * it brightens the page's colour the same way. Without it nothing shows outside the glass.
    */
   glow?: { x: number; y: number; r: number; amount: number; blob?: number; halo?: { around: 'body' | 'blob'; amount: number } }
-  /** `false`: this glass does not take the light under the pointer (see LIGHT). Every other glass does, unless that light is turned off. */
-  pointerLight?: boolean
+  /** Press light stays at the contact point by default. 'follow' tracks a drag, false disables it. */
+  pointerLight?: boolean | 'follow'
   /**
    * Another view this glass continues (one shape drawn by two canvases, each on its side of a
    * seam): it takes that view's light of a press (LIGHT) as it is, where it is on screen, instead
@@ -978,7 +978,7 @@ uniform float uDropCount;
 uniform vec4 uBlob;
 uniform vec2 uBlobShape, uBlobNeck, uBlobFade;
 uniform float uRim, uCaustic, uInner, uTopRefl, uTopBase, uRimWidth, uFresnel;
-uniform vec3 uIridescence;
+uniform vec4 uIridescence;
 uniform float uShadow, uShadowSoft, uShadowOffset, uShadowFlush;
 uniform float uLightMix, uEdgeClear;
 uniform vec3 uSurface, uColor, uBorder;
@@ -1689,7 +1689,7 @@ void main() {
   glass = mix(glass, vec3(uBlobLine.w), smoothstep(-uBlobLine.x - aa, -uBlobLine.x + aa, dist) * uBlobLine.y * own);
   // Opposite faces of the bevel catch cool and warm colours. A white glint sits just outside
   // the coloured band, falling away as the bevel turns away from the light.
-  if (uIridescence.x > 0.0 && dist > -9.0 * uCssPx) {
+  if (uIridescence.x > 0.0 && dist > -uIridescence.w * uCssPx) {
     vec2 lamp = normalize(mix(uIridescence.yz, lightDir, uLightMix * 0.38));
     float incidence = dot(dir, lamp);
     float flank = smoothstep(-0.72, 0.72, dot(dir, vec2(-lamp.y, lamp.x)));
@@ -1698,7 +1698,8 @@ void main() {
     vec3 cool = mix(vec3(0.20, 0.86, 1.0), vec3(0.60, 0.53, 1.0), flank);
     vec3 warm = mix(vec3(1.0, 0.87, 0.35), vec3(1.0, 0.64, 0.39), flank);
     vec3 spectrum = mix(warm, cool, smoothstep(-0.4, 0.4, incidence));
-    float fringe = smoothstep(0.25, 1.8, rimPx) * (1.0 - smoothstep(2.6, 8.5, rimPx));
+    float bandPx = rimPx * (8.5 / uIridescence.w);
+    float fringe = smoothstep(0.25, 1.8, bandPx) * (1.0 - smoothstep(2.6, 8.5, bandPx));
     glass = mix(glass, spectrum, uIridescence.x * fringe * (0.06 + 0.94 * arc));
     float glint = (1.0 - smoothstep(0.15, 1.45, abs(rimPx - 0.65))) * pow(abs(incidence), 9.0);
     glass = mix(glass, vec3(1.0), glint * uIridescence.x * 0.78);
@@ -2938,7 +2939,7 @@ function createEngine(): GlassEngine | null {
     set('uFresnel', 0.02 * (k.fresnel ?? 1))
     const iridescence = k.iridescence
     const angle = iridescence?.angle ?? 0
-    set('uIridescence', clamp(iridescence?.intensity ?? 0), Math.cos(angle), Math.sin(angle))
+    set('uIridescence', clamp(iridescence?.intensity ?? 0), Math.cos(angle), Math.sin(angle), Math.max(0.1, iridescence?.width ?? 8.5))
     // The band is as deep as a share of the glass's shorter half, and of its reach on glass taller than that.
     const reached = m.reflection ? clamp(m.reflection.height * MIRROR.reach, MIRROR.reachMin, Math.max(MIRROR.reachMin, MIRROR.reachMax)) : 0
     const deep = (Math.max(0.01, MIRROR.depth) * Math.max(1, Math.min(m.hx, m.hy, reached || Infinity))) / unit
@@ -2995,15 +2996,12 @@ function createEngine(): GlassEngine | null {
       lit.bodyX = m.bodyX
       lit.blob = blob ? { x: blob.x, y: blob.y, hx: blob.hx, hy: blob.hy } : null
       // A held pointer lights the glass it is on, or comes onto (a lens arriving under it), until it lets go.
-      // The light stays at the point of the glass it began at: it does not follow the pointer.
       const press = lit.press || (beam.id !== -1 && under(v, lit) && innermost(v))
-      if (press !== lit.press) {
-        relit = true
-        if (press) {
-          lit.x = beam.x - m.screenX
-          lit.y = beam.y - m.screenY
-          lit.onBlob = onBlob(lit) && (Math.abs(beam.x - lit.sx) > lit.hx || Math.abs(beam.y - lit.sy) > lit.hy)
-        }
+      if (press !== lit.press) relit = true
+      if (press && (!lit.press || m.pointerLight === 'follow')) {
+        lit.x = beam.x - m.screenX
+        lit.y = beam.y - m.screenY
+        lit.onBlob = onBlob(lit) && (Math.abs(beam.x - lit.sx) > lit.hx || Math.abs(beam.y - lit.sy) > lit.hy)
       }
       lit.press = press
     }

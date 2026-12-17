@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { DESKTOP, openTab, sleep } from '../lib/cdp.mjs'
+import { clockSource } from '../lib/clock.mjs'
 
 export async function checkInteractions(browser, url) {
   const tab = await openTab(browser, { phone: { ...DESKTOP, height: 1120, dpr: 1 } })
@@ -22,6 +23,117 @@ export async function checkInteractions(browser, url) {
 
   for (const reduced of [false, true]) {
     await open(reduced)
+    const bar = '#navigation'
+    const origin = await point(bar, 0.17)
+    const destination = await point(bar)
+    const dragTab = (x, y) => send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y, button: 'left', buttons: 1 })
+    // A stationary press must lift the lens at the destination without navigating.
+    await tab.mouse('mousePressed', destination.x, destination.y)
+    assert.deepEqual(await evaluate(`[
+      document.querySelector('#navigation [data-active]').ariaLabel,
+      document.querySelector('#navigation [aria-current]').ariaLabel,
+      controls.navigations
+    ]`), ['Music', 'Notes', 0])
+    if (!reduced) {
+      await waitFor(`(() => {
+        const button = document.querySelector('#navigation [data-active]')
+        const box = button.getBoundingClientRect()
+        const lens = button.parentElement.querySelector('canvas')
+        const rect = lens.getBoundingClientRect()
+        if (!rect.width) return false
+        const x = (box.left + box.width / 2 - rect.left) * lens.width / rect.width
+        const pixel = y => lens.getContext('2d').getImageData(x, (y - rect.top) * lens.height / rect.height, 1, 1).data
+        // The blue circle must be in the lens texture, not just overlaid on it.
+        const icon = button.querySelector('svg').getBoundingClientRect()
+        const [red, , blue] = pixel(icon.top + icon.height / 2)
+        return pixel(box.top - 5)[3] > 220 && blue - red > 90
+      })()`, 2000)
+      // Sample beside the icon. The orange backdrop must show through the
+      // lifted lens and disappear when the tint changes without another press.
+      const warmth = `(() => {
+        const lens = document.querySelector('#navigation [data-glass-moving] canvas')
+        const rect = lens.getBoundingClientRect()
+        const x = (${destination.x} + 30 - rect.left) * lens.width / rect.width
+        const y = (${destination.y} - rect.top) * lens.height / rect.height
+        const [red, , blue] = lens.getContext('2d').getImageData(x, y, 1, 1).data
+        return red - blue
+      })()`
+      await waitFor(warmth + ' > 120', 2000)
+      await evaluate('controls.barTint = 1')
+      await waitFor(warmth + ' < 40', 2000)
+    }
+    await tab.mouse('mouseReleased', destination.x, destination.y - 100)
+    assert.equal(await evaluate("document.querySelector('#navigation [data-active]').ariaLabel"), 'Notes')
+    await tab.mouse('mousePressed', origin.x, origin.y)
+    await dragTab(destination.x, destination.y)
+    const lensAt = x => `(() => {
+      const lens = document.querySelector('#navigation [data-glass-moving] canvas')
+      const rect = lens.getBoundingClientRect()
+      const x = (${x} - rect.left) * lens.width / rect.width
+      const y = (${origin.y} - rect.top) * lens.height / rect.height
+      return lens.getContext('2d').getImageData(x, y, 1, 1).data[3] > 200
+    })()`
+    if (!reduced) await waitFor(lensAt(destination.x), 2000)
+    // Without releasing, leave the track, pass over a disabled item and return.
+    await dragTab(destination.x, destination.y - 100)
+    assert.equal(await evaluate("document.querySelector('#navigation [data-active]').ariaLabel"), 'Notes')
+    if (!reduced) await waitFor(lensAt(origin.x), 2000)
+    const disabledTab = await point(bar, 0.83)
+    await dragTab(disabledTab.x, disabledTab.y)
+    assert.equal(await evaluate("document.querySelector('#navigation [data-active]').ariaLabel"), 'Notes')
+    await dragTab(destination.x, destination.y)
+    assert.equal(await evaluate("document.querySelector('#navigation [data-active]').ariaLabel"), 'Music')
+    assert.equal(await evaluate('controls.navigations'), 0)
+    await tab.mouse('mouseReleased', destination.x, destination.y)
+    assert.equal(await evaluate('document.activeElement.ariaLabel'), 'Music')
+    assert.deepEqual(await evaluate('[controls.destination, controls.navigations]'), ['music', 1])
+    await key('keyDown', 'ArrowRight', 39)
+    await key('keyUp', 'ArrowRight', 39)
+    assert.equal(await evaluate("document.activeElement.getAttribute('aria-label')"), 'Notes')
+    await click(bar, 0.83)
+    assert.deepEqual(await evaluate('[controls.destination, controls.navigations]'), ['music', 1])
+
+    if (!reduced) {
+      // Collapse during a switch. The lit canvas must follow the shorter button
+      // before the static selection takes over, including its bottom edge.
+      await click(bar, 0.17)
+      await evaluate("document.body.style.minHeight = '200vh'; scrollTo(0, 100)")
+      await waitFor(`(() => {
+        const button = document.querySelector('#navigation [aria-current]')
+        const box = button.getBoundingClientRect()
+        const lens = button.parentElement.querySelector('canvas')
+        const rect = lens.getBoundingClientRect()
+        if (box.height > 44 || !rect.width) return false
+        const x = (box.left + box.width / 2 - rect.left) * lens.width / rect.width
+        const alpha = y => lens.getContext('2d').getImageData(x, (y - rect.top) * lens.height / rect.height, 1, 1).data[3]
+        return alpha(box.bottom - 4) > 220 && alpha(box.bottom + 5) < 60
+      })()`, 2000)
+      // The visible content can change on scroll without changing the selection
+      // or the accessible name. Missing icons must never leave an empty button.
+      const content = `(() => {
+        const tab = document.querySelector('#navigation [aria-current]')
+        const icon = tab.querySelector('svg')
+        const text = tab.querySelector('.bar-label')
+        return tab.ariaLabel === 'Notes' && [
+          icon?.getBoundingClientRect().height ? 'icon' : '',
+          text?.getBoundingClientRect().height ? 'text' : ''
+        ].join('')
+      })()`
+      await waitFor(content + " === 'icon'")
+      await evaluate("controls.barMode = { expanded: 'icon', collapsed: 'text' }")
+      await waitFor(content + " === 'text'")
+      await evaluate("scrollTo(0, 0)")
+      await waitFor(content + " === 'icon'")
+      await evaluate("controls.barMode = 'icon'; controls.showIcons = false")
+      await waitFor(content + " === 'text'")
+      await evaluate("controls.barMode = 'text'; controls.showIcons = true; scrollTo(0, 100)")
+      await waitFor("document.querySelector('#navigation[data-compact]') && " + content + " === 'text'")
+      await evaluate("controls.barMode = { collapsed: 'both' }")
+      await waitFor(content + " === 'icontext'")
+      assert.deepEqual(await evaluate('[controls.destination, controls.navigations]'), ['notes', 2])
+      await evaluate("controls.barMode = undefined; scrollTo(0, 0); document.body.style.minHeight = ''")
+    }
+
     const minute = await point('[data-reel=minute]')
     const wheel = deltaY => send('Input.dispatchMouseEvent', { type: 'mouseWheel', ...minute, deltaY, deltaX: 0 })
     await wheel(60)
@@ -72,6 +184,7 @@ export async function checkInteractions(browser, url) {
       assert.equal(await evaluate('controls.changes'), 0)
     }
   }
+  console.log('Tab Bar press, cancellation, drag and disabled destinations OK')
   console.log('Date Reel wheel input and interrupted confirmation gestures OK')
 
   await click('#integer .cursor-grab', 0.6)
@@ -116,5 +229,25 @@ export async function checkInteractions(browser, url) {
   await evaluate('pendingAction.resolve()')
   await waitFor('controls.changes === 1', 2000)
   console.log('Reset ignores late action success and failure, next action runs once OK')
+
+  // Release mid-flight on the way back to the first tab. A slower spring on
+  // release used to carry the left rim right through the edge of the canvas.
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: clockSource() })
+  await open(false)
+  await evaluate('__clock.freeze()')
+  const first = await point('#navigation', 0.17)
+  await click('#navigation')
+  await evaluate('__clock.frame(24, 1000 / 60)')
+  await tab.mouse('mousePressed', first.x, first.y)
+  await evaluate('__clock.frame(3, 1000 / 60)')
+  await tab.mouse('mouseReleased', first.x, first.y)
+  await evaluate('__clock.frame(7, 1000 / 60)')
+  assert.ok(await evaluate(`(() => {
+    const lens = document.querySelector('#navigation [data-glass-moving] canvas')
+    const rect = lens.getBoundingClientRect()
+    const y = (${first.y} - rect.top) * lens.height / rect.height
+    const alpha = x => lens.getContext('2d').getImageData(x, y, 1, 1).data[3]
+    return alpha(0) < 100 && alpha((${first.x} - rect.left) * lens.width / rect.width) > 220
+  })()`), 'The lifted lens must cover the first tab and clear the canvas edge')
   await tab.close()
 }

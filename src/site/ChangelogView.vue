@@ -24,9 +24,22 @@ function accordionItems(changes: typeof componentUpdates) {
 const updates = [
   ...Array.from(releases, ([release, changes]) => ({
     date: changes[0].date,
-    title: [`v${release} 组件交互修复`, `v${release} Component interaction fixes`],
+    title: release === 'unreleased' ? ['待发布组件更新', 'Upcoming component updates']
+      : release === '0.6.0' ? ['v0.6.0 底部导航栏', 'v0.6.0 Tab Bar']
+      : [`v${release} 组件交互修复`, `v${release} Component interaction fixes`],
     changes,
+    links: release === '0.6.0' ? [
+      { path: '/components/tab-bar', label: ['体验底部导航栏', 'Try Tab Bar'] },
+    ] : [],
   })),
+  {
+    date: '2026-12-17',
+    title: ['首页入场动画', 'Homepage introduction'],
+    description: [
+      '恢复首页入场动画和标题分段显示。移动端浏览器重复触发尺寸更新时，动画可以继续播放。',
+      'The homepage introduction and staged title reveal are back. Redundant resize events on mobile no longer interrupt the animation.',
+    ],
+  },
   {
     date: '2026-12-14',
     title: ['v0.5.2 大视口扫幕显存优化与组件目录滚动提速', 'v0.5.2 Lower sweep GPU memory on large displays and smoother catalog scrolling'],

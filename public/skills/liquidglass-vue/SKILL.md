@@ -25,6 +25,7 @@ import '@thegw/liquidglass-vue/style.css'
 Read the [documentation index](https://www.shenduzhiyou.com/llms.txt). Follow the Markdown link for each component you need. Its documentation contains the intended use, API, accessibility notes, and Vue examples.
 
 - Use `GlassButton` for a direct action, `GlassActionButton` for asynchronous progress, or `GlassSlideToConfirm` for deliberate confirmation.
+- Use `GlassTabBar` for bottom navigation. Bind the active destination with `v-model`. Set `inline` and pass a `scrollTarget` inside a scrolling preview. Use `mode="both"`, `mode="icon"`, `mode="text"`, or `:mode="{ expanded: 'both', collapsed: 'text' }"`. Keep a label on every item, including icon-only destinations.
 - Use `GlassTabs` to switch views and `GlassSelect` to choose a value from known options.
 - Use `GlassInput` for a form field or `GlassSearch` for results grouped by category.
 - Use `GlassDialog` for modal decisions. To show brief feedback, mount `GlassToaster` and call the exported `toast`.

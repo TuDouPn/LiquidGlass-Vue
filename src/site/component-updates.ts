@@ -11,6 +11,16 @@ interface ComponentUpdate {
 // One record per affected component, shared by the component docs and the site changelog.
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
+    component: 'tab-bar',
+    version: '0.6.0',
+    date: '2026-12-17',
+    title: ['新增底部导航栏', 'New Tab Bar'],
+    description: [
+      '用 mode 分别设置导航栏展开和滚动收起时的显示方式，可选图文、仅图标或仅文字。按下时透镜浮起，横拖预览，移出取消，松手切换页面并移动键盘焦点。空间不足时搜索按钮自动并入主栏。无 WebGL 时也能调节透明度。',
+      'Use mode to choose icons, labels, or both for the expanded and collapsed bar. Press to lift the lens, drag to preview a destination, or move outside to cancel. Release to navigate and move keyboard focus. Search joins the bar when space is tight. Transparency also works without WebGL.',
+    ],
+  },
+  {
     component: 'slide-to-confirm',
     version: '0.5.3',
     date: '2026-12-15',
