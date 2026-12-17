@@ -252,7 +252,8 @@ html[lang="en"] .hero h1 { font-size: clamp(42px, 5vw, 68px); }
   border-radius: 15px;
 }
 .showcase-card [data-glass-accordion-heading] > button {
-  height: 44px;
+  min-height: 44px;
+  padding-block: 6px;
   gap: 8px;
   padding-inline: 12px 18px;
   font-size: 14px;

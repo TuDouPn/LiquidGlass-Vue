@@ -26,10 +26,13 @@ const updates = [
     date: changes[0].date,
     title: release === 'unreleased' ? ['待发布组件更新', 'Upcoming component updates']
       : release === '0.6.0' ? ['v0.6.0 底部导航栏', 'v0.6.0 Tab Bar']
+      : release === '0.6.1' ? ['v0.6.1 手风琴布局修复', 'v0.6.1 Accordion layout fix']
       : [`v${release} 组件交互修复`, `v${release} Component interaction fixes`],
     changes,
     links: release === '0.6.0' ? [
       { path: '/components/tab-bar', label: ['体验底部导航栏', 'Try Tab Bar'] },
+    ] : release === '0.6.1' ? [
+      { path: '/components/accordion#examples', label: ['查看手风琴示例', 'View Accordion examples'] },
     ] : [],
   })),
   {

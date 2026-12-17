@@ -11,6 +11,16 @@ interface ComponentUpdate {
 // One record per affected component, shared by the component docs and the site changelog.
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
+    component: 'accordion',
+    version: '0.6.1',
+    date: '2026-12-17',
+    title: ['手风琴长标题自动换行', 'Long accordion titles wrap within their column'],
+    description: [
+      '胶囊标题会根据可用宽度换行，并为展开后的操作按钮留出空间。示例在窄屏下改为上下排列，避免标题遮挡相邻卡片。',
+      'Pill titles wrap to fit the available width and leave room for the controls when an item opens. The examples stack on narrow screens so titles stay clear of adjacent cards.',
+    ],
+  },
+  {
     component: 'tab-bar',
     version: '0.6.0',
     date: '2026-12-17',
