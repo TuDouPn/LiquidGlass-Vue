@@ -24,7 +24,63 @@
 | [native-view](https://doc.dcloud.net.cn/uni-app-x/component/native-view.html) 可绑定 Android View，App 端不支持在里面放子组件 | 尝试用 UTS 插件绑定绘制层，文字、图标和交互控件放在同级前景层。先验证层级、裁剪与触摸穿透。 |
 | [AGSL RuntimeShader](https://developer.android.com/develop/ui/views/graphics/agsl) 需 Android 13 及以上 | 旧测试机是 Android 12。优先探测 OpenGL ES 3.0 和可用纹理输入，Android 13+ 再考虑 AGSL。 |
 
-## 3. 实施顺序与停止条件
+## 3. 建议架构
+
+**页面管理业务状态，原生端处理连续手势和弹簧动画，GPU 只绘制玻璃。** 背景图像留在原生端，页面与插件之间只传尺寸、材质参数和交互结果。下图是待验证的设计，虚线标出 P0 的关键问题。
+
+```mermaid
+flowchart TD
+    Page["uni-app x 蒸汽模式页面"]
+    UI["原生 UI 组件与业务状态"]
+    Bridge["UTS 插件与 native-view"]
+    Motion["原生手势与弹簧动画<br/>帧调度"]
+    Scene["背景层 · 图片或滚动列表"]
+    Input["原生背景取样与纹理缓存"]
+    Shader["液态玻璃着色器<br/>OpenGL ES 3.0 或 AGSL"]
+    Glass["玻璃层<br/>折射、色散、高光与阴影"]
+    Front["前景层<br/>文字、图标与交互控件"]
+    Output["屏幕合成"]
+
+    Page --> UI
+    UI --> Scene
+    UI --> Front
+    UI -->|布局与材质参数| Bridge
+    Bridge --> Motion
+    Front -->|触摸输入| Motion
+    Motion -->|交互结果| UI
+    Motion -->|位置、形变与光照| Shader
+    Scene -.->|仅取背景像素，待验证| Input
+    Input --> Shader
+    Shader --> Glass
+    Scene --> Output
+    Glass --> Output
+    Front --> Output
+```
+
+### 一次滑动如何更新画面
+
+以 [GlassSlider](src/components/glass-slider/glass-slider.vue) 为例，保留现有的 `min`、`max`、`step`、`v-model` 和 `change` 约定。
+
+1. **挂载**　页面将控件边界、屏幕像素比和材质参数交给 UTS 插件。插件绑定 Android 绘制视图，统一背景、控件和触点的坐标。背景在底层，玻璃居中，文字和图标在最上层，避免前景被重复折射。
+2. **按下与拖动**　原生手势处理器接收触点。每帧先按最新位置更新滑块和本地读数，再计算弹簧形变与高光。背景静止时复用已覆盖区域的纹理，只移动取样位置。滚动、内容变化或移出缓存范围时才更新所需区域。
+3. **松手或取消**　正常松手时按步长对齐，向页面各发送一次 `update:modelValue` 和 `change`。手势取消时恢复已提交的值。回弹由原生端完成，静止后停止请求帧。
+4. **隐藏与恢复**　页面进入后台时暂停绘制。恢复后重新核对尺寸与背景，必要时重建 GPU 资源。页面卸载时清理手势监听、帧回调和纹理。
+
+### 渲染器如何选择
+
+- **P0 先做单卡片。** 在 Android 12 测试机上先验证 OpenGL ES 3.0 路径。Android 13 及以上可另测 AGSL。两条路径都需要可用的背景输入，着色器本身不能保证拿到背后的列表像素。
+- **P1 再评估共享纹理。** 多个控件看到同一背景、坐标和裁剪一致时，尝试让它们读取同一份背景纹理。不同滚动容器或遮挡关系复杂时分开取样。分别记录纹理更新次数、复制面积和帧间隔，确认收益后再合并绘制层。
+- **降级时保留交互。** 无法取得有效背景或初始化渲染器失败时，优先使用背景模糊，仍不可用时显示半透明底色。测试页标明实际路径和原因，单独统计降级结果。
+
+### 现有代码如何复用
+
+| 现有实现 | 迁移到蒸汽模式的内容 |
+| --- | --- |
+| [玻璃引擎](../scripts/uni/components/upstream/engine.ts) | 保留曲面折射、边缘色散、高光和阴影的计算思路与材质参数。按选定的 GPU 接口改写着色器和纹理管理。 |
+| [弹簧运动](../scripts/uni/components/upstream/spring-motion.ts) 与 [帧调度](../scripts/uni/components/upstream/frame.ts) | 沿用弹簧参数和交互优先策略，用原生帧时钟推进动画。 |
+| [背景快照](../scripts/uni/components/upstream/dom-snapshot.ts) 与 [共享画布](../scripts/uni/components/upstream/controls/glass/stage.ts) | 保留取样范围和共享条件的判断思路。重新实现原生背景获取、图层裁剪与合成，移除对浏览器 DOM 和 Canvas 的依赖。 |
+
+## 4. 实施顺序与停止条件
 
 ### P0 · 先做一个能判定成败的场景
 
@@ -54,7 +110,7 @@
 
 在两边做同样的精简三面板页，保留相同条目数、图片、玻璃数量与面板保留策略。按「路线 → 行囊 → 计划 → 路线」连续操作三轮，共 9 次切换。将首次进入与重复切换分开统计。检查目标页、选中态、隐藏面板是否继续绘制。完整漫游与精简页的数据分开保存。
 
-## 4. 真机测试操作单
+## 5. 真机测试操作单
 
 ### 现在可以做的准备
 
@@ -82,7 +138,7 @@ npm --prefix uni-app run build:app
 - Android 12+ 可用 [Perfetto FrameTimeline](https://perfetto.dev/docs/data-sources/frametimeline) 查看应用与合成器的帧。确认跟踪覆盖实际目标图层。独立 SurfaceView 可能缺失，改用可读取的 SurfaceFlinger 呈现时间或外部高速录像交叉验证。若数据缺失，标为未测。
 - 旧版 [WebView 探针](../scripts/uni/perf/webview.mjs)依赖浏览器调试接口，只用于分析 A。两版统一使用系统呈现时间比较。每次操作从按下起取 800 ms，用同一台外部高速相机同时拍摄手指和屏幕，另计触屏到首个可见变化的时间。没有录像时将该项标为未测。连续拖动统计整个手势。排除动画结束后的静止间隔，避免把停止绘制当作卡顿。
 
-## 5. 如何决定是否继续
+## 6. 如何决定是否继续
 
 以下是首轮建议标准，尚无蒸汽模式实测结果。主比较采用相同画质的实时折射版本，分别计算每轮数据，再取四轮中位数。
 
