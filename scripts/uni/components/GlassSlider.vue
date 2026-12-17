@@ -2,6 +2,7 @@
 // Liquid Glass UI, MIT. Original track, lens and physics from RangeSlider.tsx at 476bd84.
 import { Field, FieldLabel } from '@ui-sdk/vue/field'
 import { Slider, SliderThumb, SliderTrack } from '@ui-sdk/vue/slider'
+import { scrubTo } from '@ui-sdk/core/number'
 import { computed, ref, watch } from 'vue'
 import GlassCounter from './GlassCounter.vue'
 import { drawTrack, scaleOptics } from './upstream/controls/glass/draw'
@@ -17,7 +18,7 @@ const PRESS_LEAD = 22
 const MIN_LENS = REST.h / LENS.h
 const MARGIN = { x: 80, top: 80, bottom: 220 }
 const trackHeights = { sm: 8, md: 12, lg: 18, xl: 26 }
-const valueFormat = { useGrouping: false }
+const valueFormat = { useGrouping: false, maximumFractionDigits: 20 }
 
 
 const props = withDefaults(defineProps<{
@@ -31,10 +32,7 @@ const props = withDefaults(defineProps<{
   pressSpeed: PRESS.omega, pressBounce: 1 - PRESS.zeta,
 })
 const current = defineModel<number>({ required: true })
-const displayValue = computed(() => {
-  const rounded = Math.round(current.value)
-  return rounded === 0 ? 0 : rounded
-})
+const displayValue = computed(() => current.value === 0 ? 0 : current.value)
 const width = ref(0)
 const layout = computed(() => {
   const { size, min, max, lensScale, refraction, dispersion, rimIntensity, magnification } = props
@@ -135,7 +133,7 @@ watch(canvasRef, (canvas, _, cleanup) => {
   const setFraction = (f: number) => {
     const { min, max, step } = props
     const raw = min + saturate(f) * (max - min)
-    current.value = Math.min(max, Math.max(min, Math.round(raw / step) * step))
+    current.value = scrubTo(raw, { min, max, step }).value
     invalidate()
   }
   const localX = (e: PointerEvent) => e.clientX - (e.currentTarget as HTMLElement).getBoundingClientRect().left

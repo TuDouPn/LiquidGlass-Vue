@@ -1,7 +1,7 @@
 // glass-wave-renderer — the WebGL2 renderer of the wave that Sweep turns a page behind: the lens, the progressive blur, the colour on the front and on the edges, the particles.
 //
 // Not ours: taken whole from Distortion Waves 0.1.0 by Jakub Antalik (libraries.dev/waves),
-// github.com/Jakubantalik/Libraries.dev, packages/distortion-waves/src/renderer.ts. Changed: the formatting, one option of ours, `release` (uRelease in the shader, marked there), and three squares that go through abs() first (pow() of a negative base is undefined in GLSL; the value is the same).
+// github.com/Jakubantalik/Libraries.dev, packages/distortion-waves/src/renderer.ts, as of 10 December 2026 (2ac798e: the look for a light surface). Changed: explicit screen buffer cleanup, `carryOld` option for WebGL-only transitions without View Transition snapshots, the formatting, one option of ours, `release` (uRelease in the shader, marked there), and three squares that go through abs() first (pow() of a negative base is undefined in GLSL; the value is the same).
 // It is driven by glass-sweep.ts (a page that turns behind the wave).
 // COPY THIS FILE VERBATIM, this notice included.
 //
@@ -97,6 +97,7 @@ uniform int uSame;
 uniform int uRound;
 uniform float uFloor;
 uniform float uRelease;
+uniform int uCarryOld;
 uniform float uAmplitude;
 uniform float uLensWidth;
 uniform float uAberration;
@@ -119,6 +120,7 @@ uniform float uPulse;
 uniform float uHairW;
 uniform float uHairO;
 uniform float uHairWhite;
+uniform float uLight;
 uniform vec3 uLumps[${LUMPS}];
 out vec4 outColor;
 
@@ -315,7 +317,7 @@ void main() {
     // (Ours, for a whole page: behind the front the page itself is the revealed screen already, so
     // the canvas lets go of it uRelease points behind the front. 0: it keeps all of it, as the package does.)
     float kept = uRelease > 0.0 ? smoothstep(-uRelease - 40.0, -uRelease, w.d) : 1.0;
-    if (uSame == 0 && uContent == 1) own = max(own, (1.0 - smoothstep(0.9, 1.0, cover)) * kept);
+    if (uSame == 0 && uContent == 1) own = max(own, (uCarryOld == 1 ? 1.0 : (1.0 - smoothstep(0.9, 1.0, cover))) * kept);
   }
 
   vec3 col = vec3(0.0);
@@ -387,13 +389,15 @@ void main() {
   lab = mix(lab, uAhead, 0.5 * exp(-pow(abs((d - 30.0) / 50.0), 2.0)));
   lab = mix(lab, uBehind, 0.5 * exp(-pow(abs((d + 84.0) / 72.0), 2.0)));
   lab.yz *= 1.22;
-  lab = mix(lab, vec3(0.99, 0.0, 0.0), 0.7 * exp(-pow(abs((d + 8.0) / 26.0), 2.0)));
+  // the near-white core just behind the front: a glow on a dark screen, a milky ring on a light one
+  lab = mix(lab, vec3(0.99, 0.0, 0.0), 0.7 * (1.0 - uLight) * exp(-pow(abs((d + 8.0) / 26.0), 2.0)));
   vec3 rimLab = paletteAt(aroundA / (2.0 * PI) + time * (0.12 + 0.25 * uPulse) + inset * 0.0012);
   rimLab.yz *= 1.1;
   lab = mix(lab, rimLab, rimA / (rimA + bandA + 1e-4));
   vec3 rgb = oklabToSRGB(lab);
   if (hairA > 0.0) {
-    vec3 hair = mix(oklabToSRGB(rimLab), vec3(1.0), uHairWhite * (0.5 + 0.5 * shimmer));
+    // the edge line leans to white on a dark surface, to near-black on a light one
+    vec3 hair = mix(oklabToSRGB(rimLab), mix(vec3(1.0), vec3(0.05), uLight), uHairWhite * (0.5 + 0.5 * shimmer));
     rgb = (rgb * a * (1.0 - hairA) + hair * hairA) / total;
   }
   float noise = dither(gl_FragCoord.xy) * 2.0 / 255.0;
@@ -420,6 +424,7 @@ precision highp float;
 in float vA;
 uniform float uScale;
 uniform float uPoint;
+uniform float uLight;
 out vec4 outColor;
 void main() {
   float a = fract(vA);
@@ -427,7 +432,8 @@ void main() {
   float r = length(gl_PointCoord - 0.5) * uPoint;
   float edge = size * uScale * 0.5;
   float cov = clamp(edge - r + 0.5, 0.0, 1.0);
-  outColor = vec4(vec3(1.0) * a * cov, a * cov);
+  // white particles on a dark surface, near-black on a light one
+  outColor = vec4(mix(vec3(1.0), vec3(0.05), uLight) * a * cov, a * cov);
 }`
 
 function compile(gl: WebGL2RenderingContext, type: number, src: string) {
@@ -503,9 +509,15 @@ export interface FrameOptions {
   /** One screen on both sides of the wave, whatever was given for the
       revealed one. Default false. */
   same?: boolean
+  /** Drawn on a light surface: the edge line and the particles near-black
+      rather than white, and no near-white core behind the front. Pair it with
+      `lightStyle`. Default false. */
+  light?: boolean
   /** Ours: how far behind the front the canvas lets go of the revealed screen, in points (the
       page under it is that screen already). Default 0: it keeps all of it. */
   release?: number
+  /** Ours: hold the old screen opaque ahead of the wave front instead of relying on View Transition snapshots. */
+  carryOld?: boolean
 }
 
 /** Near copy's blur radius, pt, as the SwiftUI stage's. */
@@ -800,7 +812,7 @@ export class WaveRenderer {
     if (!this.ok) return
     const content = this.screens.content
     if (!content && !this.alpha) return
-    if (!front && this.alpha) {
+    if (!front && this.alpha && (options.floor ?? 0) < 1) {
       this.clear()
       return
     }
@@ -862,6 +874,7 @@ export class WaveRenderer {
     gl.uniform1i(m.loc('uRound'), options.round ? 1 : 0)
     gl.uniform1f(m.loc('uFloor'), Math.min(Math.max(options.floor ?? (this.alpha ? 0 : 1), 0), 1))
     gl.uniform1f(m.loc('uRelease'), Math.max(options.release ?? 0, 0))
+    gl.uniform1i(m.loc('uCarryOld'), options.carryOld ? 1 : 0)
     gl.uniform1f(m.loc('uAmplitude'), style.amplitude)
     gl.uniform1f(m.loc('uLensWidth'), style.lensWidth)
     gl.uniform1f(m.loc('uAberration'), style.aberration)
@@ -891,6 +904,7 @@ export class WaveRenderer {
     gl.uniform1f(m.loc('uHairW'), style.hairlineWidth)
     gl.uniform1f(m.loc('uHairO'), style.hairlineOpacity)
     gl.uniform1f(m.loc('uHairWhite'), style.hairlineWhite)
+    gl.uniform1f(m.loc('uLight'), options.light ? 1 : 0)
     gl.uniform3fv(m.loc('uLumps'), lumps)
     this.quadDraw(m)
 
@@ -902,6 +916,7 @@ export class WaveRenderer {
       gl.uniform2f(d.loc('uSize'), this.sizePt.w, this.sizePt.h)
       const scale = pw / this.sizePt.w
       gl.uniform1f(d.loc('uScale'), scale)
+      gl.uniform1f(d.loc('uLight'), options.light ? 1 : 0)
       // Big enough for the largest dot, with a pixel to spare for its edge.
       gl.uniform1f(d.loc('uPoint'), Math.ceil((style.particleSize + 1) * scale) + 2)
       gl.bindBuffer(gl.ARRAY_BUFFER, this.dots)
@@ -932,19 +947,23 @@ export class WaveRenderer {
     this.clear()
   }
 
+  /** Release page-sized textures between turns, keeping compiled programs for the next one. */
+  releaseScreens() {
+    this.clearScreen('content')
+    this.clearScreen('revealed')
+    for (const target of this.scratches.values()) this.drop(target)
+    this.scratches.clear()
+  }
+
   /* Frees the textures and programs, but keeps the context: React's strict
      mode mounts the same canvas again straight after, and a lost context
      would not come back. The canvas going away frees it. */
   dispose() {
     if (!this.ok) return
     const gl = this.gl
-    this.dropScreen(this.screens.content)
-    this.dropScreen(this.screens.revealed)
-    this.screens = { content: null, revealed: null }
+    this.releaseScreens()
     if (this.blank) gl.deleteTexture(this.blank)
     this.blank = null
-    for (const t of this.scratches.values()) this.drop(t)
-    this.scratches.clear()
     for (const p of [this.main, this.blur, this.copy, this.dot]) gl.deleteProgram(p.p)
     gl.deleteBuffer(this.quad)
     gl.deleteBuffer(this.dots)

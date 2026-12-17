@@ -899,6 +899,16 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
         wake()
       },
       wake: () => {
+        // A committed thumb can still be travelling toward the end. Only arrival
+        // starts the action, after which disabling must leave it and its reset alone.
+        if (props.disabled && !arrived && !reopening) {
+          if (finger !== -1 && root.hasPointerCapture(finger)) root.releasePointerCapture(finger)
+          finger = -1
+          trail = []
+          root.style.cursor = ''
+          input = 'none'
+          locked = false
+        }
         scheduleNudge()
         syncShimmer()
         wake()
