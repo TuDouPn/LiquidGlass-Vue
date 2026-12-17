@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { locale, t } from './locale'
+import { t } from './locale'
 import { ArrowRight } from 'lucide-vue-next'
 import { catalog } from './catalog'
 </script>
@@ -23,7 +23,7 @@ import { catalog } from './catalog'
       <ul class="intro-components">
         <li v-for="entry in catalog" :key="entry.slug">
           <RouterLink :to="'/components/' + entry.slug">
-            <h3><span lang="en">{{ entry.englishName }}</span> <small v-if="locale === 'zh-CN'">{{ entry.name }}</small></h3>
+            <h3>{{ t(entry.name, entry.englishName) }}</h3>
             <ArrowRight :size="16" aria-hidden="true" />
             <p>{{ t(entry.description, entry.descriptionEn) }}</p>
           </RouterLink>

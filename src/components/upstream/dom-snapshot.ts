@@ -164,6 +164,76 @@ function imageCopy(src: string) {
   return image
 }
 
+// Large CSS photos can be decoded again on the main thread on each drawImage.
+// Cache only the resized bitmaps. One-shot captures without a repaint callback
+// still draw the original until a bitmap exists.
+const PHOTO_PIXELS = 4_000_000
+const CACHE_PIXELS = 8_000_000
+const photos = new Map<HTMLImageElement, ImageBitmap>()
+const decoding = new WeakMap<HTMLImageElement, Set<() => void>>()
+const unsupported = new WeakSet<HTMLImageElement>()
+// Avoid evict/decode/repaint cycles if one viewport contains more photos than fit.
+const evicted = new WeakMap<HTMLImageElement, number>()
+let retained = 0
+let pending = 0
+
+function backgroundSource(image: HTMLImageElement, onStale?: () => void) {
+  const { naturalWidth: w, naturalHeight: h, src } = image
+  if (w * h > 1_000_000 && typeof createImageBitmap === 'function' && !unsupported.has(image)) {
+    const bitmap = photos.get(image)
+    if (bitmap) {
+      photos.delete(image)
+      photos.set(image, bitmap)
+      return bitmap
+    }
+    const waiting = decoding.get(image)
+    if (onStale && waiting) {
+      waiting.add(onStale)
+      return null
+    }
+    if (onStale && pending < 2 && typeof fetch === 'function' && performance.now() >= (evicted.get(image) ?? 0)) {
+      const callbacks = new Set([onStale])
+      decoding.set(image, callbacks)
+      pending++
+      const scale = Math.min(1, Math.sqrt(PHOTO_PIXELS / (w * h)))
+      void fetch(src, { credentials: isSameOrigin(src) ? 'same-origin' : 'omit', cache: 'force-cache' })
+        .then(response => response.ok ? response.blob() : Promise.reject())
+        .then(blob => createImageBitmap(blob, {
+          resizeWidth: Math.max(1, Math.floor(w * scale)),
+          resizeHeight: Math.max(1, Math.floor(h * scale)),
+          resizeQuality: 'medium',
+        }))
+        .then(copy => {
+          const pixels = copy.width * copy.height
+          if (pixels > PHOTO_PIXELS) {
+            copy.close()
+            unsupported.add(image)
+            return
+          }
+          while (retained + pixels > CACHE_PIXELS) {
+            const oldest = photos.entries().next().value
+            if (!oldest) break
+            const [key, previous] = oldest
+            retained -= previous.width * previous.height
+            photos.delete(key)
+            evicted.set(key, performance.now() + 5000)
+            previous.close()
+          }
+          photos.set(image, copy)
+          retained += pixels
+        })
+        .catch(() => unsupported.add(image))
+        .finally(() => {
+          pending--
+          decoding.delete(image)
+          callbacks.forEach(notify => notify())
+        })
+      return null
+    }
+  }
+  return isClean(image) ? image : null
+}
+
 /** Draws an image or a video frame into its box the way `object-fit` and `object-position` place it. */
 function drawFitted(ctx: CanvasRenderingContext2D, source: Drawable, sw: number, sh: number, box: Box, radius: Radius, style: CSSStyleDeclaration) {
   const fit = style.objectFit
@@ -434,14 +504,16 @@ function paintBackgrounds(ctx: CanvasRenderingContext2D, style: CSSStyleDeclarat
   for (let n = images.length - 1; n >= 0; n--) {
     const image = images[n]
     if (!image) continue
-    let source: HTMLImageElement | null = null
+    let source: HTMLImageElement | ImageBitmap | null = null
     let tw = area.w
     let th = area.h
     if (image.kind === 'url') {
-      source = imageCopy(image.src)
-      if (!isLoaded(source, onStale) || !isClean(source)) continue
-      tw = source.naturalWidth
-      th = source.naturalHeight
+      const original = imageCopy(image.src)
+      if (!isLoaded(original, onStale)) continue
+      source = backgroundSource(original, onStale)
+      if (!source) continue
+      tw = original.naturalWidth
+      th = original.naturalHeight
     }
     // Tile size: gradients have no size of their own and fill the area.
     const size = sizes[n % sizes.length] ?? 'auto'
@@ -882,22 +954,14 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
     try {
       // A mask that is one gradient weighs the element against what is under it.
       const mask = maskOf(style, box)
-      if (mask) paintMasked(ctx, box, mask, () => paintBox(element, style, rect, box, opacity, drawChildren))
-      else paintBox(element, style, rect, box, opacity, drawChildren)
+      if (mask) paintMasked(ctx, box, mask, () => paintBox(element, style, rect, box, opacity, drawChildren, display === 'inline'))
+      else paintBox(element, style, rect, box, opacity, drawChildren, display === 'inline')
     } finally {
       if (shape) ctx.restore()
     }
   }
-  const paintBox = (element: Element, style: CSSStyleDeclaration, rect: DOMRect, box: Box, opacity: number, drawChildren: () => void) => {
-    // The corners are read when something is first drawn to them: most boxes on the way down to
-    // the region have no fill, no border and nothing to cut, and their corners were read for nothing.
-    let corners: Radius | undefined
-    const rounded = () => (corners ??= radiusOf(style, rect.width, rect.height))
-    // Frosted veil (backdrop-filter: blur): blur what is already painted beneath it first,
-    // otherwise text behind a translucent veil shows up sharp in the glass.
-    const backdropBlur = /blur\(([\d.]+)px\)/.exec(style.backdropFilter)
-    if (backdropBlur) blurBackdrop(ctx, box, rounded(), Number(backdropBlur[1]))
-    ctx.globalAlpha = opacity
+  /** A box's fill, its background images and its border. */
+  const paintFrame = (style: CSSStyleDeclaration, box: Box, rounded: () => Radius) => {
     // `background-clip: text` paints the background inside the letters only: no box.
     const hasBox = style.backgroundClip !== 'text'
     const fill = hasBox ? style.backgroundColor : ''
@@ -965,6 +1029,45 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
         ctx.restore()
       })
     }
+  }
+  const paintBox = (element: Element, style: CSSStyleDeclaration, rect: DOMRect, box: Box, opacity: number, drawChildren: () => void, inline: boolean) => {
+    // The corners are read when something is first drawn to them: most boxes on the way down to
+    // the region have no fill, no border and nothing to cut, and their corners were read for nothing.
+    let corners: Radius | undefined
+    const rounded = () => (corners ??= radiusOf(style, rect.width, rect.height))
+    // Frosted veil (backdrop-filter: blur): blur what is already painted beneath it first,
+    // otherwise text behind a translucent veil shows up sharp in the glass.
+    const backdropBlur = /blur\(([\d.]+)px\)/.exec(style.backdropFilter)
+    if (backdropBlur) blurBackdrop(ctx, box, rounded(), Number(backdropBlur[1]))
+    ctx.globalAlpha = opacity
+    // An inline box that runs on over several lines is one long box cut where the lines break: each
+    // line shows its own stretch of the fill and the border, and only the two ends are closed (with
+    // `box-decoration-break: clone` each line is a whole box). `rect` is the box around all of them,
+    // and holds what stands before the box on its first line and after it on its last.
+    const lines = inline ? element.getClientRects() : undefined
+    if (lines && lines.length > 1) {
+      const whole = (style.boxDecorationBreak || style.getPropertyValue('-webkit-box-decoration-break')) === 'clone'
+      const rtl = style.direction === 'rtl'
+      let length = 0
+      for (const line of lines) length += line.width
+      let done = 0
+      for (const line of lines) {
+        const part: Box = { x: line.left - originX, y: line.top - originY, w: line.width, h: line.height }
+        ctx.save()
+        ctx.beginPath()
+        ctx.rect(part.x, part.y, part.w, part.h)
+        ctx.clip()
+        if (!whole) {
+          // The long box, laid so that this line's stretch of it is on the line.
+          part.x -= rtl ? length - done - line.width : done
+          part.w = length
+        }
+        done += line.width
+        let own: Radius | undefined
+        paintFrame(style, part, () => (own ??= radiusOf(style, part.w, part.h)))
+        ctx.restore()
+      }
+    } else paintFrame(style, box, rounded)
     if (element instanceof SVGSVGElement) {
       drawSvg(ctx, element, style.color, box, onStale, cacheKey)
       return

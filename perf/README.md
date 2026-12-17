@@ -45,3 +45,11 @@ scroll gesture starts. Readiness means the browser can start revealing the catal
 `--trace` for timing comparisons because tracing adds overhead.
 
 This does not replace functional checks such as menu keyboard behavior.
+
+Run `node perf/kit/check-glass.mjs` for the production fixture (Chrome, same phone, CPU ×6, DPR 2).
+It checks wrapped inline decorations, button drag and release, and opening, scrolling and
+selecting the final entry of 8-, 40- and 80-row lists. It builds in a temporary directory.
+
+The fixture also checks first-pull texture reuse and invalidation, large JPEG backgrounds,
+light and dark waves, and rejected work. See the [v0.5.1 results](results/v0.5.1.md)
+and [per-round measurements](results/v0.5.1.csv).

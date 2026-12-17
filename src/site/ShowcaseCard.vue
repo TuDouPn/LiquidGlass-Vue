@@ -1,6 +1,6 @@
 <script lang="ts">
-const firstPreviews = new Set(['button', 'action-button', 'tabs', 'badge', 'slide-to-confirm', 'swipe-list', 'carousel'])
-const asyncPreviews = new Set(['carousel', 'swipe-list', 'card'])
+const firstPreviews = new Set(['button', 'action-button', 'tab-bar', 'tabs', 'badge', 'thinking-orbs', 'slide-to-confirm', 'swipe-list', 'carousel'])
+const asyncPreviews = new Set(['tab-bar', 'carousel', 'swipe-list', 'card'])
 </script>
 
 <script setup lang="ts">
@@ -14,7 +14,7 @@ defineProps<{ entry: (typeof catalog)[number]; featured?: boolean; showDemo: boo
 </script>
 
 <template>
-  <article class="showcase-card" :class="{ 'showcase-featured': featured }">
+  <article class="showcase-card" :class="{ 'showcase-featured': featured }" data-glass-snapshot-root>
     <div class="showcase-caption">
       <code v-if="featured" class="showcase-identifier">{{ entry.component }}</code>
       <h2>

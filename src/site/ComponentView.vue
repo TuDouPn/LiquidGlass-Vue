@@ -3,9 +3,10 @@ import { locale, t } from './locale'
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, ChevronRight, FileText, Github } from 'lucide-vue-next'
 import { useRoute } from 'vue-router'
-import { catalog, categoryLabel, componentMarkdownPath } from './catalog'
+import { componentGroups, categoryLabel, componentMarkdownPath } from './catalog'
 import { getComponentDocs } from './component-docs'
 import { componentExamples } from './component-examples'
+import { componentUpdates } from './component-updates'
 import CodeBlock from './CodeBlock.vue'
 import ExamplePanel from './ExamplePanel.vue'
 import InstallCommand from './InstallCommand.vue'
@@ -15,6 +16,7 @@ import { GlassSwitch } from '../components'
 
 const route = useRoute()
 const base = import.meta.env.BASE_URL
+const catalog = componentGroups.flatMap(group => group.items)
 const index = computed(() => catalog.findIndex(item => item.slug === route.params.slug))
 const entry = computed(() => catalog[index.value])
 const componentDocs = computed(() => getComponentDocs(t))
@@ -55,14 +57,22 @@ const examples = computed(() => {
 })
 const previous = computed(() => catalog[index.value - 1])
 const next = computed(() => catalog[index.value + 1])
+const updates = computed(() => componentUpdates
+  .filter(update => update.component === entry.value?.slug)
+  .sort((a, b) => b.date.localeCompare(a.date)))
 const allSections = computed(() => [
   { id: 'installation', label: t('安装', 'Installation') },
   { id: 'usage', label: t('用途', 'Usage') },
   { id: 'examples', label: t('例子', 'Examples') },
   { id: 'api', label: t('API 参考', 'API reference') },
   { id: 'accessibility', label: t('可达性', 'Accessibility') },
+  { id: 'changelog', label: t('更新日志', 'Changelog') },
 ] as const)
-const sections = computed(() => examples.value.length ? allSections.value : allSections.value.filter(section => section.id !== 'examples'))
+const sections = computed(() => allSections.value.filter(section => {
+  if (section.id === 'examples') return examples.value.length > 0
+  if (section.id === 'changelog') return updates.value.length > 0
+  return true
+}))
 const activeSection = ref<(typeof allSections.value)[number]['id']>('installation')
 const article = ref<HTMLElement>()
 let frame = 0
@@ -80,9 +90,17 @@ function measureSection() {
   if (frame) return
   frame = requestAnimationFrame(() => {
     frame = 0
-    const threshold = (document.querySelector('header.site-header')?.getBoundingClientRect().bottom ?? 0) + 80
+    const header = document.querySelector('header.site-header')?.getBoundingClientRect().bottom ?? 0
+    // Short sections near the footer can share the same scroll position.
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
+    if (atEnd) {
+      const target = sections.value.find(section => '#' + section.id === route.hash)
+      const top = target && article.value?.querySelector('#' + target.id)?.getBoundingClientRect().top
+      activeSection.value = target && top !== undefined && top >= header - 1 ? target.id : sections.value[sections.value.length - 1].id
+      return
+    }
     const visible = [...sections.value].reverse().find(({ id }) =>
-      (article.value?.querySelector('#' + id)?.getBoundingClientRect().top ?? Infinity) <= threshold)
+      (article.value?.querySelector('#' + id)?.getBoundingClientRect().top ?? Infinity) <= header + 80)
     activeSection.value = visible?.id ?? 'installation'
   })
 }
@@ -140,7 +158,7 @@ onBeforeUnmount(() => {
     </nav>
     <div class="docs-body">
       <section class="docs-primary" :aria-label="t('主要预览', 'Main preview')">
-        <ExamplePanel :key="entry.slug" v-bind="primary" :slug="entry.slug" :filename="entry.slug + '.vue'"
+        <ExamplePanel :key="entry.slug" v-bind="primary" :slug="entry.slug"
           :label="t('主要预览', 'Main preview')" :view-props="previewProps">
           <template v-if="tempoPreview || swipePreview" #controls>
             <GlassSwitch v-if="tempoPreview" v-model="previewQuick[tempoPreview]" size="sm" :label="t('快速开合', 'Quick')" class="example-quick-switch" />
@@ -162,10 +180,10 @@ onBeforeUnmount(() => {
         <h2>{{ t('例子', 'Examples') }}</h2>
         <div v-for="demo in examples" :key="demo.slug" class="docs-example">
           <h3 v-if="demo.title" class="docs-example-title">{{ demo.title }}</h3>
-          <ExamplePanel v-bind="componentExamples[demo.slug]" :slug="entry.slug" :filename="demo.slug + '.vue'" :label="demo.title ?? t('例子预览', 'Example preview')" />
+          <ExamplePanel v-bind="componentExamples[demo.slug]" :slug="entry.slug" :label="demo.title ?? t('例子预览', 'Example preview')" />
         </div>
         <p v-if="entry.slug === 'button'">{{ t('每行对比一个属性。按住一枚开启拉动的按钮，再移向同一行的相邻按钮，可以观察玻璃形变。', 'Each row compares one property. Hold a draggable button and move it toward its neighbor to see the glass deform.') }}</p>
-        <a v-if="entry.slug !== 'menu'" class="docs-source" :href="'https://liquidglass.onemorethink.dev/docs/' + entry.slug">
+        <a v-if="entry.slug !== 'tab-bar' && entry.slug !== 'menu' && entry.slug !== 'thinking-orbs'" class="docs-source" :href="'https://liquidglass.onemorethink.dev/docs/' + entry.slug">
           {{ t('查看原版示例', 'View original example') }} <ArrowUpRight :size="14" aria-hidden="true" />
         </a>
       </section>
@@ -182,6 +200,19 @@ onBeforeUnmount(() => {
         <ul class="docs-accessibility">
           <li v-for="note in docs.accessibility" :key="note">{{ note }}</li>
         </ul>
+      </section>
+      <section v-if="updates.length" id="changelog" class="docs-section">
+        <h2>{{ t('更新日志', 'Changelog') }}</h2>
+        <ol class="component-updates">
+          <li v-for="update in updates" :key="update.date + update.title[0]">
+            <time :datetime="update.date">{{ new Date(update.date).toLocaleDateString(locale, { dateStyle: 'medium', timeZone: 'UTC' }) }}</time>
+            <h3>{{ update.version === 'unreleased' ? t('待发布', 'Upcoming') : 'v' + update.version }} {{ t(...update.title) }}</h3>
+            <p>{{ t(...update.description) }}</p>
+          </li>
+        </ol>
+        <RouterLink class="text-link" to="/guide/changelog">
+          {{ t('查看全部更新', 'View all updates') }} <ArrowRight :size="16" aria-hidden="true" />
+        </RouterLink>
       </section>
       <nav class="docs-neighbors" :aria-label="t('相邻组件', 'Adjacent components')">
         <RouterLink v-if="previous" :to="'/components/' + previous.slug"><ArrowLeft :size="16" aria-hidden="true" /> {{ t(previous.name, previous.englishName) }}</RouterLink>
@@ -220,4 +251,23 @@ onBeforeUnmount(() => {
   background: var(--surface);
   color: var(--ink);
 }
+
+.component-updates { list-style: none; padding: 0; margin: 0 0 12px; }
+.component-updates li { position: relative; padding-left: 22px; }
+.component-updates li + li { margin-top: 22px; }
+.component-updates li::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+.component-updates li:first-child::before { background: var(--accent); }
+.component-updates time { font: 14px/20px var(--mono); color: var(--quiet); }
+.component-updates h3 { margin: 6px 0; font-size: 18px; line-height: 1.45; }
+.component-updates p { line-height: 1.72; color: var(--quiet); }
+#changelog .text-link { margin-left: 22px; min-height: 44px; }
 </style>

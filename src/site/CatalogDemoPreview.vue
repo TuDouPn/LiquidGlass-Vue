@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { ArrowRight, ArrowUpRight, AudioLines, ChevronDown, ChevronLeft, ChevronRight, Ellipsis, Mail, Package, Play, Search, Sparkles } from 'lucide-vue-next'
+import { Bookmark, Compass, House, UserRound, ArrowRight, ArrowUpRight, AudioLines, ChevronDown, ChevronLeft, ChevronRight, Ellipsis, Mail, Package, Play, Search, Sparkles } from 'lucide-vue-next'
 import { t } from './locale'
 import type { ComponentSlug } from './catalog'
+import { GlassThinkingOrbs } from '../components'
 
 defineProps<{ slug: ComponentSlug }>()
 
@@ -21,7 +22,10 @@ function triggerLabel(slug: ComponentSlug) {
 </script>
 
 <template>
-  <div v-if="slug === 'carousel'" class="catalog-demo-preview carousel-preview" aria-hidden="true">
+  <div v-if="slug === 'thinking-orbs'" class="catalog-demo-preview" aria-hidden="true">
+    <GlassThinkingOrbs paused :size="44" :label="t('正在思考…', 'Thinking…')" />
+  </div>
+  <div v-else-if="slug === 'carousel'" class="catalog-demo-preview carousel-preview" aria-hidden="true">
     <div class="carousel-preview-frame">
       <div class="carousel-preview-slides">
         <span /><strong>{{ t('极光紫', 'Aurora violet') }}</strong><span />
@@ -40,6 +44,9 @@ function triggerLabel(slug: ComponentSlug) {
   <div v-else-if="slug === 'action-button'" class="catalog-demo-preview flex gap-2" aria-hidden="true">
     <span class="preview-pill px-5">{{ t('提交更改', 'Submit changes') }}</span>
     <span class="preview-pill"><ArrowRight :size="16" /></span>
+  </div>
+  <div v-else-if="slug === 'tab-bar'" class="catalog-demo-preview preview-pill w-full max-w-sm justify-around" aria-hidden="true">
+    <House :size="22" /><Compass :size="22" /><Bookmark :size="22" /><UserRound :size="22" />
   </div>
   <div v-else-if="slug === 'tabs'" class="catalog-demo-preview demo-stack" aria-hidden="true">
     <div class="catalog-tab-preview">

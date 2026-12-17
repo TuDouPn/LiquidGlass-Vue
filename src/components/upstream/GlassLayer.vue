@@ -7,7 +7,7 @@ import {
   lerp, mixRgb, rgbCss, smooth, stepSpring, surfaceColorOf, tempoOf,
   type GlassView, type Rgb, type Spring,
 } from './engine'
-import { installGlassStyles, whenSettled, layerMotion, type GlassLayerProps } from './layer'
+import { installGlassStyles, whenSettled, layerMotion, layerRedraws, type GlassLayerProps } from './layer'
 
 const { PRESS_SCALE, HOVER_SCALE, HOVER_GROW, MAX_GROW_PX, DROPLET_GAP, PULSE,
   NOD_AT, PULSE_KICK, PULSE_BEND, SETTLE, GROW, GROW_WIDE, lightOf } = layerMotion
@@ -161,6 +161,15 @@ watch(() => [
       else host.style.removeProperty('--glass-bend')
     }
     const maxScale = () => 1 + (2 * MAX_GROW_PX) / Math.max(w, 1)
+    const scrollPanel = host.closest<HTMLElement>('[data-glass-scroll="settled"]')
+    // An opaque panel can supply the whole picture while the glass stays inside it.
+    const snapshotRoot = (r: DOMRect) => {
+      if (backdrop) return host.closest(backdrop) ?? document.body
+      const root = host.closest('[data-glass-snapshot-root]')
+      if (!root) return document.body
+      const b = root.getBoundingClientRect()
+      return r.left >= b.left && r.top >= b.top && r.right <= b.right && r.bottom <= b.bottom ? root : document.body
+    }
     const view: GlassView = {
       canvas,
       ctx,
@@ -173,7 +182,8 @@ watch(() => [
       pull: pull && swell,
       grow: 1,
       step: (dt, still) => {
-        if (still) {
+        // A panel in transit already animates its entire inert preview.
+        if (still || scrollPanel?.inert) {
           press.x = growX.x = growY.x = press.v = growX.v = growY.v = 0
           drop.x = hasDroplet && props.droplet === 'apart' ? 1 : 0
           drop.v = 0
@@ -359,8 +369,10 @@ watch(() => [
         const bezel = bevelWidth > 0 ? { depth: bevelWidth, bend: (tuned?.refraction ?? 2) * 0.5 * bevelWidth, zoom: tuned?.zoom, split: 0.2 * Math.max(0, tuned?.dispersion ?? 0.6), shine: tuned?.rimShine } : undefined
         // (One that bends the other way reads the page past its own edge: room for that.)
         const outward = bezel && bezel.bend < 0 ? Math.ceil(-bezel.bend) + 2 : 0
-        const padX = Math.max(8, Math.ceil(reach * (1 + most) - w / 2 + 2), melt, swing, beside, outward)
-        const above = Math.max(10, Math.ceil(hy * (1 + most) - h / 2 + 2), melt, Math.ceil(beside / 3), outward)
+        const besideFor = (stretch: number) => Math.max(8, Math.ceil(reach * (1 + stretch) - w / 2 + 2), melt, swing, beside, outward)
+        const aboveFor = (stretch: number) => Math.max(10, Math.ceil(hy * (1 + stretch) - h / 2 + 2), melt, Math.ceil(beside / 3), outward)
+        const padX = besideFor(most)
+        const above = aboveFor(most)
         // Below the glass the canvas keeps room for its drop shadow. Glass that casts none (a card:
         // its shadow is CSS) needs no more there than above it, and a canvas that much smaller is
         // that much less to paint, upload, shade and copy on every frame.
@@ -411,6 +423,8 @@ watch(() => [
           top: -padTop - host.clientTop,
           width: w + 2 * padX + spare,
           height: h + padTop + padBottom,
+          // Keep the shadow's fade boundary fixed when a drag expands the canvas.
+          room: most ? { x: padX - besideFor(0), top: above - aboveFor(0) } : undefined,
           unit,
           cx: padX + w / 2,
           cy: padTop + h / 2,
@@ -466,7 +480,7 @@ watch(() => [
             paint: (around, reach) => {
               const r = host.getBoundingClientRect()
               const box = { left: r.left + (r.width - w) / 2 - padX, top: r.top + (r.height - h) / 2 - padTop, width: w + 2 * padX + spare, height: h + padTop + padBottom }
-              drawAround(around, (backdrop ? host.closest(backdrop) : null) ?? document.body, box, reach, {
+              drawAround(around, snapshotRoot(r), box, reach, {
                 skip: (el) => el === host || el.hasAttribute('data-glass-skip') || (!!except && el.matches(except)),
                 onStale: dirty,
               })
@@ -481,7 +495,6 @@ watch(() => [
                   page.fill = fill
                   back.fillStyle = fill
                   back.fillRect(-padX, -padTop, w + 2 * padX + spare, h + padTop + padBottom)
-                  const root = (backdrop ? host.closest(backdrop) : null) ?? document.body
                   const r = host.getBoundingClientRect()
                   const lx = r.left + (r.width - w) / 2
                   const ly = r.top + (r.height - h) / 2
@@ -583,7 +596,7 @@ watch(() => [
                     pc2.clearRect(0, 0, page.canvas.width, page.canvas.height)
                     pc2.setTransform(at.a, at.b, at.c, at.d, at.e + ex, at.f + ey)
                     const found = { pinned: [] as Element[], touched: false, loose: false }
-                    drawDom(pc2, root, {
+                    drawDom(pc2, snapshotRoot(r), {
                       origin: { left: lx, top: ly },
                       region: reach,
                       // (What is pinned to the viewport is pictured where the glass itself is, not in the room around it.)
@@ -656,6 +669,7 @@ watch(() => [
         }
       },
       drawn: () => {
+        layerRedraws.get(canvas)?.()
         if (ready) return
         ready = true
         host.dataset.glassReady = ''
@@ -748,8 +762,21 @@ watch(() => [
     // read from where the glass now is, would show the page sliding the wrong way). A box that
     // scrolls under the glass changes what the glass shows, so the picture follows it (`under`)
     // until the scroll rests. One that scrolls elsewhere on the page is nothing to the glass.
+    // An opt-in panel can move as one surface with its contents. Keep its cached
+    // reflection during page scroll, but still follow scrolls inside the panel.
+    let scrollTimer = 0
+    const refreshBackdrop = () => {
+      page.stale = true
+      view.repaint = true
+      engine.wake()
+    }
     const onScroll = (e: Event) => {
       const box = e.target instanceof Element ? e.target : null
+      if (!box && scrollPanel) {
+        clearTimeout(scrollTimer)
+        if (view.visible) scrollTimer = window.setTimeout(refreshBackdrop, 100)
+        return
+      }
       if (!box) page.scrolled = true
       else if (box.contains(host)) page.stale = true
       else {
@@ -769,11 +796,15 @@ watch(() => [
       view.repaint = true
       engine.wake()
     }
-    if (clear) addEventListener('scroll', onScroll, { passive: true, capture: true })
+    if (clear) {
+      addEventListener('scroll', onScroll, { passive: true, capture: true })
+      host.addEventListener('glass-refresh', refreshBackdrop)
+    }
     engine.add(view)
 
     onCleanup(() => {
       engine.remove(view)
+      clearTimeout(scrollTimer)
       clearTimeout(page.timer)
       clearTimeout(page.followTimer)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
@@ -782,6 +813,7 @@ watch(() => [
       host.removeEventListener('glass-measure', dirty)
       mo.disconnect()
       removeEventListener('scroll', onScroll, { capture: true })
+      host.removeEventListener('glass-refresh', refreshBackdrop)
       target.removeEventListener('pointerdown', onDown)
       target.removeEventListener('pointerup', onUp)
       target.removeEventListener('pointercancel', onUp)

@@ -153,7 +153,8 @@ if (enteringWithSweep) {
 </script>
 
 <template>
-  <section ref="catalogElement" class="listing component-catalog" aria-labelledby="catalog-title">
+  <!-- The demos and their backdrops scroll together. Refresh their reflections once scrolling settles. -->
+  <section ref="catalogElement" class="listing component-catalog" aria-labelledby="catalog-title" data-glass-scroll="settled">
     <div class="page-wrap">
       <header class="page-head catalog-head">
         <h1 id="catalog-title">{{ t('组件', 'Components') }}</h1>

@@ -1,9 +1,114 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { ArrowRight } from 'lucide-vue-next'
+import { version } from '../../package.json'
+import { GlassAccordion } from '../components'
 import { locale, t } from './locale'
+import { componentUpdates } from './component-updates'
+
+const releases = new Map<string, Array<(typeof componentUpdates)[number]>>()
+for (const update of componentUpdates) {
+  const release = releases.get(update.version)
+  if (release) release.push(update)
+  else releases.set(update.version, [update])
+}
+
+function accordionItems(changes: typeof componentUpdates) {
+  return changes.map(change => ({
+    value: change.component,
+    title: t(...change.title),
+    content: t(...change.description),
+  }))
+}
 
 const updates = [
+  ...Array.from(releases, ([release, changes]) => ({
+    date: changes[0].date,
+    title: release === 'unreleased' ? ['待发布组件更新', 'Upcoming component updates']
+      : release === '0.6.0' ? ['v0.6.0 底部导航栏', 'v0.6.0 Tab Bar']
+      : release === '0.6.1' ? ['v0.6.1 手风琴布局修复', 'v0.6.1 Accordion layout fix']
+      : [`v${release} 组件交互修复`, `v${release} Component interaction fixes`],
+    changes,
+    links: release === '0.6.0' ? [
+      { path: '/components/tab-bar', label: ['体验底部导航栏', 'Try Tab Bar'] },
+    ] : release === '0.6.1' ? [
+      { path: '/components/accordion#examples', label: ['查看手风琴示例', 'View Accordion examples'] },
+    ] : [],
+  })),
+  {
+    date: '2026-12-17',
+    title: ['首页入场动画', 'Homepage introduction'],
+    description: [
+      '恢复首页入场动画和标题分段显示。移动端浏览器重复触发尺寸更新时，动画可以继续播放。',
+      'The homepage introduction and staged title reveal are back. Redundant resize events on mobile no longer interrupt the animation.',
+    ],
+  },
+  {
+    date: '2026-12-14',
+    title: ['v0.5.2 大视口扫幕显存优化与组件目录滚动提速', 'v0.5.2 Lower sweep GPU memory on large displays and smoother catalog scrolling'],
+    description: [
+      '高分桌面和大窗口下触发 sweepPage 时改为由 WebGL 波浪直接完成过渡，绕过全屏 View Transition 快照，并及时释放聚拢画布、临时截图画布和转场纹理，显著降低转场瞬间的 GPU 显存峰值。组件目录页静止背景光，滚动期间复用随卡片移动的玻璃缓存并在不透明卡片内限定背景采样范围（组件展开超出卡片时自动回退整页采样）。',
+      'On high-DPI and large desktop viewports, sweepPage now renders the transition directly in the WebGL wave without full-screen View Transition snapshots, and releases gather, capture and transition buffers promptly to cut peak GPU memory. The component catalog keeps its ambient light still, reuses glass reflections while scrolling until motion settles, and scopes snapshots to opaque cards with automatic full-page fallback when a control expands past the card.',
+    ],
+    links: [
+      { path: '/components/sweep', label: ['查看扫幕转场', 'View Sweep'] },
+      { path: '/components', label: ['浏览组件目录', 'Browse Components'] },
+    ],
+  },
+  {
+    date: '2026-12-14',
+    title: ['v0.5.1 长列表、扫幕转场与玻璃渲染优化', 'v0.5.1 Faster lists, smoother transitions and glass rendering fixes'],
+    description: [
+      '下拉列表从第八项起同时展开，长列表可以更早滚动。拖动按钮时阴影不再跳动，玻璃背后的多行高亮和边框也会逐行绘制。按钮操作完成后直接展开波浪，浅色页面的波浪边缘更清晰。首页首次滑动时会复用未变化的背景快照，大幅背景图则异步解码，减少卡顿。',
+      'Long lists unlock scrolling sooner because options from the eighth onward appear together. Button shadows stay steady during drags, and wrapped highlights and borders render line by line. Waves start when an action completes and have clearer edges on light pages. The home slider reuses an unchanged background on first pull, and large background images decode asynchronously.',
+    ],
+    links: [
+      { path: '/components/select', label: ['查看选择器', 'View Select'] },
+      { path: '/components/sweep', label: ['查看扫幕转场', 'View Sweep'] },
+    ],
+  },
+  {
+    date: '2026-12-13',
+    title: ['开放共享玻璃引擎（实验性 API）', 'Shared glass engine (experimental API)'],
+    description: [
+      '从 0.5.0 起，可从包入口导入 getGlassEngine 函数和 GlassEngine、GlassView 类型。自定义动画玻璃体可与内置组件共用渲染引擎，无需复制引擎源码。该接口仍处于实验阶段，后续版本可能调整。',
+      'Version 0.5.0 exports getGlassEngine and the GlassEngine and GlassView types from the package root. Custom animated glass can share the renderer with built-in components without copying the engine source. This experimental API may change in future releases.',
+    ],
+  },
+  {
+    date: '2026-12-13',
+    title: ['新增思考球（Thinking orbs）', 'Introducing Thinking orbs'],
+    description: [
+      'GlassThinkingOrbs 用九种粒子动效展示 Agent 的工作阶段。切换状态时，粒子会从思考时的球体变成检索时的雷达，或在撰写回复时逐行排列。传入 label 即可显示带文字扫光的玻璃胶囊，可分别调节玻璃透明度和动画速度。',
+      'GlassThinkingOrbs animates nine agent states. Particles morph from a sphere while thinking into a radar sweep while searching, then form lines as the agent writes. Set label to show a glass pill with shimmering text. Glass tint and animation speed are independently adjustable.',
+    ],
+    link: { path: '/components/thinking-orbs', label: ['试用思考球', 'Try Thinking orbs'] },
+  },
+  {
+    date: '2026-12-13',
+    title: ['思考球共享动画帧，离屏时暂停绘制', 'Thinking orbs share an animation loop and pause offscreen'],
+    description: [
+      '同一页面的思考球共用一个绘制循环，目标帧率为 60 FPS。文字扫光与粒子同步刷新，撰写状态会跳过画面没有变化的帧。切到后台或滚出视口后暂停绘制，开启系统的减少动态效果选项后显示静态图形。',
+      'All visible orbs share one animation loop targeting 60 FPS. Text shimmer follows the particle updates, and the writing state skips identical frames. Drawing pauses offscreen and in background tabs. Reduced motion shows a still frame.',
+    ],
+  },
+  {
+    date: '2026-12-13',
+    title: ['首页新增互动音量卡和思考球', 'Interactive volume card and Thinking orbs on the homepage'],
+    description: [
+      '首页「动手试试」区域的玻璃卡片会实时折射两条反向流动的彩色色带。拖动滑杆或点击 ±10 按钮，卡片上的音量会同步更新。点按右下角的思考球，可依次体验思考、检索、执行和撰写四种状态。',
+      'In “Try them out”, the volume card refracts two bands of color moving in opposite directions. Drag the slider or use the ±10 buttons to update the volume. Tap the orb to cycle through thinking, searching, working and writing.',
+    ],
+    link: { path: '/', label: ['前往首页体验', 'Try it on the homepage'] },
+  },
+  {
+    date: '2026-12-13',
+    title: ['精简组件示例工具栏', 'Simpler example toolbars'],
+    description: [
+      '组件示例右上角不再显示 .vue 文件名。预览和代码切换、动态背景等示例开关仍可使用。',
+      'Component examples no longer show the .vue filename. The Preview and Code tabs and controls such as the moving background toggle remain available.',
+    ],
+  },
   {
     date: '2026-12-12',
     title: ['新增滑动操作列表', 'Swipeable action list'],
@@ -113,7 +218,7 @@ const updates = [
 ] as const
 
 const updatesByDate = new Map<string, Array<(typeof updates)[number]>>()
-for (const update of updates) {
+for (const update of [...updates].sort((a, b) => b.date.localeCompare(a.date))) {
   const day = updatesByDate.get(update.date)
   if (day) day.push(update)
   else updatesByDate.set(update.date, [update])
@@ -129,7 +234,10 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
   <article class="guide">
     <header class="page-head">
       <div class="breadcrumb">{{ t('开始使用', 'Getting started') }}</div>
-      <h1>{{ t('更新日志', 'Changelog') }}</h1>
+      <div class="changelog-title">
+        <h1>{{ t('更新日志', 'Changelog') }}</h1>
+        <span class="version"><span class="sr-only">{{ t('当前版本', 'Current version') }} </span>v{{ version }}</span>
+      </div>
     </header>
 
     <ol class="timeline">
@@ -139,9 +247,12 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
         <div class="timeline-detail">
           <section v-for="update in day" :key="update.title[0]" class="timeline-item">
             <h2>{{ t(update.title[0], update.title[1]) }}</h2>
-            <p>{{ t(update.description[0], update.description[1]) }}</p>
-            <RouterLink v-if="'link' in update" class="text-link" :to="update.link.path">
-              {{ t(update.link.label[0], update.link.label[1]) }}
+            <GlassAccordion v-if="'changes' in update" class="release-changes" data-glass-snapshot-root
+              variant="tiles" multiple :items="accordionItems(update.changes)" />
+            <p v-else>{{ t(update.description[0], update.description[1]) }}</p>
+            <RouterLink v-for="link in ('links' in update ? update.links : 'link' in update ? [update.link] : [])"
+              :key="link.path" class="text-link" :to="link.path">
+              {{ t(link.label[0], link.label[1]) }}
               <ArrowRight :size="16" aria-hidden="true" />
             </RouterLink>
           </section>
@@ -152,6 +263,22 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
 </template>
 
 <style scoped>
+.changelog-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px clamp(12px, 1.4vw, 20px);
+}
+
+.version {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font: 600 14px/1.3 var(--mono);
+  color: var(--focus);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
 .timeline {
   margin: 32px 0 0;
   padding: 0;
@@ -165,10 +292,11 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
 }
 
 .timeline-entry time {
-  padding-top: 4px;
+  padding-top: 2px;
   color: var(--quiet);
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 15px;
+  line-height: 20px;
 }
 
 .timeline-line {
@@ -204,10 +332,19 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
 
 .timeline-detail { padding-bottom: 32px; }
 .timeline-entry:last-child .timeline-detail { padding-bottom: 0; }
+.timeline-item { display: flex; flex-wrap: wrap; column-gap: 20px; }
+.timeline-item > :is(h2, p) { flex-basis: 100%; min-width: 0; }
 .timeline-item + .timeline-item { margin-top: 24px; }
 .timeline-detail h2 { font-size: 23px; line-height: 1.3; }
-.timeline-detail p { margin-top: 8px; color: var(--quiet); font-size: 15px; line-height: 1.7; }
+.timeline-detail p { margin-top: 8px; color: var(--quiet); font-size: 16px; line-height: 1.7; }
 .timeline-detail a { min-height: 44px; }
+
+.release-changes {
+  flex-basis: 100%;
+  min-width: 0;
+  max-width: none;
+  margin-top: 14px;
+}
 
 @media (max-width: 530px) {
   .timeline { margin-top: 27px; padding-inline-start: 4px; }

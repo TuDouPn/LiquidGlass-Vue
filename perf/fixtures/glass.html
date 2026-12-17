@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 36px; background: white; color: black }
+  #copy { width: 220px; font: 16px/30px monospace; color: transparent }
+  #mark { background: #fc0; border-bottom: 2px solid blue }
+  button { touch-action: none }
+</style>
+<div id="copy">Before <span id="mark">highlight wraps onto two lines</span> after</div>
+<div id="app"></div>
+<script type="module">
+  import '../../src/components/upstream-utilities.css'
+  import { createApp, h, ref } from 'vue'
+  import { GlassButton, GlassSelect, GlassSwipeList, sweepPage, sweepFrom } from '../../src/components'
+  import { drawDom } from '../../src/components/upstream/dom-snapshot'
+  import { warmLean, leanPage } from '../../src/components/upstream/glass-gather'
+  import Interactions from './Interactions.vue'
+  const params = new URLSearchParams(location.search)
+  const options = Array.from({ length: Number(params.get('rows') || 80) }, (_, i) => ({ label: 'Row ' + i, value: String(i) }))
+  const value = ref(null)
+  createApp(params.has('interactions') ? Interactions : {
+    render: () => [
+      h(GlassButton, { style: 'width: 140px; margin: 24px 0' }, () => 'Pull'),
+      h(GlassSelect, { modelValue: value.value, 'onUpdate:modelValue': v => { value.value = v }, label: 'Choose', options, tempo: params.get('tempo') || 'quick' }),
+      params.has('swipe') && h(GlassSwipeList, {
+        items: [{ id: 1, title: 'Message', description: 'Swipe for actions' }],
+        actions: [{ id: 'archive', label: 'Archive' }, { id: 'clear', label: 'Clear' }],
+      }),
+    ],
+  }).mount('#app')
+  Object.assign(window, { drawDom, warmLean, leanPage, sweepPage, sweepFrom })
+</script>

@@ -202,7 +202,7 @@ const live = () => ({
 })
 onMounted(installGlassStyles)
 onUnmounted(() => { alive = false })
-watch([state, shimmers], () => controller?.wake(), { flush: 'post' })
+watch([state, shimmers, () => props.disabled], () => controller?.wake(), { flush: 'post' })
 watch(statusText, text => { if (text) lastStatus.value = text }, { flush: 'sync' })
 watch([state, () => props.resetAfter], ([phase, delay], _, cleanup) => {
   if (phase !== 'success' || !delay) return
@@ -880,6 +880,16 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
         wake()
       },
       wake: () => {
+        // A committed thumb can still be travelling toward the end. Only arrival
+        // starts the action, after which disabling must leave it and its reset alone.
+        if (props.disabled && !arrived && !reopening) {
+          if (finger !== -1 && root.hasPointerCapture(finger)) root.releasePointerCapture(finger)
+          finger = -1
+          trail = []
+          root.style.cursor = ''
+          input = 'none'
+          locked = false
+        }
         syncShimmer()
         wake()
       },

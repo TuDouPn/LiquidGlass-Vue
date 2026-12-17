@@ -10,5 +10,5 @@ const items = [
 </script>
 
 <template>
-  <div class="w-full max-w-xs"><GlassAccordion v-model="opened" :items="items" /></div>
+  <div class="w-full max-w-sm [&:lang(zh)]:max-w-xs"><GlassAccordion v-model="opened" :items="items" /></div>
 </template>

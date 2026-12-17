@@ -4,7 +4,7 @@
 
 [![Watch the LiquidGlass-Vue demo video](docs/assets/readme-preview.png)](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4)
 
-An open-source Liquid Glass component library for Vue 3. Glass surfaces refract the colors and patterns behind them in real time, with highlights and subtle color dispersion around the edges. The project includes 21 components, a sweep transition, and bilingual Chinese and English documentation with interactive demos, source examples, and API references.
+An open-source Liquid Glass component library for Vue 3. Glass surfaces refract the colors and patterns behind them in real time, with highlights and subtle color dispersion around the edges. The project includes 24 components, a sweep transition, and bilingual Chinese and English documentation with interactive demos, source examples, and API references.
 
 [Watch the video](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4) · [Live demo](https://www.shenduzhiyou.com/) · [Local preview](#local-preview) · [Installation](#installation) · [Components](#components) · [Contributing](#contributing)
 
@@ -70,19 +70,39 @@ const count = ref(0)
 
 | Category | Components |
 | --- | --- |
-| Actions | `GlassButton`, `GlassActionButton`, `GlassButtonGroup`, `GlassTabs`, `GlassSlideToConfirm`, `GlassSwipeList`, `GlassDropdownMenu`, `GlassMenu` |
+| Actions | `GlassButton`, `GlassActionButton`, `GlassButtonGroup`, [GlassTabBar](src/site/examples/tab-bar.vue), `GlassTabs`, `GlassSlideToConfirm`, `GlassSwipeList`, `GlassDropdownMenu`, `GlassMenu` |
 | Display | `GlassCard`, `GlassCarousel`, `GlassBadge`, `GlassPopover`, `GlassAccordion` |
 | Forms | `GlassInput`, `GlassSearch`, `GlassSelect`, `GlassSlider`, `GlassSwitch`, `GlassCheckbox`, `GlassDateReel` |
-| Feedback | `GlassDialog`, `GlassToaster`, and `toast()` |
+| Feedback | `GlassThinkingOrbs`, `GlassDialog`, `GlassToaster`, and `toast()` |
 | Page transitions | `sweepPage()` and `sweepFrom()` |
 
 Browse the [interactive example source](src/site/examples/) or the [full list of exports](src/components/index.ts).
+
+[GlassTabBar](src/site/examples/tab-bar.vue) supports `mode="both"` (icons and labels, the default), `mode="icon"`, and `mode="text"`. Scrolling down collapses the default to icons. Icon-only and text-only modes keep their content. Use `:mode="{ expanded: 'both', collapsed: 'text' }"` to set each state independently. Supply a `label` for every item. Items without icons display their labels.
 
 ## Rendering and compatibility
 
 - **Backdrop refraction** uses WebGL2. `GlassCard` falls back to CSS frosting when WebGL2 is unavailable. Refraction is easiest to see over patterns, text, or blocks of color.
 - **Moving backdrops** can be sampled continuously by setting the `live` prop on `GlassCard`. The default setting works for static backdrops.
 - **Sweep transitions** use the browser's View Transition API. When `sweepPage()` returns `false`, run the original page update directly. [Sweep example](src/site/examples/sweep.vue)
+
+### Custom animated glass (experimental API)
+
+Import `getGlassEngine`, `GlassEngine`, and `GlassView` from the package root to share the renderer with components using the same copy of the library. This API may change in future releases.
+
+```ts
+import { getGlassEngine, type GlassEngine, type GlassView } from '@thegw/liquidglass-vue'
+
+// Call in onMounted and run the returned cleanup in onUnmounted.
+function attachGlass(view: GlassView) {
+  const engine: GlassEngine | null = getGlassEngine()
+  if (!engine) return
+  engine.add(view)
+  return () => engine.remove(view)
+}
+```
+
+`getGlassEngine()` returns `null` during SSR or when WebGL2 is unavailable. Keep a static fallback and restore it in `view.lost()`. For continuous motion, update geometry in `step(dt, reducedMotion)` and return `true` while animating. Return `false` when offscreen or when reduced motion is requested. For externally timed updates, set `view.repaint = true` and call `engine.wake()`. See the [homepage example](src/site/HeroGlass.vue).
 
 ## Development and builds
 
@@ -96,7 +116,7 @@ Browse the [interactive example source](src/site/examples/) or the [full list of
 
 Component source lives in [`src/components/`](src/components/). Rendering and motion code lives in [`src/components/upstream/`](src/components/upstream/), and the documentation site and examples are in [`src/site/`](src/site/). The site builds to `dist/` and the library builds to `dist-lib/`.
 
-To test changes from source, run `npm run build:lib` and `npm pack` in this repository, then install the tarball in your Vue project with `npm install ./thegw-liquidglass-vue-0.4.0.tgz`. Use the actual filename printed by `npm pack`. [Release runbook (Chinese)](RELEASE.md)
+To test changes from source, run `npm run build:lib` and `npm pack` in this repository, then install the tarball in your Vue project with `npm install ./thegw-liquidglass-vue-0.6.1.tgz`. Use the actual filename printed by `npm pack`. [Release runbook (Chinese)](RELEASE.md)
 
 ## Contributing
 

@@ -3,7 +3,7 @@ import { locale, t } from './locale'
 import { nextTick, ref, useId, type Component } from 'vue'
 import CodeBlock from './CodeBlock.vue'
 
-defineProps<{ view: Component; viewProps?: Record<string, unknown>; code: string; filename: string; slug: string; label: string }>()
+defineProps<{ view: Component; viewProps?: Record<string, unknown>; code: string; slug: string; label: string }>()
 
 const id = useId()
 const tabs = ['preview', 'code'] as const
@@ -31,8 +31,7 @@ async function tabKeys(event: KeyboardEvent) {
           :aria-selected="activeTab === tab" :tabindex="activeTab === tab ? 0 : -1"
           :aria-controls="id + '-panel-' + tab" @click="activeTab = tab">{{ tab === 'preview' ? t('预览', 'Preview') : t('代码', 'Code') }}</button>
       </div>
-      <div class="example-toolbar-end">
-        <code class="example-filename">{{ filename }}</code>
+      <div v-if="$slots.controls" class="example-toolbar-end">
         <slot name="controls" />
       </div>
     </div>

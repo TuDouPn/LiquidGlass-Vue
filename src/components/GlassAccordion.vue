@@ -60,7 +60,7 @@ function close(event?: KeyboardEvent) {
 </script>
 
 <template>
-  <div ref="root" class="w-full max-w-lg">
+  <div ref="root" class="w-full min-w-0 max-w-lg [overflow-wrap:anywhere]">
     <Accordion v-model="model" :controller="controller" :multiple="multiple" data-accordion-root=""
       :data-glass-accordion="tiles ? undefined : ''" :class="tiles ? 'flex w-full flex-col' : '@container relative isolate w-full'"
       @keydown.esc="close">
