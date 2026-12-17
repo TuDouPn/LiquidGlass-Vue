@@ -2,6 +2,8 @@
 
 目标为 Vue 3 的 H5 和 App-Vue。默认打开 [漫游](src/pages/roam/index.vue)，原来的 [波形示例](src/pages/index/index.vue) 保留在 `/#/pages/index/index`。当前不支持小程序、nvue 或 uni-app x。
 
+Android 后续实验见 [uni-app x 蒸汽模式验证计划](VAPOR-PLAN.md)，包含原型范围、真机操作和正式 APK 对照方法。
+
 ## 漫游
 
 这是离线旅行计划示例。路线和里程为演示数据，计划只存储在当前 WebView 的 localStorage 中。右上角菜单可以切换游览顺序、隐藏时间或重置示例数据。
