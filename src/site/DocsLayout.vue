@@ -11,6 +11,7 @@ const toggle = ref<HTMLButtonElement>()
 const mobileOpen = ref(false)
 const query = ref('')
 const term = computed(() => query.value.trim().toLowerCase())
+const newComponents = new Set(['tab-bar', 'swipe-list', 'thinking-orbs'])
 const guides = [
   { to: '/guide/introduction', name: '简介', englishName: 'Introduction' },
   { to: '/guide', name: '安装与引入', englishName: 'Installation' },
@@ -94,7 +95,7 @@ onMounted(revealCurrentPage)
             <h2>{{ categoryLabel(group.category, locale === 'en') }}</h2>
             <RouterLink v-for="item in group.items" :key="item.slug" :to="'/components/' + item.slug" @click="resetMenu">
               {{ t(item.name, item.englishName) }}
-              <small v-if="item.slug === 'swipe-list' || item.slug === 'thinking-orbs'">{{ t('新', 'New') }}</small>
+              <small v-if="newComponents.has(item.slug)">{{ t('新', 'New') }}</small>
             </RouterLink>
           </div>
           <p v-if="!visibleGuides.length && !groups.length" role="status">{{ t('没有匹配的文档或组件', 'No matching pages') }}</p>
