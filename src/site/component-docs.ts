@@ -14,14 +14,15 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
     example: t('音乐通知中心 · 选择退场动画，打开通知后左滑删除', 'Music notifications · Choose an exit animation, open the sheet and swipe left to delete'),
     accessibility: [
       t('用 title 命名对话框。把手支持点击循环切换、上下键分档调整和 Home / End 跳到两端。', 'Provide a title for the dialog. Click the handle to cycle through heights, use Up or Down to step, or Home and End to reach the limits.'),
-      t('Tab 在面板内移动。默认按 Esc 关闭并返回原来的焦点。关闭手势退出时，保留标题栏的关闭按钮。', 'Tab stays inside the sheet. Escape dismisses it by default and focus returns to the opener. The close button remains available when gestures are disabled.'),
+      t('Tab 在面板内移动。默认按 Esc 关闭并返回原来的焦点。若同时将 showClose 和 dismissible 设为 false，请在内容区或底栏提供可用键盘操作的关闭按钮。', 'Tab stays inside the sheet. Escape dismisses it by default and focus returns to the opener. If both showClose and dismissible are false, provide a keyboard-accessible close button in the body or footer.'),
     ],
     api: [
       ['v-model', 'boolean', t('是否打开底部抽屉。', 'Whether the sheet is open.')],
       ['title / description', 'string / string', t('必填标题和可选说明。', 'Required title and optional description.')],
       ['snapPoints', 'readonly number[]', t('可用视口高度的比例，大于 0 且不超过 1。默认 [0.6, 0.9]。自动排序去重，全部无效时使用 [0.6]。', 'Fractions of the available viewport height in (0, 1]. Defaults to [0.6, 0.9]. Sorted and deduplicated, with [0.6] if none are valid.')],
       ['v-model:snap', 'number', t('当前高度比例，例如 0.6。未绑定时每次打开从最低档开始。', 'Current fraction, e.g. 0.6. Without this binding the sheet opens at the lowest stop each time.')],
-      ['draggable / dismissible', 'boolean / boolean', t('分别控制把手拖动和通过下拉把手、点遮罩或按 Esc 关闭，默认均开启。关闭按钮始终可用。', 'Enable dragging the handle and dismissal by pulling it down, tapping the backdrop or pressing Escape. Both default to true. The close button remains available.')],
+      ['showClose', 'boolean', t('是否显示右上角的关闭按钮，默认为 true。设为 false 时隐藏按钮，不影响其他关闭方式。', 'Show the close button in the top right. Defaults to true. Hiding it leaves other ways to dismiss the sheet unchanged.')],
+      ['draggable / dismissible', 'boolean / boolean', t('分别控制把手拖动和通过下拉把手、点遮罩或按 Esc 关闭，默认均开启。', 'Enable dragging the handle and dismissal by pulling it down, tapping the backdrop or pressing Escape. Both default to true.')],
       ['tempo', "'default' | 'quick'", t('默认 1 倍速，quick 为 2 倍速。省略时继承 setGlassTempo()。', 'Default plays at 1× and quick at 2×. Inherits setGlassTempo() when omitted.')],
       ['speed', 'number', t('打开、关闭和松手停靠的速度倍率，限制在 0.5 到 3 之间。显式设置时优先于 tempo。减少动态效果模式保留简化动画。', 'Speed multiplier for opening, closing and settling, clamped to 0.5–3. Overrides tempo. Reduced motion keeps its simplified animation.')],
       ['handleLabel / closeLabel', 'string / string', t('调整高度和关闭按钮的可访问名称。', 'Accessible labels for the resize handle and close button.')],

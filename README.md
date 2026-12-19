@@ -82,6 +82,8 @@ const count = ref(0)
 
 [GlassSheet](src/site/examples/sheet.vue) 用 `v-model` 控制开关，用 `v-model:snap` 读写高度比例。设置 `:snap-points="[0.3, 0.6, 0.9]"` 并将 `snap` 初始化为 `0.6`，抽屉就会从视口高度的 60% 开始。点击或拖动顶部把手切换高度。默认插槽的内容在每档都能独立滚动，`#footer` 放固定操作。
 
+`showClose` 默认为 `true`。设置 `:show-close="false"` 可隐藏右上角的关闭按钮。默认仍可点击遮罩、下拉把手或按 Esc 关闭。如果还设置了 `:dismissible="false"`，请在内容区或底栏提供关闭操作。
+
 在[音乐通知示例](src/site/examples/sheet-variants.vue)中，先在抽屉外选择通知退场动画、调节开合速度和玻璃透明度，再点「查看通知」。左滑一条通知可切换已读状态或删除。用 `:tint="(100 - transparency) / 100"` 把百分比换算为色罩强度，内容和模糊半径保持不变。抽屉默认在移动时复用背景，视频等动态背景可开启 `live`。
 
 [GlassSwipeList](src/site/examples/swipe-list-variants.vue) 的 `exitAnimation` 支持 `particles`（默认，光感粒子）、`slide`（惯性滑出）、`scale`（缩放淡出）、`fold`（折叠收起）和 `liquid`（液态溶解）。例如 `<GlassSwipeList :items="items" exit-animation="liquid" />`。从 `items` 移除一项时整行退场，后面的行平滑补位。保留每项的稳定 `id`，清空时传入空数组并保持列表挂载。系统开启「减少动态效果」时立即移除。
@@ -126,7 +128,7 @@ function attachGlass(view: GlassView) {
 
 组件源码在 [`src/components/`](src/components/)，玻璃渲染和动效代码在 [`src/components/upstream/`](src/components/upstream/)，文档站和示例在 [`src/site/`](src/site/)。文档站产物输出到 `dist/`，组件库产物输出到 `dist-lib/`。
 
-需要测试源码中的改动时，在仓库根目录运行 `npm run build:lib` 和 `npm pack`，再用 `npm install ./thegw-liquidglass-vue-0.7.0.tgz` 安装到 Vue 项目。文件名以 `npm pack` 的实际输出为准。[发版手册](https://github.com/TuDouPn/LiquidGlass-Vue/blob/main/RELEASE.md)
+需要测试源码中的改动时，在仓库根目录运行 `npm run build:lib` 和 `npm pack`，再用 `npm install ./thegw-liquidglass-vue-0.7.1.tgz` 安装到 Vue 项目。文件名以 `npm pack` 的实际输出为准。[发版手册](https://github.com/TuDouPn/LiquidGlass-Vue/blob/main/RELEASE.md)
 
 ## 参与贡献
 

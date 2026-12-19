@@ -300,13 +300,16 @@ export async function checkInteractions(browser, url) {
 
   await click('#open-sheet')
   await waitFor("controls.opened && document.activeElement.matches('.glass-sheet-handle')", 3000)
+  assert.equal(await evaluate("document.querySelectorAll('.glass-sheet-close').length"), 1)
+  await evaluate('controls.showClose = false')
+  await waitFor("!document.querySelector('.glass-sheet-close')", 2000)
   await key('keyDown', 'ArrowUp', 38)
   await key('keyUp', 'ArrowUp', 38)
   await waitFor('controls.snap === 0.9', 2000)
   await key('keyDown', 'Escape', 27)
   await key('keyUp', 'Escape', 27)
   await waitFor("!controls.opened && document.activeElement.id === 'open-sheet'", 3000)
-  console.log('Sheet keyboard resize and focus return with reduced motion OK')
+  console.log('Sheet default close button, hidden button, keyboard resize, Escape and focus return with reduced motion OK')
 
   // Release mid-flight on the way back to the first tab. A slower spring on
   // release used to carry the left rim right through the edge of the canvas.
@@ -481,9 +484,14 @@ async function checkSheet(browser, url) {
   await tab.touch('touchEnd', 20, 20)
   await sleep(350)
   assert.deepEqual(await evaluate('[controls.sheet, controls.snap]'), [true, 0.3])
+  await evaluate('controls.showClose = false')
+  await waitFor("!document.querySelector('.glass-sheet-close')", 2000)
   await evaluate("document.querySelector('#sheet-done').click()")
   await reopenSheet(tab, true)
   await settled(0.3)
+  assert.equal(await evaluate("document.querySelector('.glass-sheet-close') === null"), true)
+  await evaluate('controls.showClose = true')
+  await waitFor("!!document.querySelector('.glass-sheet-close')", 2000)
   // Reversing the exit must also resume glass updates. At 30% the centre
   // of the full-height canvas is offscreen. Sample the visible portion.
   await evaluate(`document.body.style.background = 'blue'

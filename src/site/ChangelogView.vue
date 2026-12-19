@@ -25,12 +25,15 @@ const updates = [
   ...Array.from(releases, ([release, changes]) => ({
     date: changes[0].date,
     title: release === 'unreleased' ? ['待发布组件更新', 'Upcoming component updates']
+      : release === '0.7.1' ? ['v0.7.1 底部抽屉关闭按钮', 'v0.7.1 Sheet close button']
       : release === '0.7.0' ? ['v0.7.0 底部抽屉与滑动列表退场动画', 'v0.7.0 Sheet and Swipe List exit animations']
       : release === '0.6.0' ? ['v0.6.0 底部导航栏', 'v0.6.0 Tab Bar']
       : release === '0.6.1' ? ['v0.6.1 手风琴布局修复', 'v0.6.1 Accordion layout fix']
       : [`v${release} 组件交互修复`, `v${release} Component interaction fixes`],
     changes,
-    links: release === '0.7.0' ? [
+    links: release === '0.7.1' ? [
+      { path: '/components/sheet#examples', label: ['查看通知中心示例', 'View the notification example'] },
+    ] : release === '0.7.0' ? [
       { path: '/components/sheet', label: ['体验底部抽屉', 'Try Sheet'] },
       { path: '/components/swipe-list#examples', label: ['切换退场动画', 'Try exit animations'] },
     ] : release === '0.6.0' ? [

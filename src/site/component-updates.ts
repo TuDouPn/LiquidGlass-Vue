@@ -12,6 +12,16 @@ interface ComponentUpdate {
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
     component: 'sheet',
+    version: '0.7.1',
+    date: '2026-12-19',
+    title: ['可隐藏右上角的关闭按钮', 'Optional close button'],
+    description: [
+      'GlassSheet 新增 showClose 属性，默认显示关闭按钮。通知中心示例通过 :show-close="false" 隐藏按钮，仍可点击遮罩、下拉把手或按 Esc 关闭。',
+      'GlassSheet now accepts showClose, which defaults to true. The notification example uses :show-close="false" to hide the button. Tap the backdrop, pull the handle down or press Escape to dismiss it.',
+    ],
+  },
+  {
+    component: 'sheet',
     version: '0.7.0',
     date: '2026-12-19',
     title: ['新增底部抽屉', 'New Sheet'],

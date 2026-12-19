@@ -92,7 +92,7 @@ function showNotifications() {
       {{ t('查看通知', 'View notifications') }}
     </GlassButton>
   </div>
-  <GlassSheet v-model="open" class="music-inbox" :title="t('通知中心', 'Notifications')" :close-label="t('关闭', 'Close')"
+  <GlassSheet v-model="open" class="music-inbox" :title="t('通知中心', 'Notifications')" :show-close="false"
     :snap-points="heights" :tint="(100 - transparency) / 100" :speed="speed">
     <GlassSwipeList class="notices" :items="items" :aria-label="t('音乐通知', 'Music notifications')"
       :exit-animation="exitAnimation" :radius="20" :gap="10" :tint="0.36" :blur="2"
@@ -117,7 +117,6 @@ function showNotifications() {
 .sheet-settings { display: grid; gap: 20px; width: min(100%, 280px); }
 .sheet-settings > button { justify-self: center; }
 .exit-choice { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; }
-:global(.music-inbox .glass-sheet-close) { display: none; }
 :global(.music-inbox .glass-sheet-heading) { padding-bottom: 2px; }
 .notices { margin-inline: -14px; padding-block: 8px; }
 .notices :deep(.glass-swipe-card) {

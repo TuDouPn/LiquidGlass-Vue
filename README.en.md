@@ -82,6 +82,8 @@ Browse the [interactive example source](src/site/examples/) or the [full list of
 
 [GlassSheet](src/site/examples/sheet.vue) uses `v-model` for visibility and `v-model:snap` for the current height fraction. With `:snap-points="[0.3, 0.6, 0.9]"`, initialize `snap` to `0.6` to open at 60% of the viewport height. Tap or drag the handle to resize. Content in the default slot scrolls independently at every height. Pin actions in `#footer`.
 
+`showClose` defaults to `true`. Set `:show-close="false"` to hide the top-right close button. By default, you can still tap the backdrop, pull the handle down or press Escape. If you also set `:dismissible="false"`, provide a close action in the body or footer.
+
 In the [music notifications example](src/site/examples/sheet-variants.vue), choose an exit animation and adjust speed and glass transparency outside the sheet, then select “View notifications”. Swipe left to mark a notification as read or unread, or delete it. Use `:tint="(100 - transparency) / 100"` to convert a percentage to tint strength while keeping the content and blur radius unchanged. The sheet reuses its backdrop during motion by default. Enable `live` for moving backgrounds such as video.
 
 Set `exitAnimation` on [GlassSwipeList](src/site/examples/swipe-list-variants.vue) to `particles` (default), `slide`, `scale`, `fold`, or `liquid`. For example, `<GlassSwipeList :items="items" exit-animation="liquid" />` makes each removed row merge into a drop as the following rows move up. Use stable item IDs and keep the list mounted with an empty array when clearing it. Reduced motion skips the animation.
@@ -126,7 +128,7 @@ function attachGlass(view: GlassView) {
 
 Component source lives in [`src/components/`](src/components/). Rendering and motion code lives in [`src/components/upstream/`](src/components/upstream/), and the documentation site and examples are in [`src/site/`](src/site/). The site builds to `dist/` and the library builds to `dist-lib/`.
 
-To test changes from source, run `npm run build:lib` and `npm pack` in this repository, then install the tarball in your Vue project with `npm install ./thegw-liquidglass-vue-0.7.0.tgz`. Use the actual filename printed by `npm pack`. [Release runbook (Chinese)](RELEASE.md)
+To test changes from source, run `npm run build:lib` and `npm pack` in this repository, then install the tarball in your Vue project with `npm install ./thegw-liquidglass-vue-0.7.1.tgz`. Use the actual filename printed by `npm pack`. [Release runbook (Chinese)](RELEASE.md)
 
 ## Contributing
 

@@ -19,6 +19,8 @@ export interface GlassSheetProps {
   snap?: number
   draggable?: boolean
   dismissible?: boolean
+  /** Show the header close button. Defaults to true, independently of dismissible. */
+  showClose?: boolean
   tempo?: GlassTempo
   /** Spring speed multiplier for opening, closing and snapping. Overrides tempo. */
   speed?: number
@@ -32,7 +34,7 @@ export interface GlassSheetProps {
 }
 
 const props = withDefaults(defineProps<GlassSheetProps>(), {
-  snapPoints: () => [0.6, 0.9], draggable: true, dismissible: true,
+  snapPoints: () => [0.6, 0.9], draggable: true, dismissible: true, showClose: true,
   closeLabel: 'Close', handleLabel: 'Resize sheet', tint: 0.74, blur: 12, dim: 0.28,
 })
 const emit = defineEmits<{
@@ -142,7 +144,7 @@ watch(frame, (el, _, cleanup) => {
             <DrawerTitle class="glass-sheet-title">{{ title }}</DrawerTitle>
             <DrawerDescription v-if="description" class="glass-sheet-description">{{ description }}</DrawerDescription>
           </div>
-          <DrawerClose class="glass-sheet-close" :aria-label="closeLabel">
+          <DrawerClose v-if="showClose" class="glass-sheet-close" :aria-label="closeLabel">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
               <path d="m6 6 12 12M18 6 6 18" />
             </svg>

@@ -7,7 +7,7 @@ const state = window.controls = reactive({
   integer: 5, decimal: 0, time: '09:00', disabled: false, confirmations: 0,
   destination: 'notes', navigations: 0, barTint: 0, barMode: undefined, showIcons: true,
   reset: 0, changes: 0, errors: 0, query: '', selections: 0,
-  sheet: false, snap: 0.6, locked: false, opened: false, tempo: undefined, speed: undefined,
+  sheet: false, snap: 0.6, locked: false, opened: false, showClose: undefined, tempo: undefined, speed: undefined,
 })
 const action = () => new Promise((resolve, reject) => { window.pendingAction = { resolve, reject } })
 const select = () => new Promise(resolve => { window.finishSelection = resolve })
@@ -40,7 +40,7 @@ const items = [{ value: 'notes', label: 'Notes' }, { value: 'music', label: 'Mus
   </main>
   <button id="open-sheet" style="position:fixed; top:8px; right:8px" @click="state.sheet = true">Open sheet</button>
   <GlassSheet v-model="state.sheet" v-model:snap="state.snap" :snap-points="[0.9, 0.3, 0.6, 0.3]"
-    :tempo="state.tempo" :speed="state.speed"
+    :tempo="state.tempo" :speed="state.speed" :show-close="state.showClose"
     :draggable="!state.locked" :dismissible="!state.locked" title="Queue" @open-change-complete="state.opened = $event">
     <div v-for="i in 40" :key="i" style="height:48px">{{ i }}</div>
     <template #footer><GlassButton id="sheet-done" :tint="0" @click="state.sheet = false">Done</GlassButton></template>
