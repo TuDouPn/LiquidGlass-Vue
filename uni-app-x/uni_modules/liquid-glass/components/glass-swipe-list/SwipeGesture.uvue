@@ -1,0 +1,23 @@
+<template>
+  <native-view @init="init" @rowtoggle="toggle" />
+</template>
+<script setup lang="uts">
+import { GlassSwipeGesture } from '@/uni_modules/liquid-glass'
+const props=defineProps<{row:number,open:boolean,title:string}>()
+const emit=defineEmits<{(e:'toggle',open:boolean):void}>()
+let touch:GlassSwipeGesture|null=null
+function sync() {
+  const id=String(props.row)
+  const open=props.open
+  const description=(open ? '收起操作 ' : '展开操作 ')+props.title
+  touch?.set('swipe-track-'+id,'swipe-card-'+id,open,description)
+}
+function toggle(e:UniNativeViewEvent) { emit('toggle',e.detail['open'] as boolean) }
+function init(e:UniNativeViewInitEvent) {
+  touch?.destroy()
+  touch=new GlassSwipeGesture(e.detail.element)
+  nextTick(sync)
+}
+watchEffect(sync)
+onUnmounted(()=>{ touch?.destroy(); touch=null })
+</script>

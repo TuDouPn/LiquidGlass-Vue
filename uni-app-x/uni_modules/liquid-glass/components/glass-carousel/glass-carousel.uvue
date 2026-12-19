@@ -1,0 +1,61 @@
+<template>
+  <view class="frame" :style="{height: height + 'px'}">
+    <view :id="sceneId" class="scene">
+      <swiper class="slides" :current="modelValue-1" :duration="430" @change="changed" @animationfinish="settled">
+        <swiper-item v-for="item in items" :key="item.id">
+          <image class="art" :src="folder + '/' + item.id + '.png'" mode="aspectFill" @load="settled" />
+          <view class="caption"><text class="eyebrow">{{ item.en }}</text><text class="title">{{ item.label }}</text></view>
+        </swiper-item>
+      </swiper>
+    </view>
+    <view class="arrows" :style="{top: (height/2 - 18) + 'px'}">
+      <glass-card v-for="step in [-1,1]" :key="step" :source="sceneId" class="arrow" :inset="8" :radius="18"
+        :revision="revision" :live="true" :tint="0.3" hover-class="pressed" :style="{opacity: valid(step) ? 1 : 0.36}" @tap="move(step)">
+        <image class="icon" :src="folder + (step == 1 ? '/next.png' : '/previous.png')" />
+      </glass-card>
+    </view>
+    <glass-card class="pager" :source="sceneId" :radius="22" :inset="0" :tint="0.48" :revision="revision" :live="true">
+      <view class="dots">
+        <view class="step" v-for="(item,i) in items" :key="item.id" @tap="select(i+1)">
+          <view class="dot" :class="{ active: modelValue == i+1 }" />
+        </view>
+      </view>
+    </glass-card>
+  </view>
+</template>
+<script setup lang="uts">
+import { updateReflections } from '@/uni_modules/liquid-glass'
+import GlassCard from '../glass-card/glass-card.uvue'
+const props = defineProps<{ viewport: number, modelValue: number, items: any[], folder: string, sceneId: string }>()
+const emit = defineEmits<{ (e: 'update:modelValue', value: number): void }>()
+const revision = ref(0)
+const height = computed(() => Math.min(315, Math.max(215, props.viewport * 0.58)))
+// The lenses track the moving source via live. Refresh their surroundings
+// from the settled scene, including when a cached slide image loads late.
+function settled() { revision.value++; updateReflections() }
+function valid(step: number) { return props.modelValue + step >= 1 && props.modelValue + step <= props.items.length }
+function move(step: number) { if (valid(step)) select(props.modelValue + step) }
+function select(value: number) { if (value != props.modelValue) emit('update:modelValue', value) }
+function changed(e: UniSwiperChangeEvent) {
+  select(e.detail.current+1)
+  revision.value++
+}
+</script>
+<style>
+.frame { align-items: center; border-radius: 28px; overflow: hidden; background-color: #88d8df; }
+.scene { width: 100%; height: 100%; background-color: #fff1c3; }
+.slides { flex: 1; }
+.art { width: 100%; height: 100%; }
+.caption { position: absolute; left: 7%; top: 10%; }
+.eyebrow { font-size: 10px; letter-spacing: 3px; font-weight: bold; color: #123237; }
+.title { font-size: 34px; letter-spacing: 3px; font-weight: bold; color: #123237; margin-top: 5px; }
+.arrows { position: absolute; left: 5px; right: 5px; flex-direction: row; justify-content: space-between; }
+.arrow { width: 36px; height: 36px; }
+.pressed { transform:scale(1.08); }
+.icon { width: 20px; height: 20px; }
+.pager { position: absolute; bottom: 14px; width: 104px; height: 42px; }
+.dots { flex: 1; flex-direction: row; align-items: center; justify-content: center; }
+.step { width: 30px; height: 42px; align-items: center; justify-content: center; }
+.dot { width: 7px; height: 7px; border-radius: 4px; background-color: rgba(18,50,55,0.4); transition-property: width; transition-duration: 220ms; }
+.active { width: 16px; background-color: #123237; }
+</style>

@@ -1,0 +1,17 @@
+<template>
+  <view id="batch-trigger">
+    <glass-button :source="source" :label="label" @click="toggle" />
+  </view>
+</template>
+<script setup lang="uts">
+import GlassButton from '../glass-button/glass-button.uvue'
+import { showPanel, dismissPanel } from '../overlay.uts'
+const props = defineProps<{ source: string, items: any[], label: string }>()
+const emit = defineEmits<{ (e: 'select', key: string): void, (e: 'open', state: boolean): void }>()
+function toggle() {
+  if (dismissPanel('batch-trigger')) return
+  showPanel('batch-trigger','dropdown',props.items,'',(item:any)=>emit('select',item.value),
+    ()=>emit('open',true),()=>emit('open',false))
+}
+onUnmounted(()=>dismissPanel('batch-trigger'))
+</script>

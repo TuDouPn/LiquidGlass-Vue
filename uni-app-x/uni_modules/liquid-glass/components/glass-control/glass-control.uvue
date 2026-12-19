@@ -1,0 +1,58 @@
+<template>
+  <native-view @init="init" @result="result" />
+</template>
+
+<script setup lang="uts">
+import { NativeControl } from '@/uni_modules/liquid-glass'
+
+const props = withDefaults(defineProps<{
+  kind: string
+  label: string
+  source?: string
+  size?: string
+  color?: string
+  tint?: number
+  live?: boolean
+  disabled?: boolean
+  value?: number
+  min?: number
+  max?: number
+  step?: number
+}>(), { source: '', size: 'md', color: '#3291FF', tint: 0.6, live: false, disabled: false, value: 0, min: 0, max: 1, step: 1 })
+const emit = defineEmits<{
+  (e: 'commit', value: number): void
+  (e: 'preview', value: number): void
+  (e: 'cancel', value: number): void
+}>()
+let control: NativeControl | null = null
+function sync() {
+  const value = props.value
+  const min = props.min
+  const max = props.max
+  const step = props.step
+  const label = props.label
+  const disabled = props.disabled
+  const size = props.size
+  const color = props.color
+  const tint = props.tint
+  const live = props.live
+  control?.configure(value, min, max, step, label, disabled, size, color, tint, live)
+}
+function init(e: UniNativeViewInitEvent) {
+  control?.destroy()
+  control = new NativeControl(e.detail.element, props.kind, props.source)
+  sync()
+}
+function result(e: UniNativeViewEvent) {
+  const value = e.detail['value'] as number
+  const action = e.detail['action'] as string
+  if (action == 'commit') emit('commit', value)
+  if (action == 'preview') emit('preview', value)
+  if (action == 'cancel') emit('cancel', value)
+}
+watchEffect(sync)
+onUnmounted(() => {
+  control?.destroy()
+  control = null
+})
+</script>

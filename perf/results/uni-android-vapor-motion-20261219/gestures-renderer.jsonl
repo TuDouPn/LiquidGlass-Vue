@@ -1,0 +1,24 @@
+{"app":"B","num":1,"name":"Submenu trigger","cmd":"tap 985 192","records":["Menu=main"],"ok":true}
+{"app":"B","num":1,"name":"Submenu","cmd":"tap 760 529","records":["Menu=order"],"ok":true}
+{"app":"B","num":1,"name":"Back to parent","cmd":"keyevent BACK","records":["Menu=main"],"ok":true}
+{"app":"B","num":1,"name":"Dismiss menu","cmd":"keyevent BACK","records":["Menu="],"ok":true}
+{"app":"B","num":1,"name":"Swipe open","cmd":"swipe 622 1747 243 1747 220","records":["SwipeList=0"],"ok":true}
+{"app":"B","num":1,"name":"Swipe close","cmd":"swipe 320 1747 690 1747 220","records":["SwipeList=null"],"ok":true}
+{"app":"B","num":1,"name":"Open trip popover","cmd":"tap 168 2242","records":["Popover=true"],"ok":true}
+{"app":"B","num":1,"name":"Select cycling","cmd":"tap 190 1996","records":["Method=bike","Popover=false"],"ok":true}
+{"app":"B","num":1,"name":"Plan after popover","cmd":"tap 892 2242","records":["Tabs=plan"],"ok":true}
+{"app":"B","num":1,"name":"Drag across tabs","cmd":"swipe 801 367 544 367 280","records":["Tabs=pack"],"ok":true}
+{"app":"B","num":1,"name":"Batch","cmd":"tap 899 1388","records":["DropdownMenu=true"],"ok":true}
+{"app":"B","num":1,"name":"Uncheck all","cmd":"tap 801 1630","records":["DropdownMenu=false","Checkbox=0"],"ok":true}
+{"app":"B","num":1,"name":"Disabled slide","cmd":"swipe 140 2230 967 2230 260","records":[],"ok":true}
+{"app":"B","num":1,"name":"Enable","cmd":"tap 100 1810","records":["Checkbox=1"],"ok":true}
+{"app":"B","num":1,"name":"Short drag","cmd":"swipe 141 2230 398 2230 360","records":[],"ok":true}
+{"app":"B","num":1,"name":"Slow half drag","cmd":"swipe 141 2230 683 2230 810","records":[],"ok":true}
+{"app":"B","num":1,"name":"Flick","cmd":"swipe 141 2230 683 2230 180","records":["SlideToConfirm=true","Toaster=true count=1"],"ok":true}
+{"app":"B","num":1,"name":"Plan tab","cmd":"tap 795 367","records":["Tabs=plan"],"ok":true}
+{"app":"B","num":1,"name":"Bottom","cmd":"swipe 920 1990 920 530 350","records":["Toaster=false count=0"],"ok":true}
+{"app":"B","num":1,"name":"First disclosure","cmd":"tap 463 2007","records":["Accordion=1"],"ok":true}
+{"app":"B","num":1,"name":"Close disclosure","cmd":"tap 463 2007","records":["Accordion=0"],"ok":true}
+{"app":"B","num":1,"name":"Save","cmd":"tap 479 1854","records":["ActionButton=pending","ActionButton=success","Tabs=route"],"ok":true}
+{"app":"B","num":1,"name":"Interrupt","cmd":"tap 944 1063","records":["Sweep=interrupted frames=100","ActionButton=idle"],"ok":true}
+{"app":"B","num":1,"name":"Memory","before":{"pssMiB":491.46,"graphicsMiB":220.18},"after":{"pssMiB":478.35,"graphicsMiB":205.45},"temp":33.6}

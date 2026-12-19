@@ -1,0 +1,36 @@
+<template>
+  <view style="overflow:visible">
+    <text v-if="label.length > 0" class="label">{{ label }}</text>
+    <glass-card :source="source" :inset="0" :radius="24" :raised="false" :tint="icon.length > 0 ? 0.74 : 0.8" :blur="icon.length > 0 ? 3.5 : 3" class="field" :class="{ focused: focused }">
+      <view class="line">
+        <image v-if="icon.length > 0" class="icon" :src="icon" />
+        <input class="input" :value="modelValue" :placeholder="placeholder" placeholder-style="color:#304a53" :cursor-spacing="icon.length > 0 ? 154 : 10" :confirm-type="icon.length > 0 ? 'search' : 'done'"
+          @input="input" @confirm="emit('confirm')" @focus="focus" @blur="blur" />
+        <text v-if="modelValue.length > 0" class="clear" @tap="emit('update:modelValue', '')">×</text>
+      </view>
+    </glass-card>
+  </view>
+</template>
+<script setup lang="uts">
+import GlassCard from '../glass-card/glass-card.uvue'
+withDefaults(defineProps<{modelValue: string, source: string, label?: string, placeholder: string, icon?: string}>(), { label: '', icon: '' })
+const emit = defineEmits<{
+  (e: 'update:modelValue', value: string): void
+  (e: 'focus'): void
+  (e: 'blur'): void
+  (e: 'confirm'): void
+}>()
+const focused=ref(false)
+function focus() { focused.value=true; emit('focus') }
+function blur() { focused.value=false; emit('blur') }
+function input(e: UniInputEvent) { emit('update:modelValue', e.detail.value) }
+</script>
+<style>
+.label { font-weight: bold; font-size: 15px; color: #162f34; margin-bottom: 10px; }
+.field { height: 48px; box-shadow: 0 14px 22px rgba(25,62,71,0.16); }
+.focused { border: 1px solid rgba(15,118,110,0.55); }
+.line { flex: 1; flex-direction: row; align-items: center; padding: 0 18px; }
+.icon { width: 16px; height: 16px; margin-right: 12px; opacity: 0.6; }
+.input { flex: 1; height: 44px; font-size: 15px; color: #162f34; }
+.clear { padding: 6px; font-size: 20px; color: #506b6b; }
+</style>

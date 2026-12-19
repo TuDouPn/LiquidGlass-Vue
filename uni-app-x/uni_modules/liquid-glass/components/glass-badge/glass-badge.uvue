@@ -1,0 +1,25 @@
+<template>
+  <native-view class="badge" @init="init" />
+</template>
+<script setup lang="uts">
+import { GlassText } from '@/uni_modules/liquid-glass'
+const props = withDefaults(defineProps<{text: string, motion?: string, speed?: number}>(), {motion:'once',speed:0.4})
+let view: GlassText | null = null
+function sync() {
+  const label = props.text
+  const value = 0
+  const mode = props.motion
+  const size = props.speed
+  view?.set(label,value,mode,size)
+}
+function init(e: UniNativeViewInitEvent) {
+  view?.destroy()
+  view = new GlassText(e.detail.element,true)
+  sync()
+}
+watchEffect(sync)
+onUnmounted(() => { view?.destroy(); view = null })
+</script>
+<style>
+.badge { width: 96px; border-radius: 11px; height: 22px; }
+</style>

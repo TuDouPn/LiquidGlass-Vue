@@ -1,10 +1,10 @@
 # LiquidGlass · uni-app x 蒸汽模式 Android 验证计划
 
-2026-12-17 · 待实施 · 目标平台为 Android 真机
+2026-12-19 · Android 调试基座已对照，正式 APK 对照待测
 
 **先验证一张卡片能否实时折射滚动背景，再决定是否迁移四个组件。** 最终在同一部手机上用两个正式 APK 对照，判断能否保留现有液态效果，同时减少切页停顿和拖动延迟。
 
-目前分支只有 [App-Vue 工程](README.md) 和这份计划。下文的 `uni-app-x/`、原生插件和对照页都待开发。现有工程继续作为基线，保留独立的 WebGL2 渲染器。第一轮只做 Android 蒸汽模式，暂不迁移完整漫游应用、其他平台和发布流程。
+目前以 [uni-app x 蒸汽模式工程](../uni-app-x/README.md) 验证组件，[App-Vue 工程](README.md) 保留为基线。滚动背景取样和原版潮汐页的四个组件已在 Android 调试基座运行，详见[真机记录](../uni-app-x/ANDROID.md)。下文保留原定实验步骤。漫游已按原来的 23 类组件在同一台手机的两个标准基座上验证，详见[四轮对照与边界](../perf/results/uni-android-20261219/README.md)。更新后的保存波纹、浮层取样、反射和手势详见[特效与性能复测](../perf/results/uni-android-vapor-motion-20261219/README.md)。正式 APK 和其他平台仍待验证。
 
 ## 1. 要解决的卡顿
 
@@ -124,9 +124,9 @@ npm --prefix uni-app ci
 npm --prefix uni-app run build:app
 ```
 
-### 原型完成后连接 HBuilderX
+### 连接 HBuilderX
 
-1. 用支持上述能力的 HBuilderX 打开未来的 `uni-app-x/` 工程。确认在 `manifest.json` 可视化首页勾选蒸汽模式。若测试背景模糊，使用 5.25 或更高版本。
+1. 用支持上述能力的 HBuilderX 打开 `uni-app-x/` 工程。确认在 `manifest.json` 可视化首页勾选蒸汽模式。当前原型使用 5.39，运行时选择字节码目标。
 2. 选择运行到 Android 真机，先检查测试页显示的渲染方式。若插件新增原生依赖、资源或 Gradle 配置，按 [UTS 插件说明](https://doc.dcloud.net.cn/uni-app-x/plugin/uts-plugin.html)制作并选择自定义基座。
 3. 跑完 P0 至当前阶段的功能检查，包括连续切换、锁屏恢复、前后台切换和页面退出重进。记录异常发生的步骤、截图或短视频。
 4. 功能通过后，分别安装 A（App-Vue）和 B（蒸汽模式）的 **Release APK**。使用不同测试包名方便交替运行，固定版本和测试数据。调试基座只做功能排查。
@@ -140,7 +140,7 @@ npm --prefix uni-app run build:app
 
 ## 6. 如何决定是否继续
 
-以下是首轮建议标准，尚无蒸汽模式实测结果。主比较采用相同画质的实时折射版本，分别计算每轮数据，再取四轮中位数。
+以下是首轮建议标准，尚无正式 APK 性能对照结果。主比较采用相同画质的实时折射版本，分别计算每轮数据，再取四轮中位数。
 
 | 检查项 | 建议标准 |
 | --- | --- |

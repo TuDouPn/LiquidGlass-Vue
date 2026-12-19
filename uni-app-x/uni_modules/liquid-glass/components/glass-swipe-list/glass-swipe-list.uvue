@@ -1,0 +1,56 @@
+<template>
+  <view>
+    <view v-for="(item,i) in items" :key="item.id" class="row" :class="{ gap: i > 0 }">
+      <view :id="'swipe-track-'+item.id" class="track">
+        <view :id="'swipe-card-'+item.id" class="face">
+          <glass-card :source="source" :radius="22" :inset="0" :tint="0.44" :raised="false" class="card">
+            <view class="line">
+              <view class="pin" :class="{ visited: visited.includes(item.title) }">
+                <image class="icon" :src="folder + (visited.includes(item.title) ? '/check.png' : '/pin.png')" />
+              </view>
+              <view class="text">
+                <text class="title">{{ item.title }}</text>
+                <text v-if="item.description" class="time">{{ item.description }}</text>
+              </view>
+              <text class="trigger">{{ openItem == item.id ? '〉' : '⋯' }}</text>
+            </view>
+          </glass-card>
+          <swipe-gesture class="touch" :row="item.id" :title="item.title" :open="openItem == item.id" @toggle="setOpen(item.id,$event)" />
+        </view>
+        <glass-button class="action" :source="source" material="tinted" color="#64dbc4" :pull="false" :label="actionLabel" @click="act(item)" />
+      </view>
+    </view>
+  </view>
+</template>
+<script setup lang="uts">
+import GlassCard from '../glass-card/glass-card.uvue'
+import GlassButton from '../glass-button/glass-button.uvue'
+import SwipeGesture from './SwipeGesture.uvue'
+const props = defineProps<{openItem: number|null, items: any[], visited: string[], actionLabel: string, source: string, folder: string}>()
+const emit = defineEmits<{ (e: 'update:openItem', id: number|null): void, (e: 'action', action: string, item: any): void }>()
+function setOpen(id:number, open:boolean) {
+  if (open || props.openItem==id) emit('update:openItem',open ? id : null)
+}
+function act(item:any) {
+  if (props.openItem!=item.id) return
+  emit('update:openItem',null)
+  emit('action','visit',item)
+}
+</script>
+<style>
+.row { height: 88px; overflow: hidden; margin: -10px 0; }
+.gap { margin-top: 0; }
+.track { position: absolute; left: 14px; top: 10px; bottom: 10px; right: -94px; flex-direction: row; align-items: center; overflow: visible; }
+.face { flex: 1; height: 68px; overflow: visible; }
+.touch { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.action { width: 84px; height: 48px; margin: 0 8px 0 16px; border-radius: 20px; }
+.card { flex: 1; }
+.line { flex: 1; flex-direction: row; align-items: center; padding: 0 15px; }
+.pin { width: 35px; height: 35px; background-color: #d9f1e8; border-radius: 14px; align-items: center; justify-content: center; }
+.visited { background-color: #187c6c; }
+.icon { width: 18px; height: 18px; }
+.text { margin-left: 10px; flex: 1; }
+.title { color: #162f34; font-size: 14px; font-weight: bold; }
+.time { color: #506b6b; font-size: 13px; margin-top: 3px; }
+.trigger { width: 44px; line-height: 44px; text-align: center; font-size: 18px; color: #162f34; }
+</style>

@@ -1,0 +1,71 @@
+// One floating surface at a time above Roam's scroll view. Position against
+// the actual native anchor after the keyboard or page has moved.
+import { freezeGlass } from '@/uni_modules/liquid-glass'
+
+export const panel = ref('')
+export const entries = ref<any[]>([])
+export const selection = ref('')
+export const empty = ref('')
+export const panelStyle = ref({left:'0px',top:'0px',width:'0px'})
+export const listHeight = ref(0)
+let event: ((item:any) => void) | null = null
+let closeEvent: (() => void) | null = null
+let version = 0
+let owner = ''
+
+export function dismissPanel(anchor:string = ''):boolean {
+  if (owner.length==0 || (anchor.length>0 && owner!=anchor)) return false
+  version++
+  owner=''
+  panel.value=''
+  entries.value=[]
+  const closed = closeEvent
+  closeEvent=null
+  event=null
+  if (closed!=null) closed()
+  return true
+}
+export function chooseEntry(item:any) {
+  if (item.disabled==true) return
+  const select = event
+  dismissPanel()
+  if (select!=null) select(item)
+}
+export function alignPanel() {
+  const rect = uni.getElementById(owner)?.getBoundingClientRect()
+  if (rect==null) return
+  const window = uni.getWindowInfo()
+  const search = panel.value=='search'
+  const pick = panel.value=='select'
+  const pop = panel.value=='popover'
+  const width = Math.min(window.windowWidth-32,search || pick ? rect.width : pop ? 153 : 188)
+  const left = Math.max(16,Math.min(window.windowWidth-16-width,search || pick || pop ? rect.left : rect.right-width))
+  const height = search ? Math.max(1,Math.min(5,entries.value.length))*48+20 : pop ? 178 : entries.value.length*44+20
+  const above = rect.top-height-8
+  const below = rect.bottom+8
+  const top = above>window.statusBarHeight && (below+height>window.windowHeight-16 || pop || search) ? above : below
+  panelStyle.value={left:left+'px',top:Math.max(window.statusBarHeight+6,Math.min(window.windowHeight-height-8,top))+'px',width:width+'px'}
+  listHeight.value=height-20
+}
+export function showPanel(id:string,kind:string,options:any[],selected:string,choose:(item:any)=>void,
+                          ready:()=>void,closed:()=>void,none:string='') {
+  dismissPanel()
+  const token=++version
+  owner=id
+  event=choose
+  closeEvent=closed
+  entries.value=options
+  selection.value=selected
+  empty.value=none
+  freezeGlass(() => {
+    if (version!=token) return
+    panel.value=kind
+    alignPanel()
+    ready()
+  })
+}
+export function updatePanel(id:string,options:any[]) {
+  if (owner!=id) return
+  entries.value=options
+  alignPanel()
+}

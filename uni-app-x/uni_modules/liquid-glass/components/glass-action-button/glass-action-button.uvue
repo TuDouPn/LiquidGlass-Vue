@@ -1,0 +1,39 @@
+<template>
+  <view :id="anchor" class="action">
+    <glass-control class="surface" kind="action" :source="source" :size="state" color="#ffffff"
+      :label="state == 'pending' ? pendingLabel : state == 'success' ? successLabel : failed ? retryLabel : label"
+      @commit="start" />
+  </view>
+</template>
+<script setup lang="uts">
+import { sweepGlass } from '@/uni_modules/liquid-glass'
+import GlassControl from '../glass-control/glass-control.uvue'
+const props = withDefaults(defineProps<{source: string, label: string, action: () => Promise<void>, pendingLabel: string,
+  successLabel: string, resetAfter: number, anchor?: string, sweep?: boolean, retryLabel?: string }>(),
+  { anchor:'glass-action', sweep:false, retryLabel:'重试' })
+const emit = defineEmits<{ (e: 'success'): void, (e: 'state', value: string): void, (e: 'error'): void }>()
+const state = ref('idle')
+const failed = ref(false)
+let timer = 0, alive = true
+async function start() {
+  if (state.value != 'idle') return
+  failed.value = false
+  state.value = 'pending'
+  try { await props.action() } catch {
+    if (alive) { failed.value = true; state.value = 'idle'; emit('error') }
+    return
+  }
+  if (!alive) return
+  state.value = 'success'
+  const change = () => { if (alive) emit('success') }
+  if (props.sweep) nextTick(() => { if (alive) sweepGlass(props.anchor,change) })
+  else change()
+  if (props.resetAfter > 0) timer = setTimeout(() => { state.value = 'idle' }, props.resetAfter)
+}
+watch(state,v => emit('state',v))
+onUnmounted(() => { alive = false; clearTimeout(timer) })
+</script>
+<style>
+.action { height: 46px; border-radius: 23px; box-shadow: 0 5px 11px rgba(0,0,0,0.13); }
+.surface { flex: 1; }
+</style>

@@ -1,0 +1,68 @@
+<template>
+  <view class="track" :style="{width:(width+8)+'px'}" @touchstart="down" @touchmove="move" @touchend="up" @touchcancel="cancel">
+    <view id="tab-highlight" class="highlight" :style="{width:cell+'px',transform:'translateX('+(index*cell)+'px)'}" />
+    <view id="tab-labels" class="items">
+      <view class="item" v-for="item in options" :key="item.value" @tap="choose(item.value)">
+        <image v-if="icons" class="icon" :src="icons+'/'+item.value+'.png'" />
+        <text class="label" :class="{ selected: item.value==modelValue }">{{item.label}}</text>
+      </view>
+    </view>
+    <glass-card class="lens" source="tab-labels" :inset="0" :raised="false" :radius="26"
+      :offset="held ? cursor : index*cell" :tracking="held" :style="{width:cell+'px'}" />
+  </view>
+</template>
+<script setup lang="uts">
+import GlassCard from '../glass-card/glass-card.uvue'
+const props=defineProps<{viewport:number,modelValue:string,options:any[],source:string,icons?:string}>()
+const emit=defineEmits<{(e:'update:modelValue',value:string):void}>()
+const width=computed(()=>Math.min(344,props.viewport-42))
+const cell=computed(()=>width.value/props.options.length)
+const index=computed(()=>Math.max(0,props.options.findIndex(item=>item.value==props.modelValue)))
+const cursor=ref(0)
+const held=ref(false)
+let start=0, timer=0, moved=false, ignoreUntil=0, finger=-1, left=0
+function choose(id:string) {
+  if (Date.now()>=ignoreUntil && props.modelValue!=id) emit('update:modelValue',id)
+}
+function down(e:UniTouchEvent) {
+  if (finger!=-1) return
+  const touch=e.touches[0]
+  finger=touch.identifier
+  start=touch.clientX
+  left=uni.getElementById('tab-labels')!.getBoundingClientRect().left
+  moved=false
+  const hit=Math.max(0,Math.min(props.options.length-1,Math.floor((start-left)/cell.value)))
+  cursor.value=hit*cell.value
+  if (hit==index.value) held.value=true
+  else timer=setTimeout(()=>{held.value=true},100)
+}
+function move(e:UniTouchEvent) {
+  const touch=e.touches[0]
+  if (finger!=touch.identifier || (!moved && Math.abs(touch.clientX-start)<4)) return
+  clearTimeout(timer)
+  moved=true
+  cursor.value=Math.max(0,Math.min(width.value-cell.value,touch.clientX-left-cell.value/2))
+  held.value=true
+}
+function cancel() { clearTimeout(timer); held.value=false; finger=-1; moved=false }
+function up(e:UniTouchEvent) {
+  if (e.changedTouches[0].identifier!=finger) return
+  if (moved) {
+    const id=props.options[Math.round(cursor.value/cell.value)].value
+    if (id!=props.modelValue) emit('update:modelValue',id)
+    ignoreUntil=Date.now()+100
+  }
+  cancel()
+}
+onUnmounted(cancel)
+</script>
+<style>
+.track { height:63px; background-color:rgba(0,0,0,0.055); border-radius:32px; padding:4px; overflow:visible; }
+.items { flex:1; flex-direction:row; }
+.highlight { position:absolute; left:4px; top:5px; height:53px; border-radius:27px; background-color:#ffffff; box-shadow:0 2px 5px rgba(0,0,0,0.07); }
+.lens { position:absolute; left:4px; top:5px; height:53px; overflow:visible; pointer-events:none; }
+.item { flex:1; flex-direction:row; align-items:center; justify-content:center; }
+.icon { width:20px; height:20px; margin-right:10px; }
+.label { font-weight:bold; font-size:17px; color:#727977; }
+.selected { color:#162f34; }
+</style>

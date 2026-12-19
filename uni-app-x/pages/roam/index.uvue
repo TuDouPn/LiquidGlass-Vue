@@ -1,0 +1,229 @@
+<template>
+  <view class="page" @touchstart="interruptGlass()">
+    <scroll-view class="scroll" direction="vertical">
+      <view class="sheet">
+      <view id="paper" class="paper">
+        <image class="background" src="/static/roam/background.png" mode="scaleToFill" />
+      </view>
+      <view class="shell" :style="{paddingTop: top + 'px'}">
+        <view class="line mast">
+          <view class="brand"><image class="compass" src="/static/roam/compass.png" />
+            <text class="name">漫游</text><text class="test">测试中</text>
+          </view>
+          <glass-button class="more" source="paper" label="⋯" @click="openMenu" />
+        </view>
+        <view class="bar"><glass-tabs :viewport="viewport" v-model="tab" :options="tabs" source="paper" icons="/static/roam" /></view>
+        <glass-carousel :viewport="viewport" v-model="trip.page" :items="places" scene-id="cover" folder="/static/roam" />
+        <glass-card class="ticket" source="paper" :inset="0" :radius="26" :tint="0.6" :raised="false">
+          <view class="summary">
+            <view class="stat"><text class="note">出发日期</text><text class="number">{{trip.date}}</text></view>
+            <view class="stat"><text class="note">同行人数</text><text class="number">{{trip.people}} 人</text></view>
+            <view class="stat"><text class="note">总预算</text>
+              <view class="budget"><text class="yen">¥</text><glass-counter :value="trip.budget*trip.people" /></view>
+            </view>
+          </view>
+        </glass-card>
+        <view class="panels">
+          <view class="panel" :class="{ inactive: tab != 'route' }">
+            <view class="line">
+              <text class="heading">{{place.label}} · 一日路线</text>
+              <glass-badge :text="place.region + ' · ' + place.km + ' km'" />
+            </view>
+            <glass-search class="space" source="@panel" icon="/static/roam/search.png" :items="results"
+              placeholder="搜索目的地或景点" empty="没找到这处景点" @select="find" @query="query" />
+            <view class="line guide">
+              <text class="note">左滑景点打卡</text><text class="note">{{visited}} / {{stops.length}} 已到访</text>
+            </view>
+            <glass-swipe-list class="space" v-model:open-item="openStop" :items="stops" source="@panel" folder="/static/roam"
+              :visited="trip.done" action-label="切换打卡" @action="visit" />
+            <view class="line space popup">
+              <glass-popover v-model="pop" :trigger="mode" source="@panel" />
+              <glass-button class="cta" label="安排出发" source="@panel" material="tinted" @click="tab = 'plan'" />
+            </view>
+          </view>
+          <view class="panel" :class="{ inactive: tab != 'pack' }">
+            <view class="line"><text class="heading">行李清单</text>
+              <glass-dropdown-menu source="@panel" label="批量操作" :items="batches" @select="batch" @open="dropdown" />
+            </view>
+            <view class="line space form">
+              <glass-input class="input" source="@panel" v-model="draft" label="添加物品" placeholder="例如，相机" @confirm="add" />
+              <glass-button class="plus" source="@panel" material="tinted" label="＋" :disabled="draft.trim().length == 0" @click="add" />
+            </view>
+            <view class="line space"><text class="note">{{trip.packed ? '行囊已确认' : '已装物品'}}</text>
+              <text class="note">{{ packed }} / {{trip.bag.length}}</text></view>
+            <view class="space">
+              <view v-for="(item,i) in trip.bag" :key="item.name" class="line packed">
+                <glass-checkbox class="box" v-model="item.checked" :label="item.name" />
+                <text class="remove" @tap="trip.bag.splice(i,1)">−</text>
+              </view>
+              <text v-if="trip.bag.length == 0" class="note">在上方添加第一件物品</text>
+            </view>
+            <glass-slide-to-confirm class="space" :label="packed > 0 ? '滑动确认行囊' : '请先勾选已装物品'" :disabled="packed == 0"
+              :hint="tab == 'pack'" @confirm="finish" success-label="已确认" :reset-after="1800" />
+          </view>
+          <view class="panel" :class="{ inactive: tab != 'plan' }">
+            <view class="line"><text class="heading">出发计划</text>
+              <glass-button-group v-model="trip.people" source="@panel" suffix="人" :min="1" :max="12" /></view>
+            <glass-date-reel v-model="trip.date" class="space" />
+            <glass-select class="space" source="@panel" label="出行方式" :options="methods" v-model="trip.mode" @open="select" />
+            <glass-slider :roll-value="true" class="space" v-model="trip.budget" label="人均预算（元）" :min="100" :max="3000" :step="100" />
+            <glass-switch v-model="trip.insurance" label="已购买旅行保险" />
+            <glass-action-button class="space save" :sweep="true" source="@panel" label="保存计划" :action="savePlan" pending-label="保存中"
+              success-label="已保存" :reset-after="1600" @state="saving" @success="tab = 'route'" />
+            <glass-accordion class="space" v-model="expanded" :items="tips" source="@panel" />
+          </view>
+        </view>
+      </view>
+      </view>
+    </scroll-view>
+    <glass-panels>
+      <glass-button class="option" v-for="m in methods" :key="m.value" :label="m.label" source="paper" @click="pick(m.value)" />
+    </glass-panels>
+    <view v-if="menu.length > 0" class="mask" :style="{paddingTop: (top+68) + 'px'}">
+      <view class="dismiss" @tap="menu = ''" />
+      <glass-menu source="@scene" label="路线显示" :items="commands" @select="command" />
+      <view v-if="menu == 'order'" class="sub" :style="{top:(top+146)+'px'}">
+        <glass-menu source="@scene" label="游览顺序" :selected="trip.order" :items="orders" @select="command" />
+      </view>
+    </view>
+    <glass-dialog v-model="about" source="@scene" title="关于漫游" confirm-label="知道了"
+      description="一个离线旅行计划本，用 LiquidGlass 和 uni-app x 构建。滑动封面切换目的地，左滑景点记录到访。测试中不保存数据。" />
+    <glass-dialog v-model="reset" source="@scene" title="重置本机行程？" description="打卡、行囊和出发计划都会恢复为初始值。"
+      confirm-label="确定重置" cancel-label="取消" @confirm="resetTrip" />
+    <glass-toaster v-model="notice" source="@scene" />
+  </view>
+</template>
+
+<script setup lang="uts">
+import { places, tabs, methods, useRoam } from './model.uts'
+import { roamEvent, freezeGlass, updateReflections, releaseGlass, interruptGlass } from '@/uni_modules/liquid-glass'
+import GlassPanels from '@/uni_modules/liquid-glass/components/glass-panels/glass-panels.uvue'
+import { dismissPanel } from '@/uni_modules/liquid-glass/components/overlay.uts'
+import GlassTabs from '@/uni_modules/liquid-glass/components/glass-tabs/glass-tabs.uvue'
+import GlassMenu from '@/uni_modules/liquid-glass/components/glass-menu/glass-menu.uvue'
+import GlassDialog from '@/uni_modules/liquid-glass/components/glass-dialog/glass-dialog.uvue'
+import GlassCarousel from '@/uni_modules/liquid-glass/components/glass-carousel/glass-carousel.uvue'
+import GlassBadge from '@/uni_modules/liquid-glass/components/glass-badge/glass-badge.uvue'
+import GlassSearch from '@/uni_modules/liquid-glass/components/glass-search/glass-search.uvue'
+import GlassSwipeList from '@/uni_modules/liquid-glass/components/glass-swipe-list/glass-swipe-list.uvue'
+import GlassToaster from '@/uni_modules/liquid-glass/components/glass-toaster/glass-toaster.uvue'
+import GlassPopover from '@/uni_modules/liquid-glass/components/glass-popover/glass-popover.uvue'
+import GlassButton from '@/uni_modules/liquid-glass/components/glass-button/glass-button.uvue'
+import GlassDropdownMenu from '@/uni_modules/liquid-glass/components/glass-dropdown-menu/glass-dropdown-menu.uvue'
+import GlassInput from '@/uni_modules/liquid-glass/components/glass-input/glass-input.uvue'
+import GlassCheckbox from '@/uni_modules/liquid-glass/components/glass-checkbox/glass-checkbox.uvue'
+import GlassSlideToConfirm from '@/uni_modules/liquid-glass/components/glass-slide-to-confirm/glass-slide-to-confirm.uvue'
+import GlassButtonGroup from '@/uni_modules/liquid-glass/components/glass-button-group/glass-button-group.uvue'
+import GlassCard from '@/uni_modules/liquid-glass/components/glass-card/glass-card.uvue'
+import GlassCounter from '@/uni_modules/liquid-glass/components/glass-counter/glass-counter.uvue'
+import GlassDateReel from '@/uni_modules/liquid-glass/components/glass-date-reel/glass-date-reel.uvue'
+import GlassSelect from '@/uni_modules/liquid-glass/components/glass-select/glass-select.uvue'
+import GlassSlider from '@/uni_modules/liquid-glass/components/glass-slider/glass-slider.uvue'
+import GlassSwitch from '@/uni_modules/liquid-glass/components/glass-switch/glass-switch.uvue'
+import GlassAccordion from '@/uni_modules/liquid-glass/components/glass-accordion/glass-accordion.uvue'
+import GlassActionButton from '@/uni_modules/liquid-glass/components/glass-action-button/glass-action-button.uvue'
+
+const top = uni.getWindowInfo().statusBarHeight + 20
+const viewport = ref(uni.getWindowInfo().screenWidth)
+onReady(() => { viewport.value = uni.getWindowInfo().windowWidth })
+const { trip, tab, draft, pop, about, reset, expanded, notice, place, packed, openStop, stops,
+  results, find, visit, add, batch, finish, savePlan, restore, tips } = useRoam()
+const visited = computed(() => stops.value.filter(s => trip.done.includes(s.title)).length)
+const mode = computed(() => methods.find(m => m.value == trip.mode)!.label)
+const menu = ref('')
+const batches = [{value:'all',label:'全部装好'},{value:'none',label:'全部取消'},{value:'remove',label:'移除已装物品',destructive:true}]
+const orders = [{value:'forward',label:'正向'},{value:'reverse',label:'反向'}]
+const commands = computed(() => [
+  {value:'time',label:'显示时间',checked:trip.showTime}, {value:'order',label:'游览顺序',sub:true},
+  {value:'about',label:'关于漫游'}, {value:'reset',label:'重置行程',destructive:true}
+])
+function resetTrip() { restore(); updateReflections() }
+function openMenu() { freezeGlass(() => { menu.value = 'main' }) }
+function pick(value: string) { trip.mode = value; pop.value = false }
+function command(key: string) {
+  menu.value = key == 'order' ? (menu.value=='order' ? 'main' : 'order') : ''
+  if (key == 'time') trip.showTime = !trip.showTime
+  if (key == 'about') about.value = true
+  if (key == 'reset') reset.value = true
+  if (key == 'forward' || key == 'reverse') trip.order = key
+}
+
+// Test-only outcome markers. Avoid recording input text or issuing a bridge call per animation frame.
+function query(s: string) { roamEvent('Search=' + s.length) }
+function dropdown(open: boolean) { roamEvent('DropdownMenu=' + open) }
+function select(open: boolean) { roamEvent('Select=' + open) }
+function saving(s: string) { roamEvent('ActionButton=' + s) }
+watch(tab, v => { dismissPanel(); pop.value = false; openStop.value = null; roamEvent('Tabs=' + v) })
+watch(menu, v => roamEvent('Menu=' + v))
+watch(about, v => roamEvent('Dialog=' + v))
+watch(place, v => roamEvent('Carousel=' + v.id + ' Badge=' + v.region))
+watch(openStop, v => roamEvent('SwipeList=' + v))
+watch(notice, v => roamEvent('Toaster=' + (v.length > 0) + ' count=' + v.length))
+watch(pop, v => roamEvent('Popover=' + v))
+watch(draft, v => roamEvent('Input=' + v.length))
+watch(packed, v => roamEvent('Checkbox=' + v))
+watch(() => trip.packed, v => roamEvent('SlideToConfirm=' + v))
+watch(() => trip.people, v => roamEvent('ButtonGroup=' + v + ' Card=' + trip.people + ' Counter=' + trip.people*trip.budget))
+watch(() => trip.date, v => roamEvent('DateReel=' + v))
+watch(() => trip.budget, v => roamEvent('Slider=' + v))
+watch(() => trip.insurance, v => roamEvent('Switch=' + v))
+watch(() => trip.mode, v => roamEvent('Method=' + v))
+watch(expanded, v => roamEvent('Accordion=' + v.length))
+watch([tab,expanded,packed], () => updateReflections())
+onReady(() => updateReflections())
+onHide(() => { dismissPanel(); releaseGlass() })
+onShow(() => updateReflections())
+onBackPress(() => {
+  if (about.value || reset.value) { about.value = false; reset.value = false; return true }
+  if (menu.value != '') { menu.value = menu.value == 'order' ? 'main' : ''; return true }
+  if (dismissPanel()) return true
+  if (pop.value) { pop.value=false; return true }
+  if (openStop.value != null) { openStop.value = null; return true }
+  return false
+})
+onMounted(() => { uni.setKeepScreenOn({keepScreenOn:true}); roamEvent('Ready=Roam') })
+onUnmounted(() => { releaseGlass(); uni.setKeepScreenOn({keepScreenOn:false}) })
+</script>
+
+<style>
+.page { flex: 1; background-color: #f5f7f4; }
+.sheet { position: relative; }
+.paper { position: absolute; min-height: 1480px; left: 0; top: 0; right: 0; bottom: 0; background-color: #f5f7f4; }
+.background { width: 100%; height: 100%; }
+.scroll { flex: 1; }
+.shell { padding: 0 14px 56px; }
+.line { flex-direction: row; align-items: center; justify-content: space-between; }
+.mast { padding: 0 2px; height: 62px; }
+.brand { flex-direction: row; align-items: center; }
+.compass { width: 27px; height: 27px; }
+.name { margin-left: 10px; font-size: 22px; font-weight: bold; letter-spacing: 2px; color: #095952; }
+.test { margin-left: 10px; font-size: 10px; font-weight: bold; letter-spacing: 3px; color: #095952; }
+.more { width: 56px; height: 60px; }
+.bar { align-items: center; margin: 15px 0 16px; }
+.ticket { margin: -8px 5px 0; height: 78px; }
+.summary { flex: 1; flex-direction: row; align-items: center; justify-content: space-around; }
+.stat { align-items: center; }
+.note { font-size: 13px; color: #506b6b; }
+.number { margin-top: 5px; line-height: 22px; color: #162f34; font-weight: bold; font-size: 14px; }
+.budget { flex-direction: row; margin-top: 5px; }
+.yen { font-size: 14px; font-weight: bold; line-height: 22px; color: #162f34; }
+.panels { margin-top: 20px; }
+.panel { padding: 18px; background-color: rgba(255,255,255,0.66); border-radius: 30px; border: 1px solid #fff; }
+.inactive { position: absolute; left: 0; top: 0; right: 0; visibility: hidden; pointer-events: none; }
+.heading { font-weight: bold; color: #162f34; font-size: 18px; letter-spacing: 1px; }
+.space { margin-top: 16px; }
+.guide { margin-top: 28px; }
+.option { width:100%; margin-bottom: 5px; }
+.popup { overflow: visible; }
+.cta { width: 124px; height: 52px; }
+.form { align-items: flex-end; }
+.save { width: 100%; }
+.plus { width: 56px; height: 56px; }
+.input { flex: 1; margin-right: 10px; }
+.packed { height: 42px; }
+.box { flex: 1; }
+.remove { width: 32px; line-height: 32px; text-align: center; color: #657675; font-size: 16px; border-radius: 16px; background-color: #e6eeed; }
+.sub { position:absolute; right:209px; }
+.mask { position: absolute; left: 0; top: 0; right: 0; bottom: 0; padding-right: 16px; align-items: flex-end; }
+.dismiss { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+</style>

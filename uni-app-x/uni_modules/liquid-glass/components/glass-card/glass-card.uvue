@@ -1,0 +1,65 @@
+<template>
+  <view class="card" :class="{ raised: raised }" :style="{ borderRadius: radius + 'px' }">
+    <native-view class="layer" @init="init" @renderstate="state" />
+    <view class="content" :style="{ padding: inset + 'px' }"><slot /></view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { GlassLayer } from '@/uni_modules/liquid-glass'
+
+const props = withDefaults(defineProps<{
+  source: string
+  inset?: number
+  raised?: boolean
+  tracking?: boolean
+  offset?: number
+  mode?: number
+  radius?: number
+  tint?: number
+  blur?: number
+  live?: boolean
+  revision?: number
+}>(), { inset: 24, raised: true, tracking: false, offset: 0, mode: 2, radius: 28, tint: 0.62, blur: 3, live: false, revision: 0 })
+const emit = defineEmits<{ (e: 'state', value: string): void }>()
+let layer: GlassLayer | null = null
+
+function init(e: UniNativeViewInitEvent) {
+  layer?.destroy()
+  layer = new GlassLayer(e.detail.element, props.source)
+  layer.travel(props.offset, false, props.tracking)
+  layer.configure(props.mode, props.radius, props.tint, props.blur, props.live)
+}
+
+function state(e: UniNativeViewEvent) {
+  emit('state', e.detail['value'] as string)
+}
+
+function refresh() {
+  layer?.refresh()
+}
+
+watch(() => [props.offset,props.tracking], () => layer?.travel(props.offset,true,props.tracking))
+watch(() => props.source, id => layer?.setSource(id))
+watch(() => props.revision, () => nextTick(() => refresh()))
+watchEffect(() => {
+  const mode = props.mode
+  const radius = props.radius
+  const tint = props.tint
+  const blur = props.blur
+  const live = props.live
+  layer?.configure(mode, radius, tint, blur, live)
+})
+onUnmounted(() => {
+  layer?.destroy()
+  layer = null
+})
+defineExpose({ refresh })
+</script>
+
+<style>
+.card { position: relative; overflow: visible; }
+.raised { box-shadow: 0 20px 42px rgba(0, 0, 0, 0.13); }
+.content { flex: 1; overflow: visible; }
+.layer { position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; }
+</style>

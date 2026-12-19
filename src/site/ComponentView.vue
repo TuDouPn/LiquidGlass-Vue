@@ -206,7 +206,7 @@ onBeforeUnmount(() => {
         <ol class="component-updates">
           <li v-for="update in updates" :key="update.date + update.title[0]">
             <time :datetime="update.date">{{ new Date(update.date).toLocaleDateString(locale, { dateStyle: 'medium', timeZone: 'UTC' }) }}</time>
-            <h3>{{ update.version === 'unreleased' ? t('待发布', 'Upcoming') : 'v' + update.version }} {{ t(...update.title) }}</h3>
+            <h3>{{ update.version === 'uni-app-x' ? t('uni-app x 实验版', 'uni-app x prototype') : update.version === 'unreleased' ? t('待发布', 'Upcoming') : 'v' + update.version }} {{ t(...update.title) }}</h3>
             <p>{{ t(...update.description) }}</p>
           </li>
         </ol>

@@ -1,0 +1,108 @@
+diff --git a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassTexture.kt b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassTexture.kt
+--- a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassTexture.kt
++++ b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassTexture.kt
+@@ -18,12 +18,7 @@ class GlassTexture(ctx: Context, private val kind: String, private val report: (
+     private val control = kind == "slider" || kind == "switch" || kind == "checkbox"
+     private var ready = false
+     var live = false
+-    private var checkCrop = false
+     private val beforeDraw = ViewTreeObserver.OnPreDrawListener {
+-        if (checkCrop) {
+-            checkCrop = false
+-            onScrollChanged()
+-        }
+         if (live && source?.isDirty == true) refresh()
+         true
+     }
+@@ -52,9 +47,7 @@ class GlassTexture(ctx: Context, private val kind: String, private val report: (
+         total = 0
+         nanos = 0
+     }
+-    private val layoutChanged = OnLayoutChangeListener { _, l, t, r, b, ol, ot, oldRight, ob ->
+-        if (r-l != oldRight-ol || b-t != ob-ot) refresh() else onScrollChanged()
+-    }
++    private val layoutChanged = OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> refresh() }
+ 
+     init {
+         texture.isOpaque = false
+@@ -102,16 +95,8 @@ class GlassTexture(ctx: Context, private val kind: String, private val report: (
+     }
+ 
+     internal fun updateLens(p: GlassParams) {
+-        // Equality includes the press, track color and fill. A retained surface
+-        // does not need the same end state submitted again after a tab change.
+-        if (p == params && ready && !live && !pending && texture.alpha == 1f) return
+         params = p
+-        // GlassControl computes the spring in an animation callback already.
+-        // Submit it in this vsync, coalescing newer values while the GPU is busy.
+-        if (control && ready && !queued && !busy && !disposed) {
+-            pending = true
+-            capture()
+-        } else refresh()
++        refresh()
+     }
+ 
+     fun configure(mode: Int, radius: Float, tint: Float, blur: Float) {
+@@ -156,12 +141,7 @@ class GlassTexture(ctx: Context, private val kind: String, private val report: (
+ 
+     override fun onVisibilityChanged(changedView: View, visibility: Int) {
+         super.onVisibilityChanged(changedView, visibility)
+-        if (visibility == VISIBLE && isAttachedToWindow) {
+-            // v-show retains the TextureView. Its final coordinates become known
+-            // only after layout, so defer the crop comparison until pre-draw.
+-            checkCrop = !control
+-            if (pending || live || !ready) refresh()
+-        }
++        if (visibility == VISIBLE && isAttachedToWindow) refresh()
+     }
+ 
+     override fun onScrollChanged() {
+@@ -272,9 +252,7 @@ class GlassTexture(ctx: Context, private val kind: String, private val report: (
+                         background = null
+                         state(if (mode == 2) "GLES 3.0" else "blur")
+                     }
+-                    if (pending) {
+-                        if (control) capture() else refresh()
+-                    }
++                    if (pending) refresh()
+                 }
+             } },
+             failed = { reason -> post { if (id == generation) fallback(reason) } })
+diff --git a/uni-app-x/pages/roam/index.uvue b/uni-app-x/pages/roam/index.uvue
+--- a/uni-app-x/pages/roam/index.uvue
++++ b/uni-app-x/pages/roam/index.uvue
+@@ -24,7 +24,7 @@
+           </view>
+         </glass-card>
+         <view class="panels">
+-          <view class="panel" :class="{ inactive: tab != 'route' }">
++          <view v-show="tab == 'route'" class="panel">
+             <view class="line">
+               <text class="heading">{{place.label}} · 一日路线</text>
+               <glass-badge surface-id="badge" :text="place.region + ' · ' + place.km + ' km'" />
+@@ -43,7 +43,7 @@
+               <glass-button label="安排出发" source="paper" material="tinted" @click="tab = 'plan'" />
+             </view>
+           </view>
+-          <view class="panel" :class="{ inactive: tab != 'pack' }">
++          <view v-show="tab == 'pack'" class="panel">
+             <view class="line"><text class="heading">行李清单</text>
+               <glass-dropdown-menu source="paper" label="批量操作" :items="batches" @select="batch" @open="dropdown" />
+             </view>
+@@ -63,7 +63,7 @@
+             <glass-slide-to-confirm class="space" :label="packed > 0 ? '滑动确认行囊' : '请先勾选已装物品'" :disabled="packed == 0"
+               track-id="confirm" :width="panelWidth" :hint="tab == 'pack'" @confirm="finish" success-label="已确认" :reset-after="1800" />
+           </view>
+-          <view class="panel" :class="{ inactive: tab != 'plan' }">
++          <view v-show="tab == 'plan'" class="panel">
+             <view class="line"><text class="heading">出发计划</text>
+               <glass-button-group v-model="trip.people" source="paper" suffix="人" :min="1" :max="12" /></view>
+             <glass-date-reel v-model="trip.date" class="space" />
+@@ -191,7 +191,6 @@ onUnmounted(() => uni.setKeepScreenOn({keepScreenOn:false}))
+ .yen { font-size: 14px; font-weight: bold; line-height: 22px; color: #162f34; }
+ .panels { margin-top: 20px; }
+ .panel { padding: 18px; background-color: rgba(255,255,255,0.66); border-radius: 30px; border: 1px solid #fff; }
+-.inactive { position: absolute; left: 0; top: 0; right: 0; visibility: hidden; pointer-events: none; }
+ .heading { font-weight: bold; color: #162f34; font-size: 18px; letter-spacing: 1px; }
+ .space { margin-top: 16px; }
+ .guide { margin-top: 28px; }

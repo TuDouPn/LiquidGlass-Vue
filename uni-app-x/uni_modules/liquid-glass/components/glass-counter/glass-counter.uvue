@@ -1,0 +1,29 @@
+<template>
+  <native-view class="counter" :style="{width: ((formatted.length - (formatted.indexOf(',') >= 0 ? 0.45 : 0)) * fontSize * 0.59 + 1) + 'px'}" @init="init" />
+</template>
+<script setup lang="uts">
+import { GlassText } from '@/uni_modules/liquid-glass'
+const props = withDefaults(defineProps<{value:number, fontSize?:number, group?:boolean}>(), {fontSize:14,group:true})
+const formatted = computed(() => {
+  const raw = String(props.value)
+  return props.group ? raw.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : raw
+})
+let view: GlassText | null = null
+function sync() {
+  const label = formatted.value
+  const value = props.value
+  const mode = 'follow'
+  const size = props.fontSize
+  view?.set(label,value,mode,size)
+}
+function init(e: UniNativeViewInitEvent) {
+  view?.destroy()
+  view = new GlassText(e.detail.element,false)
+  sync()
+}
+watchEffect(sync)
+onUnmounted(() => { view?.destroy(); view = null })
+</script>
+<style>
+.counter { height: 22px; }
+</style>

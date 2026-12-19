@@ -1,0 +1,26 @@
+<template>
+  <glass-card class="group" :source="source" :radius="26" :inset="0" :raised="false">
+    <view class="line">
+      <text class="button" hover-class="pressed" :hover-stay-time="90" :class="{ muted: modelValue <= min }" @tap="change(-1)">−</text>
+      <text class="value">{{ modelValue }} {{ suffix }}</text>
+      <text class="button" hover-class="pressed" :hover-stay-time="90" :class="{ muted: modelValue >= max }" @tap="change(1)">＋</text>
+    </view>
+  </glass-card>
+</template>
+<script setup lang="uts">
+import GlassCard from '../glass-card/glass-card.uvue'
+const props = defineProps<{modelValue: number, source: string, min: number, max: number, suffix: string}>()
+const emit = defineEmits<{(e: 'update:modelValue', value: number): void}>()
+function change(by: number) {
+  const next = props.modelValue+by
+  if (next >= props.min && next <= props.max) emit('update:modelValue',next)
+}
+</script>
+<style>
+.group { box-shadow: 0 6px 12px rgba(25,62,71,0.08); }
+.line { flex-direction: row; align-items: center; }
+.button { width: 55px; line-height: 50px; font-size: 21px; text-align: center; color: #162f34; }
+.value { width: 46px; font-size: 14px; font-weight: bold; color: #162f34; text-align: center; }
+.pressed { border-radius:25px; background-color:rgba(0,0,0,0.07); transform:scale(0.94); }
+.muted { opacity: 0.36; }
+</style>

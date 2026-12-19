@@ -1,0 +1,31 @@
+<template>
+  <view class="field">
+    <glass-control class="switch" kind="switch" :label="label" :value="modelValue ? 1 : 0" :disabled="disabled"
+      :size="size" :color="color" :style="{ width: (height * 137 / 60 + 28) + 'px', height: (height * 1.7) + 'px' }" @commit="commit" />
+    <text v-if="label.length > 0" class="label" @tap="toggle">{{ label }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+import GlassControl from '../glass-control/glass-control.uvue'
+const props = withDefaults(defineProps<{ modelValue: boolean, label?: string, disabled?: boolean, size?: string, color?: string }>(),
+  { label: '', disabled: false, size: 'md', color: '#3291FF' })
+const height = computed(() => props.size == 'sm' ? 22 : props.size == 'lg' ? 36 : 28)
+function toggle() {
+  if (!props.disabled) commit(props.modelValue ? 0 : 1)
+}
+const emit = defineEmits<{
+  (e: 'update:modelValue', value: boolean): void
+  (e: 'change', value: boolean): void
+}>()
+function commit(value: number) {
+  emit('update:modelValue', value == 1)
+  emit('change', value == 1)
+}
+</script>
+
+<style>
+.field { flex-direction: row; align-items: center; overflow: visible; }
+.switch { margin-right: -2px; }
+.label { color: #171717; font-size: 13px; }
+</style>

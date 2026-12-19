@@ -1,0 +1,16 @@
+<template>
+  <glass-control class="button" kind="button" :source="source" :label="label" :disabled="disabled" :size="pull ? 'md' : 'fixed'" :color="material == 'tinted' ? color : '#ffffff'" :tint="material == 'tinted' ? 0.95 : tint" :live="live" @commit="activate" />
+</template>
+
+<script setup lang="uts">
+import GlassControl from '../glass-control/glass-control.uvue'
+const props = withDefaults(defineProps<{ source: string, label: string, color?:string, pull?:boolean, material?: string, disabled?: boolean, tint?: number, live?: boolean }>(), { color:'#095e54', pull:true, material: 'clear', disabled: false, tint: 0.6, live: false })
+const emit = defineEmits<{ (e: 'click'): void }>()
+function activate() {
+  if (!props.disabled) emit('click')
+}
+</script>
+
+<style>
+.button { height: 46px; width: 108px; border-radius: 23px; box-shadow: 0 5px 11px rgba(0,0,0,0.13); }
+</style>

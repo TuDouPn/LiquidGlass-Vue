@@ -1,0 +1,97 @@
+<template>
+  <view class="page" :style="{ paddingTop: inset + 'px' }">
+    <view class="top">
+      <view>
+        <text class="eyebrow">LIQUIDGLASS   /   VAPOR</text>
+        <text class="title">折射实验室</text>
+      </view>
+      <view class="status"><view class="led" :class="{ warn: status.startsWith('fallback') }" /><text class="status-label">{{ status }}</text></view>
+    </view>
+    <view class="stage">
+      <view id="scene" class="scene">
+        <scroll-view class="scroll" direction="vertical" :show-scrollbar="false">
+          <view v-for="(swatch, i) in colors" :key="i" class="sheet" :style="{ backgroundColor: swatch.base }">
+            <view class="sun" :style="{ backgroundColor: swatch.sun, left: i % 2 == 0 ? '39%' : '5%' }" />
+            <view class="ring" :style="{ left: i % 2 == 0 ? '26%' : '-8%' }" />
+            <view v-for="n in 12" :key="n" class="line" :style="{ left: (n * 8) + '%' }" />
+            <view v-for="n in 10" :key="n" class="rule" :style="{ top: (n * 30) + 'px' }" />
+            <view class="caption">
+              <text class="folio">0{{ i + 1 }}   /   {{ swatch.label }}</text>
+              <text class="word">{{ swatch.word }}</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+      <glass-card class="lens" source="scene" :mode="mode" :radius="36" :tint="0.12" :blur="0" @state="onState">
+        <view class="foreground">
+          <text class="lens-label">GLASS CARD     /     01</text>
+        </view>
+      </glass-card>
+    </view>
+    <view class="tools">
+      <view class="row">
+        <text class="section">玻璃材质</text>
+        <text class="info">上下滑动查看网格变化</text>
+      </view>
+      <view class="segment">
+        <view class="choice" v-for="(name, index) in modes" :key="index" :class="{ active: mode == index }" @tap="mode = index">
+          <text class="option" :class="{ selected: mode == index }">{{ name }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import GlassCard from '@/uni_modules/liquid-glass/components/glass-card/glass-card.uvue'
+
+const inset = 0
+const status = ref('初始化')
+const mode = ref(2)
+const modes = ['关闭', '磨砂模糊', '液态折射']
+const colors = [
+  { label: '潮汐', word: 'Tide', base: '#7daaff', sun: '#b6ffde' },
+  { label: '日落', word: 'Dusk', base: '#ff996d', sun: '#ffe473' },
+  { label: '薄雾', word: 'Mist', base: '#B5A4FC', sun: '#ffbea8' },
+  { label: '极光', word: 'Aurora', base: '#61d7bf', sun: '#d2ff8c' },
+  { label: '晨光', word: 'Dawn', base: '#ffa8bf', sun: '#fee7b7' },
+  { label: '深蓝', word: 'Deep', base: '#91b4fe', sun: '#9df8fa' }
+]
+function onState(value: string) {
+  status.value = value == 'off' ? '已关闭' : value == 'blur' ? 'GLES · 模糊' : value
+}
+</script>
+
+<style>
+.page { flex: 1; background-color: #f7f8fc; padding: 0 20px 26px; }
+.top { flex-direction: row; justify-content: space-between; align-items: center; padding: 14px 3px 22px; }
+.eyebrow { color: #61687d; font-size: 11px; font-weight: bold; letter-spacing: 1px; }
+.title { margin-top: 5px; color: #131627; font-size: 30px; font-weight: bold; }
+.status { flex-direction: row; align-items: center; background-color: #e8ebf3; padding: 8px 12px; border-radius: 18px; max-width: 142px; }
+.led { width: 7px; height: 7px; border-radius: 4px; background-color: #10a27e; margin-right: 7px; }
+.warn { background-color: #dc632c; }
+.status-label { font-size: 12px; color: #303652; font-weight: bold; flex-shrink: 1; }
+.stage { flex: 1; border-radius: 32px; overflow: hidden; background-color: #c8dafe; }
+.scene, .scroll { flex: 1; }
+.sheet { height: 330px; position: relative; overflow: hidden; }
+.sun, .ring { position: absolute; top: 39px; width: 244px; height: 244px; border-radius: 122px; }
+.ring { border: 2px solid #ffffff; }
+.line { width: 1px; position: absolute; top: 0; bottom: 0; background-color: rgba(255,255,255,0.52); }
+.rule { height: 1px; position: absolute; left: 0; right: 0; background-color: rgba(255,255,255,0.52); }
+.caption { position: absolute; left: 26px; top: 28px; }
+.folio { font-size: 13px; color: #152358; font-weight: bold; }
+.word { font-size: 88px; color: #152358; font-weight: bold; margin-top: 14px; letter-spacing: -4px; }
+.lens { position: absolute; left: 9%; right: 9%; top: 50%; margin-top: -84px; height: 168px; pointer-events: none; }
+.foreground { flex: 1; justify-content: flex-end; align-items: flex-start; padding: 0; pointer-events: none; }
+.lens-label { background-color: #182340; border-radius: 20px; padding: 7px 13px; color: #ffffff; font-weight: bold; font-size: 10px; letter-spacing: 1px; }
+
+.tools { padding-top: 12px; }
+.row { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 4px 7px; }
+.section { font-size: 19px; font-weight: bold; color: #111429; }
+.info { font-size: 15px; font-weight: bold; color: #2457bf; }
+.segment { flex-direction: row; height: 54px; border-radius: 27px; background-color: #e9ecf4; padding: 4px; }
+.choice { flex: 1; align-items: center; justify-content: center; border-radius: 24px; }
+.active { background-color: #1c243b; }
+.option { color: #464e65; font-size: 15px; font-weight: bold; }
+.selected { color: #ffffff; }
+</style>

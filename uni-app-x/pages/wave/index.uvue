@@ -1,0 +1,94 @@
+<template>
+  <scroll-view class="stage" direction="vertical">
+    <view id="backdrop" class="art">
+      <view v-for="orb in orbs" :key="orb.name" class="orb" :class="orb.name"
+        :style="{ width: orb.width + 'px', height: orb.width + 'px', left: orb.x + 'px', top: orb.y + 'px', transform: 'scaleY(' + orb.ratio + ')' }" />
+    </view>
+    <view class="shell" :style="{ paddingTop: inset + 'px' }">
+      <view class="mast"><text class="brand">LiquidGlass</text><text class="tag" @tap="openGrid">UNI-APP X</text></view>
+      <view class="scene">
+        <glass-card source="backdrop" :live="playing" :tint="0.32">
+          <text class="eyebrow">SOUND STUDY   /   01</text>
+          <text class="title">潮汐</text>
+          <view class="wave">
+            <view v-for="(height, index) in bars" :key="index" class="bar"
+              :class="{ moving: playing }"
+              :style="{ height: height * volume / 100 + 4 + 'px', animationDelay: -index * 0.14 + 's' }" />
+          </view>
+          <view class="actions">
+            <glass-button source="backdrop" :label="playing ? '暂停动效' : '开始动效'" @click="playing = !playing" />
+            <text class="counter">{{ volume }}%</text>
+          </view>
+        </glass-card>
+      </view>
+      <view class="panel">
+        <view class="row">
+          <text class="heading">波形动效</text>
+          <glass-switch v-model="playing" label="启用" />
+        </view>
+        <view class="rule" />
+        <glass-slider v-model="volume" label="振幅" :min="0" :max="100" :step="1" />
+      </view>
+      <text class="hint">拖动滑块调整振幅，点按玻璃按钮切换动效。</text>
+    </view>
+  </scroll-view>
+</template>
+
+<script setup lang="uts">
+import GlassCard from '@/uni_modules/liquid-glass/components/glass-card/glass-card.uvue'
+import GlassButton from '@/uni_modules/liquid-glass/components/glass-button/glass-button.uvue'
+import GlassSwitch from '@/uni_modules/liquid-glass/components/glass-switch/glass-switch.uvue'
+import GlassSlider from '@/uni_modules/liquid-glass/components/glass-slider/glass-slider.uvue'
+
+const inset = 26 + uni.getWindowInfo().statusBarHeight
+// Match the elliptical 50% radii of the App-Vue scene on Android.
+const width = uni.getWindowInfo().windowWidth
+const content = Math.min(width - 48, 430)
+function ellipse(name: string, x: number, y: number, w: number, h: number) {
+  const size = content * w
+  const height = 407 * h
+  return { name, width: size, x: (width-content)/2 + content*x,
+    y: inset + 29 + 407*y + (height-size)/2, ratio: height/size }
+}
+const orbs = [
+  ellipse('sun', 0.44, 0.06, 0.63, 0.64),
+  ellipse('sea', -0.16, 0.26, 0.82, 0.68),
+  ellipse('pool', 0.44, 0.51, 0.60, 0.40)
+]
+function openGrid() {
+  uni.navigateTo({ url: '/pages/index/index' })
+}
+const playing = ref(false)
+const volume = ref(68)
+const bars = Array.from({ length: 43 }, (_, i) =>
+  Math.round(10 + 68 * Math.abs(Math.sin(i * 0.23) * Math.cos(i * 0.51))))
+// Log only state commits, never per-frame previews.
+watch(volume, value => console.log('LG volume', value))
+watch(playing, value => console.log('LG playing', value))
+</script>
+
+<style>
+.stage { flex: 1; background-image: linear-gradient(to bottom, #fafbff, #e4ecfa); }
+.shell { width: 100%; max-width: 478px; align-self: center; padding: 0 24px 48px; }
+.mast, .actions, .row { flex-direction: row; align-items: center; justify-content: space-between; }
+.brand { font-size: 22px; font-weight: bold; letter-spacing: -1px; color: #122747; }
+.tag, .eyebrow { font-size: 11px; font-weight: bold; letter-spacing: 2px; color: #122747; }
+.tag { border: 1px solid #bfcbdf; border-radius: 24px; padding: 6px 10px; }
+.scene { position: relative; padding: 60px 0; overflow: visible; }
+.art { position: absolute; top: 0; left: 0; right: 0; height: 1000px; background-image: linear-gradient(to bottom, #fafbff, #e4ecfa); }
+.orb { position: absolute; border-radius: 999px; }
+.sun { background-image: linear-gradient(to bottom right, #ffe18c, #ff756a, #d579da); }
+.sea { background-image: linear-gradient(to bottom right, #85f8fb, #58aeff, #7255ea); }
+.pool { background-image: linear-gradient(to bottom right, #7a88ff, #a6f0e9); }
+.title { color: #162e50; font-weight: bold; font-size: 40px; margin-top: 6px; letter-spacing: 3px; }
+.wave { height: 96px; flex-direction: row; align-items: center; justify-content: space-between; margin: 6px 0 8px; }
+.bar { width: 1.2%; border-radius: 4px; background-color: #182f5a; }
+.moving { animation: breathe 1.15s ease-in-out infinite alternate; }
+@keyframes breathe { from { transform: scaleY(0.45); } to { transform: scaleY(1.15); } }
+.actions { margin: 0 -16px -10px; padding: 10px 16px; overflow: visible; }
+.counter { font-size: 18px; font-weight: 500; color: #142745; }
+.panel { background-color: #fff; border-radius: 24px; padding: 14px 24px 5px; }
+.heading { font-weight: bold; font-size: 16px; color: #122747; }
+.rule { height: 1px; background-color: #e9edf4; margin: 10px 0 20px; }
+.hint { font-size: 12px; color: #526784; line-height: 20px; margin: 16px 8px; text-align: center; }
+</style>

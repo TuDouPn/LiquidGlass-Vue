@@ -1,0 +1,40 @@
+<template>
+  <view>
+    <view v-for="item in items" :key="item.value" class="tile">
+      <glass-card :source="source" :radius="20" :inset="0" :raised="false">
+        <view class="header" hover-class="pressed" @tap="toggle(item)">
+          <text class="label">{{ item.title }}</text>
+          <text class="mark" :class="{ turn: modelValue.includes(item.value) }">⌄</text>
+        </view>
+        <view class="clip" :style="{height: (modelValue.includes(item.value) ? heightOf(item.value) : 0)+'px',opacity:modelValue.includes(item.value) ? 1 : 0}">
+          <text class="detail" :id="'detail-'+item.value">{{ item.content }}</text>
+        </view>
+      </glass-card>
+    </view>
+  </view>
+</template>
+<script setup lang="uts">
+import GlassCard from '../glass-card/glass-card.uvue'
+const props=withDefaults(defineProps<{modelValue:string[],source:string,items:any[],multiple?:boolean}>(),{multiple:false})
+const emit=defineEmits<{(e:'update:modelValue',value:string[]):void}>()
+function heightOf(id:string) {
+  const h=uni.getElementById('detail-'+id)?.getBoundingClientRect().height ?? 0
+  return h>0 ? h+16 : 82
+}
+function toggle(item:any) {
+  if (item.disabled==true) return
+  const id=item.value as string
+  const list=props.modelValue
+  emit('update:modelValue',list.includes(id) ? list.filter(v=>v!=id) : props.multiple ? [...list,id] : [id])
+}
+</script>
+<style>
+.tile { margin-bottom:8px; background-color:#eef4f3; border-radius:20px; }
+.header { min-height:58px; padding:0 18px; flex-direction:row; align-items:center; justify-content:space-between; }
+.pressed { opacity:0.75; }
+.label { flex:1; font-size:15px; font-weight:bold; color:#162f34; }
+.mark { font-size:20px; color:#506b6b; transition-property:transform; transition-duration:200ms; }
+.turn { transform:rotate(180deg); }
+.clip { overflow:hidden; transition-property:height,opacity; transition-duration:400ms; }
+.detail { position:absolute; top:0; left:18px; right:18px; color:#506b6b; font-size:15px; line-height:22px; }
+</style>

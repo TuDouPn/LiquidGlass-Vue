@@ -1,0 +1,20 @@
+<template>
+  <view id="mode-trigger">
+    <glass-button class="trigger" :source="source" :label="trigger" @click="toggle" />
+  </view>
+</template>
+<script setup lang="uts">
+import GlassButton from '../glass-button/glass-button.uvue'
+import { showPanel, dismissPanel } from '../overlay.uts'
+const props = defineProps<{ source:string, trigger:string, modelValue:boolean }>()
+const emit = defineEmits<{ (e:'update:modelValue', value:boolean):void }>()
+function toggle() { emit('update:modelValue',!props.modelValue) }
+watch(()=>props.modelValue, open=>{
+  if (open) showPanel('mode-trigger','popover',[],'',(item:any)=>{},()=>{},()=>emit('update:modelValue',false))
+  else dismissPanel('mode-trigger')
+})
+onUnmounted(()=>dismissPanel('mode-trigger'))
+</script>
+<style>
+.trigger { width: 82px; height: 52px; }
+</style>

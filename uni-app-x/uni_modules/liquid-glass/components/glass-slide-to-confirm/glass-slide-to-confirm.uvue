@@ -1,0 +1,47 @@
+<template>
+  <native-view class="track" @init="init" @arrive="arrive" />
+</template>
+<script setup lang="uts">
+import { GlassConfirm } from '@/uni_modules/liquid-glass'
+const props = withDefaults(defineProps<{ label:string, disabled:boolean, successLabel:string, resetAfter:number,
+  hint:boolean, threshold?:number, action?: () => Promise<void> }>(),{ threshold:0.9 })
+const emit = defineEmits<{ (e:'confirm'):void, (e:'error'):void }>()
+const state = ref('idle')
+let view: GlassConfirm | null = null
+let alive = true
+let timer = 0
+function sync() {
+  const title = props.label
+  const success = props.successLabel
+  const disabled = props.disabled
+  const hint = props.hint
+  const threshold = props.threshold
+  const phase = state.value
+  view?.set(title,success,disabled,hint,threshold,phase)
+}
+function init(e: UniNativeViewInitEvent) {
+  view?.destroy()
+  view = new GlassConfirm(e.detail.element)
+  sync()
+}
+async function arrive() {
+  if (!alive || state.value != 'idle') return
+  state.value = 'pending'
+  sync()
+  try {
+    if (props.action != null) await props.action!()
+  } catch {
+    if (alive) { state.value = 'idle'; emit('error') }
+    return
+  }
+  if (!alive) return
+  state.value = 'success'
+  emit('confirm')
+  if (props.resetAfter > 0) timer = setTimeout(() => { state.value = 'idle' },props.resetAfter)
+}
+watchEffect(sync)
+onUnmounted(() => { alive = false; clearTimeout(timer); view?.destroy(); view=null })
+</script>
+<style>
+.track { height: 64px; overflow: visible; }
+</style>

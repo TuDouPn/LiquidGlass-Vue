@@ -1,0 +1,51 @@
+<template>
+  <view id="search-trigger" style="overflow:visible">
+    <glass-input v-model="term" :source="source" :placeholder="placeholder" :icon="icon" @focus="open" @blur="close" @confirm="confirm" />
+  </view>
+</template>
+<script setup lang="uts">
+import GlassInput from '../glass-input/glass-input.uvue'
+import { showPanel, dismissPanel, updatePanel, alignPanel } from '../overlay.uts'
+const props = defineProps<{source:string, items:any[], placeholder:string, icon:string, empty:string}>()
+const emit = defineEmits<{(e:'select',item:any):void,(e:'query',value:string):void}>()
+const term=ref('')
+const matches=computed(()=> {
+  const q=term.value.toLowerCase().trim()
+  function rank(item:any):number {
+    const label=item.label.toLowerCase()
+    if (label.startsWith(q)) return 5
+    if (label.split(/[\s\-_./]+/).some((word:string)=>word.startsWith(q))) return 4
+    return label.includes(q) ? 3 : 0
+  }
+  return props.items.filter(item=>rank(item)>0).sort((a,b)=>rank(b)-rank(a)).slice(0,50)
+})
+let timer=0, settle=0
+function open() {
+  if (term.value.length==0) return
+  clearTimeout(timer)
+  clearTimeout(settle)
+  showPanel('search-trigger','search',matches.value,'',select,()=>{},()=>{},props.empty)
+  settle=setTimeout(alignPanel,380)
+}
+function close() {
+  clearTimeout(timer)
+  timer=setTimeout(()=>dismissPanel('search-trigger'),220)
+}
+function select(item:any) {
+  dismissPanel('search-trigger')
+  term.value=''
+  uni.hideKeyboard()
+  emit('select',item)
+}
+function confirm() {
+  if (matches.value.length>0) select(matches.value[0])
+  else close()
+}
+watch(term, (value,old)=>{
+  emit('query',value)
+  if (value.length==0) dismissPanel('search-trigger')
+  else if (old.length==0) open()
+  else updatePanel('search-trigger',matches.value)
+})
+onUnmounted(()=>{ clearTimeout(timer); clearTimeout(settle); dismissPanel('search-trigger') })
+</script>

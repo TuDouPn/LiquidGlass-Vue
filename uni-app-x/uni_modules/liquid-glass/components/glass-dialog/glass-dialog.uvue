@@ -1,0 +1,29 @@
+<template>
+  <view v-if="modelValue" class="mask" @tap="close">
+    <glass-card class="dialog" :source="source" :tint="0.6" :blur="10.25" @tap.stop="hold">
+      <text class="title">{{ title }}</text>
+      <text class="body">{{ description }}</text>
+      <view class="buttons">
+        <glass-button v-if="cancelLabel.length > 0" source="paper" :label="cancelLabel" @click="close" />
+        <glass-button source="paper" material="tinted" :label="confirmLabel" @click="confirm" />
+      </view>
+    </glass-card>
+  </view>
+</template>
+<script setup lang="uts">
+import GlassCard from '../glass-card/glass-card.uvue'
+import GlassButton from '../glass-button/glass-button.uvue'
+withDefaults(defineProps<{modelValue: boolean, source: string, title: string, description: string, confirmLabel: string, cancelLabel?: string}>(), { cancelLabel: '' })
+const emit = defineEmits<{ (e: 'update:modelValue', value: boolean): void, (e: 'confirm'): void }>()
+function hold() {}
+function close() { emit('update:modelValue', false) }
+function confirm() { close(); emit('confirm') }
+</script>
+<style>
+.mask { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(16,35,40,0.3); align-items: center; justify-content: center; }
+.dialog { width: 86%; max-width: 400px; animation-name:lift; animation-duration: 300ms; }
+.title { color: #162f34; font-size: 22px; font-weight: bold; }
+.body { margin: 16px 0 24px; font-size: 15px; color: #506b6b; line-height: 23px; }
+.buttons { flex-direction: row; align-items: center; justify-content: space-around; }
+@keyframes lift { from { transform:scale(0.9) translateY(18px); opacity:0; } to { transform:scale(1) translateY(0); opacity:1; } }
+</style>

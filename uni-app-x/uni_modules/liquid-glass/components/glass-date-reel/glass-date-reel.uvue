@@ -1,0 +1,23 @@
+<template>
+  <view class="calendar">
+    <native-view class="reel" @init="init" @datechange="change" />
+  </view>
+</template>
+<script setup lang="uts">
+import { DateReel } from '@/uni_modules/liquid-glass'
+const props = defineProps<{modelValue: string}>()
+const emit = defineEmits<{(e: 'update:modelValue', value: string): void}>()
+let reel: DateReel | null = null
+function init(e: UniNativeViewInitEvent) {
+  reel?.destroy()
+  reel = new DateReel(e.detail.element)
+  reel.setDate(props.modelValue)
+}
+function change(e: UniNativeViewEvent) { emit('update:modelValue', e.detail['value'] as string) }
+watch(() => props.modelValue, value => reel?.setDate(value))
+onUnmounted(() => { reel?.destroy(); reel = null })
+</script>
+<style>
+.calendar { align-items: center; border-radius: 22px; background-color: rgba(228,240,238,0.65); }
+.reel { height: 242px; width: 220px; }
+</style>

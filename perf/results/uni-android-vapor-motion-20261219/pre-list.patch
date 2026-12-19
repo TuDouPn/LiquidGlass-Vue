@@ -1,0 +1,633 @@
+diff --git a/uni-app-x/pages/roam/index.uvue b/uni-app-x/pages/roam/index.uvue
+--- a/uni-app-x/pages/roam/index.uvue
++++ b/uni-app-x/pages/roam/index.uvue
+@@ -10,7 +10,7 @@
+           <view class="brand"><image class="compass" src="/static/roam/compass.png" />
+             <text class="name">漫游</text><text class="test">测试中</text>
+           </view>
+-          <glass-button class="more" source="paper" label="⋯" @click="openMenu" />
++          <glass-button class="more" source="paper" label="···" @click="openMenu" />
+         </view>
+         <view class="bar"><glass-tabs :viewport="viewport" v-model="tab" :options="tabs" source="paper" icons="/static/roam" /></view>
+         <glass-carousel :viewport="viewport" v-model="trip.page" :items="places" scene-id="cover" folder="/static/roam" />
+@@ -29,25 +29,25 @@
+               <text class="heading">{{place.label}} · 一日路线</text>
+               <glass-badge :text="place.region + ' · ' + place.km + ' km'" />
+             </view>
+-            <glass-search class="space" source="@panel" icon="/static/roam/search.png" :items="results"
++            <glass-search class="space" source="paper" icon="/static/roam/search.png" :items="results"
+               placeholder="搜索目的地或景点" empty="没找到这处景点" @select="find" @query="query" />
+             <view class="line guide">
+               <text class="note">左滑景点打卡</text><text class="note">{{visited}} / {{stops.length}} 已到访</text>
+             </view>
+-            <glass-swipe-list class="space" v-model:open-item="openStop" :items="stops" source="@panel" folder="/static/roam"
++            <glass-swipe-list class="space" v-model:open-item="openStop" :items="stops" source="paper" folder="/static/roam"
+               :visited="trip.done" action-label="切换打卡" @action="visit" />
+             <view class="line space popup">
+-              <glass-popover v-model="pop" :trigger="mode" source="@panel" />
+-              <glass-button class="cta" label="安排出发" source="@panel" material="tinted" @click="tab = 'plan'" />
++              <glass-popover v-model="pop" :trigger="mode" source="paper" />
++              <glass-button label="安排出发" source="paper" material="tinted" @click="tab = 'plan'" />
+             </view>
+           </view>
+           <view class="panel" :class="{ inactive: tab != 'pack' }">
+             <view class="line"><text class="heading">行李清单</text>
+-              <glass-dropdown-menu source="@panel" label="批量操作" :items="batches" @select="batch" @open="dropdown" />
++              <glass-dropdown-menu source="paper" label="批量操作" :items="batches" @select="batch" @open="dropdown" />
+             </view>
+             <view class="line space form">
+-              <glass-input class="input" source="@panel" v-model="draft" label="添加物品" placeholder="例如，相机" @confirm="add" />
+-              <glass-button class="plus" source="@panel" material="tinted" label="＋" :disabled="draft.trim().length == 0" @click="add" />
++              <glass-input class="input" source="paper" v-model="draft" label="添加物品" placeholder="例如，相机" @confirm="add" />
++              <glass-button class="plus" source="paper" material="tinted" label="＋" :disabled="draft.trim().length == 0" @click="add" />
+             </view>
+             <view class="line space"><text class="note">{{trip.packed ? '行囊已确认' : '已装物品'}}</text>
+               <text class="note">{{ packed }} / {{trip.bag.length}}</text></view>
+@@ -63,14 +63,14 @@
+           </view>
+           <view class="panel" :class="{ inactive: tab != 'plan' }">
+             <view class="line"><text class="heading">出发计划</text>
+-              <glass-button-group v-model="trip.people" source="@panel" suffix="人" :min="1" :max="12" /></view>
++              <glass-button-group v-model="trip.people" source="paper" suffix="人" :min="1" :max="12" /></view>
+             <glass-date-reel v-model="trip.date" class="space" />
+-            <glass-select class="space" source="@panel" label="出行方式" :options="methods" v-model="trip.mode" @open="select" />
++            <glass-select class="space" source="paper" label="出行方式" :options="methods" v-model="trip.mode" @open="select" />
+             <glass-slider :roll-value="true" class="space" v-model="trip.budget" label="人均预算（元）" :min="100" :max="3000" :step="100" />
+             <glass-switch v-model="trip.insurance" label="已购买旅行保险" />
+-            <glass-action-button class="space save" :sweep="true" source="@panel" label="保存计划" :action="savePlan" pending-label="保存中"
++            <glass-action-button class="space save" :sweep="true" source="paper" label="保存计划" :action="savePlan" pending-label="保存中"
+               success-label="已保存" :reset-after="1600" @state="saving" @success="tab = 'route'" />
+-            <glass-accordion class="space" v-model="expanded" :items="tips" source="@panel" />
++            <glass-accordion class="space" v-model="expanded" :items="tips" source="paper" />
+           </view>
+         </view>
+       </view>
+@@ -89,7 +89,7 @@
+     <glass-dialog v-model="about" source="@scene" title="关于漫游" confirm-label="知道了"
+       description="一个离线旅行计划本，用 LiquidGlass 和 uni-app x 构建。滑动封面切换目的地，左滑景点记录到访。测试中不保存数据。" />
+     <glass-dialog v-model="reset" source="@scene" title="重置本机行程？" description="打卡、行囊和出发计划都会恢复为初始值。"
+-      confirm-label="确定重置" cancel-label="取消" @confirm="resetTrip" />
++      confirm-label="确定重置" cancel-label="取消" @confirm="restore" />
+     <glass-toaster v-model="notice" source="@scene" />
+   </view>
+ </template>
+@@ -137,7 +137,6 @@ const commands = computed(() => [
+   {value:'time',label:'显示时间',checked:trip.showTime}, {value:'order',label:'游览顺序',sub:true},
+   {value:'about',label:'关于漫游'}, {value:'reset',label:'重置行程',destructive:true}
+ ])
+-function resetTrip() { restore(); updateReflections() }
+ function openMenu() { freezeGlass(() => { menu.value = 'main' }) }
+ function pick(value: string) { trip.mode = value; pop.value = false }
+ function command(key: string) {
+@@ -215,7 +214,6 @@ onUnmounted(() => { releaseGlass(); uni.setKeepScreenOn({keepScreenOn:false}) })
+ .guide { margin-top: 28px; }
+ .option { width:100%; margin-bottom: 5px; }
+ .popup { overflow: visible; }
+-.cta { width: 124px; height: 52px; }
+ .form { align-items: flex-end; }
+ .save { width: 100%; }
+ .plus { width: 56px; height: 56px; }
+diff --git a/uni-app-x/uni_modules/liquid-glass/components/glass-button/glass-button.uvue b/uni-app-x/uni_modules/liquid-glass/components/glass-button/glass-button.uvue
+--- a/uni-app-x/uni_modules/liquid-glass/components/glass-button/glass-button.uvue
++++ b/uni-app-x/uni_modules/liquid-glass/components/glass-button/glass-button.uvue
+@@ -1,10 +1,10 @@
+ <template>
+-  <glass-control class="button" kind="button" :source="source" :label="label" :disabled="disabled" :size="pull ? 'md' : 'fixed'" :color="material == 'tinted' ? color : '#ffffff'" :tint="material == 'tinted' ? 0.95 : tint" :live="live" @commit="activate" />
++  <glass-control class="button" kind="button" :source="source" :label="label" :disabled="disabled" :color="material == 'tinted' ? '#095e54' : '#ffffff'" :tint="material == 'tinted' ? 0.95 : tint" :live="live" @commit="activate" />
+ </template>
+ 
+ <script setup lang="uts">
+ import GlassControl from '../glass-control/glass-control.uvue'
+-const props = withDefaults(defineProps<{ source: string, label: string, color?:string, pull?:boolean, material?: string, disabled?: boolean, tint?: number, live?: boolean }>(), { color:'#095e54', pull:true, material: 'clear', disabled: false, tint: 0.6, live: false })
++const props = withDefaults(defineProps<{ source: string, label: string, material?: string, disabled?: boolean, tint?: number, live?: boolean }>(), { material: 'clear', disabled: false, tint: 0.6, live: false })
+ const emit = defineEmits<{ (e: 'click'): void }>()
+ function activate() {
+   if (!props.disabled) emit('click')
+diff --git a/uni-app-x/uni_modules/liquid-glass/components/glass-counter/glass-counter.uvue b/uni-app-x/uni_modules/liquid-glass/components/glass-counter/glass-counter.uvue
+--- a/uni-app-x/uni_modules/liquid-glass/components/glass-counter/glass-counter.uvue
++++ b/uni-app-x/uni_modules/liquid-glass/components/glass-counter/glass-counter.uvue
+@@ -1,5 +1,5 @@
+ <template>
+-  <native-view class="counter" :style="{width: ((formatted.length - (formatted.indexOf(',') >= 0 ? 0.45 : 0)) * fontSize * 0.59 + 1) + 'px'}" @init="init" />
++  <native-view class="counter" :style="{width: (formatted.length * fontSize * 0.66 + 2) + 'px'}" @init="init" />
+ </template>
+ <script setup lang="uts">
+ import { GlassText } from '@/uni_modules/liquid-glass'
+diff --git a/uni-app-x/uni_modules/liquid-glass/components/glass-input/glass-input.uvue b/uni-app-x/uni_modules/liquid-glass/components/glass-input/glass-input.uvue
+--- a/uni-app-x/uni_modules/liquid-glass/components/glass-input/glass-input.uvue
++++ b/uni-app-x/uni_modules/liquid-glass/components/glass-input/glass-input.uvue
+@@ -1,10 +1,10 @@
+ <template>
+-  <view style="overflow:visible">
++  <view>
+     <text v-if="label.length > 0" class="label">{{ label }}</text>
+     <glass-card :source="source" :inset="0" :radius="24" :raised="false" :tint="icon.length > 0 ? 0.74 : 0.8" :blur="icon.length > 0 ? 3.5 : 3" class="field" :class="{ focused: focused }">
+       <view class="line">
+         <image v-if="icon.length > 0" class="icon" :src="icon" />
+-        <input class="input" :value="modelValue" :placeholder="placeholder" placeholder-style="color:#304a53" :cursor-spacing="icon.length > 0 ? 154 : 10" :confirm-type="icon.length > 0 ? 'search' : 'done'"
++        <input class="input" :value="modelValue" :placeholder="placeholder" placeholder-style="color:#506b6b" :cursor-spacing="icon.length > 0 ? 154 : 10" :confirm-type="icon.length > 0 ? 'search' : 'done'"
+           @input="input" @confirm="emit('confirm')" @focus="focus" @blur="blur" />
+         <text v-if="modelValue.length > 0" class="clear" @tap="emit('update:modelValue', '')">×</text>
+       </view>
+@@ -27,7 +27,7 @@ function input(e: UniInputEvent) { emit('update:modelValue', e.detail.value) }
+ </script>
+ <style>
+ .label { font-weight: bold; font-size: 15px; color: #162f34; margin-bottom: 10px; }
+-.field { height: 48px; box-shadow: 0 14px 22px rgba(25,62,71,0.16); }
++.field { height: 48px; box-shadow: 0 10px 22px rgba(25,62,71,0.1); }
+ .focused { border: 1px solid rgba(15,118,110,0.55); }
+ .line { flex: 1; flex-direction: row; align-items: center; padding: 0 18px; }
+ .icon { width: 16px; height: 16px; margin-right: 12px; opacity: 0.6; }
+diff --git a/uni-app-x/uni_modules/liquid-glass/components/glass-popover/glass-popover.uvue b/uni-app-x/uni_modules/liquid-glass/components/glass-popover/glass-popover.uvue
+--- a/uni-app-x/uni_modules/liquid-glass/components/glass-popover/glass-popover.uvue
++++ b/uni-app-x/uni_modules/liquid-glass/components/glass-popover/glass-popover.uvue
+@@ -1,6 +1,6 @@
+ <template>
+   <view id="mode-trigger">
+-    <glass-button class="trigger" :source="source" :label="trigger" @click="toggle" />
++    <glass-button :source="source" :label="trigger" @click="toggle" />
+   </view>
+ </template>
+ <script setup lang="uts">
+@@ -15,6 +15,3 @@ watch(()=>props.modelValue, open=>{
+ })
+ onUnmounted(()=>dismissPanel('mode-trigger'))
+ </script>
+-<style>
+-.trigger { width: 82px; height: 52px; }
+-</style>
+diff --git a/uni-app-x/uni_modules/liquid-glass/components/glass-search/glass-search.uvue b/uni-app-x/uni_modules/liquid-glass/components/glass-search/glass-search.uvue
+--- a/uni-app-x/uni_modules/liquid-glass/components/glass-search/glass-search.uvue
++++ b/uni-app-x/uni_modules/liquid-glass/components/glass-search/glass-search.uvue
+@@ -1,5 +1,5 @@
+ <template>
+-  <view id="search-trigger" style="overflow:visible">
++  <view id="search-trigger">
+     <glass-input v-model="term" :source="source" :placeholder="placeholder" :icon="icon" @focus="open" @blur="close" @confirm="confirm" />
+   </view>
+ </template>
+diff --git a/uni-app-x/uni_modules/liquid-glass/components/glass-swipe-list/SwipeGesture.uvue b/uni-app-x/uni_modules/liquid-glass/components/glass-swipe-list/SwipeGesture.uvue
+deleted file mode 100644
+--- a/uni-app-x/uni_modules/liquid-glass/components/glass-swipe-list/SwipeGesture.uvue
++++ /dev/null
+@@ -1,23 +0,0 @@
+-<template>
+-  <native-view @init="init" @rowtoggle="toggle" />
+-</template>
+-<script setup lang="uts">
+-import { GlassSwipeGesture } from '@/uni_modules/liquid-glass'
+-const props=defineProps<{row:number,open:boolean,title:string}>()
+-const emit=defineEmits<{(e:'toggle',open:boolean):void}>()
+-let touch:GlassSwipeGesture|null=null
+-function sync() {
+-  const id=String(props.row)
+-  const open=props.open
+-  const description=(open ? '收起操作 ' : '展开操作 ')+props.title
+-  touch?.set('swipe-track-'+id,'swipe-card-'+id,open,description)
+-}
+-function toggle(e:UniNativeViewEvent) { emit('toggle',e.detail['open'] as boolean) }
+-function init(e:UniNativeViewInitEvent) {
+-  touch?.destroy()
+-  touch=new GlassSwipeGesture(e.detail.element)
+-  nextTick(sync)
+-}
+-watchEffect(sync)
+-onUnmounted(()=>{ touch?.destroy(); touch=null })
+-</script>
+diff --git a/uni-app-x/uni_modules/liquid-glass/components/glass-swipe-list/glass-swipe-list.uvue b/uni-app-x/uni_modules/liquid-glass/components/glass-swipe-list/glass-swipe-list.uvue
+--- a/uni-app-x/uni_modules/liquid-glass/components/glass-swipe-list/glass-swipe-list.uvue
++++ b/uni-app-x/uni_modules/liquid-glass/components/glass-swipe-list/glass-swipe-list.uvue
+@@ -1,50 +1,76 @@
+ <template>
+   <view>
+     <view v-for="(item,i) in items" :key="item.id" class="row" :class="{ gap: i > 0 }">
+-      <view :id="'swipe-track-'+item.id" class="track">
+-        <view :id="'swipe-card-'+item.id" class="face">
+-          <glass-card :source="source" :radius="22" :inset="0" :tint="0.44" :raised="false" class="card">
+-            <view class="line">
+-              <view class="pin" :class="{ visited: visited.includes(item.title) }">
+-                <image class="icon" :src="folder + (visited.includes(item.title) ? '/check.png' : '/pin.png')" />
+-              </view>
+-              <view class="text">
+-                <text class="title">{{ item.title }}</text>
+-                <text v-if="item.description" class="time">{{ item.description }}</text>
+-              </view>
+-              <text class="trigger">{{ openItem == item.id ? '〉' : '⋯' }}</text>
++      <view v-if="openItem == item.id || dragging == item.id" class="action" hover-class="pressed" @tap="act(item)"><text class="action-label">{{ actionLabel }}</text></view>
++      <view class="face" @tap="closeOpened(item.id)" :class="{ settled: dragging != item.id }" :style="{ transform: 'translateX(' + offset(item.id) + 'px)' }"
++        @touchstart="start($event,item.id)" @touchmove="drag" @touchend="end" @touchcancel="cancel">
++        <glass-card :source="source" :radius="22" :inset="0" :tint="0.44" :raised="false" class="card">
++          <view class="line">
++            <view class="pin" :class="{ visited: visited.includes(item.title) }">
++              <image class="icon" :src="folder + (visited.includes(item.title) ? '/check.png' : '/pin.png')" />
+             </view>
+-          </glass-card>
+-          <swipe-gesture class="touch" :row="item.id" :title="item.title" :open="openItem == item.id" @toggle="setOpen(item.id,$event)" />
+-        </view>
+-        <glass-button class="action" :source="source" material="tinted" color="#64dbc4" :pull="false" :label="actionLabel" @click="act(item)" />
++            <view class="text">
++              <text class="title">{{ item.title }}</text>
++              <text v-if="item.description" class="time">{{ item.description }}</text>
++            </view>
++            <text class="trigger" @tap.stop="toggle(item.id)">···</text>
++          </view>
++        </glass-card>
+       </view>
+     </view>
+   </view>
+ </template>
+ <script setup lang="uts">
+ import GlassCard from '../glass-card/glass-card.uvue'
+-import GlassButton from '../glass-button/glass-button.uvue'
+-import SwipeGesture from './SwipeGesture.uvue'
++// GlassSwipeListRow uses an 8px touch threshold and a 16px reversal.
+ const props = defineProps<{openItem: number|null, items: any[], visited: string[], actionLabel: string, source: string, folder: string}>()
+ const emit = defineEmits<{ (e: 'update:openItem', id: number|null): void, (e: 'action', action: string, item: any): void }>()
+-function setOpen(id:number, open:boolean) {
+-  if (open || props.openItem==id) emit('update:openItem',open ? id : null)
++const dragging = ref(-1)
++const x = ref(0)
++let finger = -1, row = -1, originX = 0, originY = 0, extreme = 0, target = false
++function offset(id: number) { return dragging.value == id ? x.value : props.openItem == id ? -106 : 0 }
++function start(e: UniTouchEvent, id: number) {
++  if (finger >= 0) return
++  finger = e.touches[0].identifier
++  originX = e.touches[0].clientX
++  originY = e.touches[0].clientY
++  row = id
++  extreme = props.openItem == id ? -106 : 0
++}
++function drag(e: UniTouchEvent) {
++  if (row < 0 || e.touches[0].identifier!=finger) return
++  const dx = e.touches[0].clientX-originX
++  if (dragging.value < 0) {
++    const dy = Math.abs(e.touches[0].clientY-originY)
++    if (Math.abs(dx) <= dy) { if (dy >= 8) cancel(); return }
++    if (Math.abs(dx) < 8) return
++    dragging.value = row
++    target = dx < 0
++  }
++  const offsetX=Math.min(0,Math.max(-106,dx-(props.openItem==row?106:0)))
++  if (Math.abs(offsetX-extreme)>=16) target=offsetX<extreme
++  extreme=target ? Math.min(offsetX,extreme) : Math.max(offsetX,extreme)
++  x.value=offsetX
+ }
+-function act(item:any) {
+-  if (props.openItem!=item.id) return
+-  emit('update:openItem',null)
+-  emit('action','visit',item)
++function cancel() { dragging.value = -1; row = -1; finger=-1 }
++function end(e:UniTouchEvent) {
++  if (finger!=e.changedTouches[0].identifier) return
++  if (dragging.value >= 0) emit('update:openItem', target ? row : null)
++  cancel()
+ }
++function closeOpened(id:number) { if (props.openItem!=null) emit('update:openItem',null) }
++function toggle(id: number) { emit('update:openItem', props.openItem == id ? null : id) }
++function act(item: any) { emit('update:openItem', null); emit('action', 'visit', item) }
+ </script>
+ <style>
+-.row { height: 88px; overflow: hidden; margin: -10px 0; }
+-.gap { margin-top: 0; }
+-.track { position: absolute; left: 14px; top: 10px; bottom: 10px; right: -94px; flex-direction: row; align-items: center; overflow: visible; }
+-.face { flex: 1; height: 68px; overflow: visible; }
+-.touch { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+-.action { width: 84px; height: 48px; margin: 0 8px 0 16px; border-radius: 20px; }
+-.card { flex: 1; }
++.row { height: 68px; overflow: hidden; border-radius: 22px; }
++.gap { margin-top: 10px; }
++.action { position: absolute; right: 0; top: 0; bottom: 0; width: 98px; background-color: #64dbc4; border-radius: 20px; align-items: center; justify-content: center; }
++.pressed { transform:scale(0.96); }
++.action-label { color: #104740; font-weight: bold; font-size: 14px; }
++.face { flex: 1; }
++.settled { transition-property: transform; transition-duration: 310ms; }
++.card { flex: 1; background-color: #f5f7f9; }
+ .line { flex: 1; flex-direction: row; align-items: center; padding: 0 15px; }
+ .pin { width: 35px; height: 35px; background-color: #d9f1e8; border-radius: 14px; align-items: center; justify-content: center; }
+ .visited { background-color: #187c6c; }
+@@ -52,5 +78,5 @@ function act(item:any) {
+ .text { margin-left: 10px; flex: 1; }
+ .title { color: #162f34; font-size: 14px; font-weight: bold; }
+ .time { color: #506b6b; font-size: 13px; margin-top: 3px; }
+-.trigger { width: 44px; line-height: 44px; text-align: center; font-size: 18px; color: #162f34; }
++.trigger { padding: 16px; font-size: 18px; color: #506b6b; }
+ </style>
+diff --git a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassControl.kt b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassControl.kt
+--- a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassControl.kt
++++ b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassControl.kt
+@@ -25,7 +25,6 @@ class GlassControl(
+     private val box = kind == "checkbox"
+     private val action = kind == "action"
+     private val button = kind == "button" || action
+-    private var pull = true
+     private var phase = "idle"
+     private var holdUntil = 0L
+     private val dp = resources.displayMetrics.density
+@@ -132,15 +131,11 @@ class GlassControl(
+         }
+     }
+ 
+-    fun setSource(view: View?, overlay:Boolean=false, panel:Boolean=false) {
+-        if (button) lens.setSource(view,overlay,panel)
++    fun setSource(view: View?, overlay:Boolean=false) {
++        if (button) lens.setSource(view,overlay)
+     }
+ 
+     fun setStyle(size: String, color: String, cover: Float, live: Boolean) {
+-        if (button) {
+-            pull = size!="fixed"
+-            caption.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, if (pull) 16f else 14f)
+-        }
+         if (action && phase!=size) {
+             phase=size
+             caption.began=System.nanoTime()
+@@ -207,7 +202,7 @@ class GlassControl(
+             translationY = pullY.x * dp
+             scaleX = grow * sx / sqrt(sy)
+             scaleY = grow * sy / sqrt(sx)
+-            lens.updateLens(GlassParams(radius = if (pull) height / (2*dp) else 20f, tint = tint, color = accent, blur = 0f, press = p.coerceIn(0f, 1f)))
++            lens.updateLens(GlassParams(radius = height / (2*dp), tint = tint, color = accent, blur = 0f, press = p.coerceIn(0f, 1f)))
+         } else {
+             if (rail.alpha > 0f) rail.invalidate()
+             lens.updateLens(GlassParams(press = press.x, center = center(), stretch = stretch, unit = unit,
+@@ -325,7 +320,6 @@ class GlassControl(
+                     targetX = band(x - x.coerceIn(0f, width.toFloat()))
+                     targetY = band(y - y.coerceIn(0f, height.toFloat()))
+                     if (targetX != 0f || targetY != 0f) moved = true
+-                    if (!pull) { targetX=0f; targetY=0f }
+                     schedule()
+                 } else if (!box && event.actionMasked == MotionEvent.ACTION_MOVE) {
+                     trail.addLast(x to event.eventTime)
+diff --git a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassTexture.kt b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassTexture.kt
+--- a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassTexture.kt
++++ b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassTexture.kt
+@@ -122,9 +122,7 @@ class GlassTexture(ctx: Context, private val kind: String, private val report: (
+     }
+ 
+     private var snapshot:android.graphics.Bitmap? = null
+-    private var panel=false
+-    fun setSource(view: View?, overlay:Boolean=false, behindPanel:Boolean=false) {
+-        panel=behindPanel
++    fun setSource(view: View?, overlay:Boolean=false) {
+         snapshot=if (overlay) GlassScene.snapshot else null
+         source?.removeOnLayoutChangeListener(layoutChanged)
+         source = view
+@@ -271,8 +269,6 @@ class GlassTexture(ctx: Context, private val kind: String, private val report: (
+                 } else {
+                     canvas.translate((origin[0] - location[0]).toFloat(), (origin[1] - location[1]).toFloat())
+                     view.draw(canvas)
+-                    // Composite the translucent plane behind the glass, as in Roam.vue.
+-                    if (panel) canvas.drawColor(0xa8ffffff.toInt())
+                 }
+             } finally {
+                 surface.unlockCanvasAndPost(canvas)
+diff --git a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/MotionText.kt b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/MotionText.kt
+--- a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/MotionText.kt
++++ b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/MotionText.kt
+@@ -16,7 +16,7 @@ class MotionText(ctx:Context, private val badge:Boolean):FrameLayout(ctx) {
+     private val ink=Paint(Paint.ANTI_ALIAS_FLAG).apply {
+         isFakeBoldText=true
+         color=if (badge) Color.WHITE else 0xff162f34.toInt()
+-        textSize=(if (badge) 15 else 14)*dp
++        textSize=(if (badge) 12 else 14)*dp
+     }
+     private val surface=object:View(ctx) {
+         override fun onDraw(canvas:Canvas) {
+diff --git a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/SwipeTouch.kt b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/SwipeTouch.kt
+deleted file mode 100644
+--- a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/SwipeTouch.kt
++++ /dev/null
+@@ -1,193 +0,0 @@
+-// Android input path for GlassSwipeListRow.vue. Liquid Glass UI, MIT.
+-// Only the final open state crosses the UTS bridge. The lane and card travel
+-// together, including when a finger catches an unfinished settling animation.
+-package uts.sdk.modules.liquidGlass
+-
+-import android.animation.ValueAnimator
+-import android.content.Context
+-import android.view.MotionEvent
+-import android.view.View
+-import android.view.ViewGroup
+-import android.view.animation.PathInterpolator
+-import kotlin.math.*
+-
+-class SwipeTouch(ctx:Context, private val change:(Boolean)->Unit) : View(ctx) {
+-    private val dp=resources.displayMetrics.density
+-    private val curve=PathInterpolator(.2f,.8f,.25f,1f)
+-    private var track:View?=null
+-    private var card:View?=null
+-    private var glass:GlassTexture?=null
+-    private var tween:ValueAnimator?=null
+-    private var open=false
+-    private var pointer=-1
+-    private var originX=0f
+-    private var originY=0f
+-    private var start=0f
+-    private var extreme=0f
+-    private var dragging=false
+-    private var direction=false
+-    private var toggle=false
+-    private val reveal get()=min(108*dp,max(0f,width-56*dp))
+-    private val pressure=Spring()
+-    private var tick=0L
+-    private var disposed=false
+-
+-    init {
+-        isFocusable=true
+-        isClickable=true
+-    }
+-
+-    fun bind(row:View?, face:View?, expanded:Boolean, description:String) {
+-        contentDescription=description
+-        if (row==null || face==null) return
+-        if (track!==row || card!==face) {
+-            track=row
+-            card=face
+-            glass=null
+-            open=expanded
+-            applyOffset(if (expanded) reveal else 0f)
+-        } else if (expanded!=open) settle(expanded)
+-    }
+-
+-    private fun findGlass(v:View):GlassTexture? {
+-        if (v is GlassTexture) return v
+-        if (v is ViewGroup) for (i in 0 until v.childCount) {
+-            val g=findGlass(v.getChildAt(i))
+-            if (g!=null) return g
+-        }
+-        return null
+-    }
+-
+-    private fun applyOffset(x:Float) {
+-        val row=track ?: return
+-        if (row.translationX == -x) return
+-        row.translationX=-x
+-        // Like followGlass(track), update only the moving card's source crop.
+-        if (glass==null) glass=card?.let { findGlass(it) }
+-        glass?.onScrollChanged()
+-    }
+-
+-    private fun settle(next:Boolean) {
+-        open=next
+-        tween?.cancel()
+-        val from=-(track?.translationX ?: 0f)
+-        val to=if (next) reveal else 0f
+-        if (!motionEnabled() || !isShown || abs(from-to)<.5f) {
+-            applyOffset(to)
+-            return
+-        }
+-        tween=ValueAnimator.ofFloat(from,to).also { a ->
+-            a.duration=220
+-            a.interpolator=curve
+-            a.addUpdateListener { applyOffset(it.animatedValue as Float) }
+-            a.start()
+-        }
+-    }
+-
+-    private val swell=object:Runnable {
+-        override fun run() {
+-            if (disposed || !isAttachedToWindow) return
+-            val now=System.nanoTime()
+-            val dt=if (tick==0L) 1f/120 else ((now-tick)*1e-9f).coerceIn(0f,.05f)
+-            val moving=pressure.step(if(pointer>=0) 1f else 0f,GlassDefaults.pressOmega,GlassDefaults.pressZeta,dt)
+-            val scale=1+pressure.x*min(.08f,12*dp/max(width,1))
+-            card?.scaleX=scale
+-            card?.scaleY=scale
+-            tick=if(moving) now else 0L
+-            if (moving) postOnAnimation(this)
+-        }
+-    }
+-
+-    private fun press() {
+-        removeCallbacks(swell)
+-        if (motionEnabled()) postOnAnimation(swell)
+-        else { card?.scaleX=1f; card?.scaleY=1f }
+-    }
+-
+-    private fun move(e:MotionEvent) {
+-        val dx=e.rawX-originX
+-        if (!dragging) {
+-            val dy=abs(e.rawY-originY)
+-            if (abs(dx)<=dy) {
+-                if (dy>=8*dp) finish(false)
+-                return
+-            }
+-            if (abs(dx)<8*dp) return
+-            dragging=true
+-            direction=dx<0
+-            parent?.requestDisallowInterceptTouchEvent(true)
+-            tween?.cancel()
+-        }
+-        val x=(start-dx).coerceIn(0f,reveal)
+-        if (abs(x-extreme)>=16*dp) direction=x>extreme
+-        extreme=if (direction) max(extreme,x) else min(extreme,x)
+-        applyOffset(x)
+-    }
+-
+-    private fun finish(commit:Boolean) {
+-        if (pointer<0) return
+-        pointer=-1
+-        press()
+-        if (dragging) {
+-            parent?.requestDisallowInterceptTouchEvent(false)
+-            dragging=false
+-            val target=if (commit) direction else open
+-            val changed=target!=open
+-            settle(target)
+-            if (changed) change(target)
+-        } else if (commit && toggle) performClick()
+-    }
+-
+-    override fun onTouchEvent(e:MotionEvent):Boolean {
+-        if (disposed || track==null) return false
+-        when(e.actionMasked) {
+-            MotionEvent.ACTION_DOWN -> {
+-                pointer=e.getPointerId(0)
+-                originX=e.rawX
+-                originY=e.rawY
+-                start=-(track?.translationX ?: 0f)
+-                extreme=start
+-                toggle=e.x>=width-56*dp
+-                press()
+-            }
+-            MotionEvent.ACTION_MOVE -> if (pointer==e.getPointerId(0)) move(e)
+-            MotionEvent.ACTION_UP -> if (pointer==e.getPointerId(0)) {
+-                if (!dragging) move(e)
+-                finish(true)
+-            }
+-            MotionEvent.ACTION_CANCEL, MotionEvent.ACTION_POINTER_DOWN -> finish(false)
+-        }
+-        return true
+-    }
+-
+-    override fun performClick():Boolean {
+-        super.performClick()
+-        if (!disposed) change(!open)
+-        return true
+-    }
+-
+-    override fun onSizeChanged(w:Int,h:Int,oldW:Int,oldH:Int) {
+-        if (open && !dragging) applyOffset(reveal)
+-    }
+-
+-    override fun onDetachedFromWindow() {
+-        finish(false)
+-        tween?.cancel()
+-        removeCallbacks(swell)
+-        pressure.reset(0f)
+-        tick=0L
+-        card?.scaleX=1f
+-        card?.scaleY=1f
+-        applyOffset(if (open) reveal else 0f)
+-        super.onDetachedFromWindow()
+-    }
+-
+-    fun dispose() {
+-        disposed=true
+-        tween?.cancel()
+-        removeCallbacks(swell)
+-        glass=null
+-        card=null
+-        track=null
+-    }
+-}
+diff --git a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/index.uts b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/index.uts
+--- a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/index.uts
++++ b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/index.uts
+@@ -36,7 +36,7 @@ export class GlassLayer {
+   setSource(id: string) {
+     this.view.highlight = id=='tab-labels' ? uni.getElementById('tab-highlight')?.getAndroidView() ?? null : null
+     const overlay = id == '@scene'
+-    this.view.setSource(uni.getElementById(overlay || id == '@panel' ? 'paper' : id)?.getAndroidView() ?? null,overlay,id=='@panel')
++    this.view.setSource(uni.getElementById(overlay ? 'paper' : id)?.getAndroidView() ?? null,overlay)
+   }
+ 
+   configure(mode: number, radius: number, tint: number, blur: number, live: boolean) {
+@@ -66,7 +66,7 @@ export class NativeControl {
+       element.dispatchEvent(new UniNativeViewEvent("result", { action, value }))
+     })
+     element.bindAndroidView(this.view)
+-    if (source.length > 0) this.view.setSource(uni.getElementById(source == '@scene' || source == '@panel' ? 'paper' : source)?.getAndroidView() ?? null,source == '@scene',source == '@panel')
++    if (source.length > 0) this.view.setSource(uni.getElementById(source == '@scene' ? 'paper' : source)?.getAndroidView() ?? null,source == '@scene')
+   }
+ 
+   configure(value: number, min: number, max: number, step: number, label: string, disabled: boolean, size: string, color: string, tint: number, live: boolean) {
+@@ -123,18 +123,3 @@ export class GlassConfirm {
+   }
+   destroy() { this.view.dispose(); UTSAndroid.destroyInstance(this) }
+ }
+-
+-export class GlassSwipeGesture {
+-  private view:SwipeTouch
+-  constructor(element:UniNativeViewElement) {
+-    this.view=new SwipeTouch(element.getAndroidActivity()!, (open:boolean)=>{
+-      element.dispatchEvent(new UniNativeViewEvent("rowtoggle",{ open }))
+-    })
+-    element.bindAndroidView(this.view)
+-  }
+-  set(track:string,face:string,open:boolean,description:string) {
+-    this.view.bind(uni.getElementById(track)?.getAndroidView() ?? null,
+-      uni.getElementById(face)?.getAndroidView() ?? null,open,description)
+-  }
+-  destroy() { this.view.dispose(); UTSAndroid.destroyInstance(this) }
+-}

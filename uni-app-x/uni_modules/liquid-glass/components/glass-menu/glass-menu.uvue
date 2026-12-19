@@ -1,0 +1,26 @@
+<template>
+  <glass-card class="menu" :source="source" :radius="22" :inset="10" :tint="0.74" :blur="10">
+    <text v-if="label.length > 0" class="label">{{ label }}</text>
+    <view v-for="item in items" :key="item.value" class="row" hover-class="hover" :class="{ selected: item.value == selected }" @tap="choose(item)">
+      <text class="name" :class="{ danger: item.destructive == true }">{{ item.label }}</text>
+      <text class="mark">{{ item.value == selected || item.checked == true ? '✓' : item.sub == true ? '›' : '' }}</text>
+    </view>
+  </glass-card>
+</template>
+<script setup lang="uts">
+import GlassCard from '../glass-card/glass-card.uvue'
+withDefaults(defineProps<{ source: string, items: any[], label?: string, selected?: string }>(), { label: '', selected: '' })
+function choose(item:any) { if (item.disabled!=true) emit('select',item.value) }
+const emit = defineEmits<{ (e: 'select', key: string): void }>()
+</script>
+<style>
+.menu { min-width: 188px; animation-name: show; animation-duration: 260ms; transform-origin: right top; }
+.row { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 12px; height: 44px; border-radius: 14px; }
+.hover { background-color: rgba(15,118,110,0.1); }
+.selected { background-color: #e1f3f0; }
+.mark { font-size: 17px; color: #0f766e; }
+.name { font-size: 15px; color: #162f34; }
+.danger { color: #ba3021; }
+.label { font-size: 12px; color: #506b6b; padding: 8px 12px; }
+@keyframes show { from { transform: scale(0.9); opacity: 0.2; } to { transform: scale(1); opacity: 1; } }
+</style>

@@ -1,0 +1,140 @@
+import Log from "android.util.Log"
+
+export function roamEvent(event: string) {
+  Log.i("LGRoam", event)
+}
+
+export function freezeGlass(done: () => void) {
+  const activity = UTSAndroid.getUniActivity()
+  if (activity == null) { done(); return }
+  GlassScene.freeze(activity, () => { done() })
+}
+export function updateReflections() {
+  const activity = UTSAndroid.getUniActivity()
+  if (activity != null) GlassScene.reflect(activity)
+}
+// In the reduced-motion and failure paths this callback also commits exactly once.
+export function sweepGlass(id: string, change: () => void) {
+  const activity = UTSAndroid.getUniActivity()
+  if (activity == null) { change(); return }
+  GlassScene.sweep(activity, uni.getElementById(id)?.getAndroidView() ?? null, () => { change() })
+}
+export function interruptGlass() { GlassScene.interrupt() }
+export function releaseGlass() { GlassScene.clear() }
+
+export class GlassLayer {
+  private view: GlassTexture
+
+  constructor(element: UniNativeViewElement, source: string) {
+    this.view = new GlassTexture(element.getAndroidActivity()!, "card", (value: string) => {
+      element.dispatchEvent(new UniNativeViewEvent("renderstate", { value }))
+    })
+    element.bindAndroidView(this.view)
+    this.setSource(source)
+  }
+
+  setSource(id: string) {
+    this.view.highlight = id=='tab-labels' ? uni.getElementById('tab-highlight')?.getAndroidView() ?? null : null
+    const overlay = id == '@scene'
+    this.view.setSource(uni.getElementById(overlay || id == '@panel' ? 'paper' : id)?.getAndroidView() ?? null,overlay,id=='@panel')
+  }
+
+  configure(mode: number, radius: number, tint: number, blur: number, live: boolean) {
+    this.view.live = live
+    this.view.configure(mode.toInt(), radius.toFloat(), tint.toFloat(), blur.toFloat())
+  }
+
+  travel(x: number, animate: boolean, tracking:boolean) {
+    this.view.follow(x.toFloat(), animate, tracking)
+  }
+
+  refresh() {
+    this.view.refresh()
+  }
+
+  destroy() {
+    this.view.dispose()
+    UTSAndroid.destroyInstance(this)
+  }
+}
+
+export class NativeControl {
+  private view: GlassControl
+
+  constructor(element: UniNativeViewElement, kind: string, source: string) {
+    this.view = new GlassControl(element.getAndroidActivity()!, kind, (action: string, value: number) => {
+      element.dispatchEvent(new UniNativeViewEvent("result", { action, value }))
+    })
+    element.bindAndroidView(this.view)
+    if (source.length > 0) this.view.setSource(uni.getElementById(source == '@scene' || source == '@panel' ? 'paper' : source)?.getAndroidView() ?? null,source == '@scene',source == '@panel')
+  }
+
+  configure(value: number, min: number, max: number, step: number, label: string, disabled: boolean, size: string, color: string, tint: number, live: boolean) {
+    this.view.setStyle(size, color, tint.toFloat(), live)
+    this.view.setValues(value.toDouble(), min.toDouble(), max.toDouble(), step.toDouble(), label, disabled)
+  }
+
+  destroy() {
+    this.view.dispose()
+    UTSAndroid.destroyInstance(this)
+  }
+}
+
+// Bind the three calendar drums to a single native rendering surface.
+export class DateReel {
+  private view: DateReelView
+  constructor(element: UniNativeViewElement) {
+    this.view = new DateReelView(element.getAndroidActivity()!, (value: string) => {
+      element.dispatchEvent(new UniNativeViewEvent("datechange", { value }))
+    })
+    element.bindAndroidView(this.view)
+  }
+  setDate(date: string) { this.view.setDate(date) }
+  destroy() {
+    this.view.stop()
+    UTSAndroid.destroyInstance(this)
+  }
+}
+
+// Bind the counter drums and the badge ink to native frame timing.
+export class GlassText {
+  private view: MotionText
+  constructor(element: UniNativeViewElement, badge: boolean) {
+    this.view = new MotionText(element.getAndroidActivity()!, badge)
+    element.bindAndroidView(this.view)
+  }
+  set(label:string, value:number, mode:string, size:number) {
+    this.view.configure(label,value.toDouble(),mode,size.toFloat())
+  }
+  destroy() { this.view.dispose(); UTSAndroid.destroyInstance(this) }
+}
+
+// Only a completed slide crosses the UI bridge.
+export class GlassConfirm {
+  private view: ConfirmView
+  constructor(element: UniNativeViewElement) {
+    this.view = new ConfirmView(element.getAndroidActivity()!, () => {
+      element.dispatchEvent(new UniNativeViewEvent("arrive", {}))
+    })
+    element.bindAndroidView(this.view)
+  }
+  set(title:string, success:string, disabled:boolean, hint:boolean, threshold:number, state:string) {
+    this.view.configure(title,success,disabled,hint,threshold.toFloat(),state)
+  }
+  destroy() { this.view.dispose(); UTSAndroid.destroyInstance(this) }
+}
+
+export class GlassSwipeGesture {
+  private view:SwipeTouch
+  constructor(element:UniNativeViewElement) {
+    this.view=new SwipeTouch(element.getAndroidActivity()!, (open:boolean)=>{
+      element.dispatchEvent(new UniNativeViewEvent("rowtoggle",{ open }))
+    })
+    element.bindAndroidView(this.view)
+  }
+  set(track:string,face:string,open:boolean,description:string) {
+    this.view.bind(uni.getElementById(track)?.getAndroidView() ?? null,
+      uni.getElementById(face)?.getAndroidView() ?? null,open,description)
+  }
+  destroy() { this.view.dispose(); UTSAndroid.destroyInstance(this) }
+}

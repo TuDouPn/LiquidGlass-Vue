@@ -1,0 +1,60 @@
+<template>
+  <view class="field">
+    <view v-if="showValue || label.length > 0" class="label-row">
+      <text class="label">{{ label }}</text>
+      <glass-counter v-if="showValue && rollValue" :value="current" :group="false" :font-size="13" class="roll" />
+      <text v-else-if="showValue" class="value">{{ current }}</text>
+    </view>
+    <glass-control class="slider" kind="slider" :value="modelValue" :min="min" :max="max" :step="step" :label="label"
+      :disabled="disabled" :size="size" :color="color" :style="{ height: (track * 4.6) + 'px' }"
+      @commit="commit" @preview="preview" @cancel="cancel" />
+  </view>
+</template>
+
+<script setup lang="uts">
+import GlassCounter from '../glass-counter/glass-counter.uvue'
+import GlassControl from '../glass-control/glass-control.uvue'
+const props = withDefaults(defineProps<{
+  modelValue: number
+  label?: string
+  min?: number
+  max?: number
+  step?: number
+  disabled?: boolean
+  size?: string
+  color?: string
+  rollValue?: boolean
+  showValue?: boolean
+}>(), { min: 0, max: 100, step: 1, disabled: false, label: '', size: 'md', color: '#3291FF', showValue: true, rollValue:false })
+const track = computed(() => props.size == 'sm' ? 8 : props.size == 'lg' ? 18 : props.size == 'xl' ? 26 : 12)
+const current = ref(props.modelValue)
+watch(() => props.modelValue, value => { current.value = value })
+function preview(value: number) {
+  current.value = value
+  emit('preview', value)
+}
+function cancel(value: number) {
+  current.value = value
+  emit('cancel', value)
+}
+const emit = defineEmits<{
+  (e: 'update:modelValue', value: number): void
+  (e: 'change', value: number): void
+  (e: 'preview', value: number): void
+  (e: 'cancel', value: number): void
+}>()
+function commit(value: number) {
+  current.value = value
+  emit('update:modelValue', value)
+  emit('change', value)
+}
+</script>
+
+<style>
+.field { margin: 0 -24px; }
+.label-row { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 28px; }
+.label { font-size: 13px; color: #171717; }
+.value { font-size: 13px; color: #53565e; }
+.roll { height: 17px; }
+.slider { margin-top: -2px; }
+</style>

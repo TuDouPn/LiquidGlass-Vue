@@ -1,0 +1,31 @@
+<template>
+  <view>
+    <text class="label">{{ label }}</text>
+    <view id="method-trigger">
+    <glass-card class="button" :source="source" :radius="28" :inset="0" :raised="false" @tap="toggle">
+      <view class="line"><text class="value">{{ current }}</text><text class="chevron">{{ open ? '⌃' : '⌄' }}</text></view>
+    </glass-card>
+    </view>
+  </view>
+</template>
+<script setup lang="uts">
+import GlassCard from '../glass-card/glass-card.uvue'
+import { showPanel, dismissPanel } from '../overlay.uts'
+const props = defineProps<{ label: string, options: any[], modelValue: string, source: string }>()
+const emit = defineEmits<{ (e: 'update:modelValue', value: string): void, (e: 'open', value: boolean): void }>()
+const current = computed(() => props.options.find(option=>option.value == props.modelValue)?.label ?? '')
+const open = ref(false)
+function toggle() {
+  if (dismissPanel('method-trigger')) return
+  showPanel('method-trigger','select',props.options,props.modelValue,(item:any)=>emit('update:modelValue',item.value),
+    ()=>{ open.value=true; emit('open',true) },()=>{ open.value=false; emit('open',false) })
+}
+onUnmounted(()=>dismissPanel('method-trigger'))
+</script>
+<style>
+.label { font-size: 16px; color: #162f34; font-weight: bold; margin-bottom: 10px; }
+.button { height: 56px; box-shadow: 0 6px 12px rgba(25,62,71,0.07); }
+.line { flex: 1; flex-direction: row; align-items: center; justify-content: space-between; padding: 0 22px; }
+.value { color: #162f34; font-size: 15px; }
+.chevron { font-size: 18px; color: #506b6b; }
+</style>

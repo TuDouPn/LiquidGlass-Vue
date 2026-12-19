@@ -1,0 +1,432 @@
+diff --git a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassRenderer.kt b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassRenderer.kt
+--- a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassRenderer.kt
++++ b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassRenderer.kt
+@@ -14,8 +14,8 @@
+ // only the background subtree into the input Surface, never the window.
+ internal class GlassRenderer(
+     private val output: SurfaceTexture,
+-    private var width: Int,
+-    private var height: Int,
++    private val width: Int,
++    private val height: Int,
+     private val kind: String,
+     private val density: Float,
+     private val ready: (Surface?) -> Unit,
+@@ -42,7 +42,6 @@
+             if (closed) return@post
+             try {
+                 initEgl()
+-                if (scene==null) windows.add(this)
+                 if (scene!=null) {
+                     val pass=WavePass(width,height,scene)
+                     wave=pass
+@@ -90,25 +89,6 @@
+         }
+     }
+ 
+-    // A height transition (accordion, search) can allocate dozens of EGL
+-    // windows if we recreate a renderer at each intermediate layout.
+-    fun resize(w:Int,h:Int) {
+-        worker.post {
+-            if (closed) return@post
+-            try {
+-                makeCurrent()
+-                width=w
+-                height=h
+-                camera?.setDefaultBufferSize(w,h)
+-                if (camera!=null) bind2D(1,w,h)
+-                track=null
+-                glUseProgram(program)
+-                uniforms=GlassUniforms(program,w,h,density,kind)
+-                ready(input)
+-            } catch(e:Exception) { failed(e.message ?: "resize") }
+-        }
+-    }
+-
+     private fun bind2D(index: Int, w: Int, h: Int) {
+         glActiveTexture(GL_TEXTURE0 + index)
+         glBindTexture(GL_TEXTURE_2D, textures[index])
+@@ -264,18 +244,15 @@
+         val reflection = frame.reflection
+         if (reflection!=null) {
+             glActiveTexture(GL_TEXTURE3)
+-            if (reflection.image==null) glBindTexture(GL_TEXTURE_2D,mirror?.texture ?: 0)
+-            else {
+-                if (sharedAround[0]==0) glGenTextures(1,sharedAround,0)
+-                glBindTexture(GL_TEXTURE_2D,sharedAround[0])
+-                if (lastAround?.get()!==reflection.image) {
+-                    android.opengl.GLUtils.texImage2D(GL_TEXTURE_2D,0,reflection.image,0)
+-                    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR_MIPMAP_LINEAR)
+-                    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,GL_CLAMP_TO_EDGE)
+-                    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,GL_CLAMP_TO_EDGE)
+-                    glGenerateMipmap(GL_TEXTURE_2D)
+-                    lastAround=java.lang.ref.WeakReference(reflection.image)
+-                }
++            if (sharedAround[0]==0) glGenTextures(1,sharedAround,0)
++            glBindTexture(GL_TEXTURE_2D,sharedAround[0])
++            if (lastAround?.get()!==reflection.image) {
++                android.opengl.GLUtils.texImage2D(GL_TEXTURE_2D,0,reflection.image,0)
++                glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR_MIPMAP_LINEAR)
++                glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,GL_CLAMP_TO_EDGE)
++                glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,GL_CLAMP_TO_EDGE)
++                glGenerateMipmap(GL_TEXTURE_2D)
++                lastAround=java.lang.ref.WeakReference(reflection.image)
+             }
+             glActiveTexture(GL_TEXTURE0)
+         }
+@@ -296,14 +273,12 @@
+         if (closed) return
+         closed = true
+         worker.post {
+-            windows.remove(this)
+             camera?.setOnFrameAvailableListener(null)
+             input?.release()
+             camera?.release()
+             if (!ownsContext) return@post
+             if (window != EGL_NO_SURFACE) {
+                 if (eglMakeCurrent(display, window, window, context)) {
+-                    if (users==1) { mirror?.close(); mirror=null }
+                     wave?.dispose()
+                     wave=null
+                     if (framebuffer != 0) glDeleteFramebuffers(1, intArrayOf(framebuffer), 0)
+@@ -331,25 +306,6 @@
+         // Android windows on one GL thread and retain their independent textures.
+         private val worker = Handler(HandlerThread("LiquidGlass").apply { start() }.looper)
+         private var users = 0
+-        private val windows = mutableSetOf<GlassRenderer>()
+-        private var mirror:MirrorPlane?=null
+-        private fun activate():GlassRenderer? {
+-            val view=windows.firstOrNull { !it.closed } ?: return null
+-            view.makeCurrent()
+-            return view
+-        }
+-        fun captureMirror(root:android.view.View,w:Int,h:Int,done:(Boolean)->Unit) {
+-            worker.post {
+-                try {
+-                    val renderer=activate() ?: error("No active glass")
+-                    if (mirror?.fits(w,h)!=true) {
+-                        mirror?.close()
+-                        mirror=MirrorPlane(w,h,renderer.link(COPY),worker) { activate()!=null }
+-                    }
+-                    mirror!!.record(root,done)
+-                } catch (_:Exception) { root.post { done(false) } }
+-            }
+-        }
+         private val sharedAround = IntArray(1)
+         private var lastAround: java.lang.ref.WeakReference<android.graphics.Bitmap>? = null
+         private val programs = mutableMapOf<String, Int>()
+diff --git a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassTexture.kt b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassTexture.kt
+--- a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassTexture.kt
++++ b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassTexture.kt
+@@ -215,14 +215,9 @@
+         if (origin[0]-location[0] != sampledX || origin[1]-location[1] != sampledY) refresh()
+     }
+ 
+-    internal fun reflect():Boolean {
+-        if (snapshot!=null || control || !isShown || width<=0 || height<=0 || alpha==0f ||
+-            params.tint>=1f || params.tile!=null || !getLocalVisibleRect(android.graphics.Rect())) return false
+-        if (!ready || !cached || queued || busy || disposed || mode==0) return false
+-        getLocationInWindow(location)
+-        busy=true
+-        renderer?.redraw(params.copy(reflection=GlassScene.sample(this,location)))
+-        return true
++    internal fun reflect() {
++        if (snapshot==null && !control && isShown && width>0 && height>0 &&
++            getLocalVisibleRect(android.graphics.Rect())) refresh()
+     }
+ 
+     fun refresh() {
+@@ -364,13 +359,7 @@
+     }
+ 
+     override fun onSurfaceTextureAvailable(surface: SurfaceTexture, w: Int, h: Int) = open(surface)
+-    override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, w: Int, h: Int) {
+-        val current=renderer
+-        if (current==null || w<=0 || h<=0) { open(surface); return }
+-        ready=false
+-        cached=false
+-        current.resize(w,h)
+-    }
++    override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, w: Int, h: Int) = open(surface)
+     override fun onSurfaceTextureUpdated(surface: SurfaceTexture) {}
+     override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
+         close()
+diff --git a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassScene.kt b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassScene.kt
+--- a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassScene.kt
++++ b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassScene.kt
+@@ -18,19 +18,15 @@
+ import android.widget.PopupWindow
+ import kotlin.math.*
+ 
+-internal data class Reflection(val image:Bitmap?, val x:Int, val y:Int, val w:Int, val h:Int)
++internal data class Reflection(val image:Bitmap, val x:Int, val y:Int, val w:Int, val h:Int)
+ 
+ object GlassScene {
+     private val ui = Handler(Looper.getMainLooper())
+     private var active: Sweep? = null
+     private var serial = 0
+     private var pending:Runnable? = null
+-    private var retained:java.lang.ref.WeakReference<Bitmap>?=null
+-    private var opening:Bitmap?=null
+-    internal val snapshot:Bitmap? get() = opening ?: retained?.get()
++    internal var snapshot:Bitmap? = null
+     private var around:Bitmap? = null
+-    private var gpu=false
+-    private var revision=0
+     private val planes = java.util.WeakHashMap<GlassTexture,Boolean>()
+     internal fun add(v:GlassTexture) { planes[v] = true }
+     internal fun remove(v:GlassTexture) { planes.remove(v) }
+@@ -61,11 +57,10 @@
+         val id = ++serial
+         copy(a,1f) { bmp ->
+             if (serial==id) {
+-                opening=bmp
+-                retained=if (bmp==null) null else java.lang.ref.WeakReference(bmp)
++                snapshot=bmp
+                 done()
+                 // Each open panel owns its image after it binds.
+-                ui.postDelayed({ if (serial==id) opening=null },1200)
++                ui.postDelayed({ if (serial==id) snapshot=null },1200)
+             }
+         }
+     }
+@@ -75,41 +70,18 @@
+             pending=null
+             if (active!=null || !a.hasWindowFocus()) return@Runnable
+             val version = serial
+-            val root=a.window.decorView
+-            val scale=0.5f/a.resources.displayMetrics.density
+-            val ticket=++revision
+-            fun publish(gpuImage:Boolean,bitmap:Bitmap?) {
+-                if (ticket!=revision || version!=serial || active!=null || a.isDestroyed) return
+-                gpu=gpuImage
+-                around=bitmap
+-                val visible=planes.keys.filter { it.isShown }
+-                // Reuse the backdrop. Rebinding the updated reflection does
+-                // not require another recording of every card on the page.
+-                val queue=visible.iterator()
+-                val distribute=object:Runnable {
+-                    override fun run() {
+-                        if (ticket!=revision || version!=serial || active!=null || !root.isAttachedToWindow) return
+-                        // One new rim per display tick avoids an EGL swap burst.
+-                        // Busy lenses already pick up the latest scene when drawn.
+-                        while (queue.hasNext()) {
+-                            if (queue.next().reflect()) break
+-                        }
+-                        if (queue.hasNext()) root.postOnAnimation(this)
+-                    }
++            copy(a,0.5f/a.resources.displayMetrics.density) { image ->
++                if (image!=null && version==serial && active==null) {
++                    around=image
++                    for (plane in planes.keys.toList()) plane.reflect()
+                 }
+-                root.postOnAnimation(distribute)
+             }
+-            GlassRenderer.captureMirror(root,(root.width*scale).roundToInt(),(root.height*scale).roundToInt()) { ok ->
+-                if (ok) publish(true,null)
+-                else if (ticket==revision && !a.isDestroyed) copy(a,scale) { bitmap -> publish(false,bitmap) }
+-            }
+         }
+         pending=task
+         ui.postDelayed(task,240)
+     }
+     internal fun sample(v:View, pos:IntArray):Reflection? {
+-        val image=around
+-        if (!gpu && image==null) return null
++        val image=around ?: return null
+         val root=v.rootView
+         if (root.width==0 || root.height==0) return null
+         return Reflection(image,pos[0],pos[1],root.width,root.height)
+@@ -149,10 +121,7 @@
+     fun clear() {
+         interrupt()
+         ++serial
+-        opening=null
+-        retained=null
+-        gpu=false
+-        ++revision
++        snapshot=null
+         around=null
+         pending?.let { ui.removeCallbacks(it) }
+         pending=null
+diff --git a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassUniforms.kt b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassUniforms.kt
+--- a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassUniforms.kt
++++ b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/GlassUniforms.kt
+@@ -113,13 +113,8 @@
+         glUniform1i(id("uAround"),if (env!=null) 3 else 2)
+         if (env!=null) {
+             // PixelCopy is top-down. Invert the box instead of flipping the bitmap on the CPU.
+-            if (env.image==null) {
+-                set("uAroundBox",-env.x/unit,-env.y/unit,env.w/unit,env.h/unit)
+-                set("uAroundScale",0.5f*unit/dp)
+-            } else {
+-                set("uAroundBox",-env.x/unit,(env.h-env.y)/unit,env.w/unit,-env.h/unit)
+-                set("uAroundScale",env.image.width*unit/env.w)
+-            }
++            set("uAroundBox",-env.x/unit,(env.h-env.y)/unit,env.w/unit,-env.h/unit)
++            set("uAroundScale",env.image.width*unit/env.w)
+         }
+         set("uReach",reach)
+         set("uSoft",reach)
+diff --git a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/MirrorPlane.kt b/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/MirrorPlane.kt
+deleted file mode 100644
+--- a/uni-app-x/uni_modules/liquid-glass/utssdk/app-android/MirrorPlane.kt
++++ /dev/null
+@@ -1,99 +0,0 @@
+-// A single low-resolution image per window. Keep it GPU-resident and share
+-// the same mip chain between all visible rims, like engine.ts's around pass.
+-package uts.sdk.modules.liquidGlass
+-
+-import android.graphics.SurfaceTexture
+-import android.opengl.GLES11Ext.GL_TEXTURE_EXTERNAL_OES
+-import android.opengl.GLES30.*
+-import android.os.Handler
+-import android.os.Looper
+-import android.view.Surface
+-import android.view.View
+-import android.util.Log
+-
+-internal class MirrorPlane(private val w:Int, private val h:Int, private val program:Int,
+-                          private val worker:Handler, private val current:()->Boolean) {
+-    private val ui=Handler(Looper.getMainLooper())
+-    private val names=IntArray(2)
+-    private val fb=IntArray(1)
+-    private val matrix=FloatArray(16)
+-    private val image:SurfaceTexture
+-    private val input:Surface
+-    private var next:((Boolean)->Unit)?=null
+-    @Volatile private var closed=false
+-    val texture get()=names[1]
+-    init {
+-        glGenTextures(2,names,0)
+-        glActiveTexture(GL_TEXTURE0)
+-        glBindTexture(GL_TEXTURE_EXTERNAL_OES,names[0])
+-        glTexParameteri(GL_TEXTURE_EXTERNAL_OES,GL_TEXTURE_MIN_FILTER,GL_LINEAR)
+-        glTexParameteri(GL_TEXTURE_EXTERNAL_OES,GL_TEXTURE_MAG_FILTER,GL_LINEAR)
+-        image=SurfaceTexture(names[0])
+-        image.setDefaultBufferSize(w,h)
+-        image.setOnFrameAvailableListener({ update() },worker)
+-        input=Surface(image)
+-        glBindTexture(GL_TEXTURE_2D,names[1])
+-        glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,w,h,0,GL_RGBA,GL_UNSIGNED_BYTE,null)
+-        glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR_MIPMAP_LINEAR)
+-        glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR)
+-        glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,GL_CLAMP_TO_EDGE)
+-        glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,GL_CLAMP_TO_EDGE)
+-        glGenFramebuffers(1,fb,0)
+-        glBindFramebuffer(GL_FRAMEBUFFER,fb[0])
+-        glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,names[1],0)
+-        check(glCheckFramebufferStatus(GL_FRAMEBUFFER)==GL_FRAMEBUFFER_COMPLETE)
+-        glBindFramebuffer(GL_FRAMEBUFFER,0)
+-    }
+-    fun fits(width:Int,height:Int)=width==w && height==h
+-    fun record(root:View,done:(Boolean)->Unit) {
+-        next=done
+-        ui.post {
+-            if (closed || !root.isAttachedToWindow || root.width<=0 || root.height<=0) {
+-                done(false)
+-                return@post
+-            }
+-            try {
+-                val c=input.lockHardwareCanvas()
+-                try {
+-                    c.drawColor(android.graphics.Color.WHITE)
+-                    c.scale(w.toFloat()/root.width,h.toFloat()/root.height)
+-                    root.draw(c)
+-                } finally { input.unlockCanvasAndPost(c) }
+-            } catch(e:Exception) {
+-                Log.w("LGVapor","reflection capture",e)
+-                done(false)
+-            }
+-        }
+-    }
+-    private fun update() {
+-        if (closed) return
+-        val done=next ?: return
+-        next=null
+-        val ok=try {
+-            check(current())
+-            glActiveTexture(GL_TEXTURE0)
+-            glBindTexture(GL_TEXTURE_EXTERNAL_OES,names[0])
+-            image.updateTexImage()
+-            image.getTransformMatrix(matrix)
+-            glBindFramebuffer(GL_FRAMEBUFFER,fb[0])
+-            glViewport(0,0,w,h)
+-            glUseProgram(program)
+-            glUniformMatrix4fv(glGetUniformLocation(program,"transform"),1,false,matrix,0)
+-            glDrawArrays(GL_TRIANGLES,0,3)
+-            glBindFramebuffer(GL_FRAMEBUFFER,0)
+-            glBindTexture(GL_TEXTURE_2D,names[1])
+-            glGenerateMipmap(GL_TEXTURE_2D)
+-            glGetError()==GL_NO_ERROR
+-        } catch(e:Exception) { Log.w("LGVapor","reflection texture",e); false }
+-        ui.post { done(ok) }
+-    }
+-    fun close() {
+-        closed=true
+-        next=null
+-        image.setOnFrameAvailableListener(null)
+-        image.release()
+-        input.release()
+-        glDeleteFramebuffers(1,fb,0)
+-        glDeleteTextures(2,names,0)
+-    }
+-}
+diff --git a/uni-app-x/pages/roam/index.uvue b/uni-app-x/pages/roam/index.uvue
+--- a/uni-app-x/pages/roam/index.uvue
++++ b/uni-app-x/pages/roam/index.uvue
+@@ -142,8 +142,12 @@
+ function command(key: string) {
+   menu.value = key == 'order' ? (menu.value=='order' ? 'main' : 'order') : ''
+   if (key == 'time') trip.showTime = !trip.showTime
+-  if (key == 'about') about.value = true
+-  if (key == 'reset') reset.value = true
++  if (key == 'about' || key == 'reset') {
++    setTimeout(() => freezeGlass(() => {
++      if (key == 'about') about.value = true
++      else reset.value = true
++    }),48)
++  }
+   if (key == 'forward' || key == 'reverse') trip.order = key
+ }
+ 
+@@ -168,7 +172,7 @@
+ watch(() => trip.insurance, v => roamEvent('Switch=' + v))
+ watch(() => trip.mode, v => roamEvent('Method=' + v))
+ watch(expanded, v => roamEvent('Accordion=' + v.length))
+-watch([tab,expanded,packed], () => updateReflections())
++watch([tab,place,expanded,packed], () => updateReflections())
+ onReady(() => updateReflections())
+ onHide(() => { dismissPanel(); releaseGlass() })
+ onShow(() => updateReflections())
+diff --git a/uni-app-x/uni_modules/liquid-glass/components/glass-carousel/glass-carousel.uvue b/uni-app-x/uni_modules/liquid-glass/components/glass-carousel/glass-carousel.uvue
+--- a/uni-app-x/uni_modules/liquid-glass/components/glass-carousel/glass-carousel.uvue
++++ b/uni-app-x/uni_modules/liquid-glass/components/glass-carousel/glass-carousel.uvue
+@@ -1,9 +1,9 @@
+ <template>
+   <view class="frame" :style="{height: height + 'px'}">
+     <view :id="sceneId" class="scene">
+-      <swiper class="slides" :current="modelValue-1" :duration="430" @change="changed" @animationfinish="settled">
++      <swiper class="slides" :current="modelValue-1" :duration="430" @change="changed" @animationfinish="revision++">
+         <swiper-item v-for="item in items" :key="item.id">
+-          <image class="art" :src="folder + '/' + item.id + '.png'" mode="aspectFill" @load="settled" />
++          <image class="art" :src="folder + '/' + item.id + '.png'" mode="aspectFill" @load="revision++" />
+           <view class="caption"><text class="eyebrow">{{ item.en }}</text><text class="title">{{ item.label }}</text></view>
+         </swiper-item>
+       </swiper>
+@@ -24,15 +24,11 @@
+   </view>
+ </template>
+ <script setup lang="uts">
+-import { updateReflections } from '@/uni_modules/liquid-glass'
+ import GlassCard from '../glass-card/glass-card.uvue'
+ const props = defineProps<{ viewport: number, modelValue: number, items: any[], folder: string, sceneId: string }>()
+ const emit = defineEmits<{ (e: 'update:modelValue', value: number): void }>()
+ const revision = ref(0)
+ const height = computed(() => Math.min(315, Math.max(215, props.viewport * 0.58)))
+-// The lenses track the moving source via live. Refresh their surroundings
+-// from the settled scene, including when a cached slide image loads late.
+-function settled() { revision.value++; updateReflections() }
+ function valid(step: number) { return props.modelValue + step >= 1 && props.modelValue + step <= props.items.length }
+ function move(step: number) { if (valid(step)) select(props.modelValue + step) }
+ function select(value: number) { if (value != props.modelValue) emit('update:modelValue', value) }

@@ -1,8 +1,8 @@
 # LiquidGlass · uni-app 实验版
 
-目标为 Vue 3 的 H5 和 App-Vue。默认打开 [漫游](src/pages/roam/index.vue)，原来的 [波形示例](src/pages/index/index.vue) 保留在 `/#/pages/index/index`。当前不支持小程序、nvue 或 uni-app x。
+本目录保留 Vue 3 的 H5 和 App-Vue 基线。默认打开 [漫游](src/pages/roam/index.vue)，[波形示例](src/pages/index/index.vue) 保留在 `/#/pages/index/index`。当前不支持小程序或 nvue。
 
-Android 后续实验见 [uni-app x 蒸汽模式验证计划](VAPOR-PLAN.md)，包含原型范围、真机操作和正式 APK 对照方法。
+Android 组件验证的主工程已移至 [uni-app x 蒸汽模式](../uni-app-x/README.md)。参阅[特效移植与四轮真机复测](../perf/results/uni-android-vapor-motion-20261219/README.md)、[漫游 23 类组件首次验证](../perf/results/uni-android-20261219/README.md)、[早期四组件真机记录](../uni-app-x/ANDROID.md)和[正式 APK 对照计划](VAPOR-PLAN.md)。
 
 ## 漫游
 
