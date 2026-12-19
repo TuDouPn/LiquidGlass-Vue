@@ -25,16 +25,29 @@ const updates = [
   ...Array.from(releases, ([release, changes]) => ({
     date: changes[0].date,
     title: release === 'unreleased' ? ['待发布组件更新', 'Upcoming component updates']
+      : release === '0.7.0' ? ['v0.7.0 底部抽屉与滑动列表退场动画', 'v0.7.0 Sheet and Swipe List exit animations']
       : release === '0.6.0' ? ['v0.6.0 底部导航栏', 'v0.6.0 Tab Bar']
       : release === '0.6.1' ? ['v0.6.1 手风琴布局修复', 'v0.6.1 Accordion layout fix']
       : [`v${release} 组件交互修复`, `v${release} Component interaction fixes`],
     changes,
-    links: release === '0.6.0' ? [
+    links: release === '0.7.0' ? [
+      { path: '/components/sheet', label: ['体验底部抽屉', 'Try Sheet'] },
+      { path: '/components/swipe-list#examples', label: ['切换退场动画', 'Try exit animations'] },
+    ] : release === '0.6.0' ? [
       { path: '/components/tab-bar', label: ['体验底部导航栏', 'Try Tab Bar'] },
     ] : release === '0.6.1' ? [
       { path: '/components/accordion#examples', label: ['查看手风琴示例', 'View Accordion examples'] },
     ] : [],
   })),
+  {
+    date: '2026-12-19',
+    title: ['玻璃实验室与示例代码', 'Glass Playground and example code'],
+    description: [
+      '选择材质预设，调节折射、色散和磨砂等参数，拖动玻璃观察效果。自选背景图片仅在本地处理。修复 Windows 换行导致复制示例时保留站内翻译依赖的问题。',
+      'Choose a material preset, adjust refraction, dispersion and blur, and drag the glass over a background. Your photos stay on your device. Copied examples now omit the site translation import even with Windows line endings.',
+    ],
+    links: [{ path: '/playground', label: ['打开玻璃实验室', 'Open the playground'] }],
+  },
   {
     date: '2026-12-17',
     title: ['首页入场动画', 'Homepage introduction'],

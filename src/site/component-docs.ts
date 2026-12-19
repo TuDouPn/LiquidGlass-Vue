@@ -9,6 +9,28 @@ interface ComponentDoc {
 }
 
 export const getComponentDocs = (t: (chinese: string, english: string) => string) => ({
+  sheet: {
+    use: t('点开唱片，点击或拖动顶部横线，在 30%、60% 和 90% 三档高度之间切换。每档都能独立滚动播放队列，滑到列表两端也不会改变抽屉高度。打开“快速开合”可以体验两倍速。', 'Open the record and tap or drag the top handle to switch between 30%, 60% and 90% heights. The queue scrolls independently at every height, even at the ends of the list. Turn on Quick to try double speed.'),
+    example: t('音乐通知中心 · 选择退场动画，打开通知后左滑删除', 'Music notifications · Choose an exit animation, open the sheet and swipe left to delete'),
+    accessibility: [
+      t('用 title 命名对话框。把手支持点击循环切换、上下键分档调整和 Home / End 跳到两端。', 'Provide a title for the dialog. Click the handle to cycle through heights, use Up or Down to step, or Home and End to reach the limits.'),
+      t('Tab 在面板内移动。默认按 Esc 关闭并返回原来的焦点。关闭手势退出时，保留标题栏的关闭按钮。', 'Tab stays inside the sheet. Escape dismisses it by default and focus returns to the opener. The close button remains available when gestures are disabled.'),
+    ],
+    api: [
+      ['v-model', 'boolean', t('是否打开底部抽屉。', 'Whether the sheet is open.')],
+      ['title / description', 'string / string', t('必填标题和可选说明。', 'Required title and optional description.')],
+      ['snapPoints', 'readonly number[]', t('可用视口高度的比例，大于 0 且不超过 1。默认 [0.6, 0.9]。自动排序去重，全部无效时使用 [0.6]。', 'Fractions of the available viewport height in (0, 1]. Defaults to [0.6, 0.9]. Sorted and deduplicated, with [0.6] if none are valid.')],
+      ['v-model:snap', 'number', t('当前高度比例，例如 0.6。未绑定时每次打开从最低档开始。', 'Current fraction, e.g. 0.6. Without this binding the sheet opens at the lowest stop each time.')],
+      ['draggable / dismissible', 'boolean / boolean', t('分别控制把手拖动和通过下拉把手、点遮罩或按 Esc 关闭，默认均开启。关闭按钮始终可用。', 'Enable dragging the handle and dismissal by pulling it down, tapping the backdrop or pressing Escape. Both default to true. The close button remains available.')],
+      ['tempo', "'default' | 'quick'", t('默认 1 倍速，quick 为 2 倍速。省略时继承 setGlassTempo()。', 'Default plays at 1× and quick at 2×. Inherits setGlassTempo() when omitted.')],
+      ['speed', 'number', t('打开、关闭和松手停靠的速度倍率，限制在 0.5 到 3 之间。显式设置时优先于 tempo。减少动态效果模式保留简化动画。', 'Speed multiplier for opening, closing and settling, clamped to 0.5–3. Overrides tempo. Reduced motion keeps its simplified animation.')],
+      ['handleLabel / closeLabel', 'string / string', t('调整高度和关闭按钮的可访问名称。', 'Accessible labels for the resize handle and close button.')],
+      ['tint / blur / dim', 'number', t('玻璃色罩强度、模糊半径（px）和遮罩强度，默认 0.74、12、0.28。示例中的透明度为 (1 − tint) × 100%，只影响玻璃底色。', 'Glass tint, blur radius in px and backdrop opacity. Defaults to 0.74, 12 and 0.28. The example uses (1 − tint) × 100% for transparency. It affects only the glass tint.')],
+      ['optics / live', 'GlassOptics / boolean', t('微调光学效果。仅在背景持续变化时开启 live。', 'Tune the glass optics. Enable live only for a moving background.')],
+      ['default / footer / background', 'slots', t('可滚动内容、固定底栏及可选的随面板展开而缩小的背景。', 'Scrollable content, pinned footer and optional background that scales down as the sheet opens.')],
+      ['@open-change-complete', '(open: boolean) => void', t('打开或关闭动画结束后触发。', 'Fires when the opening or closing motion finishes.')],
+    ],
+  },
   button: {
     use: t('适合单次操作，例如播放、保存和工具栏动作。透明玻璃会折射后方的图像与纹理，着色版本从按钮的背景色取色。', 'Use it for one-off actions such as playing, saving, or triggering a toolbar action. Clear glass refracts images and textures behind it, while tinted glass takes its color from the button background.'),
     example: t('按钮属性并排对比', 'Button props side by side'),
@@ -284,10 +306,15 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
     ],
   },
   'swipe-list': {
-    use: t('适用于通知、消息和任务列表。每行显示 title 和 description，左滑露出操作，右滑收起。列表一次打开一行。', 'Use for notifications, messages, or tasks. Each row shows a title and description. Swipe left to reveal actions and right to close them. One row opens at a time.'),
-    accessibility: [t('可通过行内按钮展开，按 Tab 进入操作按钮，按 Esc 收起并返回行内按钮。纵向滑动仍可滚动页面。', 'Open a row with its disclosure button, press Tab to reach the actions, and press Escape to close and return focus to the disclosure. Vertical swipes still scroll the page.')],
+    use: t('适用于通知、消息和任务列表。左滑展开操作，右滑收起，一次只展开一行。从 items 移除一项时，整行播放退场动画，后面的行平滑补位。标为已读时保留原 id，就只会收起操作。', 'Use for notifications, messages, or tasks. Swipe left to reveal actions and right to close them. One row opens at a time. Removing an item plays its exit animation as the following rows move up. Keep the id when marking a message as read to close the actions without removing the row.'),
+    example: t('切换退场动画，点击「播放退场」或左滑删除', 'Choose an animation, then select Play exit or swipe left to delete'),
+    accessibility: [
+      t('按 Tab 进入操作按钮，按 Esc 收起并返回行内按钮。纵向滑动仍可滚动页面。', 'Press Tab to reach actions, and Escape to close and return focus to the disclosure. Vertical swipes still scroll the page.'),
+      t('移除当前行后，键盘焦点移至相邻行。开启「减少动态效果」时跳过退场动画。', 'Removing the focused row moves focus to a neighbouring row. Reduced motion skips exit animations.'),
+    ],
     api: [
-      ['items', 'GlassSwipeListItem[]', t('每项包含唯一 id、title、description，可通过 actions 覆盖该行操作。', 'Each row has a unique id, title, and description. Set actions on a row to override the list defaults.')],
+      ['exitAnimation', 'GlassSwipeListExitAnimation', t('退场效果可选 particles（光感粒子，默认）、slide（惯性滑出）、scale（缩放淡出）、fold（折叠收起）、liquid（液态溶解）。液态溶解会将整行收拢成水滴，再融合消失。', 'Choose particles (default), slide, scale, fold, or liquid. The liquid effect draws the row into droplets that merge and disappear.')],
+      ['items', 'GlassSwipeListItem[]', t('每项包含稳定且唯一的 id、title、description，可用 actions 覆盖该行操作。清空时传入空数组，保持列表挂载，让最后一行完成退场。', 'Each item has a stable, unique id, a title and a description. Set actions on a row to override the list defaults. Pass an empty array and keep the list mounted so the last row can finish its exit.')],
       ['actions', 'GlassSwipeListAction[]', t('默认操作。每项包含 id 和 label，支持 GlassButton 的 material、tint 和 disabled，也支持 color 和 radius。', 'Default actions. Each has an id and label, and supports GlassButton material, tint, and disabled, plus color and radius.')],
       ['gap / radius / actionRadius', 'number | string', t('列表行距、信息卡圆角及默认操作按钮圆角。数字按像素计算。', 'Row gap, card corner radius, and default action radius. Numbers are in pixels.')],
       ['tint / blur', 'number', t('信息卡的色罩强度与背景模糊程度。留空时使用 GlassCard 默认值。', 'Row backdrop tint and blur. Defaults to the GlassCard settings.')],

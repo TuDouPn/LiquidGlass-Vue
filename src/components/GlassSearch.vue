@@ -290,7 +290,8 @@ const chipClass =
           </span>
         </div>
         <div ref="body">
-          <div v-if="open || leaving" aria-hidden="true" class="mx-4 h-px bg-current/10" />
+          <div v-if="open || leaving" aria-hidden="true" class="mx-4 h-px bg-current/10 transition-opacity duration-200 ease-out motion-reduce:transition-none"
+            :class="open ? 'opacity-100' : 'opacity-0'" />
           <div v-if="(open || leaving) && shown.chips.length > 1" class="flex gap-1.5 overflow-x-auto px-3 pt-2.5 [scrollbar-width:none]">
             <button v-for="entry in shown.chips" :key="entry.value" type="button" data-glass-pick="" aria-pressed="false"
               :tabindex="open ? 0 : -1" :class="chipClass" @click="pick(entry.value)">

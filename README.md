@@ -4,7 +4,7 @@
 
 [![观看 LiquidGlass-Vue 演示视频](docs/assets/readme-preview.png)](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4)
 
-为 Vue 3 打造的液态玻璃组件库。玻璃表面会实时折射背后的颜色和图案，边缘带有高光和轻微色散。项目包含 24 个组件、扫幕转场，以及带交互演示、源码和 API 说明的中英文文档站。
+为 Vue 3 打造的液态玻璃组件库。玻璃表面会实时折射背后的颜色和图案，边缘带有高光和轻微色散。项目包含 25 个组件、扫幕转场，以及带交互演示、源码和 API 说明的中英文文档站。
 
 [观看视频](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4) · [在线体验](https://www.shenduzhiyou.com/) · [本地预览](#本地预览) · [安装到项目](#安装到项目) · [组件一览](#组件一览) · [参与贡献](#参与贡献)
 
@@ -73,12 +73,22 @@ const count = ref(0)
 | 操作 | `GlassButton`、`GlassActionButton`、`GlassButtonGroup`、[GlassTabBar](src/site/examples/tab-bar.vue)、`GlassTabs`、`GlassSlideToConfirm`、`GlassSwipeList`、`GlassDropdownMenu`、`GlassMenu` |
 | 展示 | `GlassCard`、`GlassCarousel`、`GlassBadge`、`GlassPopover`、`GlassAccordion` |
 | 表单 | `GlassInput`、`GlassSearch`、`GlassSelect`、`GlassSlider`、`GlassSwitch`、`GlassCheckbox`、`GlassDateReel` |
-| 反馈 | `GlassThinkingOrbs`、`GlassDialog`、`GlassToaster` 与 `toast()` |
+| 反馈 | `GlassThinkingOrbs`、[GlassSheet](src/site/examples/sheet.vue)、`GlassDialog`、`GlassToaster` 与 `toast()` |
 | 页面转场 | `sweepPage()` 与 `sweepFrom()` |
 
 查看 [交互示例源码](src/site/examples/) 或 [完整导出清单](src/components/index.ts)。
 
 [GlassTabBar](src/site/examples/tab-bar.vue) 支持 `mode="both"`（默认图文）、`mode="icon"`（仅图标）和 `mode="text"`（仅文字）。默认向下滚动时图文收为图标，单独指定的图标或文字模式保持不变。可用 `:mode="{ expanded: 'both', collapsed: 'text' }"` 分别指定展开和收起时的显示方式。每项都要提供 `label`，缺少图标时自动显示文字。
+
+[GlassSheet](src/site/examples/sheet.vue) 用 `v-model` 控制开关，用 `v-model:snap` 读写高度比例。设置 `:snap-points="[0.3, 0.6, 0.9]"` 并将 `snap` 初始化为 `0.6`，抽屉就会从视口高度的 60% 开始。点击或拖动顶部把手切换高度。默认插槽的内容在每档都能独立滚动，`#footer` 放固定操作。
+
+在[音乐通知示例](src/site/examples/sheet-variants.vue)中，先在抽屉外选择通知退场动画、调节开合速度和玻璃透明度，再点「查看通知」。左滑一条通知可切换已读状态或删除。用 `:tint="(100 - transparency) / 100"` 把百分比换算为色罩强度，内容和模糊半径保持不变。抽屉默认在移动时复用背景，视频等动态背景可开启 `live`。
+
+[GlassSwipeList](src/site/examples/swipe-list-variants.vue) 的 `exitAnimation` 支持 `particles`（默认，光感粒子）、`slide`（惯性滑出）、`scale`（缩放淡出）、`fold`（折叠收起）和 `liquid`（液态溶解）。例如 `<GlassSwipeList :items="items" exit-animation="liquid" />`。从 `items` 移除一项时整行退场，后面的行平滑补位。保留每项的稳定 `id`，清空时传入空数组并保持列表挂载。系统开启「减少动态效果」时立即移除。
+
+在[音乐通知示例](src/site/examples/sheet-variants.vue)中，先在抽屉外调节开合速度和玻璃透明度，再点「查看通知」。抽屉内使用 `GlassSwipeList`，左滑一条通知可切换已读状态或删除。删除时，整行化成光点，后面的通知平滑补位。用 `:tint="(100 - transparency) / 100"` 把百分比换算为色罩强度，内容和模糊半径保持不变。抽屉默认在移动时复用背景，视频等动态背景可开启 `live`。
+
+在[玻璃实验室](https://www.shenduzhiyou.com/playground)选择材质预设，调整折射、色散和磨砂等参数，拖动玻璃观察效果。也可以用本地图片作为背景，图片仅在浏览器内处理。
 
 ## 渲染与兼容性
 
@@ -116,7 +126,7 @@ function attachGlass(view: GlassView) {
 
 组件源码在 [`src/components/`](src/components/)，玻璃渲染和动效代码在 [`src/components/upstream/`](src/components/upstream/)，文档站和示例在 [`src/site/`](src/site/)。文档站产物输出到 `dist/`，组件库产物输出到 `dist-lib/`。
 
-需要测试源码中的改动时，在仓库根目录运行 `npm run build:lib` 和 `npm pack`，再用 `npm install ./thegw-liquidglass-vue-0.6.1.tgz` 安装到 Vue 项目。文件名以 `npm pack` 的实际输出为准。[发版手册](https://github.com/TuDouPn/LiquidGlass-Vue/blob/main/RELEASE.md)
+需要测试源码中的改动时，在仓库根目录运行 `npm run build:lib` 和 `npm pack`，再用 `npm install ./thegw-liquidglass-vue-0.7.0.tgz` 安装到 Vue 项目。文件名以 `npm pack` 的实际输出为准。[发版手册](https://github.com/TuDouPn/LiquidGlass-Vue/blob/main/RELEASE.md)
 
 ## 参与贡献
 

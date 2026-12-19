@@ -7,6 +7,8 @@ import vue from '@vitejs/plugin-vue'
 import tailwind from '@tailwindcss/vite'
 import { build, preview } from 'vite'
 import { PHONE, launch, openTab, sleep } from '../lib/cdp.mjs'
+import { clockSource } from '../lib/clock.mjs'
+import { decodePng } from '../lib/png.mjs'
 import { checkInteractions } from './check-interactions.mjs'
 
 const outDir = mkdtempSync(join(tmpdir(), 'glass-check-'))
@@ -278,6 +280,123 @@ try {
   await swipe('mouse', [-20, -32], true, true)
   assert.deepEqual(await check(() => window.releaseOrder), ['lost', 'up'])
   console.log('Short mouse and touch swipes, release jitter and direction changes OK')
+  // A canvas readback misses CSS clipping. Sample the actual shadow across
+  // the track's bottom edge while the last action is held down.
+  await tab.waitFor("document.querySelector('.glass-swipe-action:last-child[data-glass-ready]')")
+  const [ax, ay] = await point('.glass-swipe-action:last-child')
+  const edge = await check(() => document.querySelector('.glass-swipe-track').getBoundingClientRect().bottom)
+  await tab.mouse('mouseMoved', ax, ay)
+  await tab.mouse('mousePressed', ax, ay)
+  await sleep(500)
+  const shot = await tab.send('Page.captureScreenshot', { format: 'png' })
+  await tab.mouse('mouseReleased', ax, ay)
+  const pixels = decodePng(Buffer.from(shot.data, 'base64'))
+  const scale = pixels.width / PHONE.width
+  const shadow = Array.from({ length: Math.round(12 * scale) }, (_, i) => {
+    const row = Math.round((edge - 1) * scale) + i
+    return pixels.data[4 * (row * pixels.width + Math.round(ax * scale)) + 1]
+  })
+  assert.ok(shadow[0] < 250 && shadow.at(-1) >= 253 &&
+    shadow.slice(1).every((value, i) => Math.abs(value - shadow[i]) < 10), 'Clipped action shadow: ' + shadow)
+  console.log('Swipe action shadow fades past the track edge OK')
+  await check(() => {
+    document.querySelector('.glass-swipe-list').style.width = '202px'
+    const toggle = document.querySelector('.glass-swipe-toggle')
+    if (toggle.ariaExpanded !== 'true') toggle.click()
+    toggle.focus()
+  })
+  await sleep(350)
+  for (let i = 0; i < 2; i++) {
+    for (const type of ['rawKeyDown', 'keyUp']) {
+      await tab.send('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 })
+    }
+  }
+  await tab.waitFor(`(() => {
+    const lane = document.querySelector('.glass-swipe-actions')
+    const button = lane.lastElementChild
+    const bounds = lane.getBoundingClientRect()
+    const rect = button.getBoundingClientRect()
+    return button === document.activeElement && lane.scrollLeft > 0 && !lane.scrollTop &&
+      rect.left >= bounds.left && rect.right <= bounds.right
+  })()`, 3000)
+  console.log('Keyboard focus reveals the last action in a narrow swipe list OK')
+  await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: clockSource() })
+  await open('?swipe&dismiss')
+  await tab.waitFor("document.querySelector('.glass-swipe-card[data-glass-ready]')")
+  const exit = await check(async () => {
+    const list = document.querySelector('.glass-swipe-list')
+    const [first, second, third] = list.children
+    const y = el => el.getBoundingClientRect().top
+    const before = y(second)
+    const target = y(first)
+    __clock.freeze()
+    first.querySelector('.glass-swipe-toggle').click()
+    await __clock.frame(2, 150)
+    const remove = first.querySelector('.glass-swipe-action:last-child')
+    remove.focus()
+    remove.click()
+    await Promise.resolve()
+    await __clock.frame(2, 95)
+    const canvas = first.querySelector(':scope > canvas')
+    const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data
+    const leaving = first.inert && first.querySelector('[data-glass-ready]') &&
+      pixels.some(value => value > 0) && document.activeElement === second.querySelector('.glass-swipe-toggle')
+    const between = target < y(second) && y(second) < before
+    await __clock.frame(2, 180)
+    const settled = !first.isConnected && Math.abs(y(second) - target) < 0.5 && list.childElementCount === 2
+    const saved = messages.value[0]
+    messages.value.shift()
+    await __clock.frame(1, 40)
+    messages.value.unshift(saved)
+    await __clock.frame(2, 300)
+    const restored = list.childElementCount === 2 && !list.querySelector('[inert].glass-swipe-row') &&
+      list.lastElementChild === third && list.firstElementChild.textContent.includes(saved.title)
+    __clock.thaw()
+    return { leaving, between, settled, restored }
+  })
+  assert.deepEqual(exit, { leaving: true, between: true, settled: true, restored: true })
+  const variants = await check(async () => {
+    __clock.freeze()
+    const list = document.querySelector('.glass-swipe-list')
+    const saved = messages.value.slice()
+    const result = []
+    for (const mode of ['slide', 'scale', 'fold', 'liquid']) {
+      exitAnimation.value = mode
+      await Promise.resolve()
+      const row = list.firstElementChild
+      const target = row.getBoundingClientRect().top
+      const content = row.firstElementChild
+      messages.value.shift()
+      await Promise.resolve()
+      await __clock.frame(2, 90)
+      const canvas = row.querySelector(':scope > canvas')
+      if (canvas) {
+        const { width, height } = canvas
+        const ctx = canvas.getContext('2d')
+        const filled = () => ctx.getImageData(0, 0, width, height).data.filter((v, i) => i % 4 === 3 && v).length
+        const early = filled()
+        await __clock.frame(2, 115)
+        const late = filled()
+        if (late > 0 && late < early) result.push('liquid')
+      } else {
+        result.push(content.style.transform.split('(')[0])
+      }
+      await __clock.frame(2, 250)
+      if (row.isConnected || Math.abs(list.firstElementChild.getBoundingClientRect().top - target) > 0.5) return []
+      messages.value = saved.slice()
+      await Promise.resolve()
+    }
+    __clock.thaw()
+    return result
+  })
+  assert.deepEqual(variants, ['translateX', 'scale', 'perspective', 'liquid'])
+  await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
+  assert.equal(await check(async () => {
+    messages.value = []
+    await Promise.resolve()
+    return document.querySelector('.glass-swipe-list').childElementCount
+  }), 0)
+  console.log('Five swipe exits, focus, gap closure, reinsertion and reduced motion OK')
   await checkInteractions(browser, url)
 } finally {
   await browser?.close()

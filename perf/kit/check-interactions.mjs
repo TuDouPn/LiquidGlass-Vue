@@ -1,9 +1,70 @@
 import assert from 'node:assert/strict'
-import { DESKTOP, openTab, sleep } from '../lib/cdp.mjs'
+import { DESKTOP, PHONE, openTab, sleep } from '../lib/cdp.mjs'
 import { clockSource } from '../lib/clock.mjs'
+
+// Tab through the live triggers. A shadow-based ring disappears only once the
+// renderer owns the background, so checking :focus-visible alone is insufficient.
+async function checkTriggers(tab, url) {
+  const { send, evaluate, waitFor } = tab
+  const press = async (key, code) => {
+    for (const type of ['rawKeyDown', 'keyUp']) {
+      await send('Input.dispatchKeyEvent', { type, key, code: key, windowsVirtualKeyCode: code })
+    }
+  }
+  const ready = "document.querySelectorAll('#triggers button[data-glass-ready]').length === 7"
+  await tab.goto(url + '?triggers')
+  await waitFor(ready)
+  for (const label of ['Button', 'Action Button', 'Select', 'Dropdown', 'Popover', 'Menu', 'Menu trigger', 'Checkbox']) {
+    await press('Tab', 9)
+    const state = await evaluate(`(() => {
+      const el = document.activeElement
+      const style = getComputedStyle(el)
+      return [el.matches(':focus-visible'), el.hasAttribute('data-glass-ready'),
+        style.outlineStyle, style.outlineWidth, style.outlineOffset]
+    })()`)
+    assert.deepEqual(state, [true, label !== 'Checkbox', 'solid', '2px', '2px'], label)
+  }
+  console.log('Keyboard focus stays visible on ready glass controls and Checkbox OK')
+
+  await press('Tab', 9)
+  await send('Input.insertText', { text: 'n' })
+  const separator = "document.querySelector('#triggers .h-px')"
+  await waitFor(`${separator}?.closest('[data-glass-host]').offsetHeight > 96`)
+  assert.equal(await evaluate(`getComputedStyle(${separator}).opacity`), '1')
+  await press('Backspace', 8)
+  // The line must finish fading while the closing spring still holds the results.
+  await waitFor(`${separator} && getComputedStyle(${separator}).opacity === '0'`, 1200)
+  await send('Input.insertText', { text: 'n' })
+  await waitFor(`${separator} && getComputedStyle(${separator}).opacity === '1'`, 1200)
+  console.log('Search divider fades on clearing and returns on retyping OK')
+
+  for (const scenario of ['dialog', 'scale=0.8', 'scale=0']) {
+    await tab.goto(url + '?triggers&' + scenario)
+    await waitFor(ready)
+    if (scenario === 'dialog') {
+      await waitFor("document.querySelector('[role=dialog]')?.getAnimations().length === 0")
+    }
+    if (scenario === 'scale=0') await evaluate("document.querySelector('#triggers').style.scale = '1'")
+    // At rest the canvas transform origin is the glass centre. Compare in
+    // screen space, before a pointer event can force a fresh measurement.
+    const errors = await evaluate(`[...document.querySelectorAll('#triggers [data-glass-anchor]')].map(host => {
+      const canvas = host.querySelector('canvas')
+      const [x, y] = getComputedStyle(canvas).transformOrigin.split(' ').map(parseFloat)
+      const box = host.getBoundingClientRect()
+      const rect = canvas.getBoundingClientRect()
+      return Math.max(
+        Math.abs(rect.left + x * rect.width / canvas.offsetWidth - box.left - box.width / 2),
+        Math.abs(rect.top + y * rect.height / canvas.offsetHeight - box.top - box.height / 2)
+      )
+    })`)
+    assert.ok(errors.length === 5 && errors.every(px => Number.isFinite(px) && px < 0.6), scenario + ': ' + JSON.stringify(errors))
+  }
+  console.log('Popup triggers stay centred through dialog entry, parent scaling and zero-scale reveal OK')
+}
 
 export async function checkInteractions(browser, url) {
   const tab = await openTab(browser, { phone: { ...DESKTOP, height: 1120, dpr: 1 } })
+  await checkTriggers(tab, url)
   const { send, evaluate, waitFor } = tab
   const point = (selector, at = 0.5) => evaluate(`(() => {
     const r = document.querySelector('${selector}').getBoundingClientRect()
@@ -182,6 +243,13 @@ export async function checkInteractions(browser, url) {
       await evaluate("pendingAction.reject(new Error('retry'))")
       await waitFor('controls.errors === 1', 2000)
       assert.equal(await evaluate('controls.changes'), 0)
+
+      await click('#open-sheet')
+      await waitFor('controls.opened', 3000)
+      await click('.glass-sheet-close')
+      await reopenSheet(tab, false)
+      await click('.glass-sheet-close')
+      await waitFor("!controls.opened && document.activeElement.id === 'open-sheet'", 3000)
     }
   }
   console.log('Tab Bar press, cancellation, drag and disabled destinations OK')
@@ -230,6 +298,16 @@ export async function checkInteractions(browser, url) {
   await waitFor('controls.changes === 1', 2000)
   console.log('Reset ignores late action success and failure, next action runs once OK')
 
+  await click('#open-sheet')
+  await waitFor("controls.opened && document.activeElement.matches('.glass-sheet-handle')", 3000)
+  await key('keyDown', 'ArrowUp', 38)
+  await key('keyUp', 'ArrowUp', 38)
+  await waitFor('controls.snap === 0.9', 2000)
+  await key('keyDown', 'Escape', 27)
+  await key('keyUp', 'Escape', 27)
+  await waitFor("!controls.opened && document.activeElement.id === 'open-sheet'", 3000)
+  console.log('Sheet keyboard resize and focus return with reduced motion OK')
+
   // Release mid-flight on the way back to the first tab. A slower spring on
   // release used to carry the left rim right through the edge of the canvas.
   await send('Page.addScriptToEvaluateOnNewDocument', { source: clockSource() })
@@ -250,4 +328,188 @@ export async function checkInteractions(browser, url) {
     return alpha(0) < 100 && alpha((${first.x} - rect.left) * lens.width / rect.width) > 220
   })()`), 'The lifted lens must cover the first tab and clear the canvas edge')
   await tab.close()
+  await checkSheet(browser, url)
+}
+
+// A DOM .click() bypasses the drawer's pointer guard. Press the real trigger
+// while the outgoing backdrop still exists, then check the new modal session.
+async function reopenSheet(tab, touch) {
+  const { evaluate, waitFor } = tab
+  await waitFor("!controls.sheet && document.querySelector('.glass-sheet-backdrop[data-ending-style]')", 1000)
+  const [x, y] = await evaluate(`(() => {
+    const r = document.querySelector('#open-sheet').getBoundingClientRect()
+    return [r.left + r.width / 2, r.top + r.height / 2]
+  })()`)
+  if (touch) {
+    await tab.touch('touchStart', x, y)
+    await tab.touch('touchEnd', x, y)
+  } else {
+    await tab.mouse('mousePressed', x, y)
+    await tab.mouse('mouseReleased', x, y)
+  }
+  await waitFor(`(() => {
+    const panel = document.querySelector('.glass-sheet[data-open]')
+    return controls.sheet && panel?.contains(document.activeElement) && !panel.getAnimations().length &&
+      document.querySelector('#open-sheet').closest('[inert]') &&
+      Math.abs(panel.getBoundingClientRect().top - innerHeight * (1 - controls.snap)) < 1
+  })()`, 3000)
+  console.log('Sheet reopens during exit on the first ' + (touch ? 'tap' : 'click') + ' OK')
+}
+
+async function checkSheet(browser, url) {
+  const tab = await openTab(browser, { phone: { ...PHONE, dpr: 2 } })
+  const { evaluate, waitFor } = tab
+  const settled = fraction => waitFor(`(() => {
+    const rect = document.querySelector('.glass-sheet-frame').getBoundingClientRect()
+    return controls.opened && controls.snap === ${fraction} && !document.querySelector('.glass-sheet').getAnimations().length &&
+      Math.abs(rect.height - innerHeight * ${fraction}) < 1 && Math.abs(rect.bottom - innerHeight) < 1
+  })()`, 3500)
+  async function swipe(selector, distance, beforeRelease) {
+    const y = await evaluate(`(() => {
+      const r = document.querySelector('${selector}').getBoundingClientRect()
+      return r.y + r.height / 2
+    })()`)
+    const x = PHONE.width / 2
+    await tab.touch('touchStart', x, y)
+    for (let i = 1; i <= 10; i++) {
+      await tab.touch('touchMove', x, y + distance * i / 10)
+      await sleep(16)
+    }
+    if (beforeRelease) await beforeRelease()
+    await tab.touch('touchEnd', x, y + distance)
+  }
+  async function scrollAt(fraction) {
+    // Pulling down at the top must not shrink or dismiss the sheet.
+    await evaluate("document.querySelector('.glass-sheet-body').scrollTop = 0")
+    await swipe('.glass-sheet-body', 85)
+    await settled(fraction)
+    // Start one swipe from the end. A pending scrollend from the reset above
+    // must not be mistaken for the end of this gesture.
+    await evaluate(`(() => {
+      const body = document.querySelector('.glass-sheet-body')
+      body.scrollTop = body.scrollHeight - body.clientHeight - 80
+      window.scrolled = false
+      function reachedEnd() {
+        if (body.scrollHeight - body.clientHeight - body.scrollTop > 1) return
+        body.removeEventListener('scrollend', reachedEnd)
+        window.scrolled = true
+      }
+      body.addEventListener('scrollend', reachedEnd)
+    })()`)
+    await swipe('.glass-sheet-body', -140)
+    await waitFor('window.scrolled', 3000)
+    await settled(fraction)
+    assert.ok(await evaluate(`(() => {
+      const body = document.querySelector('.glass-sheet-body')
+      const last = body.lastElementChild.getBoundingClientRect()
+      return last.top >= body.getBoundingClientRect().top &&
+        last.bottom <= document.querySelector('.glass-sheet-footer').getBoundingClientRect().top
+    })()`), 'The last row must be visible above the pinned footer')
+  }
+  await tab.goto(url + '?interactions&sheet')
+  await waitFor("document.querySelector('#open-sheet')", 5000)
+  await evaluate(`(() => {
+    document.body.style.cssText = 'margin:0; min-height:100vh; background:red'
+    const band = document.createElement('div')
+    band.style.cssText = 'position:fixed; inset:0 0 auto; height:40vh; background:blue; pointer-events:none'
+    document.body.prepend(band)
+  })()`)
+  await evaluate("document.querySelector('#open-sheet').click()")
+  await settled(0.6)
+  // Both layers should show the sheet's muted red. A direct page sample is
+  // pure red and an empty snapshot is neutral, even if the text looks fine.
+  await waitFor(`(() => {
+    const redness = selector => {
+      const canvas = document.querySelector(selector + '[data-glass-ready] canvas')
+      if (!canvas) return NaN
+      const [red, green] = canvas.getContext('2d').getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data
+      return red - green
+    }
+    const sheet = redness('.glass-sheet-surface')
+    return sheet > 15 && sheet < 130 && Math.abs(redness('#sheet-done') - sheet) < 20
+  })()`, 3000)
+  console.log('Sheet footer button samples the frosted surface OK')
+  await scrollAt(0.6)
+  // This point crosses the red/blue boundary before release. A cached panel
+  // moving with a frozen picture would keep showing red until it settles.
+  const colour = `(() => {
+    const canvas = document.querySelector('.glass-sheet-surface canvas')
+    const [red, , blue] = canvas.getContext('2d').getImageData(canvas.width / 2, canvas.height / 6, 1, 1).data
+    return blue - red
+  })()`
+  assert.ok(await evaluate(colour) < -15)
+  await swipe('.glass-sheet-handle', -210, () => waitFor(
+    `document.querySelector('.glass-sheet[data-dragging]') && ${colour} > 15`, 2000))
+  await settled(0.9)
+  assert.ok(await evaluate(colour) > 15)
+  console.log('Sheet refraction tracks the backdrop during a drag and after snapping OK')
+  await scrollAt(0.9)
+  // Sample the list at the end of its scroll range. The footer must travel
+  // with the sheet instead of shrinking the list on its way out.
+  const layout = `(() => {
+    const top = document.querySelector('.glass-sheet').getBoundingClientRect().top
+    const footer = document.querySelector('.glass-sheet-footer').getBoundingClientRect().top
+    const body = document.querySelector('.glass-sheet-body')
+    return { top, footerOffset: footer - top, height: body.clientHeight, scroll: body.scrollTop }
+  })()`
+  const before = await evaluate(layout)
+  await tab.touch('touchStart', 20, 20)
+  await tab.touch('touchEnd', 20, 20)
+  await waitFor("document.querySelector('.glass-sheet[data-ending-style]')?.getAnimations().length", 1000)
+  const during = await evaluate(`(() => {
+    for (const a of document.querySelector('.glass-sheet').getAnimations()) {
+      a.currentTime = a.effect.getTiming().duration * 0.2
+    }
+    return ${layout}
+  })()`)
+  assert.ok(during.top > before.top + 1 && during.top < PHONE.height)
+  assert.ok(Math.abs(during.footerOffset - before.footerOffset) < 1)
+  assert.equal(during.height, before.height)
+  assert.equal(during.scroll, before.scroll)
+  await waitFor('!controls.sheet && !controls.opened', 3000)
+  await evaluate('controls.sheet = true')
+  await settled(0.9)
+  await evaluate('controls.snap = 0.3')
+  await settled(0.3)
+  await scrollAt(0.3)
+  await swipe('.glass-sheet-handle', 185)
+  await waitFor('!controls.sheet && !controls.opened', 3000)
+  await evaluate('controls.locked = true; controls.snap = 0.3; controls.sheet = true')
+  await settled(0.3)
+  await swipe('.glass-sheet-handle', -220)
+  await tab.touch('touchStart', 20, 20)
+  await tab.touch('touchEnd', 20, 20)
+  await sleep(350)
+  assert.deepEqual(await evaluate('[controls.sheet, controls.snap]'), [true, 0.3])
+  await evaluate("document.querySelector('#sheet-done').click()")
+  await reopenSheet(tab, true)
+  await settled(0.3)
+  // Reversing the exit must also resume glass updates. At 30% the centre
+  // of the full-height canvas is offscreen. Sample the visible portion.
+  await evaluate(`document.body.style.background = 'blue'
+    document.querySelector('.glass-sheet-surface').dispatchEvent(new Event('glass-refresh'))`)
+  await waitFor(`${colour} > 15`, 3000)
+  await evaluate("document.querySelector('.glass-sheet-close').click()")
+  await waitFor('!controls.opened', 3000)
+  // Compare the actual spring durations, independent of CPU and frame rate.
+  async function durations(tempo, speed) {
+    const duration = () => evaluate(`Math.max(...document.querySelector('.glass-sheet').getAnimations()
+      .map(animation => animation.effect.getTiming().duration))`)
+    await evaluate(`controls.tempo = '${tempo}'; controls.speed = ${speed}; controls.sheet = true`)
+    const opening = await duration()
+    await settled(0.3)
+    await evaluate('controls.sheet = false')
+    const closing = await duration()
+    await waitFor('!controls.opened', 3000)
+    return [opening, closing]
+  }
+  const normal = await durations('default')
+  const quick = await durations('quick')
+  const slow = await durations('quick', 0.5)
+  for (const i of [0, 1]) {
+    assert.ok(quick[i] > 0 && quick[i] < normal[i] * 0.6)
+    assert.ok(slow[i] > normal[i] * 1.8)
+  }
+  await tab.close()
+  console.log('Sheet handle, independent scrolling at each stop, pinned footer, dismissal and speed OK')
 }

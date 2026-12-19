@@ -50,6 +50,19 @@ export const CLOCK = `(() => {
   // An animation the page pauses itself is the page's to drive (by its currentTime): the clock leaves it alone.
   const pause = Animation.prototype.pause
   Animation.prototype.pause = function () { if (!syncing) hand.add(this); return pause.call(this) }
+  // The drawer synchronizes its translate, dim and progress animations by
+  // assigning performance.now() to startTime. On a frozen clock the native
+  // timeline may already be seconds ahead and finish them before the first step.
+  const start = Object.getOwnPropertyDescriptor(Animation.prototype, 'startTime')
+  if (start?.configurable && start.set) Object.defineProperty(Animation.prototype, 'startTime', {
+    ...start,
+    set(t) {
+      if (live || typeof t !== 'number' || this.timeline !== document.timeline || this.playbackRate !== 1 || hand.has(this)) return start.set.call(this, t)
+      born.set(this, t - t0)
+      pause.call(this)
+      this.currentTime = t0 + vt - t
+    },
+  })
   const call = (cb, ...a) => { try { typeof cb === 'function' && cb(...a) } catch (e) { console.error(e) } }
   const sync = () => {
     if (live) return

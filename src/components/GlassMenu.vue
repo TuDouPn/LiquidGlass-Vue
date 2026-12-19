@@ -39,7 +39,7 @@ provide(menuPopupKey, popup)
     <template v-else>
       <slot v-if="$slots.anchor" name="anchor" :popup="popup" />
       <MenuTrigger v-else data-glass-host=""
-        class="glass-native inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-5 whitespace-nowrap text-neutral-900 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 [&_svg]:size-4 [&_svg]:shrink-0"
+        class="glass-native inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-5 whitespace-nowrap text-neutral-900 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 [&_svg]:size-4 [&_svg]:shrink-0"
         :class="mode === 'grow' ? 'h-12 text-[15px] font-medium' : 'h-10 text-sm font-semibold'">
         <GlassPopupAnchor :popup="popup" />
         <span class="inline-flex items-center gap-[inherit]"><slot name="trigger"><GlassPopupText v-if="over" :text="label ?? ''" /><template v-else>{{ label }}</template></slot></span>

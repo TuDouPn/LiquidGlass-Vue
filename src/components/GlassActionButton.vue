@@ -191,7 +191,7 @@ function run(event: MouseEvent) {
   <button :type="type" data-glass-host="" data-glass-tempo="quick" :data-state="state"
     :aria-busy="state === 'pending'" :aria-disabled="state !== 'idle' || undefined" :disabled="disabled" @click="run"
     :style="{ paddingRight: s.merged + 'px' }"
-    class="glass-native inline-flex shrink-0 cursor-pointer items-center rounded-full font-semibold whitespace-nowrap outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:cursor-default"
+    class="glass-native inline-flex shrink-0 cursor-pointer items-center rounded-full font-semibold whitespace-nowrap select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:cursor-default"
     :class="[s.host, fallback[material]]">
     <GlassLayer :material="material" :tint="tint" :droplet="state === 'idle' ? 'apart' : 'merged'" :pulse="landed" :pulse-hold="pulseHold" />
     <!-- The measured width is for the text. Keep the blur padding outside it even with a global box-sizing reset. -->

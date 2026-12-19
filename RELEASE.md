@@ -106,9 +106,9 @@ git push --atomic origin main "refs/tags/$release_tag"
 部署使用普通路径的官网构建时，在站点的 OpenResty 配置中加入以下规则。它将官网页面交给现有的 `/index.html` 规则，并保留浏览器地址栏里的路径。
 
 ```nginx
-location ~ ^/(?:(?:guide|components)(?:/[^/.]+)?|perf)/?$ {
+location ~ ^/(?:(?:guide|components)(?:/[^/.]+)?|perf|playground)/?$ {
     rewrite ^ /index.html last;
 }
 ```
 
-已有的版本化静态资源路径、`/agent/`、`/skills/liquidglass-vue/` 和 404 规则继续处理各自的请求。切换时验证直接访问并刷新 `/guide`、`/components/button`、`/perf`，确认旧书签 `/#/guide` 会跳到 `/guide`。
+已有的版本化静态资源路径、`/agent/`、`/skills/liquidglass-vue/` 和 404 规则继续处理各自的请求。切换时验证直接访问并刷新 `/guide`、`/components/button`、`/perf`、`/playground`，确认旧书签 `/#/guide` 会跳到 `/guide`。

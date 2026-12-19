@@ -27,13 +27,13 @@ const sourceUrl = computed(() => {
   return `${repositoryUrl}/blob/main/src/components/${file}`
 })
 const primary = computed(() => entry.value && componentExamples[entry.value.slug])
-const previewQuick = reactive({ menu: false, select: false })
+const previewQuick = reactive({ menu: false, select: false, sheet: false })
 const swipeBackground = ref(false)
 const swipePreview = computed(() => entry.value?.slug === 'swipe-list')
 watch(swipePreview, () => { swipeBackground.value = false })
 const tempoPreview = computed(() => {
   const slug = entry.value?.slug
-  return slug === 'menu' || slug === 'select' ? slug : undefined
+  return slug === 'menu' || slug === 'select' || slug === 'sheet' ? slug : undefined
 })
 const previewProps = computed(() => swipePreview.value ? { animatedBackground: swipeBackground.value }
   : tempoPreview.value ? { quick: previewQuick[tempoPreview.value] } : undefined)
@@ -174,6 +174,9 @@ onBeforeUnmount(() => {
       <section id="usage" class="docs-section">
         <h2>{{ t('用途', 'Usage') }}</h2>
         <p>{{ docs.use }}</p>
+        <RouterLink v-if="entry.slug === 'sheet' || entry.slug === 'card'" class="text-link" to="/playground">
+          {{ t('在玻璃实验室调节材质', 'Tune the material in the playground') }}
+        </RouterLink>
         <CodeBlock :code="importCode" language="typescript" />
       </section>
       <section v-if="examples.length" id="examples" class="docs-section">

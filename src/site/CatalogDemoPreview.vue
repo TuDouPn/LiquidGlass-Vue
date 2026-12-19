@@ -11,6 +11,7 @@ const triggerLabels: Partial<Record<ComponentSlug, [string, string]>> = {
   'dropdown-menu': ['更多操作', 'More actions'],
   popover: ['查看材质', 'View material'],
   dialog: ['打开对话框', 'Open dialog'],
+  sheet: ['打开抽屉', 'Open sheet'],
   toast: ['显示提示', 'Show toast'],
   sweep: ['切换场景', 'Switch scene'],
 }

@@ -507,7 +507,15 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
     const r = host.getBoundingClientRect()
     const sc = Math.max(0.5, Number(swScale.x.toFixed(4)))
     const stretch = { x: triggerView?.pulled?.sx ?? 1, y: triggerView?.pulled?.sy ?? 1 }
-    const a = sc === 1 && stretch.x === 1 && stretch.y === 1 ? r : new DOMRect(r.left + (r.width - host.offsetWidth) / 2, r.top + (r.height - host.offsetHeight) / 2, host.offsetWidth, host.offsetHeight)
+    // The trigger canvas inherits its panel's scale. Measuring it in screen pixels
+    // would apply the scale twice, and the end of a transform won't fire ResizeObserver.
+    // Keep the fractional bounds when the difference is just layout rounding.
+    const width = host.offsetWidth
+    const height = host.offsetHeight
+    const scaled = Math.abs(width - r.width) >= 1 || Math.abs(height - r.height) >= 1
+    const a = scaled || sc !== 1 || stretch.x !== 1 || stretch.y !== 1
+      ? new DOMRect(r.x + (r.width - width) / 2, r.y + (r.height - height) / 2, width, height)
+      : r
     if (a.width < 2 || a.height < 2) return null
     glowSmall = smallness(a.width, a.height)
     const sk = lerp(1, Math.min(PRESS_SCALE, maxScale()), clamp(swPress.x, -0.12, 1.15))

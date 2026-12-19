@@ -35,5 +35,9 @@ function reset() {
     <template v-if="$slots.leading" #leading="{ item }"><slot name="leading" :item="item" /></template>
   </GlassSwipeList>
   <p class="sr-only" role="status">{{ status }}</p>
-  <GlassButton v-if="items.length === 0" size="sm" @click="reset">{{ t('恢复示例', 'Reset example') }}</GlassButton>
+  <GlassButton v-if="items.length === 0" class="reset" size="sm" @click="reset">{{ t('恢复示例', 'Reset example') }}</GlassButton>
 </template>
+
+<style scoped>
+.glass-swipe-list:not(:empty) ~ .reset { display: none; }
+</style>

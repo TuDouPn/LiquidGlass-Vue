@@ -7,7 +7,7 @@ import {
   GlassCheckbox, GlassDateReel, GlassDialog, GlassDropdownMenu, GlassInput, GlassMenu,
   GlassMenuContent, GlassMenuItem, GlassMenuSeparator, GlassMenuTrigger,
   GlassPopover, GlassSearch, GlassSelect, GlassSlider, GlassSlideToConfirm, GlassSwitch,
-  GlassTabs, sweepFrom, sweepPage, toast,
+  GlassSheet, GlassTabs, sweepFrom, sweepPage, toast,
 } from '../components'
 import BadgeExample from './examples/badge.vue'
 import { catalogDemos } from './catalog-demos'
@@ -34,6 +34,7 @@ const picked = ref('')
 const query = ref('')
 const email = ref('')
 const dialog = ref(false)
+const sheet = ref(false)
 const open = ref<string[]>([])
 const date = ref('2026-12-10')
 const alternate = ref(false)
@@ -129,6 +130,14 @@ function sweep(event: MouseEvent) {
     <GlassSearch v-else-if="slug === 'search'" v-model="query" :layers="searchLayers" :empty="t('没有找到匹配项', 'No matches found')" :label="t('搜索组件', 'Search components')" :placeholder="t('试试输入「玻璃」', 'Try “glass”')" />
     <GlassInput v-else-if="slug === 'input'" v-model="email" :label="t('电子邮箱', 'Email')" placeholder="name@example.com"
       type="email" :clear-label="t('清空', 'Clear')" :error="email && !email.includes('@') ? t('请包含 @ 符号', 'Include an @ symbol') : ''" />
+    <template v-else-if="slug === 'sheet'">
+      <GlassButton @click="sheet = true">{{ t('打开抽屉', 'Open sheet') }}</GlassButton>
+      <GlassSheet v-model="sheet" :title="t('底部抽屉', 'Sheet')" :close-label="t('关闭', 'Close')" :handle-label="t('调整高度', 'Resize sheet')"
+        :snap-points="[0.32, 0.6, 0.9]">
+        <p>{{ t('向上拖动把手展开，向下快速滑动关闭。', 'Drag the handle up to expand or flick down to close.') }}</p>
+        <RouterLink class="text-link" to="/components/sheet" @click="sheet = false">{{ t('体验音乐播放器', 'Try the music player') }}</RouterLink>
+      </GlassSheet>
+    </template>
     <template v-else-if="slug === 'dialog'">
       <GlassButton @click="dialog = true">{{ t('打开对话框', 'Open dialog') }}</GlassButton>
       <GlassDialog v-model="dialog" :title="t('保存更改', 'Save changes')" :description="t('你的更改将保存在当前设备。', 'Your changes will be saved on this device.')" :cancel-label="t('取消', 'Cancel')" :confirm-label="t('完成', 'Done')" />

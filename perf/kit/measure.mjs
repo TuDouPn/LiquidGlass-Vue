@@ -46,6 +46,7 @@ export async function runOnce({ url, page, dpr = 2, cpu = 6, idleMs = 3000, trac
     await sleep(page.settle)
     await centre(tab)
     await sleep(900)
+    await page.prepare?.(tab)
     await tab.evaluate(`__kit.open('idle')`)
     await sleep(idleMs)
     if (traceFile) await tab.send('HeapProfiler.enable').then(() => tab.send('HeapProfiler.startSampling', { samplingInterval: 8192, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true }))

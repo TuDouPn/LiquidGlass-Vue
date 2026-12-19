@@ -1,6 +1,7 @@
 import type { GlassMaterial } from './upstream/layer'
 
 export type GlassSwipeListId = string | number
+export type GlassSwipeListExitAnimation = 'particles' | 'slide' | 'scale' | 'fold' | 'liquid'
 
 export interface GlassSwipeListAction {
   id: GlassSwipeListId
@@ -22,6 +23,7 @@ export interface GlassSwipeListItem {
 export interface GlassSwipeListProps {
   items: readonly GlassSwipeListItem[]
   actions?: readonly GlassSwipeListAction[]
+  exitAnimation?: GlassSwipeListExitAnimation
   gap?: number | string
   radius?: number | string
   tint?: number

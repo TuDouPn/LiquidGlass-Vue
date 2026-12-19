@@ -50,6 +50,36 @@ Run `node perf/kit/check-glass.mjs` for the production fixture (Chrome, same pho
 It checks wrapped inline decorations, button drag and release, and opening, scrolling and
 selecting the final entry of 8-, 40- and 80-row lists. It builds in a temporary directory.
 
+Desktop tests tab through seven trigger buttons after the glass renders, using Checkbox
+as a reference. They check the Search divider when clearing and retyping, then measure
+popup trigger alignment after dialog entry, inside a scaled panel and after a reveal from zero.
+
+The Swipe List checks sample a screenshot across the bottom edge of a pressed action
+to catch clipped shadows and tab to the last action in a narrow row.
+
+The Sheet checks cover keyboard resizing and focus return with reduced motion on desktop.
+They sample the list height, scroll position and footer offset during dismissal and check
+that glass updates resume if the closing motion reverses.
+Both mouse and touch tests reopen the sheet before its exit animation finishes.
+A pixel check verifies that the footer button samples the frosted sheet over a red backdrop.
+Another samples a fixed point on the glass as it crosses from red to blue before touch
+release and checks the colour again at the 90% stop.
+The touch checks use a 393 × 780 viewport at DPR 2 and normal CPU speed. They compare the
+model and panel height after each snap, scroll to the last row above the pinned footer at
+every height, and exercise swipe, backdrop and explicit dismissal. They also compare opening
+and closing durations at default, quick and custom speeds.
+
+Use `--pages sheet-open,sheet-drag` with `perf:ab` to measure opening the play queue
+and dragging its handle separately. Opening ends at the 60% stop. The drag starts there
+and ends at 90%. Both scenarios check the rendered height and glass readiness.
+Use `--pages sheet-drag` with `perf:frames` to record both phases in sequence.
+See the [Sheet motion results](results/sheet-motion.md) and [per-round data](results/sheet-motion.csv).
+
+Use `--pages sheet-close` with `perf:ab` to measure closing the play queue. It opens
+the sheet and waits for the 60% stop before measuring a tap on Close. The same option
+with `perf:frames` records both opening and closing for visual comparison.
+See the [Sheet dismissal results](results/sheet-close.md) and [four rounds of data](results/sheet-close.csv).
+
 The fixture also checks first-pull texture reuse and invalidation, large JPEG backgrounds,
 light and dark waves, and rejected work. See the [v0.5.1 results](results/v0.5.1.md)
 and [per-round measurements](results/v0.5.1.csv).

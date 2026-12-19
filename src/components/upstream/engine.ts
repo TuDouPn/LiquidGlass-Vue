@@ -113,6 +113,9 @@ export type GlassLens = {
      * A painter that declares only `back` has no front layer (none is cleared or uploaded).
      */
     paint: (back: CanvasRenderingContext2D, front: CanvasRenderingContext2D) => void | boolean
+    /** @internal A translating panel reads its backdrop and rim from one viewport
+     * picture. x/y locate the glass canvas inside that picture, in CSS px. */
+    viewport?: { x: number; y: number; width: number; height: number; stale: boolean }
     refract: number
     magnify: number
     dispersion: number
@@ -1008,6 +1011,7 @@ uniform vec4 uFrostPass;
 // How many halvings smaller the picture of the page was painted (BACK_SKIP in the engine): its
 // mip levels are read that many lower.
 uniform float uBackSkip;
+uniform vec4 uBackRect;
 uniform float uCssPx;
 uniform sampler2D uAround;
 uniform vec4 uAroundBox;
@@ -1039,7 +1043,7 @@ vec2 toUv(vec2 d) {
   return clamp(vec2(q.x / uSize.x, 1.0 - q.y / uSize.y), vec2(0.0005), vec2(0.9995));
 }
 vec3 backdrop(vec2 st, float lod) {
-  vec4 c = textureLod(uBack, st, max(lod - uBackSkip, 0.0));
+  vec4 c = textureLod(uBack, st * uBackRect.zw + uBackRect.xy, max(lod - uBackSkip, 0.0));
   return c.rgb + (1.0 - c.a) * uSurface;
 }
 // What surrounds the glass (GlassLens.reflection), at a point of the canvas in design units and
@@ -2700,6 +2704,9 @@ function createEngine(): GlassEngine | null {
     // A painter that takes only `back` has no front layer: none is cleared or uploaded.
     const fronted = !!r && r.paint.length > 1
     const skip = backSkipOf(m, dpr)
+    const viewport = r?.viewport
+    // Keep the finer of the two inputs. The final glass still draws at device resolution.
+    const density = Math.max(AROUND_SCALE, dpr / 2 ** skip)
     /** What of the page's picture the glass reads (`refraction.part`): null = all of it. */
     const part = r?.part ? partOf(v, m, dpr, devW, devH, skip) : null
     if (r) {
@@ -2712,7 +2719,19 @@ function createEngine(): GlassEngine | null {
       if (pointer.active && Math.abs(pointer.x - m.screenX) <= m.width / 2 + POINTER_NEAR.reach && Math.abs(pointer.y - m.screenY) <= m.height / 2 + POINTER_NEAR.reach) p.near = now
       const away = lightOnly && now - p.near > POINTER_NEAR.after
       fresh = !repaint && sized && held && (kept || away || now - p.at < REPAINT_EVERY)
-      if (!fresh) {
+      if (viewport) {
+        const bw = Math.ceil(viewport.width * density)
+        const bh = Math.ceil(viewport.height * density)
+        fresh = !viewport.stale && p.back.w === bw && p.back.h === bh
+        if (!fresh) {
+          layers = layersFor(bw, bh, 0, 0)
+          const ctx = layers.back.ctx!
+          ctx.setTransform(1, 0, 0, 1, 0, 0)
+          ctx.clearRect(0, 0, bw, bh)
+          ctx.setTransform(bw / viewport.width, 0, 0, bh / viewport.height, 0, 0)
+          r.paint(ctx, front.ctx!)
+        }
+      } else if (!fresh) {
         // The page's picture, smaller where the frost never reads it at full size (BACK_SKIP),
         // and fitted to its canvas, so that it covers the glass's canvas exactly as before.
         const bw = skip ? Math.max(2, Math.ceil(devW / 2 ** skip)) : devW
@@ -2764,7 +2783,13 @@ function createEngine(): GlassEngine | null {
     /** The surroundings this view has, and how much of the new picture is in them on this frame (-1 = all of it, as ever). */
     let seen: Mirrored | undefined
     let share = -1
-    if (f) {
+    if (viewport) {
+      // The rim follows the exact same content as the bend, including during
+      // a drag. No second DOM walk, readback or crossfade between positions.
+      set('uAroundBox', -viewport.x / unit, -viewport.y / unit, viewport.width / unit, viewport.height / unit)
+      set('uAroundScale', density * unit)
+      set('uReach', f ? clamp(f.height * MIRROR.reach, MIRROR.reachMin, MIRROR.reachMax) / unit : 0)
+    } else if (f) {
       let a = mirrored.get(v)
       if (!a) {
         // What mixes two pictures is made with the first picture, as the glass comes in, and
@@ -2883,7 +2908,13 @@ function createEngine(): GlassEngine | null {
     // Blur level follows screen density (reference: 2.27 device px per design unit).
     set('uBlurShift', Math.log2(Math.max((unit * dpr) / 2.27, 1e-3)))
     set('uFrost', r?.frost ?? 0)
-    set('uBackSkip', skip)
+    if (viewport) {
+      // WebGL uploads are flipped. Translate only the texture coordinates,
+      // leaving the shape, lighting, blur and edge math in canvas space.
+      set('uBackRect', viewport.x / viewport.width, 1 - (viewport.y + m.height) / viewport.height,
+        m.width / viewport.width, m.height / viewport.height)
+    } else set('uBackRect', 0, 0, 1, 1)
+    set('uBackSkip', viewport ? Math.log2(dpr / density) : skip)
     set('uFrostBlur', Math.max(0, r?.blur ?? 0) / unit)
     set('uFrostMix', clamp(r?.blurMix ?? 1))
     // Radial bend: a share of the viewport per axis, as the SVG card's map was.
@@ -3024,6 +3055,13 @@ function createEngine(): GlassEngine | null {
     // The same layers and the same uniforms as the frame on the canvas: nothing to draw.
     if (fresh && on.sent.length === sent.length && sent.every((value, i) => value === on.sent[i])) return
     on.sent = sent.slice()
+    // Allocate the frost target before the backdrop upload. Its one-time
+    // framebuffer check would otherwise wait for that upload and its mipmaps.
+    const sigma = r && !blob?.material ? Math.max(0, r.blur ?? 0) * Math.min(1, Math.max(0.05, k.frostEdge ?? 1)) * dpr : 0
+    const texel = sigma >= FROST_PASS.sigma && 4 * m.hx * m.hy * dpr * dpr >= FROST_PASS.area ? Math.min(FROST_PASS.most, Math.floor(sigma / FROST_PASS.texel)) : 0
+    const fw = texel >= 2 ? Math.ceil(devW / texel) + 1 : 0
+    const fh = texel >= 2 ? Math.ceil(devH / texel) + 1 : 0
+    const useFrost = texel >= 2 && frostRoom(fw, fh)
     // The shared GL canvas only grows; each view is drawn into its bottom-left corner.
     if (glCanvas.width < devW || glCanvas.height < devH) {
       glCanvas.width = Math.max(glCanvas.width, devW)
@@ -3054,15 +3092,11 @@ function createEngine(): GlassEngine | null {
       else mix(seen, share, devW, devH)
     }
     gl.activeTexture(gl.TEXTURE2)
-    gl.bindTexture(gl.TEXTURE_2D, seen?.pic.tex || blank.back)
+    gl.bindTexture(gl.TEXTURE_2D, (viewport ? p?.back.tex : seen?.pic.tex) || blank.back)
     send()
     // The frost's own pass (FROST_PASS): on large, softly frosted glass the frost is drawn first,
     // into a smaller picture that the glass then reads.
-    const sigma = r && !blob?.material ? Math.max(0, r.blur ?? 0) * Math.min(1, Math.max(0.05, k.frostEdge ?? 1)) * dpr : 0
-    const texel = sigma >= FROST_PASS.sigma && 4 * m.hx * m.hy * dpr * dpr >= FROST_PASS.area ? Math.min(FROST_PASS.most, Math.floor(sigma / FROST_PASS.texel)) : 0
-    const fw = texel >= 2 ? Math.ceil(devW / texel) + 1 : 0
-    const fh = texel >= 2 ? Math.ceil(devH / texel) + 1 : 0
-    if (texel >= 2 && frostRoom(fw, fh)) {
+    if (useFrost) {
       const sx = 1 / (texel * frostPic.w)
       const sy = 1 / (texel * frostPic.h)
       // The picture is not bound while it is drawn into.
@@ -3083,14 +3117,17 @@ function createEngine(): GlassEngine | null {
       gl.uniform4f(frostPassAt, 0, 1, 0, 0)
       frostPassHeld = 0
     }
-    // Only where this frame is anything but empty (see `shownOf`): the rest of the canvas is cleared.
-    const only = shownOf(m, dpr, devW, devH, count, !!glow?.halo)
+    // Draw the whole panel on a new picture. During translation keep the
+    // previous pixels below the viewport and its overscan margin, so even
+    // the next compositor frame can never reveal an empty strip.
+    const bottom = viewport && !layers ? clamp(Math.ceil((viewport.height - viewport.y) * dpr), 1, devH) : devH
+    const only = bottom < devH ? { x: 0, y: 0, w: devW, h: bottom } : shownOf(m, dpr, devW, devH, count, !!glow?.halo)
     if (only) {
       gl.enable(gl.SCISSOR_TEST)
       gl.scissor(only.x, devH - only.y - only.h, only.w, only.h)
     }
     gl.drawArrays(gl.TRIANGLES, 0, 3)
-    v.ctx.clearRect(0, 0, devW, devH)
+    v.ctx.clearRect(0, 0, devW, bottom)
     if (only) {
       gl.disable(gl.SCISSOR_TEST)
       v.ctx.drawImage(glCanvas, only.x, glCanvas.height - devH + only.y, only.w, only.h, only.x, only.y, only.w, only.h)

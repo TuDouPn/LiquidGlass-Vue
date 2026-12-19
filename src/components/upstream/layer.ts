@@ -291,6 +291,10 @@ export function followGlass(root: Element) {
   const placed = new Map<Element, string>()
   let still = 0
   engine.drive((dt) => {
+    if (root.getAttribute('data-glass-frozen') === 'true') {
+      followed.delete(root)
+      return false
+    }
     let moved = false
     const hosts = root.querySelectorAll('[data-glass-host]')
     for (const el of root.matches('[data-glass-host]') ? [root, ...hosts] : hosts) {

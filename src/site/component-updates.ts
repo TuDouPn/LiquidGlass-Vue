@@ -11,6 +11,96 @@ interface ComponentUpdate {
 // One record per affected component, shared by the component docs and the site changelog.
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
+    component: 'sheet',
+    version: '0.7.0',
+    date: '2026-12-19',
+    title: ['新增底部抽屉', 'New Sheet'],
+    description: [
+      '点击或拖动把手切换高度，每一档都能独立滚动。打开和拖动时复用背景，保留玻璃折射和边缘反光。关闭时底栏随面板滑出，也能中途重新打开。音乐通知示例搭配 GlassSwipeList，左滑可切换已读状态或删除通知。在抽屉外选择通知退场动画、调节开合速度和透明度。',
+      'Tap or drag the handle to resize the sheet. Content scrolls at every height. Opening and dragging reuse the backdrop while preserving refraction and rim reflections. The footer slides out with the sheet, which can reopen mid-exit. The music example uses GlassSwipeList to mark notifications as read or unread and delete them with a swipe. Choose the notification exit animation and adjust speed and transparency outside the sheet.',
+    ],
+  },
+  {
+    component: 'swipe-list',
+    version: '0.7.0',
+    date: '2026-12-19',
+    title: ['新增五种退场动画，修复操作按钮阴影截断', 'Five exit animations and smoother swipe action shadows'],
+    description: [
+      '通过 exitAnimation 选择光感粒子、惯性滑出、缩放淡出、折叠收起或液态溶解。移除一行时，后面的行平滑补位。开启「减少动态效果」时立即移除。左滑操作按钮的阴影不再被截断，窄屏上用键盘切换操作时会自动滚动到当前按钮。',
+      'Set exitAnimation to choose particles, slide, scale, fold or liquid. The remaining rows move up as the row leaves. Reduced motion skips the animation. Swipe action shadows no longer clip, and keyboard focus scrolls the active button into view on narrow screens.',
+    ],
+  },
+  {
+    component: 'button',
+    version: '0.7.0',
+    date: '2026-12-19',
+    title: ['玻璃按钮保留键盘焦点圈', 'Visible keyboard focus on glass buttons'],
+    description: [
+      '按 Tab 聚焦按钮时，玻璃渲染完成后仍会显示蓝色描边。',
+      'Buttons keep a visible blue outline when focused with Tab, even after the glass renders.',
+    ],
+  },
+  {
+    component: 'action-button',
+    version: '0.7.0',
+    date: '2026-12-19',
+    title: ['动作按钮的键盘焦点更清晰', 'Visible keyboard focus on action buttons'],
+    description: [
+      '按 Tab 聚焦动作按钮时，玻璃效果不再遮掉焦点圈。',
+      'Tabbing to an action button now shows a focus outline that stays visible when the glass renders.',
+    ],
+  },
+  {
+    component: 'select',
+    version: '0.7.0',
+    date: '2026-12-19',
+    title: ['选择器焦点圈与玻璃对齐修复', 'Select focus and alignment fixes'],
+    description: [
+      '用 Tab 聚焦时会显示描边。在缩放入场的对话框内，选择器的玻璃背景与文字、箭头保持对齐。',
+      'The trigger shows a keyboard focus outline. Its glass stays aligned with the label and arrow when a dialog scales into view.',
+    ],
+  },
+  {
+    component: 'dropdown-menu',
+    version: '0.7.0',
+    date: '2026-12-19',
+    title: ['下拉菜单按钮在弹窗中正确对齐', 'Dropdown trigger alignment and focus'],
+    description: [
+      '修复对话框入场后按钮玻璃偏小、偏左的问题。用 Tab 聚焦时，按钮保留可见的焦点圈。',
+      'The trigger glass no longer stays undersized and off-centre after a dialog opens. Tab focus remains visible.',
+    ],
+  },
+  {
+    component: 'menu',
+    version: '0.7.0',
+    date: '2026-12-19',
+    title: ['操作菜单触发器焦点与位置修复', 'Menu trigger focus and alignment'],
+    description: [
+      '默认按钮和 GlassMenuTrigger 都会显示键盘焦点圈。外层面板缩放后，玻璃背景仍与按钮对齐。',
+      'Both the default button and GlassMenuTrigger show a keyboard focus outline. The glass stays centred when a parent panel scales.',
+    ],
+  },
+  {
+    component: 'popover',
+    version: '0.7.0',
+    date: '2026-12-19',
+    title: ['气泡浮层触发按钮保留焦点圈', 'Popover trigger focus and alignment'],
+    description: [
+      '按 Tab 聚焦触发按钮时会显示描边。对话框缩放入场后，按钮的玻璃背景不再偏向左上角。',
+      'Tab focus is now visible on the trigger. Its glass no longer shifts towards the top left when a dialog scales into view.',
+    ],
+  },
+  {
+    component: 'search',
+    version: '0.7.0',
+    date: '2026-12-19',
+    title: ['清空搜索时分隔线同步淡出', 'Search divider fades as results close'],
+    description: [
+      '删除最后一个字符并收起结果时，分隔线在 200 毫秒内淡出。重新输入时会恢复，开启「减少动态效果」时直接隐藏。',
+      'When clearing the last character closes results, the divider fades out over 200 ms. Typing again brings it back. Reduced motion hides it immediately.',
+    ],
+  },
+  {
     component: 'accordion',
     version: '0.6.1',
     date: '2026-12-17',

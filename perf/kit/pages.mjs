@@ -95,6 +95,49 @@ export const PAGES = [
   preview('sweep', { steps: [tap('button')], after: 4500 }),
 ]
 
+// Time each phase separately. Recordings also include the initial open.
+async function openSheet(tab) {
+  await perform(tab, { slug: 'sheet', steps: [tap('.album')] })
+  await tab.waitFor(`document.querySelector('.glass-sheet[data-open] .glass-sheet-surface[data-glass-ready]') &&
+    !document.querySelector('.glass-sheet').getAnimations().length`, 15000)
+}
+
+function verifySheet(stage) {
+  const sheet = document.querySelector('.glass-sheet[data-open]')
+  const snap = Number(sheet?.dataset.snapPoint)
+  const height = document.querySelector('.glass-sheet-frame')?.getBoundingClientRect().height
+  const ready = !!sheet?.querySelector('.glass-sheet-surface[data-glass-ready]')
+  const open = stage?.querySelector('.album')?.getAttribute('aria-expanded') === 'true'
+  const settled = ready && !sheet.getAnimations().length
+  return { ok: open && settled && Math.abs(height - innerHeight * snap) < 1, open, ready, settled, snap, height }
+}
+
+const sheetOpen = preview('sheet-open', {
+  path: '/components/sheet',
+  steps: [tap('.album')],
+  after: 2400, frameAfter: 900,
+  verify: verifySheet, expectedSnap: 0.6,
+})
+const raiseSheet = ['drag', { sel: '.glass-sheet-handle', page: true }, [0.5, 0.5], [0.5, -7.2], 18, 16]
+const sheetDrag = preview('sheet-drag', {
+  path: '/components/sheet', prepare: openSheet,
+  steps: [raiseSheet],
+  frameSteps: [tap('.album'), ['wait', 850], raiseSheet],
+  frameInputClock: true,
+  after: 1300, frameAfter: 900,
+  verify: verifySheet, expectedSnap: 0.9,
+})
+const sheetClose = preview('sheet-close', {
+  path: '/components/sheet', prepare: openSheet,
+  steps: [tap('.glass-sheet-close', { page: true })],
+  frameSteps: [tap('.album'), ['wait', 850], tap('.glass-sheet-close', { page: true })],
+  after: 900,
+  verify: stage => {
+    const closed = stage?.querySelector('.album')?.getAttribute('aria-expanded') === 'false'
+    return { ok: closed && !document.querySelector('.glass-sheet'), closed }
+  },
+})
+
 export const pageOf = (slug, pages = PAGES) => {
   const page = pages.find((item) => item.slug === slug)
   if (!page) throw new Error(`no page "${slug}" (one of: ${pages.map((item) => item.slug).join(', ')})`)
@@ -104,7 +147,7 @@ export const pageOf = (slug, pages = PAGES) => {
 /** `--pages a,b` (or `all`) as pages. */
 export function pagesOf(list, extra = []) {
   if (!list || list === 'all') return PAGES
-  const pages = [...PAGES, ...extra]
+  const pages = [...PAGES, sheetOpen, sheetDrag, sheetClose, ...extra]
   return list.split(',').map((slug) => pageOf(slug, pages))
 }
 
@@ -183,6 +226,7 @@ export async function perform(tab, page) {
 export async function verifyPage(tab, page) {
   if (!page.verify) return null
   const result = await tab.evaluate(`(${page.verify})(${HERO})`)
+  if (page.expectedSnap !== undefined && result.snap !== page.expectedSnap) result.ok = false
   if (!result.ok) throw new Error(`${page.slug}: action verification failed ${JSON.stringify(result)}`)
   return result
 }

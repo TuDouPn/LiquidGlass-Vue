@@ -3,7 +3,7 @@
 import { computed, onMounted, shallowRef, watch } from 'vue'
 import { drawAround, drawDom } from './dom-snapshot'
 import {
-  BUD, DESIGN_HEIGHT, PULL, SPRINGS, clamp, cohesionSoftness, getGlassEngine,
+  BUD, DESIGN_HEIGHT, MIRROR, PULL, SPRINGS, clamp, cohesionSoftness, getGlassEngine,
   lerp, mixRgb, rgbCss, smooth, stepSpring, surfaceColorOf, tempoOf,
   type GlassView, type Rgb, type Spring,
 } from './engine'
@@ -41,6 +41,8 @@ watch(() => [
     if (!canvas || !host || !ctx || !engine) return
 
     const clear = material === 'clear'
+    const tracksViewport = clear && !live && host.hasAttribute('data-glass-viewport')
+    const margin = MIRROR.reachMax + 32
     let w = 0
     let h = 0
     let hasDroplet = false
@@ -167,6 +169,9 @@ watch(() => [
       if (backdrop) return host.closest(backdrop) ?? document.body
       const root = host.closest('[data-glass-snapshot-root]')
       if (!root) return document.body
+      // A control crossing a sheet edge while scrolling or being pulled still
+      // sits on the sheet. Falling back to the page would expose unblurred text.
+      if (root.getAttribute('data-glass-snapshot-root') === 'isolated') return root
       const b = root.getBoundingClientRect()
       return r.left >= b.left && r.top >= b.top && r.right <= b.right && r.bottom <= b.bottom ? root : document.body
     }
@@ -388,6 +393,15 @@ watch(() => [
           canvas.style.scale = unstretched = undo
         }
         const rect = host.getBoundingClientRect()
+        // The sheet translates over a stationary page. Include the area the
+        // rim looks into, even at the top stop and during a slight overshoot.
+        const left = tracksViewport ? Math.floor(rect.left - padX) - margin : 0
+        const viewport = tracksViewport ? {
+          x: rect.left - padX - left, y: rect.top - padTop + margin,
+          width: w + 2 * (padX + margin), height: innerHeight + 2 * margin,
+          stale: page.stale || left !== page.lx || scrollX !== page.sx || scrollY !== page.sy ||
+            page.fill !== rgbCss(surface) || page.key !== document.documentElement.className,
+        } : undefined
         const pc = clamp(press.x)
         const unit = sh / DESIGN_HEIGHT
         const bevel = lerp(DESIGN_HEIGHT * 0.42, 62, pc)
@@ -488,7 +502,24 @@ watch(() => [
           },
           refraction: clear
             ? {
+                viewport,
                 paint: (back) => {
+                  if (viewport) {
+                    clearTimeout(page.timer)
+                    page.stale = false
+                    page.lx = left
+                    page.sx = scrollX
+                    page.sy = scrollY
+                    page.fill = rgbCss(surface)
+                    page.key = document.documentElement.className
+                    drawDom(back, snapshotRoot(rect), {
+                      origin: { left, top: -margin },
+                      region: { left, top: -margin, right: left + viewport.width, bottom: viewport.height - margin },
+                      skip: el => el === host || el.hasAttribute('data-glass-skip') || (!!except && el.matches(except)),
+                      onStale: refreshWhenStill,
+                    })
+                    return
+                  }
                   back.translate(padX, padTop)
                   const fill = rgbCss(surface)
                   const recoloured = fill !== page.fill
@@ -739,17 +770,44 @@ watch(() => [
     target.addEventListener('pointercancel', onUp)
     target.addEventListener('pointerenter', onEnter)
     target.addEventListener('pointerleave', onLeave)
-    const io = new IntersectionObserver(([entry]) => {
-      view.visible = entry.isIntersecting
+    // A departing panel can carry its last painted canvases. Keep intersection
+    // state separate so reversing the exit resumes drawing immediately.
+    const panel = live ? null : host.parentElement?.closest('[data-glass-frozen]')
+    let intersecting = false
+    const updateVisibility = () => {
+      view.visible = intersecting && panel?.getAttribute('data-glass-frozen') !== 'true'
       dirty()
+    }
+    const io = new IntersectionObserver(([entry]) => {
+      intersecting = entry.isIntersecting
+      updateVisibility()
     })
     io.observe(host)
-    const ro = new ResizeObserver(dirty)
+    const ro = new ResizeObserver(() => {
+      if (tracksViewport) page.stale = true
+      dirty()
+    })
     ro.observe(host)
-    // The host's owner resized it by hand and says so (see the top of this file).
-    host.addEventListener('glass-measure', dirty)
+    const refreshBackdrop = () => {
+      page.stale = true
+      view.repaint = true
+      engine.wake()
+    }
+    const refreshWhenStill = () => {
+      clearTimeout(page.timer)
+      page.timer = window.setTimeout(refreshBackdrop, SETTLE.after)
+    }
+    // For a rigid translation only the texture coordinates move. ResizeObserver
+    // still refreshes geometry, and the final sample picks up outlet scaling.
+    const measure = tracksViewport ? () => {
+      view.repaint = true
+      engine.wake()
+      if (ready) refreshWhenStill()
+    } : dirty
+    host.addEventListener('glass-measure', measure)
     // Content changes (label, selected state) re-check the droplet and colours.
-    const mo = new MutationObserver(dirty)
+    const mo = new MutationObserver(updateVisibility)
+    if (panel) mo.observe(panel, { attributes: true, attributeFilter: ['data-glass-frozen'] })
     mo.observe(host, {
       childList: true,
       attributes: true,
@@ -765,13 +823,12 @@ watch(() => [
     // An opt-in panel can move as one surface with its contents. Keep its cached
     // reflection during page scroll, but still follow scrolls inside the panel.
     let scrollTimer = 0
-    const refreshBackdrop = () => {
-      page.stale = true
-      view.repaint = true
-      engine.wake()
-    }
     const onScroll = (e: Event) => {
       const box = e.target instanceof Element ? e.target : null
+      if (tracksViewport && box) {
+        if (box.closest('[data-glass-skip]')) return
+        page.stale = true
+      }
       if (!box && scrollPanel) {
         clearTimeout(scrollTimer)
         if (view.visible) scrollTimer = window.setTimeout(refreshBackdrop, 100)
@@ -807,10 +864,9 @@ watch(() => [
       clearTimeout(scrollTimer)
       clearTimeout(page.timer)
       clearTimeout(page.followTimer)
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
       io.disconnect()
       ro.disconnect()
-      host.removeEventListener('glass-measure', dirty)
+      host.removeEventListener('glass-measure', measure)
       mo.disconnect()
       removeEventListener('scroll', onScroll, { capture: true })
       host.removeEventListener('glass-refresh', refreshBackdrop)
@@ -819,11 +875,15 @@ watch(() => [
       target.removeEventListener('pointercancel', onUp)
       target.removeEventListener('pointerenter', onEnter)
       target.removeEventListener('pointerleave', onLeave)
-      delete host.dataset.glassReady
-      delete host.dataset.glassTone
-      host.style.removeProperty('--glass-bend')
-      for (const b of buds) for (const name of ['--glass-drop-x', '--glass-drop-size', '--glass-drop-out']) b.el.style.removeProperty(name)
-      canvas.style.scale = ''
+      // A leaving view can display its last frame after releasing the engine and listeners.
+      if (!host.closest('[data-glass-leaving]')) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+        delete host.dataset.glassReady
+        delete host.dataset.glassTone
+        host.style.removeProperty('--glass-bend')
+        for (const b of buds) for (const name of ['--glass-drop-x', '--glass-drop-size', '--glass-drop-out']) b.el.style.removeProperty(name)
+        canvas.style.scale = ''
+      }
       poke = null
       pulseLayer = null
       nodLayer = null

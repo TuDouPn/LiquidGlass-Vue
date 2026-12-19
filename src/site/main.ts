@@ -31,6 +31,7 @@ const router = createRouter({
   history: createWebHistory('/'),
   routes: [
     { path: '/', component: HomeView },
+    { path: '/playground', component: () => import('./PlaygroundView.vue'), meta: { title: '玻璃实验室', titleEn: 'Glass Playground', section: 'playground' } },
     { path: '/components/agent-orb', redirect: '/components/thinking-orbs' },
     { path: '/components', component: ComponentsView, meta: { title: '组件', titleEn: 'Components', section: 'components' } },
     { path: '/perf', component: PerfView, meta: { title: '测试', titleEn: 'Tests', section: 'perf' } },

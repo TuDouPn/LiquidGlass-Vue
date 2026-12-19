@@ -22,7 +22,7 @@ const navItems = [
   { section: 'home', to: '/', label: '首页', labelEn: 'Home' },
   { section: 'components', to: '/components', label: '组件', labelEn: 'Components' },
   { section: 'guide', to: '/guide', label: '快速开始', labelEn: 'Quick start' },
-  { section: 'perf', to: '/perf', label: '测试', labelEn: 'Tests' },
+  { section: 'playground', to: '/playground', label: '实验室', labelEn: 'Playground' },
 ]
 const activeNav = computed(() => navItems.find(item => item.section === (route.path === '/' ? 'home' : route.meta.section))?.section ?? null)
 const searchDialog = ref<HTMLDialogElement>()

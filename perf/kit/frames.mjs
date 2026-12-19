@@ -112,6 +112,14 @@ const PRELUDE = `(() => {
   }
 })()`
 const CLOCK = `${clockSource({ epoch: EPOCH })};window.__clock.freeze()`
+// A sheet uses the release event's timeStamp to start the snap spring.
+// Real screenshot time can run seconds ahead of the frozen animation clock.
+const INPUT_CLOCK = `(() => {
+  const stamp = event => Object.defineProperty(event, 'timeStamp', { value: performance.now() })
+  for (const type of ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointermove', 'pointerup']) {
+    addEventListener(type, stamp, { capture: true, passive: true })
+  }
+})()`
 
 const boxOf = (tab, t) =>
   tab.evaluate(`(() => {
@@ -190,7 +198,8 @@ for (const page of pages) {
     again = false
     const browser = await launch()
     try {
-      const tab = await openTab(browser, { phone: mobile ? { ...PHONE, dpr } : { ...DESKTOP, dpr }, inject: [PRELUDE, CLOCK], patch })
+      const inject = page.frameInputClock ? [PRELUDE, CLOCK, INPUT_CLOCK] : [PRELUDE, CLOCK]
+      const tab = await openTab(browser, { phone: mobile ? { ...PHONE, dpr } : { ...DESKTOP, dpr }, inject, patch })
       await tab.send('Network.setBlockedURLs', { urls: ['*v.akalan.dev*', '*api.github.com*', '*api.open-meteo.com*'] })
       const problems = []
       tab.on('Runtime.exceptionThrown', (e) => problems.push((e.exceptionDetails.exception?.description ?? e.exceptionDetails.text).slice(0, 200)))

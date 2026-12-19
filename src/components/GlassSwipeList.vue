@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { watch } from 'vue'
 import GlassSwipeListRow from './GlassSwipeListRow.vue'
+import { dismissRow } from './swipe-list-motion'
 import type { GlassSwipeListAction, GlassSwipeListId, GlassSwipeListItem, GlassSwipeListProps } from './swipe-list'
 
 const props = withDefaults(defineProps<GlassSwipeListProps>(), {
+  exitAnimation: 'particles',
   gap: 12, radius: 22, actionRadius: 18, openLabel: 'Show actions', closeLabel: 'Hide actions',
 })
 const emit = defineEmits<{ action: [action: GlassSwipeListAction, item: GlassSwipeListItem] }>()
@@ -25,10 +27,15 @@ function select(action: GlassSwipeListAction, item: GlassSwipeListItem) {
   openItem.value = null
   emit('action', action, item)
 }
+
+function leave(row: Element, done: () => void) {
+  dismissRow(row, done, props.exitAnimation)
+}
 </script>
 
 <template>
-  <ul class="glass-swipe-list" role="list" :style="{ gap: typeof gap === 'number' ? `${gap}px` : gap }">
+  <TransitionGroup tag="ul" class="glass-swipe-list" role="list" tabindex="-1" :css="false"
+    :style="{ gap: typeof gap === 'number' ? `${gap}px` : gap }" @leave="leave">
     <GlassSwipeListRow v-for="item in items" :key="item.id" :item="item" :actions="actionsFor(item)"
       :open="openItem === item.id" :radius="radius" :action-radius="actionRadius"
       :tint="tint" :blur="blur" :live="live"
@@ -37,9 +44,9 @@ function select(action: GlassSwipeListAction, item: GlassSwipeListItem) {
       <template v-if="$slots.leading" #leading><slot name="leading" :item="item" /></template>
       <template v-if="$slots.trailing" #trailing><slot name="trailing" :item="item" /></template>
     </GlassSwipeListRow>
-  </ul>
+  </TransitionGroup>
 </template>
 
 <style scoped>
-.glass-swipe-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.glass-swipe-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 </style>

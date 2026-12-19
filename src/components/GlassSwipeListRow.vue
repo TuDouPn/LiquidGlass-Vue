@@ -48,7 +48,11 @@ interface Gesture {
   targetOpen?: boolean
 }
 let gesture: Gesture | undefined
-onBeforeUnmount(() => gesture?.listeners.abort())
+onBeforeUnmount(() => {
+  gesture?.listeners.abort()
+  // The leave hook runs after child effects have been disposed.
+  track.value?.setAttribute('data-glass-leaving', '')
+})
 
 watch(() => props.open, open => {
   if (open) activated.value = true
@@ -169,6 +173,14 @@ function close(event: KeyboardEvent) {
   emit('update:open', false)
 }
 
+function revealAction(event: FocusEvent) {
+  const action = event.target
+  const bar = lane.value
+  if (!(action instanceof HTMLElement) || !action.matches(':focus-visible') || !bar || bar.scrollWidth <= bar.clientWidth) return
+  // A modal focus trap can move focus without scrolling the action into view.
+  action.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+}
+
 function select(action: GlassSwipeListAction) {
   if (lane.value?.contains(document.activeElement)) toggle.value?.focus({ preventScroll: true })
   emit('action', action)
@@ -179,33 +191,36 @@ function select(action: GlassSwipeListAction) {
   <li class="glass-swipe-row" :data-open="open || undefined"
     :style="{ '--glass-swipe-actions-width': `${actions.length * (ACTION_WIDTH + ACTION_GAP)}px` }"
     @keydown.esc="close">
-    <div ref="track" class="glass-swipe-track" @touchmove="keepHorizontalGesture"
-      @lostpointercapture.self="finish" @pointerleave="leave">
-      <GlassCard class="glass-swipe-card" except=".glass-swipe-actions" :tint="tint" :blur="blur" :live="live" swell
-        :style="{ borderRadius: px(radius) }" @pointerdown="begin">
-        <div v-if="$slots.leading" class="glass-swipe-leading"><slot name="leading" /></div>
-        <div class="glass-swipe-copy" dir="auto">
-          <strong>{{ item.title }}</strong>
-          <p>{{ item.description }}</p>
+    <div class="glass-swipe-window">
+      <div ref="track" class="glass-swipe-track" @touchmove="keepHorizontalGesture"
+        @lostpointercapture.self="finish" @pointerleave="leave">
+        <GlassCard class="glass-swipe-card" except=".glass-swipe-actions" :tint="tint" :blur="blur" :live="live" swell
+          :style="{ borderRadius: px(radius) }" @pointerdown="begin">
+          <div v-if="$slots.leading" class="glass-swipe-leading"><slot name="leading" /></div>
+          <div class="glass-swipe-copy" dir="auto">
+            <strong>{{ item.title }}</strong>
+            <p>{{ item.description }}</p>
+          </div>
+          <div v-if="$slots.trailing" class="glass-swipe-trailing"><slot name="trailing" /></div>
+          <button v-if="actions.length" ref="toggle" class="glass-swipe-toggle" type="button"
+            :aria-label="`${open ? closeLabel : openLabel}: ${item.title}`" :aria-expanded="open" :aria-controls="actionsId"
+            @click="emit('update:open', !open)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path v-if="open" d="m10 6 6 6-6 6" />
+              <path v-else d="M5 12h.01m6.99 0h.01m6.99 0h.01" />
+            </svg>
+          </button>
+        </GlassCard>
+        <div v-if="actions.length" :id="actionsId" ref="lane" class="glass-swipe-actions" :inert="!open" :aria-hidden="!open || undefined"
+          @focusin="revealAction">
+          <template v-if="activated">
+            <GlassButton v-for="action in actions" :key="action.id" class="glass-swipe-action" type="button"
+              :class="{ 'glass-swipe-action-tint': materialOf(action) === 'clear' && (action.tint !== undefined || action.color) }"
+              :material="materialOf(action)" :tint="action.tint" :pull="false" :live="live"
+              :disabled="action.disabled" :style="actionStyle(action)"
+              @click="select(action)">{{ action.label }}</GlassButton>
+          </template>
         </div>
-        <div v-if="$slots.trailing" class="glass-swipe-trailing"><slot name="trailing" /></div>
-        <button v-if="actions.length" ref="toggle" class="glass-swipe-toggle" type="button"
-          :aria-label="`${open ? closeLabel : openLabel}: ${item.title}`" :aria-expanded="open" :aria-controls="actionsId"
-          @click="emit('update:open', !open)">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path v-if="open" d="m10 6 6 6-6 6" />
-            <path v-else d="M5 12h.01m6.99 0h.01m6.99 0h.01" />
-          </svg>
-        </button>
-      </GlassCard>
-      <div v-if="actions.length" :id="actionsId" ref="lane" class="glass-swipe-actions" :inert="!open" :aria-hidden="!open || undefined">
-        <template v-if="activated">
-          <GlassButton v-for="action in actions" :key="action.id" class="glass-swipe-action" type="button"
-            :class="{ 'glass-swipe-action-tint': materialOf(action) === 'clear' && (action.tint !== undefined || action.color) }"
-            :material="materialOf(action)" :tint="action.tint" :pull="false" :live="live"
-            :disabled="action.disabled" :style="actionStyle(action)"
-            @click="select(action)">{{ action.label }}</GlassButton>
-        </template>
       </div>
     </div>
   </li>
@@ -215,11 +230,20 @@ function select(action: GlassSwipeListAction) {
 .glass-swipe-row {
   --glass-swipe-row-inset-y: 10px;
   --glass-swipe-slide-duration: 220ms;
+  position: relative;
+  flex: none;
   min-width: 0;
   margin-block: calc(-1 * var(--glass-swipe-row-inset-y));
+}
+.glass-swipe-window {
   padding: var(--glass-swipe-row-inset-y) 14px;
   overflow: hidden;
   overflow: clip;
+}
+.glass-swipe-row[inert]:last-child {
+  /* Keep the spark canvas from extending a scrolled list as the final row shrinks. */
+  overflow: clip;
+  overflow-clip-margin: 32px;
 }
 .glass-swipe-track {
   --glass-swipe-action-inset: 8px;
@@ -229,7 +253,7 @@ function select(action: GlassSwipeListAction) {
   direction: ltr;
   transition: transform var(--glass-swipe-slide-duration) cubic-bezier(.2, .8, .25, 1);
 }
-.glass-swipe-row[data-open] > .glass-swipe-track { transform: translateX(calc(-1 * var(--glass-swipe-reveal))); }
+.glass-swipe-row[data-open] .glass-swipe-track { transform: translateX(calc(-1 * var(--glass-swipe-reveal))); }
 .glass-swipe-track[data-dragging] { transition: none; user-select: none; }
 .glass-swipe-card { --glass-card-shadow: none; display: flex; align-items: center; gap: 10px; flex: 0 0 100%; min-width: 0; min-height: 68px; padding: 10px 12px 10px 16px; box-sizing: border-box; touch-action: pan-y pinch-zoom; }
 .glass-swipe-copy { display: grid; flex: 1; gap: 3px; min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
@@ -246,9 +270,13 @@ function select(action: GlassSwipeListAction) {
   gap: 8px;
   min-width: 0;
   box-sizing: border-box;
-  /* Reserve paint room inside the scrolling lane for the button's hover and press springs. */
-  padding: var(--glass-swipe-action-inset);
-  overflow-x: auto;
+  /* Horizontal scrolling also clips vertically. Let the shadow fade through
+     the row's spare space without changing the row height or swipe distance. */
+  margin-block: calc(-1 * var(--glass-swipe-row-inset-y));
+  padding: calc(var(--glass-swipe-action-inset) + var(--glass-swipe-row-inset-y)) var(--glass-swipe-action-inset);
+  overflow: auto hidden;
+  scroll-padding-inline: var(--glass-swipe-action-inset);
+  mask-image: linear-gradient(transparent, #000 var(--glass-swipe-row-inset-y), #000 calc(100% - var(--glass-swipe-row-inset-y)), transparent);
   scrollbar-width: none;
 }
 .glass-swipe-row:not([data-open]) .glass-swipe-track:not([data-dragging]) > .glass-swipe-actions {
