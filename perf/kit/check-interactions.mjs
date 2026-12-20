@@ -84,6 +84,112 @@ export async function checkInteractions(browser, url) {
 
   for (const reduced of [false, true]) {
     await open(reduced)
+    const progress = "document.querySelector('[role=progressbar][aria-label=Download]')"
+    assert.equal(await evaluate(`${progress}.hasAttribute('aria-valuenow')`), false)
+    assert.equal(await evaluate(`getComputedStyle(${progress}.querySelector('.progress-pulse')).animationName === 'none'`), reduced)
+    // Check the pixels as well as ARIA. A sleeping lens could otherwise stay at its initial value.
+    await evaluate('controls.progress = 32')
+    const liquid = `${progress}.querySelector('.progress-channel[data-ready] canvas')`
+    await waitFor(liquid, 3000)
+    const extent = `(() => {
+      const c = ${liquid}
+      const row = c.getContext('2d').getImageData(0, c.height >> 1, c.width, 1).data
+      return Math.ceil((row.findLastIndex((v, i) => i % 4 === 3 && v > 100) + 1) / 4) / c.width
+    })()`
+    assert.ok(Math.abs(await evaluate(extent) - .25) < .015)
+    // Sample the portion that was already filled, excluding the advancing tip.
+    // A travelling thumb on a flat bar should fail this check.
+    const surface = `(() => {
+      const c = ${liquid}
+      const { width, height, data } = c.getContext('2d').getImageData(0, 0, c.width, c.height)
+      const heights = []
+      for (let x = 18; x < width * .24; x += 3) {
+        let y = 0
+        while (y < height && data[(width * y + x) * 4 + 3] < 128) y++
+        heights.push(y)
+      }
+      return heights
+    })()`
+    const level = await evaluate(surface)
+    assert.equal(new Set(level).size, 1)
+    // At rest the underlying glass must remain visible through the fill.
+    const alpha = `(() => {
+      const c = ${liquid}
+      return c.getContext('2d').getImageData(c.width >> 3, c.height >> 1, 1, 1).data[3]
+    })()`
+    const initialAlpha = await evaluate(alpha)
+    assert.ok(initialAlpha > 100 && initialAlpha < 220, 'translucent progress tint')
+    await evaluate('controls.progressTint = 0; controls.refraction = 0')
+    await waitFor(`${alpha} < 80`, 2000)
+    const track = `${progress}.querySelector('.progress-track[data-glass-ready] > canvas')`
+    await waitFor(track, 2000)
+    const stripe = `(() => {
+      const c = ${track}
+      return c.getContext('2d').getImageData(32, c.height >> 1, 60, 1).data.join()
+    })()`
+    const straight = await evaluate(stripe)
+    await evaluate('controls.progressTint = 1; controls.refraction = 4')
+    await waitFor(`${alpha} === 255 && ${stripe} !== '${straight}'`, 2000)
+    await evaluate('controls.progressTint = controls.refraction = undefined')
+    await waitFor(`${alpha} === ${initialAlpha}`, 2000)
+    await evaluate('controls.progress = 96; controls.caption = false')
+    assert.equal(await evaluate(`${progress}.querySelector('.progress-caption') === null`), true)
+    if (!reduced) {
+      await waitFor(`new Set(${surface}).size >= 3`, 2000)
+      // The moving fill samples the striped backdrop even below the crests.
+      await waitFor(`(() => {
+        const c = ${liquid}
+        const row = c.getContext('2d').getImageData(20, c.height >> 1, 55, 1).data
+        const red = row.filter((_, i) => i % 4 === 0)
+        return Math.max(...red) - Math.min(...red) > 55
+      })()`, 2000)
+      const crest = await evaluate(surface)
+      await sleep(70)
+      assert.notDeepEqual(await evaluate(surface), crest)
+    }
+    await waitFor(`${extent} > .26`, 2000)
+    if (reduced) assert.ok(Math.abs(await evaluate(extent) - .75) < .015)
+    await waitFor(`Math.abs(${extent} - .75) < .015`, 2000)
+    await waitFor(`new Set(${surface}).size === 1`, 2000)
+    await evaluate('controls.caption = true; controls.intensity = 0; controls.progress = 120')
+    await waitFor(`${extent} > .8`, 2000)
+    // The antialiased edge can land one pixel higher at a different length.
+    const still = await evaluate(surface)
+    assert.equal(new Set(still).size, 1)
+    assert.ok(Math.abs(still[0] - level[0]) <= 1)
+    for (const [value, expected, text] of [[64, 64, '50%'], [127.9, 127.9, '99%'], [135, 128, '100%'], [-1, 0, '0%']]) {
+      await evaluate(`controls.progress = ${value}`)
+      assert.deepEqual(await evaluate(`(() => {
+        const el = ${progress}
+        return [el.getAttribute('aria-valuenow'), el.getAttribute('aria-valuemax'), el.textContent.trim()]
+      })()`), [String(expected), '128', 'Download' + text])
+    }
+    await waitFor(`${extent} === 0`, 2000)
+    await evaluate('controls.total = 0')
+    assert.equal(await evaluate(`${progress}.hasAttribute('aria-valuenow')`), false)
+    await evaluate("controls.shape = 'semicircle'")
+    const arc = `${progress}.querySelector('.arc-channel[data-ready] canvas')`
+    const pulse = `${progress}.querySelector('.arc-pulse')`
+    await waitFor(pulse)
+    assert.equal(await evaluate(`getComputedStyle(${pulse}).animationName === 'none'`), reduced)
+    await evaluate('controls.total = 128; controls.progress = 0; controls.intensity = 1')
+    await waitFor(arc)
+    // Sample left, top and right along the arc. Its centre must stay clear.
+    const arcPixels = `(() => {
+      const c = ${arc}
+      const ctx = c.getContext('2d')
+      return [[17,120],[120,17],[223,120],[120,120]].map(([x,y]) =>
+        Number(ctx.getImageData(x * c.width / 240, y * c.height / 138, 1, 1).data[3] > 100)).join('')
+    })()`
+    for (const [value, pixels] of [[0,'0000'], [64,'1100'], [128,'1110'], [0,'0000']]) {
+      await evaluate(`controls.progress = ${value}`)
+      await waitFor(`${arcPixels} === '${pixels}'`, 2500)
+      assert.equal(await evaluate(`${progress}.querySelector('.arc-percent').textContent`), value / 128 * 100 + '%')
+      assert.equal(await evaluate(`${progress}.getAttribute('aria-valuenow')`), String(value))
+    }
+    await evaluate("controls.shape = 'linear'; controls.progress = 64")
+    await waitFor(`${liquid} && Math.abs(${extent} - .5) < .015`, 2000)
+    console.log('Progress bounds, unknown total and motion preferences OK')
     const bar = '#navigation'
     const origin = await point(bar, 0.17)
     const destination = await point(bar)

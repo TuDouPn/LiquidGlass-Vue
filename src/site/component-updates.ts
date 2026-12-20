@@ -11,6 +11,16 @@ interface ComponentUpdate {
 // One record per affected component, shared by the component docs and the site changelog.
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
+    component: 'progress',
+    version: 'unreleased',
+    date: '2026-12-20',
+    title: ['新增液态进度条', 'New GlassProgress component'],
+    description: [
+      '默认显示直条，设置 shape="semicircle" 可沿半圆弧显示进度，百分比居中。总量未知时光带沿轨道移动。用 tint、refraction 和 liquidIntensity 调节填充色的不透明度、折射和起伏强度。示例可同步对比两种形态。',
+      'Use the default linear bar or set shape="semicircle" for a curved track with a centered percentage. A moving band indicates an unknown total. Compare both shapes in the demo and adjust tint, refraction and liquidIntensity.',
+    ],
+  },
+  {
     component: 'sheet',
     version: '0.7.1',
     date: '2026-12-19',

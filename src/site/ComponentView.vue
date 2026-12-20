@@ -186,7 +186,7 @@ onBeforeUnmount(() => {
           <ExamplePanel v-bind="componentExamples[demo.slug]" :slug="entry.slug" :label="demo.title ?? t('例子预览', 'Example preview')" />
         </div>
         <p v-if="entry.slug === 'button'">{{ t('每行对比一个属性。按住一枚开启拉动的按钮，再移向同一行的相邻按钮，可以观察玻璃形变。', 'Each row compares one property. Hold a draggable button and move it toward its neighbor to see the glass deform.') }}</p>
-        <a v-if="entry.slug !== 'tab-bar' && entry.slug !== 'menu' && entry.slug !== 'thinking-orbs'" class="docs-source" :href="'https://liquidglass.onemorethink.dev/docs/' + entry.slug">
+        <a v-if="!['tab-bar', 'menu', 'thinking-orbs', 'progress'].includes(entry.slug)" class="docs-source" :href="'https://liquidglass.onemorethink.dev/docs/' + entry.slug">
           {{ t('查看原版示例', 'View original example') }} <ArrowUpRight :size="14" aria-hidden="true" />
         </a>
       </section>

@@ -4,7 +4,7 @@
 
 [![观看 LiquidGlass-Vue 演示视频](docs/assets/readme-preview.png)](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4)
 
-为 Vue 3 打造的液态玻璃组件库。玻璃表面会实时折射背后的颜色和图案，边缘带有高光和轻微色散。项目包含 25 个组件、扫幕转场，以及带交互演示、源码和 API 说明的中英文文档站。
+为 Vue 3 打造的液态玻璃组件库。玻璃表面会实时折射背后的颜色和图案，边缘带有高光和轻微色散。项目包含 26 个组件、扫幕转场，以及带交互演示、源码和 API 说明的中英文文档站。
 
 [观看视频](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4) · [在线体验](https://www.shenduzhiyou.com/) · [本地预览](#本地预览) · [安装到项目](#安装到项目) · [组件一览](#组件一览) · [参与贡献](#参与贡献)
 
@@ -73,10 +73,12 @@ const count = ref(0)
 | 操作 | `GlassButton`、`GlassActionButton`、`GlassButtonGroup`、[GlassTabBar](src/site/examples/tab-bar.vue)、`GlassTabs`、`GlassSlideToConfirm`、`GlassSwipeList`、`GlassDropdownMenu`、`GlassMenu` |
 | 展示 | `GlassCard`、`GlassCarousel`、`GlassBadge`、`GlassPopover`、`GlassAccordion` |
 | 表单 | `GlassInput`、`GlassSearch`、`GlassSelect`、`GlassSlider`、`GlassSwitch`、`GlassCheckbox`、`GlassDateReel` |
-| 反馈 | `GlassThinkingOrbs`、[GlassSheet](src/site/examples/sheet.vue)、`GlassDialog`、`GlassToaster` 与 `toast()` |
+| 反馈 | [GlassProgress](src/site/examples/progress.vue)、`GlassThinkingOrbs`、[GlassSheet](src/site/examples/sheet.vue)、`GlassDialog`、`GlassToaster` 与 `toast()` |
 | 页面转场 | `sweepPage()` 与 `sweepFrom()` |
 
 查看 [交互示例源码](src/site/examples/) 或 [完整导出清单](src/components/index.ts)。
+
+[GlassProgress](src/site/examples/progress.vue) 显示只读任务进度。例如 `<GlassProgress label="下载专辑" :value="48" :max="128" />` 表示已下载 48 MB，共 128 MB。默认总量为 100。默认显示直条，设置 `shape="semicircle"` 可切换为半圆进度条，百分比显示在圆弧中央。总量未知时省略 `value`，进度条会显示流动光带。省略 `label` 时可用 `aria-label` 指明任务。通过 `liquidIntensity` 调节整段液面的起伏强度（0–2，默认 1）。用 `tint` 调节填充色的不透明度（0–1，默认 0.54），用 `refraction` 调节背景折射强度（0–4，默认 3.2，需要 WebGL2）。[交互示例](src/site/examples/progress-variants.vue)可实时调节玻璃透明度、折射强度、液面起伏和模拟速度。实际任务的速度由 `value` 的变化决定。
 
 [GlassTabBar](src/site/examples/tab-bar.vue) 支持 `mode="both"`（默认图文）、`mode="icon"`（仅图标）和 `mode="text"`（仅文字）。默认向下滚动时图文收为图标，单独指定的图标或文字模式保持不变。可用 `:mode="{ expanded: 'both', collapsed: 'text' }"` 分别指定展开和收起时的显示方式。每项都要提供 `label`，缺少图标时自动显示文字。
 

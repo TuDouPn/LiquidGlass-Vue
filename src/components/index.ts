@@ -23,6 +23,7 @@ export {
   type GlassMenuCheckboxItemProps, type GlassMenuRadioItemProps, type GlassMenuSubTriggerProps, type GlassMenuSubContentProps,
 } from './menu-parts'
 export { default as GlassPopover } from './GlassPopover.vue'
+export { default as GlassProgress, type GlassProgressProps } from './GlassProgress.vue'
 export { default as GlassSearch } from './GlassSearch.vue'
 export { default as GlassSelect } from './GlassSelect.vue'
 export { default as GlassSheet, type GlassSheetProps } from './GlassSheet.vue'

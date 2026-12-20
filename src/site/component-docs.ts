@@ -9,6 +9,26 @@ interface ComponentDoc {
 }
 
 export const getComponentDocs = (t: (chinese: string, english: string) => string) => ({
+  progress: {
+    use: t('点击「继续」模拟下载，随时暂停，完成后可以重新下载。把已下载量传给 value、总量传给 max。总量未知时省略 value，光带会来回流动。需要用户拖动修改数值时使用 GlassSlider。', 'Resume the simulated download, pause it or restart after completion. Pass the downloaded amount as value and the total as max. Omit value for a moving band when the total is unknown. Use GlassSlider for editable values.'),
+    example: t('半圆和直条显示同一下载进度。调节玻璃透明度、折射强度、液面起伏和模拟速度，拖动进度可暂停播放。', 'Compare the same download on a semicircle and a linear track. Adjust transparency, refraction, ripple intensity and speed, or scrub the progress to pause playback.'),
+    accessibility: [
+      t('省略 label 时，请用 aria-label 或 aria-labelledby 描述任务。总量未知时不报告数值。', 'When omitting label, name the task with aria-label or aria-labelledby. No current value is reported for unknown progress.'),
+      t('开启「减少动态效果」时，数值直接更新，未知进度改用静态条纹。', 'With reduced motion, values update immediately and a static stripe pattern indicates unknown progress.'),
+    ],
+    api: [
+      ['label', 'string', t('可选的任务名称。省略并设置 :show-value="false" 时只显示轨道。', 'Optional task name. Omit it and set :show-value="false" for a track without a caption.')],
+      ['shape', "'linear' | 'semicircle'", t('默认 linear 为直条。semicircle 沿半圆弧显示进度，百分比居中。圆弧随容器缩放，最大宽度 240px。', 'Defaults to linear. Use semicircle for a half-circle with a centered percentage. The arc fits its container up to 240px wide.')],
+      ['tint', 'number', t('填充色的不透明度，范围 0–1，默认 0.54。0 保留透明玻璃和高光，1 为实色。示例中 tint = (100 − 透明度百分比) / 100。', 'Fill opacity from 0 (clear glass with highlights) to 1 (solid color). Defaults to 0.54. The demo uses tint = (100 − transparency percentage) / 100.')],
+      ['refraction', 'number', t('轨道和流动液面的背景折射强度，范围 0–4，默认 3.2。0 关闭折射，保留液面起伏。背景折射需要 WebGL2。', 'Background refraction through the track and liquid, from 0 to 4. Defaults to 3.2. Set to 0 to keep ripples without bending the background. Requires WebGL2.')],
+      ['liquidIntensity', 'number', t('整段液面的起伏强度，范围 0–2，默认 1。0 关闭形变。速度由传入的 value 决定，示例中的速度滑杆仅控制模拟任务。', 'Ripple amplitude from 0 to 2. Defaults to 1. Set to 0 to disable ripples. Changes to value drive progress. The speed slider only controls the demo.')],
+      ['value', 'number | null', t('当前完成量，限制在 0 到 max 之间。省略、传 null 或非有限数值时显示未知进度。', 'Completed amount, clamped between 0 and max. Omit it or pass null or a non-finite number for unknown progress.')],
+      ['max', 'number', t('总量，默认 100。非正数或非有限数值表示总量未知。', 'Total amount. Defaults to 100. A non-positive or non-finite total indicates unknown progress.')],
+      ['size', "'sm' | 'md' | 'lg'", t('直条高度分别为 8、14、22px。半圆宽度为 240px 时，弧线粗细分别为 10、18、26px。默认 md。', 'Linear heights are 8, 14 and 22px. At 240px wide, arc thicknesses are 10, 18 and 26px. Defaults to md.')],
+      ['color', 'string', t('填充的 CSS 颜色，默认 #2085ff。', 'CSS fill color. Defaults to #2085ff.')],
+      ['showValue', 'boolean', t('已知进度时显示百分比，默认 true。隐藏后仍保留辅助技术可读的数值。', 'Show the percentage when known. Defaults to true. Hiding it preserves the accessible value.')],
+    ],
+  },
   sheet: {
     use: t('点开唱片，点击或拖动顶部横线，在 30%、60% 和 90% 三档高度之间切换。每档都能独立滚动播放队列，滑到列表两端也不会改变抽屉高度。打开“快速开合”可以体验两倍速。', 'Open the record and tap or drag the top handle to switch between 30%, 60% and 90% heights. The queue scrolls independently at every height, even at the ends of the list. Turn on Quick to try double speed.'),
     example: t('音乐通知中心 · 选择退场动画，打开通知后左滑删除', 'Music notifications · Choose an exit animation, open the sheet and swipe left to delete'),

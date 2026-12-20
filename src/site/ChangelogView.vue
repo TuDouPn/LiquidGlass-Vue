@@ -31,7 +31,9 @@ const updates = [
       : release === '0.6.1' ? ['v0.6.1 手风琴布局修复', 'v0.6.1 Accordion layout fix']
       : [`v${release} 组件交互修复`, `v${release} Component interaction fixes`],
     changes,
-    links: release === '0.7.1' ? [
+    links: release === 'unreleased' ? [
+      { path: '/components/progress', label: ['体验液态进度条', 'Try GlassProgress'] },
+    ] : release === '0.7.1' ? [
       { path: '/components/sheet#examples', label: ['查看通知中心示例', 'View the notification example'] },
     ] : release === '0.7.0' ? [
       { path: '/components/sheet', label: ['体验底部抽屉', 'Try Sheet'] },

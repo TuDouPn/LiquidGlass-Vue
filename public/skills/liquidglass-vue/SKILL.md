@@ -25,6 +25,7 @@ import '@thegw/liquidglass-vue/style.css'
 Read the [documentation index](https://www.shenduzhiyou.com/llms.txt). Follow the Markdown link for each component you need. Its documentation contains the intended use, API, accessibility notes, and Vue examples.
 
 - Use `GlassButton` for a direct action, `GlassActionButton` for asynchronous progress, or `GlassSlideToConfirm` for deliberate confirmation.
+- Use `GlassProgress` for read-only task progress. Supply `label` or an accessible name via `aria-label` or `aria-labelledby`. Bind `:value` and `:max` (default 100) in matching units. Omit `value` while the total is unknown. Set `shape="semicircle"` for a semicircular track with a centered percentage. The default shape is `linear`. Set `:liquid-intensity` from 0 to 2 for ripple amplitude, `:tint` from 0 to 1 for fill opacity (default 0.54), and `:refraction` from 0 to 4 for background bending (default 3.2, requires WebGL2). Use `GlassSlider` for an editable value.
 - Use `GlassTabBar` for bottom navigation. Bind the active destination with `v-model`. Set `inline` and pass a `scrollTarget` inside a scrolling preview. Use `mode="both"`, `mode="icon"`, `mode="text"`, or `:mode="{ expanded: 'both', collapsed: 'text' }"`. Keep a label on every item, including icon-only destinations.
 - Use `GlassTabs` to switch views and `GlassSelect` to choose a value from known options.
 - Use `GlassInput` for a form field or `GlassSearch` for results grouped by category.

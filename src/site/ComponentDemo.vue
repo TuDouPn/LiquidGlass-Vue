@@ -6,7 +6,7 @@ import {
   GlassAccordion, GlassThinkingOrbs, GlassActionButton, GlassButton, GlassButtonGroup,
   GlassCheckbox, GlassDateReel, GlassDialog, GlassDropdownMenu, GlassInput, GlassMenu,
   GlassMenuContent, GlassMenuItem, GlassMenuSeparator, GlassMenuTrigger,
-  GlassPopover, GlassSearch, GlassSelect, GlassSlider, GlassSlideToConfirm, GlassSwitch,
+  GlassPopover, GlassProgress, GlassSearch, GlassSelect, GlassSlider, GlassSlideToConfirm, GlassSwitch,
   GlassSheet, GlassTabs, sweepFrom, sweepPage, toast,
 } from '../components'
 import BadgeExample from './examples/badge.vue'
@@ -91,6 +91,7 @@ function sweep(event: MouseEvent) {
     <CardExample v-else-if="slug === 'card'" compact />
     <CarouselExample v-else-if="slug === 'carousel'" />
     <GlassSlider v-else-if="slug === 'slider'" v-model="amount" :label="t('折射强度', 'Refraction')" />
+    <GlassProgress v-else-if="slug === 'progress'" class="max-w-xs" :value="68" :label="t('离线下载', 'Offline download')" />
     <div v-else-if="slug === 'slide-to-confirm'" class="demo-stack demo-full max-w-xs">
       <GlassSlideToConfirm ref="slide" :label="t('滑动解锁', 'Slide to unlock')" :success-label="t('已确认', 'Confirmed')" @confirm="slideDone = true" />
       <button v-if="slideDone" class="demo-reset" type="button" @click="slide?.reset(); slideDone = false">{{ t('还原演示', 'Reset demo') }}</button>

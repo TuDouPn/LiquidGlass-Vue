@@ -83,6 +83,10 @@ function triggerLabel(slug: ComponentSlug) {
     <p>{{ t('正在更新天气…', 'Loading weather…') }}</p>
     <span class="underline">Open-Meteo</span>
   </div>
+  <div v-else-if="slug === 'progress'" class="catalog-demo-preview preview-slider" aria-hidden="true">
+    <div><span>{{ t('离线下载', 'Offline download') }}</span><span>68%</span></div>
+    <span class="preview-slider-track preview-progress" />
+  </div>
   <div v-else-if="slug === 'slider'" class="catalog-demo-preview preview-slider" aria-hidden="true">
     <div><span>{{ t('折射强度', 'Refraction') }}</span><span>68</span></div>
     <span class="preview-slider-track" />
@@ -177,7 +181,8 @@ function triggerLabel(slug: ComponentSlug) {
   border-radius: 999px;
   background: linear-gradient(to right, var(--focus) 68%, var(--line-strong) 68%);
 }
-.preview-slider-track::after {
+.preview-progress { height: 14px; }
+.preview-slider-track:not(.preview-progress)::after {
   content: '';
   position: absolute;
   left: 68%;

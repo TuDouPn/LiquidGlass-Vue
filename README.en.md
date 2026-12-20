@@ -4,7 +4,7 @@
 
 [![Watch the LiquidGlass-Vue demo video](docs/assets/readme-preview.png)](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4)
 
-An open-source Liquid Glass component library for Vue 3. Glass surfaces refract the colors and patterns behind them in real time, with highlights and subtle color dispersion around the edges. The project includes 25 components, a sweep transition, and bilingual Chinese and English documentation with interactive demos, source examples, and API references.
+An open-source Liquid Glass component library for Vue 3. Glass surfaces refract the colors and patterns behind them in real time, with highlights and subtle color dispersion around the edges. The project includes 26 components, a sweep transition, and bilingual Chinese and English documentation with interactive demos, source examples, and API references.
 
 [Watch the video](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4) · [Live demo](https://www.shenduzhiyou.com/) · [Local preview](#local-preview) · [Installation](#installation) · [Components](#components) · [Contributing](#contributing)
 
@@ -73,10 +73,12 @@ const count = ref(0)
 | Actions | `GlassButton`, `GlassActionButton`, `GlassButtonGroup`, [GlassTabBar](src/site/examples/tab-bar.vue), `GlassTabs`, `GlassSlideToConfirm`, `GlassSwipeList`, `GlassDropdownMenu`, `GlassMenu` |
 | Display | `GlassCard`, `GlassCarousel`, `GlassBadge`, `GlassPopover`, `GlassAccordion` |
 | Forms | `GlassInput`, `GlassSearch`, `GlassSelect`, `GlassSlider`, `GlassSwitch`, `GlassCheckbox`, `GlassDateReel` |
-| Feedback | `GlassThinkingOrbs`, [GlassSheet](src/site/examples/sheet.vue), `GlassDialog`, `GlassToaster`, and `toast()` |
+| Feedback | [GlassProgress](src/site/examples/progress.vue), `GlassThinkingOrbs`, [GlassSheet](src/site/examples/sheet.vue), `GlassDialog`, `GlassToaster`, and `toast()` |
 | Page transitions | `sweepPage()` and `sweepFrom()` |
 
 Browse the [interactive example source](src/site/examples/) or the [full list of exports](src/components/index.ts).
+
+[GlassProgress](src/site/examples/progress.vue) displays read-only task progress. For example, `<GlassProgress label="Downloading album" :value="48" :max="128" />` represents 48 of 128 MB downloaded. The default total is 100. Set `shape="semicircle"` for a semicircular track with a centered percentage. The default shape is `linear`. Omit `value` to show a moving band for an unknown total. If you omit `label`, name the task with `aria-label`. Adjust the strength of the current along the bar with `liquidIntensity` (0–2, default 1). Set `tint` for fill opacity (0–1, default 0.54) and `refraction` for background bending (0–4, default 3.2, requires WebGL2). The [interactive example](src/site/examples/progress-variants.vue) lets you change transparency, refraction, ripple intensity and playback speed. Changes in `value` determine the speed of a real task.
 
 [GlassTabBar](src/site/examples/tab-bar.vue) supports `mode="both"` (icons and labels, the default), `mode="icon"`, and `mode="text"`. Scrolling down collapses the default to icons. Icon-only and text-only modes keep their content. Use `:mode="{ expanded: 'both', collapsed: 'text' }"` to set each state independently. Supply a `label` for every item. Items without icons display their labels.
 
