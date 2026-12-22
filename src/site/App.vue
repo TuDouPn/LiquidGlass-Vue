@@ -34,12 +34,9 @@ const languageOptions = [
   { value: 'zh-CN', label: '简体中文' },
   { value: 'en', label: 'English' },
 ]
-const themeKey = 'liquidglass-vue-theme'
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
-let savedTheme: string | null = null
-try { savedTheme = localStorage.getItem(themeKey) ?? localStorage.getItem('liuli-theme') } catch {}
-let followsSystem = savedTheme !== 'light' && savedTheme !== 'dark'
-const dark = ref(followsSystem ? systemTheme.matches : savedTheme === 'dark')
+const dark = ref(systemTheme.matches)
+let followsSystem = true
 const themeLabel = computed(() => dark.value ? t('切换到日间模式', 'Switch to light mode') : t('切换到夜间模式', 'Switch to dark mode'))
 let themeChanging = false
 
@@ -55,7 +52,6 @@ function toggleTheme(event: MouseEvent) {
   const nextDark = !dark.value
   const change = () => {
     dark.value = nextDark
-    try { localStorage.setItem(themeKey, nextDark ? 'dark' : 'light') } catch {}
     themeChanging = false
     return nextTick()
   }

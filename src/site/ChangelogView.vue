@@ -46,15 +46,6 @@ const updates = [
     ] : [],
   })),
   {
-    date: '2026-12-22',
-    title: ['项目贡献者', 'Project contributors'],
-    description: [
-      '简介和组件文档新增贡献者栏，点击头像或名字即可访问贡献者的 GitHub 主页。',
-      'The introduction and component docs now list project contributors. Select a photo or name to open their GitHub profile.',
-    ],
-    links: [{ path: '/guide/introduction', label: ['查看贡献者', 'Meet the contributors'] }],
-  },
-  {
     date: '2026-12-19',
     title: ['玻璃实验室与示例代码', 'Glass Playground and example code'],
     description: [
