@@ -11,6 +11,16 @@ interface ComponentUpdate {
 // One record per affected component, shared by the component docs and the site changelog.
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
+    component: 'tab-bar',
+    version: '0.7.3',
+    date: '2026-12-22',
+    title: ['底部导航栏采用分段切换的无描边轮廓', 'Tab Bar now matches the borderless edges of Tabs'],
+    description: [
+      '移除导航栏和搜索按钮外圈的白色描边与阴影。拖动选项时仍会浮起玻璃透镜。',
+      'The bar and search button no longer have a white outline or drop shadow. The glass lens still lifts as you drag between tabs.',
+    ],
+  },
+  {
     component: 'radio',
     version: '0.7.2',
     date: '2026-12-22',
