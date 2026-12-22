@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// 原型：Liquid Glass 单选组。语义、漫游焦点与表单提交交给 @ui-sdk/vue/radio，玻璃只负责画。
+// Liquid Glass radio group. Semantics, roving focus and form submission come from the
+// radio primitive; the glass only draws.
 import { RadioGroup } from '@ui-sdk/vue/radio'
 import { computed, provide, useId, useTemplateRef } from 'vue'
 import GlassRadio from './GlassRadio.vue'

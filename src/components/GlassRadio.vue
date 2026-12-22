@@ -1,11 +1,12 @@
 <script setup lang="ts">
-// 原型：Liquid Glass 单选。渲染路径与 GlassCheckbox 相同（Canvas 控件 + 共享 WebGL2 runtime）。
+// Liquid Glass radio. Same rendering path as GlassCheckbox: a canvas control on the
+// shared WebGL2 runtime, with the semantics left to the radio primitive.
 import { Radio } from '@ui-sdk/vue/radio'
 import { computed, inject, useId, watch } from 'vue'
 import { roundRect, scaleOptics } from './upstream/controls/glass/draw'
 import { PRESS, pressedLens, saturate, sliderOptics, stepSpring, type Spring } from './upstream/controls/glass/physics'
 import { useGlassCanvas } from './upstream/controls/glass/useGlassCanvas'
-import { BOX, CAP, MARGIN, REST_BEND, boxSizes, glassRadioKey, type GlassRadioSize } from './radio-context'
+import { BOX, CAP, EDGE_START, FALLBACK_ACCENT, MARGIN, REST_BEND, boxSizes, fillTones, glassRadioKey, type GlassRadioSize } from './radio-context'
 
 const props = withDefaults(defineProps<{
   value: string
@@ -26,6 +27,8 @@ const theme = computed(() => props.theme ?? group?.theme.value)
 const color = computed(() => props.color ?? group?.color.value)
 const swell = computed(() => props.swell ?? group?.swell.value ?? 1.18)
 const disabled = computed(() => props.disabled || (group?.disabled.value ?? false))
+/** No-WebGL fallback fill: `color`, then the group colour, then the toned default. */
+const fallbackColor = computed(() => props.color ?? group?.color.value ?? FALLBACK_ACCENT)
 
 const dimensions = computed(() => {
   const box = boxSizes[size.value]
@@ -90,11 +93,18 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
         bg.save()
         bg.globalAlpha = p
         roundRect(bg, x, y, box, box, r)
-        bg.fillStyle = color.value ?? tokens.accent
+        // The outer band of the fill deepens, so the rim of the glass cap keeps its contrast.
+        const tones = fillTones(tokens.accent, tokens.accentDeep, color.value)
+        const cx = x + box / 2
+        const cy = y + box / 2
+        const gradient = bg.createRadialGradient(cx, cy, (box / 2) * EDGE_START, cx, cy, box / 2)
+        gradient.addColorStop(0, tones.center)
+        gradient.addColorStop(1, tones.rim)
+        bg.fillStyle = gradient
         bg.fill()
         const d = Math.max(0, s.dot.x)
         bg.beginPath()
-        bg.arc(x + box / 2, y + box / 2, box * 0.235 * d, 0, Math.PI * 2)
+        bg.arc(cx, cy, box * 0.235 * d, 0, Math.PI * 2)
         bg.fillStyle = '#ffffff'
         bg.fill()
         bg.restore()
@@ -122,8 +132,9 @@ watch(on, () => invalidate())
       @pointerleave="press(false)" @pointercancel="press(false)"
       class="glass-native relative shrink-0 cursor-pointer rounded-full disabled:cursor-not-allowed disabled:opacity-40 data-disabled:cursor-not-allowed data-disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF]"
       :style="{ width: dimensions.box + 'px', height: dimensions.box + 'px' }">
-      <span v-if="!ready" aria-hidden="true" class="absolute inset-0 grid place-items-center rounded-full border-2 border-neutral-400"
-        :class="on ? 'border-transparent bg-[#3291FF]' : ''">
+      <span v-if="!ready" aria-hidden="true" class="absolute inset-0 grid place-items-center rounded-full border-2"
+        :class="on ? 'border-transparent' : 'border-neutral-400'"
+        :style="on ? { backgroundColor: fallbackColor } : undefined">
         <span v-if="on" class="h-[47%] w-[47%] rounded-full bg-white" />
       </span>
       <canvas ref="canvasRef" aria-hidden="true" class="pointer-events-none absolute"
