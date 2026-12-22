@@ -1,0 +1,139 @@
+<script setup lang="ts">
+// 原型：Liquid Glass 单选。渲染路径与 GlassCheckbox 相同（Canvas 控件 + 共享 WebGL2 runtime）。
+import { Radio } from '@ui-sdk/vue/radio'
+import { computed, inject, useId, watch } from 'vue'
+import { roundRect, scaleOptics } from './upstream/controls/glass/draw'
+import { PRESS, pressedLens, saturate, sliderOptics, stepSpring, type Spring } from './upstream/controls/glass/physics'
+import { useGlassCanvas } from './upstream/controls/glass/useGlassCanvas'
+import { BOX, CAP, MARGIN, REST_BEND, boxSizes, glassRadioKey, type GlassRadioSize } from './radio-context'
+
+const props = withDefaults(defineProps<{
+  value: string
+  label?: string
+  description?: string
+  disabled?: boolean
+  size?: GlassRadioSize
+  theme?: 'light' | 'dark'
+  color?: string
+  swell?: number
+}>(), {})
+
+const group = inject(glassRadioKey, null)
+const id = useId()
+const on = computed(() => (group ? group.model.value === props.value : false))
+const size = computed(() => props.size ?? group?.size.value ?? 'md')
+const theme = computed(() => props.theme ?? group?.theme.value)
+const color = computed(() => props.color ?? group?.color.value)
+const swell = computed(() => props.swell ?? group?.swell.value ?? 1.18)
+const disabled = computed(() => props.disabled || (group?.disabled.value ?? false))
+
+const dimensions = computed(() => {
+  const box = boxSizes[size.value]
+  const unit = box / BOX
+  const radius = BOX / 2
+  return {
+    box, unit, radius,
+    width: (BOX + MARGIN.x * 2) * unit,
+    height: (BOX + MARGIN.top + MARGIN.bottom) * unit,
+  }
+})
+
+const sim = {
+  fill: { x: on.value ? 1 : 0, v: 0 } as Spring,
+  dot: { x: on.value ? 1 : 0, v: 0 } as Spring,
+  press: { x: 0, v: 0 } as Spring,
+}
+let pressed = false
+
+const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
+  const { width, height, unit } = dimensions.value
+  return {
+    width, height, unit, cursorLight: true,
+    step(dt, reduced) {
+      const s = sim
+      const target = on.value ? 1 : 0
+      if (reduced) {
+        s.fill = { x: target, v: 0 }
+        s.dot = { x: target, v: 0 }
+        s.press = { x: pressed ? 1 : 0, v: 0 }
+        return false
+      }
+      const a = stepSpring(s.fill, target, 18, 1, dt)
+      // The dot pops in a little past its size, so the choice lands with weight.
+      const b = stepSpring(s.dot, target, 24, 0.55, dt)
+      const c = stepSpring(s.press, pressed ? 1 : 0, PRESS.omega, PRESS.zeta, dt)
+      return a || b || c
+    },
+    draw(bg, _fg, tokens) {
+      const { box, radius, unit } = dimensions.value
+      const s = sim
+      const x = MARGIN.x * unit
+      const y = MARGIN.top * unit
+      const r = (radius / BOX) * box
+      // Recessed ring, accent fill, then the dot — all beneath the glass.
+      roundRect(bg, x, y, box, box, r)
+      bg.fillStyle = tokens.well
+      bg.fill()
+      const p = saturate(s.fill.x)
+      if (p < 1) {
+        // The empty ring fades as the fill arrives.
+        const lw = box * 0.075
+        bg.save()
+        bg.globalAlpha = 1 - p
+        bg.lineWidth = lw
+        bg.strokeStyle = tokens.track
+        roundRect(bg, x + lw / 2, y + lw / 2, box - lw, box - lw, r - lw / 2)
+        bg.stroke()
+        bg.restore()
+      }
+      if (p > 0) {
+        bg.save()
+        bg.globalAlpha = p
+        roundRect(bg, x, y, box, box, r)
+        bg.fillStyle = color.value ?? tokens.accent
+        bg.fill()
+        const d = Math.max(0, s.dot.x)
+        bg.beginPath()
+        bg.arc(x + box / 2, y + box / 2, box * 0.235 * d, 0, Math.PI * 2)
+        bg.fillStyle = '#ffffff'
+        bg.fill()
+        bg.restore()
+      }
+      const scaled = scaleOptics(sliderOptics, (BOX * CAP * swell.value) / 120)
+      const o = { ...scaled, restRefraction: scaled.refraction * REST_BEND, cornerRadius: radius * CAP * swell.value }
+      const lens = pressedLens(s.press.x, { w: BOX * CAP, h: BOX * CAP }, { w: BOX * CAP * swell.value, h: BOX * CAP * swell.value }, 0, o)
+      lens.radius = radius * (lens.hy / (BOX / 2))
+      return { ...lens, x: MARGIN.x + BOX / 2, y: MARGIN.top + BOX / 2, stretchX: 1, stretchY: 1, shiftX: 0 }
+    },
+  }
+})
+
+function press(value: boolean) {
+  pressed = value
+  invalidate()
+}
+watch(on, () => invalidate())
+</script>
+
+<template>
+  <div :data-theme="theme" class="inline-flex items-start gap-3">
+    <Radio :id="id" :value="value" :disabled="disabled"
+      @pointerdown="press(true)" @pointerup="press(false)"
+      @pointerleave="press(false)" @pointercancel="press(false)"
+      class="glass-native relative shrink-0 cursor-pointer rounded-full disabled:cursor-not-allowed disabled:opacity-40 data-disabled:cursor-not-allowed data-disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF]"
+      :style="{ width: dimensions.box + 'px', height: dimensions.box + 'px' }">
+      <span v-if="!ready" aria-hidden="true" class="absolute inset-0 grid place-items-center rounded-full border-2 border-neutral-400"
+        :class="on ? 'border-transparent bg-[#3291FF]' : ''">
+        <span v-if="on" class="h-[47%] w-[47%] rounded-full bg-white" />
+      </span>
+      <canvas ref="canvasRef" aria-hidden="true" class="pointer-events-none absolute"
+        :style="{ left: -MARGIN.x * dimensions.unit + 'px', top: -MARGIN.top * dimensions.unit + 'px',
+          width: dimensions.width + 'px', height: dimensions.height + 'px' }" />
+    </Radio>
+    <label v-if="label" :for="id" class="relative flex cursor-pointer flex-col justify-center select-none"
+      :class="disabled ? 'cursor-not-allowed opacity-40' : ''" :style="{ minHeight: dimensions.box + 'px' }">
+      <span class="text-[13px] leading-5 font-medium text-neutral-900 dark:text-white">{{ label }}</span>
+      <span v-if="description" class="text-[12px] text-neutral-500">{{ description }}</span>
+    </label>
+  </div>
+</template>
