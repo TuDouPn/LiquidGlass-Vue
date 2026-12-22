@@ -6,7 +6,15 @@
     <base href="/" />
     <link rel="icon" type="image/png" sizes="64x64" href="%BASE_URL%favicon.png" />
     <link rel="describedby" href="%BASE_URL%llms.txt" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f8f8f9" />
+    <script>
+      // Match the system before the stylesheet and Vue app load.
+      if (matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.classList.add('dark')
+        document.querySelector('meta[name="theme-color"]').content = '#111112'
+      }
+    </script>
     <meta name="description" content="LiquidGlass-Vue 是一套为 Vue 3 打造的液态玻璃组件。在线体验、浏览示例并复制 Vue 代码。" />
     <title>LiquidGlass-Vue · Vue 3 液态玻璃组件库</title>
   </head>
