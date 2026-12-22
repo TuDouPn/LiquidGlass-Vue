@@ -27,8 +27,6 @@ const theme = computed(() => props.theme ?? group?.theme.value)
 const color = computed(() => props.color ?? group?.color.value)
 const swell = computed(() => props.swell ?? group?.swell.value ?? 1.18)
 const disabled = computed(() => props.disabled || (group?.disabled.value ?? false))
-/** No-WebGL fallback fill: `color`, then the group colour, then the toned default. */
-const fallbackColor = computed(() => props.color ?? group?.color.value ?? FALLBACK_ACCENT)
 
 const dimensions = computed(() => {
   const box = boxSizes[size.value]
@@ -94,7 +92,15 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
         bg.globalAlpha = p
         roundRect(bg, x, y, box, box, r)
         // The outer band of the fill deepens, so the rim of the glass cap keeps its contrast.
-        const tones = fillTones(tokens.accent, tokens.accentDeep, color.value)
+        // Resolve CSS variables on the mounted canvas. The shared drawing layer
+        // is detached, and passing var() to addColorStop would abort the frame.
+        let custom = color.value
+        if (custom && !/^#[\da-f]{3}([\da-f]{3})?$/i.test(custom)) {
+          bg.fillStyle = FALLBACK_ACCENT
+          if (canvasRef.value) bg.fillStyle = getComputedStyle(canvasRef.value).color
+          custom = bg.fillStyle
+        }
+        const tones = fillTones(tokens.accent, tokens.accentDeep, custom)
         const cx = x + box / 2
         const cy = y + box / 2
         const gradient = bg.createRadialGradient(cx, cy, (box / 2) * EDGE_START, cx, cy, box / 2)
@@ -131,14 +137,14 @@ watch(on, () => invalidate())
       @pointerdown="press(true)" @pointerup="press(false)"
       @pointerleave="press(false)" @pointercancel="press(false)"
       class="glass-native relative shrink-0 cursor-pointer rounded-full disabled:cursor-not-allowed disabled:opacity-40 data-disabled:cursor-not-allowed data-disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF]"
-      :style="{ width: dimensions.box + 'px', height: dimensions.box + 'px' }">
+      :style="{ width: dimensions.box + 'px', height: dimensions.box + 'px', color: FALLBACK_ACCENT }">
       <span v-if="!ready" aria-hidden="true" class="absolute inset-0 grid place-items-center rounded-full border-2"
         :class="on ? 'border-transparent' : 'border-neutral-400'"
-        :style="on ? { backgroundColor: fallbackColor } : undefined">
+        :style="on ? { color, backgroundColor: 'currentColor' } : undefined">
         <span v-if="on" class="h-[47%] w-[47%] rounded-full bg-white" />
       </span>
       <canvas ref="canvasRef" aria-hidden="true" class="pointer-events-none absolute"
-        :style="{ left: -MARGIN.x * dimensions.unit + 'px', top: -MARGIN.top * dimensions.unit + 'px',
+        :style="{ color, left: -MARGIN.x * dimensions.unit + 'px', top: -MARGIN.top * dimensions.unit + 'px',
           width: dimensions.width + 'px', height: dimensions.height + 'px' }" />
     </Radio>
     <label v-if="label" :for="id" class="relative flex cursor-pointer flex-col justify-center select-none"

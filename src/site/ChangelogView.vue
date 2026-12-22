@@ -25,13 +25,16 @@ const updates = [
   ...Array.from(releases, ([release, changes]) => ({
     date: changes[0].date,
     title: release === 'unreleased' ? ['待发布组件更新', 'Upcoming component updates']
+      : release === '0.7.2' ? ['v0.7.2 玻璃单选框', 'v0.7.2 Radio']
       : release === '0.7.1' ? ['v0.7.1 底部抽屉关闭按钮', 'v0.7.1 Sheet close button']
       : release === '0.7.0' ? ['v0.7.0 底部抽屉与滑动列表退场动画', 'v0.7.0 Sheet and Swipe List exit animations']
       : release === '0.6.0' ? ['v0.6.0 底部导航栏', 'v0.6.0 Tab Bar']
       : release === '0.6.1' ? ['v0.6.1 手风琴布局修复', 'v0.6.1 Accordion layout fix']
       : [`v${release} 组件交互修复`, `v${release} Component interaction fixes`],
     changes,
-    links: release === '0.7.1' ? [
+    links: release === '0.7.2' ? [
+      { path: '/components/radio', label: ['体验单选框', 'Try Radio'] },
+    ] : release === '0.7.1' ? [
       { path: '/components/sheet#examples', label: ['查看通知中心示例', 'View the notification example'] },
     ] : release === '0.7.0' ? [
       { path: '/components/sheet', label: ['体验底部抽屉', 'Try Sheet'] },
@@ -42,6 +45,15 @@ const updates = [
       { path: '/components/accordion#examples', label: ['查看手风琴示例', 'View Accordion examples'] },
     ] : [],
   })),
+  {
+    date: '2026-12-22',
+    title: ['项目贡献者', 'Project contributors'],
+    description: [
+      '简介和组件文档新增贡献者栏，点击头像或名字即可访问贡献者的 GitHub 主页。',
+      'The introduction and component docs now list project contributors. Select a photo or name to open their GitHub profile.',
+    ],
+    links: [{ path: '/guide/introduction', label: ['查看贡献者', 'Meet the contributors'] }],
+  },
   {
     date: '2026-12-19',
     title: ['玻璃实验室与示例代码', 'Glass Playground and example code'],

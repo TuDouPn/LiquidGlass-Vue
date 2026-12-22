@@ -29,6 +29,7 @@ Read the [documentation index](https://www.shenduzhiyou.com/llms.txt). Follow th
 - Use `GlassTabs` to switch views and `GlassSelect` to choose a value from known options.
 - Use `GlassInput` for a form field or `GlassSearch` for results grouped by category.
 - Use `GlassSwipeList` for rows with swipe actions. Keep item IDs stable and remove an item in the parent's `@action` handler to trigger its exit. Set `exit-animation` to `particles` (default), `slide`, `scale`, `fold`, or `liquid`. Keep the list mounted when clearing the last item.
+- Use `GlassRadioGroup` for a single choice from a short list. Bind a string or `null` with `v-model` and supply `options` or slotted `GlassRadio` items with unique string values. Set `name` for native form submission.
 - Use `GlassSheet` for a bottom sheet with independently scrollable content and optional pinned actions in `#footer`. Provide a `title`, bind visibility with `v-model`, and optionally bind `v-model:snap` to a height fraction from `snapPoints` (for example, `0.6`). The handle controls height. Use `tempo="quick"` for 2× speed or set `speed` to a multiplier from 0.5 to 3. Set `:show-close="false"` to hide the default close button. If `dismissible` is also false, provide a keyboard-accessible close action.
 - Use `GlassDialog` for modal decisions. To show brief feedback, mount `GlassToaster` and call the exported `toast`.
 

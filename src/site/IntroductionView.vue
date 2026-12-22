@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { t } from './locale'
 import { ArrowRight } from 'lucide-vue-next'
+import Contributors from './Contributors.vue'
 import { catalog } from './catalog'
 </script>
 
 <template>
-  <article class="guide">
+  <article class="docs-article introduction">
     <header class="page-head">
       <div class="breadcrumb">{{ t('开始使用', 'Getting started') }}</div>
       <h1>{{ t('简介', 'Introduction') }}</h1>
@@ -18,6 +19,7 @@ import { catalog } from './catalog'
       <p>{{ t('玻璃效果由引擎绘制，组件状态通过 Vue 的属性、事件和双向绑定管理。组件页提供可操作的预览、可复制的代码和 API 说明。LiquidGlass-Vue 采用 MIT 许可。', 'The engine renders the glass while Vue props, events, and bindings manage state. Component pages include interactive previews, copyable code, and API details. LiquidGlass-Vue is released under the MIT license.') }}</p>
       <RouterLink class="text-link" to="/guide">{{ t('安装与引入', 'Installation') }} <ArrowRight :size="16" aria-hidden="true" /></RouterLink>
     </section>
+    <aside class="docs-rail"><Contributors /></aside>
     <section class="docs-section">
       <h2>{{ t('全部', 'All') }} {{ catalog.length }} {{ t('个组件', 'components') }}</h2>
       <ul class="intro-components">

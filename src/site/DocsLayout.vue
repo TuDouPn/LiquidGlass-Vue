@@ -11,7 +11,7 @@ const toggle = ref<HTMLButtonElement>()
 const mobileOpen = ref(false)
 const query = ref('')
 const term = computed(() => query.value.trim().toLowerCase())
-const newComponents = new Set(['sheet', 'tab-bar', 'swipe-list', 'thinking-orbs'])
+const newComponents = new Set(['radio', 'sheet', 'tab-bar', 'swipe-list', 'thinking-orbs'])
 const guides = [
   { to: '/guide/introduction', name: '简介', englishName: 'Introduction' },
   { to: '/guide', name: '安装与引入', englishName: 'Installation' },

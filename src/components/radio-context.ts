@@ -65,7 +65,8 @@ export function fillTones(
       rim: mixHex(accent, accentDeep, DEFAULT_TONE + (1 - DEFAULT_TONE) * EDGE_DEPTH),
     }
   }
-  return { center: custom, rim: mixHex(custom, '#000000', 0.45 * EDGE_DEPTH + 0.1) }
+  // Canvas serializes opaque sRGB as hex. Preserve alpha and wide-gamut colors.
+  return { center: custom, rim: custom.startsWith('#') ? mixHex(custom, '#000000', 0.45 * EDGE_DEPTH + 0.1) : custom }
 }
 
 /**

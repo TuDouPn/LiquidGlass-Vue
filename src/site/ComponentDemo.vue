@@ -4,7 +4,7 @@ import { nextTick, ref } from 'vue'
 import { ArrowUpRight, AudioLines, BookOpen, Box, Ellipsis, Sparkles } from 'lucide-vue-next'
 import {
   GlassAccordion, GlassThinkingOrbs, GlassActionButton, GlassButton, GlassButtonGroup,
-  GlassCheckbox, GlassDateReel, GlassDialog, GlassDropdownMenu, GlassInput, GlassMenu,
+  GlassCheckbox, GlassRadioGroup, GlassDateReel, GlassDialog, GlassDropdownMenu, GlassInput, GlassMenu,
   GlassMenuContent, GlassMenuItem, GlassMenuSeparator, GlassMenuTrigger,
   GlassPopover, GlassSearch, GlassSelect, GlassSlider, GlassSlideToConfirm, GlassSwitch,
   GlassSheet, GlassTabs, sweepFrom, sweepPage, toast,
@@ -24,6 +24,7 @@ const tabs = ref(t('周', 'Week'))
 const enabled = ref(true)
 const amount = ref(68)
 const checked = ref(false)
+const repeat = ref<string | null>('all')
 const selected = ref(t('夜色', 'Night'))
 const action = ref<InstanceType<typeof GlassActionButton>>()
 const slide = ref<InstanceType<typeof GlassSlideToConfirm>>()
@@ -103,6 +104,8 @@ function sweep(event: MouseEvent) {
     <GlassThinkingOrbs v-else-if="slug === 'thinking-orbs'" :size="44" :label="t('正在思考…', 'Thinking…')" />
     <SwipeListPreview v-else-if="slug === 'swipe-list'" />
     <GlassCheckbox v-else-if="slug === 'checkbox'" v-model="checked" :label="t('记住此设备', 'Remember this device')" />
+    <GlassRadioGroup v-else-if="slug === 'radio'" v-model="repeat" orientation="horizontal" :label="t('循环播放', 'Repeat')"
+      :options="[{ value: 'off', label: t('关闭', 'Off') }, { value: 'all', label: t('列表', 'All') }]" />
     <GlassSelect v-else-if="slug === 'select'" v-model="selected" :options="options(t('夜色', 'Night'), t('日光', 'Daylight'), t('跟随系统', 'System'))" :label="t('显示主题', 'Display theme')" />
     <div v-else-if="slug === 'button-group'" class="demo-stack">
       <GlassButtonGroup :options="options(t('撤销', 'Undo'), t('重做', 'Redo'), t('复制', 'Copy'))" :label="t('编辑工具栏', 'Edit toolbar')" @select="picked = $event" />

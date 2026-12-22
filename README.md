@@ -4,7 +4,7 @@
 
 [![观看 LiquidGlass-Vue 演示视频](docs/assets/readme-preview.png)](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4)
 
-为 Vue 3 打造的液态玻璃组件库。玻璃表面会实时折射背后的颜色和图案，边缘带有高光和轻微色散。项目包含 25 个组件、扫幕转场，以及带交互演示、源码和 API 说明的中英文文档站。
+为 Vue 3 打造的液态玻璃组件库。玻璃表面会实时折射背后的颜色和图案，边缘带有高光和轻微色散。项目包含 26 个组件、扫幕转场，以及带交互演示、源码和 API 说明的中英文文档站。
 
 [观看视频](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4) · [在线体验](https://www.shenduzhiyou.com/) · [本地预览](#本地预览) · [安装到项目](#安装到项目) · [组件一览](#组件一览) · [参与贡献](#参与贡献)
 
@@ -72,11 +72,13 @@ const count = ref(0)
 | --- | --- |
 | 操作 | `GlassButton`、`GlassActionButton`、`GlassButtonGroup`、[GlassTabBar](src/site/examples/tab-bar.vue)、`GlassTabs`、`GlassSlideToConfirm`、`GlassSwipeList`、`GlassDropdownMenu`、`GlassMenu` |
 | 展示 | `GlassCard`、`GlassCarousel`、`GlassBadge`、`GlassPopover`、`GlassAccordion` |
-| 表单 | `GlassInput`、`GlassSearch`、`GlassSelect`、`GlassSlider`、`GlassSwitch`、`GlassCheckbox`、`GlassDateReel` |
+| 表单 | `GlassInput`、`GlassSearch`、`GlassSelect`、`GlassSlider`、`GlassSwitch`、`GlassCheckbox`、[GlassRadioGroup](src/site/examples/radio.vue)、`GlassRadio`、`GlassDateReel` |
 | 反馈 | `GlassThinkingOrbs`、[GlassSheet](src/site/examples/sheet.vue)、`GlassDialog`、`GlassToaster` 与 `toast()` |
 | 页面转场 | `sweepPage()` 与 `sweepFrom()` |
 
 查看 [交互示例源码](src/site/examples/) 或 [完整导出清单](src/components/index.ts)。
+
+[GlassRadioGroup](src/site/examples/radio.vue) 用 `v-model` 绑定选中值，设为 `null` 即可清空。通过 `options` 传入选项，或在[默认插槽](src/site/examples/radio-variants.vue)中使用 `GlassRadio`。设置 `name` 后，表单只提交当前选中项。感谢[十万](https://github.com/zhl2360074342)贡献单选框。
 
 [GlassTabBar](src/site/examples/tab-bar.vue) 支持 `mode="both"`（默认图文）、`mode="icon"`（仅图标）和 `mode="text"`（仅文字）。默认向下滚动时图文收为图标，单独指定的图标或文字模式保持不变。可用 `:mode="{ expanded: 'both', collapsed: 'text' }"` 分别指定展开和收起时的显示方式。每项都要提供 `label`，缺少图标时自动显示文字。
 
@@ -128,7 +130,7 @@ function attachGlass(view: GlassView) {
 
 组件源码在 [`src/components/`](src/components/)，玻璃渲染和动效代码在 [`src/components/upstream/`](src/components/upstream/)，文档站和示例在 [`src/site/`](src/site/)。文档站产物输出到 `dist/`，组件库产物输出到 `dist-lib/`。
 
-需要测试源码中的改动时，在仓库根目录运行 `npm run build:lib` 和 `npm pack`，再用 `npm install ./thegw-liquidglass-vue-0.7.1.tgz` 安装到 Vue 项目。文件名以 `npm pack` 的实际输出为准。[发版手册](https://github.com/TuDouPn/LiquidGlass-Vue/blob/main/RELEASE.md)
+需要测试源码中的改动时，在仓库根目录运行 `npm run build:lib` 和 `npm pack`，再用 `npm install ./thegw-liquidglass-vue-0.7.2.tgz` 安装到 Vue 项目。文件名以 `npm pack` 的实际输出为准。[发版手册](https://github.com/TuDouPn/LiquidGlass-Vue/blob/main/RELEASE.md)
 
 ## 参与贡献
 
