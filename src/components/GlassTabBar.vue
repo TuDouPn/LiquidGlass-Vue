@@ -57,11 +57,8 @@ const joined = computed(() => {
   const splitWidth = narrow.value || expandedMode.value !== 'both' ? 70 : 80
   return width.value > 0 && width.value < splitWidth + 8 + props.items.length * 44
 })
-// Keep the top shade and bottom glint from visually crowding the 4px inset.
-const optics = {
-  shadow: 1.25, saturation: 1.5, inner: 0.42, reflection: 0.5, rim: 0.65,
-  borderColor: '#ffffff', borderAlpha: 0.9, borderWidth: 1, dark: { borderAlpha: 0.52 },
-}
+// Like GlassTabs, let the track fill define the edge. The moving lens has its own optics.
+const optics = { saturation: 1.5, light: 0, mirror: 0, shadow: 0 }
 
 // A route or search can change the whole background without scrolling.
 function refresh() {
@@ -289,7 +286,6 @@ function navigate(event: KeyboardEvent) {
 .glass-tab-bar:not([data-glass-ready]):not([data-split]),
 .glass-tab-bar[data-split]:not([data-glass-ready]) > :is(.bar-track, .bar-search) {
   background: rgb(var(--bar-fallback) / var(--bar-tint));
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 48%), 0 4px 18px rgb(0 0 0 / 13%);
   -webkit-backdrop-filter: blur(var(--bar-blur));
   backdrop-filter: blur(var(--bar-blur));
 }

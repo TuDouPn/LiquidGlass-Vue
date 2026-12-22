@@ -46,7 +46,7 @@ function triggerLabel(slug: ComponentSlug) {
     <span class="preview-pill px-5">{{ t('提交更改', 'Submit changes') }}</span>
     <span class="preview-pill"><ArrowRight :size="16" /></span>
   </div>
-  <div v-else-if="slug === 'tab-bar'" class="catalog-demo-preview preview-pill w-full max-w-sm justify-around" aria-hidden="true">
+  <div v-else-if="slug === 'tab-bar'" class="catalog-demo-preview catalog-tab-preview w-full max-w-sm justify-around items-center h-16" aria-hidden="true">
     <House :size="22" /><Compass :size="22" /><Bookmark :size="22" /><UserRound :size="22" />
   </div>
   <div v-else-if="slug === 'tabs'" class="catalog-demo-preview demo-stack" aria-hidden="true">
