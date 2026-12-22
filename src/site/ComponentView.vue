@@ -7,6 +7,7 @@ import { componentGroups, categoryLabel, componentMarkdownPath } from './catalog
 import { getComponentDocs } from './component-docs'
 import { componentExamples } from './component-examples'
 import { componentUpdates } from './component-updates'
+import Contributors from './Contributors.vue'
 import CodeBlock from './CodeBlock.vue'
 import ExamplePanel from './ExamplePanel.vue'
 import InstallCommand from './InstallCommand.vue'
@@ -82,6 +83,7 @@ const importCode = computed(() => {
   const names = entry.value?.slug === 'sweep' ? 'sweepPage, sweepFrom'
     : entry.value?.slug === 'toast' ? 'GlassToaster, toast'
     : entry.value?.slug === 'menu' ? 'GlassMenu, GlassMenuTrigger, GlassMenuContent, GlassMenuItem'
+    : entry.value?.slug === 'radio' ? 'GlassRadioGroup, GlassRadio'
     : entry.value?.component
   return `import { ${names} } from '${packageName}'\nimport '${packageName}/style.css'`
 })
@@ -143,19 +145,22 @@ onBeforeUnmount(() => {
         </a>
       </div>
     </header>
-    <nav class="docs-toc" :aria-label="t('在本页', 'On this page')">
-      <h2>{{ t('在本页', 'On this page') }}</h2>
-      <ul>
-        <li v-for="section in sections" :key="section.id">
-          <RouterLink :to="{ path: route.path, hash: '#' + section.id }"
-            :aria-current="activeSection === section.id ? 'location' : undefined"
-            active-class="" exact-active-class="">{{ section.label }}</RouterLink>
-        </li>
-      </ul>
-      <RouterLink class="docs-to-top" :to="{ path: route.path, hash: '#component-top' }">
-        <ArrowUp :size="15" aria-hidden="true" /> {{ t('返回顶部', 'Back to top') }}
-      </RouterLink>
-    </nav>
+    <aside class="docs-rail">
+      <nav class="docs-toc" :aria-label="t('在本页', 'On this page')">
+        <h2>{{ t('在本页', 'On this page') }}</h2>
+        <ul>
+          <li v-for="section in sections" :key="section.id">
+            <RouterLink :to="{ path: route.path, hash: '#' + section.id }"
+              :aria-current="activeSection === section.id ? 'location' : undefined"
+              active-class="" exact-active-class="">{{ section.label }}</RouterLink>
+          </li>
+        </ul>
+        <RouterLink class="docs-to-top" :to="{ path: route.path, hash: '#component-top' }">
+          <ArrowUp :size="15" aria-hidden="true" /> {{ t('返回顶部', 'Back to top') }}
+        </RouterLink>
+      </nav>
+      <Contributors />
+    </aside>
     <div class="docs-body">
       <section class="docs-primary" :aria-label="t('主要预览', 'Main preview')">
         <ExamplePanel :key="entry.slug" v-bind="primary" :slug="entry.slug"
@@ -186,7 +191,10 @@ onBeforeUnmount(() => {
           <ExamplePanel v-bind="componentExamples[demo.slug]" :slug="entry.slug" :label="demo.title ?? t('例子预览', 'Example preview')" />
         </div>
         <p v-if="entry.slug === 'button'">{{ t('每行对比一个属性。按住一枚开启拉动的按钮，再移向同一行的相邻按钮，可以观察玻璃形变。', 'Each row compares one property. Hold a draggable button and move it toward its neighbor to see the glass deform.') }}</p>
-        <a v-if="entry.slug !== 'tab-bar' && entry.slug !== 'menu' && entry.slug !== 'thinking-orbs'" class="docs-source" :href="'https://liquidglass.onemorethink.dev/docs/' + entry.slug">
+        <a v-if="entry.slug === 'radio'" class="docs-source" :href="repositoryUrl + '/pull/7'">
+          {{ t('查看十万的贡献', 'View the contribution by @zhl2360074342') }} <ArrowUpRight :size="14" aria-hidden="true" />
+        </a>
+        <a v-else-if="entry.slug !== 'tab-bar' && entry.slug !== 'menu' && entry.slug !== 'thinking-orbs'" class="docs-source" :href="'https://liquidglass.onemorethink.dev/docs/' + entry.slug">
           {{ t('查看原版示例', 'View original example') }} <ArrowUpRight :size="14" aria-hidden="true" />
         </a>
       </section>

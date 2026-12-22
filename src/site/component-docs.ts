@@ -198,6 +198,25 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
       ['required / disabled', 'boolean', t('表单必填和禁用状态。', 'Form-required and disabled states.')],
     ],
   },
+  radio: {
+    use: t('选项较少且只能选一个时，用 GlassRadioGroup 展示所有选项。传入 options，或在默认插槽中放置 GlassRadio。每个 value 在组内应唯一。', 'Use GlassRadioGroup to show a short list of mutually exclusive choices. Pass options or place GlassRadio children in the default slot. Give each choice a unique value.'),
+    example: t('横向排列、主题色与禁用项', 'Horizontal layout, custom color and disabled options'),
+    accessibility: [
+      t('为组和每个选项提供 label。点击文字也能选中，description 可补充说明。', 'Label the group and each choice. Click the label to select an option. Use description for extra context.'),
+      t('按 Tab 进入组，用方向键选择。Home 和 End 跳到第一项和最后一项，自动跳过禁用项。', 'Tab into the group and use arrow keys to select. Home and End select the first and last enabled options.'),
+    ],
+    api: [
+      ['v-model', 'string | null', t('组的选中值。设为 null 可清空选择和提交值。', 'Selected value. Set to null to clear the selection and omit the form value.')],
+      ['options', 'readonly GlassRadioOption[]', t('每项包含 value 和 label，可选 description 和 disabled。', 'Each option has value and label, with optional description and disabled.')],
+      ['label / name', 'string', t('组标题和表单字段名。', 'Group label and form field name.')],
+      ['orientation / loop', 'vertical | horizontal / boolean', t('默认纵向排列，方向键默认循环。', 'Defaults to vertical layout with arrow-key wrapping enabled.')],
+      ['required / disabled', 'boolean', t('必填或禁用整组。', 'Require a choice or disable the group.')],
+      ['GlassRadio · value', 'string', t('插槽内单选项的必填值。', 'Required value for a slotted option.')],
+      ['GlassRadio · label / description / disabled', 'string / string / boolean', t('选项文字、说明和禁用状态。', 'Option label, description and disabled state.')],
+      ['size / theme', 'sm | md | lg / light | dark', t('默认尺寸 md。单项可覆盖组的尺寸和主题。', 'Defaults to md. Items can override the group size and theme.')],
+      ['color / swell', 'string / number', t('选中颜色和按压放大倍数，默认 1.18。单项设置优先，颜色支持 CSS 变量。', 'Selection color and press scale (default 1.18). Item settings take precedence. Colors accept CSS variables.')],
+    ],
+  },
   select: {
     use: t('从一组已知选项选出一个值，例如配送方式。空值可配合 placeholder 提示用户，name 用于提交字段。', 'Choose one value from known options, such as a delivery method. Use placeholder when there is no selection and name for form submission.'),
     example: t('占位提示与不可选项', 'Placeholder and unavailable options'),

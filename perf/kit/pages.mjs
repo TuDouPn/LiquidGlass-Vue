@@ -60,6 +60,15 @@ export const PAGES = [
   preview('slider', { steps: [['drag', { sel: '[role=group]' }, [0.42, 0.5], [0.85, 0.5], 24, 22]] }),
   preview('switch', { steps: [tap('[role=switch]'), ['wait', 900], tap('[role=switch]')] }),
   preview('checkbox', { steps: [tap('[role=checkbox]'), ['wait', 900], tap('[role=checkbox]')] }),
+  preview('radio', {
+    steps: [tap('[role=radio]'), ['wait', 900], tap('[role=radio]', { nth: 2 })],
+    verify: stage => {
+      const items = [...stage.querySelectorAll('[role=radio]')]
+      const checked = items.map(item => item.getAttribute('aria-checked') === 'true')
+      const ready = items.every(item => item.querySelector('canvas') && !item.querySelector('span[aria-hidden]'))
+      return { ok: ready && checked.join() === 'false,false,true', checked, ready }
+    },
+  }),
   preview('select', { steps: [tap('[role=combobox]'), ['wait', 1200], tap('[role=option]', { page: true, nth: 1 })] }),
   preview('button-group', { steps: [tap('button', { text: 'Archive' }), ['wait', 700], tap('button', { text: 'Report' })] }),
   preview('dropdown-menu', { steps: [tap('button'), ['wait', 1200], tap('[role=menuitem]', { page: true })] }),

@@ -11,6 +11,16 @@ interface ComponentUpdate {
 // One record per affected component, shared by the component docs and the site changelog.
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
+    component: 'radio',
+    version: '0.7.2',
+    date: '2026-12-22',
+    title: ['新增玻璃单选框与单选组', 'New GlassRadio and GlassRadioGroup'],
+    description: [
+      '点击圆环或文字切换选项，也可以用方向键选择。支持横排、竖排、禁用项和 CSS 变量配色。将 v-model 设为 null 后，表单不再提交原来的值。感谢十万（@zhl2360074342）贡献单选框。',
+      'Select an option by clicking its ring or label, or use the arrow keys. Choose a horizontal or vertical layout, disable individual options and set colors with CSS variables. Setting v-model to null clears the form value. Thanks to @zhl2360074342 for contributing the radio controls.',
+    ],
+  },
+  {
     component: 'sheet',
     version: '0.7.1',
     date: '2026-12-19',
