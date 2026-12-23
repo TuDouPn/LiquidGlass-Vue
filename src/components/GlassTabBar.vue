@@ -121,16 +121,29 @@ function press(event: PointerEvent, item: GlassTabBarItem) {
 function destinationAt(event: PointerEvent) {
   const root = track.value
   if (!root) return
-  const box = root.getBoundingClientRect()
-  if (event.clientY < box.top - 12 || event.clientY > box.bottom + 12) return
+  const releasing = event.type === 'pointerup'
+  if (releasing) {
+    const box = root.getBoundingClientRect()
+    if (event.clientY < box.top - 12 || event.clientY > box.bottom + 12) return
+  }
+  // Like GlassTabs, preview the nearest option even past the ends of the track.
+  // Only commit a release over an enabled button.
   const buttons = root.querySelectorAll<HTMLButtonElement>('[data-glass-option]')
+  let nearest: { item: GlassTabBarItem; button: HTMLButtonElement } | undefined
+  let distance = Infinity
   for (const [index, button] of buttons.entries()) {
+    const item = props.items[index]
+    if (!item || item.disabled) continue
     const r = button.getBoundingClientRect()
-    if (event.clientX >= r.left && event.clientX < r.right) {
-      const item = props.items[index]
-      return item && !item.disabled ? { item, button } : undefined
+    if (event.clientX >= r.left && event.clientX < r.right) return { item, button }
+    if (releasing) continue
+    const dx = Math.abs(event.clientX - (r.left + r.width / 2))
+    if (dx < distance) {
+      distance = dx
+      nearest = { item, button }
     }
   }
+  return nearest
 }
 
 function move(event: PointerEvent) {
@@ -242,7 +255,6 @@ function navigate(event: KeyboardEvent) {
   padding: 4px;
   box-sizing: border-box;
   border-radius: inherit;
-  touch-action: pan-y;
 }
 .glass-tab-bar button {
   position: relative;
@@ -258,6 +270,7 @@ function navigate(event: KeyboardEvent) {
   cursor: pointer;
 }
 .bar-item { flex: 1; min-width: 0; flex-direction: column; }
+.bar-item:enabled { touch-action: pinch-zoom; }
 .glass-tab-bar button:disabled { opacity: .42; cursor: default; }
 .glass-tab-bar button:focus-visible { outline: 2px solid var(--bar-active); outline-offset: -2px; }
 .glass-tab-bar [data-pointer-focus] .bar-item:focus-visible { outline: none; }

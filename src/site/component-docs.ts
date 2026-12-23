@@ -64,7 +64,7 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
     ],
   },
   'tab-bar': {
-    use: t('按下时，玻璃透镜立即滑到目标项并浮起。横拖可更换目标，松手后切换页面，移出导航栏松手可取消。滚动歌曲列表可以观察收起效果。固定使用时，给页面底部留出导航栏的高度。接入 Vue Router 时，把每项的 value 设为路径，绑定 :model-value="route.path" 和 @update:model-value="router.push"。', 'Press a destination to lift the glass lens over it. Drag to another destination, then release to navigate or release outside the bar to cancel. Scroll the songs to see the bar collapse. Reserve bottom padding for a fixed bar. For Vue Router, set each value to a path and bind :model-value="route.path" and @update:model-value="router.push".'),
+    use: t('按下时，玻璃透镜立即滑到目标项并浮起。即使手指或鼠标移到导航栏上方或下方，仍可左右拖动预览。移回目标标签松开可切换页面，在栏外松开可取消。滚动歌曲列表可以观察收起效果。固定使用时，给页面底部留出导航栏的高度。接入 Vue Router 时，把每项的 value 设为路径，绑定 :model-value="route.path" 和 @update:model-value="router.push"。', 'Press a destination to lift the glass lens over it. Drag left or right to preview tabs, even above or below the bar. Release over a tab to navigate or outside the bar to cancel. Scroll the songs to see the bar collapse. Reserve bottom padding for a fixed bar. For Vue Router, set each value to a path and bind :model-value="route.path" and @update:model-value="router.push".'),
     example: t('四个入口，不带搜索', 'Four destinations without search'),
     accessibility: [
       t('提供简短的导航名称和每项的文字。收起时保留可访问名称，当前项用 aria-current 标识。', 'Give the navigation and each item a short label. Accessible names remain when collapsed. aria-current identifies the active page.'),

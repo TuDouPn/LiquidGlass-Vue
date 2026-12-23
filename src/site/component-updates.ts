@@ -12,6 +12,16 @@ interface ComponentUpdate {
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
     component: 'tab-bar',
+    version: '0.7.4',
+    date: '2026-12-23',
+    title: ['移出导航栏时保持拖动预览', 'Keep the tab preview active outside the bar'],
+    description: [
+      '按住标签后，鼠标或手指移到导航栏上方或下方时仍可左右拖动预览。拖过两端时，透镜停在最近的可用标签上。移回栏内松开可切换页面，在栏外松开可取消。',
+      'Keep dragging left or right to preview tabs above or below the bar. Beyond either end, the lens stays on the nearest enabled tab. Release over a tab to switch pages or outside the bar to cancel.',
+    ],
+  },
+  {
+    component: 'tab-bar',
     version: '0.7.3',
     date: '2026-12-22',
     title: ['底部导航栏采用分段切换的无描边轮廓', 'Tab Bar now matches the borderless edges of Tabs'],

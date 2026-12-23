@@ -6,7 +6,7 @@
   body { margin: 36px; background: white; color: black }
   #copy { width: 220px; font: 16px/30px monospace; color: transparent }
   #mark { background: #fc0; border-bottom: 2px solid blue }
-  button { touch-action: none }
+  button:not([data-glass-option]) { touch-action: none }
 </style>
 <div id="copy">Before <span id="mark">highlight wraps onto two lines</span> after</div>
 <div id="app"></div>
