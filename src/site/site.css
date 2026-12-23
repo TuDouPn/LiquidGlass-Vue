@@ -95,7 +95,7 @@ html[lang="en"] .hero h1 { font-size: clamp(42px, 5vw, 68px); }
 .hero-entrance [data-glass-slide="label"] { left: var(--hero-slide-height); }
 
 .home-section { border-top: 1px solid var(--line); }
-.home-section > .page-wrap, .footer-inner { border-inline: 1px solid var(--line); }
+.home-section > .page-wrap, .footer-inner, .footer-filing { border-inline: 1px solid var(--line); }
 .home-section h2 { font-size: clamp(29px, 4.1vw, 51px); line-height: 1.2; letter-spacing: -.045em; text-wrap: balance; }
 .home-index, .home-features { padding: clamp(64px, 9vw, 126px) clamp(14px, 4vw, 54px); text-align: center; }
 .home-index h2 { max-width: 18em; margin-inline: auto; font-size: clamp(26px, 3.4vw, 43px); line-height: 1.36; }
@@ -103,7 +103,7 @@ html[lang="en"] .hero h1 { font-size: clamp(42px, 5vw, 68px); }
 .home-index ul, .home-features ul, .footer-nav ul { padding: 0; list-style: none; }
 .home-index ul { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 18px; max-width: 760px; margin: 24px auto 0; }
 .home-index a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: var(--quiet); white-space: nowrap; }
-.home-index a:hover, .footer-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.home-index a:hover, .footer-nav a:hover, .footer-filing a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .home-index .home-index-all { color: var(--ink); font-weight: 650; }
 .home-features ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 4vw, 48px); margin: clamp(32px, 6vw, 74px) 0 0; }
 .home-feature-value { display: block; font-size: clamp(44px, 6.6vw, 88px); font-weight: 740; line-height: 1; letter-spacing: -.06em; }
@@ -130,6 +130,8 @@ html[lang="en"] .hero h1 { font-size: clamp(42px, 5vw, 68px); }
 .footer-nav ul { display: grid; margin: 7px 0 0; }
 .footer-nav a { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 0 5px; min-height: 27px; line-height: 1.45; padding-block: 3px; }
 .footer-nav svg { align-self: center; }
+.footer-filing { border-top: 1px solid var(--line); text-align: center; padding-block: 6px calc(6px + env(safe-area-inset-bottom)); }
+.footer-filing a { display: inline-block; padding: 12px 4px; color: var(--quiet); font-size: 14px; line-height: 20px; }
 
 .site-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 8px; padding: 0 16px; font-size: 16px; font-weight: 650; }
 .button-primary { background: var(--ink); color: var(--page); }

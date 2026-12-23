@@ -10,7 +10,7 @@ const moreComponents = catalog.filter(entry => more.includes(entry.slug))
 </script>
 
 <template>
-  <footer class="site-footer">
+  <Teleport to="#footer-links">
     <div class="page-wrap footer-inner">
       <div class="footer-brand">
         <RouterLink class="wordmark" to="/" :aria-label="t('LiquidGlass-Vue 首页', 'LiquidGlass-Vue home')">LiquidGlass-Vue</RouterLink>
@@ -47,5 +47,5 @@ const moreComponents = catalog.filter(entry => more.includes(entry.slug))
         </div>
       </nav>
     </div>
-  </footer>
+  </Teleport>
 </template>
