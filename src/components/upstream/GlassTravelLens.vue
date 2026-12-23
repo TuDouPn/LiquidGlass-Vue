@@ -213,8 +213,9 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
       mr.x = b.r ?? Math.min(b.w, b.h) / 2
       mx.v = my.v = mw.v = mh.v = mr.v = 0
     }
+    const dragOptions = tabBar ? '[data-glass-option]:enabled' : OPTIONS
     const options = () =>
-      [...root.querySelectorAll<HTMLElement>(OPTIONS)].map((el) => {
+      [...root.querySelectorAll<HTMLElement>(dragOptions)].map((el) => {
         const a = root.getBoundingClientRect()
         const b = el.getBoundingClientRect()
         return { el, x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, w: b.width, h: b.height }
@@ -229,7 +230,8 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
         const attr = root.getAttribute('aria-orientation') ?? root.getAttribute('data-orientation')
         vertical = attr === 'vertical' || attr === 'horizontal' ? attr === 'vertical' : isColumn(options())
       }
-      root.style.touchAction = vertical ? 'pan-x' : 'pan-y'
+      // The tab bar reserves gestures on enabled buttons for the entire press.
+      if (!tabBar) root.style.touchAction = vertical ? 'pan-x' : 'pan-y'
     }
     const clampGoal = (x: number, y: number, all: ReturnType<typeof options>, near: ReturnType<typeof options>[number], r: number | null): Box => {
       if (vertical) {
@@ -291,10 +293,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
           return false
         }
         let goal: Box = target
-        // The bar owns hit testing, including disabled tabs and the release margin.
-        // Keep capture outside so a drag can return, but let the lens settle back.
-        const tracking = !tabBar || root.hasAttribute('data-glass-preview')
-        const dragging = tracking && (dragX !== null || dragY !== null)
+        const dragging = dragX !== null || dragY !== null
         if (dragging) {
           const all = options()
           const px = dragX ?? mx.x
@@ -320,7 +319,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
         if (!tabBar && wasTraveling && !traveling && !pressed && !apart && !leaving) engine.light(view, { brief: true })
         wasTraveling = traveling
         // Glass apart from the selection stays clear, on its way out too.
-        const open = (pressed && tracking) || traveling || apart
+        const open = pressed || traveling || apart
         if (!open || leaving) delete root.dataset.glassTraveling
         else if ('glassMoving' in root.dataset) root.dataset.glassTraveling = ''
         const e = stepSpring(press, open ? 1 : 0, SPRINGS.press, dt)

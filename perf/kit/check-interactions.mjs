@@ -135,13 +135,28 @@ export async function checkInteractions(browser, url) {
       return lens.getContext('2d').getImageData(x, y, 1, 1).data[3] > 200
     })()`
     if (!reduced) await waitFor(lensAt(destination.x), 2000)
-    // Without releasing, leave the track, pass over a disabled item and return.
+    // Keep previewing above and below the track until the pointer is released.
     await dragTab(destination.x, destination.y - 100)
-    assert.equal(await evaluate("document.querySelector('#navigation [data-active]').ariaLabel"), 'Notes')
+    assert.equal(await evaluate("document.querySelector('#navigation [data-active]').ariaLabel"), 'Music')
+    await dragTab(origin.x, destination.y - 100)
     if (!reduced) await waitFor(lensAt(origin.x), 2000)
+    await dragTab(destination.x, destination.y + 100)
+    assert.equal(await evaluate("document.querySelector('#navigation [data-active]').ariaLabel"), 'Music')
+    if (!reduced) await waitFor(lensAt(destination.x), 2000)
     const disabledTab = await point(bar, 0.83)
     await dragTab(disabledTab.x, disabledTab.y)
-    assert.equal(await evaluate("document.querySelector('#navigation [data-active]').ariaLabel"), 'Notes')
+    assert.equal(await evaluate("document.querySelector('#navigation [data-active]').ariaLabel"), 'Music')
+    await tab.mouse('mouseReleased', disabledTab.x, disabledTab.y)
+    assert.deepEqual(await evaluate('[controls.destination, controls.navigations]'), ['notes', 0])
+    await tab.mouse('mousePressed', destination.x, destination.y)
+    const beyond = await point(bar, 1.1)
+    await dragTab(beyond.x, beyond.y - 100)
+    assert.equal(await evaluate("document.querySelector('#navigation [data-active]').ariaLabel"), 'Music')
+    if (!reduced) {
+      await sleep(350)
+      assert.equal(await evaluate(lensAt(destination.x)), true)
+      assert.equal(await evaluate("document.querySelector('#navigation [data-glass-traveling]') !== null"), true)
+    }
     await dragTab(destination.x, destination.y)
     assert.equal(await evaluate("document.querySelector('#navigation [data-active]').ariaLabel"), 'Music')
     assert.equal(await evaluate('controls.navigations'), 0)
@@ -331,7 +346,40 @@ export async function checkInteractions(browser, url) {
     return alpha(0) < 100 && alpha((${first.x} - rect.left) * lens.width / rect.width) > 220
   })()`), 'The lifted lens must cover the first tab and clear the canvas edge')
   await tab.close()
+  await checkTabTouch(browser, url)
   await checkSheet(browser, url)
+}
+
+async function checkTabTouch(browser, url) {
+  const tab = await openTab(browser, { phone: { ...PHONE, dpr: 2 } })
+  const { evaluate, waitFor } = tab
+  await tab.goto(url + '?interactions')
+  await waitFor("document.querySelector('#navigation[data-glass-ready]')")
+  // Leave space to drag vertically in both directions on a scrollable page.
+  const [x, y] = await evaluate(`(() => {
+    document.body.style.minHeight = '200vh'
+    document.querySelector('#navigation').style.bottom = '40vh'
+    const r = document.querySelector('#navigation [aria-label=Music]').getBoundingClientRect()
+    return [r.left + r.width / 2, r.top + r.height / 2]
+  })()`)
+  const state = `[document.querySelector('#navigation [data-active]').ariaLabel, controls.navigations, scrollY]`
+  for (const direction of [-1, 1]) {
+    await tab.touch('touchStart', x, y)
+    for (let i = 1; i <= 6; i++) {
+      await tab.touch('touchMove', x, y + direction * i * 16)
+      await sleep(16)
+    }
+    await tab.touch('touchMove', PHONE.width - 2, y + direction * 96)
+    await sleep(250)
+    assert.deepEqual(await evaluate(state), ['Music', 0, 0])
+    assert.equal(await evaluate("document.querySelector('#navigation [data-glass-traveling]') !== null"), true)
+    if (direction === 1) await tab.touch('touchMove', x, y)
+    await tab.touch('touchEnd')
+    await waitFor("!document.querySelector('#navigation [data-glass-preview]')")
+    assert.deepEqual(await evaluate(state), direction === 1 ? ['Music', 1, 0] : ['Notes', 0, 0])
+  }
+  await tab.close()
+  console.log('Tab Bar touch tracking, outside cancellation and return OK')
 }
 
 // A DOM .click() bypasses the drawer's pointer guard. Press the real trigger
