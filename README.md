@@ -6,7 +6,7 @@
 
 为 Vue 3 打造的液态玻璃组件库。玻璃表面会实时折射背后的颜色和图案，边缘带有高光和轻微色散。项目包含 26 个组件、扫幕转场，以及带交互演示、源码和 API 说明的中英文文档站。
 
-[观看视频](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4) · [在线体验](https://www.shenduzhiyou.com/) · [本地预览](#本地预览) · [安装到项目](#安装到项目) · [组件一览](#组件一览) · [参与贡献](#参与贡献)
+[观看视频](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4) · [在线体验](https://www.liquidglass-vue.cn/) · [本地预览](#本地预览) · [安装到项目](#安装到项目) · [组件一览](#组件一览) · [参与贡献](#参与贡献)
 
 ## 本地预览
 
@@ -90,7 +90,7 @@ const count = ref(0)
 
 [GlassSwipeList](src/site/examples/swipe-list-variants.vue) 的 `exitAnimation` 支持 `particles`（默认，光感粒子）、`slide`（惯性滑出）、`scale`（缩放淡出）、`fold`（折叠收起）和 `liquid`（液态溶解）。例如 `<GlassSwipeList :items="items" exit-animation="liquid" />`。从 `items` 移除一项时整行退场，后面的行平滑补位。保留每项的稳定 `id`，清空时传入空数组并保持列表挂载。系统开启「减少动态效果」时立即移除。
 
-在[玻璃实验室](https://www.shenduzhiyou.com/playground)选择材质预设，调整折射、色散和磨砂等参数，拖动玻璃观察效果。也可以用本地图片作为背景，图片仅在浏览器内处理。
+在[玻璃实验室](https://www.liquidglass-vue.cn/playground)选择材质预设，调整折射、色散和磨砂等参数，拖动玻璃观察效果。也可以用本地图片作为背景，图片仅在浏览器内处理。
 
 设置 `focusableWhenDisabled` 后，禁用的 `GlassActionButton` 仍能用 Tab 聚焦。禁用、等待和成功状态都会阻止重复提交。
 

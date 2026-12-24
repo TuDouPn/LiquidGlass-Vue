@@ -6,7 +6,7 @@ import { packageName } from './install'
 import { t } from './locale'
 
 const base = import.meta.env.BASE_URL
-const indexUrl = 'https://www.shenduzhiyou.com/llms.txt'
+const indexUrl = 'https://www.liquidglass-vue.cn/llms.txt'
 const prompt = computed(() => t(
   `请在这个 Vue 项目中使用 ${packageName} 完成我描述的界面。先读取 ${indexUrl}，再打开所需组件的 Markdown 文档。按文档安装组件、导入样式，并根据项目已安装版本核对组件属性、事件和插槽。`,
   `Use ${packageName} to build the interface I describe in this Vue project. Read ${indexUrl} first and follow the Markdown links for the components you need. Follow the installation and styling instructions, then check props, events, and slots against the installed version.`,
