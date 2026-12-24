@@ -147,6 +147,18 @@ const sheetClose = preview('sheet-close', {
   },
 })
 
+// Scroll through release notes without adding a documentation page to the component budget.
+const changelog = {
+  slug: 'changelog', path: '/guide/changelog', settle: 2400, after: 1200,
+  steps: [['fling', 600], ['wait', 300], ['fling', 600]],
+  prepare: tab => tab.evaluate('window.scrollTo(0, 0)'),
+  verify: stage => {
+    const releases = stage.querySelectorAll('.timeline .release-changes')
+    return { ok: releases.length > 0 && scrollY > 900, releases: releases.length, scrollY,
+      canvases: stage.querySelectorAll('.timeline canvas').length }
+  },
+}
+
 export const pageOf = (slug, pages = PAGES) => {
   const page = pages.find((item) => item.slug === slug)
   if (!page) throw new Error(`no page "${slug}" (one of: ${pages.map((item) => item.slug).join(', ')})`)
@@ -156,7 +168,7 @@ export const pageOf = (slug, pages = PAGES) => {
 /** `--pages a,b` (or `all`) as pages. */
 export function pagesOf(list, extra = []) {
   if (!list || list === 'all') return PAGES
-  const pages = [...PAGES, sheetOpen, sheetDrag, sheetClose, ...extra]
+  const pages = [...PAGES, sheetOpen, sheetDrag, sheetClose, changelog, ...extra]
   return list.split(',').map((slug) => pageOf(slug, pages))
 }
 

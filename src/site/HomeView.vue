@@ -7,15 +7,13 @@ import { GlassSlideToConfirm, sweepFrom } from '../components'
 import { pullPage, sweepPageForNavigation } from '../components/upstream/glass-sweep'
 import { catalog } from './catalog'
 import { catalogDemos } from './catalog-demos'
-import HeroGlass from './HeroGlass.vue'
+import HeroScene from './HeroScene.vue'
 import HomeOrbit from './HomeOrbit.vue'
 import { siteSweep } from './site-sweep'
 import HomeInstall from './HomeInstall.vue'
 
 const router = useRouter()
 const entrance = ref<HTMLElement>()
-const headline = computed(() => t('让界面流动起来。', 'Make your interface flow.'))
-const parts = computed(() => headline.value.match(/[a-zA-Z.]+|./gu) ?? [])
 const sweepOrigin = 'center'
 let stopPull: (() => void) | undefined
 const features = computed(() => [
@@ -25,7 +23,7 @@ const features = computed(() => [
 ])
 
 function sliderElement() {
-  return entrance.value?.querySelector('[role="slider"]')
+  return entrance.value?.querySelector('[data-glass-value]')
 }
 
 onMounted(() => {
@@ -53,15 +51,14 @@ function explore() {
 </script>
 
 <template>
-  <section class="hero" aria-labelledby="hero-title">
-    <HeroGlass />
-    <div class="page-wrap hero-inner">
-      <h1 id="hero-title" :aria-label="headline"><span v-for="(part, i) in parts" :key="i">{{ part }}</span></h1>
-      <p>{{ t('Vue 3 液态玻璃组件，实时折射背景。', 'Liquid glass components for Vue 3 with real-time refraction.') }}</p>
+  <HeroScene>
+    <div class="hero-inner">
+      <h1 id="hero-title"><span>LiquidGlass</span> <span>Vue</span></h1>
+      <p>{{ t('为 Vue 3 打造的液态玻璃组件库。', 'Liquid glass components for Vue 3.') }}</p>
       <div ref="entrance" class="hero-entrance" @pointerdown.once.passive="preloadCatalogDemos" @focusin.once="preloadCatalogDemos">
         <div data-sweep-keep>
           <GlassSlideToConfirm
-            :label="t('滑动探索组件', 'Slide to explore')"
+            :label="t('滑动浏览组件', 'Slide to explore')"
             :pending-label="t('正在打开', 'Opening')"
             :success-label="t('正在打开', 'Opening')"
             :fill="false"
@@ -71,9 +68,10 @@ function explore() {
             :on-confirm="explore"
           />
         </div>
+        <RouterLink class="hero-guide" to="/guide">{{ t('快速开始', 'Quick start') }} <ArrowRight :size="17" aria-hidden="true" /></RouterLink>
       </div>
     </div>
-  </section>
+  </HeroScene>
 
   <HomeOrbit />
 

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { t } from '../locale'
-import { GlassButtonGroup } from '../../components'
+import { GlassButtonGroup, type GlassSurface } from '../../components'
 import { ref } from 'vue'
+
+withDefaults(defineProps<{ surface?: GlassSurface }>(), { surface: 'hybrid' })
 
 const messageActions = [
   { value: t('归档', 'Archive'), label: t('归档', 'Archive'), reveal: t('归档邮件', 'Archive email') },
@@ -13,7 +15,7 @@ const selected = ref('')
 
 <template>
   <div class="grid justify-items-center gap-3">
-    <GlassButtonGroup :label="t('纵向邮件操作', 'Vertical email actions')" orientation="vertical" :options="messageActions" @select="selected = $event" />
+    <GlassButtonGroup :surface="surface" :label="t('纵向邮件操作', 'Vertical email actions')" orientation="vertical" :options="messageActions" @select="selected = $event" />
     <p v-if="selected" role="status">{{ t('已选择', 'Selected') }} {{ selected }}</p>
   </div>
 </template>

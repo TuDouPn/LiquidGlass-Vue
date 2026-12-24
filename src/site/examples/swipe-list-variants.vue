@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { Disc3, Headphones, Play, RotateCcw } from 'lucide-vue-next'
-import { GlassButton, GlassSelect, GlassSwipeList, type GlassSwipeListExitAnimation, type GlassSwipeListId } from '../../components'
+import { GlassButton, GlassSurfaceProvider, GlassSelect, GlassSwipeList, type GlassSwipeListExitAnimation, type GlassSwipeListId, type GlassSurface } from '../../components'
 import { t } from '../locale'
+
+withDefaults(defineProps<{ surface?: GlassSurface }>(), { surface: 'hybrid' })
 
 const exitAnimation = ref<GlassSwipeListExitAnimation>('liquid')
 const animations = [
@@ -34,22 +36,24 @@ watch(exitAnimation, reset)
 <template>
   <div class="exit-preview">
     <div class="exit-controls">
-      <GlassSelect v-model="exitAnimation" compact :options="animations" :label="t('退场动画', 'Exit animation')" />
-      <GlassButton size="sm" :swell="false" @click="items.length ? remove(items[0].id) : reset()">
+      <GlassSelect surface="hybrid" v-model="exitAnimation" compact :options="animations" :label="t('退场动画', 'Exit animation')" />
+      <GlassButton surface="hybrid" size="sm" :swell="false" @click="items.length ? remove(items[0].id) : reset()">
         <component :is="items.length ? Play : RotateCcw" :size="14" aria-hidden="true" />
         {{ items.length ? t('播放退场', 'Play exit') : t('恢复示例', 'Reset') }}
       </GlassButton>
     </div>
-    <GlassSwipeList :items="items" :actions="actions" :exit-animation="exitAnimation"
-      :aria-label="t('音乐通知', 'Music notifications')" :radius="20"
-      :open-label="t('展开操作', 'Show actions')" :close-label="t('收起操作', 'Hide actions')"
-      @action="(_, item) => remove(item.id)">
-      <template #leading="{ item }">
-        <span class="art" :class="{ mix: item.id === 2 }">
-          <component :is="item.id === 1 ? Disc3 : Headphones" :size="22" aria-hidden="true" />
-        </span>
-      </template>
-    </GlassSwipeList>
+    <GlassSurfaceProvider :surface="surface">
+      <GlassSwipeList :items="items" :actions="actions" :exit-animation="exitAnimation"
+        :aria-label="t('音乐通知', 'Music notifications')" :radius="20"
+        :open-label="t('展开操作', 'Show actions')" :close-label="t('收起操作', 'Hide actions')"
+        @action="(_, item) => remove(item.id)">
+        <template #leading="{ item }">
+          <span class="art" :class="{ mix: item.id === 2 }">
+            <component :is="item.id === 1 ? Disc3 : Headphones" :size="22" aria-hidden="true" />
+          </span>
+        </template>
+      </GlassSwipeList>
+    </GlassSurfaceProvider>
     <p v-if="!items.length" class="empty" role="status">{{ t('暂无通知', 'No notifications') }}</p>
   </div>
 </template>

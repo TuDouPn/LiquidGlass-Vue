@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ArrowRight } from 'lucide-vue-next'
+import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-vue-next'
 import { version } from '../../package.json'
-import { GlassAccordion } from '../components'
+import { catalog } from './catalog'
 import { locale, t } from './locale'
 import { componentUpdates } from './component-updates'
 
@@ -13,18 +13,20 @@ for (const update of componentUpdates) {
   else releases.set(update.version, [update])
 }
 
-function accordionItems(changes: typeof componentUpdates) {
-  return changes.map(change => ({
-    value: change.component,
-    title: t(...change.title),
-    content: t(...change.description),
-  }))
+const components = new Map(catalog.map(item => [item.slug, item]))
+const previewCount = 3
+
+function releaseGroups(changes: typeof componentUpdates) {
+  const rows = changes.map(change => ({ ...change, entry: components.get(change.component)! }))
+  // Keep the highlights visible. Short releases need no disclosure.
+  return rows.length > previewCount + 1 ? [rows.slice(0, previewCount), rows.slice(previewCount)] : [rows]
 }
 
 const updates = [
   ...Array.from(releases, ([release, changes]) => ({
     date: changes[0].date,
     title: release === 'unreleased' ? ['待发布组件更新', 'Upcoming component updates']
+      : release === '0.8.0' ? ['v0.8.0 新增磨砂和混合玻璃、弹性导航与分组搜索', 'v0.8.0 Frosted and hybrid glass, elastic navigation and grouped search']
       : release === '0.7.4' ? ['v0.7.4 底部导航栏拖动预览', 'v0.7.4 Tab Bar drag preview']
       : release === '0.7.3' ? ['v0.7.3 底部导航栏外观更新', 'v0.7.3 Tab Bar styling']
       : release === '0.7.2' ? ['v0.7.2 玻璃单选框', 'v0.7.2 Radio']
@@ -33,22 +35,26 @@ const updates = [
       : release === '0.6.0' ? ['v0.6.0 底部导航栏', 'v0.6.0 Tab Bar']
       : release === '0.6.1' ? ['v0.6.1 手风琴布局修复', 'v0.6.1 Accordion layout fix']
       : [`v${release} 组件交互修复`, `v${release} Component interaction fixes`],
-    changes,
-    links: release === '0.7.4' || release === '0.7.3' ? [
-      { path: '/components/tab-bar', label: ['体验底部导航栏', 'Try Tab Bar'] },
-    ] : release === '0.7.2' ? [
-      { path: '/components/radio', label: ['体验单选框', 'Try Radio'] },
+    groups: releaseGroups(changes),
+    links: release === '0.8.0' ? [
+      { path: '/playground', label: ['对比四种玻璃', 'Compare four surfaces'] },
     ] : release === '0.7.1' ? [
       { path: '/components/sheet#examples', label: ['查看通知中心示例', 'View the notification example'] },
     ] : release === '0.7.0' ? [
-      { path: '/components/sheet', label: ['体验底部抽屉', 'Try Sheet'] },
       { path: '/components/swipe-list#examples', label: ['切换退场动画', 'Try exit animations'] },
-    ] : release === '0.6.0' ? [
-      { path: '/components/tab-bar', label: ['体验底部导航栏', 'Try Tab Bar'] },
     ] : release === '0.6.1' ? [
       { path: '/components/accordion#examples', label: ['查看手风琴示例', 'View Accordion examples'] },
     ] : [],
   })),
+  {
+    date: '2026-12-24',
+    title: ['沉浸式首页与文档导航', 'Interactive homepage and documentation navigation'],
+    description: [
+      '在山湖、海岸和云谷之间切换，调节透明度，对比三种玻璃材质。首页默认使用液态玻璃和 50% 透明度。文档目录默认展开全部分类，可单独收起。网站首次访问使用浅色主题，之后记住你的选择。',
+      'Switch between lake, coast and valley scenes to compare three glass surfaces and adjust transparency. The homepage starts with liquid glass at 50% transparency. Documentation groups open by default and collapse independently. The site starts in light mode and remembers your choice.',
+    ],
+    links: [{ path: '/', label: ['体验新版首页', 'Try the new homepage'] }],
+  },
   {
     date: '2026-12-19',
     title: ['玻璃实验室与示例代码', 'Glass Playground and example code'],
@@ -270,14 +276,33 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
         <div class="timeline-detail">
           <section v-for="update in day" :key="update.title[0]" class="timeline-item">
             <h2>{{ t(update.title[0], update.title[1]) }}</h2>
-            <GlassAccordion v-if="'changes' in update" class="release-changes" data-glass-snapshot-root
-              variant="tiles" multiple :items="accordionItems(update.changes)" />
-            <p v-else>{{ t(update.description[0], update.description[1]) }}</p>
+            <p v-if="'description' in update">{{ t(update.description[0], update.description[1]) }}</p>
             <RouterLink v-for="link in ('links' in update ? update.links : 'link' in update ? [update.link] : [])"
               :key="link.path" class="text-link" :to="link.path">
               {{ t(link.label[0], link.label[1]) }}
               <ArrowRight :size="16" aria-hidden="true" />
             </RouterLink>
+            <div v-if="'groups' in update" class="release-changes">
+              <component v-for="(group, index) in update.groups" :key="index" :is="index ? 'details' : 'div'">
+                <summary v-if="index">
+                  <ChevronDown :size="16" aria-hidden="true" />
+                  <span class="show-more">{{ t(`查看其余 ${group.length} 项更新`, `Show ${group.length} more updates`) }}</span>
+                  <span class="show-less">{{ t('收起其余更新', 'Show fewer updates') }}</span>
+                </summary>
+                <ul role="list">
+                  <li v-for="change in group" :key="change.component">
+                    <RouterLink :to="`/components/${change.component}`" class="component-link">
+                      {{ t(change.entry.name, change.entry.englishName) }}
+                      <ArrowUpRight :size="14" aria-hidden="true" />
+                    </RouterLink>
+                    <div>
+                      <h3>{{ t(...change.title) }}</h3>
+                      <p>{{ t(...change.description) }}</p>
+                    </div>
+                  </li>
+                </ul>
+              </component>
+            </div>
           </section>
         </div>
       </li>
@@ -359,14 +384,49 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
 .timeline-item > :is(h2, p) { flex-basis: 100%; min-width: 0; }
 .timeline-item + .timeline-item { margin-top: 24px; }
 .timeline-detail h2 { font-size: 23px; line-height: 1.3; }
-.timeline-detail p { margin-top: 8px; color: var(--quiet); font-size: 16px; line-height: 1.7; }
-.timeline-detail a { min-height: 44px; }
+.timeline-item > p { margin-top: 8px; color: var(--quiet); font-size: 16px; line-height: 1.7; }
+.timeline-item > .text-link { min-height: 44px; font-size: 14px; color: var(--accent); }
 
 .release-changes {
   flex-basis: 100%;
   min-width: 0;
-  max-width: none;
-  margin-top: 14px;
+  margin-top: 6px;
+  container-type: inline-size;
+}
+
+.timeline-item h2 + .release-changes { margin-top: 14px; }
+.release-changes ul { list-style: none; padding: 0; margin: 0; }
+.release-changes li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  column-gap: 20px;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.release-changes h3 { font-size: 16px; font-weight: 620; line-height: 24px; }
+.release-changes p { margin-top: 4px; color: var(--quiet); font-size: 15px; line-height: 1.65; }
+.component-link, .release-changes summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 24px;
+}
+.component-link { place-self: start; padding-block: 6px; margin-block: -6px; }
+.component-link svg { flex: none; }
+.component-link:hover, .release-changes summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.release-changes details { border-top: 1px solid var(--line); }
+.release-changes summary { min-height: 44px; cursor: pointer; list-style: none; }
+.release-changes summary::-webkit-details-marker { display: none; }
+.release-changes details[open] summary svg { transform: rotate(180deg); }
+.release-changes details[open] .show-more, .release-changes details:not([open]) .show-less { display: none; }
+.release-changes summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+@container (max-width: 580px) {
+  .release-changes li { grid-template-columns: minmax(0, 1fr); row-gap: 5px; }
 }
 
 @media (max-width: 530px) {

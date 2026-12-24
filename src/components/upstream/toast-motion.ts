@@ -4,8 +4,9 @@ const TINT = 0.6
 const BLUR = 10.25
 const OPTICS: GlassOptics = {
   bendMode: 'radial',
+  frame: true,
   borderColor: '#000000',
-  borderAlpha: 0.08,
+  borderAlpha: 0,
   borderWidth: 0.3,
   frostMix: 0.89,
   frostEdge: 1.15,
@@ -19,7 +20,7 @@ const OPTICS: GlassOptics = {
   cursorLight: false,
   shadow: 0,
 }
-const DARK = { tintColor: '#000000', borderColor: '#ffffff', borderAlpha: 0.79 }
+const DARK = { tintColor: '#000000', borderColor: '#ffffff', borderAlpha: 0 }
 /**
  * The toasts travel over a page that stays where it is: back as a newer one arrives, apart as
  * the stack opens, aside under a swipe. Each takes its picture of that page this many px wider

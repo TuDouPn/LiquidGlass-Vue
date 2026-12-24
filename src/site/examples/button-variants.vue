@@ -11,7 +11,7 @@ const sizes = ['sm', 'md', 'lg', 'xl'] as const
   <dl class="grid w-full max-w-xl gap-y-5 px-2 py-3 sm:grid-cols-[7rem_1fr] sm:items-center">
     <dt><code>material</code></dt>
     <dd class="m-0 flex flex-wrap items-center gap-2.5">
-      <GlassButton size="lg">{{ t('透明', 'Clear') }}</GlassButton>
+      <GlassButton surface="hybrid" size="lg">{{ t('透明', 'Clear') }}</GlassButton>
       <GlassButton material="tinted" size="lg" class="bg-blue-700 text-white">{{ t('保存', 'Save') }}</GlassButton>
       <GlassButton material="tinted" size="lg" class="bg-rose-700 text-white">{{ t('删除', 'Delete') }}</GlassButton>
       <GlassButton material="tinted" size="lg" class="bg-neutral-100 text-neutral-900">{{ t('分享', 'Share') }}</GlassButton>
@@ -20,7 +20,7 @@ const sizes = ['sm', 'md', 'lg', 'xl'] as const
     <dd class="m-0 flex flex-wrap items-center gap-2.5">
       <span v-for="tint in tints" :key="tint" class="relative inline-grid min-h-16 place-items-center">
         <span aria-hidden="true" class="pointer-events-none absolute size-16 rounded-full bg-[#ff642f]"></span>
-        <GlassButton :tint="tint" :aria-label="t('色罩强度 ', 'Tint strength ') + tint">{{ tint }}</GlassButton>
+        <GlassButton surface="liquid" :tint="tint" :aria-label="t('色罩强度 ', 'Tint strength ') + tint">{{ tint }}</GlassButton>
       </span>
     </dd>
     <dt><code>size</code></dt>
@@ -30,7 +30,7 @@ const sizes = ['sm', 'md', 'lg', 'xl'] as const
     </dd>
     <dt><code>icon</code></dt>
     <dd class="m-0 flex flex-wrap items-center gap-2.5">
-      <GlassButton size="lg" icon-position="start">
+      <GlassButton surface="hybrid" size="lg" icon-position="start">
         <template #icon><ArrowLeft aria-hidden="true" /></template>{{ t('返回', 'Back') }}
       </GlassButton>
       <GlassButton size="lg" material="tinted" class="bg-violet-700 text-white">
@@ -43,7 +43,7 @@ const sizes = ['sm', 'md', 'lg', 'xl'] as const
     <dt><code>pull</code></dt>
     <dd class="m-0 flex flex-wrap items-center gap-2.5">
       <GlassButton size="lg" material="tinted" class="bg-neutral-950 text-white">{{ t('按住并拖动', 'Hold and drag') }}</GlassButton>
-      <GlassButton size="lg" :pull="false">{{ t('保持原位', 'Stays in place') }}</GlassButton>
+      <GlassButton surface="hybrid" size="lg" :pull="false">{{ t('保持原位', 'Stays in place') }}</GlassButton>
     </dd>
   </dl>
 </template>

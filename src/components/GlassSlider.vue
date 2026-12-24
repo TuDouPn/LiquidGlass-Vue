@@ -8,6 +8,7 @@ import GlassCounter from './GlassCounter.vue'
 import { drawTrack, scaleOptics } from './upstream/controls/glass/draw'
 import { PRESS, pressedLens, sliderOptics, stepSpring, saturate, type Spring } from './upstream/controls/glass/physics'
 import { useGlassCanvas } from './upstream/controls/glass/useGlassCanvas'
+import { glassTokens } from './upstream/controls/glass/tokens'
 
 // The hero slider's design units (params.ts / engine.ts).
 const TRACK = 32
@@ -47,12 +48,23 @@ const layout = computed(() => {
   const held = scale === 1 ? LENS : { w: LENS.w * scale, h: LENS.h * scale }
   return { areaW, unit, areaH, length, fraction, scale, optics, held }
 })
+const fallbackThumb = computed(() => {
+  const { unit, fraction } = layout.value
+  const width = REST.w * unit
+  return {
+    width: width + 'px',
+    height: REST.h * unit + 'px',
+    left: `clamp(min(50%, ${width / 2}px), ${fraction * 100}%, calc(100% - ${width / 2}px))`,
+  }
+})
 const sim = { value: { x: layout.value.fraction, v: 0 } as Spring, press: { x: 0, v: 0 } as Spring, stretch: 0, pressed: false }
 let drag: { id: number; startX: number; startFraction: number; before: number; moved: boolean } | null = null
 
 function glassCenter() {
-  const { length, scale, optics, held } = layout.value
+  const { length, scale, optics, held, fraction } = layout.value
   const lens = pressedLens(sim.press.x, REST, held, props.restFrost, optics)
+  // Without a running renderer the springs do not advance. Hit-test the visible thumb.
+  if (!ready.value) return { lens, x: Math.min(length - REST.w / 2, Math.max(REST.w / 2, fraction * length)) }
   const pc = saturate(sim.press.x)
   const inset = lens.hx * (1 - 0.44 * pc)
   return { lens, x: Math.min(length - inset, Math.max(inset, sim.value.x * length - PRESS_LEAD * scale * pc)) }
@@ -124,50 +136,58 @@ watch(canvasRef, (canvas, _, cleanup) => {
   cleanup(() => observer.disconnect())
 }, { flush: 'post' })
 
-  const setFraction = (f: number) => {
-    const { min, max, step } = props
-    const raw = min + saturate(f) * (max - min)
-    current.value = scrubTo(raw, { min, max, step }).value
-    invalidate()
-  }
-  const localX = (e: PointerEvent) => e.clientX - (e.currentTarget as HTMLElement).getBoundingClientRect().left
+const setFraction = (f: number) => {
+  const { min, max, step } = props
+  const raw = min + saturate(f) * (max - min)
+  current.value = scrubTo(raw, { min, max, step }).value
+  invalidate()
+}
+const localX = (e: PointerEvent) => e.clientX - (e.currentTarget as HTMLElement).getBoundingClientRect().left
 
-  const onPointerDown = (e: PointerEvent) => {
-    if (props.disabled || e.button !== 0 || drag) return
-    const { areaW, fraction, unit } = layout.value
-    const track = e.currentTarget as HTMLElement
-    track.setPointerCapture(e.pointerId)
-    sim.pressed = true
-    invalidate()
-    const x = localX(e)
-    const { lens, x: gx } = glassCenter()
-    let start = fraction
-    // Clicked the track rather than the glass: jump there, then drag relative to it.
-    if (Math.abs(x / unit - gx) > lens.hx + 8) {
-      start = x / areaW
-      setFraction(start)
-    }
-    drag = { id: e.pointerId, startX: x, startFraction: start, before: current.value, moved: false }
-    e.preventDefault()
+const onPointerDown = (e: PointerEvent) => {
+  if (props.disabled || e.button !== 0 || drag) return
+  const { areaW, fraction, unit } = layout.value
+  if (!areaW) return
+  const before = current.value
+  const track = e.currentTarget as HTMLElement
+  track.setPointerCapture(e.pointerId)
+  sim.pressed = true
+  invalidate()
+  const x = localX(e)
+  const { lens, x: gx } = glassCenter()
+  let start = fraction
+  // Clicked the track rather than the glass: jump there, then drag relative to it.
+  if (Math.abs(x / unit - gx) > lens.hx + 8) {
+    start = x / areaW
+    setFraction(start)
   }
-  const onPointerMove = (e: PointerEvent) => {
-    const d = drag
-    if (!d || e.pointerId !== d.id) return
-    const { areaW } = layout.value
-    const dx = localX(e) - d.startX
-    if (Math.abs(dx) > 3) d.moved = true
-    setFraction(d.startFraction + dx / areaW)
-  }
-  const onPointerUp = (e: PointerEvent) => {
-    const d = drag
-    if (d && e.pointerId !== d.id) return
-    // A touch the page took for a scroll leaves the value as it found it.
-    if (d && e.type === 'pointercancel' && !d.moved) (current.value = d.before)
-    drag = null
-    sim.pressed = false
-    invalidate()
-  }
+  drag = { id: e.pointerId, startX: x, startFraction: start, before, moved: false }
+  e.preventDefault()
+}
+const onPointerMove = (e: PointerEvent) => {
+  const d = drag
+  if (!d || e.pointerId !== d.id) return
+  const { areaW } = layout.value
+  const dx = localX(e) - d.startX
+  if (Math.abs(dx) > 3) d.moved = true
+  setFraction(d.startFraction + dx / areaW)
+}
+const onPointerUp = (e: PointerEvent) => {
+  const d = drag
+  if (d && e.pointerId !== d.id) return
+  // A touch the page took for a scroll leaves the value as it found it.
+  if (d && e.type === 'pointercancel' && !d.moved) current.value = d.before
+  drag = null
+  sim.pressed = false
+  invalidate()
+}
 
+watch(() => props.disabled, disabled => {
+  if (!disabled || !drag) return
+  drag = null
+  sim.pressed = false
+  invalidate()
+}, { flush: 'sync' })
 </script>
 
 <template>
@@ -175,19 +195,23 @@ watch(canvasRef, (canvas, _, cleanup) => {
     <div v-if="label || showValue" class="flex items-center justify-between px-1 text-[13px] font-medium">
       <FieldLabel class="text-neutral-900 dark:text-white">{{ label }}</FieldLabel>
       <GlassCounter v-if="showValue && rollValue" :value="displayValue" follow
-        :format="valueFormat" class="text-neutral-500" />
-      <span v-else-if="showValue" class="text-neutral-500 tabular-nums">{{ displayValue }}</span>
+        :format="valueFormat" class="text-neutral-600 dark:text-neutral-400" />
+      <span v-else-if="showValue" class="text-neutral-600 dark:text-neutral-400 tabular-nums">{{ displayValue }}</span>
     </div>
     <Slider :value="current" :min="min" :max="max" :step="step" :large-step="(max - min) / 10" :name="name" :disabled="disabled"
-      class="flex items-center gap-4 text-neutral-500" @value-change="current = Number($event)">
+      class="flex items-center gap-4 text-neutral-600 dark:text-neutral-400" @value-change="current = Number($event)">
       <slot name="start-icon" />
       <SliderTrack @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp"
         class="relative flex-1 cursor-grab touch-pan-y [-webkit-tap-highlight-color:transparent] rounded-full select-none active:cursor-grabbing has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#3291FF]"
         :style="{ height: layout.areaH + 'px' }">
-        <span v-if="!ready" aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-1/2 h-3 -translate-y-1/2 rounded-full bg-neutral-600">
-          <span class="absolute inset-y-0 left-0 rounded-full bg-[#3291FF]" :style="{ width: layout.fraction * 100 + '%' }" />
-          <span class="absolute top-1/2 h-5 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-sm"
-            :style="{ left: layout.fraction * 100 + '%' }" />
+        <span v-if="!ready" aria-hidden="true" class="pointer-events-none absolute inset-0">
+          <span class="absolute inset-x-0 top-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-[#c6c5c9] dark:bg-[#34353b]"
+            :style="{ height: TRACK * layout.unit + 'px', backgroundColor: theme && glassTokens[theme].track }">
+            <span class="absolute inset-y-0 left-0 rounded-full"
+              :style="{ width: layout.fraction * 100 + '%', backgroundColor: color ?? glassTokens.light.accent }" />
+          </span>
+          <span class="absolute top-1/2 box-border max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full border border-black/10 bg-white shadow-sm"
+            :style="fallbackThumb" />
         </span>
         <canvas ref="canvasRef" aria-hidden="true" class="pointer-events-none absolute"
           :style="{ left: -MARGIN.x * layout.unit + 'px', top: layout.areaH / 2 - MARGIN.top * layout.unit + 'px',

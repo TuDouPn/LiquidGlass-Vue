@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { GlassSurface } from './upstream/glass-surface'
 // Liquid Glass UI, MIT. Original droplet, label and pulse settings from glass-action-button.tsx at 476bd84.
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch, type CSSProperties } from 'vue'
 import GlassLayer from './upstream/GlassLayer.vue'
@@ -79,9 +80,11 @@ const svg = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', stroke
 // box centre and reads as centred in the droplet.
 
 const props = withDefaults(defineProps<{
+  surface?: GlassSurface
   action?: () => unknown; onAction?: () => unknown; label?: string; pendingLabel?: string; successLabel?: string;
   errorLabel?: string; retryLabel?: string; resetAfter?: number; resetKey?: unknown; sweep?: boolean | GlassActionSweep;
   material?: GlassMaterial; size?: 'sm' | 'md' | 'lg'; tint?: number; disabled?: boolean;
+  focusableWhenDisabled?: boolean
   type?: 'button' | 'submit' | 'reset';
 }>(), { label: '继续', resetAfter: 0, sweep: false, material: 'clear', size: 'md', type: 'button' })
 const emit = defineEmits<{ success: []; error: [error: unknown]; actionError: [error: unknown] }>()
@@ -144,7 +147,11 @@ defineExpose({ reset })
 function run(event: MouseEvent) {
   const host = event.currentTarget as HTMLButtonElement
   const action = props.onAction ?? props.action
-  if (state.value !== 'idle' || props.disabled || !action) return
+  if (state.value !== 'idle' || props.disabled) {
+    event.preventDefault()
+    return
+  }
+  if (!action) return
   const id = ++runId
   const current = () => alive && id === runId
   touched.value = true
@@ -189,11 +196,11 @@ function run(event: MouseEvent) {
 
 <template>
   <button :type="type" data-glass-host="" data-glass-tempo="quick" :data-state="state"
-    :aria-busy="state === 'pending'" :aria-disabled="state !== 'idle' || undefined" :disabled="disabled" @click="run"
+    :aria-busy="state === 'pending'" :aria-disabled="state !== 'idle' || disabled || undefined" :disabled="disabled && !focusableWhenDisabled" :data-disabled="disabled || undefined" @click="run"
     :style="{ paddingRight: s.merged + 'px' }"
-    class="glass-native inline-flex shrink-0 cursor-pointer items-center rounded-full font-semibold whitespace-nowrap select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:cursor-default"
+    class="glass-native inline-flex shrink-0 cursor-pointer items-center rounded-full font-semibold whitespace-nowrap select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:cursor-default data-[disabled]:opacity-40"
     :class="[s.host, fallback[material]]">
-    <GlassLayer :material="material" :tint="tint" :droplet="state === 'idle' ? 'apart' : 'merged'" :pulse="landed" :pulse-hold="pulseHold" />
+    <GlassLayer :surface="surface" :material="material" :tint="tint" :droplet="state === 'idle' ? 'apart' : 'merged'" :pulse="landed" :pulse-hold="pulseHold" />
     <!-- The measured width is for the text. Keep the blur padding outside it even with a global box-sizing reset. -->
     <span aria-hidden="true" class="relative -m-4 inline-flex overflow-hidden p-4 transition-[width]"
       :class="ease" :style="{ boxSizing: 'content-box', width: labelWidth === undefined ? undefined : labelWidth + 'px', ...LABEL_MASK, ...BEND }">

@@ -11,6 +11,266 @@ interface ComponentUpdate {
 // One record per affected component, shared by the component docs and the site changelog.
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
+    component: 'card',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['按背景调节明暗', 'Adaptive glass cards'],
+    description: [
+      '卡片默认使用液态玻璃，可选磨砂、混合或透明材质。混合卡片在深色背景上切换为液态玻璃。磨砂和透明卡片默认根据背景调整对比度。',
+      'Cards default to liquid glass. You can also choose frosted, hybrid or clear glass. Hybrid cards switch to liquid glass on dark backgrounds. Frosted and clear cards adjust contrast to the background by default.',
+    ],
+  },
+  {
+    component: 'tab-bar',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['栏外松手切换与弹性回拉', 'Drag beyond the bar to select a tab'],
+    description: [
+      '按住标签拖动，在导航栏外松手也会切换到高亮项。导航栏随手势拉伸和回弹，拖动时复用图标与文字。默认使用液态玻璃和液态透镜，混合与磨砂材质默认搭配磨砂透镜。',
+      'Drag a tab and release outside the bar to select the highlighted destination. The bar stretches and springs back while reusing the icons and labels during a drag. The bar and lens default to liquid glass. Hybrid and frosted bars use a frosted lens by default.',
+    ],
+  },
+  {
+    component: 'select',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['按分组或选项搜索', 'Search options and groups'],
+    description: [
+      '为选项设置 group，传入 search 开启搜索。触屏按下时先显示反馈。匹配文字会突出显示，切换材质时保留搜索内容。展开时，分组标题与组内第一项同时出现。',
+      'Set group on options and pass search to filter by group or label. On touch, the trigger responds before the list mounts. Matches stand out and changing the surface preserves the search. Each heading appears with its first option.',
+    ],
+  },
+  {
+    component: 'button',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['按钮分层与背景可读性', 'Isolated buttons and readable labels'],
+    description: [
+      '按钮默认使用液态玻璃。切换到混合玻璃后，边缘高光跟随指针。弹窗内的按钮不会再与背后的按钮融合。液态按钮在文字背景上增加遮盖。',
+      'Buttons default to liquid glass. Choose hybrid for a highlight that follows the pointer. Buttons no longer merge across dialogs. Liquid buttons soften text behind their labels.',
+    ],
+  },
+  {
+    component: 'action-button',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['防止重复提交', 'Prevent repeated form submissions'],
+    description: [
+      '提交按钮在等待和成功期间不会再次提交表单。可从包入口导入 GlassActionSweep 类型。',
+      'Submit buttons ignore repeated submissions while pending or successful. Import GlassActionSweep from the package root.',
+    ],
+  },
+  {
+    component: 'switch',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['禁用时中止拖动', 'Cancel drags on disable'],
+    description: [
+      '拖动途中禁用开关，标签同步变淡，松手时保留原值。重新启用后可以立即按空格切换。备用样式保留自定义颜色。',
+      'Disabling a switch dims its label and preserves its value during a drag. Space works immediately after re-enabling it. The fallback keeps the chosen color.',
+    ],
+  },
+  {
+    component: 'slide-to-confirm',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['原生滑块与键盘操作', 'Native range and keyboard control'],
+    description: [
+      '混合和磨砂滑块按住时变为透明透镜，确认后转为白色。支持原生滑块操作和禁用的 fieldset，Page Up 和 Page Down 每次调节 20%。',
+      'Hybrid and frosted thumbs clear on press and turn white on confirmation. The native range supports assistive input and disabled fieldsets. Page Up and Page Down move in steps of 20%.',
+    ],
+  },
+  {
+    component: 'tabs',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['分段切换材质', 'Segmented control surfaces'],
+    description: [
+      '磨砂轨道使用磨砂透镜，混合轨道使用透明透镜。单独使用 GlassLens 时也能继承全局材质。',
+      'Frosted tracks use a frosted lens and hybrid tracks use a clear lens. A standalone GlassLens also inherits the nearest surface provider.',
+    ],
+  },
+  {
+    component: 'button-group',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['工具栏玻璃材质', 'Toolbar surfaces'],
+    description: [
+      '带 bg-* 背景色的按钮组自动保留底色，其余按钮组默认使用液态玻璃。可从包入口导入 GlassButtonGroupSize 类型。',
+      'Groups with a bg-* class keep their color. Other groups default to liquid glass. Import GlassButtonGroupSize from the package root.',
+    ],
+  },
+  {
+    component: 'dialog',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['对话框边缘与键盘焦点', 'Dialog frames and keyboard focus'],
+    description: [
+      '对话框采用卡片的圆角高光，键盘操作时按钮焦点更清晰。',
+      'Dialogs use the card rim and rounded corners, with clearer keyboard focus on actions.',
+    ],
+  },
+  {
+    component: 'toast',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['通知边框与焦点', 'Toast frames and focus'],
+    description: [
+      '通知跟随全局材质，沿用卡片边缘光并保留自定义描边。键盘聚焦时可看清关闭按钮。',
+      'Toasts inherit the global surface, share the card rim and retain custom borders. Keyboard focus stays visible on the close button.',
+    ],
+  },
+  {
+    component: 'menu',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['菜单的玻璃边缘', 'Menu frames'],
+    description: [
+      '菜单展开时显示卡片边缘光，触发按钮可选择材质。开合时复用同一帧的面板位置。',
+      'Open menus use the card rim. Choose a surface for the trigger. The trigger and menu share one position measurement per frame.',
+    ],
+  },
+  {
+    component: 'dropdown-menu',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['下拉菜单材质', 'Dropdown surfaces'],
+    description: [
+      '下拉菜单按钮支持磨砂和混合玻璃。开合时复用选项列表，内容变化时更新。',
+      'Dropdown triggers support frosted and hybrid glass. Opening and closing reuse the list of items until its contents change.',
+    ],
+  },
+  {
+    component: 'popover',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['气泡浮层材质', 'Popover surfaces'],
+    description: [
+      '触发按钮可跟随全局材质，浮层使用卡片的圆角边缘。开合时减少重复测量。',
+      'The trigger can inherit the global surface. The popover uses the rounded card frame and avoids repeated measurements as it opens and closes.',
+    ],
+  },
+  {
+    component: 'input',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['输入框材质与焦点', 'Input surfaces and focus'],
+    description: [
+      '输入框可选磨砂或混合玻璃，清空按钮保留键盘焦点圈。',
+      'Choose frosted or hybrid glass and see keyboard focus on the clear button.',
+    ],
+  },
+  {
+    component: 'search',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['搜索框材质与焦点', 'Search surfaces and focus'],
+    description: [
+      '搜索框支持切换材质，键盘聚焦清空按钮时显示描边。可从包入口导入 GlassSearchItem 和 GlassSearchLayer 类型。',
+      'Switch the search surface and see an outline when the clear button has keyboard focus. Import GlassSearchItem and GlassSearchLayer from the package root.',
+    ],
+  },
+  {
+    component: 'accordion',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['键盘焦点更清晰', 'Visible keyboard focus'],
+    description: [
+      '用键盘浏览标题和内容时保留焦点描边。',
+      'Keyboard focus remains visible on headings and panels.',
+    ],
+  },
+  {
+    component: 'slider',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['滑杆边界与触摸取消', 'Slider bounds and touch cancellation'],
+    description: [
+      '备用样式保留颜色和尺寸，滑块在两端不会超出轨道。页面接管纵向滚动时恢复触摸前的值，禁用后停止拖动。',
+      'The fallback keeps the chosen size and color and stays within the track. A vertical scroll cancels a tap. Disabling the slider ends the drag.',
+    ],
+  },
+  {
+    component: 'checkbox',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['图形上下文丢失时保留勾选状态', 'Checkbox fallback after context loss'],
+    description: [
+      '图形上下文长时间不可用时，备用样式保留勾选状态和自定义颜色。禁用时标签同步变淡。',
+      'The fallback keeps the checked state and custom color during extended context loss. Labels dim when disabled.',
+    ],
+  },
+  {
+    component: 'radio',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['图形上下文丢失时保留选中项', 'Radio fallback after context loss'],
+    description: [
+      '图形上下文长时间不可用时，备用样式继续显示当前选项。深色主题下组名和说明文字更清晰。切换选项时复用相同尺寸和颜色的渐变。',
+      'The fallback keeps the selected option visible. Group labels and descriptions are easier to read in dark mode. The ring reuses its gradient until its size or color changes.',
+    ],
+  },
+  {
+    component: 'thinking-orbs',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['文字胶囊材质', 'Label capsule surfaces'],
+    description: [
+      '文字胶囊可切换玻璃材质。聆听状态下将同色粒子合并绘制，减少画布操作。',
+      'Change the glass on the label capsule. In the listening state, dots of the same color draw together in a single pass.',
+    ],
+  },
+  {
+    component: 'carousel',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['轮播控件材质', 'Carousel control surfaces'],
+    description: [
+      '轮播箭头和分页控件可跟随 GlassSurfaceProvider 切换材质。',
+      'Carousel arrows and pagination controls inherit GlassSurfaceProvider.',
+    ],
+  },
+  {
+    component: 'sheet',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['抽屉材质与开合速度', 'Sheet surface and speed'],
+    description: [
+      '抽屉面板继承全局材质。拖动时，内部控件共享同一帧的布局测量。复制示例时保留材质和快速开合设置。',
+      'The sheet inherits the glass surface. During a drag, nested controls share layout measurements within a frame. Copied examples preserve the surface and Quick settings.',
+    ],
+  },
+  {
+    component: 'swipe-list',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['可复制的动态背景示例', 'Moving background example'],
+    description: [
+      '列表卡片支持全局材质。滑动时复用可见控件的位置，拖到边界后停止重复移动。复制示例时保留图标和动态背景设置。',
+      'List cards inherit the glass surface. Swipes skip offscreen controls and stop updating the row at the edge. Copied examples include the icons and moving background settings.',
+    ],
+  },
+  {
+    component: 'date-reel',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['定时发送示例从当前时间开始', 'Scheduled sending starts at the current time'],
+    description: [
+      '示例按本地时间初始化，分钟取最近的五分钟。',
+      'The examples start at local time rounded to the nearest five minutes.',
+    ],
+  },
+  {
+    component: 'sweep',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: ['连续扫幕复用纹理', 'Reuse textures on consecutive sweeps'],
+    description: [
+      '小屏连续转场可复用同尺寸纹理，动画结束后立即释放画布。大画面仍立即释放纹理。视频、画布或页面内容发生变化时，首次拖动重新取样。',
+      'Quick successive sweeps on small screens reuse matching textures. Canvases and large textures are released immediately after the animation. The first drag captures a fresh picture for video, canvas or changed content.',
+    ],
+  },
+  {
     component: 'tab-bar',
     version: '0.7.4',
     date: '2026-12-23',

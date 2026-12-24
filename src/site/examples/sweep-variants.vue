@@ -31,6 +31,6 @@ function turn(event: MouseEvent) {
         <option value="center">{{ t('按钮中心', 'Button center') }}</option>
       </select>
     </label>
-    <GlassButton @click="turn">{{ t('切换场景', 'Switch scene') }}</GlassButton>
+    <GlassButton surface="hybrid" @click="turn">{{ t('切换场景', 'Switch scene') }}</GlassButton>
   </div>
 </template>

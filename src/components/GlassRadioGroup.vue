@@ -56,7 +56,7 @@ function onKeydown(event: KeyboardEvent) {
 
 <template>
   <div ref="root" :data-theme="theme" class="inline-flex flex-col gap-2" @keydown="onKeydown">
-    <span v-if="label" :id="labelId" class="text-[12px] font-medium text-neutral-500">{{ label }}</span>
+    <span v-if="label" :id="labelId" class="text-[12px] font-medium text-neutral-600 dark:text-neutral-400">{{ label }}</span>
     <RadioGroup :value="model" :disabled="disabled" :required="required" :name="name" :loop="loop"
       :aria-labelledby="label ? labelId : undefined"
       :aria-orientation="orientation" :data-orientation="orientation"

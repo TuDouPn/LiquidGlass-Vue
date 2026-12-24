@@ -17,6 +17,7 @@
   import { drawDom } from '../../src/components/upstream/dom-snapshot'
   import { warmLean, leanPage } from '../../src/components/upstream/glass-gather'
   import Interactions from './Interactions.vue'
+  import Surfaces from './Surfaces.vue'
   import Triggers from './Triggers.vue'
   const params = new URLSearchParams(location.search)
   const options = Array.from({ length: Number(params.get('rows') || 80) }, (_, i) => ({ label: 'Row ' + i, value: String(i) }))
@@ -25,7 +26,7 @@
     ({ id: i + 1, title: 'Message ' + (i + 1), description: 'Swipe for actions' })))
   const exitAnimation = ref()
   if (params.has('dismiss')) Object.assign(window, { messages, exitAnimation })
-  createApp(params.has('triggers') ? Triggers : params.has('interactions') ? Interactions : {
+  createApp(params.has('surfaces') ? Surfaces : params.has('triggers') ? Triggers : params.has('interactions') ? Interactions : {
     render: () => [
       h(GlassButton, { style: 'width: 140px; margin: 24px 0' }, () => 'Pull'),
       h(GlassSelect, { modelValue: value.value, 'onUpdate:modelValue': v => { value.value = v }, label: 'Choose', options, tempo: params.get('tempo') || 'quick' }),

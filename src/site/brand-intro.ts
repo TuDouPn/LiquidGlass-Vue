@@ -1,6 +1,8 @@
 import { ref } from 'vue'
 
 export const heroCovered = ref(false)
+export const heroVisible = ref(false)
+export const heroMoving = ref(false)
 
 // Animate the header itself so the last frame always matches its resting position.
 export function playBrandIntro(brand: HTMLElement, curtain: HTMLElement) {
@@ -59,17 +61,14 @@ export function playBrandIntro(brand: HTMLElement, curtain: HTMLElement) {
   for (const animation of animations) animation.pause()
 
   // The initial router view is mounted after the persistent header.
-  let uncover = 0
   const frame = requestAnimationFrame(() => {
     for (const animation of animations) animation.play()
     const stagger = (selector: string, start: number, step: number, blur: number) => {
       document.querySelectorAll(selector).forEach((node, i) => reveal(node, start + i * step, 510, blur))
     }
     stagger('.site-nav', 1430, 0, 6)
-    stagger('.site-nav-label, .header-actions > *', 1480, 50, 6)
-    const revealAt = 1630
-    stagger('.hero-glass', revealAt, 0, 0)
-    uncover = window.setTimeout(() => { heroCovered.value = false }, revealAt)
+    stagger('.site-nav .bar-label, .header-actions > *', 1480, 50, 6)
+    stagger('.scene-controls, .hero .scenes', 1630, 100, 6)
     stagger('#hero-title span', 1760, 65, 10)
     stagger('.hero-inner > p', 2080, 0, 8)
     stagger('.hero-entrance', 2260, 0, 9)
@@ -80,7 +79,6 @@ export function playBrandIntro(brand: HTMLElement, curtain: HTMLElement) {
   function stop() {
     if (events.signal.aborted) return
     events.abort()
-    clearTimeout(uncover)
     heroCovered.value = false
     curtain.classList.remove('is-active')
     cancelAnimationFrame(frame)

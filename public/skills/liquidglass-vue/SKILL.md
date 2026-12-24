@@ -25,6 +25,8 @@ import '@thegw/liquidglass-vue/style.css'
 Read the [documentation index](https://www.shenduzhiyou.com/llms.txt). Follow the Markdown link for each component you need. Its documentation contains the intended use, API, accessibility notes, and Vue examples.
 
 - Use `GlassButton` for a direct action, `GlassActionButton` for asynchronous progress, or `GlassSlideToConfirm` for deliberate confirmation.
+- Choose `liquid`, `frosted` or `hybrid` with the component's `surface` prop or a parent `GlassSurfaceProvider`. A local choice takes precedence over the nearest provider. Without either, the library defaults to `liquid`, including cards and tab bars. The component documentation examples opt into `hybrid`. Hybrid cards switch to liquid on dark backgrounds. Only cards add `surface="clear"`. Their `adaptive` prop controls background contrast for frosted and clear surfaces.
+- Set `search` to a placeholder on `GlassSelect` to search labels and option `group` names. Use `empty` for the no-results message.
 - Use `GlassTabBar` for bottom navigation. Bind the active destination with `v-model`. Set `inline` and pass a `scrollTarget` inside a scrolling preview. Use `mode="both"`, `mode="icon"`, `mode="text"`, or `:mode="{ expanded: 'both', collapsed: 'text' }"`. Keep a label on every item, including icon-only destinations.
 - Use `GlassTabs` to switch views and `GlassSelect` to choose a value from known options.
 - Use `GlassInput` for a form field or `GlassSearch` for results grouped by category.

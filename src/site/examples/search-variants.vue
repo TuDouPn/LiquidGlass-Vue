@@ -24,7 +24,7 @@ const layers = [
 
 <template>
   <div class="grid w-full max-w-sm gap-3">
-    <GlassSearch :label="t('分层检索', 'Search by category')" :placeholder="t('试试输入「会议」', 'Try “meeting”')" :layers="layers" :empty="t('没有找到匹配项', 'No matches found')" tempo="quick"
+    <GlassSearch surface="hybrid" :label="t('分层检索', 'Search by category')" :placeholder="t('试试输入「会议」', 'Try “meeting”')" :layers="layers" :empty="t('没有找到匹配项', 'No matches found')" tempo="quick"
       :on-action="item => selection = item.label" />
     <p v-if="selection" role="status">{{ t('已选择', 'Selected') }} {{ selection }}</p>
   </div>

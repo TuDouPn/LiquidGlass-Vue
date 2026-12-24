@@ -5,6 +5,7 @@ import { computed, useId } from 'vue'
 import { roundRect, scaleOptics } from './upstream/controls/glass/draw'
 import { PRESS, pressedLens, saturate, sliderOptics, stepSpring, type Spring } from './upstream/controls/glass/physics'
 import { useGlassCanvas } from './upstream/controls/glass/useGlassCanvas'
+import { glassTokens } from './upstream/controls/glass/tokens'
 const boxSizes = { sm: 18, md: 22, lg: 28 }
 // A 100-unit glass cap over a recessed box.
 const BOX = 100
@@ -113,15 +114,19 @@ function press(value: boolean) {
       @pointerleave="press(false)" @pointercancel="press(false)"
       class="glass-native relative shrink-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF]"
       :style="{ width: dimensions.box + 'px', height: dimensions.box + 'px', borderRadius: dimensions.radius + '%' }">
-      <span v-if="!ready" aria-hidden="true" class="absolute inset-0 grid place-items-center rounded-[inherit] text-white"
-        :class="on ? 'bg-[#3291FF]' : 'bg-neutral-600'">{{ on ? '✓' : '' }}</span>
+      <span v-if="!ready" aria-hidden="true" class="pointer-events-none absolute inset-0 grid place-items-center rounded-[inherit] border text-white"
+        :class="on ? 'border-transparent' : 'border-black/45 dark:border-white/45'"
+        :style="{ backgroundColor: on ? color ?? glassTokens.light.accent : undefined }">
+        <svg v-if="on" viewBox="0 0 100 100" width="100%" height="100%" fill="none" stroke="currentColor"
+          stroke-linejoin="round" stroke-linecap="round" stroke-width="13"><path d="M23 52 42 70 79 30" /></svg>
+      </span>
       <canvas ref="canvasRef" aria-hidden="true" class="pointer-events-none absolute"
         :style="{ left: -MARGIN.x * dimensions.unit + 'px', top: -MARGIN.top * dimensions.unit + 'px',
           width: dimensions.width + 'px', height: dimensions.height + 'px' }" />
     </CheckboxControl>
-    <label v-if="label" :for="id" class="relative flex cursor-pointer flex-col justify-center select-none" :style="{ minHeight: dimensions.box + 'px' }">
+    <label v-if="label" :for="id" :class="disabled ? 'cursor-not-allowed opacity-40' : 'cursor-pointer'" class="relative flex flex-col justify-center select-none" :style="{ minHeight: dimensions.box + 'px' }">
       <span class="text-[13px] leading-5 font-medium text-neutral-900 dark:text-white">{{ label }}</span>
-      <span v-if="description" class="text-[12px] text-neutral-500">{{ description }}</span>
+      <span v-if="description" class="text-[12px] text-neutral-600 dark:text-neutral-400">{{ description }}</span>
     </label>
   </div>
 </template>

@@ -74,7 +74,7 @@ function close(event?: KeyboardEvent) {
           <div data-glass-accordion-clip="" :class="tiles ? 'contents' : 'relative size-full overflow-hidden rounded-[inherit]'">
             <AccordionHeader :data-glass-accordion-heading="tiles ? undefined : ''" :class="tiles ? 'flex' : HEADING">
               <AccordionTrigger class="glass-native"
-                :class="tiles ? 'group/trigger flex flex-1 cursor-pointer items-start justify-between gap-4 rounded-lg py-2.5 text-left text-base font-semibold outline-none hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] data-[disabled]:cursor-not-allowed data-[disabled]:no-underline data-[disabled]:opacity-40' : quick ? LABEL_QUICK : LABEL">
+                :class="tiles ? 'group/trigger flex flex-1 cursor-pointer items-start justify-between gap-4 rounded-lg py-2.5 text-left text-base font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] data-[disabled]:cursor-not-allowed data-[disabled]:no-underline data-[disabled]:opacity-40' : quick ? LABEL_QUICK : LABEL">
                 <svg v-if="!tiles" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
                   class="pointer-events-none size-7 shrink-0"><circle cx="12" cy="12" r="10" /><path d="M8 12h8M12 8v8" /></svg>
                 {{ item.title }}

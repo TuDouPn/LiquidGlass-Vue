@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { GlassSurface } from './upstream/glass-surface'
 // Liquid Glass UI, MIT. Original layer droplets, ranking and expansion from glass-search.tsx at 476bd84.
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList, createCommandController } from '@ui-sdk/vue/command'
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch, type Component } from 'vue'
@@ -7,8 +8,8 @@ import GlassLayer from './upstream/GlassLayer.vue'
 import { useGlassTempo, type GlassMaterial, type GlassOptics } from './upstream/layer'
 import { SEARCH, SEARCH_QUICK, HEIGHT, DROPLETS, FLOW_MASK, ARRIVE_CSS, OPTICS, fallback, svg } from './upstream/search-motion'
 
-interface GlassSearchItem { value: string; label: string; description?: string; icon?: Component; keywords?: string[]; disabled?: boolean }
-interface GlassSearchLayer {
+export interface GlassSearchItem { value: string; label: string; description?: string; icon?: Component; keywords?: string[]; disabled?: boolean }
+export interface GlassSearchLayer {
   value: string; label: string; icon?: Component; items?: GlassSearchItem[];
   search?: (query: string, signal: AbortSignal) => Promise<GlassSearchItem[]>
 }
@@ -35,11 +36,12 @@ type Row = { key: string; item: GlassSearchItem; layer: GlassSearchLayer; score:
 
 
 const props = withDefaults(defineProps<{
+  surface?: GlassSurface
   layers?: GlassSearchLayer[]; items?: GlassSearchItem[]; label: string; placeholder?: string;
   onAction?: (item: GlassSearchItem, layer: GlassSearchLayer) => unknown; defaultLayer?: string | null;
   layersAfter?: number; arrive?: boolean; empty?: string; limit?: number;
   material?: GlassMaterial; tint?: number; blur?: number; optics?: GlassOptics; tempo?: GlassTempo;
-}>(), { defaultLayer: null, layersAfter: 2000, empty: '没有找到匹配项', limit: 50, material: 'clear', tint: .74, blur: 3.5 })
+}>(), { defaultLayer: null, layersAfter: 2000, empty: '没有找到匹配项', limit: 50, material: 'clear' })
 const emit = defineEmits<{ select: [value: string]; layerChange: [value: string | null]; queryChange: [value: string] }>()
 const query = defineModel<string>({ default: '' })
 const { gap: GAP, bodyMin: BODY_MIN, meltMs: MELT_MS } = SEARCH
@@ -246,7 +248,7 @@ function select(value: string) {
 const rowClass =
   'flex min-h-11 cursor-pointer items-center gap-3 rounded-2xl px-2.5 py-1.5 outline-none select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40 data-[highlighted]:bg-current/10 data-[pending]:opacity-60'
 const chipClass =
-  'glass-native inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-current/10 pr-2.5 pl-2 text-[13px] font-medium whitespace-nowrap outline-none select-none hover:bg-current/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] [&_svg]:size-3.5 [&_svg]:shrink-0'
+  'glass-native inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-current/10 pr-2.5 pl-2 text-[13px] font-medium whitespace-nowrap select-none hover:bg-current/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] [&_svg]:size-3.5 [&_svg]:shrink-0'
 </script>
 
 <template>
@@ -259,7 +261,7 @@ const chipClass =
     class="relative h-12 w-80 max-w-full" :class="open || leaving ? 'z-20' : ''">
     <div ref="host" data-glass-host="" :data-state="open ? 'open' : 'closed'" @pointerdown="onPointerDown"
       class="group/glass absolute inset-x-0 top-0 h-12 cursor-text rounded-[24px] text-[16px]" :class="fallback[material]">
-      <GlassLayer :material="material" :tint="tint" :blur="blur" :swell="false" :droplet="apart ? 'apart' : 'merged'" :rest-height="HEIGHT" :optics="glass" />
+      <GlassLayer :surface="surface" :material="material" :tint="tint ?? 0.74" :blur="blur ?? 3.5" :swell="false" :droplet="apart ? 'apart' : 'merged'" :rest-height="HEIGHT" :optics="glass" />
       <div ref="clip" class="absolute inset-x-0 top-0 h-12 overflow-hidden rounded-[inherit]">
         <div class="flex h-12 items-center gap-2.5 pl-4 transition-[padding] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none"
           :style="{ paddingRight: (apart ? room + 8 : 14) + 'px', transitionDuration: (apart ? time.rowMs : time.rowBackMs) + 'ms' }">
@@ -321,7 +323,7 @@ const chipClass =
         :aria-label="entry.label" :title="entry.label" aria-pressed="false" :aria-hidden="!apart || undefined"
         :tabindex="apart ? 0 : -1" @click="pick(entry.value)"
         :style="{ right: (droplets.length - 1 - index) * (HEIGHT + GAP) + 'px', translate: 'var(--glass-drop-x, 0px) 0', scale: 'var(--glass-drop-size, 1)' }"
-        class="glass-native absolute top-0 grid size-12 cursor-pointer place-items-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] [&_svg]:size-5"
+        class="glass-native absolute top-0 grid size-12 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] [&_svg]:size-5"
         :class="apart ? '' : 'pointer-events-none [[data-glass-host]:not([data-glass-ready])_&]:opacity-0'">
         <span aria-hidden="true" data-glass-fallback="" class="absolute inset-0 -z-10 rounded-full border border-black/10 bg-white/70 backdrop-blur-md dark:border-white/15 dark:bg-neutral-900/70" />
         <span aria-hidden="true" class="grid place-items-center"

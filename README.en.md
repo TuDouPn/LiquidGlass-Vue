@@ -80,7 +80,7 @@ Browse the [interactive example source](src/site/examples/) or the [full list of
 
 [GlassRadioGroup](src/site/examples/radio.vue) binds the selection with `v-model`. Set it to `null` to clear the field. Pass `options` or use `GlassRadio` in the [default slot](src/site/examples/radio-variants.vue). Set `name` to submit the selected value. Thanks to [@zhl2360074342](https://github.com/zhl2360074342) for contributing these controls.
 
-[GlassTabBar](src/site/examples/tab-bar.vue) supports `mode="both"` (icons and labels, the default), `mode="icon"`, and `mode="text"`. Scrolling down collapses the default to icons. Icon-only and text-only modes keep their content. Use `:mode="{ expanded: 'both', collapsed: 'text' }"` to set each state independently. Supply a `label` for every item. Items without icons display their labels.
+[GlassTabBar](src/site/examples/tab-bar.vue) supports `mode="both"` (icons and labels, the default), `mode="icon"`, and `mode="text"`. Scrolling down collapses the default to icons. Icon-only and text-only modes keep their content. Use `:mode="{ expanded: 'both', collapsed: 'text' }"` to set each state independently. Supply a `label` for every item. Items without icons display their labels. Drag horizontally and release even outside the bar to select the highlighted tab. Drag back to the current tab before releasing to stay on the same page.
 
 [GlassSheet](src/site/examples/sheet.vue) uses `v-model` for visibility and `v-model:snap` for the current height fraction. With `:snap-points="[0.3, 0.6, 0.9]"`, initialize `snap` to `0.6` to open at 60% of the viewport height. Tap or drag the handle to resize. Content in the default slot scrolls independently at every height. Pin actions in `#footer`.
 
@@ -90,9 +90,35 @@ In the [music notifications example](src/site/examples/sheet-variants.vue), choo
 
 Set `exitAnimation` on [GlassSwipeList](src/site/examples/swipe-list-variants.vue) to `particles` (default), `slide`, `scale`, `fold`, or `liquid`. For example, `<GlassSwipeList :items="items" exit-animation="liquid" />` makes each removed row merge into a drop as the following rows move up. Use stable item IDs and keep the list mounted with an empty array when clearing it. Reduced motion skips the animation.
 
-In the [music notifications example](src/site/examples/sheet-variants.vue), adjust the speed and glass transparency outside the sheet, then select “View notifications”. Swipe left on a `GlassSwipeList` row to mark it as read or unread, or delete it. On deletion, the row dissolves into light particles as the next notifications slide up. Use `:tint="(100 - transparency) / 100"` to convert a percentage to tint strength while keeping the content and blur radius unchanged. The sheet reuses its backdrop during motion by default. Enable `live` for moving backgrounds such as video.
-
 Choose a material preset in the [Glass Playground](https://www.shenduzhiyou.com/playground), adjust refraction, dispersion and blur, and drag the glass to see the effect. You can also use a local photo as the background. Images stay in your browser.
+
+With `focusableWhenDisabled`, a disabled `GlassActionButton` stays in the keyboard tab order. Disabled, pending and successful buttons block repeated submits.
+
+Import the types `GlassActionSweep`, `GlassButtonGroupSize`, `GlassSearchItem` and `GlassSearchLayer` directly from `@thegw/liquidglass-vue`.
+
+### Glass surfaces
+
+The library defaults to liquid glass (`liquid`), including cards and tab bars. The surface switchers in the component docs start on hybrid glass (`hybrid`). To match the preview, set `surface="hybrid"` on a component or wrap a section in `GlassSurfaceProvider`. A component’s own `surface` takes precedence over the nearest provider.
+
+Use `GlassSurfaceProvider` to style `GlassAccordion`, `GlassCarousel`, `GlassSheet`, `GlassSwipeList`, `GlassThinkingOrbs` and `GlassToaster`. On selects and menus, `surface` controls the trigger. The open panel has its own optics. Inside a hybrid provider, specify `surface="liquid"` to tune liquid glass with `tint`, `blur` or `optics`.
+
+The button below inherits hybrid glass while the card explicitly uses frosted glass. Hybrid cards switch to liquid glass on dark backgrounds. Button groups keep their `bg-*` color.
+
+```vue
+<script setup lang="ts">
+import { GlassButton, GlassCard, GlassSurfaceProvider } from '@thegw/liquidglass-vue'
+</script>
+
+<template>
+  <GlassSurfaceProvider surface="hybrid">
+    <GlassCard surface="frosted" :tint-amount="0.6">
+      <GlassButton>Save</GlassButton>
+    </GlassCard>
+  </GlassSurfaceProvider>
+</template>
+```
+
+Frosted and clear cards adapt to the background unless `:adaptive="false"`. Use `tintAmount` (0–1 or `clear`, `default`, `tinted`) for frost intensity. `hybrid` adds a moving highlight. [Tab Bar](src/site/examples/tab-bar.vue) accepts `optics` and a choice of `lens="liquid"` or `lens="frosted"`. [Select](src/site/examples/select.vue) accepts a `search` placeholder, a `group` on each option and an `empty` message.
 
 ## Rendering and compatibility
 
@@ -116,7 +142,7 @@ function attachGlass(view: GlassView) {
 }
 ```
 
-`getGlassEngine()` returns `null` during SSR or when WebGL2 is unavailable. Keep a static fallback and restore it in `view.lost()`. For continuous motion, update geometry in `step(dt, reducedMotion)` and return `true` while animating. Return `false` when offscreen or when reduced motion is requested. For externally timed updates, set `view.repaint = true` and call `engine.wake()`. See the [homepage example](src/site/HeroGlass.vue).
+`getGlassEngine()` returns `null` during SSR or when WebGL2 is unavailable. Keep a static fallback and restore it in `view.lost()`. For continuous motion, update geometry in `step(dt, reducedMotion)` and return `true` while animating. Return `false` when offscreen or when reduced motion is requested. For externally timed updates, set `view.repaint = true` and call `engine.wake()`. See the [custom glass example](src/site/HeroGlass.vue).
 
 ## Development and builds
 
@@ -130,7 +156,7 @@ function attachGlass(view: GlassView) {
 
 Component source lives in [`src/components/`](src/components/). Rendering and motion code lives in [`src/components/upstream/`](src/components/upstream/), and the documentation site and examples are in [`src/site/`](src/site/). The site builds to `dist/` and the library builds to `dist-lib/`.
 
-To test changes from source, run `npm run build:lib` and `npm pack` in this repository, then install the tarball in your Vue project with `npm install ./thegw-liquidglass-vue-0.7.4.tgz`. Use the actual filename printed by `npm pack`. [Release runbook (Chinese)](RELEASE.md)
+To test changes from source, run `npm run build:lib` and `npm pack` in this repository, then install the tarball in your Vue project with `npm install ./thegw-liquidglass-vue-0.8.0.tgz`. Use the actual filename printed by `npm pack`. [Release runbook (Chinese)](RELEASE.md)
 
 ## Contributing
 

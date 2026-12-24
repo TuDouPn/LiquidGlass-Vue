@@ -23,6 +23,11 @@ npm run perf:ab -- --a http://127.0.0.1:5221 --b http://127.0.0.1:5222 --pages b
 `npm run perf` builds the site, measures every page once, records the budget from that run, records
 four pages twice for a pixel comparison, and writes the summary the site shows at `/perf`.
 
+For v0.8.0, see the [React and Vue comparison](results/upstream-403-vue-080.md)
+and the [Vue interaction optimizations](results/v080-interactions.md) with
+[per-round measurements](results/v080-interactions.csv). The two studies use different
+gesture timings. Compare builds within each study.
+
 The Search scenario focuses the input, types `cal` one key at a time, and verifies that the
 list is open and contains Calendar. Samples without that check cannot set the Search budget.
 The Tests page shows the measurement setup, screen update intervals, and recording
@@ -45,6 +50,11 @@ scroll gesture starts. Readiness means the browser can start revealing the catal
 `--trace` for timing comparisons because tracing adds overhead.
 
 This does not replace functional checks such as menu keyboard behavior.
+
+Use `--pages changelog` with `perf:ab` to measure two downward swipes from the top of
+`/guide/changelog`. Each sample checks the scroll distance and counts canvases inside
+the timeline. See the [scroll results](results/changelog-scroll.md) and
+[per-round data](results/changelog-scroll.csv).
 
 Run `node perf/kit/check-glass.mjs` for the production fixture (Chrome, same phone, CPU ×6, DPR 2).
 It checks wrapped inline decorations, button drag and release, and opening, scrolling and

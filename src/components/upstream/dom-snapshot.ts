@@ -574,7 +574,7 @@ function drawText(
   lang: string | undefined,
   isVisible: (rect: DOMRect) => boolean,
   range: Range,
-) {
+): DOMRect[] | undefined {
   const raw = node.textContent ?? ''
   let text = raw.replace(/\s+/g, ' ').trim()
   if (!text) return
@@ -620,6 +620,7 @@ function drawText(
     const baseline = rect.top - originY + (rect.height - (ascent + descent)) / 2 + ascent
     ctx.fillText(line, rect.left - originX + lead, baseline)
   })
+  return lines
 }
 
 let scratch: HTMLCanvasElement | undefined
@@ -801,8 +802,9 @@ export type DomSnapshotOptions = {
    * Filled in by the walk, for a caller that wants to know whether its picture survives a scroll:
    * `pinned` gets every fixed or sticky element met, `touched` says one of them reaches the region,
    * and `loose` that something painted may move by itself (an animation, an inline transform, a fixed background).
+   * `text` says that a line of text was painted inside `within` (a viewport rectangle).
    */
-  found?: { pinned: Element[]; touched: boolean; loose: boolean }
+  found?: { pinned: Element[]; touched: boolean; loose: boolean; text?: boolean; within?: { left: number; top: number; right: number; bottom: number } }
 }
 
 /**
@@ -857,8 +859,57 @@ function localeOf(lang: string) {
   return is
 }
 
+/** A line of text counts as inside a rectangle from this many px of it, each way. */
+const TEXT_IN = 4
+
+/** Whether a line of the page's text lies behind `host` (its own is left out). A walk of what is under it: ask when it has come to rest. */
+export function textBehind(host: Element) {
+  const ctx = (probe ??= document.createElement('canvas')).getContext('2d')
+  if (!ctx) return false
+  probe.width = probe.height = 1
+  const r = host.getBoundingClientRect()
+  const found = { pinned: [] as Element[], touched: false, loose: false, text: false, within: r }
+  drawDom(ctx, document.body, { origin: r, region: r, skip: (el) => el === host || el.hasAttribute('data-glass-skip'), found })
+  return found.text
+}
+let probe: HTMLCanvasElement | undefined
+
+// Nested controls in the same sheet paint different regions of a single
+// layout. Share reads for this synchronous draw only, never across frames.
+const sheetReads = new WeakMap<Element, {
+  boxes: WeakMap<Element, DOMRect>
+  styles: WeakMap<Element, CSSStyleDeclaration>
+}>()
+function readSheet(root: Element) {
+  if (root.getAttribute('data-glass-snapshot-root') !== 'isolated') return
+  let reads = sheetReads.get(root)
+  if (!reads) {
+    reads = { boxes: new WeakMap(), styles: new WeakMap() }
+    sheetReads.set(root, reads)
+    queueMicrotask(() => sheetReads.delete(root))
+  }
+  return reads
+}
+
 export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: DomSnapshotOptions) {
   const { origin, region, pinnedIn, skip, onStale, cacheKey = document.documentElement.className, found } = options
+  const reads = readSheet(root)
+  const styleOf = (el: Element) => {
+    const cached = reads?.styles.get(el)
+    if (cached) return cached
+    const style = getComputedStyle(el)
+    reads?.styles.set(el, style)
+    return style
+  }
+  const boxOf = (el: Element) => {
+    // Canvas sizes and active glass transforms can be written during the draw.
+    if (!reads || el instanceof HTMLCanvasElement || el.hasAttribute('data-glass-host')) return el.getBoundingClientRect()
+    const cached = reads.boxes.get(el)
+    if (cached) return cached
+    const rect = el.getBoundingClientRect()
+    reads.boxes.set(el, rect)
+    return rect
+  }
   const originX = origin.left
   const originY = origin.top
   const deferred: { element: Element; opacity: number }[] = []
@@ -870,8 +921,7 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
   const lang = localeOf(document.documentElement.lang)
   const range = document.createRange()
 
-  const walk = (element: Element, parentOpacity: number, isDeferred = false, style = getComputedStyle(element), measured?: DOMRect) => {
-    if (skip?.(element)) return
+  const walk = (element: Element, parentOpacity: number, isDeferred = false, style = styleOf(element), measured?: DOMRect) => {
     // (Each of these is read once: a computed value is worked out again on every read.)
     const display = style.display
     if (display === 'none' || style.visibility === 'hidden') return
@@ -896,7 +946,10 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
           children.push({ node, childStyle: null, layer: 1, z: 0 })
           continue
         }
-        const childStyle = getComputedStyle(node)
+        // Excluded controls and hidden layers need neither geometry nor a stacking order.
+        if (skip?.(node)) continue
+        const childStyle = styleOf(node)
+        if (childStyle.display === 'none' || childStyle.visibility === 'hidden' || opacity * Number(childStyle.opacity) < 0.01) continue
         // Most siblings on the way down to the region lie outside it, and nothing of such a box is
         // painted (see `walk`): it is left out here, before its place among its siblings is worked
         // out, which takes most of what is read of an element. Kept whatever its box: an element
@@ -906,7 +959,7 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
         let rect: DOMRect | undefined
         const position = childStyle.position
         if (position !== 'fixed' && position !== 'sticky' && childStyle.display !== 'contents') {
-          rect = node.getBoundingClientRect()
+          rect = boxOf(node)
           if ((isEmpty(rect) || !intersects(rect)) && !hasVisibleOverflow(node, childStyle)) continue
         }
         const [layer, z] = layerOf(childStyle, inFlexOrGrid)
@@ -918,7 +971,9 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
         if (childStyle) walk(node as Element, opacity, false, childStyle, rect)
         else if (node.nodeType === Node.TEXT_NODE) {
           ctx.globalAlpha = opacity
-          drawText(ctx, node as Text, style, originX, originY, lang, intersects, range)
+          const lines = drawText(ctx, node as Text, style, originX, originY, lang, intersects, range)
+          const area = found?.within
+          if (area && !found.text && lines && isVisibleColor(style.color)) found.text = lines.some((l) => Math.min(l.right, area.right) - Math.max(l.left, area.left) > TEXT_IN && Math.min(l.bottom, area.bottom) - Math.max(l.top, area.top) > TEXT_IN)
         }
       }
     }
@@ -927,7 +982,7 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
       return
     }
     // (Nothing on the page moves during a walk: a box measured among its siblings is still right.)
-    const rect = measured ?? element.getBoundingClientRect()
+    const rect = measured ?? boxOf(element)
     // Empty and off-region boxes are not painted, but visible overflow can still reach the region.
     if (isEmpty(rect) || !intersects(rect)) {
       if (hasVisibleOverflow(element, style)) drawChildren()
@@ -1099,7 +1154,7 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
     drawChildren()
     if (clips) ctx.restore()
   }
-  walk(root, 1)
+  if (!skip?.(root)) walk(root, 1)
   for (let i = 0; i < deferred.length; i++) {
     if (pinnedIn) {
       const rect = deferred[i].element.getBoundingClientRect()

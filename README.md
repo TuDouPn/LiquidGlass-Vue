@@ -80,7 +80,7 @@ const count = ref(0)
 
 [GlassRadioGroup](src/site/examples/radio.vue) 用 `v-model` 绑定选中值，设为 `null` 即可清空。通过 `options` 传入选项，或在[默认插槽](src/site/examples/radio-variants.vue)中使用 `GlassRadio`。设置 `name` 后，表单只提交当前选中项。感谢[十万](https://github.com/zhl2360074342)贡献单选框。
 
-[GlassTabBar](src/site/examples/tab-bar.vue) 支持 `mode="both"`（默认图文）、`mode="icon"`（仅图标）和 `mode="text"`（仅文字）。默认向下滚动时图文收为图标，单独指定的图标或文字模式保持不变。可用 `:mode="{ expanded: 'both', collapsed: 'text' }"` 分别指定展开和收起时的显示方式。每项都要提供 `label`，缺少图标时自动显示文字。
+[GlassTabBar](src/site/examples/tab-bar.vue) 支持 `mode="both"`（默认图文）、`mode="icon"`（仅图标）和 `mode="text"`（仅文字）。默认向下滚动时图文收为图标，单独指定的图标或文字模式保持不变。可用 `:mode="{ expanded: 'both', collapsed: 'text' }"` 分别指定展开和收起时的显示方式。每项都要提供 `label`，缺少图标时自动显示文字。按住标签左右拖动，在导航栏外松手也会选中高亮项。拖回当前标签再松手可保留原页面。
 
 [GlassSheet](src/site/examples/sheet.vue) 用 `v-model` 控制开关，用 `v-model:snap` 读写高度比例。设置 `:snap-points="[0.3, 0.6, 0.9]"` 并将 `snap` 初始化为 `0.6`，抽屉就会从视口高度的 60% 开始。点击或拖动顶部把手切换高度。默认插槽的内容在每档都能独立滚动，`#footer` 放固定操作。
 
@@ -90,9 +90,35 @@ const count = ref(0)
 
 [GlassSwipeList](src/site/examples/swipe-list-variants.vue) 的 `exitAnimation` 支持 `particles`（默认，光感粒子）、`slide`（惯性滑出）、`scale`（缩放淡出）、`fold`（折叠收起）和 `liquid`（液态溶解）。例如 `<GlassSwipeList :items="items" exit-animation="liquid" />`。从 `items` 移除一项时整行退场，后面的行平滑补位。保留每项的稳定 `id`，清空时传入空数组并保持列表挂载。系统开启「减少动态效果」时立即移除。
 
-在[音乐通知示例](src/site/examples/sheet-variants.vue)中，先在抽屉外调节开合速度和玻璃透明度，再点「查看通知」。抽屉内使用 `GlassSwipeList`，左滑一条通知可切换已读状态或删除。删除时，整行化成光点，后面的通知平滑补位。用 `:tint="(100 - transparency) / 100"` 把百分比换算为色罩强度，内容和模糊半径保持不变。抽屉默认在移动时复用背景，视频等动态背景可开启 `live`。
-
 在[玻璃实验室](https://www.shenduzhiyou.com/playground)选择材质预设，调整折射、色散和磨砂等参数，拖动玻璃观察效果。也可以用本地图片作为背景，图片仅在浏览器内处理。
+
+设置 `focusableWhenDisabled` 后，禁用的 `GlassActionButton` 仍能用 Tab 聚焦。禁用、等待和成功状态都会阻止重复提交。
+
+可从 `@thegw/liquidglass-vue` 直接导入类型 `GlassActionSweep`、`GlassButtonGroupSize`、`GlassSearchItem` 和 `GlassSearchLayer`。
+
+### 玻璃材质
+
+组件库默认使用液态玻璃 `liquid`，包括卡片和底部导航栏。官网组件文档里的材质切换示例默认展示混合玻璃 `hybrid`。要在项目中使用同样的效果，可以给单个组件设置 `surface="hybrid"`，也可以用 `GlassSurfaceProvider` 统一设置。组件自己的 `surface` 优先于最近的 Provider。
+
+通过 `GlassSurfaceProvider` 为 `GlassAccordion`、`GlassCarousel`、`GlassSheet`、`GlassSwipeList`、`GlassThinkingOrbs` 和 `GlassToaster` 设置材质。选择器和菜单的 `surface` 控制触发器，展开的面板保留独立的玻璃参数。需要用 `tint`、`blur` 或 `optics` 调节液态玻璃时，在混合材质范围内显式指定 `surface="liquid"`。
+
+下面的按钮继承混合材质，卡片单独使用磨砂材质。混合卡片在深色背景上切换为液态。带有 `bg-*` 类的按钮组保留自定义底色。
+
+```vue
+<script setup lang="ts">
+import { GlassButton, GlassCard, GlassSurfaceProvider } from '@thegw/liquidglass-vue'
+</script>
+
+<template>
+  <GlassSurfaceProvider surface="hybrid">
+    <GlassCard surface="frosted" :tint-amount="0.6">
+      <GlassButton>Save</GlassButton>
+    </GlassCard>
+  </GlassSurfaceProvider>
+</template>
+```
+
+磨砂和透明卡片默认适应背景，传入 `:adaptive="false"` 可以关闭。用 `tintAmount`（0 到 1，或 `clear`、`default`、`tinted`）调整磨砂强度。`hybrid` 的高光跟随指针。[底部导航栏](src/site/examples/tab-bar.vue) 可用 `optics` 调节玻璃参数，可选 `lens="liquid"` 或 `lens="frosted"`。[选择器](src/site/examples/select.vue) 用 `search` 设置搜索提示，选项的 `group` 指定分组，`empty` 设置无结果提示。
 
 ## 渲染与兼容性
 
@@ -116,7 +142,7 @@ function attachGlass(view: GlassView) {
 }
 ```
 
-服务端或 WebGL2 不可用时，`getGlassEngine()` 返回 `null`。请保留静态回退，并在 `view.lost()` 中恢复它。连续动画可在 `step(dt, reducedMotion)` 中更新几何参数并返回 `true`，离屏或减少动态效果时返回 `false`。若由外部时钟更新，设置 `view.repaint = true` 后调用 `engine.wake()`。详见[首页玻璃体示例](src/site/HeroGlass.vue)。
+服务端或 WebGL2 不可用时，`getGlassEngine()` 返回 `null`。请保留静态回退，并在 `view.lost()` 中恢复它。连续动画可在 `step(dt, reducedMotion)` 中更新几何参数并返回 `true`，离屏或减少动态效果时返回 `false`。若由外部时钟更新，设置 `view.repaint = true` 后调用 `engine.wake()`。详见[自定义玻璃体示例](src/site/HeroGlass.vue)。
 
 ## 开发与构建
 
@@ -130,7 +156,7 @@ function attachGlass(view: GlassView) {
 
 组件源码在 [`src/components/`](src/components/)，玻璃渲染和动效代码在 [`src/components/upstream/`](src/components/upstream/)，文档站和示例在 [`src/site/`](src/site/)。文档站产物输出到 `dist/`，组件库产物输出到 `dist-lib/`。
 
-需要测试源码中的改动时，在仓库根目录运行 `npm run build:lib` 和 `npm pack`，再用 `npm install ./thegw-liquidglass-vue-0.7.4.tgz` 安装到 Vue 项目。文件名以 `npm pack` 的实际输出为准。[发版手册](https://github.com/TuDouPn/LiquidGlass-Vue/blob/main/RELEASE.md)
+需要测试源码中的改动时，在仓库根目录运行 `npm run build:lib` 和 `npm pack`，再用 `npm install ./thegw-liquidglass-vue-0.8.0.tgz` 安装到 Vue 项目。文件名以 `npm pack` 的实际输出为准。[发版手册](https://github.com/TuDouPn/LiquidGlass-Vue/blob/main/RELEASE.md)
 
 ## 参与贡献
 

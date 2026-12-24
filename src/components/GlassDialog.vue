@@ -4,20 +4,19 @@ import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription, 
 import { AlertDialog, AlertDialogBackdrop, AlertDialogClose, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@ui-sdk/vue/alert-dialog'
 import { computed } from 'vue'
 import GlassCard from './GlassCard.vue'
-import type { GlassOptics } from './upstream/layer'
+import { panelOptics, type GlassOptics } from './upstream/layer'
 
 const DIM = 0.3
 /**
  * The pane's own glass, tuned over a page of text, and the glass of every surface that opens
  * over the page (GlassPopup's surfaces have the same values): Card's saturation with a 60% tint
  * (white, or black on a dark page), a 10.25 px frost that lets 11% of the sharp page through
- * and is a little heavier at the rim, a bend that stays close to the edge, and a 0.3 px line:
- * black at 8% on light glass, white at 79% on dark.
+ * and is a little heavier at the rim, a bend that stays close to the edge and a card frame.
  */
 const TINT = 0.6
 const BLUR = 10.25
-const PANE: GlassOptics = { borderColor: '#000000', borderAlpha: 0.08, borderWidth: 0.3, frostMix: 0.89, frostEdge: 1.15, bendDepth: 0.7, bendCurve: 12 }
-const PANE_DARK = { tintColor: '#000000', borderColor: '#ffffff', borderAlpha: 0.79 }
+const PANE: GlassOptics = { frame: true, borderColor: '#000000', borderAlpha: 0, frostMix: 0.89, frostEdge: 1.15, bendDepth: 0.7, bendCurve: 12 }
+const PANE_DARK = { tintColor: '#000000', borderColor: '#ffffff', borderAlpha: 0 }
 /**
  * The pane's way in and out. It only fades and grows about its own middle, so the page the glass
  * pictured behind it is the page behind it at every size. In: up from 92% on a spring
@@ -36,7 +35,7 @@ const PANE_LAYOUT = 'flex-col gap-4 rounded-[38px] px-[22px] pt-[23px] pb-3.5'
 const WIDTH = { dialog: 'w-[min(28rem,calc(100%-2rem))]', alert: 'w-[min(20rem,calc(100%-2rem))]' }
 /** The buttons inside the pane: capsules as tall as a finger needs. */
 const ACTION =
-  'inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold whitespace-nowrap outline-none transition-[background-color,scale] duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] active:scale-[0.97] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-40 data-[pending]:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0'
+  'inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold whitespace-nowrap transition-[background-color,scale] duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] active:scale-[0.97] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-40 data-[pending]:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0'
 /**
  * Apple's system colours (iOS 26): the main action in systemBlue, white words on it, and a
  * destructive answer in systemRed words on the soft button. Each has its dark-mode value.
@@ -58,11 +57,7 @@ const model = defineModel<boolean>({ required: true })
 const parts = computed(() => props.alert
   ? { root: AlertDialog, backdrop: AlertDialogBackdrop, content: AlertDialogContent, title: AlertDialogTitle, description: AlertDialogDescription, close: AlertDialogClose }
   : { root: Dialog, backdrop: DialogBackdrop, content: DialogContent, title: DialogTitle, description: DialogDescription, close: DialogClose })
-const glass = computed<GlassOptics>(() => ({
-  ...PANE, ...props.optics, dark: { ...PANE_DARK,
-    ...(props.optics?.borderColor ? { borderColor: props.optics.borderColor } : null),
-    ...(props.optics?.borderAlpha !== undefined ? { borderAlpha: props.optics.borderAlpha } : null), ...props.optics?.dark },
-}))
+const glass = computed(() => panelOptics(PANE, PANE_DARK, props.optics))
 const place = computed(() => props.inline ? 'absolute z-50' : 'fixed')
 const within = computed(() => props.inline ? 'max-h-[calc(100%-2rem)]' : 'max-h-[calc(100dvh-2rem)]')
 
@@ -80,7 +75,7 @@ function commandPeriod(event: KeyboardEvent) {
       :class="place" :style="{ '--glass-dialog-dim': Math.min(1, dim) * 100 + '%' }" />
     <component :is="parts.content" data-glass-skip="" :inline="inline" @keydown="commandPeriod">
       <template #render="{ props: contentProps, children }">
-        <GlassCard v-bind="contentProps" :tint="tint" :blur="blur" :optics="glass"
+        <GlassCard surface="liquid" v-bind="contentProps" :tint="tint" :blur="blur" :optics="glass"
           class="group/glass inset-0 m-auto flex h-fit overflow-visible! text-[15px] outline-none"
           :class="[place, within, WIDTH[alert ? 'alert' : 'dialog'], PANE_LAYOUT, MOTION]">
           <component :is="children" />

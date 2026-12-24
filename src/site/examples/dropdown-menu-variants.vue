@@ -14,8 +14,8 @@ const chosen = ref('')
 <template>
   <div class="grid justify-items-center gap-3">
     <div class="flex flex-wrap justify-center gap-3">
-      <GlassDropdownMenu :label="t('从边缘展开', 'Expand from edge')" over="edge" from="bottom" :items="items" @select="chosen = $event" />
-      <GlassDropdownMenu :label="t('拉伸展开', 'Stretch to open')" :items="items" @select="chosen = $event" />
+      <GlassDropdownMenu surface="hybrid" :label="t('从边缘展开', 'Expand from edge')" over="edge" from="bottom" :items="items" @select="chosen = $event" />
+      <GlassDropdownMenu surface="hybrid" :label="t('拉伸展开', 'Stretch to open')" :items="items" @select="chosen = $event" />
     </div>
     <p v-if="chosen" role="status">{{ t('已选择', 'Selected') }} {{ chosen }}</p>
   </div>
