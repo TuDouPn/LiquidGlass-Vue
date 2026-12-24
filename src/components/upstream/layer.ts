@@ -1,4 +1,5 @@
 /* Liquid Glass UI, MIT. Adapted to Vue from glass-layer.tsx at 476bd84. */
+import type { GlassLook, GlassSurface } from './glass-surface'
 import { onMounted, onScopeDispose, shallowRef, type MaybeRefOrGetter, toValue } from 'vue'
 import { drawAround, drawDom } from './dom-snapshot'
 import {
@@ -35,6 +36,7 @@ export const layerRedraws = new WeakMap<HTMLCanvasElement, () => void>()
  * rebuilding it, so it can follow a slider. Colours and frost apply to clear glass.
  */
 export type GlassOptics = {
+  frame?: boolean
   /** Tint colour, any CSS colour. Default: white on a light page, black on a dark one. */
   tintColor?: string
   /** A line just inside the rim: its colour, opacity (0–1, default 0: none) and width in px (default 1). */
@@ -96,6 +98,7 @@ export type GlassOptics = {
   mirror?: number
   /** The rim light leans towards the cursor (default true). */
   cursorLight?: boolean
+  pointerLight?: boolean
   /** The drop shadow: × its strength, softness and offset (each default 1). */
   shadow?: number
   shadowSoftness?: number
@@ -106,7 +109,22 @@ export type GlassOptics = {
   dark?: { tint?: number; tintColor?: string; borderColor?: string; borderAlpha?: number; outlineColor?: string; outlineAlpha?: number }
 }
 
+// Dialog and toast use a card frame. A custom line sits just inside that frame.
+export function panelOptics(base: GlassOptics, dark: GlassOptics['dark'], custom?: GlassOptics): GlassOptics {
+  const line = (alpha: number) => ({
+    ...(custom?.borderColor !== undefined || custom?.borderWidth !== undefined ? { borderAlpha: alpha } : null),
+    ...(custom?.borderColor !== undefined ? { borderColor: custom.borderColor } : null),
+    ...(custom?.borderAlpha !== undefined ? { borderAlpha: custom.borderAlpha } : null),
+  })
+  return { ...base, ...line(0.08), ...custom, dark: { ...dark, ...line(0.79), ...custom?.dark } }
+}
+
 export type GlassLayerProps = {
+  surface?: GlassSurface | 'clear'
+  darkSurface?: GlassSurface
+  look?: GlassLook
+  floating?: boolean
+  flash?: number
   /**
    * `clear`: transparent glass that bends the page behind it (default).
    * `tinted`: glass painted in the host's own CSS background colour, with light and shadow.
@@ -176,6 +194,10 @@ const HOVER_GROW = 0.08
 const MAX_GROW_PX = 6
 /** Gap between the separated droplet and the body, as a share of the height. */
 const DROPLET_GAP = 0.25
+// The bar owns its CSS transform. Its layer undoes the scale while sampling the page.
+export const stretchOf = new WeakMap<Element, (sx: number, sy: number, most: number) => void>()
+export const stretchGlass = (host: Element, sx: number, sy: number, most: number) => stretchOf.get(host)?.(sx, sy, most)
+
 const lightOf = new WeakMap<Element, () => void>()
 /**
  * Lights the glass layer of this host once, at its centre, with no press behind it: for glass
@@ -277,6 +299,8 @@ ${TEMPO_CSS}
 
 /** The roots whose glass is being followed. */
 const followed = new WeakSet<Element>()
+// A long sheet can have hundreds of controls outside its scrollport.
+export const trackedLayers = new WeakMap<Element, GlassView>()
 /**
  * Glass that CSS moves (a button that grows pushes the ones beside it) is told nothing: for as
  * long as anything under `root` moves, every glass host in it is measured at the start of the
@@ -285,28 +309,39 @@ const followed = new WeakSet<Element>()
  * rest, the measuring stops. Call it when the move begins.
  */
 export function followGlass(root: Element) {
+  if (followed.has(root)) return
   const engine = getGlassEngine()
-  if (!engine || followed.has(root)) return
+  if (!engine || !root.isConnected) return
   followed.add(root)
-  const placed = new Map<Element, string>()
+  // Sheets and swipe rows move as a group. Keep the membership until a slot
+  // changes, and read all positions before notifying any of the layers.
+  let hosts: Element[] | undefined
+  const observer = new MutationObserver(() => { hosts = undefined })
+  observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-glass-host'] })
+  const placed = new WeakMap<Element, DOMRect>()
+  const changed: Element[] = []
   let still = 0
   engine.drive((dt) => {
-    if (root.getAttribute('data-glass-frozen') === 'true') {
-      followed.delete(root)
-      return false
+    if (root.isConnected && root.getAttribute('data-glass-frozen') !== 'true') {
+      if (!hosts) {
+        hosts = Array.from(root.querySelectorAll('[data-glass-host]'))
+        if (root.matches('[data-glass-host]')) hosts.unshift(root)
+      }
+      for (const el of hosts) {
+        if (trackedLayers.get(el)?.visible === false) continue
+        const box = el.getBoundingClientRect()
+        const prev = placed.get(el)
+        if (prev && Math.abs(prev.left - box.left) < 0.01 && Math.abs(prev.top - box.top) < 0.01
+          && Math.abs(prev.width - box.width) < 0.01 && Math.abs(prev.height - box.height) < 0.01) continue
+        placed.set(el, box)
+        changed.push(el)
+      }
+      still = changed.length ? 0 : still + dt
+      for (const el of changed) el.dispatchEvent(new CustomEvent('glass-measure', { detail: placed.get(el) }))
+      changed.length = 0
+      if (still < 0.25) return true
     }
-    let moved = false
-    const hosts = root.querySelectorAll('[data-glass-host]')
-    for (const el of root.matches('[data-glass-host]') ? [root, ...hosts] : hosts) {
-      const box = el.getBoundingClientRect()
-      const at = `${box.left.toFixed(2)}|${box.top.toFixed(2)}|${box.width.toFixed(2)}|${box.height.toFixed(2)}`
-      if (at === placed.get(el)) continue
-      placed.set(el, at)
-      el.dispatchEvent(new Event('glass-measure'))
-      moved = true
-    }
-    still = moved ? 0 : still + dt
-    if (still < 0.25 && root.isConnected) return true
+    observer.disconnect()
     followed.delete(root)
     return false
   })

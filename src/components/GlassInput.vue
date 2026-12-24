@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { GlassSurface } from './upstream/glass-surface'
 // Liquid Glass UI, MIT. Original field glass, clear droplet and shake from glass-input.tsx.
 import { Field, FieldError, FieldLabel } from '@ui-sdk/vue/field'
 import { Input, InputGroup, createInputController } from '@ui-sdk/vue/input'
@@ -10,11 +11,12 @@ import { APART, INPUT_ERROR, INPUT_SHAKE, OPTICS, ease, fallback, now, reduced, 
 
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<{
+  surface?: GlassSurface
   label?: string; placeholder?: string; error?: string; name?: string; type?: 'text' | 'email' | 'password' | 'search';
   disabled?: boolean; required?: boolean; readOnly?: boolean; size?: GlassInputSize;
   clearable?: boolean; clearLabel?: string; shake?: boolean; material?: GlassMaterial; tint?: number; blur?: number; optics?: GlassOptics;
   inputClass?: string;
-}>(), { type: 'text', size: 'md', clearable: true, clearLabel: '清空', shake: true, material: 'clear', tint: .74, blur: 3.5 })
+}>(), { type: 'text', size: 'md', clearable: true, clearLabel: '清空', shake: true, material: 'clear' })
 const model = defineModel<string>({ required: true })
 const attrs = useAttrs()
 const layout = computed(() => sizes[props.size])
@@ -84,7 +86,7 @@ watch([host, () => props.shake], ([element, shake], _, cleanup) => {
       <InputGroup data-glass-host="" :style="{ height: layout.h + 'px', paddingInline: layout.pad + 'px' }"
         class="group/glass relative inline-flex shrink-0 cursor-text items-center gap-2 rounded-full has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-40"
         :class="[layout.text, layout.icon, /(^|\s)!?(w-|max-w-full)/.test(String(attrs.class ?? '')) ? '' : 'w-72 max-w-full', fallback[material], attrs.class]">
-        <GlassLayer :material="material" :tint="tint" :blur="blur" :swell="false"
+        <GlassLayer :surface="surface" :material="material" :tint="tint ?? 0.74" :blur="blur ?? 3.5" :swell="false"
           :droplet="clearable ? (out ? 'apart' : 'merged') : 'none'" :optics="glass" />
         <span v-if="$slots.start" class="flex shrink-0 items-center whitespace-nowrap opacity-60 select-none"><slot name="start" /></span>
         <Input :controller="field" v-model="model" :placeholder="placeholder" :name="name" :required="required"
@@ -95,7 +97,7 @@ watch([host, () => props.shake], ([element, shake], _, cleanup) => {
           <span aria-hidden="true" class="-ml-2 shrink-0 transition-[width] duration-300" :class="ease" :style="{ width: (out ? layout.h * APART - layout.pad / 2 : 0) + 'px' }" />
           <button type="button" data-glass-drop="" :aria-label="clearLabel" :aria-hidden="!out || undefined" :tabindex="out ? 0 : -1" @click="clear"
             :style="{ width: layout.h + 'px', height: layout.h + 'px' }"
-            class="glass-native absolute top-1/2 -translate-y-1/2 grid cursor-pointer place-items-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF]"
+            class="glass-native absolute top-1/2 -translate-y-1/2 grid cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF]"
             :class="[material === 'clear' ? '-right-px' : 'right-0', out ? '' : 'pointer-events-none']">
             <span aria-hidden="true" class="grid place-items-center transition-[opacity,scale,filter]"
               :class="[ease, out ? 'scale-100 opacity-70 blur-none delay-150 duration-300' : 'scale-[.4] opacity-0 blur-[6px] duration-150 motion-reduce:scale-100 motion-reduce:blur-none']">

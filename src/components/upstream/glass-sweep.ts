@@ -88,7 +88,7 @@
 //     its page leans in only once it has been pressed. Here the page is drawn in as the thumb is
 //     pulled, `SWEEP.drag` of the way by the end of the track, and goes back with the thumb when
 //     it is let go early; the sweep takes the lean from where the slide left it. The slide is
-//     read from outside, by its `aria-valuenow`: the kit is not touched.
+//     read from outside, by its `data-glass-value`.
 // It runs on the engine's frame, and brings its own CSS (the view transition's pictures are
 // placed by hand; see SWEEP_CSS). Nothing plays under reduced motion, without WebGL, or in a
 // browser without view transitions: the caller turns the page as it did before.
@@ -545,7 +545,7 @@ function rename(marked: Set<Element>) {
 //     or the right it is the same wave in a mirror: the pictures are taken mirrored and the canvas
 //     is turned over.
 
-type Wave = { canvas: HTMLCanvasElement; renderer: WaveRenderer; picture: HTMLCanvasElement; cut: [CSSStyleRule, CSSStyleRule] | null }
+type Wave = { release?: number; canvas: HTMLCanvasElement; renderer: WaveRenderer; picture: HTMLCanvasElement; cut: [CSSStyleRule, CSSStyleRule] | null }
 let wave: Wave | null | undefined
 
 /** The screen the wave was tuned on: a point is as many CSS px as this screen is larger. */
@@ -668,6 +668,7 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
     if (focused?.isConnected && document.activeElement === document.body) focused.focus({ preventScroll: true })
   }
   const { canvas, renderer, picture } = w
+  window.clearTimeout(w.release)
   const root = document.documentElement
   const W = innerWidth
   const H = innerHeight
@@ -756,8 +757,8 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
     renderer.setScreen(picture, vw, vh, style.blur, slot)
     return true
   }
-  canvas.width = PW
-  canvas.height = PH
+  if (canvas.width !== PW) canvas.width = PW
+  if (canvas.height !== PH) canvas.height = PH
   // As large as the window, scrollbars included (see the band).
   canvas.style.width = `${W}px`
   canvas.style.height = `${H}px`
@@ -942,8 +943,12 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
     uncut()
     canvas.remove()
     releasePicture()
-    renderer.releaseScreens()
+    // Reuse phone-sized textures for quick consecutive turns. Release large
+    // screens immediately and never keep buffers alive across a long idle.
     canvas.width = canvas.height = 1
+    const release = () => renderer.releaseScreens()
+    if (!renderer.lost && PW * PH <= 1_300_000) w.release = window.setTimeout(release, 3000)
+    else release()
     playing = false
     giveBack()
   }
@@ -1607,8 +1612,9 @@ function startSweep({ at: point, keep, under = keep, span, above, tune, work, ch
  * `from` is where the band will come from, when it is not `SWEEP.from`.
  */
 export function sweepFrom(control: Element, from: SweepFrom = SWEEP.from): Pick<SweepOptions, 'at' | 'keep' | 'under' | 'span' | 'above' | 'from'> {
+  control = control.closest('[data-glass-value]') ?? control
   const box = control.getBoundingClientRect()
-  const ended = from === 'center' && control.matches('[role="slider"]')
+  const ended = from === 'center' && control.matches('[data-glass-value], [role="slider"]')
   const middle = { x: ended ? box.right - box.height / 2 : box.left + box.width / 2, y: box.top + box.height / 2 }
   let above = 0
   for (const marked of document.querySelectorAll('[data-sweep-above]')) above = Math.max(above, marked.getBoundingClientRect().bottom)
@@ -1637,13 +1643,17 @@ export function warmSweep(control?: Element, from: SweepFrom = SWEEP.from): () =
   let idle = 0
   let stopped = false
   let clearPicture = () => {}
+  let retryMissing = true
   const warm = () => {
     clearPicture()
     if (stopped || !control?.isConnected || playing || pulled || !canSweep()) return
     const { at, keep, span, above } = sweepFrom(control, from)
     clearPicture = warmLean(at, { span, keep, soft: roomOf(keep), above, skip: element => element === keep }, () => {
-      if (stopped || steps.length) return
+      if (stopped || !retryMissing) return
+      retryMissing = false
+      const pending = steps.length
       steps.push(warm)
+      if (pending) return
       later()
     })
   }
@@ -1678,12 +1688,13 @@ export function warmSweep(control?: Element, from: SweepFrom = SWEEP.from): () =
  * The page leans in as a slide is pulled, before its sweep: `SWEEP.drag` of the way by the end of
  * the track, back with the thumb when it is let go early. The `sweepPage` that the slide's
  * `onConfirm` calls takes the lean from where the slide left it. `slider` is the slide itself
- * (`role="slider"`): how far along it is, is read from its `aria-valuenow`. `from` is where the
+ * or its input. Progress comes from `data-glass-value` or a custom slider's `aria-valuenow`. `from` is where the
  * band will come from, when it is not `SWEEP.from`. Returns what stops it. Nothing leans where no
  * sweep would play. What the lean and the sweep make the first time is made ahead, once the page
  * has been there for `SWEEP.warm` ms (see `warmSweep`): a press before that makes it as it goes.
  */
 export function pullPage(slider: Element, from: SweepFrom = SWEEP.from): () => void {
+  slider = slider.closest('[data-glass-value]') ?? slider
   /** A finger or a key is down on the slide. */
   let down = false
   let watching = false
@@ -1706,7 +1717,7 @@ export function pullPage(slider: Element, from: SweepFrom = SWEEP.from): () => v
     // The sweep has taken the lean: it is no longer this one's to move.
     if (mine && pulled !== mine) mine = null
     else {
-      const along = clamp(Number(slider.getAttribute('aria-valuenow')) / 100 || 0)
+      const along = clamp(Number(slider.getAttribute('data-glass-value') ?? slider.getAttribute('aria-valuenow')) / 100 || 0)
       // Use the warm texture on the first movement, or recapture if the page changed.
       if (!mine && along > 0 && SWEEP.drag > 0) {
         const { at, keep, span, above } = sweepFrom(slider, from)
@@ -1742,7 +1753,7 @@ export function pullPage(slider: Element, from: SweepFrom = SWEEP.from): () => v
   }
   const lift = () => void (down = false)
   const on = ['pointerdown', 'keydown'] as const
-  const off = ['pointerup', 'pointercancel', 'keyup', 'blur'] as const
+  const off = ['pointerup', 'pointercancel', 'keyup', 'focusout'] as const
   for (const type of on) slider.addEventListener(type, press)
   for (const type of off) slider.addEventListener(type, lift)
   return () => {

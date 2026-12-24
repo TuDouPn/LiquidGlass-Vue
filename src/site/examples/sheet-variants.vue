@@ -2,7 +2,7 @@
 import { computed, ref, type Component } from 'vue'
 import { AudioLines, Disc3, Download, Heart, ListMusic, Radio } from 'lucide-vue-next'
 import {
-  GlassButton, GlassSelect, GlassSheet, GlassSlider, GlassSwipeList,
+  GlassButton, GlassSelect, GlassSheet, GlassSlider, GlassSurfaceProvider, GlassSwipeList,
   type GlassSwipeListAction, type GlassSwipeListExitAnimation, type GlassSwipeListId, type GlassSwipeListItem,
 } from '../../components'
 import { t } from '../locale'
@@ -86,31 +86,33 @@ function showNotifications() {
     <GlassSlider v-model="transparency" size="sm" :label="t('玻璃透明度（%）', 'Glass transparency (%)')" />
     <div class="exit-choice">
       <span>{{ t('通知退场动画', 'Notification exit') }}</span>
-      <GlassSelect v-model="exitAnimation" compact :options="animations" :label="t('通知退场动画', 'Notification exit')" />
+      <GlassSelect surface="hybrid" v-model="exitAnimation" compact :options="animations" :label="t('通知退场动画', 'Notification exit')" />
     </div>
-    <GlassButton :swell="false" aria-haspopup="dialog" :aria-expanded="open" @click="showNotifications">
+    <GlassButton surface="hybrid" :swell="false" aria-haspopup="dialog" :aria-expanded="open" @click="showNotifications">
       {{ t('查看通知', 'View notifications') }}
     </GlassButton>
   </div>
-  <GlassSheet v-model="open" class="music-inbox" :title="t('通知中心', 'Notifications')" :show-close="false"
-    :snap-points="heights" :tint="(100 - transparency) / 100" :speed="speed">
-    <GlassSwipeList class="notices" :items="items" :aria-label="t('音乐通知', 'Music notifications')"
-      :exit-animation="exitAnimation" :radius="20" :gap="10" :tint="0.36" :blur="2"
-      :open-label="t('展开操作', 'Show actions')" :close-label="t('收起操作', 'Hide actions')" @action="select">
-      <template #leading="{ item }">
-        <span class="art" :style="{ '--ink': notices[item.id].color }" aria-hidden="true">
-          <component :is="notices[item.id].icon" :size="22" />
-        </span>
-      </template>
-      <template #trailing="{ item }">
-        <small class="time">
-          <span v-if="unread.has(item.id)" class="unread" role="img" :aria-label="t('未读', 'Unread')"></span>
-          {{ notices[item.id].time }}
-        </small>
-      </template>
-    </GlassSwipeList>
-    <p v-if="!items.length" class="empty" role="status">{{ t('暂无通知', 'No notifications') }}</p>
-  </GlassSheet>
+  <GlassSurfaceProvider surface="liquid">
+    <GlassSheet v-model="open" class="music-inbox" :title="t('通知中心', 'Notifications')" :show-close="false"
+      :snap-points="heights" :tint="(100 - transparency) / 100" :speed="speed">
+      <GlassSwipeList class="notices" :items="items" :aria-label="t('音乐通知', 'Music notifications')"
+        :exit-animation="exitAnimation" :radius="20" :gap="10" :tint="0.36" :blur="2"
+        :open-label="t('展开操作', 'Show actions')" :close-label="t('收起操作', 'Hide actions')" @action="select">
+        <template #leading="{ item }">
+          <span class="art" :style="{ '--ink': notices[item.id].color }" aria-hidden="true">
+            <component :is="notices[item.id].icon" :size="22" />
+          </span>
+        </template>
+        <template #trailing="{ item }">
+          <small class="time">
+            <span v-if="unread.has(item.id)" class="unread" role="img" :aria-label="t('未读', 'Unread')"></span>
+            {{ notices[item.id].time }}
+          </small>
+        </template>
+      </GlassSwipeList>
+      <p v-if="!items.length" class="empty" role="status">{{ t('暂无通知', 'No notifications') }}</p>
+    </GlassSheet>
+  </GlassSurfaceProvider>
 </template>
 
 <style scoped>

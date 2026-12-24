@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref, watch } from 'vue'
 import { ChevronUp, Pause, Play, SkipBack, SkipForward } from 'lucide-vue-next'
-import { GlassSheet } from '../../components'
+import { GlassSheet, GlassSurfaceProvider, type GlassSurface } from '../../components'
 import { t } from '../locale'
 
-defineProps<{ quick?: boolean }>()
+withDefaults(defineProps<{ quick?: boolean; surface?: GlassSurface }>(), { surface: 'hybrid', quick: false })
 const open = ref(false)
 const snap = ref(0.6)
 const tracks = [
@@ -71,39 +71,41 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <GlassSheet v-model="open" v-model:snap="snap" :snap-points="[0.3, 0.6, 0.9]"
-    :tempo="quick ? 'quick' : 'default'"
-    :title="t('播放队列', 'Play queue')" :close-label="t('关闭', 'Close')" :handle-label="t('调整高度', 'Resize sheet')">
-    <template #background>
-      <button type="button" class="album" :style="{ '--ink': current.color, '--glow': current.glow }"
-        aria-haspopup="dialog" :aria-expanded="open" @click="open = true">
-        <span class="record" aria-hidden="true"></span>
-        <span class="sleeve">
-          <small>STUDIO 07　/　0{{ index + 1 }}</small>
-          <strong>{{ current.title }}</strong>
-          <span>{{ t('打开播放队列', 'Open play queue') }} <ChevronUp :size="16" /></span>
-        </span>
-      </button>
-    </template>
-    <div class="queue">
-      <button v-for="(track, i) in tracks" :key="track.title" type="button" :aria-pressed="index === i" @click="select(i)">
-        <span class="cover" :style="{ '--ink': track.color, '--glow': track.glow }"></span>
-        {{ track.title }}
-        <small>0{{ i + 1 }}</small>
-      </button>
-    </div>
-    <template #footer>
-      <div class="transport">
-        <strong>{{ current.title }}</strong>
-        <button type="button" :aria-label="t('上一首', 'Previous')" @click="select(index - 1)"><SkipBack /></button>
-        <button type="button" :aria-label="playing ? t('暂停', 'Pause') : t('播放', 'Play')" @click="playing ? stop() : play()">
-          <Pause v-if="playing" /><Play v-else />
+  <GlassSurfaceProvider :surface="surface">
+    <GlassSheet v-model="open" v-model:snap="snap" :snap-points="[0.3, 0.6, 0.9]"
+      :tempo="quick ? 'quick' : 'default'"
+      :title="t('播放队列', 'Play queue')" :close-label="t('关闭', 'Close')" :handle-label="t('调整高度', 'Resize sheet')">
+      <template #background>
+        <button type="button" class="album" :style="{ '--ink': current.color, '--glow': current.glow }"
+          aria-haspopup="dialog" :aria-expanded="open" @click="open = true">
+          <span class="record" aria-hidden="true"></span>
+          <span class="sleeve">
+            <small>STUDIO 07　/　0{{ index + 1 }}</small>
+            <strong>{{ current.title }}</strong>
+            <span>{{ t('打开播放队列', 'Open play queue') }} <ChevronUp :size="16" /></span>
+          </span>
         </button>
-        <button type="button" :aria-label="t('下一首', 'Next')" @click="select(index + 1)"><SkipForward /></button>
+      </template>
+      <div class="queue">
+        <button v-for="(track, i) in tracks" :key="track.title" type="button" :aria-pressed="index === i" @click="select(i)">
+          <span class="cover" :style="{ '--ink': track.color, '--glow': track.glow }"></span>
+          {{ track.title }}
+          <small>0{{ i + 1 }}</small>
+        </button>
       </div>
-      <p v-if="failed" role="status">{{ t('无法播放音频', 'Audio unavailable') }}</p>
-    </template>
-  </GlassSheet>
+      <template #footer>
+        <div class="transport">
+          <strong>{{ current.title }}</strong>
+          <button type="button" :aria-label="t('上一首', 'Previous')" @click="select(index - 1)"><SkipBack /></button>
+          <button type="button" :aria-label="playing ? t('暂停', 'Pause') : t('播放', 'Play')" @click="playing ? stop() : play()">
+            <Pause v-if="playing" /><Play v-else />
+          </button>
+          <button type="button" :aria-label="t('下一首', 'Next')" @click="select(index + 1)"><SkipForward /></button>
+        </div>
+        <p v-if="failed" role="status">{{ t('无法播放音频', 'Audio unavailable') }}</p>
+      </template>
+    </GlassSheet>
+  </GlassSurfaceProvider>
 </template>
 
 <style scoped>

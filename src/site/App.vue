@@ -3,14 +3,15 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Box, Check, ChevronDown, Languages, Menu, Moon, Search, Sun, X } from 'lucide-vue-next'
 import { Select, SelectContent, SelectItem, SelectLabel, SelectList, SelectTrigger, SelectValue } from '@ui-sdk/vue/select'
 import { useRoute, useRouter } from 'vue-router'
-import { GlassLens, GlassToaster, sweepFrom, sweepPage } from '../components'
+import { DEMO_SURFACE } from './example-code'
+import { GlassSurfaceProvider, GlassTabBar, GlassToaster, sweepFrom, sweepPage } from '../components'
 import { catalog, matchesComponent } from './catalog'
 import GitHubLink from './GitHubLink.vue'
 import { locale, t } from './locale'
 import SiteFooter from './SiteFooter.vue'
 import GlassMark from './GlassMark.vue'
 import SiteLight from './SiteLight.vue'
-import { playBrandIntro } from './brand-intro'
+import { heroMoving, heroVisible, playBrandIntro } from './brand-intro'
 import { siteSweep } from './site-sweep'
 
 const router = useRouter()
@@ -18,36 +19,60 @@ const route = useRoute()
 const brand = ref<HTMLElement>()
 const curtain = ref<HTMLElement>()
 let stopIntro: (() => void) | undefined
-const navItems = [
-  { section: 'home', to: '/', label: '首页', labelEn: 'Home' },
-  { section: 'components', to: '/components', label: '组件', labelEn: 'Components' },
-  { section: 'guide', to: '/guide', label: '快速开始', labelEn: 'Quick start' },
-  { section: 'playground', to: '/playground', label: '实验室', labelEn: 'Playground' },
-]
-const activeNav = computed(() => navItems.find(item => item.section === (route.path === '/' ? 'home' : route.meta.section))?.section ?? null)
+const navItems = computed(() => [
+  { section: 'home', value: '/', label: t('首页', 'Home') },
+  { section: 'components', value: '/components', label: t('组件', 'Components') },
+  { section: 'guide', value: '/guide', label: t('快速开始', 'Quick start') },
+  { section: 'playground', value: '/playground', label: t('实验室', 'Playground') },
+])
+const activeNav = computed(() => route.path === '/' ? 'home' : route.meta.section)
+const currentTab = computed(() => navItems.value.find(item => item.section === activeNav.value)?.value ?? null)
 const searchDialog = ref<HTMLDialogElement>()
 const searchInput = ref<HTMLInputElement>()
 const mobileOpen = ref(false)
+const compactNav = ref(false)
+watch(locale, (lang, _, cleanup) => {
+  const narrow = window.matchMedia(lang === 'en' ? '(max-width: 1080px)' : '(max-width: 994px)')
+  function sync() {
+    compactNav.value = narrow.matches
+    mobileOpen.value = false
+  }
+  sync()
+  narrow.addEventListener('change', sync)
+  cleanup(() => narrow.removeEventListener('change', sync))
+}, { immediate: true })
+
+// GlassTabBar only emits changes. Re-selecting a section from a detail page
+// should still open its index. Pointer capture sends the click to the track
+// after the bar has focused the destination button.
+function openSectionIndex(event: MouseEvent) {
+  const path = currentTab.value
+  if (!path || route.fullPath === path || !(event.currentTarget instanceof HTMLElement)) return
+  const current = event.currentTarget.querySelector('button[aria-current]')
+  if (current && (event.target === current || document.activeElement === current)) void router.push(path)
+}
+
 const query = ref('')
 const highlighted = ref(0)
 const languageOptions = [
   { value: 'zh-CN', label: '简体中文' },
   { value: 'en', label: 'English' },
 ]
-const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
-const dark = ref(systemTheme.matches)
-let followsSystem = true
+const dark = ref(document.documentElement.classList.contains('dark'))
 const themeLabel = computed(() => dark.value ? t('切换到日间模式', 'Switch to light mode') : t('切换到夜间模式', 'Switch to dark mode'))
 let themeChanging = false
 
-function applyTheme(value: boolean) {
+watch(dark, value => {
+  const theme = value ? 'dark' : 'light'
   document.documentElement.classList.toggle('dark', value)
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme)
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content',
     getComputedStyle(document.documentElement).getPropertyValue('--page').trim())
-}
+  try { localStorage.setItem('liquidglass-vue-theme', theme) } catch {}
+}, { immediate: true })
+
 function toggleTheme(event: MouseEvent) {
   if (themeChanging || document.documentElement.hasAttribute('data-sweep')) return
-  followsSystem = false
   themeChanging = true
   const nextDark = !dark.value
   const change = () => {
@@ -64,11 +89,6 @@ function toggleTheme(event: MouseEvent) {
   })) return
   void change()
 }
-
-function syncSystemTheme(event: MediaQueryListEvent) {
-  if (followsSystem) dark.value = event.matches
-}
-watch(dark, applyTheme, { immediate: true })
 
 function changeLocale(value: string | null) {
   if (value === 'zh-CN' || value === 'en') locale.value = value
@@ -124,17 +144,15 @@ onMounted(() => {
     stopIntro = playBrandIntro(brand.value, curtain.value)
   }
   window.addEventListener('keydown', shortcuts)
-  systemTheme.addEventListener('change', syncSystemTheme)
 })
 onUnmounted(() => {
   stopIntro?.()
   window.removeEventListener('keydown', shortcuts)
-  systemTheme.removeEventListener('change', syncSystemTheme)
 })
 </script>
 
 <template>
-  <header class="site-header" data-sweep-above>
+  <header class="site-header" :class="{ 'home-header': activeNav === 'home', 'over-hero': heroVisible }" data-sweep-above>
     <div class="page-wrap header-inner">
       <div ref="curtain" class="brand-curtain" aria-hidden="true" />
       <RouterLink class="wordmark" to="/" :aria-label="t('LiquidGlass-Vue 首页', 'LiquidGlass-Vue home')">
@@ -146,14 +164,13 @@ onUnmounted(() => {
           </span>
         </span>
       </RouterLink>
-      <nav class="site-nav" :aria-label="t('主导航', 'Main navigation')" :data-open="mobileOpen">
-        <GlassLens :value="activeNav" orientation="horizontal" :disabled="mobileOpen" />
-        <RouterLink v-for="item in navItems" :key="item.section" :to="item.to" custom v-slot="{ href, navigate, isExactActive }">
+      <GlassTabBar v-if="!compactNav" class="site-nav" inline mode="text" :collapse-on-scroll="false"
+        surface="frosted" :live="heroMoving" :items="navItems" :model-value="currentTab" :label="t('主导航', 'Main navigation')"
+        @update:model-value="router.push($event)" @click="openSectionIndex" />
+      <nav v-else class="mobile-nav" :aria-label="t('主导航', 'Main navigation')" :data-open="mobileOpen">
+        <RouterLink v-for="item in navItems" :key="item.section" :to="item.value" custom v-slot="{ href, navigate, isExactActive }">
           <a :href="href" :aria-current="activeNav === item.section ? (isExactActive ? 'page' : 'location') : undefined"
-            @click="navigate">
-            <span v-if="activeNav === item.section" class="site-nav-highlight" data-glass-highlight aria-hidden="true" />
-            <span class="site-nav-label" data-glass-lens-skip>{{ t(item.label, item.labelEn) }}</span>
-          </a>
+            @click="mobileOpen = false; navigate($event)">{{ item.label }}</a>
         </RouterLink>
       </nav>
       <div class="header-actions">
@@ -180,7 +197,7 @@ onUnmounted(() => {
           <Moon v-if="dark" :size="18" aria-hidden="true" /><Sun v-else :size="18" aria-hidden="true" />
         </button>
         <GitHubLink />
-        <button class="header-button mobile-menu" type="button" :aria-expanded="mobileOpen" :aria-label="mobileOpen ? t('关闭导航', 'Close navigation') : t('打开导航', 'Open navigation')" @click="mobileOpen = !mobileOpen">
+        <button v-if="compactNav" class="header-button mobile-menu" type="button" :aria-expanded="mobileOpen" :aria-label="mobileOpen ? t('关闭导航', 'Close navigation') : t('打开导航', 'Open navigation')" @click="mobileOpen = !mobileOpen">
           <X v-if="mobileOpen" :size="21" aria-hidden="true" /><Menu v-else :size="21" aria-hidden="true" />
         </button>
       </div>
@@ -189,7 +206,11 @@ onUnmounted(() => {
 
   <SiteLight v-if="activeNav === 'home' || activeNav === 'components' || activeNav === 'guide'"
     :class="{ 'site-light-still': activeNav !== 'home' }" />
-  <main id="main" tabindex="-1"><RouterView /></main>
+  <main id="main" tabindex="-1">
+    <GlassSurfaceProvider :surface="DEMO_SURFACE">
+      <RouterView />
+    </GlassSurfaceProvider>
+  </main>
 
   <SiteFooter />
 
@@ -212,5 +233,7 @@ onUnmounted(() => {
       <div class="search-help"><span><kbd>↑</kbd> <kbd>↓</kbd> {{ t('切换', 'Navigate') }}</span><span><kbd>↵</kbd> {{ t('打开', 'Open') }}</span><span><kbd>Esc</kbd> {{ t('关闭', 'Close') }}</span></div>
     </div>
   </dialog>
-  <GlassToaster side="bottom" :title="t('通知', 'Notifications')" :labels="{ less: t('收起', 'Show less'), clear: t('清空', 'Clear') }" />
+  <GlassSurfaceProvider :surface="DEMO_SURFACE">
+    <GlassToaster side="bottom" :title="t('通知', 'Notifications')" :labels="{ less: t('收起', 'Show less'), clear: t('清空', 'Clear') }" />
+  </GlassSurfaceProvider>
 </template>

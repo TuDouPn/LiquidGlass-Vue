@@ -15,7 +15,7 @@ const active = computed(() => tools.find(item => item.value === tool.value))
 
 <template>
   <div class="flex flex-wrap items-center justify-center gap-5">
-    <GlassTabs v-model="tool" :options="tools" :label="t('编辑工具', 'Editing tools')" orientation="vertical" />
+    <GlassTabs surface="hybrid" v-model="tool" :options="tools" :label="t('编辑工具', 'Editing tools')" orientation="vertical" />
     <div aria-live="polite">
       <strong>{{ active?.label }}</strong>
       <p>{{ active?.detail }}</p>

@@ -123,7 +123,9 @@ export async function checkInteractions(browser, url) {
       await evaluate('controls.barTint = 1')
       await waitFor(warmth + ' < 40', 2000)
     }
-    await tab.mouse('mouseReleased', destination.x, destination.y - 100)
+    // Returning to the current tab before release must not emit another navigation.
+    await dragTab(origin.x, origin.y - 100)
+    await tab.mouse('mouseReleased', origin.x, origin.y - 100)
     assert.equal(await evaluate("document.querySelector('#navigation [data-active]').ariaLabel"), 'Notes')
     await tab.mouse('mousePressed', origin.x, origin.y)
     await dragTab(destination.x, destination.y)
@@ -148,7 +150,7 @@ export async function checkInteractions(browser, url) {
     assert.equal(await evaluate("document.querySelector('#navigation [data-active]').ariaLabel"), 'Music')
     await tab.mouse('mouseReleased', disabledTab.x, disabledTab.y)
     assert.deepEqual(await evaluate('[controls.destination, controls.navigations]'), ['notes', 0])
-    await tab.mouse('mousePressed', destination.x, destination.y)
+    await tab.mouse('mousePressed', origin.x, origin.y)
     const beyond = await point(bar, 1.1)
     await dragTab(beyond.x, beyond.y - 100)
     assert.equal(await evaluate("document.querySelector('#navigation [data-active]').ariaLabel"), 'Music')
@@ -157,10 +159,10 @@ export async function checkInteractions(browser, url) {
       assert.equal(await evaluate(lensAt(destination.x)), true)
       assert.equal(await evaluate("document.querySelector('#navigation [data-glass-traveling]') !== null"), true)
     }
-    await dragTab(destination.x, destination.y)
+    await dragTab(destination.x, destination.y - 100)
     assert.equal(await evaluate("document.querySelector('#navigation [data-active]').ariaLabel"), 'Music')
     assert.equal(await evaluate('controls.navigations'), 0)
-    await tab.mouse('mouseReleased', destination.x, destination.y)
+    await tab.mouse('mouseReleased', destination.x, destination.y - 100)
     assert.equal(await evaluate('document.activeElement.ariaLabel'), 'Music')
     assert.deepEqual(await evaluate('[controls.destination, controls.navigations]'), ['music', 1])
     await key('keyDown', 'ArrowRight', 39)
@@ -267,7 +269,7 @@ export async function checkInteractions(browser, url) {
       await waitFor("!controls.opened && document.activeElement.id === 'open-sheet'", 3000)
     }
   }
-  console.log('Tab Bar press, cancellation, drag and disabled destinations OK')
+  console.log('Tab Bar outside release, focus, drag and disabled destinations OK')
   console.log('Date Reel wheel input and interrupted confirmation gestures OK')
 
   await click('#integer .cursor-grab', 0.6)
@@ -356,30 +358,41 @@ async function checkTabTouch(browser, url) {
   await tab.goto(url + '?interactions')
   await waitFor("document.querySelector('#navigation[data-glass-ready]')")
   // Leave space to drag vertically in both directions on a scrollable page.
-  const [x, y] = await evaluate(`(() => {
+  const [x, y, origin] = await evaluate(`(() => {
     document.body.style.minHeight = '200vh'
     document.querySelector('#navigation').style.bottom = '40vh'
     const r = document.querySelector('#navigation [aria-label=Music]').getBoundingClientRect()
-    return [r.left + r.width / 2, r.top + r.height / 2]
+    const first = document.querySelector('#navigation [aria-label=Notes]').getBoundingClientRect()
+    return [r.left + r.width / 2, r.top + r.height / 2, first.left + first.width / 2]
   })()`)
   const state = `[document.querySelector('#navigation [data-active]').ariaLabel, controls.navigations, scrollY]`
+  await tab.touch('touchStart', origin, y)
+  await tab.touch('touchMove', x, y - 96)
+  await waitFor("document.querySelector('#navigation [data-active]').ariaLabel === 'Music'")
+  await tab.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] })
+  await waitFor("!document.querySelector('#navigation [data-glass-preview]')")
+  assert.deepEqual(await evaluate(state), ['Notes', 0, 0])
   for (const direction of [-1, 1]) {
-    await tab.touch('touchStart', x, y)
+    const start = direction === -1 ? origin : x
+    await tab.touch('touchStart', start, y)
     for (let i = 1; i <= 6; i++) {
-      await tab.touch('touchMove', x, y + direction * i * 16)
+      await tab.touch('touchMove', start, y + direction * i * 16)
       await sleep(16)
     }
     await tab.touch('touchMove', PHONE.width - 2, y + direction * 96)
     await sleep(250)
-    assert.deepEqual(await evaluate(state), ['Music', 0, 0])
+    assert.deepEqual(await evaluate(state), ['Music', direction === -1 ? 0 : 1, 0])
     assert.equal(await evaluate("document.querySelector('#navigation [data-glass-traveling]') !== null"), true)
-    if (direction === 1) await tab.touch('touchMove', x, y)
+    // The rightmost item is disabled. Move horizontally to the intended
+    // destination while staying outside the bar, then release there.
+    await tab.touch('touchMove', direction === -1 ? x : origin, y + direction * 96)
+    await waitFor(`document.querySelector('#navigation [data-active]').ariaLabel === '${direction === -1 ? 'Music' : 'Notes'}'`)
     await tab.touch('touchEnd')
     await waitFor("!document.querySelector('#navigation [data-glass-preview]')")
-    assert.deepEqual(await evaluate(state), direction === 1 ? ['Music', 1, 0] : ['Notes', 0, 0])
+    assert.deepEqual(await evaluate(state), direction === -1 ? ['Music', 1, 0] : ['Notes', 2, 0])
   }
   await tab.close()
-  console.log('Tab Bar touch tracking, outside cancellation and return OK')
+  console.log('Tab Bar touch tracking, outside release and gesture cancellation OK')
 }
 
 // A DOM .click() bypasses the drawer's pointer guard. Press the real trigger

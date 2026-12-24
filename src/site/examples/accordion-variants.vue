@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { t } from '../locale'
-import { GlassAccordion } from '../../components'
+import { GlassAccordion, GlassSurfaceProvider } from '../../components'
 import { ref } from 'vue'
 
 const pills = ref<string[]>([])
@@ -13,14 +13,16 @@ const items = [
 </script>
 
 <template>
-  <div class="grid w-full max-w-[50rem] grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] justify-items-center gap-5 [&:lang(zh)]:max-w-xl">
-    <div class="grid w-full min-w-0 max-w-lg content-start gap-2">
-      <strong>{{ t('胶囊', 'Pills') }}</strong>
-      <GlassAccordion v-model="pills" :items="items" />
+  <GlassSurfaceProvider surface="hybrid">
+    <div class="grid w-full max-w-[50rem] grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] justify-items-center gap-5 [&:lang(zh)]:max-w-xl">
+      <div class="grid w-full min-w-0 max-w-lg content-start gap-2">
+        <strong>{{ t('胶囊', 'Pills') }}</strong>
+        <GlassAccordion v-model="pills" :items="items" />
+      </div>
+      <div class="grid w-full min-w-0 max-w-lg content-start gap-2">
+        <strong>{{ t('卡片', 'Tiles') }}</strong>
+        <GlassAccordion v-model="tiles" :items="items" variant="tiles" multiple />
+      </div>
     </div>
-    <div class="grid w-full min-w-0 max-w-lg content-start gap-2">
-      <strong>{{ t('卡片', 'Tiles') }}</strong>
-      <GlassAccordion v-model="tiles" :items="items" variant="tiles" multiple />
-    </div>
-  </div>
+  </GlassSurfaceProvider>
 </template>

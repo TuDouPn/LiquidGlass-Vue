@@ -10,11 +10,11 @@ import { GlassCard } from '../../components'
       <span />
     </div>
     <div class="finish-cards">
-      <GlassCard class="finish-card" :tint="0.34" :blur="2" live>
+      <GlassCard surface="liquid" class="finish-card" :tint="0.34" :blur="2" live>
         <strong>{{ t('清透', 'Clear glass') }}</strong>
         <p>{{ t('色罩 0.34 · 模糊 2 px', 'Tint 0.34 · 2 px blur') }}</p>
       </GlassCard>
-      <GlassCard class="finish-card" :tint="0.76" :blur="12" live>
+      <GlassCard surface="liquid" class="finish-card" :tint="0.76" :blur="12" live>
         <strong>{{ t('磨砂', 'Frosted glass') }}</strong>
         <p>{{ t('色罩 0.76 · 模糊 12 px', 'Tint 0.76 · 12 px blur') }}</p>
       </GlassCard>

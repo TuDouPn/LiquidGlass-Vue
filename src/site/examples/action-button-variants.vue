@@ -9,6 +9,6 @@ async function publish() {
 </script>
 
 <template>
-  <GlassActionButton :label="t('发布更新', 'Publish update')" :action="publish" :pending-label="t('正在发布', 'Publishing')"
+  <GlassActionButton surface="hybrid" :label="t('发布更新', 'Publish update')" :action="publish" :pending-label="t('正在发布', 'Publishing')"
     :retry-label="t('发布失败，重试', 'Publish failed. Retry')" :success-label="t('发布完成', 'Published')" :reset-after="2200" />
 </template>

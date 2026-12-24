@@ -11,6 +11,103 @@ import { clockSource } from '../lib/clock.mjs'
 import { decodePng } from '../lib/png.mjs'
 import { checkInteractions } from './check-interactions.mjs'
 
+async function checkSurfaces(tab, url) {
+  const { evaluate, waitFor, touch, send } = tab
+  await tab.goto(url + '?surfaces')
+  await waitFor("document.querySelector('#panel[data-glass-ready]')")
+  const read = "['panel','dark-card','local','group','default-card','behind','custom'].map(glassOf)"
+  await waitFor(read + '.every(Boolean)')
+  assert.deepEqual(await evaluate(read), ['hybrid', 'liquid', 'frosted', 'tinted', 'liquid', 'liquid', 'liquid'])
+  for (const surface of ['frosted', 'liquid', 'hybrid']) {
+    await evaluate(`sample.surface = '${surface}'`)
+    const dark = surface === 'hybrid' ? 'liquid' : surface
+    await waitFor(`glassOf('panel') === '${surface}' && glassOf('dark-card') === '${dark}'`, 2500)
+    assert.deepEqual(await evaluate(read), [surface, dark, 'frosted', 'tinted', 'liquid', 'liquid', 'liquid'])
+  }
+  console.log('Surface defaults, dynamic inheritance, overrides, dark cards and colored groups OK')
+  // Three native clicks, including one while pending and one after success.
+  const press = "document.querySelector('form button').click()"
+  await evaluate(press)
+  await evaluate(press)
+  await evaluate('complete()')
+  await waitFor("document.querySelector('form button').dataset.state === 'success'")
+  await evaluate(press)
+  assert.deepEqual(await evaluate('[sample.calls, sample.submits]'), [1, 1])
+
+  const [x, y] = await evaluate(`(() => {
+    const r = document.querySelector('[role=switch]').getBoundingClientRect()
+    return [r.left + r.width / 2, r.top + r.height / 2]
+  })()`)
+  await touch('touchStart', x - 15, y)
+  await touch('touchMove', x + 15, y)
+  await evaluate('sample.disabled = true')
+  await waitFor("document.querySelector('[role=switch]').disabled")
+  await touch('touchEnd', x + 15, y)
+  assert.equal(await evaluate('sample.checked'), false)
+  await evaluate('sample.disabled = false')
+  await evaluate("document.querySelector('[role=switch]').focus()")
+  for (const type of ['rawKeyDown', 'keyUp']) {
+    await send('Input.dispatchKeyEvent', { type, key: ' ', code: 'Space', windowsVirtualKeyCode: 32 })
+  }
+  await waitFor('sample.checked', 1500)
+
+  // Check actual visibility during entry, before the glass reaches its full size.
+  // Keyboard opening intentionally skips the animation, so use a real tap.
+  const trigger = await evaluate(`(() => {
+    const r = document.querySelector('[role=combobox]').getBoundingClientRect()
+    return [r.left + r.width / 2, r.top + r.height / 2]
+  })()`)
+  await touch('touchStart', ...trigger)
+  await touch('touchEnd', ...trigger)
+  const reveal = await evaluate(`(async () => {
+    const start = performance.now()
+    let sampled = false
+    while (performance.now() - start < 3500) {
+      await new Promise(requestAnimationFrame)
+      const panel = document.querySelector('[data-glass-popup]')
+      const groups = panel?.querySelectorAll('[role=group]')
+      if (groups?.length !== 2) continue
+      const opacity = node => {
+        let value = 1
+        for (; node && node !== panel; node = node.parentElement) value *= Number(getComputedStyle(node).opacity)
+        return value
+      }
+      for (const group of groups) {
+        const heading = opacity(group.querySelector('[data-slot=select-group-label]'))
+        const option = opacity(group.querySelector('[role=option]'))
+        if (!option) sampled = true
+        if (heading > option + 0.001) return 'heading appeared before its first option'
+      }
+      if (opacity(groups[1].querySelector('[role=option]')) === 1) {
+        if (!sampled) return 'missed the start of the reveal'
+        return opacity(groups[1].querySelector('[data-slot=select-group-label]')) > 0
+      }
+    }
+    return 'grouped select did not finish opening'
+  })()`)
+  assert.equal(reveal, true)
+  for (const [text, expected] of [['missing', 'Nothing found'], ['afe', 'First\nCafé'], ['Second', 'Second\nB']]) {
+    await evaluate("document.querySelector('[data-glass-popup] input').select()")
+    await send('Input.insertText', { text })
+    await waitFor(`document.querySelector('[data-glass-popup]').innerText.trim() === ${JSON.stringify(expected)}`, 2500)
+    if (text === 'afe') {
+      await waitFor(`document.querySelector('[role=option] .opacity-60')?.textContent === 'C'`, 1500)
+      assert.equal(await evaluate(`(async () => {
+        const before = window.panelView
+        sample.surface = 'liquid'
+        await new Promise(requestAnimationFrame)
+        return !!before && before === window.panelView && document.querySelector('[data-glass-popup] input')?.value === 'afe'
+      })()`), true, 'switching surfaces recreated the open Select')
+    }
+  }
+  await evaluate("Array.from(document.querySelectorAll('[role=option]')).find(el => el.getClientRects().length && el.textContent.trim() === 'B').click()")
+  await waitFor("sample.value === 'b'", 1800)
+  await evaluate("document.querySelector('dialog').showModal()")
+  await waitFor("neighbors('left').includes('right')")
+  assert.deepEqual(await evaluate("[neighbors('left'), neighbors('right'), neighbors('behind')]"), [['right'], ['left'], []])
+  console.log('Form submissions, interrupted switch, grouped search and dialog button isolation OK')
+}
+
 const outDir = mkdtempSync(join(tmpdir(), 'glass-check-'))
 const fixture = 'perf/fixtures/glass.html'
 const config = { configFile: false, publicDir: false, logLevel: 'error', build: { outDir, rollupOptions: { input: fixture } } }
@@ -27,6 +124,7 @@ try {
     await tab.goto(url + query)
     await tab.waitFor("window.drawDom && document.querySelector('button[data-glass-ready]')")
   }
+  await checkSurfaces(tab, url)
   await open('')
   const lines = await check(() => {
     const copy = document.querySelector('#copy')
@@ -57,18 +155,34 @@ try {
     return [r.x + r.width / 2, r.y + r.height / 2]
   })()`)
   const [x, y] = await point('button')
-  const width = () => tab.evaluate("document.querySelector('button canvas').width")
-  const start = await width()
+  // Hybrid glass reserves room for frost at rest. Its painted silhouette
+  // stretches inside that space without necessarily resizing the canvas.
+  const paintedWidth = `(() => {
+    const canvas = document.querySelector('button canvas')
+    const { width, height } = canvas
+    const data = canvas.getContext('2d').getImageData(0, 0, width, height).data
+    let left = width, right = -1
+    for (let i = 3; i < data.length; i += 4) {
+      if (data[i] <= 128) continue
+      const x = (i >> 2) % width
+      left = Math.min(left, x)
+      right = Math.max(right, x)
+    }
+    return right - left + 1
+  })()`
+  const start = await tab.evaluate(paintedWidth)
+  assert.ok(start > 0)
   await tab.touch('touchStart', x, y)
   await sleep(350)
   await tab.touch('touchMove', x + 110, y)
-  await tab.waitFor(`document.querySelector('button canvas').width > ${start}`, 3000)
+  await tab.waitFor(`${paintedWidth} > ${start}`, 3000)
   await tab.touch('touchEnd', x + 110, y)
-  await tab.waitFor(`document.querySelector('button canvas').width === ${start}`, 3000)
-  console.log('Button canvas stretches and settles OK')
+  await tab.waitFor(`${paintedWidth} === ${start}`, 3000)
+  console.log('Painted button stretches and settles OK')
   // Instrument only the gather field, not other components sharing the renderer.
   const uploads = await check(async () => {
-    const keep = document.querySelector('button')
+    // Isolate the warming target from the other demo canvases.
+    const keep = document.querySelector('#app')
     const point = { x: 160, y: 200 }
     const options = { keep, skip: element => element === keep }
     const proto = WebGL2RenderingContext.prototype
@@ -80,23 +194,26 @@ try {
     }
     const results = []
     try {
-      for (const changed of [false, true]) {
+      for (const change of ['none', 'text', 'same-task', 'canvas', 'video']) {
+        const media = ['canvas', 'video'].includes(change) ? document.createElement(change) : null
+        if (media) document.body.append(media)
         const stop = window.warmLean(point, options, () => {})
         const before = count
-        if (changed) document.querySelector('#mark').textContent = 'New text'
-        await Promise.resolve()
+        if (change === 'text' || change === 'same-task') document.querySelector('#mark').textContent = change
+        if (change !== 'same-task') await Promise.resolve()
         const lean = window.leanPage(point, options)
         results.push({ active: !!lean, extra: count - before })
         lean?.end()
         stop()
+        media?.remove()
       }
     } finally {
       proto.texSubImage2D = upload
     }
     return results
   })
-  assert.deepEqual(uploads, [{ active: true, extra: 0 }, { active: true, extra: 1 }])
-  console.log('First pull reuses the texture, then a text change invalidates it')
+  assert.deepEqual(uploads, [0, 1, 1, 1, 1].map(extra => ({ active: true, extra })))
+  console.log('First pull reuses only a static texture, including same-task invalidation')
   const photo = await check(async () => {
     const source = document.createElement('canvas')
     source.width = 4096
@@ -174,7 +291,7 @@ try {
         const accepted = window.sweepPage({ ...options, work: Promise.reject(new Error('cancel')) })
         await new Promise(resolve => setTimeout(resolve, 120))
         if (!accepted || changes || button.inert) throw new Error('Failed work must unlock without changing the page')
-        // A second turn has to recreate its textures on the same renderer.
+        // A second turn reuses the renderer after the canvas was detached.
         for (let turn = 1; turn <= 2; turn++) {
           surfaces.clear()
           if (!window.sweepPage({ ...options, work: Promise.resolve() })) throw new Error('No sweep')
@@ -296,7 +413,9 @@ try {
     const row = Math.round((edge - 1) * scale) + i
     return pixels.data[4 * (row * pixels.width + Math.round(ax * scale)) + 1]
   })
-  assert.ok(shadow[0] < 250 && shadow.at(-1) >= 253 &&
+  // Hybrid casts a lighter shadow. Require actual shading beyond the track
+  // and a gradual fade back to the white background, regardless of material.
+  assert.ok(shadow[0] < shadow.at(-1) && shadow[Math.round(2 * scale)] < shadow.at(-1) && shadow.at(-1) >= 253 &&
     shadow.slice(1).every((value, i) => Math.abs(value - shadow[i]) < 10), 'Clipped action shadow: ' + shadow)
   console.log('Swipe action shadow fades past the track edge OK')
   await check(() => {

@@ -15,7 +15,7 @@ const sides = computed(() => [
 <template>
   <div class="grid grid-cols-3 grid-rows-3 gap-2">
     <div v-for="{ side, label, icon, place } in sides" :key="side" :class="place">
-      <GlassMenu>
+      <GlassMenu surface="hybrid">
         <GlassMenuTrigger :aria-label="label" class="w-12 px-0">
           <component :is="icon" aria-hidden="true" />
         </GlassMenuTrigger>

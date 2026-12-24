@@ -1,11 +1,21 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref, watch } from 'vue'
 import { ImagePlus, Move, RotateCcw, X } from 'lucide-vue-next'
-import { GlassCard, GlassSlider } from '../components'
+import { GlassCard, GlassSlider, GlassSwitch } from '../components'
 import { t } from './locale'
 import PlaygroundBackdrop from './PlaygroundBackdrop.vue'
+import { DEMO_SURFACE } from './example-code'
 import { controls, materials, opticsOf } from './playground'
 
+const surfaces = [
+  ['liquid', '液态', 'Liquid'], ['frosted', '磨砂', 'Frosted'],
+  ['hybrid', '混合', 'Hybrid'], ['clear', '透明', 'Clear'],
+] as const
+const surface = ref<(typeof surfaces)[number][0]>(DEMO_SURFACE)
+const amount = ref(50)
+const adaptive = ref(true)
+const dye = ref('#5487ff')
+const colored = ref(false)
 const selected = ref(0)
 const values = ref({ ...materials[0] })
 const optics = computed(() => opticsOf(values.value))
@@ -25,6 +35,10 @@ function preset(index: number) {
   values.value = { ...materials[index] }
 }
 function reset() {
+  amount.value = 50
+  adaptive.value = true
+  dye.value = '#5487ff'
+  colored.value = false
   preset(selected.value)
   position.value = { x: 0.5, y: 0.5 }
 }
@@ -103,7 +117,9 @@ function nudge(event: KeyboardEvent) {
         <div ref="scene" class="scene" :data-background="background" data-glass-snapshot-root>
           <PlaygroundBackdrop v-if="background === 0" />
           <img v-if="background === -1" alt="" :src="photo" @load="refresh" @error="error = true; removePhoto()">
-          <GlassCard class="sample" :tint="values.tint" :blur="values.blur" :optics="optics"
+          <GlassCard class="sample" :surface="surface" :adaptive="adaptive"
+            :tint-amount="amount / 100" :tint-color="colored ? dye + '66' : undefined"
+            v-bind="surface === 'liquid' ? { tint: values.tint, blur: values.blur, optics } : {}"
             :style="{ left: position.x * 100 + '%', top: position.y * 100 + '%', translate: -position.x * 100 + '% ' + -position.y * 100 + '%' }">
             <button type="button" class="grip" :aria-label="t('拖动或按方向键移动，点击居中', 'Drag or use arrow keys to move. Click to center.')"
               @pointerdown="grab" @pointermove="move" @lostpointercapture="release"
@@ -133,13 +149,30 @@ function nudge(event: KeyboardEvent) {
           <h2>{{ t('材质预设', 'Materials') }}</h2>
           <button class="reset" type="button" @click="reset"><RotateCcw :size="14" />{{ t('重置', 'Reset') }}</button>
         </div>
-        <div class="presets">
-          <button v-for="(item, i) in materials" :key="item.en" type="button"
-            :aria-pressed="i === selected && !custom" @click="preset(i)">{{ t(item.zh, item.en) }}</button>
+        <div class="presets" role="group" :aria-label="t('玻璃材质', 'Glass surface')">
+          <button v-for="[id, zh, en] in surfaces" :key="id" type="button"
+            :aria-pressed="surface === id" @click="surface = id">{{ t(zh, en) }}</button>
         </div>
-        <div v-for="control in controls" :key="control.key" class="setting">
-          <GlassSlider v-model="values[control.key]" :label="t(control.zh, control.en)" size="sm" :min="control.min" :max="control.max" :step="control.step" />
-        </div>
+        <template v-if="surface === 'liquid'">
+          <div class="presets">
+            <button v-for="(item, i) in materials" :key="item.en" type="button"
+              :aria-pressed="i === selected && !custom" @click="preset(i)">{{ t(item.zh, item.en) }}</button>
+          </div>
+          <div v-for="control in controls" :key="control.key" class="setting">
+            <GlassSlider v-model="values[control.key]" :label="t(control.zh, control.en)" size="sm" :min="control.min" :max="control.max" :step="control.step" />
+          </div>
+        </template>
+        <template v-else>
+          <GlassSlider v-if="surface === 'frosted'" v-model="amount" :label="t('磨砂强度', 'Frost amount')" size="sm" />
+          <div v-if="surface !== 'hybrid'" class="lab-option">
+            <GlassSwitch v-model="adaptive" size="sm" label-side="left" :label="t('根据背景调整对比度', 'Adaptive contrast')" />
+          </div>
+          <div class="lab-option">
+            <GlassSwitch v-model="colored" size="sm" label-side="left" :label="t('着色', 'Tint')" />
+            <input v-model="dye" type="color" :aria-label="t('玻璃颜色', 'Tint color')" @input="colored = true">
+          </div>
+          <p class="lab-note">{{ surface === 'hybrid' ? t('浅色背景上，高光跟随指针。深色背景上，卡片使用液态玻璃。', 'On light backgrounds the highlight follows the pointer. Dark backgrounds use liquid glass.') : t('拖动玻璃，对比不同背景上的明暗变化。', 'Drag the glass across the scene to compare contrast.') }}</p>
+        </template>
       </div>
     </div>
   </section>
@@ -227,6 +260,10 @@ button { padding: 0; border: 0; background: transparent; color: inherit; cursor:
 .swatches button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
 .swatches img { width: 100%; height: 100%; object-fit: cover; }
 .settings { border: 1px solid var(--line); background: var(--panel); border-radius: 24px; padding: 16px 24px 20px; min-width: 0; }
+.lab-note { color: var(--quiet); font-size: 14px; line-height: 1.6; }
+.lab-option { display: flex; align-items: center; gap: 12px; margin-block: 16px; }
+.lab-option > :first-child { flex: 1; justify-content: space-between; }
+.lab-option input { height: 26px; width: 36px; cursor: pointer; padding: 0; border: 0; background: transparent; }
 .presets { display: flex; gap: 3px; padding: 4px; background: var(--surface); border-radius: 14px; margin: 10px 0 20px; }
 .presets button { flex: 1; min-height: 34px; border-radius: 11px; font-weight: 600; font-size: 14px; color: var(--quiet); }
 .presets button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / .1); }

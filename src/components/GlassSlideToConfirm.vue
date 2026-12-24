@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { faceOf, FROSTED, useGlassSurface, type GlassSurface } from './upstream/glass-surface'
 // Liquid Glass UI, MIT. Original motion and optics from glass-slide-to-confirm.tsx at 476bd84.
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch, type CSSProperties } from 'vue'
 import { drawAround, drawDom } from './upstream/dom-snapshot'
@@ -36,6 +37,7 @@ export type GlassSlideToConfirmProps = {
   fill?: boolean
   /** The held thumb's rim mirrors the page around the track: a colourful neighbour lights the rim that faces it, and the icon glows. */
   mirror?: boolean
+  surface?: GlassSurface
   disabled?: boolean
 }
 
@@ -160,6 +162,8 @@ const props = withDefaults(defineProps<GlassSlideToConfirmProps & { confirmedLab
   label: '滑动确认', threshold: 0.9, resetAfter: 0, hint: true, shimmer: true, size: 'md',
   fillClassName: 'bg-[#3291FF] text-white', fill: true, mirror: false, disabled: false,
 })
+const WHITEN = { omega: 24, zeta: 1 }
+const kind = useGlassSurface(() => props.surface)
 const rootRef = shallowRef<HTMLDivElement>()
 const canvasRef = shallowRef<HTMLCanvasElement>()
 const state = ref<GlassSlideState>('idle')
@@ -202,7 +206,7 @@ const live = () => ({
 })
 onMounted(installGlassStyles)
 onUnmounted(() => { alive = false })
-watch([state, shimmers, () => props.disabled], () => controller?.wake(), { flush: 'post' })
+watch([kind, state, shimmers, () => props.disabled], () => controller?.wake(), { flush: 'post' })
 watch(statusText, text => { if (text) lastStatus.value = text }, { flush: 'sync' })
 watch([state, () => props.resetAfter], ([phase, delay], _, cleanup) => {
   if (phase !== 'success' || !delay) return
@@ -214,6 +218,7 @@ defineExpose({ reset: () => { if (state.value !== 'pending') toIdle(false) } })
 watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
     const ctx = canvas?.getContext('2d')
     if (!root || !canvas || !ctx) return
+    const range = root.querySelector<HTMLInputElement>('input[type=range]')!
     const part = (name: string) => root.querySelector<HTMLElement>(`[data-glass-slide="${name}"]`)
     const track = part('track')
     const bed = part('bed')
@@ -244,6 +249,7 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
     let color: Rgb = [1, 1, 1]
     /** The fill's colour: the glass takes it on a success. */
     let fillColor: Rgb = [0.2, 0.57, 1]
+    let dark = false
     let surface: Rgb = [1, 1, 1]
     // The gesture. `locked`: the thumb's home is the end (the action is running or done).
     let input: 'none' | 'drag' | 'hold' | 'keys' = 'none'
@@ -277,6 +283,8 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
     // The thumb is flying home after the track opened again.
     let homing = false
     let bulged = false
+    const whiteTarget = () => locked || kind.value === 'liquid' ? 1 : 0
+    const white: Spring = { x: whiteTarget(), v: 0 }
     const press: Spring = { x: 0, v: 0 }
     const collapse: Spring = { x: locked ? 1 : 0, v: 0 }
     // The thumb's marks: the spinner's share, the disc dissolved into the fill, chevron (0) to check (1).
@@ -327,7 +335,7 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
     const paintBand = (back: CanvasRenderingContext2D, origin: DOMRect) => {
       const band = shimmering ? part('band') : null
       const lit = band?.firstElementChild
-      if (!band || !lit) return
+      if (!band || !lit || label.style.opacity === '0') return
       const at = lit.getBoundingClientRect()
       const lane = band.getBoundingClientRect()
       const wide = Math.ceil(at.width)
@@ -336,8 +344,16 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
       const ink = (litPicture ??= document.createElement('canvas')).getContext('2d')
       if (!pen || !ink || !wide || !tall) return
       const dpr = Math.min(2, window.devicePixelRatio || 1)
-      scratch.width = Math.ceil(wide * dpr)
-      scratch.height = Math.ceil(tall * dpr)
+      const width = Math.ceil(wide * dpr)
+      const height = Math.ceil(tall * dpr)
+      if (scratch.width !== width || scratch.height !== height) {
+        scratch.width = width
+        scratch.height = height
+      } else {
+        pen.setTransform(1, 0, 0, 1, 0, 0)
+        pen.globalCompositeOperation = 'source-over'
+        pen.clearRect(0, 0, width, height)
+      }
       const look = getComputedStyle(lit)
       // (Its size in whole px: the box it is read from moves with the band, and its width wavers in the fourth decimal as it does.)
       const key = `${wide}|${tall}|${dpr}|${lit.textContent}|${look.color}|${look.font}|${look.letterSpacing}|${look.textTransform}|${look.direction}|${document.documentElement.lang}`
@@ -389,6 +405,8 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
         fillColor = [f[0], f[1], f[2]]
         const page = engine.resolveColor(surfaceColorOf(root.parentElement))
         surface = [page[0], page[1], page[2]]
+        dark = 0.2126 * page[0] + 0.7152 * page[1] + 0.0722 * page[2] <= 0.5
+        root.dataset.glassTone = dark && kind.value !== 'liquid' ? 'dark' : 'light'
       }
     }
 
@@ -539,7 +557,11 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
         }
       }
       const now = String(Math.round(p * 100))
-      if (now !== valueNow) root.setAttribute('aria-valuenow', (valueNow = now))
+      if (now !== valueNow) {
+        root.dataset.glassValue = valueNow = now
+        range.value = now
+        range.setAttribute('aria-valuenow', now)
+      }
     }
 
     const stopLens = () => {
@@ -586,6 +608,8 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
       }
       let moving = false
       if (still) {
+        white.x = whiteTarget()
+        white.v = 0
         x.x = tail.x = goal
         x.v = tail.v = swell.x = swell.v = 0
         stopLens()
@@ -607,7 +631,8 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
         }
         const c = stepSpring(tail, x.x, TAIL, dt)
         const e = stepSpring(swell, following ? 1 : 0, MEMBRANE, dt)
-        moving = a || b || c || e
+        const whitening = stepSpring(white, whiteTarget(), WHITEN, dt)
+        moving = a || b || c || e || whitening
       }
       // The thumb reached the end: the action starts and the track draws into the thumb.
       if (locked && !arrived && !reopening && Math.abs(x.x - travel) <= d * 0.06) {
@@ -698,7 +723,15 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
         }
         const p = clamp(press.x, -0.12, 1.15)
         const pc = clamp(press.x)
-        const frost = 1 - pc
+        const pale = clamp(white.x)
+        const frost = (1 - pc) * pale
+        const open = Math.max(pc, 1 - pale)
+        const share = Math.min((1 - pc) * (1 - pale), 0.9999)
+        const face = share > 0.002 && kind.value !== 'liquid' ? faceOf(kind.value, d, d, dark) : undefined
+        if (face) {
+          face.share = share
+          face.frost = FROSTED.frost
+        }
         // Room for the thumb's shadow on either side: its far, soft part reaches about 0.6 of the
         // thumb's width past its edge while it is held, and the canvas fades out over its last 14 px.
         // A thumb that ended in success is lit past its edge (the engine's halo, which fades over
@@ -731,6 +764,7 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
           shadowSoftness: 34 * OPTICS * lerp(0.6, 1, pc),
           shadowOffset: 22 * OPTICS * lerp(0.5, 1, pc),
           strength: 1,
+          face,
           color: mixRgb(color, fillColor, clamp(dissolve.x)),
           surface,
           edgeClear: 0,
@@ -740,7 +774,7 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
               back.translate(padX, padTop)
               drawDom(back, root, {
                 origin: box,
-                skip: (el) => el === canvas || el === thumb || (el as HTMLElement).dataset.glassSlide === 'band',
+                skip: (el) => el === range || el === canvas || el === thumb || (el as HTMLElement).dataset.glassSlide === 'band',
                 onStale: () => {
                   view.dirty = true
                   gl.wake()
@@ -748,9 +782,9 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
               })
               paintBand(back, box)
             },
-            refract: lerp(6, 37, pc) * OPTICS * lerp(0.06, 1, pc),
+            refract: lerp(6, 37, open) * OPTICS * lerp(0.06, 1, open),
             magnify: 0.12 * pc,
-            dispersion: 0.12 * pc,
+            dispersion: 0.12 * open,
             blurCenter: lerp(0.35, 4, frost),
             blurEdge: lerp(2.2, 4, frost),
             frost,
@@ -794,7 +828,7 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
       },
     }
 
-    const usable = () => !locked && !live().disabled && live().state === 'idle'
+    const usable = () => !range.matches(':disabled') && !locked && !live().disabled && live().state === 'idle'
     const localX = (e: PointerEvent) => e.clientX - root.getBoundingClientRect().left
     const onMove = (e: PointerEvent) => {
       if (input !== 'drag' || e.pointerId !== finger) return
@@ -842,7 +876,7 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (!usable()) return
       const k = e.key
-      const step = k === 'ArrowRight' || k === 'ArrowUp' ? 0.1 : k === 'ArrowLeft' || k === 'ArrowDown' ? -0.1 : k === 'PageUp' ? 0.25 : k === 'PageDown' ? -0.25 : 0
+      const step = k === 'ArrowRight' || k === 'ArrowUp' ? 0.1 : k === 'ArrowLeft' || k === 'ArrowDown' ? -0.1 : k === 'PageUp' ? 0.2 : k === 'PageDown' ? -0.2 : 0
       const holds = k === ' ' || k === 'Enter'
       if (!step && !holds && k !== 'Home' && k !== 'End') return
       e.preventDefault()
@@ -880,9 +914,10 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
         wake()
       },
       wake: () => {
+        if (lensOn) view.dirty = true
         // A committed thumb can still be travelling toward the end. Only arrival
         // starts the action, after which disabling must leave it and its reset alone.
-        if (props.disabled && !arrived && !reopening) {
+        if ((props.disabled || range.matches(':disabled')) && !arrived && !reopening) {
           if (finger !== -1 && root.hasPointerCapture(finger)) root.releasePointerCapture(finger)
           finger = -1
           trail = []
@@ -895,16 +930,34 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
       },
     }
 
+    // VoiceOver and TalkBack adjust the native range without a pointer or key.
+    const adjust = () => {
+      if (!usable() || input === 'drag') {
+        range.value = valueNow
+        return
+      }
+      nudged = true
+      keyValue = range.valueAsNumber / 100
+      input = 'keys'
+      if (keyValue >= 1) commit()
+      startLens()
+      wake()
+    }
+    const fieldsets = new MutationObserver(() => controller?.wake())
+    for (let el = root.parentElement; el; el = el.parentElement) {
+      if (el instanceof HTMLFieldSetElement) fieldsets.observe(el, { attributes: true, attributeFilter: ['disabled'] })
+    }
+    range.addEventListener('input', adjust)
     root.addEventListener('pointerdown', onDown)
     root.addEventListener('pointermove', onMove)
     root.addEventListener('pointerup', onUp)
     root.addEventListener('pointercancel', onUp)
     root.addEventListener('keydown', onKeyDown)
     root.addEventListener('keyup', onKeyUp)
-    root.addEventListener('blur', letGo)
+    range.addEventListener('blur', letGo)
     const io = new IntersectionObserver(([entry]) => {
       view.visible = entry.isIntersecting
-      // The thumb is glass at rest too: white, then the fill's colour once confirmed.
+      // The thumb is glass at rest, then white and the fill's colour once confirmed.
       if (view.visible) {
         startLens()
         view.dirty = true
@@ -931,8 +984,10 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
     measure()
     write()
     engine?.add(view)
+    if (kind.value !== 'liquid') engine?.prepare()
 
     onCleanup(() => {
+      delete root.dataset.glassTone
       engine?.remove(view)
       cancelAnimationFrame(raf)
       clearInterval(nudge)
@@ -947,7 +1002,9 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
       root.removeEventListener('pointercancel', onUp)
       root.removeEventListener('keydown', onKeyDown)
       root.removeEventListener('keyup', onKeyUp)
-      root.removeEventListener('blur', letGo)
+      range.removeEventListener('blur', letGo)
+      fieldsets.disconnect()
+      range.removeEventListener('input', adjust)
       root.style.cursor = ''
       delete root.dataset.glassMoving
       delete root.dataset.glassTraveling
@@ -958,13 +1015,14 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
 </script>
 
 <template>
-  <div ref="rootRef" role="slider" :tabindex="disabled ? -1 : 0" :aria-label="label"
-    :aria-valuemin="0" :aria-valuemax="100" :aria-valuenow="state === 'idle' ? 0 : 100"
-    :aria-valuetext="statusText || undefined" :aria-busy="state === 'pending'"
+  <div ref="rootRef" data-glass-value="0" :aria-busy="state === 'pending'"
     :aria-disabled="disabled || state !== 'idle' || undefined" data-glass-host=""
     :data-state="state" :data-disabled="disabled ? '' : undefined"
-    class="relative isolate block w-full cursor-grab touch-pan-y [-webkit-tap-highlight-color:transparent] rounded-full font-medium whitespace-nowrap text-neutral-600 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 aria-disabled:cursor-default data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40 dark:text-neutral-300"
+    class="relative isolate block w-full cursor-grab touch-pan-y [-webkit-tap-highlight-color:transparent] rounded-full font-medium whitespace-nowrap text-neutral-600 outline-none select-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#3291FF] aria-disabled:cursor-default data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40 dark:text-neutral-300"
     :class="s.host">
+    <input type="range" role="slider" min="0" max="100" step="1" value="0" aria-valuenow="0"
+      :aria-label="label" :aria-valuetext="statusText || undefined" :disabled="disabled"
+      :aria-disabled="state !== 'idle' || undefined" class="pointer-events-none absolute inset-0 m-0 h-full w-full opacity-0" />
     <canvas ref="canvasRef" aria-hidden="true" style="position:absolute;z-index:30;max-width:none;pointer-events:none;width:0;height:0" />
     <span aria-hidden="true" data-glass-slide="track" class="absolute inset-y-0 right-0 left-0">
       <span data-glass-slide="bed" class="absolute inset-x-0 -inset-y-2 rounded-full bg-black/[0.06] dark:bg-white/[0.1]" :style="{ clipPath: REST }" />
@@ -989,7 +1047,7 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
     </span>
     <span aria-hidden="true" data-glass-slide="thumb"
       class="absolute top-1 left-1 z-40 flex items-center justify-center text-neutral-900 transition-colors duration-150 [&_svg]:shrink-0"
-      :class="[s.thumb, fill ? '[[data-glass-traveling]_&]:text-[color:var(--glass-slide-ink)]' : 'dark:[[data-glass-traveling]_&]:text-white']">
+      :class="[s.thumb, '[[data-glass-moving][data-state=idle][data-glass-tone=dark]:not([data-glass-traveling])_&]:text-white', fill ? '[[data-glass-traveling]_&]:text-[color:var(--glass-slide-ink)]' : 'dark:[[data-glass-traveling]_&]:text-white']">
       <span data-glass-slide="disc" class="absolute inset-0 rounded-full bg-white shadow-[0_1px_2px_rgb(0_0_0/0.14),0_3px_8px_rgb(0_0_0/0.12)] [[data-glass-moving]_&]:opacity-0" />
       <span data-glass-slide="mark" class="relative flex" :class="mirror ? MARK_GLOW : ''">
         <span data-glass-slide="glyph" class="flex">

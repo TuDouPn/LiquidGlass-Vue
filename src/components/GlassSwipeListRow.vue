@@ -45,6 +45,7 @@ interface Gesture {
   reveal: number
   start: number
   extreme: number
+  rendered?: number
   targetOpen?: boolean
 }
 let gesture: Gesture | undefined
@@ -56,7 +57,7 @@ onBeforeUnmount(() => {
 
 watch(() => props.open, open => {
   if (open) activated.value = true
-  if (!props.live && track.value) followGlass(track.value)
+  if (!props.live && track.value && activated.value) followGlass(track.value)
 }, { immediate: true, flush: 'post' })
 
 function begin(event: PointerEvent) {
@@ -126,6 +127,9 @@ function move(event: PointerEvent) {
     element.dataset.dragging = ''
     if (!element.hasPointerCapture(event.pointerId)) element.setPointerCapture(event.pointerId)
   }
+  // A finger moving past either end cannot move the row any further.
+  if (offset === drag.rendered) return
+  drag.rendered = offset
   element.style.transform = `translateX(${-offset}px)`
   if (!props.live) followGlass(element)
 }

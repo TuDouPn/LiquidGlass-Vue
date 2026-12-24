@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import { Clock3, Heart, Library, X } from 'lucide-vue-next'
-import { GlassSlider, GlassTabBar, GlassTabs, type GlassTabBarMode } from '../../components'
+import { GlassSlider, GlassTabBar, GlassTabs, type GlassSurface, type GlassTabBarMode } from '../../components'
 import { t } from '../locale'
 
+withDefaults(defineProps<{ surface?: GlassSurface }>(), { surface: 'hybrid' })
 const items = [
   { value: 'library', label: t('资料库', 'Library') },
   { value: 'recent', label: t('最近', 'Recent') },
@@ -69,7 +70,7 @@ async function toggleSearch() {
     </div>
     <div class="dock">
       <div class="song-fade" aria-hidden="true"></div>
-      <GlassTabBar v-model="selected" inline :items="items" :scroll-target="list" :label="t('音乐', 'Music')"
+      <GlassTabBar v-model="selected" :surface="surface" inline :items="items" :scroll-target="list" :label="t('音乐', 'Music')"
         :mode="{ expanded, collapsed }"
         :tint="barTint" :blur="7 * barTint" style="--bar-active: light-dark(#0270f5, #8bc6ff)"
         :search-label="searching ? t('关闭搜索', 'Close search') : t('搜索', 'Search')" :search-active="searching"
@@ -84,14 +85,14 @@ async function toggleSearch() {
   <div class="mode-controls">
     <div>
       <span>{{ t('展开时', 'Expanded') }}</span>
-      <GlassTabs v-model="expanded" :options="modes" :label="t('展开时', 'Expanded')" size="sm" />
+      <GlassTabs surface="hybrid" v-model="expanded" :options="modes" :label="t('展开时', 'Expanded')" size="sm" />
     </div>
     <div>
       <span>{{ t('收起时', 'Collapsed') }}</span>
-      <GlassTabs v-model="collapsed" :options="modes" :label="t('收起时', 'Collapsed')" size="sm" />
+      <GlassTabs surface="hybrid" v-model="collapsed" :options="modes" :label="t('收起时', 'Collapsed')" size="sm" />
     </div>
   </div>
-  <GlassSlider v-model="barTransparency" :label="t('导航栏透明度', 'Bar transparency')"
+  <GlassSlider v-if="surface === 'liquid'" v-model="barTransparency" :label="t('导航栏透明度', 'Bar transparency')"
     size="sm" color="#0270f5" :show-value="false" style="max-width: 432px; margin-top: 14px">
     <template #end-icon><span class="percentage" aria-hidden="true">{{ barTransparency }}%</span></template>
   </GlassSlider>

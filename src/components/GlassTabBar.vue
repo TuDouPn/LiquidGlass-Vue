@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch, type VNode } from 'vue'
+import { useGlassSurface, type GlassSurface } from './upstream/glass-surface'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch, type VNode } from 'vue'
+import type { GlassOptics } from './upstream/layer'
 import GlassLayer from './upstream/GlassLayer.vue'
-import GlassTravelLens from './upstream/GlassTravelLens.vue'
+import { bindTabBar, tabGeometry } from './upstream/tab-bar'
 
 export interface GlassTabBarItem {
   value: string
@@ -12,6 +14,8 @@ export interface GlassTabBarItem {
 export type GlassTabBarMode = 'both' | 'icon' | 'text'
 
 export interface GlassTabBarProps {
+  surface?: GlassSurface
+  lens?: 'liquid' | 'frosted'
   modelValue: string | null
   items: readonly GlassTabBarItem[]
   label?: string
@@ -22,14 +26,16 @@ export interface GlassTabBarProps {
   scrollTarget?: HTMLElement | null
   searchLabel?: string
   searchActive?: boolean
+  optics?: GlassOptics
   tint?: number
   blur?: number
   live?: boolean
 }
 
 const props = withDefaults(defineProps<GlassTabBarProps>(), {
-  label: 'Navigation', mode: 'both', collapseOnScroll: true, tint: 0.7, blur: 7,
+  label: 'Navigation', mode: 'both', collapseOnScroll: true,
 })
+const kind = useGlassSurface(() => props.surface)
 const emit = defineEmits<{ 'update:modelValue': [value: string]; search: [] }>()
 defineSlots<{
   icon?(props: { item: GlassTabBarItem; index: number; active: boolean }): VNode[]
@@ -37,9 +43,23 @@ defineSlots<{
 }>()
 const bar = ref<HTMLElement>()
 const track = ref<HTMLElement>()
+const pill = ref<HTMLElement>()
+const canvas = ref<HTMLCanvasElement>()
+let motion: ReturnType<typeof bindTabBar>
+const lensKind = computed(() => props.lens ?? (kind.value === 'liquid' ? 'liquid' : 'frosted'))
+const current = () => props.items.findIndex(item => item.value === props.modelValue)
+watch(current, index => motion?.select(index), { flush: 'post' })
+watch(() => props.items.map(item => [item.value, item.disabled]), () => motion?.resize(), { flush: 'post' })
+watch([kind, lensKind, () => props.live], () => motion?.invalidate(), { flush: 'post' })
+onUnmounted(() => motion?.dispose())
 // Only the lens follows the press. The current page stays put until release.
 const preview = ref<string | null>(null)
 const highlighted = computed(() => preview.value ?? props.modelValue)
+// The lens skips disabled items, but releasing over one must not choose its neighbour.
+let overDisabled = false
+// Measure once before stretching to keep the pull distance independent of the animation.
+let bounds: DOMRect | undefined
+let slots: ReturnType<typeof tabGeometry>['slots'] = []
 let pointer: number | null = null
 const pointerFocus = ref(false)
 const compact = ref(false)
@@ -57,8 +77,7 @@ const joined = computed(() => {
   const splitWidth = narrow.value || expandedMode.value !== 'both' ? 70 : 80
   return width.value > 0 && width.value < splitWidth + 8 + props.items.length * 44
 })
-// Like GlassTabs, let the track fill define the edge. The moving lens has its own optics.
-const optics = { saturation: 1.5, light: 0, mirror: 0, shadow: 0 }
+const optics = computed(() => ({ pointerLight: false, ...props.optics }))
 
 // A route or search can change the whole background without scrolling.
 function refresh() {
@@ -67,6 +86,14 @@ function refresh() {
 watch([() => props.modelValue, () => props.searchActive], refresh, { flush: 'post' })
 
 onMounted(() => {
+  // Register after the layer so the lens samples the bar drawn on this frame.
+  void nextTick(() => {
+    if (!bar.value || !track.value || !pill.value || !canvas.value) return
+    motion = bindTabBar(bar.value, track.value, pill.value, canvas.value, {
+      live: () => !!props.live, lens: () => lensKind.value,
+    })
+  })
+
   watch(() => !!props.searchLabel, (hasSearch, _, cleanup) => {
     const host = bar.value
     if (!hasSearch || !host) return
@@ -110,61 +137,68 @@ function select(item: GlassTabBarItem) {
 
 // Let the track own the click after capture. This prevents the original button from
 // receiving a second tap after a touch drag, even without WebGL or motion.
-function press(event: PointerEvent, item: GlassTabBarItem) {
+function press(event: PointerEvent, item: GlassTabBarItem, index: number) {
   if (!track.value || pointer !== null || item.disabled || !event.isPrimary || event.button !== 0 || event.defaultPrevented) return
+  bounds = track.value.getBoundingClientRect()
+  const geometry = tabGeometry(track.value)
+  slots = geometry.slots
+  motion?.press(index, event.clientX - bounds.left, event.clientY - bounds.top, geometry)
   track.value.setPointerCapture(event.pointerId)
   pointer = event.pointerId
   pointerFocus.value = true
+  overDisabled = false
   preview.value = item.value
 }
 
-function destinationAt(event: PointerEvent) {
-  const root = track.value
-  if (!root) return
-  const releasing = event.type === 'pointerup'
-  if (releasing) {
-    const box = root.getBoundingClientRect()
-    if (event.clientY < box.top - 12 || event.clientY > box.bottom + 12) return
-  }
-  // Like GlassTabs, preview the nearest option even past the ends of the track.
-  // Only commit a release over an enabled button.
-  const buttons = root.querySelectorAll<HTMLButtonElement>('[data-glass-option]')
-  let nearest: { item: GlassTabBarItem; button: HTMLButtonElement } | undefined
+function move(event: PointerEvent) {
+  if (pointer !== event.pointerId || !bounds) return
+  // Use the resting geometry throughout a drag, even when the bar is stretched.
+  const x = event.clientX - bounds.left
+  let nearest = -1
   let distance = Infinity
-  for (const [index, button] of buttons.entries()) {
-    const item = props.items[index]
-    if (!item || item.disabled) continue
-    const r = button.getBoundingClientRect()
-    if (event.clientX >= r.left && event.clientX < r.right) return { item, button }
-    if (releasing) continue
-    const dx = Math.abs(event.clientX - (r.left + r.width / 2))
+  overDisabled = false
+  for (let i = 0; i < slots.length; i++) {
+    const { x: center, w } = slots[i]
+    const inside = x >= center - w / 2 && x < center + w / 2
+    if (!props.items[i] || props.items[i].disabled) {
+      if (inside) overDisabled = true
+      continue
+    }
+    const dx = Math.abs(x - center)
     if (dx < distance) {
       distance = dx
-      nearest = { item, button }
+      nearest = i
     }
   }
-  return nearest
-}
-
-function move(event: PointerEvent) {
-  if (pointer !== event.pointerId) return
-  preview.value = destinationAt(event)?.item.value ?? null
+  preview.value = props.items[nearest]?.value ?? null
+  if (nearest >= 0) motion?.move(x, event.clientY - bounds.top, nearest)
 }
 
 function release(event: PointerEvent) {
   if (pointer !== event.pointerId) return
   pointer = null
+  // Commit the last preview before the bar springs back. The pointer may be
+  // outside the track, and a cancellation or capture loss must never navigate.
+  const target = event.type === 'pointerup' && !overDisabled ? preview.value : null
+  const index = target === null ? -1 : props.items.findIndex(item => item.value === target && !item.disabled)
+  const destination = props.items[index]
   preview.value = null
-  const destination = event.type === 'pointerup' ? destinationAt(event) : undefined
+  bounds = undefined
+  slots = []
+  motion?.release(!!destination)
   // Move focus before navigation so a page that sets focus has the last word.
-  const button = destination?.button ?? track.value?.querySelector<HTMLButtonElement>('[aria-current]:enabled')
+  const button = destination
+    ? track.value?.querySelectorAll<HTMLButtonElement>('[data-glass-option]')[index]
+    : track.value?.querySelector<HTMLButtonElement>('[aria-current]:enabled')
   if (button && (destination || track.value?.contains(document.activeElement))) {
     button.focus({ preventScroll: true })
     pointerFocus.value = document.activeElement === button
   } else {
     pointerFocus.value = false
   }
-  if (destination) select(destination.item)
+  if (destination) select(destination)
+  // The parent can decline a controlled change.
+  void nextTick(() => motion?.select(current()))
 }
 
 function navigate(event: KeyboardEvent) {
@@ -183,20 +217,21 @@ function navigate(event: KeyboardEvent) {
 </script>
 
 <template>
-  <nav ref="bar" class="glass-tab-bar" data-glass-host :aria-label="label"
+  <nav ref="bar" class="glass-tab-bar" data-glass-host :data-surface="kind" :aria-label="label"
     :data-mode="$slots.icon ? displayMode : 'text'"
-    :style="{ '--bar-tint': tint, '--bar-blur': Math.max(0, blur) + 'px' }"
+    :style="{ '--bar-tint': tint ?? 0.7, '--bar-blur': Math.max(0, blur ?? 12) + 'px' }"
     :data-inline="inline || undefined" :data-compact="compact || undefined" :data-narrow="narrow || undefined"
     :data-split="!!searchLabel && !joined || undefined">
-    <GlassLayer :swell="false" :pull="false" :optics="optics" :tint="tint" :blur="blur" :live="live"
+    <GlassLayer :surface="kind" floating :flash="0.25" :slack="{ x: 40, y: 40, fixedWidth: true }" :swell="false" :pull="false" :optics="optics" :tint="tint" :blur="blur" :live="live"
       :droplet="!searchLabel ? 'none' : joined ? 'merged' : 'apart'" />
     <div ref="track" class="bar-track" data-glass-tab-track :data-glass-preview="preview ?? undefined"
       :data-pointer-focus="pointerFocus || undefined" @focusout="pointerFocus = false"
       @keydown="navigate" @pointermove="move" @pointerup="release" @pointercancel="release" @lostpointercapture="release">
-      <GlassTravelLens :value="highlighted" orientation="horizontal" />
+      <span ref="pill" aria-hidden="true" data-glass-highlight class="bar-pill" />
+      <canvas ref="canvas" aria-hidden="true" class="bar-lens" />
       <button v-for="(item, index) in items" :key="item.value" class="bar-item" type="button" data-glass-option
         :disabled="item.disabled" :aria-label="item.label" :aria-current="modelValue === item.value ? 'page' : undefined"
-        :data-active="highlighted === item.value || undefined" @pointerdown="press($event, item)" @click="select(item)">
+        :data-active="highlighted === item.value || undefined" @pointerdown="press($event, item, index)" @click="select(item)">
         <span v-if="highlighted === item.value" class="bar-highlight" data-glass-highlight aria-hidden="true" />
         <span v-if="$slots.icon && displayMode !== 'text'" class="bar-icon" aria-hidden="true"><slot name="icon" :item="item" :index="index" :active="highlighted === item.value" /></span>
         <span class="bar-label">{{ item.label }}</span>
@@ -218,8 +253,8 @@ function navigate(event: KeyboardEvent) {
   --bar-height: 64px;
   --bar-color: #161d29;
   --bar-fallback: 255 255 255;
-  --bar-active: #0057cd;
-  --bar-highlight: rgb(49 78 119 / 12%);
+  --bar-active: var(--tab-bar-accent, #0055b3);
+  --bar-highlight: rgb(0 0 0 / 7.5%);
   position: relative;
   isolation: isolate;
   display: flex;
@@ -243,8 +278,11 @@ function navigate(event: KeyboardEvent) {
 :global(.dark .glass-tab-bar:not([data-glass-tone="light"])), .glass-tab-bar[data-glass-tone="dark"] {
   --bar-color: #f3f6fc;
   --bar-fallback: 25 27 36;
-  --bar-active: #8bc6ff;
-  --bar-highlight: rgb(210 228 255 / 17%);
+  --bar-active: var(--tab-bar-accent, #7ac0ff);
+  --bar-highlight: rgb(0 0 0 / 34%);
+}
+:global(.dark .glass-tab-bar[data-surface="liquid"]:not([data-glass-tone="light"])), .glass-tab-bar[data-surface="liquid"][data-glass-tone="dark"] {
+  --bar-highlight: rgb(255 255 255 / 12%);
 }
 .bar-track {
   position: relative;
@@ -275,7 +313,9 @@ function navigate(event: KeyboardEvent) {
 .glass-tab-bar button:focus-visible { outline: 2px solid var(--bar-active); outline-offset: -2px; }
 .glass-tab-bar [data-pointer-focus] .bar-item:focus-visible { outline: none; }
 .bar-highlight { position: absolute; inset: 0; border-radius: inherit; background: var(--bar-highlight); }
-[data-glass-moving] .bar-highlight { opacity: 0; }
+[data-glass-animating] .bar-highlight { opacity: 0; }
+.bar-pill { position: absolute; border-radius: inherit; background: var(--bar-highlight); color: var(--bar-active); pointer-events: none; opacity: 0; }
+.bar-lens { position: absolute; z-index: 30; pointer-events: none; max-width: none; width: 0; height: 0; opacity: 0; }
 .glass-tab-bar button[data-active], .glass-tab-bar button[aria-pressed="true"] { color: var(--bar-active); }
 .bar-icon, .bar-label { position: relative; pointer-events: none; }
 .bar-icon { display: flex; }
@@ -303,8 +343,8 @@ function navigate(event: KeyboardEvent) {
   backdrop-filter: blur(var(--bar-blur));
 }
 @media (prefers-reduced-motion: no-preference) {
-  .glass-tab-bar { transition: height .24s ease-out; }
   .bar-search { transition: margin-left .24s ease-out, transform .18s ease; }
   .bar-icon + .bar-label { transition: height .2s ease, opacity .15s ease; }
+  .glass-tab-bar { transition: height .24s ease-out; }
 }
 </style>

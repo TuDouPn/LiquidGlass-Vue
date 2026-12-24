@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { GlassSurface } from './upstream/glass-surface'
 // Liquid Glass UI, MIT. Original shared glass, geometry and reveal from glass-button-group.tsx.
 import { Toolbar, ToolbarButton, ToolbarSeparator } from '@ui-sdk/vue/toolbar'
 import { computed, onUnmounted, provide, ref, shallowRef, useAttrs, type CSSProperties } from 'vue'
@@ -11,7 +12,7 @@ import { followGlass, type GlassMaterial } from './upstream/layer'
 import type { GlassTempo } from './upstream/engine'
 import { groupPopupKey } from './upstream/menu-context'
 
-type GlassButtonGroupSize = 'sm' | 'md' | 'lg'
+export type GlassButtonGroupSize = 'sm' | 'md' | 'lg'
 // The body: its padding, and its corners when stacked (an item's half height plus the padding,
 // so the items sit concentric in the corners). Side by side it is a pill.
 const bodies: Record<GlassButtonGroupSize, { pad: string; stacked: string }> = {
@@ -54,12 +55,15 @@ const fallback: Record<GlassMaterial, string> = {
 
 
 const props = withDefaults(defineProps<{
+  surface?: GlassSurface
   options?: { value: string; label: string; reveal?: string; disabled?: boolean; separator?: boolean }[];
   label: string; orientation?: 'horizontal' | 'vertical'; disabled?: boolean; loop?: boolean;
   size?: GlassButtonGroupSize; material?: GlassMaterial; tint?: number; tempo?: GlassTempo; popup?: GlassPopup;
-}>(), { orientation: 'horizontal', size: 'md', material: 'tinted' })
+}>(), { orientation: 'horizontal', size: 'md' })
 const emit = defineEmits<{ select: [value: string] }>()
 const attrs = useAttrs()
+const coloured = () => /(^|\s)!?bg-/.test(String(attrs.class ?? ''))
+const fill = () => props.material ?? (coloured() ? 'tinted' : 'clear')
 const vertical = computed(() => props.orientation === 'vertical')
 const menuPopup = shallowRef<GlassPopup>()
 const groupPopup = computed(() => props.popup ?? menuPopup.value)
@@ -69,9 +73,9 @@ onUnmounted(() => clearTimeout(closing))
 
 const containerClasses = () => {
   const own = String(attrs.class ?? '')
-  const white = props.material === 'tinted' && !/(^|\s)!?bg-/.test(own) ? WHITE : ''
+  const white = fill() === 'tinted' && !coloured() ? WHITE : ''
   const corners = /(^|\s)!?rounded-/.test(own) ? '' : vertical.value ? bodies[props.size].stacked : 'rounded-full'
-  return `inline-flex shrink-0 ${vertical.value ? 'flex-col items-stretch' : 'items-center'} ${corners} ${bodies[props.size].pad} font-semibold whitespace-nowrap select-none ${fallback[props.material]} ${white}`
+  return `inline-flex shrink-0 ${vertical.value ? 'flex-col items-stretch' : 'items-center'} ${corners} ${bodies[props.size].pad} font-semibold whitespace-nowrap select-none ${fallback[fill()]} ${white}`
 }
 const reveal = 'duration-[320ms] ease-[cubic-bezier(0.4,0,0.6,1)] motion-reduce:transition-none'
 const itemLook = computed(() => `inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full ${items[props.size]} outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40 [&_svg]:shrink-0`)
@@ -100,9 +104,9 @@ function itemStyle(value: string): CSSProperties {
 
 <template>
   <Toolbar :orientation="orientation" :disabled="disabled" :loop="loop" data-glass-host="" :data-glass-tempo="tempo"
-    :aria-label="label" :class="containerClasses()" :data-glass-fill="groupPopup && material === 'tinted' ? '' : undefined">
+    :aria-label="label" :class="containerClasses()" :data-glass-fill="groupPopup && fill() === 'tinted' ? '' : undefined">
     <GlassPopupAnchor v-if="groupPopup" :popup="groupPopup" />
-    <GlassLayer v-else :material="material" :tint="tint" :optics="vertical ? STACKED : undefined" />
+    <GlassLayer v-else :surface="surface" :material="fill()" :tint="tint" :optics="vertical ? STACKED : undefined" />
     <slot>
       <template v-for="option in options" :key="option.value">
         <ToolbarSeparator v-if="option.separator" class="shrink-0 bg-current opacity-20"

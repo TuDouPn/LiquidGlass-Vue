@@ -1,20 +1,28 @@
 <script setup lang="ts">
 // Liquid Glass UI, MIT. The drawing, geometry and event handling come from glass-layer.tsx at 476bd84.
 import { computed, onMounted, shallowRef, watch } from 'vue'
+import { createAdapting, readLevels } from './glass-adapt'
+import { FROSTED, faceOf, frameOf, labelsOn, useGlassSurface } from './glass-surface'
 import { drawAround, drawDom } from './dom-snapshot'
 import {
   BUD, DESIGN_HEIGHT, MIRROR, PULL, SPRINGS, clamp, cohesionSoftness, getGlassEngine,
   lerp, mixRgb, rgbCss, smooth, stepSpring, surfaceColorOf, tempoOf,
   type GlassView, type Rgb, type Spring,
 } from './engine'
-import { installGlassStyles, whenSettled, layerMotion, layerRedraws, type GlassLayerProps } from './layer'
+import { installGlassStyles, whenSettled, layerMotion, layerRedraws, stretchOf, trackedLayers, type GlassLayerProps } from './layer'
 
 const { PRESS_SCALE, HOVER_SCALE, HOVER_GROW, MAX_GROW_PX, DROPLET_GAP, PULSE,
   NOD_AT, PULSE_KICK, PULSE_BEND, SETTLE, GROW, GROW_WIDE, lightOf } = layerMotion
 const props = withDefaults(defineProps<GlassLayerProps>(), {
-  material: 'clear', droplet: 'none', tint: 0.6, blur: 0, live: false,
+  material: 'clear', droplet: 'none', live: false,
   slack: 0, disabled: false, swell: true, pull: true,
 })
+const inherited = useGlassSurface()
+const kind = computed(() => props.material === 'clear' ? props.surface ?? inherited.value : 'liquid')
+const look = computed(() => kind.value === 'frosted' || kind.value === 'clear' ? props.look : undefined)
+const covers = computed(() => kind.value === 'liquid' && props.tint == null && props.blur == null && props.optics?.dark?.tint == null)
+const OVER_TEXT = { tint: 0.85, blur: 3, in: 14, out: 7, after: 500 }
+const READ_EVERY = 200
 const canvasRef = shallowRef<HTMLCanvasElement>()
 const roomX = computed(() => Math.max(0, typeof props.slack === 'number' ? props.slack : (props.slack.x ?? 0)))
 const roomY = computed(() => Math.max(0, typeof props.slack === 'number' ? props.slack : (props.slack.y ?? 0)))
@@ -24,7 +32,7 @@ let pulseLayer: (() => void) | null = null
 let nodLayer: (() => void) | null = null
 
 onMounted(installGlassStyles)
-watch([() => props.droplet, () => props.tint, () => props.blur, () => props.optics, () => props.restHeight], () => poke?.(), { flush: 'post' })
+watch([kind, look, () => props.darkSurface, () => props.floating, () => props.droplet, () => props.tint, () => props.blur, () => props.optics, () => props.restHeight], () => poke?.(), { flush: 'post' })
 watch(() => props.droplet, (state, previous) => {
   if (previous !== 'none' && state !== 'none') nodLayer?.()
 }, { flush: 'post' })
@@ -41,6 +49,7 @@ watch(() => [
     if (!canvas || !host || !ctx || !engine) return
 
     const clear = material === 'clear'
+    let followedRect: DOMRect | undefined
     const tracksViewport = clear && !live && host.hasAttribute('data-glass-viewport')
     const margin = MIRROR.reachMax + 32
     let w = 0
@@ -156,6 +165,7 @@ watch(() => [
     /** What this canvas carries to undo a pull's stretch of the host: its `scale`, and the point it is taken about. */
     let unstretched = ''
     let unstretchedAt = ''
+    let stretchRoom = 0
     const setBend = (next: string) => {
       if (bent === next) return
       bent = next
@@ -175,7 +185,59 @@ watch(() => [
       const b = root.getBoundingClientRect()
       return r.left >= b.left && r.top >= b.top && r.right <= b.right && r.bottom <= b.bottom ? root : document.body
     }
+    let dyed: { color: Rgb; alpha: number } | undefined
+    /** How far the glass has taken its cover over text (0–1), and where that is going (null = no picture of the page yet). */
+    let cover = 0
+    let covering: 0 | 1 | null = null
+    let letGo = 0
+    const overText = (text: boolean) => {
+      if (text || covering === null) {
+        clearTimeout(letGo)
+        letGo = 0
+        // (The first picture of the page: the glass appears as it should be.)
+        if (covering === null) cover = text ? 1 : 0
+        if (covering !== (text ? 1 : 0) && (text || covering !== null)) view.dirty = true
+        covering = text ? 1 : 0
+        if (text) engine.wake()
+      } else if (covering && !letGo) {
+        letGo = window.setTimeout(() => {
+          letGo = 0
+          covering = 0
+          engine.wake()
+        }, OVER_TEXT.after)
+      }
+    }
+    // Glass that answers what lies behind it (GlassLook.adaptive): it reads its own picture of the
+    // page when it has taken one, a few times a second at most, and settles into what it read.
+    let adapting: ReturnType<typeof createAdapting> | null = null
+    let adaptingAs = ''
+    let readAt = 0
+    let readLater = 0
+    /** It moved on the last frame, or has just read something: the next one shows it. */
+    let answered = false
+    const readPage = (at: { x: number; y: number; a: number; d: number }) => {
+      clearTimeout(readLater)
+      const now = performance.now()
+      const wait = readAt + READ_EVERY - now
+      if (wait > 0) {
+        readLater = window.setTimeout(() => readPage(at), wait)
+        return
+      }
+      readAt = now
+      const levels = adapting && readLevels(page.canvas, { x: at.x, y: at.y, w: w * at.a, h: h * at.d }, at.a, page.fill)
+      if (!levels || !adapting?.read(levels)) return
+      answered = true
+      view.dirty = true
+      engine.wake()
+    }
+    /** The tone its labels go by: what it reads (clear glass), or what a strong colour calls for. */
+    const setTone = () => {
+      const called = dyed && labelsOn(dyed.color, dyed.alpha)
+      const tone = called ? (called === 'light' ? 'dark' : 'light') : (adapting?.tone() ?? (darkGlass ? 'dark' : 'light'))
+      if (host.dataset.glassTone !== tone) host.dataset.glassTone = tone
+    }
     const view: GlassView = {
+      get flash() { return props.flash },
       canvas,
       ctx,
       dirty: true,
@@ -185,8 +247,25 @@ watch(() => [
       button: swell,
       // A button is pulled after the pointer that holds it (PULL); glass that holds still (a card) is not.
       pull: pull && swell,
-      grow: 1,
+      // A floating bar drives its own scale. A button's pull driver would
+      // replace the bar's stretch factors just before sampling the backdrop.
+      grow: props.floating && !swell ? undefined : 1,
       step: (dt, still) => {
+        const to = covering ?? 0
+        const veiling = cover !== to
+        if (veiling) {
+          cover += (to - cover) * Math.min(1, dt * (to ? OVER_TEXT.in : OVER_TEXT.out))
+          if (still || Math.abs(to - cover) < 0.004) {
+            cover = to
+            view.dirty = true
+          }
+        }
+        const answering = !!adapting?.step(dt, still)
+        if (adapting && (answering || answered)) {
+          setTone()
+          view.dirty = true
+        }
+        answered = answering
         // A panel in transit already animates its entire inert preview.
         if (still || scrollPanel?.inert) {
           press.x = growX.x = growY.x = press.v = growX.v = growY.v = 0
@@ -202,7 +281,7 @@ watch(() => [
           nodDue = false
           setBend('')
           scale.x = 1
-          view.grow = 1
+          if (view.grow !== undefined) view.grow = 1
           if (colorT !== 1) view.dirty = true
           colorT = 1
           return false
@@ -238,10 +317,10 @@ watch(() => [
         const by = bend * PULSE_BEND.amount * 2 * HOVER_GROW
         setBend(bend ? `${(1 + (by * (growX.x - bendFrom) * h) / Math.max(w, 1)).toFixed(4)} ${(1 + by * (growY.x - bendFrom)).toFixed(4)}` : '')
         // The engine writes the host's scale: this, times the stretch of a pull.
-        view.grow = scale.x
+        if (view.grow !== undefined) view.grow = scale.x
         const fading = 1 - colorT > 0.004
         colorT = fading ? colorT + (1 - colorT) * Math.min(1, dt * 14) : 1
-        return a || b || c || d || e || greeting || nodding || nodDue || bend > 0 || fading || (clear && live && view.visible)
+        return a || b || c || d || e || greeting || nodding || nodDue || bend > 0 || fading || veiling || answering || (clear && live && view.visible)
       },
       lens: (refresh) => {
         if (refresh) {
@@ -283,8 +362,18 @@ watch(() => [
             const tc: Rgb = t ? [t[0], t[1], t[2]] : luminance > 0.5 ? [1, 1, 1] : [0, 0, 0]
             // Light or dark glass: lets the host pick a readable text colour (data-[glass-tone=…]:).
             const tone = 0.2126 * tc[0] + 0.7152 * tc[1] + 0.0722 * tc[2] > 0.5 ? 'light' : 'dark'
-            if (host.dataset.glassTone !== tone) host.dataset.glassTone = tone
             darkGlass = tone === 'dark'
+            const appearance = look.value
+            const c = appearance?.color ? engine.resolveColor(appearance.color) : null
+            dyed = c ? { color: [c[0], c[1], c[2]], alpha: c[3] } : undefined
+            const as = appearance?.adaptive ? `${kind.value}:${darkGlass}` : ''
+            if (as !== adaptingAs) {
+              adaptingAs = as
+              adapting = as ? createAdapting(kind.value === 'clear', darkGlass) : null
+              page.stale = true
+              readAt = 0
+            }
+            setTone()
             color = [tc, tc]
             // An optional line just inside the rim.
             const line = darkGlass ? { ...o, ...o?.dark } : o
@@ -359,12 +448,21 @@ watch(() => [
         const py = view.pulled?.sy ?? 1
         // Room for the longest a pull can make it, taken once: a canvas that changed size on
         // every frame of a pull would be painted from scratch each time.
-        const most = px === 1 && py === 1 ? 0 : Math.max(w, h) <= PULL.smallUntil ? PULL.smallStretchMax : PULL.stretchMax
+        const most = stretchRoom > 0 ? stretchRoom : px === 1 && py === 1 ? 0 : Math.max(w, h) <= PULL.smallUntil ? PULL.smallStretchMax : PULL.stretchMax
         // A button also keeps room for its side of a bridge to glass it melts into (COHESION).
         const melt = swell ? Math.ceil(cohesionSoftness(h) / 4) + 3 : 0
         // A drop shadow tuned softer or further than the kit's own (GlassOptics) needs more room
         // below and beside the glass; the kit's own keeps the room it always had.
         const tuned = props.optics
+        const surfaceKind = darkGlass ? props.darkSurface ?? kind.value : kind.value
+        const face = surfaceKind === 'liquid' ? undefined : faceOf(surfaceKind, w, sh, darkGlass, props.floating, look.value?.amount)
+        if (face && look.value) {
+          face.squircle = true
+          face.tint = dyed
+          adapting?.apply(face, dyed && labelsOn(dyed.color, dyed.alpha))
+        }
+        const frame = !face && tuned?.frame ? frameOf(darkGlass) : undefined
+        const room = face ? Math.ceil(2.5 * Math.max(FROSTED.frost, face.frost ?? 0, face.shadow.sigma)) + 2 : frame ? (fixedWidth ? 14 : 26) : 0
         const cast = (tuned?.shadow ?? 1) > 0
         const softly = (swell ? 34 : 34 * 0.6) * Math.max(0.05, tuned?.shadowSoftness ?? 1) * 1.5
         const below = ((swell ? 22 : 22 * 0.5) * Math.max(0, tuned?.shadowOffset ?? 1) * 1.6 + softly) / DESIGN_HEIGHT
@@ -374,14 +472,14 @@ watch(() => [
         const bezel = bevelWidth > 0 ? { depth: bevelWidth, bend: (tuned?.refraction ?? 2) * 0.5 * bevelWidth, zoom: tuned?.zoom, split: 0.2 * Math.max(0, tuned?.dispersion ?? 0.6), shine: tuned?.rimShine } : undefined
         // (One that bends the other way reads the page past its own edge: room for that.)
         const outward = bezel && bezel.bend < 0 ? Math.ceil(-bezel.bend) + 2 : 0
-        const besideFor = (stretch: number) => Math.max(8, Math.ceil(reach * (1 + stretch) - w / 2 + 2), melt, swing, beside, outward)
-        const aboveFor = (stretch: number) => Math.max(10, Math.ceil(hy * (1 + stretch) - h / 2 + 2), melt, Math.ceil(beside / 3), outward)
+        const besideFor = (stretch: number) => Math.max(8, room, Math.ceil(reach * (1 + stretch) - w / 2 + 2), melt, swing, beside, outward)
+        const aboveFor = (stretch: number) => Math.max(10, room, Math.ceil(hy * (1 + stretch) - h / 2 + 2), melt, Math.ceil(beside / 3), outward)
         const padX = besideFor(most)
         const above = aboveFor(most)
         // Below the glass the canvas keeps room for its drop shadow. Glass that casts none (a card:
         // its shadow is CSS) needs no more there than above it, and a canvas that much smaller is
         // that much less to paint, upload, shade and copy on every frame.
-        const padBottom = Math.max(!cast ? above : Math.round(sh * Math.max(0.8, below + 0.08) + 4) + (beside ? 8 : 0), outward)
+        const padBottom = Math.max(face ? room + face.shadow.y : !cast ? above : Math.round(sh * Math.max(0.8, below + 0.08) + 4) + (beside ? 8 : 0), outward)
         // Glass that grows keeps its canvas to steps of GROW: the rest of a step is spare room above it.
         const padTop = above + (roomX > 0 || roomY > 0 ? (GROW - ((Math.ceil(h) + above + padBottom) % GROW)) % GROW : 0)
         // Glass that grows sideways keeps its canvas's width to steps of GROW_WIDE: the rest of a step is spare room past its right edge.
@@ -392,7 +490,8 @@ watch(() => [
           canvas.style.transformOrigin = unstretchedAt = origin
           canvas.style.scale = unstretched = undo
         }
-        const rect = host.getBoundingClientRect()
+        const rect = followedRect ?? host.getBoundingClientRect()
+        followedRect = undefined
         // The sheet translates over a stationary page. Include the area the
         // rim looks into, even at the top stop and during a slight overshoot.
         const left = tracksViewport ? Math.floor(rect.left - padX) - margin : 0
@@ -408,7 +507,12 @@ watch(() => [
         // Square corners swell with the glass.
         const radius = corner === null ? 999 : corner * (hy / (h / 2))
         const each = corners ? (corners.map((r) => r * (hy / (h / 2))) as [number, number, number, number]) : undefined
-        const { tint, blur, optics: o } = props
+        const { optics: o, tint: baseTint = 0.6, blur: baseBlur = 0 } = props
+        const over = covers.value || face?.kitLight !== undefined ? cover : 0
+        const tint = lerp(baseTint, Math.max(baseTint, OVER_TEXT.tint), over)
+        const blur = lerp(baseBlur, Math.max(baseBlur, OVER_TEXT.blur), over)
+        const own = clamp(darkGlass ? (o?.dark?.tint ?? tint) : tint)
+        if (face?.kitLight !== undefined) face.kitLight = own
         // The engine scales the shadow with the light too; divide it back out, so they tune apart.
         const strength = Math.max(clamp(o?.light ?? 1, 0, 3), 1e-4)
         // The gooey bridge opens as the droplet leaves and closes once it has snapped.
@@ -486,13 +590,14 @@ watch(() => [
           surface,
           edgeClear: 0.2,
           cursorLight: o?.cursorLight ?? true,
-          pointerLight: true,
+          face, frame,
+          pointerLight: o?.pointerLight ?? true,
           // What the rim of clear glass mirrors: the page around it. Tinted glass mirrors nothing.
           reflection: !clear ? undefined : {
             height: sh,
             live,
             paint: (around, reach) => {
-              const r = host.getBoundingClientRect()
+              const r = rect
               const box = { left: r.left + (r.width - w) / 2 - padX, top: r.top + (r.height - h) / 2 - padTop, width: w + 2 * padX + spare, height: h + padTop + padBottom }
               drawAround(around, snapshotRoot(r), box, reach, {
                 skip: (el) => el === host || el.hasAttribute('data-glass-skip') || (!!except && el.matches(except)),
@@ -526,7 +631,7 @@ watch(() => [
                   page.fill = fill
                   back.fillStyle = fill
                   back.fillRect(-padX, -padTop, w + 2 * padX + spare, h + padTop + padBottom)
-                  const r = host.getBoundingClientRect()
+                  const r = rect
                   const lx = r.left + (r.width - w) / 2
                   const ly = r.top + (r.height - h) / 2
                   const target = back.canvas
@@ -626,7 +731,7 @@ watch(() => [
                     pc2.setTransform(1, 0, 0, 1, 0, 0)
                     pc2.clearRect(0, 0, page.canvas.width, page.canvas.height)
                     pc2.setTransform(at.a, at.b, at.c, at.d, at.e + ex, at.f + ey)
-                    const found = { pinned: [] as Element[], touched: false, loose: false }
+                    const found = { pinned: [] as Element[], touched: false, loose: false, text: false, within: { left: lx, top: ly, right: lx + w, bottom: ly + h } }
                     drawDom(pc2, snapshotRoot(r), {
                       origin: { left: lx, top: ly },
                       region: reach,
@@ -640,6 +745,8 @@ watch(() => [
                       },
                       found,
                     })
+                    if (covers.value || kind.value === 'hybrid') overText(found.text)
+                    if (adapting) readPage({ x: at.e + ex, y: at.f + ey, a: at.a, d: at.d })
                     page.pinned = found.pinned
                     page.rigid = !found.loose
                     page.painted = []
@@ -686,8 +793,8 @@ watch(() => [
                 dispersion: Math.max(0, o?.dispersion ?? 0.12),
                 blurCenter: Math.max(0, o?.clearBlur ?? 0.35),
                 blurEdge: Math.max(0, o?.clearBlurEdge ?? 2.2),
-                frost: clamp(darkGlass ? (o?.dark?.tint ?? tint) : tint),
-                blur,
+                frost: face ? 0 : own,
+                blur: face ? (face.frost ?? FROSTED.frost) : blur,
                 blurMix: o?.frostMix,
                 radial: o?.bendMode === 'radial' ? 0.065 * Math.max(0, o?.refraction ?? 1) : undefined,
                 bezel,
@@ -716,7 +823,7 @@ watch(() => [
       view.dirty = true
       engine.wake()
     }
-    poke = dirty
+    poke = () => { page.stale = true; dirty() }
     // The nod: a hover's swell alone, for PULSE seconds. A droplet melting in swells once it is
     // in: pushed while it is still out, its end would stick out past the body's.
     nodLayer = () => {
@@ -743,7 +850,17 @@ watch(() => [
       engine.light(view)
       dirty()
     })
-    const unlit = () => lightOf.delete(host)
+    if (props.floating) stretchOf.set(host, (sx, sy, most) => {
+      if (stretchRoom !== most) view.dirty = true
+      stretchRoom = most
+      view.pulled = { x: 0, y: 0, sx, sy }
+      view.repaint = true
+      engine.wake()
+    })
+    const unlit = () => {
+      lightOf.delete(host)
+      stretchOf.delete(host)
+    }
     const onDown = () => {
       if (!swell || isDisabled()) return
       pressed = true
@@ -799,11 +916,23 @@ watch(() => [
     }
     // For a rigid translation only the texture coordinates move. ResizeObserver
     // still refreshes geometry, and the final sample picks up outlet scaling.
-    const measure = tracksViewport ? () => {
+    const measure = (event: Event) => {
+      const box = event instanceof CustomEvent && event.detail instanceof DOMRect ? event.detail : undefined
+      if (!tracksViewport && (!box || !ready || Math.abs(box.width - w) >= 1 || Math.abs(box.height - h) >= 1)) {
+        dirty()
+        return
+      }
+      // A pure translation changes the backdrop but not corner radii or colors.
+      if (box && !swell) {
+        followedRect = box
+        queueMicrotask(() => { followedRect = undefined })
+      }
+      if (!tracksViewport) view.around = 'changed'
       view.repaint = true
       engine.wake()
-      if (ready) refreshWhenStill()
-    } : dirty
+      if (tracksViewport && ready) refreshWhenStill()
+    }
+    trackedLayers.set(host, view)
     host.addEventListener('glass-measure', measure)
     // Content changes (label, selected state) re-check the droplet and colours.
     const mo = new MutationObserver(updateVisibility)
@@ -860,12 +989,15 @@ watch(() => [
     engine.add(view)
 
     onCleanup(() => {
+      clearTimeout(letGo)
+      clearTimeout(readLater)
       engine.remove(view)
       clearTimeout(scrollTimer)
       clearTimeout(page.timer)
       clearTimeout(page.followTimer)
       io.disconnect()
       ro.disconnect()
+      trackedLayers.delete(host)
       host.removeEventListener('glass-measure', measure)
       mo.disconnect()
       removeEventListener('scroll', onScroll, { capture: true })

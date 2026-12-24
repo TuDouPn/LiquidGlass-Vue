@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { t } from '../locale'
-import { GlassDropdownMenu, type GlassMenuEntry } from '../../components'
+import { GlassDropdownMenu, type GlassMenuEntry, type GlassSurface } from '../../components'
 import { ref } from 'vue'
+
+withDefaults(defineProps<{ surface?: GlassSurface }>(), { surface: 'hybrid' })
+
 const chosen = ref('')
 const items: GlassMenuEntry[] = [
   { value: t('重命名', 'Rename'), label: t('重命名', 'Rename') },
@@ -12,7 +15,7 @@ const items: GlassMenuEntry[] = [
 
 <template>
   <div class="grid justify-items-center gap-3">
-    <GlassDropdownMenu :label="t('选项', 'Options')" over="center" :items="items" @select="chosen = $event" />
+    <GlassDropdownMenu :surface="surface" :label="t('选项', 'Options')" over="center" :items="items" @select="chosen = $event" />
     <p v-if="chosen" role="status">{{ t('已选择', 'Selected') }} {{ chosen }}</p>
   </div>
 </template>

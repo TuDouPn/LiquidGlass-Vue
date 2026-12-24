@@ -1,9 +1,11 @@
 <script setup lang="ts">
 // Liquid Glass UI, MIT. Lens math, DOM painting and pointer handling from glass-lens.tsx at 476bd84.
 import { onMounted, shallowRef, watch } from 'vue'
-import { drawAround } from './dom-snapshot'
+import { faceOf, useGlassSurface, type GlassSurface } from './glass-surface'
+import { paintOptions } from './paint-options'
+import { drawAround, drawDom, textBehind } from './dom-snapshot'
 import { installGlassStyles, layerRedraws } from './layer'
-import { SPRINGS, clamp, getGlassEngine, lerp, smooth, stepSpring, surfaceColorOf, type GlassView, type Rgb, type Spring } from './engine'
+import { SPRINGS, clamp, getGlassEngine, lerp, rgbCss, stepSpring, surfaceColorOf, type GlassView, type Rgb, type Spring } from './engine'
 
 /** One option is designed 80 units tall; the optics are scaled to the slider's 120-unit lens. */
 const OPTION_UNITS = 80
@@ -28,133 +30,73 @@ function cornerOf(el: Element, w: number, h: number) {
   return v.endsWith('%') ? (Math.min(w, h) * parseFloat(v)) / 100 : parseFloat(v) || 0
 }
 
-const svgCache = new WeakMap<Element, Map<string, HTMLImageElement>>()
-
-function drawSvg(ctx: CanvasRenderingContext2D, el: SVGSVGElement, color: string, x: number, y: number, w: number, h: number, redraw: () => void) {
-  let byColor = svgCache.get(el)
-  if (!byColor) svgCache.set(el, (byColor = new Map()))
-  let img = byColor.get(color)
-  if (!img) {
-    const clone = el.cloneNode(true) as SVGSVGElement
-    clone.removeAttribute('class')
-    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
-    clone.setAttribute('width', String(w))
-    clone.setAttribute('height', String(h))
-    clone.style.color = color
-    img = new Image()
-    img.onload = redraw
-    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(clone))}`
-    byColor.set(color, img)
-  }
-  if (img.complete && img.naturalWidth) ctx.drawImage(img, x, y, w, h)
-}
-
-const visible = (c: string) => !!c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c) && !/\/\s*0\)$/.test(c)
-
-/**
- * Paints the container into `back` (everything beneath the lens) and the labels into `front` in
- * the selected colour. `through` is the colour a label has beneath the clear lens.
- */
-function paintOptions(
-  back: CanvasRenderingContext2D,
-  front: CanvasRenderingContext2D,
-  root: HTMLElement,
-  selectedColor: string,
-  through: (own: string) => string,
-  redraw: () => void,
-) {
-  const o = root.getBoundingClientRect()
-  let lang: string | undefined
-  try {
-    lang = Intl.getCanonicalLocales(document.documentElement.lang)[0]
-  } catch {
-    // Not a language tag: the default locale's rules apply.
-  }
-  const walk = (el: Element) => {
-    if (el instanceof HTMLCanvasElement || el.hasAttribute('data-glass-highlight') || el.hasAttribute('data-glass-lens-skip')) return
-    const st = getComputedStyle(el)
-    // A collapsed tab label still has a text range even when it is invisible.
-    if (st.display === 'none' || st.visibility === 'hidden' || st.opacity === '0') return
-    const r = el.getBoundingClientRect()
-    const x = r.left - o.left
-    const y = r.top - o.top
-    if (el instanceof SVGSVGElement) {
-      if (r.width < 1 || r.height < 1) return
-      drawSvg(back, el, through(st.color), x, y, r.width, r.height, redraw)
-      drawSvg(front, el, selectedColor, x, y, r.width, r.height, redraw)
-      return
-    }
-    if (st.display !== 'contents' && r.width > 1 && r.height > 1) {
-      const radius = Math.min(parseFloat(st.borderTopLeftRadius) || 0, r.width / 2, r.height / 2)
-      if (visible(st.backgroundColor)) {
-        back.beginPath()
-        back.roundRect(x, y, r.width, r.height, radius)
-        back.fillStyle = st.backgroundColor
-        back.fill()
-      }
-      const bw = parseFloat(st.borderTopWidth) || 0
-      if (bw > 0 && st.borderTopStyle !== 'none' && visible(st.borderTopColor)) {
-        back.beginPath()
-        back.roundRect(x + bw / 2, y + bw / 2, r.width - bw, r.height - bw, Math.max(0, radius - bw / 2))
-        back.lineWidth = bw
-        back.strokeStyle = st.borderTopColor
-        back.stroke()
-      }
-    }
-    for (const n of el.childNodes) {
-      if (n instanceof Element) walk(n)
-      else if (n.nodeType === Node.TEXT_NODE && n.textContent?.trim()) {
-        const range = document.createRange()
-        range.selectNodeContents(n)
-        const m = range.getBoundingClientRect()
-        if (m.width < 1) continue
-        // Labels are drawn as the page shows them (`uppercase` tabs).
-        const raw = n.textContent.trim()
-        const text = st.textTransform === 'uppercase' ? raw.toLocaleUpperCase(lang) : st.textTransform === 'lowercase' ? raw.toLocaleLowerCase(lang) : raw
-        for (const [ctx, color] of [
-          [back, through(st.color)],
-          [front, selectedColor],
-        ] as const) {
-          ctx.font = `${st.fontStyle} ${st.fontWeight} ${st.fontSize} ${st.fontFamily}`
-          ctx.letterSpacing = st.letterSpacing === 'normal' ? '0px' : st.letterSpacing
-          ctx.textAlign = 'left'
-          ctx.textBaseline = 'alphabetic'
-          const mt = ctx.measureText(text)
-          ctx.fillStyle = color
-          const alpha = ctx.globalAlpha
-          ctx.globalAlpha = alpha * Number(st.opacity)
-          ctx.fillText(text, m.left - o.left, m.top - o.top + (m.height - mt.fontBoundingBoxAscent - mt.fontBoundingBoxDescent) / 2 + mt.fontBoundingBoxAscent)
-          ctx.globalAlpha = alpha
-        }
-      }
-    }
-  }
-  walk(root)
-}
-
 export type GlassLensProps = {
   /** The selected value (any change slides the lens). `null` = nothing selected. */
   value: string | number | null
   /** Drag axis. Omit to follow `aria-orientation` / `data-orientation` on the container, or the options' layout. */
   orientation?: 'horizontal' | 'vertical'
+  surface?: GlassSurface
+  lens?: 'liquid' | 'frosted'
   disabled?: boolean
 }
 
 
 const props = withDefaults(defineProps<GlassLensProps>(), { disabled: false })
+const glass = useGlassSurface(() => props.surface)
 const canvasRef = shallowRef<HTMLCanvasElement>()
 let syncSelection: ((slide: boolean) => void) | null = null
 onMounted(installGlassStyles)
 watch(() => props.value, () => syncSelection?.(true), { flush: 'post' })
 
-watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([canvas, disabled, orientation], _, onCleanup) => {
+watch(() => [canvasRef.value, props.disabled, props.orientation, glass.value] as const, ([canvas, disabled, orientation], _, onCleanup) => {
     const root = canvas?.parentElement
     const ctx = canvas?.getContext('2d')
     const engine = disabled ? null : getGlassEngine()
     if (!canvas || !root || !ctx || !engine) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const tabBar = root.hasAttribute('data-glass-tab-track')
-    const backdrop = tabBar ? root.parentElement?.querySelector<HTMLCanvasElement>(':scope > canvas') : null
+    const overGlass = glass.value !== 'liquid'
+    const backdrop = overGlass ? root.querySelector<HTMLCanvasElement>(':scope > canvas') : null
+    const page = { canvas: document.createElement('canvas'), key: '', stale: true }
+    const again = () => {
+      view.dirty = true
+      engine.wake()
+    }
+    // A moving lens reads the page, then the track's glass and the fading selection.
+    const paintTrack = (back: CanvasRenderingContext2D, box: DOMRect, padX: number, padTop: number,
+      padBottom: number, pill: Path2D, clearing: number) => {
+      const w = root.offsetWidth + 2 * padX
+      const h = root.offsetHeight + padTop + padBottom
+      const dpr = back.getTransform().a
+      const at = { left: box.left - padX, top: box.top - padTop }
+      const key = `${Math.round(at.left)}:${Math.round(at.top)}:${w}:${h}:${dpr}`
+      if (page.stale || page.key !== key) {
+        page.stale = false
+        page.key = key
+        page.canvas.width = Math.round(w * dpr)
+        page.canvas.height = Math.round(h * dpr)
+        const pc = page.canvas.getContext('2d')!
+        pc.setTransform(dpr, 0, 0, dpr, 0, 0)
+        pc.fillStyle = rgbCss(surface)
+        pc.fillRect(0, 0, w, h)
+        drawDom(pc, document.body, {
+          origin: at, region: { ...at, right: at.left + w, bottom: at.top + h },
+          skip: el => el === root || el.hasAttribute('data-glass-skip'),
+          onStale: () => { page.stale = true; again() },
+        })
+      }
+      back.drawImage(page.canvas, -padX, -padTop, w, h)
+      if (backdrop && backdrop !== canvas && backdrop.width > 1) {
+        const rect = backdrop.getBoundingClientRect()
+        back.drawImage(backdrop, rect.left - box.left, rect.top - box.top, rect.width, rect.height)
+      }
+      const highlight = clearing < 1 && root.querySelector('[data-glass-highlight]')
+      if (highlight) {
+        back.globalAlpha = 1 - clearing
+        back.fillStyle = getComputedStyle(highlight).backgroundColor
+        back.fill(pill)
+        back.globalAlpha = 1
+      }
+    }
 
     let target: Box | null = null
     let active = false
@@ -202,7 +144,6 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
     /** Corner radius (px) of a rounded-rectangle lens; it travels with the size. */
     const mr: Spring = { x: 0, v: 0 }
     const press: Spring = { x: 0, v: 0 }
-    const stretch: Spring = { x: 0, v: 0 }
     /** The size of glass that appears apart from the selection: it grows out of the press, 0 to 1. */
     const bud: Spring = { x: 1, v: 0 }
     const place = (b: Box) => {
@@ -213,13 +154,13 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
       mr.x = b.r ?? Math.min(b.w, b.h) / 2
       mx.v = my.v = mw.v = mh.v = mr.v = 0
     }
-    const dragOptions = tabBar ? '[data-glass-option]:enabled' : OPTIONS
-    const options = () =>
-      [...root.querySelectorAll<HTMLElement>(dragOptions)].map((el) => {
-        const a = root.getBoundingClientRect()
+    const options = () => {
+      const a = root.getBoundingClientRect()
+      return [...root.querySelectorAll<HTMLElement>(OPTIONS)].map((el) => {
         const b = el.getBoundingClientRect()
         return { el, x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, w: b.width, h: b.height }
       })
+    }
     const isColumn = (list: ReturnType<typeof options>) =>
       list.length >= 2 &&
       Math.min(...list.map((o) => o.x + o.w / 2)) > Math.max(...list.map((o) => o.x - o.w / 2)) &&
@@ -230,8 +171,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
         const attr = root.getAttribute('aria-orientation') ?? root.getAttribute('data-orientation')
         vertical = attr === 'vertical' || attr === 'horizontal' ? attr === 'vertical' : isColumn(options())
       }
-      // The tab bar reserves gestures on enabled buttons for the entire press.
-      if (!tabBar) root.style.touchAction = vertical ? 'pan-x' : 'pan-y'
+      root.style.touchAction = vertical ? 'pan-x' : 'pan-y'
     }
     const clampGoal = (x: number, y: number, all: ReturnType<typeof options>, near: ReturnType<typeof options>[number], r: number | null): Box => {
       if (vertical) {
@@ -259,7 +199,6 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
     const stop = () => {
       active = false
       press.x = press.v = 0
-      stretch.x = stretch.v = 0
       apart = leaving = false
       bud.x = 1
       bud.v = 0
@@ -279,6 +218,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
       if (active || !target) return
       place(target)
       active = true
+      page.stale = true
     }
 
     const view: GlassView = {
@@ -301,22 +241,15 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
           const near = nearest(px, py, all)
           if (near && all.length) goal = clampGoal(px, py, all, near, target.r)
         } else if (apart) goal = { x: mx.x, y: my.x, w: mw.x, h: mh.x, r: target.r } // Let go, it stays where it appeared.
-        const spring = dragging || (tabBar && pressed) ? SPRINGS.drag : SPRINGS.slide
-        // Keep braking at the same rate on release. Switching to the slower slide
-        // mid-flight carries a quick tap past the first or last tab.
-        const a = stepSpring(mx, goal.x, tabBar ? SPRINGS.drag : spring, dt)
-        // Stretch the moving tab, never its centre. On release the shape can
-        // rebound without carrying the selection past either end of the bar.
-        const stretching = tabBar && stepSpring(stretch, dragging ? clamp(Math.abs(mx.v) / 1600) : 0,
-          dragging ? SPRINGS.drag : SPRINGS.press, dt)
+        const spring = dragging ? SPRINGS.drag : SPRINGS.slide
+        const a = stepSpring(mx, goal.x, spring, dt)
         const b = stepSpring(my, goal.y, spring, dt)
         const c = stepSpring(mw, goal.w, spring, dt)
         const d = stepSpring(mh, goal.h, spring, dt)
         const f = goal.r !== null && stepSpring(mr, goal.r, spring, dt)
         // The lens stays clear until it is within 6 % of an option's size along its axis from its target.
         const traveling = !dragging && Math.hypot(mx.x - goal.x, my.x - goal.y) > (vertical ? target.h : target.w) * 0.06
-        // A tab bar already lights on press. Repeated landing flashes would stack on quick taps.
-        if (!tabBar && wasTraveling && !traveling && !pressed && !apart && !leaving) engine.light(view, { brief: true })
+        if (wasTraveling && !traveling && !pressed && !apart && !leaving) engine.light(view, { brief: true })
         wasTraveling = traveling
         // Glass apart from the selection stays clear, on its way out too.
         const open = pressed || traveling || apart
@@ -328,7 +261,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
           stop()
           return false
         }
-        const moving = a || b || c || d || e || f || g || stretching
+        const moving = a || b || c || d || e || f || g
         // The lens has landed, and stays for as long as its light does: handed back to the flat
         // highlight sooner, the rest of the light would go out in one frame.
         if (!moving && !pressed && !apart && !engine.lit(view)) stop()
@@ -342,12 +275,8 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
         if (s < 0.02) return null
         const p = clamp(press.x, -0.12, MAX_PRESS)
         const pc = clamp(press.x)
-        // Hide the original tab text before refraction moves its copy far enough
-        // to see both. A shallow tap still shows mostly the live label.
-        const clear = tabBar ? smooth(0.1, 0.8, pc) : pc
-        const frost = 1 - clear
-        // Reserve the full swell for wide tabs without resizing the canvas on each frame.
-        const padX = tabBar ? Math.max(16, Math.ceil(target.w / 2 * TRAVEL_W * MAX_PRESS) + 6) : 16
+        const frost = 1 - pc
+        const padX = 16
         // Room for the larger of the lens and its target: it may travel between sizes.
         const tall = Math.max(target.h, mh.x)
         const padTop = Math.round(tall * 0.3 + 6)
@@ -356,18 +285,15 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
         // Crossfade the clear lens into the CSS highlight over the actual backdrop.
         // The shader mixes opaque colours, so give it only the tint's share of the visible layer.
         const tint = frost * highlightAlpha
-        const opacity = clear + tint
+        const opacity = overGlass ? 1 : pc + tint
         if (highlightAlpha < 1 || canvas.style.opacity) canvas.style.opacity = opacity < 1 ? String(opacity) : ''
         // The optics follow the lens's own height, so they scale as it changes size.
         const unit = (mh.x / OPTION_UNITS) * s
         const swell = 1 + TRAVEL_H * p
-        const extension = Math.min(4, mw.x * 0.04) * stretch.x * pc
-        const hx = (mw.x / 2) * (1 + TRAVEL_W * p) * s + extension
-        const hy = (mh.x / 2) * swell * s - extension * 0.4
-        // Spread the tab lens's bend over a wider band so the rim doesn't
-        // sample the same icon or label twice. Ease it out as the DOM shows through.
-        const tabBand = 0.6 * Math.min(hx, hy) / unit
-        const lift = tabBar ? pc * pc : pc
+        const hx = (mw.x / 2) * (1 + TRAVEL_W * p) * s
+        const hy = (mh.x / 2) * swell * s
+        const frosted = glass.value === 'frosted'
+        const dark = root.dataset.glassTone === 'dark'
         const bevel = lerp(OPTION_UNITS * 0.42, 62 * OPTICS, pc)
         const pill = target.r === null
         // The highlight's corners, growing with the glass; a pill stays a pill.
@@ -387,13 +313,12 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
           // Shading deeper than a square corner would meet in diagonal seams: the bevel stays
           // within the corner, and the bend keeps the depth it has on a pill.
           bevel: pill ? bevel : Math.min(bevel, (radius / unit) * 1.2),
-          band: tabBar ? tabBand : pill ? undefined : bevel * 0.35,
+          band: pill ? undefined : bevel * 0.35,
           shadow: 0.12 * lerp(0.55, 1, pc),
           shadowSoftness: 34 * OPTICS * lerp(0.6, 1, pc),
           shadowOffset: 22 * OPTICS * lerp(0.5, 1, pc),
           strength: pc,
-          // A narrow glint keeps the rim visible even over a blank part of the bar.
-          tune: tabBar ? { iridescence: { intensity: 0.32 * pc, angle: -0.35, width: 3 } } : undefined,
+          face: frosted ? faceOf('frosted', hx * 2, hy * 2, dark) : undefined,
           color,
           surface,
           edgeClear: 0,
@@ -401,28 +326,26 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
             paint: (back, front) => {
               back.translate(padX, padTop)
               front.translate(padX, padTop)
-              // The bar already drew the page with its tint and blur. Refract that
-              // layer beneath the icons, without capturing the moving lens itself.
-              if (backdrop) {
-                const rect = backdrop.getBoundingClientRect()
-                back.drawImage(backdrop, rect.left - box.left, rect.top - box.top, rect.width, rect.height)
+              if (overGlass) {
+                const shape = new Path2D()
+                shape.roundRect(mx.x - hx, my.x - hy, 2 * hx, 2 * hy, radius)
+                paintTrack(back, box, padX, padTop, padBottom, shape, pc)
               }
-              paintOptions(back, front, root, selectedColor, through, () => {
-                view.dirty = true
-                engine.wake()
-              })
+              paintOptions(back, front, root, selectedColor, through, again, frosted)
             },
-            refract: tabBar ? tabBand * 0.31 * lift : lerp(6, 37, pc) * OPTICS * lerp(0.06, 1, pc),
-            magnify: 0.12 * lift,
-            dispersion: (tabBar ? 0.2 : 0.12) * lift,
-            // The tab bar fades back to live text. Keep its texture sharp through
-            // that handoff and soften only the bent pixels at the rim.
-            blurCenter: tabBar ? 0 : lerp(0.35, 4, frost),
-            blurEdge: tabBar ? 0.8 : lerp(2.2, 4, frost),
-            frost: opacity > 0 ? tint / opacity : 0,
+            tab: frosted ? {
+              lift: Math.max(pc, 1e-4), size: Math.max(0, p), zoom: 1 + 0.16 * Math.max(0, p),
+              dark, px: (2 * hy) / 78,
+            } : undefined,
+            refract: lerp(6, 37, pc) * OPTICS * lerp(0.06, 1, pc),
+            magnify: 0.12 * pc,
+            dispersion: 0.12 * pc,
+            blurCenter: overGlass ? 0.35 * pc : lerp(0.35, 4, frost),
+            blurEdge: overGlass ? 2.2 * pc : lerp(2.2, 4, frost),
+            frost: !overGlass && opacity > 0 ? tint / opacity : 0,
           },
           cursorLight: true,
-          pointerLight: tabBar ? 'follow' : true,
+          pointerLight: true,
           // What the lens's rim mirrors while it travels (clear): the page around the options.
           reflection: {
             height: tall,
@@ -515,7 +438,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
       }
       if (!slide || byKey || !next || !old || !view.visible || reduced.matches) {
         target = next
-        if (active && (!pressed || (tabBar && !next))) stop()
+        if (active && !pressed) stop()
         return
       }
       selectedColor = keepColor
@@ -605,7 +528,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
     }
     const onDown = (e: PointerEvent) => {
       byKey = false
-      if (e.button !== 0 || finger !== -1 || reduced.matches || !target || !view.visible || (tabBar && !e.isPrimary)) return
+      if (e.button !== 0 || finger !== -1 || reduced.matches || !target || !view.visible) return
       const option = e.target instanceof Element ? e.target.closest(OPTIONS) : null
       if (!option || option.matches('[data-glass-option]:disabled')) return
       clearTimeout(holdTimer)
@@ -621,7 +544,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
       // The glass opens where the press lands. On the selected option the lens opens in place,
       // at once. On another, a quick click sends the lens travelling as ever; held (HOLD) or
       // dragged, the press has glass appear under it.
-      const other = !tabBar && !active && !option.querySelector('[data-glass-highlight]') && !option.matches(':disabled, [aria-disabled="true"], [data-disabled]')
+      const other = !active && !option.querySelector('[data-glass-highlight]') && !option.matches(':disabled, [aria-disabled="true"], [data-disabled]')
       if (other) holdTimer = window.setTimeout(appear, HOLD)
       else start()
       addEventListener('pointermove', onMove)
@@ -636,39 +559,62 @@ watch(() => [canvasRef.value, props.disabled, props.orientation] as const, ([can
       if (finger !== -1) e.preventDefault()
     }
     root.addEventListener('pointerdown', onDown)
-    if (tabBar) root.addEventListener('lostpointercapture', onUp)
     root.addEventListener('keydown', onKey, { capture: true })
     root.addEventListener('dragstart', onDragStart)
     const touchAction = root.style.touchAction
     syncOrientation()
     const mo = new MutationObserver(() => syncOrientation())
     mo.observe(root, { attributes: true, attributeFilter: ['aria-orientation', 'data-orientation'] })
+    // Text behind the track gets in the way of the options' own: the container says so (`data-glass-over-text`), and its owner's CSS covers more there.
+    let looked = ''
+    let looking = 0
+    const look = () => {
+      if (!view.visible || overGlass) return
+      const r = root.getBoundingClientRect()
+      // (Carried along by the page it has the same page behind it.)
+      const at = `${Math.round(r.left + scrollX)}:${Math.round(r.top + scrollY)}`
+      if (at === looked) return
+      looked = at
+      root.toggleAttribute('data-glass-over-text', textBehind(root))
+    }
+    const onScroll = (e: Event) => {
+      if (e.target instanceof Element) looked = ''
+      clearTimeout(looking)
+      looking = window.setTimeout(look, 120)
+    }
+    if (!overGlass) addEventListener('scroll', onScroll, { passive: true, capture: true })
     const io = new IntersectionObserver(([entry]) => {
       view.visible = entry.isIntersecting
+      look()
     })
     io.observe(root)
     const ro = new ResizeObserver(() => {
+      looked = ''
+      look()
       syncOrientation()
       sync(false)
     })
     ro.observe(root)
     engine.add(view)
-    if (backdrop) layerRedraws.set(backdrop, () => {
+    if (glass.value === 'frosted') engine.prepare()
+    if (backdrop && backdrop !== canvas) layerRedraws.set(backdrop, () => {
       if (!active) return
       view.repaint = true
       engine.wake()
     })
 
     onCleanup(() => {
-      if (backdrop) layerRedraws.delete(backdrop)
+      if (backdrop && backdrop !== canvas) layerRedraws.delete(backdrop)
       engine.remove(view)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       canvas.style.opacity = ''
       io.disconnect()
+      clearTimeout(looking)
+      removeEventListener('scroll', onScroll, { capture: true })
+      root.removeAttribute('data-glass-over-text')
       ro.disconnect()
       mo.disconnect()
       root.removeEventListener('pointerdown', onDown)
-      if (tabBar) root.removeEventListener('lostpointercapture', onUp)
       root.removeEventListener('keydown', onKey, { capture: true })
       root.removeEventListener('dragstart', onDragStart)
       removeEventListener('pointermove', onMove)

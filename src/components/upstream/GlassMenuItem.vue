@@ -22,8 +22,7 @@ const motion = 'overflow-visible! origin-(--transform-origin) transition-[opacit
     </MenuSubTrigger>
     <MenuSubContent data-glass-skip="" :side-offset="14" :align-offset="-6">
       <template #render="{ props: contentProps, children }">
-        <GlassCard v-bind="contentProps" :tint="SURFACE_CARD.tint" :blur="SURFACE_CARD.blur"
-          :optics="SURFACE_CARD.optics" :class="[surface, motion]"><component :is="children" /></GlassCard>
+        <GlassCard v-bind="{ ...contentProps, ...SURFACE_CARD }" :class="[surface, motion]"><component :is="children" /></GlassCard>
       </template>
       <div class="flex flex-col">
         <GlassMenuItem v-for="(child, index) in item.items" :key="child.value" :item="child" :index="index" @select="emit('select', $event)" />

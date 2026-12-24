@@ -5,7 +5,7 @@ import { computed, ref, shallowRef, watch } from 'vue'
 import GlassToastItem from './upstream/GlassToastItem.vue'
 import GlassToastHead from './upstream/GlassToastHead.vue'
 import { BLUR, DARK, GAP, HEAD, OPTICS, ROW, TINT } from './upstream/toast-motion'
-import type { GlassOptics } from './upstream/layer'
+import { panelOptics, type GlassOptics } from './upstream/layer'
 
 const props = withDefaults(defineProps<{
   gather?: boolean; side?: 'top' | 'bottom'; align?: 'start' | 'center' | 'end'; offset?: number;
@@ -50,11 +50,7 @@ watch(count, (count, _, cleanup) => {
   cleanup(() => clearTimeout(timer))
 })
 
-const glass = computed(() => ({
-  ...OPTICS, ...props.optics,
-  dark: { ...DARK, ...(props.optics?.borderColor ? { borderColor: props.optics.borderColor } : null),
-    ...(props.optics?.borderAlpha !== undefined ? { borderAlpha: props.optics.borderAlpha } : null), ...props.optics?.dark },
-}))
+const glass = computed(() => panelOptics(OPTICS, DARK, props.optics))
 const lift = computed(() => props.side === 'bottom'
   ? headed.value
     ? `calc(-1 * (var(--toast-stack-height, 0px) + (var(--toast-count, 1) - 1) * ${GAP}px + ${HEAD - ROW}px))`

@@ -8,7 +8,7 @@ import { t } from '../locale'
 </script>
 
 <template>
-  <GlassMenu>
+  <GlassMenu surface="hybrid">
     <GlassButtonGroup :label="t('邮件操作', 'Message actions')">
       <GlassButtonGroupItem><Archive aria-hidden="true" /> {{ t('归档', 'Archive') }}</GlassButtonGroupItem>
       <GlassMenuTrigger as-child :aria-label="t('更多邮件操作', 'More message actions')">

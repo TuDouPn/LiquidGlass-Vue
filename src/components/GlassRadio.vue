@@ -46,6 +46,12 @@ const sim = {
 }
 let pressed = false
 
+const optics = computed(() => {
+  const scaled = scaleOptics(sliderOptics, (BOX * CAP * swell.value) / 120)
+  return { ...scaled, restRefraction: scaled.refraction * REST_BEND, cornerRadius: dimensions.value.radius * CAP * swell.value }
+})
+// The ring is constant across the press and selection springs.
+let ring: { box: number; color: string | undefined; accent: string; deep: string; gradient: CanvasGradient } | undefined
 const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
   const { width, height, unit } = dimensions.value
   return {
@@ -100,13 +106,16 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
           if (canvasRef.value) bg.fillStyle = getComputedStyle(canvasRef.value).color
           custom = bg.fillStyle
         }
-        const tones = fillTones(tokens.accent, tokens.accentDeep, custom)
         const cx = x + box / 2
         const cy = y + box / 2
-        const gradient = bg.createRadialGradient(cx, cy, (box / 2) * EDGE_START, cx, cy, box / 2)
-        gradient.addColorStop(0, tones.center)
-        gradient.addColorStop(1, tones.rim)
-        bg.fillStyle = gradient
+        if (!ring || ring.box !== box || ring.accent !== tokens.accent || ring.deep !== tokens.accentDeep || ring.color !== custom) {
+          const tones = fillTones(tokens.accent, tokens.accentDeep, custom)
+          const gradient = bg.createRadialGradient(cx, cy, box / 2 * EDGE_START, cx, cy, box / 2)
+          gradient.addColorStop(0, tones.center)
+          gradient.addColorStop(1, tones.rim)
+          ring = { box, color: custom, accent: tokens.accent, deep: tokens.accentDeep, gradient }
+        }
+        bg.fillStyle = ring.gradient
         bg.fill()
         const d = Math.max(0, s.dot.x)
         bg.beginPath()
@@ -115,9 +124,7 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
         bg.fill()
         bg.restore()
       }
-      const scaled = scaleOptics(sliderOptics, (BOX * CAP * swell.value) / 120)
-      const o = { ...scaled, restRefraction: scaled.refraction * REST_BEND, cornerRadius: radius * CAP * swell.value }
-      const lens = pressedLens(s.press.x, { w: BOX * CAP, h: BOX * CAP }, { w: BOX * CAP * swell.value, h: BOX * CAP * swell.value }, 0, o)
+      const lens = pressedLens(s.press.x, { w: BOX * CAP, h: BOX * CAP }, { w: BOX * CAP * swell.value, h: BOX * CAP * swell.value }, 0, optics.value)
       lens.radius = radius * (lens.hy / (BOX / 2))
       return { ...lens, x: MARGIN.x + BOX / 2, y: MARGIN.top + BOX / 2, stretchX: 1, stretchY: 1, shiftX: 0 }
     },
@@ -147,10 +154,10 @@ watch(on, () => invalidate())
         :style="{ color, left: -MARGIN.x * dimensions.unit + 'px', top: -MARGIN.top * dimensions.unit + 'px',
           width: dimensions.width + 'px', height: dimensions.height + 'px' }" />
     </Radio>
-    <label v-if="label" :for="id" class="relative flex cursor-pointer flex-col justify-center select-none"
-      :class="disabled ? 'cursor-not-allowed opacity-40' : ''" :style="{ minHeight: dimensions.box + 'px' }">
+    <label v-if="label" :for="id" class="relative flex flex-col justify-center select-none"
+      :class="disabled ? 'cursor-not-allowed opacity-40' : 'cursor-pointer'" :style="{ minHeight: dimensions.box + 'px' }">
       <span class="text-[13px] leading-5 font-medium text-neutral-900 dark:text-white">{{ label }}</span>
-      <span v-if="description" class="text-[12px] text-neutral-500">{{ description }}</span>
+      <span v-if="description" class="text-[12px] text-neutral-600 dark:text-neutral-400">{{ description }}</span>
     </label>
   </div>
 </template>

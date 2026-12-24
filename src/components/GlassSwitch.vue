@@ -1,10 +1,11 @@
 <script setup lang="ts">
 // Liquid Glass UI, MIT. Canvas rendering and motion from upstream 476bd84.
 import { Switch as SwitchControl } from '@ui-sdk/vue/switch'
-import { computed, useId } from 'vue'
+import { computed, useId, watch } from 'vue'
 import { drawTrack, scaleOptics } from './upstream/controls/glass/draw'
 import { PRESS, pressedLens, saturate, sliderOptics, stepSpring, type Spring } from './upstream/controls/glass/physics'
 import { useGlassCanvas } from './upstream/controls/glass/useGlassCanvas'
+import { glassTokens } from './upstream/controls/glass/tokens'
 // Design units: a 60-unit-tall track with a 51-unit frosted knob (iOS proportions).
 const TRACK = { w: 137, h: 60 }
 const KNOB = { w: 81, h: 51 }
@@ -128,8 +129,16 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
   }
 
 
+watch(() => props.disabled, disabled => {
+  if (!disabled) return
+  drag = null
+  sim.dragPos = null
+  sim.pressed = pointerToggled = false
+  invalidate()
+}, { flush: 'sync' })
+
 function onCheckedChange(next: boolean, details: { cancel: () => void }) {
-  if (pointerToggled) {
+  if (props.disabled || pointerToggled) {
     pointerToggled = false
     details.cancel()
     return
@@ -146,17 +155,21 @@ function onCheckedChange(next: boolean, details: { cancel: () => void }) {
       @pointerup="onPointerUp" @pointercancel="onPointerUp"
       class="glass-native relative shrink-0 cursor-pointer touch-none rounded-full disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF]"
       :style="{ width: dimensions.w + 'px', height: dimensions.h + 'px' }">
-      <span v-if="!ready" class="absolute inset-0 rounded-full" :class="on ? 'bg-[#3291FF]' : 'bg-neutral-600'" aria-hidden="true">
-        <span class="absolute inset-y-[7.5%] w-[59%] rounded-full bg-white shadow-sm" :class="on ? 'right-[3.3%]' : 'left-[3.3%]'" />
+      <span v-if="!ready" class="pointer-events-none absolute inset-0 rounded-full bg-[#c6c5c9] dark:bg-[#34353b]" aria-hidden="true"
+        :style="{ backgroundColor: on ? color ?? glassTokens.light.accent : theme && glassTokens[theme].track }">
+        <span class="absolute box-border rounded-full border border-black/10 bg-white shadow-sm motion-safe:transition-transform"
+          :style="{ left: PAD * dimensions.unit + 'px', top: PAD * dimensions.unit + 'px',
+            width: KNOB.w * dimensions.unit + 'px', height: KNOB.h * dimensions.unit + 'px',
+            transform: `translateX(${on ? travel * dimensions.unit : 0}px)` }" />
       </span>
       <canvas ref="canvasRef" aria-hidden="true" class="pointer-events-none absolute"
         :style="{ left: -MARGIN.x * dimensions.unit + 'px', top: -MARGIN.top * dimensions.unit + 'px',
           width: (TRACK.w + MARGIN.x * 2) * dimensions.unit + 'px',
           height: (TRACK.h + MARGIN.top + MARGIN.bottom) * dimensions.unit + 'px' }" />
     </SwitchControl>
-    <label v-if="label" :for="id" class="relative flex cursor-pointer flex-col select-none">
+    <label v-if="label" :for="id" :class="disabled ? 'cursor-not-allowed opacity-40' : 'cursor-pointer'" class="relative flex flex-col select-none">
       <span class="text-[13px] font-medium text-neutral-900 dark:text-white">{{ label }}</span>
-      <span v-if="description" class="text-[12px] text-neutral-500">{{ description }}</span>
+      <span v-if="description" class="text-[12px] text-neutral-600 dark:text-neutral-400">{{ description }}</span>
     </label>
   </div>
 </template>

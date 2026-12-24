@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { GlassSurface } from './upstream/glass-surface'
 // Liquid Glass UI, MIT. Based on upstream glass-popover.tsx at 476bd84.
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/vue/popover'
 import GlassPopupAnchor from './upstream/GlassPopupAnchor.vue'
@@ -8,11 +9,12 @@ import type { GlassTempo } from './upstream/engine'
 import { OVER_CENTER, OVER_EDGE, useGlassPopup } from './upstream/popup'
 
 const props = withDefaults(defineProps<{
+  surface?: GlassSurface
   label?: string; trigger?: string; from?: 'top' | 'bottom'; over?: 'center' | 'edge'; tempo?: GlassTempo;
   side?: 'top' | 'right' | 'bottom' | 'left'; align?: 'start' | 'center' | 'end'; sideOffset?: number;
 }>(), { label: '浮层', from: 'bottom', over: 'center', side: 'bottom', align: 'center' })
 const opened = defineModel<boolean>({ default: false })
-const popup = useGlassPopup(() => ({ opening: 'morph', from: props.from, tempo: props.tempo }))
+const popup = useGlassPopup(() => ({ surface: props.surface, opening: 'morph', from: props.from, tempo: props.tempo }))
 </script>
 
 <template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { t } from '../locale'
-import { GlassCarousel } from '../../components'
+import { GlassCarousel, GlassSurfaceProvider } from '../../components'
 
 const sessions = computed(() => [
   { id: 'water', label: t('沿河晨跑', 'Run along the river'), time: '07:30', color: '#27657a' },
@@ -18,16 +18,18 @@ const labels = computed(() => ({
 </script>
 
 <template>
-  <div class="reel-sample">
-    <GlassCarousel :items="sessions" :label="t('周末日程', 'Weekend schedule')" :labels="labels" orientation="vertical" :height="300" :default-page="2" bend>
-      <template #default="{ item }">
-        <div class="session" :style="{ backgroundColor: item.color }">
-          <time :datetime="item.time">{{ item.time }}</time>
-          <strong>{{ item.label }}</strong>
-        </div>
-      </template>
-    </GlassCarousel>
-  </div>
+  <GlassSurfaceProvider surface="hybrid">
+    <div class="reel-sample">
+      <GlassCarousel :items="sessions" :label="t('周末日程', 'Weekend schedule')" :labels="labels" orientation="vertical" :height="300" :default-page="2" bend>
+        <template #default="{ item }">
+          <div class="session" :style="{ backgroundColor: item.color }">
+            <time :datetime="item.time">{{ item.time }}</time>
+            <strong>{{ item.label }}</strong>
+          </div>
+        </template>
+      </GlassCarousel>
+    </div>
+  </GlassSurfaceProvider>
 </template>
 
 <style scoped>

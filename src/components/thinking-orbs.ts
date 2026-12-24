@@ -43,6 +43,15 @@ export function createOrbRenderer(ctx: CanvasRenderingContext2D, size: number) {
     const y = 2 * v - 1
     return { v, y, radius: sqrt(1 - y * y) }
   })
+  // Two interleaved rings supply every angle of the fixed radar grid
+  // and the breathing halo. Their projection does not change with time.
+  const ringX = new Float64Array(columns * 2)
+  const ringY = new Float64Array(columns * 2)
+  for (let i = 0; i < ringX.length; i++) {
+    const angle = i * Math.PI / columns
+    ringX[i] = cos(angle)
+    ringY[i] = sin(angle)
+  }
   const points = new Float32Array(count * 3)
   const from = new Float32Array(points.length)
   const lineDots = Math.floor(columns * .8)
@@ -80,6 +89,8 @@ export function createOrbRenderer(ctx: CanvasRenderingContext2D, size: number) {
     const tilt = .35 + .28 * sin(time * .85)
     const ct = cos(tilt), st = sin(tilt)
     const scan = time * 2.3 - Math.PI / 2
+    const scanX = state === 'searching' ? cos(scan) : 0
+    const scanY = state === 'searching' ? sin(scan) : 0
     const breath = state === 'idle' ? .5 + .5 * sin(time * 1.8) : 0
     const spacing = state === 'planning' ? .46 + .1 * sin(time * 2) : 0
     if (state === 'listening') {
@@ -96,6 +107,10 @@ export function createOrbRenderer(ctx: CanvasRenderingContext2D, size: number) {
       : state === 'solving' ? nodes
       : state === 'writing' ? lineDots * textWidths.length
       : state === 'working' ? rows * 3 : count
+    // Once the listening bars settle all their dots have the same opacity
+    // and radius. Submit the opaque dots as one canvas path.
+    const together = state === 'listening' && mix === 1
+    if (together) ctx.beginPath()
     drawn = mix < 1 ? count : active
     for (let i = 0; i < drawn; i++) {
       const u = (i % columns) / columns
@@ -111,10 +126,10 @@ export function createOrbRenderer(ctx: CanvasRenderingContext2D, size: number) {
         case 'idle': {
           flat = true
           a = 0
-          const angle = i * Math.PI / columns
           const ring = i === 0 ? 0 : .62 + .25 * breath
-          radius = ring * cos(angle)
-          y = ring * sin(angle)
+          const point = i % ringX.length
+          radius = ring * ringX[point]
+          y = ring * ringY[point]
           light = i === 0 ? 1 : .8 - .4 * breath
           weight = i === 0 ? 2 + breath : 1
           break
@@ -151,15 +166,17 @@ export function createOrbRenderer(ctx: CanvasRenderingContext2D, size: number) {
           // Radar sweep with a fading wake and fixed echoes.
           flat = true
           a = 0
-          const angle = phase + (Math.floor(i / columns) % 2) * Math.PI / columns
+          const odd = Math.floor(i / columns) % 2
+          const point = (i % columns) * 2 + odd
+          const angle = phase + odd * Math.PI / columns
           const distance = v + .5 / rows
           const lag = ((scan - angle) % tau + tau) % tau
-          radius = distance * cos(angle)
-          y = distance * sin(angle)
+          radius = distance * ringX[point]
+          y = distance * ringY[point]
           light = (distance > .99 ? .58 : .10) + .77 * Math.exp(-lag * 1.55)
           if (i < rows) {
-            radius = cos(scan) * i / rows
-            y = sin(scan) * i / rows
+            radius = scanX * i / rows
+            y = scanY * i / rows
             light = 1
           } else if (i % columns === 0 && Math.floor(i / columns) % 2 === 1) {
             const bearing = i / columns * 2.4
@@ -232,9 +249,17 @@ export function createOrbRenderer(ctx: CanvasRenderingContext2D, size: number) {
         }
         ctx.stroke()
       }
-      ctx.globalAlpha = Math.min(1, alpha)
-      ctx.beginPath()
-      ctx.arc(px, py, (.245 + .21 * alpha) * weight / rows, 0, tau)
+      const r = (.245 + .21 * alpha) * weight / rows
+      if (together) ctx.moveTo(px + r, py)
+      else {
+        ctx.globalAlpha = Math.min(1, alpha)
+        ctx.beginPath()
+      }
+      ctx.arc(px, py, r, 0, tau)
+      if (!together) ctx.fill()
+    }
+    if (together) {
+      ctx.globalAlpha = 1
       ctx.fill()
     }
   }
