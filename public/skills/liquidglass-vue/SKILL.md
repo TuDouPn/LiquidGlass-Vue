@@ -22,7 +22,7 @@ import '@thegw/liquidglass-vue/style.css'
 
 ## Find the right component
 
-Read the [documentation index](https://www.shenduzhiyou.com/llms.txt). Follow the Markdown link for each component you need. Its documentation contains the intended use, API, accessibility notes, and Vue examples.
+Read the [documentation index](https://www.liquidglass-vue.cn/llms.txt). Follow the Markdown link for each component you need. Its documentation contains the intended use, API, accessibility notes, and Vue examples.
 
 - Use `GlassButton` for a direct action, `GlassActionButton` for asynchronous progress, or `GlassSlideToConfirm` for deliberate confirmation.
 - Choose `liquid`, `frosted` or `hybrid` with the component's `surface` prop or a parent `GlassSurfaceProvider`. A local choice takes precedence over the nearest provider. Without either, the library defaults to `liquid`, including cards and tab bars. The component documentation examples opt into `hybrid`. Hybrid cards switch to liquid on dark backgrounds. Only cards add `surface="clear"`. Their `adaptive` prop controls background contrast for frosted and clear surfaces.

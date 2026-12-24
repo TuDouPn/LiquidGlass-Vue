@@ -6,7 +6,7 @@
 
 An open-source Liquid Glass component library for Vue 3. Glass surfaces refract the colors and patterns behind them in real time, with highlights and subtle color dispersion around the edges. The project includes 26 components, a sweep transition, and bilingual Chinese and English documentation with interactive demos, source examples, and API references.
 
-[Watch the video](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4) · [Live demo](https://www.shenduzhiyou.com/) · [Local preview](#local-preview) · [Installation](#installation) · [Components](#components) · [Contributing](#contributing)
+[Watch the video](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4) · [Live demo](https://www.liquidglass-vue.cn/) · [Local preview](#local-preview) · [Installation](#installation) · [Components](#components) · [Contributing](#contributing)
 
 ## Local preview
 
@@ -90,7 +90,7 @@ In the [music notifications example](src/site/examples/sheet-variants.vue), choo
 
 Set `exitAnimation` on [GlassSwipeList](src/site/examples/swipe-list-variants.vue) to `particles` (default), `slide`, `scale`, `fold`, or `liquid`. For example, `<GlassSwipeList :items="items" exit-animation="liquid" />` makes each removed row merge into a drop as the following rows move up. Use stable item IDs and keep the list mounted with an empty array when clearing it. Reduced motion skips the animation.
 
-Choose a material preset in the [Glass Playground](https://www.shenduzhiyou.com/playground), adjust refraction, dispersion and blur, and drag the glass to see the effect. You can also use a local photo as the background. Images stay in your browser.
+Choose a material preset in the [Glass Playground](https://www.liquidglass-vue.cn/playground), adjust refraction, dispersion and blur, and drag the glass to see the effect. You can also use a local photo as the background. Images stay in your browser.
 
 With `focusableWhenDisabled`, a disabled `GlassActionButton` stays in the keyboard tab order. Disabled, pending and successful buttons block repeated submits.
 
