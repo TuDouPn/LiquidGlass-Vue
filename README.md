@@ -2,6 +2,8 @@
 
 **简体中文** · [English](README.en.md)
 
+本分支正在规划 [uni-app x 蒸汽模式封装方案](uni-app-x/README.md)，先验证 Android 真机性能。下方安装说明适用于 Vue 版。
+
 [![观看 LiquidGlass-Vue 演示视频](docs/assets/readme-preview.png)](docs/assets/LiquidGlass-Vue-Macro-Square-SFX.mp4)
 
 为 Vue 3 打造的液态玻璃组件库。玻璃表面会实时折射背后的颜色和图案，边缘带有高光和轻微色散。项目包含 26 个组件、扫幕转场，以及带交互演示、源码和 API 说明的中英文文档站。
