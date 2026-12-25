@@ -16,6 +16,8 @@
 // COPY THIS FILE VERBATIM. Do not rewrite or "simplify" the shader: the look comes
 // from the exact constants below. MIT — https://github.com/bilalgursen/liquid-glass
 
+import { afterGpuWork, linkWhenReady } from './glass-gpu'
+
 export type Rgb = [number, number, number]
 export type Rgba = [number, number, number, number]
 
@@ -1039,9 +1041,8 @@ void main() {
 }
 `
 
-// Two programs come of it: the kit's own glass, and with FACE the one that also
-// draws a frosted face and a tab bar's lens. What is between the ifdefs is no part of the first:
-// even a branch it never takes would have the compiler round the rest differently.
+// FACE adds frosted glass and tab lenses. Only SHAPED needs the costly corner
+// polynomial in every distance sample, or the extra lighting of a card frame.
 const FRAGMENT = `#version 300 es
 precision highp float;
 uniform vec2 uSize, uCenter, uHalf, uLightDir, uRoom;
@@ -1050,12 +1051,23 @@ uniform float uUnit, uDevicePx, uRadius, uBevel, uBodyX, uBand, uFieldRadius;
 // right, bottom left. uCorners is their radius, uFieldCorners the radius the bend follows at each
 // (as uRadius and uFieldRadius, which all four equal on every other glass).
 uniform vec4 uCorners, uFieldCorners;
+// An isolated lens has no neighbouring surfaces, blobs or droplets. Resolve
+// these conditions at compile time in every normal, shadow and reflection tap.
+#ifdef SINGLE
+const vec3 uDrop = vec3(0.0);
+const float uDropCount = 0.0;
+const vec2 uBlobShape = vec2(0.0);
+const float uNearCount = 0.0;
+#else
 uniform vec3 uDrop;
+uniform float uDropCount;
+uniform vec2 uBlobShape;
+uniform float uNearCount;
+#endif
 // More droplets (GlassLens.droplets), four at most: centre, radius, bridge softness.
 uniform vec4 uDrops[4];
-uniform float uDropCount;
 uniform vec4 uBlob;
-uniform vec2 uBlobShape, uBlobNeck, uBlobFade;
+uniform vec2 uBlobNeck, uBlobFade;
 uniform float uRim, uCaustic, uInner, uTopRefl, uTopBase, uRimWidth, uFresnel;
 uniform vec4 uIridescence;
 uniform float uShadow, uShadowSoft, uShadowOffset, uShadowFlush;
@@ -1121,7 +1133,6 @@ uniform vec2 uUnder;
 // uNearGlow and uNearLight (as uGlow and uLight).
 // uNearPair: 1 = that glass's canvas lies over this one's; how joined the two are (0 = apart, 1 =
 // the bridge between them has some body: the light of a press on either fills both).
-uniform float uNearCount;
 uniform vec4 uNear[4], uNearShape[4], uNearTint[4], uNearLine[4], uNearLook[4], uNearShade[4], uNearMirror[4], uNearGlow[4], uNearLight[4];
 uniform vec2 uNearPair[4];
 // How far the light of a press runs into the glass it reaches before it has faded (× its half height).
@@ -1299,7 +1310,7 @@ float roundRect(vec2 p, vec2 b, float r) {
   vec2 q = abs(p) - b + r;
   return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
 }
-#ifdef FACE
+#ifdef SHAPED
 // Corners that ease into the edges: a squircle at smoothing 0.8125, that of
 // github.com/unzoid/liquid-glass (corners.glsl, MIT, notice in glass-surface.ts), its fit as it
 // stands. A corner of radius r keeps a circular arc in its middle and leaves it over a stretch that
@@ -1340,7 +1351,7 @@ float squircle(vec2 p, vec2 b, float r, float much) {
 // The body: a rounded box with a radius of its own in each corner. (The four distances agree
 // where the quadrants meet: away from a corner, a rounded box does not depend on its radius.)
 float bodyRect(vec2 p, vec4 r) {
-#ifdef FACE
+#ifdef SHAPED
   if (uFaceMade.y > 0.0) return squircle(p, uHalf, p.x < 0.0 ? (p.y < 0.0 ? r.x : r.w) : (p.y < 0.0 ? r.y : r.z), uFaceMade.y);
 #endif
   return roundRect(p, uHalf, p.x < 0.0 ? (p.y < 0.0 ? r.x : r.w) : (p.y < 0.0 ? r.y : r.z));
@@ -1366,7 +1377,7 @@ float bodyShape(vec2 p) {
   return body;
 }
 float blobRect(vec2 p) {
-#ifdef FACE
+#ifdef SHAPED
   if (uFrameOn.y > 0.0) return squircle(p - uBlob.xy, uBlob.zw, uBlobShape.x, 1.0);
 #endif
   return roundRect(p - uBlob.xy, uBlob.zw, uBlobShape.x);
@@ -1710,6 +1721,8 @@ void main() {
     }
     outsideCol = mix(outsideCol, vec4(0.0, 0.0, 0.0, shade), uFaceMore.x);
   }
+#endif
+#ifdef SHAPED
   // Where the frame of a Card goes: all of the shape, or what came out of the body.
   float frameHere = uFrameOn.y > 0.0 ? max(uFrameOn.x, uBlobShape.y > 0.0 ? smoothstep(-2.0, 8.0, bodyRect(local - vec2(uBodyX, 0.0), uCorners)) : 0.0) : 0.0;
   vec2 frameOut = vec2(0.0, -1.0);
@@ -2132,7 +2145,7 @@ void main() {
     float glint = (1.0 - smoothstep(0.15, 1.45, abs(rimPx - 0.65))) * pow(abs(incidence), 9.0);
     glass = mix(glass, vec3(1.0), glint * uIridescence.x * 0.78);
   }
-#ifdef FACE
+#ifdef SHAPED
   if (frameHere > 0.0 && dist > -18.0 * uCssPx) {
     float px = uDevicePx / uCssPx;
     float d = dist / uCssPx;
@@ -2155,6 +2168,8 @@ void main() {
     }
     glass = mix(glass, framed, frameHere);
   }
+#endif
+#ifdef FACE
   if (blends && uFaceAim >= 0.0) glass = mix(glass, faceBody, faceShare);
 #endif
   vec4 col = mix(outsideCol, vec4(clamp(glass, 0.0, 1.0), 1.0), mask * cover);
@@ -2164,7 +2179,9 @@ void main() {
 }
 `
 
-function createEngine(): GlassEngine | null {
+type Engine = GlassEngine & { prepareButtons: () => void }
+
+function createEngine(): Engine | null {
   const glCanvas = document.createElement('canvas')
   const gl = glCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false })
   if (!gl) return null
@@ -2178,22 +2195,47 @@ function createEngine(): GlassEngine | null {
   /** A program of the glass, and what is kept of it: where its uniforms are and what they hold. */
   type Drawing = { program: WebGLProgram; at: Map<string, WebGLUniformLocation | null>; held: Map<string, [number, number, number, number]>; frostPassAt: WebGLUniformLocation | null; frostPassHeld: number }
   const vs = compile(gl.VERTEX_SHADER, VERTEX)
-  const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT)
-  const program = gl.createProgram()
-  if (!vs || !fs || !program) return null
-  gl.attachShader(program, vs)
-  gl.attachShader(program, fs)
-  gl.linkProgram(program)
-  // A shader's own status is asked for only when linking fails: every such question waits for
-  // the GPU, and a program that linked has answered it.
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    for (const s of [vs, fs]) if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn('[liquid-glass] shader failed to compile', gl.getShaderInfoLog(s))
-    return null
+  if (!vs) return null
+  const attr = 0
+  // No useProgram, location queries or LINK_STATUS until the driver is done.
+  // Cache the result, including failure, and poll at most once per frame.
+  let frameId = 0
+  const programFor = <T>(source: string, init: (program: WebGLProgram) => T) => {
+    let program: WebGLProgram | null = null
+    let result: T | null | undefined
+    let complete: () => boolean
+    let checked = -1
+    const start = () => {
+      if (program || result !== undefined) return
+      const shader = compile(gl.FRAGMENT_SHADER, source)
+      program = gl.createProgram()
+      if (!shader || !program) {
+        result = null
+        return
+      }
+      gl.attachShader(program, vs)
+      gl.attachShader(program, shader)
+      gl.bindAttribLocation(program, attr, 'a')
+      complete = linkWhenReady(gl, program)
+      gl.deleteShader(shader)
+    }
+    const poll = () => {
+      start()
+      if (result !== undefined || !program) return result
+      if (checked === frameId) return
+      checked = frameId
+      if (!complete()) return
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        if (!gl.isContextLost()) console.warn('[liquid-glass] shader failed to link', gl.getProgramInfoLog(program))
+        gl.deleteProgram(program)
+        return (result = null)
+      }
+      return (result = init(program))
+    }
+    return { start, poll, disable: () => { result = null } }
   }
-  gl.useProgram(program)
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
-  const attr = gl.getAttribLocation(program, 'a')
   gl.enableVertexAttribArray(attr)
   gl.vertexAttribPointer(attr, 2, gl.FLOAT, false, 0, 0)
 
@@ -2404,26 +2446,15 @@ function createEngine(): GlassEngine | null {
    * such a picture: a program of a few lines and the framebuffer it draws through. null = it could not be
    * made, and a new picture takes the old one's place at once, as it did.
    */
-  let mixer: { program: WebGLProgram; at: WebGLUniformLocation | null; fbo: WebGLFramebuffer; sure: boolean } | null | undefined
-  const mixerOf = () => {
-    if (mixer !== undefined) return mixer
-    mixer = null
-    const shader = compile(gl.FRAGMENT_SHADER, MIX)
-    const mixing = gl.createProgram()
+  const mixer = programFor(MIX, mixing => {
     const fbo = gl.createFramebuffer()
-    if (!shader || !mixing || !fbo) return null
-    gl.attachShader(mixing, vs)
-    gl.attachShader(mixing, shader)
-    // The one triangle both programs draw is read from the same place.
-    gl.bindAttribLocation(mixing, attr, 'a')
-    gl.linkProgram(mixing)
-    if (!gl.getProgramParameter(mixing, gl.LINK_STATUS)) return null
+    if (!fbo) return null
     gl.useProgram(mixing)
     gl.uniform1i(gl.getUniformLocation(mixing, 'uWas'), 4)
     gl.uniform1i(gl.getUniformLocation(mixing, 'uNext'), 5)
     gl.useProgram(drawing.program)
-    return (mixer = { program: mixing, at: gl.getUniformLocation(mixing, 'uMix'), fbo, sure: false })
-  }
+    return { program: mixing, at: gl.getUniformLocation(mixing, 'uMix'), fbo, sure: false }
+  })
   /** A fade that has run its time: the new picture is the one the glass reads. */
   const settle = (a: Mirrored) => {
     ;[a.pic, a.next] = [a.next, a.pic]
@@ -2435,7 +2466,7 @@ function createEngine(): GlassEngine | null {
    * this is the whole cost of a frame of the fade, whatever the size of the glass.
    */
   const mix = (a: Mirrored, share: number, devW: number, devH: number) => {
-    const m = mixerOf()
+    const m = mixer.poll()
     if (!m) return settle(a)
     gl.activeTexture(gl.TEXTURE4)
     gl.bindTexture(gl.TEXTURE_2D, a.was.tex)
@@ -2450,7 +2481,7 @@ function createEngine(): GlassEngine | null {
       m.sure = true
       if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
         gl.bindFramebuffer(gl.FRAMEBUFFER, null)
-        mixer = null
+        mixer.disable()
         return settle(a)
       }
     }
@@ -2536,35 +2567,22 @@ function createEngine(): GlassEngine | null {
     return { program: of, at: new Map(), held: new Map(), frostPassAt: gl.getUniformLocation(of, 'uFrostPass'), frostPassHeld: 0 }
   }
   /** The kit's own glass, and the one in use now (it, or the one below). */
-  const plain = drawingOf(program)
-  let drawing = plain
-  /**
-   * The program with the frosted face and the tab bar's lens in it (FACE in FRAGMENT): a page with
-   * neither never compiles it. `prepare` starts on it ahead of its first frame, off the main thread
-   * where the browser can; asked for its state before then, it would hold that thread up.
-   */
-  let faced: { started: WebGLProgram; ready?: Drawing } | null | undefined
-  const prepare = () => {
-    if (faced !== undefined) return
-    faced = null
-    const shader = compile(gl.FRAGMENT_SHADER, FRAGMENT.replace('\n', '\n#define FACE\n'))
-    const started = gl.createProgram()
-    if (!shader || !started) return
-    gl.attachShader(started, vs)
-    gl.attachShader(started, shader)
-    gl.bindAttribLocation(started, attr, 'a')
-    gl.linkProgram(started)
-    faced = { started }
-  }
-  const facedOf = () => {
-    prepare()
-    if (!faced) return plain
-    if (faced.ready) return faced.ready
-    if (gl.getProgramParameter(faced.started, gl.LINK_STATUS)) return (faced.ready = drawing = drawingOf(faced.started))
-    console.warn('[liquid-glass] the frosted surface failed to compile', gl.getAttachedShaders(faced.started)?.map((s) => gl.getShaderInfoLog(s)).join(' '))
-    faced = null
-    return plain
-  }
+  let drawing: Drawing
+  const plain = programFor(FRAGMENT, drawingOf)
+  const faceSource = FRAGMENT.replace('\n', '\n#define FACE\n')
+  const faced = programFor(faceSource, drawingOf)
+  const shaped = programFor(faceSource.replace('\n', '\n#define SHAPED\n'), drawingOf)
+  const single = programFor(faceSource.replace('\n', '\n#define SINGLE\n'), drawingOf)
+  const prepare = single.start
+  // A driver's first draw can still compile native code after a successful
+  // link. Let it finish before resizing its buffer or reading another canvas.
+  const started = new Set<Drawing>()
+  // Measure the first group together. Growing the buffer between its draws
+  // synchronizes with the first, potentially expensive, driver compilation.
+  let sizingFrame = -1
+  let initialW = 0
+  let initialH = 0
+  let pending: (() => boolean) | undefined
   const u = (name: string) => {
     const { at } = drawing
     if (!at.has(name)) at.set(name, gl.getUniformLocation(drawing.program, name))
@@ -3167,6 +3185,34 @@ function createEngine(): GlassEngine | null {
       on.sent.length = 0
       return
     }
+    const isolated = !v.button && !m.blob && !m.droplet && !m.droplets?.length
+    const variant = m.frame || m.face?.squircle ? shaped : isolated ? single : m.face || m.refraction?.tab ? faced : plain
+    variant.start()
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const devW = Math.max(2, Math.round(m.width * dpr))
+    const devH = Math.max(2, Math.round(m.height * dpr))
+    if (!started.size) {
+      if (sizingFrame < 0) sizingFrame = frameId
+      initialW = Math.max(initialW, devW)
+      initialH = Math.max(initialH, devH)
+    }
+    const wanted = sizingFrame !== frameId && !pending ? variant.poll() : undefined
+    if (wanted === undefined) {
+      // Keep CSS or the previous canvas until this view can actually paint.
+      v.dirty = true
+      wake()
+      return
+    }
+    if (!wanted) {
+      v.ctx.clearRect(0, 0, v.canvas.width, v.canvas.height)
+      on.sent.length = 0
+      v.lost()
+      return
+    }
+    if (drawing !== wanted) {
+      drawing = wanted
+      gl.useProgram(wanted.program)
+    }
     // The canvas's box is written only when it changes.
     const box = `${m.left}|${m.top}|${m.width}|${m.height}`
     if (box !== on.box) {
@@ -3177,9 +3223,6 @@ function createEngine(): GlassEngine | null {
       st.width = `${m.width}px`
       st.height = `${m.height}px`
     }
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    const devW = Math.max(2, Math.round(m.width * dpr))
-    const devH = Math.max(2, Math.round(m.height * dpr))
     if (v.canvas.width !== devW || v.canvas.height !== devH) {
       v.canvas.width = devW
       v.canvas.height = devH
@@ -3290,7 +3333,7 @@ function createEngine(): GlassEngine | null {
       if (!a) {
         // What mixes two pictures is made with the first picture, as the glass comes in, and
         // not on the frame a neighbour first changes colour.
-        if (MIRROR.fade > 0) mixerOf()
+        if (MIRROR.fade > 0) mixer.start()
         mirrored.set(
           v,
           (a = {
@@ -3361,8 +3404,10 @@ function createEngine(): GlassEngine | null {
         // Show the actual rim during a page reveal. Reading pixels back to compare
         // two reflection textures for a crossfade can wait until navigation settles.
         const compareReflections = document.documentElement.getAttribute('data-sweep') !== 'navigation'
-        const glanced = over > 0 && compareReflections ? glanceOf(around.canvas) : null
-        if (same && glanced && a.glance && unlike(glanced, a.glance) && mixerOf()) {
+        // There is no previous picture at first paint. On the next update
+        // crossfade without comparing, then compare subsequent pairs.
+        const glanced = same && over > 0 && compareReflections ? glanceOf(around.canvas) : null
+        if (glanced && (!a.glance || unlike(glanced, a.glance)) && mixer.poll()) {
           begun = true
           a.since = now
           a.over = over
@@ -3421,7 +3466,8 @@ function createEngine(): GlassEngine | null {
     set('uBezel', bezel ? bezel.depth / unit : 0, bezel ? bezel.bend / unit : 0, bezel ? clamp(bezel.zoom ?? 1, 0.25, 8) : 1, bezel ? Math.max(0, bezel.split ?? 0) : 0)
     set('uBezelShine', bezel ? clamp(bezel.shine ?? 0) : 0)
     const face = m.face
-    if (face || r?.tab || m.frame) {
+    if (variant !== plain) {
+      // Reset face and tab uniforms too when an isolated liquid lens follows a frosted one.
       const frame = m.frame
       set('uFrame', frame?.shine ?? 0, frame?.sheen ?? 0, frame?.hairline ?? 0, frame?.hairlineCap ?? 0)
       set('uFrameOn', clamp(frame?.body ?? 0), frame ? 1 : 0)
@@ -3575,10 +3621,8 @@ function createEngine(): GlassEngine | null {
     const fh = texel >= 2 ? Math.ceil(devH / texel) + 1 : 0
     const useFrost = texel >= 2 && frostRoom(fw, fh)
     // The shared GL canvas only grows; each view is drawn into its bottom-left corner.
-    if (glCanvas.width < devW || glCanvas.height < devH) {
-      glCanvas.width = Math.max(glCanvas.width, devW)
-      glCanvas.height = Math.max(glCanvas.height, devH)
-    }
+    if (glCanvas.width < devW || glCanvas.width < initialW) glCanvas.width = Math.max(devW, initialW)
+    if (glCanvas.height < devH || glCanvas.height < initialH) glCanvas.height = Math.max(devH, initialH)
     gl.viewport(0, 0, devW, devH)
     // What lies beneath, what rides on top and what surrounds the glass: the pictures taken on
     // this frame are uploaded, the others are the ones this view already has.
@@ -3599,17 +3643,17 @@ function createEngine(): GlassEngine | null {
       gl.activeTexture(picture.since ? gl.TEXTURE5 : gl.TEXTURE2)
       upload(picture.since ? picture.next : picture.pic, around.canvas, true)
     }
-    if (seen?.since) {
+    // At the start of a stationary live fade the mixer would just copy the
+    // previous texture and rebuild its mipmaps. Live fades settle before
+    // another sample can interrupt them, so that texture is still available.
+    const reusePrevious = begun && share === 0 && seen?.even && !seen.dx && !seen.dy
+    if (seen?.since && !reusePrevious) {
       if (share >= 1) settle(seen)
       else mix(seen, share, devW, devH)
     }
+    const reflection = reusePrevious ? seen?.was : seen?.pic
     gl.activeTexture(gl.TEXTURE2)
-    gl.bindTexture(gl.TEXTURE_2D, (viewport ? p?.back.tex : seen?.pic.tex) || blank.back)
-    const wanted = face || r?.tab || m.frame ? facedOf() : plain
-    if (drawing !== wanted) {
-      drawing = wanted
-      gl.useProgram(wanted.program)
-    }
+    gl.bindTexture(gl.TEXTURE_2D, (viewport ? p?.back.tex : reflection?.tex) || blank.back)
     send()
     // The frost's own pass (FROST_PASS): on large, softly frosted glass the frost is drawn first,
     // into a smaller picture that the glass then reads.
@@ -3649,6 +3693,10 @@ function createEngine(): GlassEngine | null {
       gl.disable(gl.SCISSOR_TEST)
       v.ctx.drawImage(glCanvas, only.x, glCanvas.height - devH + only.y, only.w, only.h, only.x, only.y, only.w, only.h)
     } else v.ctx.drawImage(glCanvas, 0, glCanvas.height - devH, devW, devH, 0, 0, devW, devH)
+    if (!started.has(wanted)) {
+      started.add(wanted)
+      pending = afterGpuWork(gl)
+    }
     v.drawn?.()
   }
 
@@ -3684,6 +3732,8 @@ function createEngine(): GlassEngine | null {
   const frame = (now: number) => {
     raf = 0
     if (dead) return
+    frameId++
+    if (pending?.()) pending = undefined
     const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60
     last = now
     const still = reduced.matches
@@ -4097,6 +4147,9 @@ function createEngine(): GlassEngine | null {
 
   return {
     prepare,
+    prepareButtons: () => {
+      if (!dead && gl.getExtension('KHR_parallel_shader_compile')) faced.start()
+    },
     add: (v) => {
       views.add(v)
       meltsChanged = true
@@ -4154,7 +4207,12 @@ function createEngine(): GlassEngine | null {
   }
 }
 
-let engine: GlassEngine | null | undefined
+let engine: Engine | null | undefined
+
+// Internal site hint. Never create a context just to prepare offscreen controls.
+export function prepareFrostedButtons() {
+  engine?.prepareButtons()
+}
 
 /** The shared engine (created on first use, client only). `null` = no WebGL2: use the CSS look. */
 export function getGlassEngine(): GlassEngine | null {

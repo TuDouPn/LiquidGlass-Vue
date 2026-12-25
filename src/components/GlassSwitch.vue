@@ -54,7 +54,7 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
       const b = stepSpring(s.press, s.pressed || travelling ? 1 : 0, PRESS.omega, PRESS.zeta, dt)
       return a || b
     },
-    draw(bg, _fg, tokens) {
+    draw(bg, tokens) {
       const { lensScale, refraction, color } = props
       const { unit, w, h } = dimensions.value
       const s = sim

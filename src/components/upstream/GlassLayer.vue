@@ -48,6 +48,7 @@ watch(() => [
     const engine = disabled ? null : getGlassEngine()
     if (!canvas || !host || !ctx || !engine) return
 
+    const shareLayout = !!host.closest('[data-glass-share-layout]')
     const clear = material === 'clear'
     let followedRect: DOMRect | undefined
     const tracksViewport = clear && !live && host.hasAttribute('data-glass-viewport')
@@ -600,6 +601,7 @@ watch(() => [
               const r = rect
               const box = { left: r.left + (r.width - w) / 2 - padX, top: r.top + (r.height - h) / 2 - padTop, width: w + 2 * padX + spare, height: h + padTop + padBottom }
               drawAround(around, snapshotRoot(r), box, reach, {
+                shareLayout,
                 skip: (el) => el === host || el.hasAttribute('data-glass-skip') || (!!except && el.matches(except)),
                 onStale: dirty,
               })
@@ -649,15 +651,15 @@ watch(() => [
                   // Without a scroll since, what is pinned is as still as the rest of the page: the
                   // picture is only short of a pinned element the glass has come to since (it holds
                   // those the glass touched when it was taken, and no other).
-                  const touching = page.pinned.filter((el) => {
+                  const touching = live ? [] : page.pinned.filter((el) => {
                     const b = el.getBoundingClientRect()
                     return b.width > 0 && b.height > 0 && b.right > region.left && b.left < region.right && b.bottom > region.top && b.top < region.bottom
                   })
-                  const still =
+                  const still = !live && (
                     scrollX === page.sx && scrollY === page.sy
                       ? touching.every((el) => page.painted.includes(el))
-                      : page.rigid && !touching.length && !page.pins.some((b) => b.right > dx - padX && b.left < dx + w + padX && b.bottom > dy - padTop && b.top < dy + h + padBottom)
-                  const rides = !live && still && page.size === `${target.width}:${target.height}` && Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05
+                      : page.rigid && !touching.length && !page.pins.some((b) => b.right > dx - padX && b.left < dx + w + padX && b.bottom > dy - padTop && b.top < dy + h + padBottom))
+                  const rides = still && page.size === `${target.width}:${target.height}` && Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05
                   // A picture taken with room to spare (`slack`) still holds the page behind glass that
                   // has moved or grown since, as long as all the glass reads lies inside it: the same
                   // picture is read from where the glass now is. Under the same terms as a scroll.
@@ -667,7 +669,6 @@ watch(() => [
                   const moved = key !== page.key
                   // (A twentieth of a px either way, as a scroll is given: glass with no room one way has not moved that way.)
                   const holds =
-                    !live &&
                     page.ex + page.ey > 0 &&
                     still &&
                     at.a === page.a &&
@@ -733,6 +734,7 @@ watch(() => [
                     pc2.setTransform(at.a, at.b, at.c, at.d, at.e + ex, at.f + ey)
                     const found = { pinned: [] as Element[], touched: false, loose: false, text: false, within: { left: lx, top: ly, right: lx + w, bottom: ly + h } }
                     drawDom(pc2, snapshotRoot(r), {
+                      shareLayout,
                       origin: { left: lx, top: ly },
                       region: reach,
                       // (What is pinned to the viewport is pictured where the glass itself is, not in the room around it.)
@@ -758,14 +760,21 @@ watch(() => [
                       page.pins.push({ left: b.left - lx, top: b.top - ly, right: b.right - lx, bottom: b.bottom - ly })
                     }
                   }
-                  back.save()
-                  back.setTransform(1, 0, 0, 1, 0, 0)
                   // Whole device pixels: the picture is not resampled on the way.
                   const kept = holds && !again
                   const ox = kept ? -Math.round(page.ex + page.a * dx + page.e - at.e) : -page.ex
                   const oy = kept ? -Math.round(page.ey + page.d * dy + page.f - at.f) : -page.ey
-                  back.drawImage(page.canvas, ox, oy)
-                  back.restore()
+                  // The device canvas can grow by one pixel while its smaller
+                  // frost texture rounds to the old size. The engine reuploads
+                  // on that resize, so the painter must still supply the pixels.
+                  const read = `${target.width}:${target.height}:${canvas.width}:${canvas.height}:${ox}:${oy}`
+                  const shifted = read !== page.read
+                  if (again || recoloured || shifted) {
+                    back.save()
+                    back.setTransform(1, 0, 0, 1, 0, 0)
+                    back.drawImage(page.canvas, ox, oy)
+                    back.restore()
+                  }
                   // Away from where the picture was taken, or asked to draw again with one that has
                   // aged: once the glass has been still for a moment it takes a picture of its own,
                   // where it rests. One glass at a time (SETTLE). A scroll is no reason for glass with
@@ -782,8 +791,6 @@ watch(() => [
                     )
                   }
                   // The same picture of the page, read from the same place as last time: the engine keeps its texture.
-                  const read = `${target.width}:${target.height}:${ox}:${oy}`
-                  const shifted = read !== page.read
                   page.read = read
                   if (kept && shifted) layerMotion.markMoved(now)
                   return again || recoloured || shifted
@@ -813,6 +820,7 @@ watch(() => [
         host.dataset.glassReady = ''
       },
       lost: () => {
+        ready = false
         delete host.dataset.glassReady
         view.grow = 1
       },

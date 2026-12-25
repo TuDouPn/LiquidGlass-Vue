@@ -20,6 +20,17 @@ npm run perf:pixels -- perf/out/frames-a perf/out/frames-b
 npm run perf:ab -- --a http://127.0.0.1:5221 --b http://127.0.0.1:5222 --pages button,card --dpr 2 --rounds 4
 ```
 
+For steady-state rendering, see the [runtime comparison](results/runtime-20261225/README.md).
+Run `node perf/kit/steady.mjs http://127.0.0.1:5221 http://127.0.0.1:5222 mobile` after
+starting both production builds. Use `desktop` for mouse scrolling. The script separates
+the first scroll from a repeat and records the idle cost of both homepage sections.
+
+For homepage cold starts, see the [comparison and setup](results/cold-start-20261225/README.md).
+Run `node perf/kit/cold-start.mjs http://127.0.0.1:5221 http://127.0.0.1:5222 desktop` with
+both production builds running. Use `mobile` for the throttled touch profile or `software` for
+SwiftShader. Each visit uses a new browser. The probe keeps the intro active, checks glass
+pixels after timing, then changes the slider value with the keyboard.
+
 `npm run perf` builds the site, measures every page once, records the budget from that run, records
 four pages twice for a pixel comparison, and writes the summary the site shows at `/perf`.
 

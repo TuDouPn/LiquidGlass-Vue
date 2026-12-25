@@ -1,23 +1,28 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import { Mountain, Waves, CloudSun, Layers, Droplets } from 'lucide-vue-next'
+import { Mountain, Waves, CloudSun, Sunset, Sparkles, Layers, Droplets } from 'lucide-vue-next'
 import { GlassCard, GlassSlider, GlassTabBar, GlassTabs, type GlassSurface } from '../components'
 import { t } from './locale'
-import { heroCovered, heroMoving, heroVisible } from './brand-intro'
+import { heroCovered, heroLive, heroRevealing, heroVisible } from './brand-intro'
 import lake from './scenes/lake.webp'
 import coast from './scenes/coast.webp'
 import valley from './scenes/valley.webp'
+import dunes from './scenes/dunes.webp'
+import aurora from './scenes/aurora.webp'
 
 const root = ref<HTMLElement>()
-const scene = ref('lake')
 const scenes = computed(() => [
+  { value: 'valley', label: t('云谷', 'Valley'), icon: CloudSun, src: valley },
+  { value: 'dunes', label: t('沙丘', 'Dunes'), icon: Sunset, src: dunes },
+  { value: 'aurora', label: t('极光', 'Aurora'), icon: Sparkles, src: aurora },
   { value: 'lake', label: t('山湖', 'Lake'), icon: Mountain, src: lake },
   { value: 'coast', label: t('海岸', 'Coast'), icon: Waves, src: coast },
-  { value: 'valley', label: t('云谷', 'Valley'), icon: CloudSun, src: valley },
 ])
+const first = scenes.value[0]
+const scene = ref(first.value)
 // Keep the previous photo fully visible while the next one loads and fades in.
 let photoId = 0
-const photos = ref([{ id: photoId, scene: 'lake', src: lake, loaded: true }])
+const photos = ref([{ id: photoId, scene: first.value, src: first.src, loaded: false }])
 watch(scene, value => {
   const next = scenes.value.find(item => item.value === value)
   if (!next) return
@@ -32,11 +37,40 @@ function finishFade(id: number) {
   refreshGlass()
 }
 
-function restoreScene(id: number) {
-  if (photos.value.length > 1 && photos.value.at(-1)?.id === id) {
-    scene.value = photos.value[photos.value.length - 2].scene
+const failed = new Set<string>()
+function nextScene() {
+  const items = scenes.value
+  const current = items.findIndex(item => item.value === scene.value)
+  for (let step = 1; step < items.length; step++) {
+    const next = items[(current + step) % items.length]
+    if (!failed.has(next.value)) return next
   }
 }
+
+function restoreScene(id: number) {
+  if (photos.value.at(-1)?.id !== id) return
+  failed.add(scene.value)
+  const previous = photos.value.at(-2)
+  scene.value = previous?.scene ?? nextScene()?.value ?? scene.value
+}
+
+// Start a fresh interval after a manual choice, a drag or a return to the hero.
+const dragging = ref(false)
+function onScenePress(event: PointerEvent) {
+  const bar = event.currentTarget as HTMLElement
+  if (bar.querySelector('[data-glass-tab-track]')?.hasPointerCapture(event.pointerId)) dragging.value = true
+}
+const canRotate = computed(() => heroLive.value && !heroCovered.value && !dragging.value && photos.value.at(-1)?.loaded)
+watch([scene, canRotate], ([, active], _, cleanup) => {
+  if (!active) return
+  const next = nextScene()
+  if (!next) return
+  const preload = new Image()
+  preload.fetchPriority = 'low'
+  preload.src = next.src
+  const timer = window.setTimeout(() => { scene.value = next.value }, 3000)
+  cleanup(() => clearTimeout(timer))
+})
 
 const materials = computed(() => [
   { value: 'frosted', label: t('磨砂', 'Frosted') },
@@ -52,7 +86,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 let observer: IntersectionObserver | undefined
 
 function syncMotion() {
-  heroMoving.value = heroVisible.value && !heroCovered.value && !reduced.matches && !document.hidden
+  heroLive.value = heroVisible.value && (!heroCovered.value || heroRevealing.value) && !reduced.matches && !document.hidden
 }
 onMounted(() => {
   heroVisible.value = true
@@ -69,15 +103,29 @@ onUnmounted(() => {
   observer?.disconnect()
   reduced.removeEventListener('change', syncMotion)
   document.removeEventListener('visibilitychange', syncMotion)
-  heroVisible.value = heroMoving.value = false
+  heroVisible.value = heroLive.value = false
 })
 
-// The intro curtain can be part of the first background sample.
-watch(heroCovered, covered => {
-  syncMotion()
-  if (!covered) refreshGlass()
-}, { flush: 'post' })
+watch([heroCovered, heroRevealing], syncMotion, { flush: 'post' })
+// The panel can finish its first draw after the nested material selector.
+watch([heroCovered, root], ([covered, section], _, cleanup) => {
+  if (!section) return
+  if (!covered) {
+    refreshGlass()
+    return
+  }
+  const panel = section.querySelector('.scene-controls')
+  if (!panel) return
+  const ready = new MutationObserver(() => {
+    if (panel.hasAttribute('data-glass-ready')) refreshMaterials()
+  })
+  ready.observe(panel, { attributes: true, attributeFilter: ['data-glass-ready'] })
+  cleanup(() => ready.disconnect())
+}, { immediate: true, flush: 'post' })
 
+function refreshMaterials() {
+  root.value?.querySelector('.materials')?.dispatchEvent(new Event('glass-refresh'))
+}
 function refreshGlass() {
   document.querySelector('.site-header .site-nav')?.dispatchEvent(new Event('glass-refresh'))
   root.value?.querySelectorAll('[data-glass-host]').forEach(el => el.dispatchEvent(new Event('glass-refresh')))
@@ -85,21 +133,22 @@ function refreshGlass() {
 </script>
 
 <template>
-  <section ref="root" class="hero" aria-labelledby="hero-title" data-glass-snapshot-root>
-    <div class="scenery" :class="{ moving: heroMoving }">
+  <section ref="root" class="hero" aria-labelledby="hero-title" data-glass-snapshot-root data-glass-share-layout>
+    <div class="scenery" :class="{ moving: heroLive && !heroCovered }" aria-hidden="true">
       <img v-for="photo in photos" :key="photo.id" class="landscape" :src="photo.src" alt="" fetchpriority="high"
-        :class="{ loaded: photo.loaded }" @load="photo.loaded = true; refreshGlass()"
+        :class="{ loaded: photo.loaded }" @load="failed.delete(photo.scene); photo.loaded = true; refreshGlass()"
         @error="restoreScene(photo.id)" @animationend.self="finishFade(photo.id)" />
     </div>
     <div class="shade" aria-hidden="true" />
     <div class="page-wrap hero-layout">
       <slot />
       <GlassCard class="scene-controls" :class="{ liquid, clear: transparency === 100, 'high-clarity': transparency > 55 }"
-        :surface="surface" :live="heroMoving && (liquid || transparency < 100)" :adaptive="false"
+        :surface="surface" :live="heroLive && (liquid || transparency < 100)" :adaptive="false"
         :tint="liquid ? tint : undefined" :blur="liquid ? 3 * tint : undefined"
         :style="{ '--clarity': transparency / 100 }">
         <div class="material-title"><Layers :size="17" aria-hidden="true" />{{ t('玻璃材质', 'Glass material') }}</div>
-        <GlassTabs v-model="surface" class="materials" :options="materials" :label="t('玻璃材质', 'Glass material')" surface="frosted" />
+        <GlassTabs v-model="surface" class="materials" :options="materials" :label="t('玻璃材质', 'Glass material')"
+          surface="frosted" :live="heroLive" />
         <div class="clarity">
           <Droplets :size="17" aria-hidden="true" />
           <GlassSlider v-model="transparency" :label="t('透明度', 'Transparency')" :show-value="false" :max="100" size="sm" />
@@ -107,7 +156,8 @@ function refreshGlass() {
         </div>
       </GlassCard>
     </div>
-    <GlassTabBar v-model="scene" class="scenes" inline :items="scenes" :live="heroMoving" :surface="surface"
+    <GlassTabBar v-model="scene" class="scenes" inline :items="scenes" :live="heroLive" :surface="surface"
+      @pointerdown="onScenePress" @lostpointercapture="dragging = false"
       :label="t('切换风景', 'Choose scenery')" :collapse-on-scroll="false">
       <template #icon="{ index }"><component :is="scenes[index].icon" :size="22" /></template>
     </GlassTabBar>
@@ -158,7 +208,7 @@ function refreshGlass() {
 .clarity > svg { position: absolute; top: 2px; left: 0; }
 .clarity :deep(label) { margin-left: 22px; }
 .clarity > span { position: absolute; right: 2px; top: 1px; font-size: 14px; font-variant-numeric: tabular-nums; }
-.hero .scenes { width: min(320px, 88%); --tab-bar-accent: var(--ink); }
+.hero .scenes { width: min(460px, 94%); --tab-bar-accent: var(--ink); }
 .hero .scenes :deep(.bar-label) { font-size: 12px; }
 @media (max-width: 1000px) {
   .hero-layout { padding-inline: 0; grid-template-columns: 1fr 318px; gap: 28px; }

@@ -123,7 +123,7 @@ Frosted and clear cards adapt to the background unless `:adaptive="false"`. Use 
 ## Rendering and compatibility
 
 - **Backdrop refraction** uses WebGL2. `GlassCard` falls back to CSS frosting when WebGL2 is unavailable. Refraction is easiest to see over patterns, text, or blocks of color.
-- **Moving backdrops** can be sampled continuously by setting the `live` prop on `GlassCard`. The default setting works for static backdrops.
+- **Moving backdrops** can be sampled by both layers of glass. Set `live` on `GlassCard` and on any frosted or hybrid `GlassTabs` inside it. Leave it off for static backgrounds.
 - **Sweep transitions** use the browser's View Transition API. When `sweepPage()` returns `false`, run the original page update directly. [Sweep example](src/site/examples/sweep.vue)
 
 ### Custom animated glass (experimental API)
@@ -156,7 +156,7 @@ function attachGlass(view: GlassView) {
 
 Component source lives in [`src/components/`](src/components/). Rendering and motion code lives in [`src/components/upstream/`](src/components/upstream/), and the documentation site and examples are in [`src/site/`](src/site/). The site builds to `dist/` and the library builds to `dist-lib/`.
 
-To test changes from source, run `npm run build:lib` and `npm pack` in this repository, then install the tarball in your Vue project with `npm install ./thegw-liquidglass-vue-0.8.0.tgz`. Use the actual filename printed by `npm pack`. [Release runbook (Chinese)](RELEASE.md)
+To test changes from source, run `npm run build:lib` and `npm pack` in this repository, then install the tarball in your Vue project with `npm install ./thegw-liquidglass-vue-0.9.0.tgz`. Use the actual filename printed by `npm pack`. [Release runbook (Chinese)](RELEASE.md)
 
 ## Contributing
 

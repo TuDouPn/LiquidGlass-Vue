@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { Pause, Play, Volume2, VolumeX } from 'lucide-vue-next'
 import { GlassActionButton, GlassButton, GlassButtonGroup, GlassCard, GlassCheckbox, GlassThinkingOrbs, GlassSlider, GlassSwitch, GlassTabs } from '../components'
 import { t } from './locale'
 import GlassMark from './GlassMark.vue'
+import { heroCovered } from './brand-intro'
+import { prepareFrostedButtons } from '../components/upstream/engine'
 
 const track = ref<HTMLElement>()
 const grid = ref<HTMLElement>()
@@ -14,7 +16,7 @@ function updateMotion() {
 }
 const staticLayout = matchMedia('(max-width: 760px), (pointer: coarse), (prefers-reduced-motion: reduce), (max-height: 590px)')
 const isStatic = ref(staticLayout.matches)
-const ready = ref(isStatic.value)
+const mountedCount = ref(0)
 const settled = ref(isStatic.value)
 const notifications = ref(true)
 const playing = ref(false)
@@ -49,6 +51,7 @@ onMounted(() => {
 
   function draw() {
     frame = 0
+    if (isStatic.value) return
     const p = Math.max(0, Math.min(1, scrollY / length))
     if (p === lastProgress || (p >= .9 && lastProgress >= .9)) return
     lastProgress = p
@@ -98,14 +101,34 @@ onMounted(() => {
     draw()
   }
 
+  // Use idle time after the opening animation. A fast scroll always wins:
+  // mount the remaining tiles immediately when the section comes into range.
+  let idle = 0
+  function mountAll() {
+    if (idle) cancelIdleCallback(idle)
+    idle = 0
+    mountedCount.value = names.length
+  }
+  function prepareBatch() {
+    idle = 0
+    if (mountedCount.value === names.length) return
+    if (!mountedCount.value) prepareFrostedButtons()
+    mountedCount.value = Math.min(names.length, mountedCount.value + 3)
+    if (mountedCount.value < names.length) idle = requestIdleCallback(prepareBatch)
+  }
+  watch(heroCovered, covered => {
+    if (typeof requestIdleCallback !== 'function') mountAll()
+    else if (!covered && !idle) idle = requestIdleCallback(prepareBatch)
+  }, { immediate: true })
+
   const resize = new ResizeObserver(measure)
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting
     if (visible) {
-      ready.value = true
-      measure()
+      mountAll()
+      if (!isStatic.value) measure()
     }
-  }, { rootMargin: '160px' })
+  }, { rootMargin: '0px 0px -1px' })
   function stopOrbit() {
     cancelAnimationFrame(frame)
     frame = 0
@@ -117,7 +140,8 @@ onMounted(() => {
     isStatic.value = staticLayout.matches
     if (isStatic.value) {
       stopOrbit()
-      ready.value = settled.value = true
+      settled.value = true
+      observer.observe(section)
       for (const { node } of cards) node.removeAttribute('style')
       return
     }
@@ -133,6 +157,7 @@ onMounted(() => {
     reducedMotion.removeEventListener('change', updateMotion)
     staticLayout.removeEventListener('change', updateLayout)
     stopOrbit()
+    if (idle) cancelIdleCallback(idle)
   }
 })
 onUnmounted(() => cleanup?.())
@@ -146,10 +171,10 @@ onUnmounted(() => cleanup?.())
         <div v-show="!isStatic" class="emblem" aria-hidden="true">
           <GlassMark class="orb" />
         </div>
-        <div ref="grid" class="tiles" data-glass-scroll="settled" :inert="!settled">
+        <div ref="grid" class="tiles" data-glass-share-layout data-glass-scroll="settled" :inert="!settled">
           <div v-for="(name, i) in names" :key="i" class="tile">
             <small>{{ name }}</small>
-            <template v-if="ready">
+            <template v-if="i < mountedCount">
               <GlassSwitch v-if="i === 0" v-model="notifications" :label="t('通知', 'Alerts')" />
               <GlassTabs v-else-if="i === 1" v-model="period" :label="t('周期', 'Period')"
                 :options="[{ value: 'day', label: t('日', 'Day') }, { value: 'week', label: t('周', 'Week') }]" />
