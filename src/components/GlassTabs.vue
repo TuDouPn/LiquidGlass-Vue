@@ -8,6 +8,7 @@ import { SegmentedControl, SegmentedControlItem } from '@ui-sdk/vue/segmented-co
 
 const props = withDefaults(defineProps<{
   surface?: GlassSurface
+  live?: boolean
   options: readonly { value: string; label: string; 'aria-label'?: string }[];
   label?: string; orientation?: 'horizontal' | 'vertical'; name?: string;
   size?: 'sm' | 'md' | 'lg'; highlightClassName?: string;
@@ -57,7 +58,7 @@ const itemClass = (selected: boolean) => `relative inline-flex cursor-pointer it
 <template>
   <SegmentedControl v-model="value" :aria-label="label" :orientation="orientation" :name="name"
     data-glass-host="" :class="rootClass()">
-    <GlassLayer v-if="overGlass()" :surface="trackSurface" :optics="TRACK" :swell="false" />
+    <GlassLayer v-if="overGlass()" :surface="trackSurface" :live="live" :optics="TRACK" :swell="false" />
     <GlassTravelLens :surface="trackSurface" :value="value" :orientation="orientation" />
     <SegmentedControlItem v-for="option in options" :key="option.value" class="glass-native"
       :value="option.value" :aria-label="option['aria-label']" :class="itemClass(option.value === value)">

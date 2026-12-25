@@ -26,6 +26,7 @@ const updates = [
   ...Array.from(releases, ([release, changes]) => ({
     date: changes[0].date,
     title: release === 'unreleased' ? ['待发布组件更新', 'Upcoming component updates']
+      : release === '0.9.0' ? ['v0.9.0 优化玻璃首次绘制与滚动，分段控件支持实时采样', 'v0.9.0 Glass startup and scrolling improvements, live backgrounds for Tabs']
       : release === '0.8.0' ? ['v0.8.0 新增磨砂和混合玻璃、弹性导航与分组搜索', 'v0.8.0 Frosted and hybrid glass, elastic navigation and grouped search']
       : release === '0.7.4' ? ['v0.7.4 底部导航栏拖动预览', 'v0.7.4 Tab Bar drag preview']
       : release === '0.7.3' ? ['v0.7.3 底部导航栏外观更新', 'v0.7.3 Tab Bar styling']
@@ -36,7 +37,9 @@ const updates = [
       : release === '0.6.1' ? ['v0.6.1 手风琴布局修复', 'v0.6.1 Accordion layout fix']
       : [`v${release} 组件交互修复`, `v${release} Component interaction fixes`],
     groups: releaseGroups(changes),
-    links: release === '0.8.0' ? [
+    links: release === '0.9.0' ? [
+      { path: '/components/tabs#api', label: ['查看 GlassTabs 参数', 'View the GlassTabs API'] },
+    ] : release === '0.8.0' ? [
       { path: '/playground', label: ['对比四种玻璃', 'Compare four surfaces'] },
     ] : release === '0.7.1' ? [
       { path: '/components/sheet#examples', label: ['查看通知中心示例', 'View the notification example'] },
@@ -46,6 +49,15 @@ const updates = [
       { path: '/components/accordion#examples', label: ['查看手风琴示例', 'View Accordion examples'] },
     ] : [],
   })),
+  {
+    date: '2026-12-25',
+    title: ['首页新增沙丘和极光，五张风景自动轮播', 'Five rotating landscapes, including dunes and aurora'],
+    description: [
+      '首页从云谷开始，每 3 秒切换一次风景。手动选择后重新计时，离开首屏或切到后台时暂停。开启减少动态效果后可手动切换。修复开场后玻璃短暂泛白和切换风景时材质条残留上一张图片颜色的问题。',
+      'The homepage starts in the valley and changes scenes every three seconds. Choosing a scene restarts the timer. Rotation pauses offscreen and in background tabs. With reduced motion, scenes change manually. Glass no longer flashes white after the intro, and the material selector follows the scene as it fades.',
+    ],
+    links: [{ path: '/', label: ['体验首页轮播', 'Explore the scenes'] }],
+  },
   {
     date: '2026-12-24',
     title: ['沉浸式首页与文档导航', 'Interactive homepage and documentation navigation'],

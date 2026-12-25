@@ -11,7 +11,7 @@ import { locale, t } from './locale'
 import SiteFooter from './SiteFooter.vue'
 import GlassMark from './GlassMark.vue'
 import SiteLight from './SiteLight.vue'
-import { heroMoving, heroVisible, playBrandIntro } from './brand-intro'
+import { heroLive, heroVisible, playBrandIntro } from './brand-intro'
 import { siteSweep } from './site-sweep'
 
 const router = useRouter()
@@ -154,7 +154,7 @@ onUnmounted(() => {
 <template>
   <header class="site-header" :class="{ 'home-header': activeNav === 'home', 'over-hero': heroVisible }" data-sweep-above>
     <div class="page-wrap header-inner">
-      <div ref="curtain" class="brand-curtain" aria-hidden="true" />
+      <div ref="curtain" class="brand-curtain" data-glass-skip aria-hidden="true" />
       <RouterLink class="wordmark" to="/" :aria-label="t('LiquidGlass-Vue 首页', 'LiquidGlass-Vue home')">
         <span ref="brand" class="brand">
           <GlassMark />
@@ -165,7 +165,7 @@ onUnmounted(() => {
         </span>
       </RouterLink>
       <GlassTabBar v-if="!compactNav" class="site-nav" inline mode="text" :collapse-on-scroll="false"
-        surface="frosted" :live="heroMoving" :items="navItems" :model-value="currentTab" :label="t('主导航', 'Main navigation')"
+        surface="frosted" :live="heroLive" :items="navItems" :model-value="currentTab" :label="t('主导航', 'Main navigation')"
         @update:model-value="router.push($event)" @click="openSectionIndex" />
       <nav v-else class="mobile-nav" :aria-label="t('主导航', 'Main navigation')" :data-open="mobileOpen">
         <RouterLink v-for="item in navItems" :key="item.section" :to="item.value" custom v-slot="{ href, navigate, isExactActive }">

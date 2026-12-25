@@ -779,6 +779,8 @@ function layerOf(style: CSSStyleDeclaration, inFlexOrGrid: boolean): [layer: num
 }
 
 export type DomSnapshotOptions = {
+  /** Opt in only for layouts that remain fixed during one synchronous batch of paints. */
+  shareLayout?: boolean
   /**
    * The viewport point that lands on the context's origin, in CSS px.
    * Pass a `getBoundingClientRect()` result; only `left` and `top` are read.
@@ -874,26 +876,26 @@ export function textBehind(host: Element) {
 }
 let probe: HTMLCanvasElement | undefined
 
-// Nested controls in the same sheet paint different regions of a single
-// layout. Share reads for this synchronous draw only, never across frames.
-const sheetReads = new WeakMap<Element, {
+// Sheets and opt-in groups paint several regions of the same layout.
+// Share measurements for this synchronous draw only, never across frames.
+const layoutReads = new WeakMap<Element, {
   boxes: WeakMap<Element, DOMRect>
   styles: WeakMap<Element, CSSStyleDeclaration>
 }>()
-function readSheet(root: Element) {
-  if (root.getAttribute('data-glass-snapshot-root') !== 'isolated') return
-  let reads = sheetReads.get(root)
+function readLayout(root: Element, shared = false) {
+  if (!shared && root.getAttribute('data-glass-snapshot-root') !== 'isolated') return
+  let reads = layoutReads.get(root)
   if (!reads) {
     reads = { boxes: new WeakMap(), styles: new WeakMap() }
-    sheetReads.set(root, reads)
-    queueMicrotask(() => sheetReads.delete(root))
+    layoutReads.set(root, reads)
+    queueMicrotask(() => layoutReads.delete(root))
   }
   return reads
 }
 
 export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: DomSnapshotOptions) {
   const { origin, region, pinnedIn, skip, onStale, cacheKey = document.documentElement.className, found } = options
-  const reads = readSheet(root)
+  const reads = readLayout(root, options.shareLayout)
   const styleOf = (el: Element) => {
     const cached = reads?.styles.get(el)
     if (cached) return cached
@@ -1174,7 +1176,7 @@ export function drawAround(
   root: Element,
   box: { left: number; top: number; width: number; height: number },
   reach: number,
-  options: Pick<DomSnapshotOptions, 'skip' | 'onStale'>,
+  options: Pick<DomSnapshotOptions, 'skip' | 'onStale' | 'shareLayout'>,
 ) {
   drawDom(ctx, root, {
     ...options,

@@ -117,6 +117,7 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
       ['label / name', 'string', t('组的可访问名称及表单字段名。', 'Accessible group name and form field name.')],
       ['orientation / size', "'horizontal' | 'vertical' / sm | md | lg", t('方向和尺寸，默认 horizontal、md。', 'Orientation and size. Defaults to horizontal and md.')],
       ['highlightClassName', 'string', t('静止时选中背景的样式类。', 'CSS class for the selected background at rest.')],
+      ['live', 'boolean', t('让磨砂或混合材质的轨道持续采样动态背景。默认关闭。', 'Continuously sample a moving backdrop for frosted or hybrid tracks. Off by default.')],
     ],
   },
   'thinking-orbs': {

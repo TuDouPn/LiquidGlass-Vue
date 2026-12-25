@@ -11,6 +11,96 @@ interface ComponentUpdate {
 // One record per affected component, shared by the component docs and the site changelog.
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
+    component: 'tabs',
+    version: '0.9.0',
+    date: '2026-12-25',
+    title: ['分段控件跟随背景渐变', 'Tab tracks follow background transitions'],
+    description: [
+      '磨砂或混合材质的 GlassTabs 支持开启 live。首页切换风景时，材质选择条跟随卡片同步变色。静态背景默认关闭实时采样。',
+      'Enable live on frosted or hybrid GlassTabs to sample a moving backdrop. The homepage material selector now follows the card as scenes crossfade. Continuous sampling is off by default.',
+    ],
+  },
+  {
+    component: 'card',
+    version: '0.9.0',
+    date: '2026-12-25',
+    title: ['减少首次绘制时的等待', 'Shorter waits on first draw'],
+    description: [
+      '普通液态卡片按需加载渲染程序，首次绘制时跳过反射画面的像素比较。玻璃就绪前保留卡片底色。背景未变化时减少重复复制。',
+      'Liquid cards load their shader on demand and skip the reflection comparison on first paint. The card keeps its CSS background until the glass is drawn. Unchanged backdrops need fewer canvas copies.',
+    ],
+  },
+  {
+    component: 'tab-bar',
+    version: '0.9.0',
+    date: '2026-12-25',
+    title: ['减轻导航首次加载的渲染开销', 'Less rendering work on first load'],
+    description: [
+      '导航与同页的独立玻璃面板共用精简的渲染程序。切换页面前无需为普通圆角编译复杂边框。',
+      'Navigation and standalone glass panels share a smaller shader. Rounded bars skip the code for custom card frames.',
+    ],
+  },
+  {
+    component: 'tabs',
+    version: '0.9.0',
+    date: '2026-12-25',
+    title: ['按需准备分段透镜', 'On-demand tab lenses'],
+    description: [
+      '磨砂轨道和滑动透镜可复用同一份着色器。支持并行编译的浏览器会在着色器准备好后再检查链接结果。',
+      'The frosted track and moving lens can share a shader. Browsers with parallel compilation check the link result only when ready.',
+    ],
+  },
+  {
+    component: 'slide-to-confirm',
+    version: '0.9.0',
+    date: '2026-12-25',
+    title: ['减少首次出现时的停顿', 'Less blocking on first appearance'],
+    description: [
+      '滑动确认的圆形滑块不再加载相邻按钮融合和复杂圆角的计算。玻璃准备期间仍可滑动确认。',
+      'The thumb skips shader code for merging buttons and smoothed corners. You can slide to confirm while the glass loads.',
+    ],
+  },
+  {
+    component: 'slider',
+    version: '0.9.0',
+    date: '2026-12-25',
+    title: ['首次绘制前保持滑杆可见', 'Visible slider during startup'],
+    description: [
+      '等待着色器时保留轨道和滑块，玻璃画面绘制后再切换显示。加载期间仍可调节数值。拖动时只上传轨道图像，省去空白前景。',
+      'The CSS track and thumb remain visible and adjustable until the first glass frame is drawn. Dragging now uploads only the track image.',
+    ],
+  },
+  {
+    component: 'switch',
+    version: '0.9.0',
+    date: '2026-12-25',
+    title: ['加载期间显示开关状态', 'Keep switch state visible during loading'],
+    description: [
+      '开关等到玻璃画面绘制后再隐藏备用样式，加载期间仍可切换。切换时不再逐帧上传空白前景。',
+      'Switches keep their interactive fallback until the first glass frame is drawn. Toggle animations no longer upload a blank foreground every frame.',
+    ],
+  },
+  {
+    component: 'checkbox',
+    version: '0.9.0',
+    date: '2026-12-25',
+    title: ['玻璃就绪前显示勾选状态', 'Show checked state while glass loads'],
+    description: [
+      '复选框会保留备用样式，直到玻璃画面绘制完成。等待期间可正常勾选和取消。勾选动画只上传勾选框和标记所在的图层。',
+      'Checkboxes keep their fallback until the glass is drawn, so you can check and uncheck them during loading. The animation uploads only the box and checkmark layer.',
+    ],
+  },
+  {
+    component: 'radio',
+    version: '0.9.0',
+    date: '2026-12-25',
+    title: ['首次绘制前保留选中标记', 'Keep the radio selection visible at startup'],
+    description: [
+      '单选框在准备玻璃效果时保留选中标记，切换选项后会显示当前选中值。选中动画不再重复上传空白前景。',
+      'Radio buttons show the current selection while the glass loads, including changes made during startup. The selection animation skips empty foreground uploads.',
+    ],
+  },
+  {
     component: 'card',
     version: '0.8.0',
     date: '2026-12-24',

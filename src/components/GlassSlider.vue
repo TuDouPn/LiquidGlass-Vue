@@ -97,7 +97,7 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
       const pressing = stepSpring(s.press, pressTarget, Math.max(pressSpeed, 0.01), zeta, dt)
       return moving || pressing || Math.abs(s.stretch) > 1e-4
     },
-    draw(bg, _fg, tokens) {
+    draw(bg, tokens) {
       const { unit, length, areaW } = layout.value
       const { color } = props
       const s = sim

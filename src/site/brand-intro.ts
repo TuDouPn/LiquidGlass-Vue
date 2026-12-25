@@ -2,7 +2,8 @@ import { ref } from 'vue'
 
 export const heroCovered = ref(false)
 export const heroVisible = ref(false)
-export const heroMoving = ref(false)
+export const heroLive = ref(false)
+export const heroRevealing = ref(false)
 
 // Animate the header itself so the last frame always matches its resting position.
 export function playBrandIntro(brand: HTMLElement, curtain: HTMLElement) {
@@ -24,20 +25,25 @@ export function playBrandIntro(brand: HTMLElement, curtain: HTMLElement) {
   ], { duration })
   const animations = [flight]
   const draw = (element: SVGElement, length: number, width: number) => {
-    animations.push(element.animate([
+    const stroke = element.animate([
       { strokeDashoffset: length, opacity: 0 },
       { strokeDashoffset: length * .95, opacity: 1, offset: .08 },
       { strokeDashoffset: 0, opacity: 1, offset: .77 },
       { strokeDashoffset: 0, opacity: 0 },
     ].map(frame => ({ ...frame, strokeDasharray: String(length), strokeWidth: String(width) })),
-    { duration: 1080, fill: 'both' }))
+    { duration: 1080, fill: 'both' })
+    animations.push(stroke)
+    return stroke
   }
 
   curtain.classList.add('is-active')
   heroCovered.value = true
   // SVG text restarts its dash pattern for each glyph contour.
   const fontSize = parseFloat(getComputedStyle(brand).fontSize)
-  draw(brand.querySelector('text')!, fontSize * 4.2, 1.1 / scale)
+  // Switching to live sampling rebuilds the glass layers. Do this under the
+  // opaque curtain, before the first control fades in, even on a cached visit.
+  const lettering = draw(brand.querySelector('text')!, fontSize * 4.2, 1.1 / scale)
+  lettering.onfinish = () => { heroRevealing.value = true }
   const logo = brand.querySelector('svg')!
   const outline = logo.querySelector('use')!.cloneNode() as SVGUseElement
   outline.setAttribute('fill', 'none')
@@ -46,10 +52,12 @@ export function playBrandIntro(brand: HTMLElement, curtain: HTMLElement) {
   draw(outline, logo.querySelector('path')!.getTotalLength(), 240 / (fontSize * 1.32 * scale))
 
   function reveal(node: Element, delay: number, duration: number, blur = 0) {
-    animations.push(node.animate([
-      { opacity: 0, filter: 'blur(' + blur + 'px)' },
-      { opacity: 1, filter: 'blur(0px)' },
-    ], { delay, duration, easing: 'cubic-bezier(.22,.7,.32,1)', fill: 'backwards' }))
+    // Fade the composite, not its backdrop. The material selector inside the
+    // panel must be able to sample its parent even before the reveal starts.
+    const frames = node.classList.contains('scene-controls')
+      ? [{ filter: `blur(${blur}px) opacity(0)` }, { filter: 'blur(0px) opacity(1)' }]
+      : [{ opacity: 0, filter: `blur(${blur}px)` }, { opacity: 1, filter: 'blur(0px)' }]
+    animations.push(node.animate(frames, { delay, duration, easing: 'cubic-bezier(.22,.7,.32,1)', fill: 'backwards' }))
   }
   reveal(brand.querySelector('.brand-name span')!, 825, 320)
   for (const layer of logo.children) {
@@ -79,7 +87,9 @@ export function playBrandIntro(brand: HTMLElement, curtain: HTMLElement) {
   function stop() {
     if (events.signal.aborted) return
     events.abort()
+    lettering.onfinish = null
     heroCovered.value = false
+    heroRevealing.value = false
     curtain.classList.remove('is-active')
     cancelAnimationFrame(frame)
     outline.remove()

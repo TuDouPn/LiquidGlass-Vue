@@ -123,7 +123,7 @@ import { GlassButton, GlassCard, GlassSurfaceProvider } from '@thegw/liquidglass
 ## 渲染与兼容性
 
 - **背景折射**依赖 WebGL2。以 `GlassCard` 为例，浏览器无法使用 WebGL2 时会显示 CSS 磨砂样式。透过玻璃观察图案、文字或色块时，折射更容易看见。
-- **动态背景**可以通过 `GlassCard` 的 `live` 属性持续采样，例如卡片后方有滚动色带时。静态背景可使用默认设置。
+- **动态背景**可在 `GlassCard` 和卡片内的磨砂或混合材质 `GlassTabs` 上分别开启 `live`，让两层玻璃都跟随背景变化。静态背景可保留默认设置。
 - **扫幕转场**依赖浏览器的 View Transition API。`sweepPage()` 返回 `false` 时，可直接执行原本的页面更新逻辑。[扫幕示例](src/site/examples/sweep.vue)
 
 ### 自定义动画玻璃体（实验性 API）
@@ -156,7 +156,7 @@ function attachGlass(view: GlassView) {
 
 组件源码在 [`src/components/`](src/components/)，玻璃渲染和动效代码在 [`src/components/upstream/`](src/components/upstream/)，文档站和示例在 [`src/site/`](src/site/)。文档站产物输出到 `dist/`，组件库产物输出到 `dist-lib/`。
 
-需要测试源码中的改动时，在仓库根目录运行 `npm run build:lib` 和 `npm pack`，再用 `npm install ./thegw-liquidglass-vue-0.8.0.tgz` 安装到 Vue 项目。文件名以 `npm pack` 的实际输出为准。[发版手册](https://github.com/TuDouPn/LiquidGlass-Vue/blob/main/RELEASE.md)
+需要测试源码中的改动时，在仓库根目录运行 `npm run build:lib` 和 `npm pack`，再用 `npm install ./thegw-liquidglass-vue-0.9.0.tgz` 安装到 Vue 项目。文件名以 `npm pack` 的实际输出为准。[发版手册](https://github.com/TuDouPn/LiquidGlass-Vue/blob/main/RELEASE.md)
 
 ## 参与贡献
 

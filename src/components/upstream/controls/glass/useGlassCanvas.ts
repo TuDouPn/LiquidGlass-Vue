@@ -13,12 +13,10 @@ export function useGlassCanvas(spec: () => GlassViewSpec) {
   watch(canvasRef, (canvas, _, cleanup) => {
     if (!canvas) return
     let disposed = false
-    let lost = false
     import('./runtime')
       .then(({ getGlassRuntime }) => getGlassRuntime())
       .then(runtime => runtime.createView(canvas, () => viewSpec.value, gone => {
         if (disposed) return
-        lost = gone
         canvas.style.visibility = gone ? 'hidden' : ''
         ready.value = !gone
       }))
@@ -26,7 +24,6 @@ export function useGlassCanvas(spec: () => GlassViewSpec) {
         if (disposed) view.dispose()
         else {
           handle = view
-          ready.value = !lost
           view.invalidate()
         }
       })

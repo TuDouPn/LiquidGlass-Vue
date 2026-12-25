@@ -71,7 +71,7 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
       const c = stepSpring(s.press, pressed ? 1 : 0, PRESS.omega, PRESS.zeta, dt)
       return a || b || c
     },
-    draw(bg, _fg, tokens) {
+    draw(bg, tokens) {
       const { box, radius, unit } = dimensions.value
       const s = sim
       const x = MARGIN.x * unit
