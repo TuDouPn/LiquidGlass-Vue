@@ -155,7 +155,8 @@ const changelog = {
   verify: stage => {
     const releases = stage.querySelectorAll('.timeline .release-changes')
     return { ok: releases.length > 0 && scrollY > 900, releases: releases.length, scrollY,
-      canvases: stage.querySelectorAll('.timeline canvas').length }
+      canvases: stage.querySelectorAll('.timeline canvas').length,
+      documentCanvases: document.querySelectorAll('canvas').length }
   },
 }
 
@@ -165,10 +166,41 @@ export const pageOf = (slug, pages = PAGES) => {
   return page
 }
 
+// Additional catalog interactions, kept separate from the historical 25 budgets.
+const extraPreviews = [
+  preview('tab-bar', {
+    steps: [tap('nav.glass-tab-bar [data-glass-option]', { nth: 1 })],
+    verify: stage => {
+      const selected = stage.querySelector('nav.glass-tab-bar [aria-current=page]')?.getAttribute('aria-label')
+      const songs = stage.querySelectorAll('.songs .song').length
+      return { ok: selected === 'Recent' && songs === 5, selected, songs }
+    },
+  }),
+  preview('thinking-orbs', {
+    steps: [tap('.orb-options button', { nth: 1 })],
+    verify: stage => {
+      const options = [...stage.querySelectorAll('.orb-options button')]
+      const selected = options.findIndex(el => el.getAttribute('aria-pressed') === 'true')
+      return { ok: selected === 1, selected }
+    },
+  }),
+  preview('swipe-list', {
+    frameInputClock: true,
+    steps: [['drag', { sel: '.glass-swipe-row' }, [0.72, 0.5], [0.1, 0.5], 14, 16]],
+    verify: stage => {
+      const items = stage.querySelectorAll('.glass-swipe-row')
+      const row = items[0]
+      const open = row?.hasAttribute('data-open') && !!row.querySelector('[aria-expanded=true]')
+      const actions = row?.querySelector('.glass-swipe-actions')
+      return { ok: !!(open && actions && !actions.inert), open, rows: items.length }
+    },
+  }),
+]
+
 /** `--pages a,b` (or `all`) as pages. */
 export function pagesOf(list, extra = []) {
   if (!list || list === 'all') return PAGES
-  const pages = [...PAGES, sheetOpen, sheetDrag, sheetClose, changelog, ...extra]
+  const pages = [...PAGES, sheetOpen, sheetDrag, sheetClose, changelog, ...extra, ...extraPreviews]
   return list.split(',').map((slug) => pageOf(slug, pages))
 }
 
@@ -235,7 +267,17 @@ export async function perform(tab, page) {
       await tab.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: a, code: a, windowsVirtualKeyCode: code, nativeVirtualKeyCode: code })
       await tab.send('Input.dispatchKeyEvent', { type: 'keyUp', key: a, code: a, windowsVirtualKeyCode: code, nativeVirtualKeyCode: code })
     } else if (kind === 'fling') {
-      await tab.send('Input.synthesizeScrollGesture', { x: 196, y: 600, yDistance: -a, speed: 3000, gestureSourceType: 'touch' })
+      // Chrome can acknowledge a synthetic gesture without moving the page.
+      // Use the margin to avoid dragging an interactive example in the catalog.
+      const start = await tab.evaluate('scrollY')
+      const y = 670
+      await tab.touch('touchStart', 10, y)
+      for (let i = 1; i <= 12; i++) {
+        await sleep(20)
+        await tab.touch('touchMove', 10, y - i * a / 12)
+      }
+      await tab.touch('touchEnd')
+      await tab.waitFor('scrollY > ' + (start + 200), 4000)
     } else if (kind === 'watch-catalog') {
       await tab.evaluate(`(${watchCatalogEntry})()`)
     } else if (kind === 'fling-catalog') {

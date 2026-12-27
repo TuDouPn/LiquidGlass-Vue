@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+  body { display: grid; place-items: center; background: #e7eff9; }
+  h1 { view-transition-name: title; }
+  button { margin: 80px; padding: 12px; }
+</style>
+<h1>First page</h1>
+<button>Next page</button>
+<script type="module">
+  import { gatherPage, leanPage } from '../../../src/components/upstream/glass-gather.ts'
+  import { pullPage, sweepFrom, sweepPage, sweepPageForNavigation } from '../../../src/components/upstream/glass-sweep.ts'
+  window.effects = { gatherPage, leanPage, pullPage, sweepFrom, sweepPage, sweepPageForNavigation }
+</script>
+</html>

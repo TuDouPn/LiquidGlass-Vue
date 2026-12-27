@@ -44,7 +44,7 @@ export async function runOnce({ url, page, dpr = 2, cpu = 6, idleMs = 3000, trac
     await tab.goto(url + page.path)
     await tab.waitFor(`document.fonts.status === 'loaded'`)
     await sleep(page.settle)
-    await centre(tab)
+    const centeredY = await centre(tab)
     await sleep(900)
     await page.prepare?.(tab)
     await tab.evaluate(`__kit.open('idle')`)
@@ -59,6 +59,14 @@ export async function runOnce({ url, page, dpr = 2, cpu = 6, idleMs = 3000, trac
     const heap = traceFile ? (await tab.send('HeapProfiler.stopSampling')).profile : null
     const errors = await tab.evaluate(`__kit.glErrors()`)
     const dump = await tab.evaluate(`__kit.dump()`)
+    // Outside the timed windows, capture the real device and content widths.
+    // A page can overflow the emulated screen even with the correct DPR.
+    dump.viewport = await tab.evaluate(`({
+      screen: [screen.width, screen.height], inner: [innerWidth, innerHeight],
+      client: [document.documentElement.clientWidth, document.documentElement.clientHeight],
+      scrollWidth: document.documentElement.scrollWidth, scale: visualViewport?.scale,
+      centeredY: ${centeredY}, finalY: scrollY,
+    })`)
     // What a script that injected a probe of its own wants back from the page (gpu.mjs).
     const more = extra ? await tab.evaluate(extra) : null
     let lost = null
@@ -145,7 +153,8 @@ export function measuresOf(run) {
   m['motion.shadedOffMP'] = mp(motion.px['gl.shadedOffscreen'])
   m['motion.copies'] = motion.n['g2d.drawImageGL'] ?? 0
   m['motion.copyMP'] = mp(motion.px['g2d.drawImageGL'])
-  m['motion.copyMs'] = motion.ms['g2d.drawImageGL'] ?? 0
+  m['motion.copyMs'] = (motion.ms['g2d.drawImageGL'] ?? 0) +
+    (motion.ms['g2d.transferGL'] ?? 0) + (motion.ms['g2d.closeGL'] ?? 0)
   m['motion.draw2d'] = motion.n['g2d.drawImage'] ?? 0
   m['motion.rects'] = motion.n['layout.rect'] ?? 0
   m['motion.styles'] = motion.n['layout.style'] ?? 0

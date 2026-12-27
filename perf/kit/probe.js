@@ -298,10 +298,32 @@
   }
 
   // 2D canvases: copies out of a WebGL canvas, other draws, read-backs, new sizes.
+  if (typeof window.OffscreenCanvas?.prototype.transferToImageBitmap === 'function' &&
+      typeof window.ImageBitmap?.prototype.close === 'function') {
+    const transfer = OffscreenCanvas.prototype.transferToImageBitmap
+    const close = ImageBitmap.prototype.close
+    OffscreenCanvas.prototype.transferToImageBitmap = function () {
+      if (!glCanvases.has(this)) return transfer.call(this)
+      const start = nNow()
+      const image = transfer.call(this)
+      spend('g2d.transferGL', nNow() - start)
+      bump('g2d.transferGL')
+      area('g2d.transferGL', image.width * image.height)
+      glCanvases.add(image)
+      return image
+    }
+    ImageBitmap.prototype.close = function () {
+      if (!glCanvases.has(this)) return close.call(this)
+      const start = nNow()
+      close.call(this)
+      spend('g2d.closeGL', nNow() - start)
+      bump('g2d.closeGL')
+    }
+  }
   const C2D = window.CanvasRenderingContext2D.prototype
   const draw = C2D.drawImage
   C2D.drawImage = function (src, ...a) {
-    const gl = src instanceof HTMLCanvasElement && glCanvases.has(src)
+    const gl = glCanvases.has(src)
     const key = gl ? 'g2d.drawImageGL' : 'g2d.drawImage'
     area(key, a.length >= 8 ? a[6] * a[7] : a.length >= 4 ? a[2] * a[3] : sourceArea(src))
     const s = nNow()

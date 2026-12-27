@@ -1,0 +1,5 @@
+@import "tailwindcss" source(none);
+@import "../../../src/components/upstream-utilities.css";
+@source "../../../src/components";
+
+form { display: grid; margin: 65px auto; width: 300px; gap: 55px; }

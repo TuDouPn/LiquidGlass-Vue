@@ -1,0 +1,6 @@
+@import "tailwindcss" source(none);
+@import "../../../src/components/upstream-utilities.css";
+@source "../../../src/components";
+body { display: grid; min-height: 100vh; place-items: center; background: #dedfe2; overflow-x: clip; }
+main { display: grid; width: 320px; justify-items: center; gap: 10px; }
+main.many { width: 300px; grid-template-columns: repeat(3, minmax(0, 1fr)); }

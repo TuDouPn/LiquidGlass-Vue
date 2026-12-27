@@ -24,6 +24,10 @@
 //
 // --patch rewrites one string in what the server serves (no source file is touched): the control
 // that a broken constant does show up as a difference.
+// --wait-shaders freezes shader latency out of a visual comparison. Never use it for timings.
+// --transitions records the isolated Sweep and Gather fixture, including its WebGL pixels.
+// --tabs records the isolated travel lens fixture. --cpu-raster is a second
+// visual control for compositor noise. It leaves WebGL enabled.
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -31,13 +35,63 @@ import { DESKTOP, PHONE, launch, needWebSocket, openTab, sleep } from '../lib/cd
 import { clockSource } from '../lib/clock.mjs'
 import { decodePng } from '../lib/png.mjs'
 import { HERO, centre, pagesOf, verifyPage } from './pages.mjs'
+import { tabScenarios } from '../fixtures/tabs/scenarios.mjs'
 
 needWebSocket()
 const args = process.argv.slice(2)
 const opt = (name, fallback) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : fallback)
 const url = opt('url', 'http://127.0.0.1:5221').replace(/\/$/, '')
 const dir = opt('dir', null)
-const pages = pagesOf(opt('pages', 'all'))
+const transitions = args.includes('--transitions')
+const tabs = args.includes('--tabs')
+const routes = args.includes('--site-routes')
+const reentry = args.includes('--reentry')
+const requested = opt('pages', routes ? 'button,select,changelog,components,home' : 'all')
+// Optional standalone reel on the Slider page. Include a carry across four
+// places and a reversal while digits are still rolling.
+const reelButton = (nth) => ['tap', { page: true, sel: '#examples strong[aria-live] + div button', nth }]
+const counter = {
+  ...pagesOf('slider')[0], slug: 'counter', frameTarget: '#examples strong[aria-live] .glass-counter',
+  steps: [reelButton(1), ['wait', 360], reelButton(2), ['wait', 150], reelButton(0)],
+  verify: () => {
+    const el = document.querySelector('#examples strong[aria-live] .glass-counter')
+    const digits = Array.from(el.querySelectorAll('.glass-counter-value'), v => v.textContent).join('')
+    const label = el.querySelector('.sr-only').textContent
+    return { ok: digits === '24799' && label.replace(/\D/g, '') === digits && !el.querySelector('[data-rolling]'), digits, label }
+  },
+}
+const pages = tabs ? tabScenarios.filter(p => requested === 'all' || requested.split(',').includes(p.slug)) : transitions
+  ? ['wave', 'band', 'gather'].filter(slug => requested === 'all' || requested.split(',').includes(slug)).map(slug => ({
+      ...pagesOf('sweep')[0], slug, path: '/components/' + slug, frameAfter: slug === 'gather' ? 1800 : 4500,
+      verify: () => {
+        const { calls, accepted, changes } = window.transitionStats
+        const clean = !document.querySelector('[data-sweep], [data-sweep-band], [data-glass-gather], button[inert]')
+        const expected = location.pathname.endsWith('/gather') ? 0 : 1
+        return { ok: calls === 1 && accepted === 1 && changes === expected && clean, calls, accepted, changes, clean }
+      },
+    }))
+  : pagesOf(requested, [counter])
+if (!pages.length) throw new Error('No scenarios selected')
+if (reentry && (tabs || routes || transitions || pages.some(page => page.verify))) {
+  throw new Error('--reentry records a return to the viewport without scenario actions. Use --pages button,select,slider,tabs')
+}
+if (routes) for (const page of pages) {
+  if (!['button', 'select', 'changelog', 'components', 'home'].includes(page.slug)) {
+    throw new Error('Unsupported site route: ' + page.slug)
+  }
+  const example = page.slug === 'button' || page.slug === 'select'
+  page.frameSteps = example ? [['tap', { sel: '.docs-primary [id$="-tab-code"]', page: true }]]
+    : page.slug === 'home' ? [] : [['scroll', 520]]
+  page.after = 300
+  page.verify = example ? () => {
+    const code = document.querySelector('.docs-primary .example-code pre code')?.textContent
+    return { ok: !!code?.includes('@thegw/liquidglass-vue'), length: code?.length }
+  } : () => {
+    const target = { '/': '#hero-title', '/components': '#catalog-title', '/guide/changelog': '.changelog-title h1' }[location.pathname]
+    return { ok: !!target && !!document.querySelector(target), path: location.pathname, scrollY }
+  }
+}
+const cpuRaster = args.includes('--cpu-raster')
 const dprs = opt('dpr', '1,2').split(',').map(Number)
 const profile = opt('profile', 'phone')
 const patchArg = opt('patch', null)
@@ -53,6 +107,43 @@ const STEP = 1000 / 60
 // have been told), the landing entrance marked as played, and which canvases are 2D.
 const PRELUDE = `(() => {
   if (window.__rec) return
+  const overlays = new WeakMap()
+  let turning
+  if (${transitions}) {
+    // The transition fixture changes the DOM synchronously. Wait for the
+    // browser's snapshots before advancing its synthetic animation clock.
+    const start = document.startViewTransition.bind(document)
+    document.startViewTransition = (...args) => {
+      const vt = start(...args)
+      turning = vt.ready
+      return vt
+    }
+    // Read the last draw of each effect before the browser discards its
+    // default framebuffer. Do not enable preserveDrawingBuffer or alter GL state.
+    for (const gl of [WebGLRenderingContext.prototype, WebGL2RenderingContext.prototype]) {
+      const draw = gl.drawArrays
+      gl.drawArrays = function (...args) {
+        draw.apply(this, args)
+        const c = this.canvas
+        if (!c.isConnected || !(c.hasAttribute('data-glass-gather') || c.hasAttribute('data-sweep-band'))) return
+        if (this.getParameter(this.FRAMEBUFFER_BINDING)) return
+        const px = new Uint8Array(c.width * c.height * 4)
+        this.readPixels(0, 0, c.width, c.height, this.RGBA, this.UNSIGNED_BYTE, px)
+        overlays.set(c, crypto.subtle.digest('SHA-256', px).then(hash => c.width + 'x' + c.height + ':' + hex(hash).slice(0, 32)))
+      }
+    }
+  }
+  if (${args.includes('--wait-shaders')}) {
+    // At a fixed animation time both builds must have the same glass available,
+    // even if only one has prepared a program before this synthetic frame.
+    for (const gl of [WebGLRenderingContext.prototype, WebGL2RenderingContext.prototype]) {
+      const link = gl.linkProgram
+      gl.linkProgram = function (program) {
+        link.call(this, program)
+        if (!this.getProgramParameter(program, this.LINK_STATUS)) throw new Error(this.getProgramInfoLog(program))
+      }
+    }
+  }
   const nRaf = window.requestAnimationFrame.bind(window)
   try { sessionStorage.setItem('liquid-glass-entered', '1') } catch {}
   // The caret of a text field blinks on the browser's own clock: it is not drawn.
@@ -86,6 +177,10 @@ const PRELUDE = `(() => {
     /** A real frame of the browser has passed (layout, observers, paint), and what it queued has run. */
     late: 0,
     async settle() {
+      if (turning) {
+        await turning
+        turning = null
+      }
       await frame()
       if (!loading.size) return
       const t = nNow()
@@ -93,12 +188,12 @@ const PRELUDE = `(() => {
       if (loading.size) { this.late++; loading.clear() }
       await frame()
     },
-    /** Every 2D canvas of the page, in document order: its size and the SHA-256 of its pixels. */
+    /** Every 2D canvas and any recorded transition overlays, in document order. */
     async canvases() {
       scratch ??= document.createElement('canvas')
       const out = []
       for (const c of document.querySelectorAll('canvas')) {
-        if (!flat.has(c)) { out.push('gl'); continue }
+        if (!flat.has(c)) { out.push(overlays.has(c) ? await overlays.get(c) : 'gl'); continue }
         if (!c.width || !c.height) { out.push('0'); continue }
         if (scratch.width !== c.width || scratch.height !== c.height) { scratch.width = c.width; scratch.height = c.height; sctx = null }
         sctx ??= get.call(scratch, '2d', { willReadFrequently: true })
@@ -112,6 +207,13 @@ const PRELUDE = `(() => {
   }
 })()`
 const CLOCK = `${clockSource({ epoch: EPOCH })};window.__clock.freeze()`
+// For an additional home comparison, advance offscreen demo batches by
+// synthetic frames instead of browser idle periods between screenshots.
+const IDLE_CLOCK = `(() => {
+  window.requestIdleCallback = cb => requestAnimationFrame(() =>
+    cb({ didTimeout: false, timeRemaining: () => 8 }))
+  window.cancelIdleCallback = id => cancelAnimationFrame(id)
+})()`
 // A sheet uses the release event's timeStamp to start the snap spring.
 // Real screenshot time can run seconds ahead of the frozen animation clock.
 const INPUT_CLOCK = `(() => {
@@ -196,9 +298,10 @@ for (const page of pages) {
     // launches) is not a recording of anything: it is made again, and how often is kept.
     for (let attempt = 0, again = true; again; attempt++) {
     again = false
-    const browser = await launch()
+    const browser = await launch({ flags: cpuRaster ? ['--disable-gpu-rasterization', '--disable-partial-raster'] : [] })
     try {
       const inject = page.frameInputClock ? [PRELUDE, CLOCK, INPUT_CLOCK] : [PRELUDE, CLOCK]
+      if (args.includes('--clock-idle')) inject.push(IDLE_CLOCK)
       const tab = await openTab(browser, { phone: mobile ? { ...PHONE, dpr } : { ...DESKTOP, dpr }, inject, patch })
       await tab.send('Network.setBlockedURLs', { urls: ['*v.akalan.dev*', '*api.github.com*', '*api.open-meteo.com*'] })
       const problems = []
@@ -214,19 +317,38 @@ for (const page of pages) {
         }
       }
       await step(Math.round((page.settle + 400) / STEP))
-      await centre(tab)
+      if (page.frameTarget) {
+        await tab.evaluate(`document.querySelector(${JSON.stringify(page.frameTarget)}).scrollIntoView({ block: 'center', behavior: 'instant' })`)
+      } else if (!routes || ['button', 'select'].includes(page.slug)) await centre(tab)
       await step(90)
+      const startPath = await tab.evaluate('location.pathname')
+      const targetPath = new URL(url + page.path).pathname
+      if (startPath !== targetPath) throw new Error(name + ': unexpected page ' + startPath + ', expected ' + targetPath)
       const fontsBefore = await tab.evaluate(`[...document.fonts].filter((f) => f.status === 'loaded').length + '/' + document.fonts.size`)
       const [fontsLoaded, fontsTotal] = fontsBefore.split('/').map(Number)
       // 0/0 means this page has no FontFace objects (system fonts only), not a failed load.
-      if (fontsTotal > 0 && fontsLoaded !== fontsTotal && attempt < 4) {
+      if (fontsTotal > 0 && fontsLoaded !== fontsTotal) {
+        if (attempt >= 4) throw new Error(name + ': fonts still incomplete ' + fontsBefore)
         process.stdout.write(`\r${name}: fonts ${fontsBefore}, again\n`)
         again = true
         continue
       }
-      const { acts, total } = scheduleOf(page, mobile)
+      const { acts, total } = reentry ? { acts: [], total: 8 } : scheduleOf(page, mobile)
       const frames = []
       for (let f = 0; f < total; f++) {
+        if (reentry && f === 1) {
+          // Compare the retained frame before the first returning rAF, then six
+          // successive frames as both the snapshot and the GPU state rebuild.
+          const transform = await tab.evaluate('document.body.style.transform')
+          await tab.evaluate("document.body.style.transform = 'translateY(300vh)'")
+          await step(4)
+          if (!await tab.evaluate("document.querySelector('.docs-primary .demo-stage').getBoundingClientRect().top > innerHeight")) {
+            throw new Error(name + ': demo stayed visible')
+          }
+          await tab.evaluate('__clock.frame(1, 2600).then(() => __rec.settle())')
+          await tab.evaluate(`document.body.style.transform = ${JSON.stringify(transform)}`)
+          await tab.evaluate('__rec.settle()')
+        }
         for (const [at, act] of acts) {
           if (at !== f) continue
           await act(tab)
@@ -234,7 +356,7 @@ for (const page of pages) {
           // it has arrived before the clock is stepped, in every recording.
           await tab.evaluate(`__rec.settle().then(() => __rec.settle())`)
         }
-        await step(1)
+        if (!reentry || f !== 1) await step(1)
         const png = Buffer.from((await tab.send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false })).data, 'base64')
         writeFileSync(path.join(folder, `f${String(f).padStart(4, '0')}.png`), png)
         if (f === 0 && like && attempt < 3 && existsSync(path.join(like, name, 'f0000.png'))) {
@@ -252,9 +374,16 @@ for (const page of pages) {
         if (f % 20 === 0) process.stdout.write(`\r${name} ${f + 1}/${total}   `)
       }
       if (again) continue
+      if (transitions && new Set(frames.flatMap(frame => frame.canvases).filter(key => key.includes(':'))).size < 2) {
+        throw new Error(name + ': no changing transition pixels')
+      }
+      if (tabs && !frames.some(frame => frame.canvases.some((key, i) =>
+        key.includes(':') && key !== frames[0].canvases[i]))) {
+        throw new Error(name + ': no changing canvas pixels')
+      }
       const verification = await verifyPage(tab, page)
       const fonts = await tab.evaluate(`[...document.fonts].map((f) => [f.family, f.weight, f.status, f.unicodeRange.slice(0, 14)].join(' ')).sort()`)
-      writeFileSync(path.join(folder, 'frames.json'), JSON.stringify({ fonts, fontsBefore, url, page: page.slug, dpr, profile, epoch: EPOCH, rest: 3, patched: Object.fromEntries(tab.applied), problems, attempts: attempt + 1, late: await tab.evaluate(`__rec.late`), verification, frames }))
+      writeFileSync(path.join(folder, 'frames.json'), JSON.stringify({ fonts, fontsBefore, url, startPath, targetPath, page: page.slug, dpr, profile, cpuRaster, epoch: EPOCH, rest: reentry ? 1 : 3, reentry, patched: Object.fromEntries(tab.applied), problems, attempts: attempt + 1, late: await tab.evaluate(`__rec.late`), verification, frames }))
       process.stdout.write(`\r${name} ${total} frames${problems.length ? `   page errors: ${problems.length}` : ''}        \n`)
       if (patch.length && !tab.applied.size) throw new Error(`--patch: nothing served matched "${patch[0].file}"`)
     } finally {

@@ -1,0 +1,6 @@
+@import "tailwindcss" source(none);
+@import "../../../src/components/upstream-utilities.css";
+@source "../../../src/components";
+
+body { display: grid; min-height: 100vh; place-items: center; background: #dbeafe; overflow-x: clip; }
+main { display: grid; place-items: center; width: 100vw; padding: 120px 12px; overflow: clip; background: linear-gradient(123deg, #bbdcfe 35%, #fedfc6 35% 65%, #caefda 65%); }
