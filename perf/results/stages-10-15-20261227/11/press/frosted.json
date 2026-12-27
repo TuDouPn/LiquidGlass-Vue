@@ -1,0 +1,127 @@
+{
+  "mode": "real",
+  "rounds": 4,
+  "comparison": {
+    "first": {
+      "a": 999.1,
+      "aMad": 9.25,
+      "b": 997.45,
+      "bMad": 46.6,
+      "delta": -1.65,
+      "bar": 49.955,
+      "down": 2,
+      "up": 2,
+      "n": 4,
+      "verdict": "same"
+    },
+    "frost": {
+      "a": 95,
+      "aMad": 0,
+      "b": 3,
+      "bMad": 0,
+      "delta": -92,
+      "bar": 4.75,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "draws": {
+      "a": 190,
+      "aMad": 0,
+      "b": 98,
+      "bMad": 0,
+      "delta": -92,
+      "bar": 9.5,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "copies": {
+      "a": 95,
+      "aMad": 0,
+      "b": 95,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 4.75,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "uploads": {
+      "a": 3,
+      "aMad": 0,
+      "b": 3,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0.15,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "mipmap": {
+      "a": 3,
+      "aMad": 0,
+      "b": 3,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0.15,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "last": {
+      "a": 323.5,
+      "aMad": 1.75,
+      "b": 310,
+      "bMad": 4.1,
+      "delta": -13.5,
+      "bar": 16.175,
+      "down": 3,
+      "up": 1,
+      "n": 4,
+      "verdict": "same"
+    },
+    "duration": {
+      "a": 323.6,
+      "aMad": 1.65,
+      "b": 310.1,
+      "bMad": 4.05,
+      "delta": -13.5,
+      "bar": 16.18,
+      "down": 3,
+      "up": 1,
+      "n": 4,
+      "verdict": "same"
+    },
+    "p95": {
+      "a": 5.188,
+      "aMad": 0.275,
+      "b": 4.475,
+      "bMad": 0.05,
+      "delta": -0.713,
+      "bar": 0.825,
+      "down": 3,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "p99": {
+      "a": 9.523,
+      "aMad": 1.442,
+      "b": 7.495,
+      "bMad": 0.75,
+      "delta": -2.028,
+      "bar": 4.327,
+      "down": 3,
+      "up": 1,
+      "n": 4,
+      "verdict": "same"
+    }
+  },
+  "diffs": []
+}

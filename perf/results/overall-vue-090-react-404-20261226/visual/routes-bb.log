@@ -1,0 +1,12 @@
+node perf/kit/pixels.mjs perf\out\p9\vis\routes\b perf\out\p9\vis\routes\b2 --json perf\results\overall-vue-090-react-404-20261226\visual\routes-bb.json
+reference: perf\out\p9\vis\routes\b
+other:     perf\out\p9\vis\routes\b2
+
+page                     at rest      in motion
+button@2x                0 of 3       1/22 frames, 9360 px, ≤28, canvases 0  (f6 9360px ≤28 @228,392 130x72)
+changelog@2x             0 of 3       0 of 20
+components@2x            0 of 3       1/20 frames, 20795 px, ≤46, canvases 1  (f3 20795px ≤46 @188,1502 410x58)
+home@2x                  3/3 frames, 1273101 px, ≤11, canvases 3  (f0 423772px ≤10 @0,0 786x1560) 18/18 frames, 7626950 px, ≤12, canvases 18  (f3 425500px ≤11 @0,0 786x1560)
+select@2x                0 of 3       1/22 frames, 6912 px, ≤25, canvases 0  (f6 6912px ≤25 @190,392 96x72)
+
+5 page(s), 117 frames: 24 DIFFER; noise px (where the references disagree with each other) 0

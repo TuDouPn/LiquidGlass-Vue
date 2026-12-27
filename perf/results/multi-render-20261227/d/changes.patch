@@ -1,0 +1,457 @@
+diff --git a/src/components/upstream/controls/glass/runtime.ts b/src/components/upstream/controls/glass/runtime.ts
+index c70594c..5b01353 100644
+--- a/src/components/upstream/controls/glass/runtime.ts
++++ b/src/components/upstream/controls/glass/runtime.ts
+@@ -53,8 +53,9 @@ type View = {
+   bgCanvas?: HTMLCanvasElement
+   bgTex: WebGLTexture | null
+   mipLimit?: number
+-  /** A shared pass updated this view's 2D backdrop but not its own texture. */
+-  pendingTrack?: Rect
++  /** Last pixels in our private layer and texture. A borrowed frame only
++   * advances backdrop, so an independent draw can patch from this fill. */
++  privateBackdrop?: Backdrop
+   backdrop?: Backdrop
+   previousLens?: Rect
+   u: ReturnType<typeof createUniforms>
+@@ -85,33 +86,18 @@ type Vec4 = [number, number, number, number]
+ // Half-open device pixels, measured from the top left of this view.
+ type Rect = { left: number; top: number; right: number; bottom: number }
+ 
+-type Batch = {
+-  uniforms: Float32Array
+-  copies: View[]
+-  view: View
+-  theme: GlassThemeName
+-  track: Backdrop
+-  oldFill: number
+-  oldLens: Rect
+-  change: Rect | null
+-  area?: Rect
+-}
+-
+-function sameRect(a?: Rect | null, b?: Rect | null) {
+-  return a === b || (!!a && !!b && a.left === b.left && a.top === b.top && a.right === b.right && a.bottom === b.bottom)
+-}
++type FrameTrack = { view: View; track: Backdrop; uniforms: Float32Array }
+ 
+ function sameTrack(a: Backdrop, b: Backdrop) {
+   return a.kind === b.kind && a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height &&
+     a.radius === b.radius && a.end === b.end && a.base === b.base && a.accent === b.accent
+ }
+ 
+-// Compare the actual single-precision shader inputs. The caller allows
+-// only fixed lighting, where uLightMix is exactly zero: uLightDir cannot
+-// affect the rim. Keep updating the per-view direction for the next move.
+-function sameLens(a: Float32Array, b: Float32Array, direction: number) {
++// Fixed lighting ignores direction. With cursor light even the direction
++// must match before the final pixels can be copied from another view.
++function sameLens(a: Float32Array, b: Float32Array, direction?: number) {
+   for (let i = 0; i < a.length; i++) {
+-    if (a[i] !== b[i] && i !== direction && i !== direction + 1) return false
++    if (a[i] !== b[i] && (direction === undefined || (i !== direction && i !== direction + 1))) return false
+   }
+   return true
+ }
+@@ -165,9 +151,8 @@ function redrawArea(v: View, change: Rect | null | undefined, lightOnly: boolean
+ }
+ 
+ // undefined requests a full repaint, null reuses the existing texture.
+-function backdropChange(v: View, next?: Backdrop): Rect | null | undefined {
+-  const old = v.backdrop
+-  if (!next || !old || !v.bgTex || !sameTrack(old, next)) return
++function backdropChange(v: View, old: Backdrop | undefined, next?: Backdrop): Rect | null | undefined {
++  if (!next || !old || !sameTrack(old, next)) return
+   if (old.fill === next.fill) return null
+   let left = next.x
+   let right = left + next.width
+@@ -493,9 +478,10 @@ async function createRuntime() {
+   /** Where each member of the Lens block starts, in floats, and the block as it is sent. */
+   let at: Record<(typeof UNIFORMS)[number], number>
+   let block = new Float32Array(0)
+-  // Only group draws with identical output. Bounded lookup, no atlas, no
+-  // readback and no change to the fragment coordinates used by fwidth.
+-  const batches: Batch[] = []
++  // A bounded set of completed draws, available for this frame only.
++  // Each owner paints immediately, so even the first frame can be shared.
++  const tracks: FrameTrack[] = []
++  const revealed: View[] = []
+   const buffers: Float32Array[] = []
+   /** False between a lost context and its return: nothing is drawn. */
+   let alive = false
+@@ -621,7 +607,7 @@ async function createRuntime() {
+   glCanvas.addEventListener('webglcontextrestored', () => {
+     for (const v of views) {
+       v.bgTex = null
+-      v.backdrop = v.previousLens = v.pendingTrack = undefined
++      v.backdrop = v.privateBackdrop = v.previousLens = undefined
+       v.dirty = true
+     }
+     glW = glCanvas.width
+@@ -638,7 +624,7 @@ async function createRuntime() {
+     v.bgTex = null
+     if (v.bgCanvas) v.bgCanvas.width = 0
+     v.bgCanvas = undefined
+-    v.backdrop = v.previousLens = v.pendingTrack = undefined
++    v.backdrop = v.privateBackdrop = v.previousLens = undefined
+   }
+ 
+   const offscreen = offscreenQueue<View>(releaseBackdrop)
+@@ -694,7 +680,7 @@ async function createRuntime() {
+     if (devW === v.devW && devH === v.devH && dpr === v.dpr) return
+     if (dragOrigin?.canvas === v.canvas) dragOrigin = undefined
+     v.devW = devW
+-    v.backdrop = v.previousLens = v.pendingTrack = undefined
++    v.backdrop = v.privateBackdrop = v.previousLens = undefined
+     v.devH = devH
+     v.dpr = dpr
+     v.canvas.width = devW
+@@ -871,8 +857,21 @@ async function createRuntime() {
+     return !same
+   }
+ 
+-  function present(v: View, change: Rect | null | undefined, theme?: GlassThemeName, old?: Backdrop) {
+-    if (!alive || !v.bgCanvas) return
++  // undefined: not eligible. null: the first view of this track.
++  function findTrack(v: View, track: Backdrop | undefined, theme?: GlassThemeName): FrameTrack | null | undefined {
++    if (views.size < 2 || !track || !solid.test(track.accent) ||
++        (track.kind === 'checkbox' ? track.base !== glassTokens[theme ?? themeOf(v.canvas)].well : !solid.test(track.base))) return
++    for (const entry of tracks) {
++      const first = entry.view
++      if (first.dpr === v.dpr && first.devW === v.devW && first.devH === v.devH &&
++          entry.track.fill === track.fill && sameTrack(entry.track, track)) return entry
++    }
++    return null
++  }
++
++  function present(v: View, change: Rect | null | undefined, upload: Rect | null | undefined,
++    entry?: FrameTrack | null, lightOnly = false) {
++    if (!alive) return
+     const u = v.u
+     block.set(u.size, at.uSize)
+     block[at.uUnit] = u.unit
+@@ -905,59 +904,54 @@ async function createRuntime() {
+     block[at.uLightMix] = u.lightMix
+     block.set(u.light, at.uLight)
+     block[at.uFgHide] = 0
+-    const oldLens = v.previousLens
+-    const area = redrawArea(v, change, change === null && !theme)
++    const area = redrawArea(v, change, lightOnly)
+     const track = v.backdrop
+-    if (views.size > 1 && v.painted && theme && oldLens && old && change !== undefined && track &&
+-      u.lightMix === 0 && !v.light.press && !v.light.key && u.light[3] === 0 &&
+-      (track.kind === 'checkbox' ? track.base === glassTokens[theme].well : solid.test(track.base)) &&
+-      solid.test(track.accent)) {
+-      // Only already presented views with their own current CPU backdrop
+-      // can wait until the end of the tick. New and resized views draw now.
+-      for (const batch of batches) {
+-        const first = batch.view
+-        if (batch.theme !== theme || first.surface !== v.surface || first.dpr !== v.dpr ||
+-          first.devW !== v.devW || first.devH !== v.devH || first.u.unit !== u.unit ||
+-          first.mipLimit !== v.mipLimit || batch.oldFill !== old.fill || batch.track.fill !== track.fill ||
+-          !sameTrack(batch.track, track) || !sameRect(batch.oldLens, oldLens) ||
+-          !sameRect(batch.change, change) || !sameRect(batch.area, area) ||
+-          !sameLens(batch.uniforms, block, at.uLightDir)) continue
+-        batch.copies.push(v)
+-        // The member's own texture has not been updated. A slider's
+-        // moving cap can dirty a different strip on each shared frame.
+-        if (change) v.pendingTrack = pendingArea(v.pendingTrack, change)
+-        return
++    let limit = 1000
++    if (track?.kind === 'slider') {
++      const lod = Math.max(u.blurC, u.blurE) + u.blurShift
++      if (Number.isFinite(lod)) limit = Math.min(1000, Math.max(0, Math.ceil(lod + 0.001)))
++    }
++    if (entry) {
++      const first = entry.view
++      if (!first.bgTex || !first.bgCanvas) return
++      if ((first.mipLimit ?? 1000) < limit) {
++        // A resting slider can need a deeper blur than the pressed owner.
++        updateBackdrop(first.bgTex, first.bgCanvas, null, limit, first.mipLimit ?? 1000)
++        first.mipLimit = limit
+       }
+-      if (batches.length === 8) flushBatches()
+-      const i = batches.length
++      if (sameLens(entry.uniforms, block, u.lightMix === 0 ? at.uLightDir : undefined)) {
++        // The owner's canvas is complete, even after a partial update.
++        copy(v, first.canvas, 0, area)
++      } else draw(v, first.bgTex, area)
++      return
++    }
++    if (!v.bgCanvas) return
++    const previousLimit = v.bgTex ? v.mipLimit ?? 1000 : 1000
++    if (v.bgTex && upload === null) limit = Math.max(previousLimit, limit)
++    if (!v.bgTex || upload !== null || limit !== previousLimit) {
++      v.bgTex = updateBackdrop(v.bgTex, v.bgCanvas, upload, limit, previousLimit)
++      v.mipLimit = limit
++    }
++    if (!v.bgTex) return
++    draw(v, v.bgTex, area)
++    if (entry === null && track && tracks.length < 8) {
++      const i = tracks.length
+       if (buffers[i]?.length !== block.length) buffers[i] = new Float32Array(block.length)
+       buffers[i].set(block)
+-      batches.push({ view: v, theme, track, oldFill: old.fill, oldLens, change, area, uniforms: buffers[i], copies: [] })
+-      return
++      tracks.push({ view: v, track, uniforms: buffers[i] })
+     }
+-    draw(v, change, area, block)
+   }
+ 
+-  function pendingArea(prev: Rect | undefined, next: Rect) {
+-    if (!prev || sameRect(prev, next)) return next
+-    return { left: Math.min(prev.left, next.left), top: Math.min(prev.top, next.top),
+-      right: Math.max(prev.right, next.right), bottom: Math.max(prev.bottom, next.bottom) }
+-  }
+-
+-  function flushBatches() {
+-    for (const batch of batches) {
+-      const start = performance.now()
+-      draw(batch.view, batch.change, batch.area, batch.uniforms, batch.copies)
+-      // Attribute the shared work once across all participating views.
+-      const cost = (performance.now() - start) / (batch.copies.length + 1)
+-      batch.view.renderMs += cost
+-      for (const member of batch.copies) member.renderMs += cost
+-    }
+-    batches.length = 0
++  function copy(v: View, source: HTMLCanvasElement, offset: number, area?: Rect) {
++    const x = area?.left ?? 0
++    const y = area?.top ?? 0
++    const width = (area?.right ?? v.devW) - x
++    const height = (area?.bottom ?? v.devH) - y
++    v.ctx.clearRect(x, y, width, height)
++    v.ctx.drawImage(source, x, offset + y, width, height, x, y, width, height)
+   }
+ 
+-  function draw(v: View, change: Rect | null | undefined, area: Rect | undefined, uniforms: Float32Array, copies?: View[]) {
+-    if (!alive || !v.bgCanvas) return
++  function draw(v: View, texture: WebGLTexture, area?: Rect) {
+     // The shared buffer only grows. Keep the GL origin fixed when another
+     // control grows it by an odd number of rows: moving the viewport by one
+     // row changes the fragment pairs used for fwidth at the glass edge.
+@@ -966,67 +960,37 @@ async function createRuntime() {
+       if (glH < v.devH) glH = glCanvas.height = v.devH
+     }
+     gl.viewport(0, 0, v.devW, v.devH)
+-    const x = area?.left ?? 0
+-    const y = area?.top ?? 0
+-    const width = (area?.right ?? v.devW) - x
+-    const height = (area?.bottom ?? v.devH) - y
+-    const track = v.backdrop
+-    const u = v.u
+-    // The base texture is read 1:1. The three blurred taps interpolate
+-    // between blurC and blurE plus blurShift. A held slider samples
+-    // less blur than a resting one. When both endpoints clamp to zero
+-    // (e.g. a small thumb at DPR 1), just update the base texture.
+-    const previousLimit = v.bgTex ? v.mipLimit ?? 1000 : 1000
+-    let limit = 1000
+-    if (track?.kind === 'slider') {
+-      const lod = Math.max(u.blurC, u.blurE) + u.blurShift
+-      if (Number.isFinite(lod)) limit = Math.min(1000, Math.max(0, Math.ceil(lod + 0.001)))
+-      // Already generated levels stay valid until the next track update.
+-      if (v.bgTex && change === null && !v.pendingTrack) limit = Math.max(previousLimit, limit)
+-    }
+-    // A stronger blur can require deeper levels even if the track
+-    // pixels are unchanged. Regenerate those from the current base.
+-    if (change !== null || v.pendingTrack || limit !== previousLimit) {
+-      const dirty = change ? pendingArea(v.pendingTrack, change) : change === null ? v.pendingTrack ?? null : undefined
+-      v.bgTex = updateBackdrop(v.bgTex, v.bgCanvas, dirty, limit, previousLimit)
+-      v.mipLimit = limit
+-      v.pendingTrack = undefined
+-    }
+-    if (!v.bgTex) return
+     gl.activeTexture(gl.TEXTURE0)
+-    gl.bindTexture(gl.TEXTURE_2D, v.bgTex)
+-    gl.bufferSubData(gl.UNIFORM_BUFFER, 0, uniforms)
++    gl.bindTexture(gl.TEXTURE_2D, texture)
++    gl.bufferSubData(gl.UNIFORM_BUFFER, 0, block)
+     if (area) {
+       gl.enable(gl.SCISSOR_TEST)
+-      gl.scissor(x, v.devH - area.bottom, width, height)
++      gl.scissor(area.left, v.devH - area.bottom, area.right - area.left, area.bottom - area.top)
+     }
+     gl.drawArrays(gl.TRIANGLES, 0, 6)
+     if (area) gl.disable(gl.SCISSOR_TEST)
+-    // Fan out from this GL pass before another draw overwrites it.
+-    const sourceY = glH - v.devH + y
+-    v.ctx.clearRect(x, y, width, height)
+-    v.ctx.drawImage(glCanvas, x, sourceY, width, height, x, y, width, height)
+-    if (copies) for (const member of copies) {
+-      member.ctx.clearRect(x, y, width, height)
+-      // This exact patch is already on the leader's 2D canvas. Fan out
+-      // from there instead of resolving the shared GL buffer for each peer.
+-      member.ctx.drawImage(v.canvas, x, y, width, height, x, y, width, height)
+-    }
++    copy(v, glCanvas, glH - v.devH, area)
+   }
+ 
+   function render(v: View, spec: GlassViewSpec, refresh: boolean) {
+     const t0 = performance.now()
+     resizeLayers(v, spec)
+-    const layer = v.bgCanvas ??= makeLayer(v.devW, v.devH)
+     const theme = themeOf(v.canvas)
+     const tokens = glassTokens[theme]
+ 
+-    const old = v.backdrop
+     let change: Rect | null | undefined
++    let upload: Rect | null | undefined
++    let entry: FrameTrack | null | undefined
+     const lens = spec.draw(next => {
+-      change = backdropChange(v, next)
+-      if (change === null) return null
++      entry = findTrack(v, next, theme)
++      change = backdropChange(v, v.backdrop, next)
++      const previous = v.backdrop
+       v.backdrop = next
++      if (entry) return null
++      upload = previous === v.privateBackdrop ? change : backdropChange(v, v.privateBackdrop, next)
++      v.privateBackdrop = next
++      if (upload === null) return null
++      const layer = v.bgCanvas ??= makeLayer(v.devW, v.devH)
+       const bg = layer.getContext('2d')!
+       bg.setTransform(1, 0, 0, 1, 0, 0)
+       bg.clearRect(0, 0, v.devW, v.devH)
+@@ -1073,10 +1037,10 @@ async function createRuntime() {
+     v.lensHx = lens.visible === false ? 0 : lens.hx * lens.stretchX
+     v.lensHy = lens.visible === false ? 0 : lens.hy * lens.stretchY
+     aimLight(v, spec)
+-    present(v, change, theme, old)
++    present(v, change, upload, entry)
+     if (!v.painted) {
+       v.painted = true
+-      v.onGone(false)
++      revealed.push(v)
+     }
+     v.renders++
+     v.renderMs += performance.now() - t0
+@@ -1102,7 +1066,7 @@ async function createRuntime() {
+     const relight = pointer.moved || pointer.mix !== mixBefore
+     pointer.moved = false
+     let running = pointer.mix !== mixTarget
+-    batches.length = 0
++    tracks.length = 0
+     const dpr = Math.min(window.devicePixelRatio || 1, 2)
+     for (const v of views) {
+       const spec = v.spec()
+@@ -1117,22 +1081,27 @@ async function createRuntime() {
+         render(v, spec, refresh)
+         // A naive view asks for another frame always.
+         if (spec.alwaysRender) running = true
+-      } else if (relight && v.devW > 0) {
+-        // Only the light moved: re-shade with the existing layers, no redraw or upload.
+-        if ((spec.cursorLight && aimLight(v, spec)) || lit.changed) present(v, null)
+-      } else if (lit.changed && v.devW > 0) {
+-        present(v, null)
++      } else if (v.devW > 0 && ((relight && spec.cursorLight && aimLight(v, spec)) || lit.changed)) {
++        // The thumb can settle before the pointer light. Register a
++        // stationary owner's texture too, or every follower will allocate
++        // its own copy as it enters the light-only path.
++        const entry = findTrack(v, v.backdrop)
++        if (!entry && v.backdrop !== v.privateBackdrop) render(v, spec, false)
++        else present(v, null, null, entry, true)
+       }
+     }
+     dragOrigin = undefined
+-    if (batches.length) flushBatches()
++    tracks.length = 0
++    // Finish all computed-style reads before revealing the first canvases.
++    for (const v of revealed) v.onGone(false)
++    revealed.length = 0
+     if (running) raf = requestAnimationFrame(tick)
+     else last = 0
+   }
+   wake()
+ 
+   return {
+-    async createView(canvas: HTMLCanvasElement, spec: () => GlassViewSpec, onGone: (gone: boolean) => void): Promise<GlassViewHandle> {
++    createView(canvas: HTMLCanvasElement, spec: () => GlassViewSpec, onGone: (gone: boolean) => void): GlassViewHandle {
+       const view: View = {
+         canvas,
+         ctx: canvas.getContext('2d', { willReadFrequently: false })!,
+diff --git a/src/components/upstream/controls/glass/useGlassCanvas.ts b/src/components/upstream/controls/glass/useGlassCanvas.ts
+index 650078a..21c6342 100644
+--- a/src/components/upstream/controls/glass/useGlassCanvas.ts
++++ b/src/components/upstream/controls/glass/useGlassCanvas.ts
+@@ -2,6 +2,11 @@
+ import { computed, onUpdated, shallowRef, watch } from 'vue'
+ import type { GlassViewHandle, GlassViewSpec } from './runtime'
+ 
++// Controls mounting together share the lazy module load and initialization.
++// Keep it behind the canvas ref so SSR never starts the renderer.
++const load = () => import('./runtime').then(({ getGlassRuntime }) => getGlassRuntime())
++let runtime: ReturnType<typeof load> | undefined
++
+ export function useGlassCanvas(spec: () => GlassViewSpec) {
+   const canvasRef = shallowRef<HTMLCanvasElement>()
+   const ready = shallowRef(false)
+@@ -13,21 +18,18 @@ export function useGlassCanvas(spec: () => GlassViewSpec) {
+   watch(canvasRef, (canvas, _, cleanup) => {
+     if (!canvas) return
+     let disposed = false
+-    import('./runtime')
+-      .then(({ getGlassRuntime }) => getGlassRuntime())
+-      .then(runtime => runtime.createView(canvas, () => viewSpec.value, gone => {
++    runtime ??= load().catch(error => {
++      runtime = undefined
++      throw error
++    })
++    runtime.then(renderer => {
++      if (disposed) return
++      handle = renderer.createView(canvas, () => viewSpec.value, gone => {
+         if (disposed) return
+         canvas.style.visibility = gone ? 'hidden' : ''
+         ready.value = !gone
+-      }))
+-      .then(view => {
+-        if (disposed) view.dispose()
+-        else {
+-          handle = view
+-          view.invalidate()
+-        }
+       })
+-      .catch(() => { if (!disposed) ready.value = false })
++    }).catch(() => { if (!disposed) ready.value = false })
+     cleanup(() => {
+       disposed = true
+       handle?.dispose()
+diff --git a/src/site/component-updates.ts b/src/site/component-updates.ts
+index 79d5593..fb2e21f 100644
+--- a/src/site/component-updates.ts
++++ b/src/site/component-updates.ts
+@@ -15,6 +15,36 @@ export function componentUpdateKey(update: ComponentUpdate) {
+ 
+ // One record per component change, shared by the component docs and the site changelog.
+ export const componentUpdates: readonly ComponentUpdate[] = [
++  {
++    component: 'slider',
++    version: 'unreleased',
++    date: '2026-12-27',
++    title: ['联动滑块共用轨道纹理', 'Share track textures across linked sliders'],
++    description: [
++      '多个滑块同时更新时，相同轨道共用本帧的纹理。每个滑块仍按各自的按压和光照绘制，单独拖动时独立更新。',
++      'Linked sliders reuse matching track textures within a frame. Each thumb retains its own lighting and press response, and can move independently.',
++    ],
++  },
++  {
++    component: 'switch',
++    version: 'unreleased',
++    date: '2026-12-27',
++    title: ['多个开关复用首次绘制结果', 'Reuse the first render of matching switches'],
++    description: [
++      '同一帧内外观相同的开关可共用首次绘制结果。切换状态、尺寸或颜色后，各开关按自己的参数更新。',
++      'Switches that look identical in the same frame can share their initial render. Each switch responds to its own state, size and color changes.',
++    ],
++  },
++  {
++    component: 'checkbox',
++    version: 'unreleased',
++    date: '2026-12-27',
++    title: ['减少成组复选框的重复绘制', 'Reduce repeated drawing in checkbox groups'],
++    description: [
++      '同时挂载或联动更新时，相同的底色、填充和勾选标记只需绘制一次。焦点和按压反馈仍然独立。',
++      'When checkboxes mount or change together, matching backgrounds, fills and check marks can be drawn once. Each checkbox keeps its own focus and press feedback.',
++    ],
++  },
+   {
+     component: 'slider',
+     version: 'unreleased',

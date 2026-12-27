@@ -1,0 +1,454 @@
+{
+  "status": "completed",
+  "cpu": 6,
+  "cycles": 4,
+  "idle": 2800,
+  "settleButtonMs": 0,
+  "buttonWaits": 0,
+  "isolatedBrowser": true,
+  "privateTarget": true,
+  "notes": [
+    "Observer wraps SVG clone, XML serialization and image src writes for attribution only. It neither rewrites data URLs nor retains DOM objects.",
+    "The two non-cryptographic rolling checksums used for URL, shape and field grouping may theoretically collide. Group IDs are local to this run.",
+    "A new serialized URL is compared to the most recent different URL of its own shape and host. Fields report names only.",
+    "Cycle boundaries use the same SPA workload and idle, after two forced collections in the dedicated test renderer."
+  ],
+  "errors": {
+    "browser": 0,
+    "exception": 0,
+    "console": 0,
+    "localHttp": 0,
+    "network": 0,
+    "observer": 0
+  },
+  "stepsCompleted": 98,
+  "checkpoints": [
+    {
+      "cycle": 0,
+      "ms": 6812,
+      "page": {
+        "attachedElements": 701,
+        "hosts": 20,
+        "canvases": 21,
+        "visible": 2
+      },
+      "counts": {
+        "documents": 2,
+        "nodes": 1186,
+        "listeners": 420,
+        "jsUsed": 8580812,
+        "embedderUsed": 2704688,
+        "backingStorage": 1425098,
+        "Frames": 2,
+        "LayoutObjects": 705,
+        "Resources": 3,
+        "ResourceFetchers": 2,
+        "V8PerContextDatas": 1,
+        "DetachedScriptStates": 0,
+        "ContextLifecycleStateObservers": 84,
+        "WorkerGlobalScopes": 0
+      },
+      "svg": {
+        "total": 1,
+        "calls": 2,
+        "misses": 0,
+        "added": [
+          {
+            "event": "route-button",
+            "group": 1,
+            "dark": false,
+            "owner": "docs-content",
+            "paths": 2,
+            "nodes": 3,
+            "source": "other",
+            "width": 14,
+            "height": 14,
+            "firstShape": true,
+            "changed": []
+          }
+        ]
+      }
+    },
+    {
+      "cycle": 1,
+      "ms": 38747,
+      "page": {
+        "attachedElements": 724,
+        "hosts": 20,
+        "canvases": 21,
+        "visible": 2
+      },
+      "counts": {
+        "documents": 19,
+        "nodes": 1344,
+        "listeners": 441,
+        "jsUsed": 11764108,
+        "embedderUsed": 5286520,
+        "backingStorage": 1660297,
+        "Frames": 19,
+        "LayoutObjects": 798,
+        "Resources": 20,
+        "ResourceFetchers": 19,
+        "V8PerContextDatas": 1,
+        "DetachedScriptStates": 0,
+        "ContextLifecycleStateObservers": 103,
+        "WorkerGlobalScopes": 0
+      },
+      "svg": {
+        "total": 18,
+        "calls": 30,
+        "misses": 0,
+        "added": [
+          {
+            "event": "button-away",
+            "group": 2,
+            "dark": false,
+            "owner": "header-brand",
+            "paths": 2,
+            "nodes": 19,
+            "source": "other",
+            "width": 19.796875,
+            "height": 18.140625,
+            "firstShape": true,
+            "changed": []
+          },
+          {
+            "event": "button-away",
+            "group": 3,
+            "dark": false,
+            "owner": "header-language",
+            "paths": 6,
+            "nodes": 7,
+            "source": "other",
+            "width": 18,
+            "height": 18,
+            "firstShape": true,
+            "changed": []
+          },
+          {
+            "event": "button-away",
+            "group": 4,
+            "dark": false,
+            "owner": "demo-other",
+            "paths": 2,
+            "nodes": 3,
+            "source": "other",
+            "width": 18,
+            "height": 18,
+            "firstShape": true,
+            "changed": []
+          },
+          {
+            "event": "theme-dark",
+            "group": 5,
+            "dark": false,
+            "owner": "docs-content",
+            "paths": 2,
+            "nodes": 3,
+            "source": "other",
+            "width": 15,
+            "height": 15,
+            "firstShape": true,
+            "changed": []
+          },
+          {
+            "event": "theme-dark",
+            "group": 6,
+            "dark": false,
+            "owner": "demo-button",
+            "paths": 1,
+            "nodes": 2,
+            "source": "other",
+            "width": 20,
+            "height": 20,
+            "firstShape": true,
+            "changed": []
+          },
+          {
+            "event": "theme-dark",
+            "group": 7,
+            "dark": false,
+            "owner": "docs-content",
+            "paths": 1,
+            "nodes": 3,
+            "source": "other",
+            "width": 15,
+            "height": 15,
+            "firstShape": true,
+            "changed": []
+          },
+          {
+            "event": "theme-dark",
+            "group": 8,
+            "dark": false,
+            "owner": "header-other",
+            "paths": 1,
+            "nodes": 3,
+            "source": "other",
+            "width": 18,
+            "height": 18,
+            "firstShape": true,
+            "changed": []
+          },
+          {
+            "event": "theme-dark",
+            "group": 9,
+            "dark": false,
+            "owner": "header-github",
+            "paths": 2,
+            "nodes": 3,
+            "source": "other",
+            "width": 18,
+            "height": 18,
+            "firstShape": true,
+            "changed": []
+          },
+          {
+            "event": "theme-dark",
+            "group": 10,
+            "dark": false,
+            "owner": "header-menu",
+            "paths": 3,
+            "nodes": 4,
+            "source": "other",
+            "width": 21,
+            "height": 21,
+            "firstShape": true,
+            "changed": []
+          },
+          {
+            "event": "theme-dark",
+            "group": 5,
+            "dark": true,
+            "owner": "docs-content",
+            "paths": 2,
+            "nodes": 3,
+            "source": "other",
+            "width": 15,
+            "height": 15,
+            "firstShape": false,
+            "changed": [
+              "root.style.stroke",
+              "root.style.color",
+              "child.style.stroke"
+            ]
+          },
+          {
+            "event": "theme-dark",
+            "group": 1,
+            "dark": true,
+            "owner": "docs-content",
+            "paths": 2,
+            "nodes": 3,
+            "source": "other",
+            "width": 14,
+            "height": 14,
+            "firstShape": false,
+            "changed": [
+              "root.style.stroke",
+              "root.style.color",
+              "child.style.stroke"
+            ]
+          },
+          {
+            "event": "theme-dark",
+            "group": 7,
+            "dark": true,
+            "owner": "docs-content",
+            "paths": 1,
+            "nodes": 3,
+            "source": "other",
+            "width": 15,
+            "height": 15,
+            "firstShape": false,
+            "changed": [
+              "root.style.stroke",
+              "root.style.color",
+              "child.style.stroke"
+            ]
+          },
+          {
+            "event": "theme-dark",
+            "group": 2,
+            "dark": true,
+            "owner": "header-brand",
+            "paths": 2,
+            "nodes": 19,
+            "source": "other",
+            "width": 19.796875,
+            "height": 18.140625,
+            "firstShape": false,
+            "changed": [
+              "root.style.color"
+            ]
+          },
+          {
+            "event": "theme-dark",
+            "group": 3,
+            "dark": true,
+            "owner": "header-language",
+            "paths": 6,
+            "nodes": 7,
+            "source": "other",
+            "width": 18,
+            "height": 18,
+            "firstShape": false,
+            "changed": [
+              "root.style.stroke",
+              "root.style.color",
+              "child.style.stroke"
+            ]
+          },
+          {
+            "event": "theme-dark",
+            "group": 8,
+            "dark": true,
+            "owner": "header-other",
+            "paths": 1,
+            "nodes": 3,
+            "source": "other",
+            "width": 18,
+            "height": 18,
+            "firstShape": false,
+            "changed": [
+              "root.style.stroke",
+              "root.style.color",
+              "child.style.stroke"
+            ]
+          },
+          {
+            "event": "theme-dark",
+            "group": 9,
+            "dark": true,
+            "owner": "header-github",
+            "paths": 2,
+            "nodes": 3,
+            "source": "other",
+            "width": 18,
+            "height": 18,
+            "firstShape": false,
+            "changed": [
+              "root.style.stroke",
+              "root.style.color",
+              "child.style.stroke"
+            ]
+          },
+          {
+            "event": "theme-dark",
+            "group": 10,
+            "dark": true,
+            "owner": "header-menu",
+            "paths": 3,
+            "nodes": 4,
+            "source": "other",
+            "width": 21,
+            "height": 21,
+            "firstShape": false,
+            "changed": [
+              "root.style.stroke",
+              "root.style.color",
+              "child.style.stroke"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cycle": 2,
+      "ms": 68287,
+      "page": {
+        "attachedElements": 724,
+        "hosts": 20,
+        "canvases": 21,
+        "visible": 2
+      },
+      "counts": {
+        "documents": 19,
+        "nodes": 1344,
+        "listeners": 441,
+        "jsUsed": 12428024,
+        "embedderUsed": 5415560,
+        "backingStorage": 1660388,
+        "Frames": 19,
+        "LayoutObjects": 798,
+        "Resources": 20,
+        "ResourceFetchers": 19,
+        "V8PerContextDatas": 1,
+        "DetachedScriptStates": 0,
+        "ContextLifecycleStateObservers": 103,
+        "WorkerGlobalScopes": 0
+      },
+      "svg": {
+        "total": 18,
+        "calls": 51,
+        "misses": 0,
+        "added": []
+      }
+    },
+    {
+      "cycle": 3,
+      "ms": 97516,
+      "page": {
+        "attachedElements": 724,
+        "hosts": 20,
+        "canvases": 21,
+        "visible": 2
+      },
+      "counts": {
+        "documents": 19,
+        "nodes": 1344,
+        "listeners": 441,
+        "jsUsed": 12873252,
+        "embedderUsed": 5507864,
+        "backingStorage": 1660388,
+        "Frames": 19,
+        "LayoutObjects": 798,
+        "Resources": 20,
+        "ResourceFetchers": 19,
+        "V8PerContextDatas": 1,
+        "DetachedScriptStates": 0,
+        "ContextLifecycleStateObservers": 103,
+        "WorkerGlobalScopes": 0
+      },
+      "svg": {
+        "total": 18,
+        "calls": 72,
+        "misses": 0,
+        "added": []
+      }
+    },
+    {
+      "cycle": 4,
+      "ms": 126996,
+      "page": {
+        "attachedElements": 724,
+        "hosts": 20,
+        "canvases": 21,
+        "visible": 2
+      },
+      "counts": {
+        "documents": 19,
+        "nodes": 1344,
+        "listeners": 441,
+        "jsUsed": 13140320,
+        "embedderUsed": 5555592,
+        "backingStorage": 1660388,
+        "Frames": 19,
+        "LayoutObjects": 798,
+        "Resources": 20,
+        "ResourceFetchers": 19,
+        "V8PerContextDatas": 1,
+        "DetachedScriptStates": 0,
+        "ContextLifecycleStateObservers": 103,
+        "WorkerGlobalScopes": 0
+      },
+      "svg": {
+        "total": 18,
+        "calls": 93,
+        "misses": 0,
+        "added": []
+      }
+    }
+  ],
+  "cycle": 4
+}

@@ -1,0 +1,492 @@
+{
+  "timing": {
+    "side": "a",
+    "index": 1,
+    "fcp": 404,
+    "ready": 1332.4,
+    "dom": 146.4,
+    "load": 415.6,
+    "longest": 1052,
+    "screens": 0,
+    "errors": 0
+  },
+  "errors": [],
+  "data": {
+    "marks": {
+      "app": 147.59999999403954,
+      "footer": 147.7999999821186,
+      "links": 262,
+      "dom": 263,
+      "load": 416,
+      "ready": 1332.4000000059605,
+      "logo": 1332.4000000059605,
+      "brand": 1332.4000000059605,
+      "outline": 1332.4000000059605,
+      "curtain": 1332.699999988079,
+      "title": 1332.699999988079,
+      "photo": 1332.699999988079,
+      "cta": 1332.699999988079,
+      "docs": 1332.699999988079
+    },
+    "tasks": [
+      [
+        149.2999999821186,
+        123,
+        "self"
+      ],
+      [
+        424.09999999403954,
+        1052,
+        "self"
+      ],
+      [
+        1578.2999999821186,
+        482,
+        "self"
+      ],
+      [
+        2585.0999999940395,
+        801,
+        "self"
+      ],
+      [
+        3433.4000000059605,
+        354,
+        "self"
+      ],
+      [
+        3898.9000000059605,
+        78,
+        "self"
+      ],
+      [
+        4305.0999999940395,
+        55,
+        "self"
+      ]
+    ],
+    "frames": [],
+    "elements": [],
+    "lcp": [
+      {
+        "ms": 2032,
+        "el": "text",
+        "id": "",
+        "size": 13801
+      },
+      {
+        "ms": 4156,
+        "el": "p",
+        "id": "",
+        "size": 24480
+      }
+    ],
+    "boxes": [],
+    "shifts": [],
+    "paint": [
+      {
+        "name": "first-paint",
+        "ms": 404,
+        "reported": 1529.9000000059605
+      },
+      {
+        "name": "first-contentful-paint",
+        "ms": 404,
+        "reported": 1530
+      }
+    ],
+    "scripts": [
+      [
+        "getContext",
+        1367.2999999821186,
+        13.100000023841858
+      ],
+      [
+        "getContext",
+        1581,
+        474.90000000596046
+      ]
+    ],
+    "supported": [
+      "element",
+      "event",
+      "first-input",
+      "interaction-contentful-paint",
+      "largest-contentful-paint",
+      "layout-shift",
+      "long-animation-frame",
+      "longtask",
+      "mark",
+      "measure",
+      "navigation",
+      "paint",
+      "resource",
+      "soft-navigation",
+      "visibility-state"
+    ],
+    "origin": 1798317211977.6,
+    "viewport": [
+      393,
+      780,
+      2
+    ],
+    "now": 5652.199999988079,
+    "hidden": false,
+    "url": "/",
+    "glErrors": [],
+    "paints": [
+      [
+        "first-paint",
+        404
+      ],
+      [
+        "first-contentful-paint",
+        404
+      ]
+    ],
+    "navigation": {
+      "response": 69.7999999821186,
+      "end": 70.2999999821186,
+      "interactive": 146.40000000596046,
+      "domContentLoaded": 262.59999999403954,
+      "load": 415.59999999403954,
+      "bytes": 1782
+    },
+    "resources": [
+      {
+        "name": "index-Cma-rhHM.js",
+        "initiator": "script",
+        "ms": 111.5,
+        "fetch": 111.5,
+        "response": 116.59999999403954,
+        "end": 119.19999998807907,
+        "encoded": 231077,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "index-DwRq0Bi4.css",
+        "initiator": "link",
+        "ms": 113.59999999403954,
+        "fetch": 113.59999999403954,
+        "response": 116.2999999821186,
+        "end": 116.69999998807907,
+        "encoded": 20785,
+        "blocking": "blocking"
+      },
+      {
+        "name": "HomeView-BnJ_Eprs.js",
+        "initiator": "script",
+        "ms": 222.7999999821186,
+        "fetch": 222.7999999821186,
+        "response": 223.90000000596046,
+        "end": 224.19999998807907,
+        "encoded": 9128,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "catalog-demos-Dz-UllNT.js",
+        "initiator": "script",
+        "ms": 223.69999998807907,
+        "fetch": 223.69999998807907,
+        "response": 224.7999999821186,
+        "end": 225.09999999403954,
+        "encoded": 934,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "GlassCard.vue_vue_type_script_setup_true_lang-Cm2c95Nf.js",
+        "initiator": "script",
+        "ms": 224.90000000596046,
+        "fetch": 224.90000000596046,
+        "response": 225.69999998807907,
+        "end": 226,
+        "encoded": 1259,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "layers-DNZ7yZ2j.js",
+        "initiator": "script",
+        "ms": 226.19999998807907,
+        "fetch": 226.19999998807907,
+        "response": 227.19999998807907,
+        "end": 227.5,
+        "encoded": 238,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "GlassTabs.vue_vue_type_script_setup_true_lang-DnrIpEtD.js",
+        "initiator": "script",
+        "ms": 227.7999999821186,
+        "fetch": 227.7999999821186,
+        "response": 228.40000000596046,
+        "end": 228.59999999403954,
+        "encoded": 11575,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "GlassSlider.vue_vue_type_script_setup_true_lang-o0krEKzh.js",
+        "initiator": "script",
+        "ms": 228.7999999821186,
+        "fetch": 228.7999999821186,
+        "response": 229.59999999403954,
+        "end": 229.7999999821186,
+        "encoded": 8698,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "field-BC5uLJvy.js",
+        "initiator": "script",
+        "ms": 230,
+        "fetch": 230,
+        "response": 230.69999998807907,
+        "end": 230.90000000596046,
+        "encoded": 4609,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "steps-CBCIQyKg.js",
+        "initiator": "script",
+        "ms": 230.7999999821186,
+        "fetch": 230.7999999821186,
+        "response": 231.59999999403954,
+        "end": 231.7999999821186,
+        "encoded": 722,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "GlassCounter-BPfi9CE7.js",
+        "initiator": "script",
+        "ms": 232,
+        "fetch": 232,
+        "response": 232.7999999821186,
+        "end": 233.09999999403954,
+        "encoded": 1814,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "GlassCounter-Dx45-Rxk.css",
+        "initiator": "link",
+        "ms": 240.59999999403954,
+        "fetch": 240.59999999403954,
+        "response": 242,
+        "end": 242.2999999821186,
+        "encoded": 293,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "GlassSwitch.vue_vue_type_script_setup_true_lang-B4SAhvwj.js",
+        "initiator": "script",
+        "ms": 242.7999999821186,
+        "fetch": 242.7999999821186,
+        "response": 243.59999999403954,
+        "end": 243.7999999821186,
+        "encoded": 5420,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "pause-BL-S8RQx.js",
+        "initiator": "script",
+        "ms": 244.19999998807907,
+        "fetch": 244.19999998807907,
+        "response": 245.09999999403954,
+        "end": 245.19999998807907,
+        "encoded": 164,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "play-Hc-m60we.js",
+        "initiator": "script",
+        "ms": 245.90000000596046,
+        "fetch": 245.90000000596046,
+        "response": 246.7999999821186,
+        "end": 246.90000000596046,
+        "encoded": 175,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "GlassCheckbox.vue_vue_type_script_setup_true_lang-Dw7O-KN7.js",
+        "initiator": "script",
+        "ms": 247,
+        "fetch": 247,
+        "response": 247.59999999403954,
+        "end": 247.90000000596046,
+        "encoded": 3852,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "GlassActionButton.vue_vue_type_script_setup_true_lang-Do7ZNulh.js",
+        "initiator": "script",
+        "ms": 247.90000000596046,
+        "fetch": 247.90000000596046,
+        "response": 248.5,
+        "end": 248.7999999821186,
+        "encoded": 3046,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "GlassButtonGroup.vue_vue_type_script_setup_true_lang-BEjo1u_W.js",
+        "initiator": "script",
+        "ms": 249.09999999403954,
+        "fetch": 249.09999999403954,
+        "response": 250.09999999403954,
+        "end": 250.40000000596046,
+        "encoded": 2042,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "toolbar-OcUdKta4.js",
+        "initiator": "script",
+        "ms": 250.59999999403954,
+        "fetch": 250.59999999403954,
+        "response": 251.2999999821186,
+        "end": 251.59999999403954,
+        "encoded": 2395,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "GlassPopupAnchor.vue_vue_type_script_setup_true_lang-DeJAtDtw.js",
+        "initiator": "script",
+        "ms": 251.69999998807907,
+        "fetch": 251.69999998807907,
+        "response": 252.59999999403954,
+        "end": 252.90000000596046,
+        "encoded": 13589,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "menu-context-DqwFH2Vw.js",
+        "initiator": "script",
+        "ms": 252.90000000596046,
+        "fetch": 252.90000000596046,
+        "response": 253.59999999403954,
+        "end": 253.7999999821186,
+        "encoded": 91,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "GlassThinkingOrbs-DRkJ7CKO.js",
+        "initiator": "script",
+        "ms": 253.90000000596046,
+        "fetch": 253.90000000596046,
+        "response": 254.69999998807907,
+        "end": 254.90000000596046,
+        "encoded": 3308,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "GlassThinkingOrbs-CR9lNJp8.css",
+        "initiator": "link",
+        "ms": 254.90000000596046,
+        "fetch": 254.90000000596046,
+        "response": 255.69999998807907,
+        "end": 255.90000000596046,
+        "encoded": 517,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "CodeBlock.vue_vue_type_script_setup_true_lang-B0X6NAZY.js",
+        "initiator": "script",
+        "ms": 256.19999998807907,
+        "fetch": 256.19999998807907,
+        "response": 256.7999999821186,
+        "end": 256.90000000596046,
+        "encoded": 1257,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "InstallCommand.vue_vue_type_script_setup_true_lang-DtrZl-pQ.js",
+        "initiator": "script",
+        "ms": 256.90000000596046,
+        "fetch": 256.90000000596046,
+        "response": 257.59999999403954,
+        "end": 257.7999999821186,
+        "encoded": 542,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "install-CTbVyqIB.js",
+        "initiator": "script",
+        "ms": 257.90000000596046,
+        "fetch": 257.90000000596046,
+        "response": 259,
+        "end": 259.19999998807907,
+        "encoded": 496,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "arrow-right-Bmdu1wiu.js",
+        "initiator": "script",
+        "ms": 259,
+        "fetch": 259,
+        "response": 259.5,
+        "end": 259.7999999821186,
+        "encoded": 159,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "GlassSlideToConfirm.vue_vue_type_script_setup_true_lang-C8_xLQ6-.js",
+        "initiator": "script",
+        "ms": 259.5,
+        "fetch": 259.5,
+        "response": 260.40000000596046,
+        "end": 260.59999999403954,
+        "encoded": 8940,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "HomeView-CV4HEVpu.css",
+        "initiator": "link",
+        "ms": 260.7999999821186,
+        "fetch": 260.7999999821186,
+        "response": 261.5,
+        "end": 261.69999998807907,
+        "encoded": 2293,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "runtime-Crpguh6s.js",
+        "initiator": "script",
+        "ms": 1426.2999999821186,
+        "fetch": 1426.2999999821186,
+        "response": 1427.699999988079,
+        "end": 1428,
+        "encoded": 8707,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "valley-CpqMAAAt.webp",
+        "initiator": "img",
+        "ms": 1452.2999999821186,
+        "fetch": 1452.2999999821186,
+        "response": 1454.199999988079,
+        "end": 1455.5999999940395,
+        "encoded": 430806,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "favicon.png",
+        "initiator": "other",
+        "ms": 1528.2999999821186,
+        "fetch": 1528.2999999821186,
+        "response": 1530.199999988079,
+        "end": 1530.5,
+        "encoded": 6467,
+        "blocking": "non-blocking"
+      },
+      {
+        "name": "dunes-BXI0Y94-.webp",
+        "initiator": "img",
+        "ms": 4311.5999999940395,
+        "fetch": 4311.5999999940395,
+        "response": 4313.5999999940395,
+        "end": 4314.4000000059605,
+        "encoded": 132960,
+        "blocking": "non-blocking"
+      }
+    ]
+  },
+  "screen": {
+    "keys": {},
+    "frames": []
+  }
+}

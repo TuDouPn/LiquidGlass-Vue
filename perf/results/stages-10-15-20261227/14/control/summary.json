@@ -1,0 +1,388 @@
+{
+  "diagnostic": "control",
+  "started": "2026-12-26T19:40:28.698Z",
+  "base": "http://127.0.0.1:5222",
+  "config": {
+    "minCycles": 6,
+    "minSeconds": 170,
+    "cpu": 6,
+    "idleMs": 2800,
+    "gc": true,
+    "viewport": [
+      393,
+      780,
+      2
+    ]
+  },
+  "notes": [
+    "The minimum count and elapsed time both start after the cold Button checkpoint.",
+    "All checkpoints use the same light Button page with the Hybrid control and no open popup.",
+    "Control workload only. No browser prototype hooks, GL assertions, private canvas checks or presentation counts.",
+    "UI outcomes and visible button pixels are still checked. Timing is not compared to instrumented runs.",
+    "Per-cycle data are archived separately. Positive deltas alone are insufficient evidence of a leak."
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "start": {
+        "utc": "2026-12-26T19:40:35.894Z",
+        "ms": 7197
+      },
+      "idle": {
+        "attachedElements": 720,
+        "mountedHosts": 20,
+        "canvases": 21,
+        "visibleCanvases": 2,
+        "canvasPixels": 244156,
+        "visiblePixels": 244156,
+        "documents": 20,
+        "nodes": 1470,
+        "listeners": 474,
+        "heapBytes": 11771796,
+        "preGCHeapBytes": 18549680,
+        "backingBytes": 1652728,
+        "embedderBytes": 5410048
+      },
+      "end": {
+        "utc": "2026-12-26T19:41:07.975Z",
+        "ms": 39277.9
+      },
+      "durationMs": 32080.83
+    },
+    {
+      "cycle": 2,
+      "start": {
+        "utc": "2026-12-26T19:41:07.976Z",
+        "ms": 39278.5
+      },
+      "idle": {
+        "attachedElements": 720,
+        "mountedHosts": 20,
+        "canvases": 21,
+        "visibleCanvases": 2,
+        "canvasPixels": 244156,
+        "visiblePixels": 244156,
+        "documents": 22,
+        "nodes": 1476,
+        "listeners": 474,
+        "heapBytes": 12461432,
+        "preGCHeapBytes": 13243212,
+        "backingBytes": 1652819,
+        "embedderBytes": 5671096
+      },
+      "end": {
+        "utc": "2026-12-26T19:41:37.039Z",
+        "ms": 68341.6
+      },
+      "durationMs": 29063.07
+    },
+    {
+      "cycle": 3,
+      "start": {
+        "utc": "2026-12-26T19:41:37.040Z",
+        "ms": 68342.4
+      },
+      "idle": {
+        "attachedElements": 720,
+        "mountedHosts": 20,
+        "canvases": 21,
+        "visibleCanvases": 2,
+        "canvasPixels": 244156,
+        "visiblePixels": 244156,
+        "documents": 24,
+        "nodes": 1482,
+        "listeners": 474,
+        "heapBytes": 12903428,
+        "preGCHeapBytes": 13450236,
+        "backingBytes": 1652819,
+        "embedderBytes": 5819464
+      },
+      "end": {
+        "utc": "2026-12-26T19:42:07.010Z",
+        "ms": 98312.3
+      },
+      "durationMs": 29969.95
+    },
+    {
+      "cycle": 4,
+      "start": {
+        "utc": "2026-12-26T19:42:07.010Z",
+        "ms": 98313
+      },
+      "idle": {
+        "attachedElements": 720,
+        "mountedHosts": 20,
+        "canvases": 21,
+        "visibleCanvases": 2,
+        "canvasPixels": 244156,
+        "visiblePixels": 244156,
+        "documents": 26,
+        "nodes": 1488,
+        "listeners": 474,
+        "heapBytes": 13166636,
+        "preGCHeapBytes": 16809316,
+        "backingBytes": 1652819,
+        "embedderBytes": 5979016
+      },
+      "end": {
+        "utc": "2026-12-26T19:42:36.225Z",
+        "ms": 127527
+      },
+      "durationMs": 29214.03
+    },
+    {
+      "cycle": 5,
+      "start": {
+        "utc": "2026-12-26T19:42:36.225Z",
+        "ms": 127527.8
+      },
+      "idle": {
+        "attachedElements": 720,
+        "mountedHosts": 20,
+        "canvases": 21,
+        "visibleCanvases": 2,
+        "canvasPixels": 244156,
+        "visiblePixels": 244156,
+        "documents": 28,
+        "nodes": 1494,
+        "listeners": 474,
+        "heapBytes": 13509416,
+        "preGCHeapBytes": 19457448,
+        "backingBytes": 1652819,
+        "embedderBytes": 6082936
+      },
+      "end": {
+        "utc": "2026-12-26T19:43:05.610Z",
+        "ms": 156912.1
+      },
+      "durationMs": 29384.33
+    },
+    {
+      "cycle": 6,
+      "start": {
+        "utc": "2026-12-26T19:43:05.610Z",
+        "ms": 156912.5
+      },
+      "idle": {
+        "attachedElements": 720,
+        "mountedHosts": 20,
+        "canvases": 21,
+        "visibleCanvases": 2,
+        "canvasPixels": 244156,
+        "visiblePixels": 244156,
+        "documents": 30,
+        "nodes": 1500,
+        "listeners": 474,
+        "heapBytes": 13639380,
+        "preGCHeapBytes": 18851488,
+        "backingBytes": 1652819,
+        "embedderBytes": 6288768
+      },
+      "end": {
+        "utc": "2026-12-26T19:43:35.115Z",
+        "ms": 186417.3
+      },
+      "durationMs": 29504.79
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "status": "completed",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.113",
+    "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.73"
+  },
+  "cold": {
+    "attachedElements": 697,
+    "mountedHosts": 20,
+    "canvases": 21,
+    "visibleCanvases": 2,
+    "canvasPixels": 244156,
+    "visiblePixels": 244156,
+    "documents": 2,
+    "nodes": 1178,
+    "listeners": 420,
+    "heapBytes": 8546392,
+    "preGCHeapBytes": 12538652,
+    "backingBytes": 1418667,
+    "embedderBytes": 2687952
+  },
+  "measurementStarted": "2026-12-26T19:40:35.894Z",
+  "updated": "2026-12-26T19:43:35.116Z",
+  "measuredSeconds": 179.221,
+  "totalSeconds": 186.418,
+  "trends": {
+    "attachedElements": {
+      "first": 720,
+      "last": 720,
+      "delta": 0,
+      "min": 720,
+      "max": 720,
+      "window": 3,
+      "startMedian": 720,
+      "endMedian": 720,
+      "medianDelta": 0,
+      "increases": 0,
+      "decreases": 0
+    },
+    "mountedHosts": {
+      "first": 20,
+      "last": 20,
+      "delta": 0,
+      "min": 20,
+      "max": 20,
+      "window": 3,
+      "startMedian": 20,
+      "endMedian": 20,
+      "medianDelta": 0,
+      "increases": 0,
+      "decreases": 0
+    },
+    "canvases": {
+      "first": 21,
+      "last": 21,
+      "delta": 0,
+      "min": 21,
+      "max": 21,
+      "window": 3,
+      "startMedian": 21,
+      "endMedian": 21,
+      "medianDelta": 0,
+      "increases": 0,
+      "decreases": 0
+    },
+    "visibleCanvases": {
+      "first": 2,
+      "last": 2,
+      "delta": 0,
+      "min": 2,
+      "max": 2,
+      "window": 3,
+      "startMedian": 2,
+      "endMedian": 2,
+      "medianDelta": 0,
+      "increases": 0,
+      "decreases": 0
+    },
+    "canvasPixels": {
+      "first": 244156,
+      "last": 244156,
+      "delta": 0,
+      "min": 244156,
+      "max": 244156,
+      "window": 3,
+      "startMedian": 244156,
+      "endMedian": 244156,
+      "medianDelta": 0,
+      "increases": 0,
+      "decreases": 0
+    },
+    "visiblePixels": {
+      "first": 244156,
+      "last": 244156,
+      "delta": 0,
+      "min": 244156,
+      "max": 244156,
+      "window": 3,
+      "startMedian": 244156,
+      "endMedian": 244156,
+      "medianDelta": 0,
+      "increases": 0,
+      "decreases": 0
+    },
+    "documents": {
+      "first": 20,
+      "last": 30,
+      "delta": 10,
+      "min": 20,
+      "max": 30,
+      "window": 3,
+      "startMedian": 22,
+      "endMedian": 28,
+      "medianDelta": 6,
+      "increases": 5,
+      "decreases": 0
+    },
+    "nodes": {
+      "first": 1470,
+      "last": 1500,
+      "delta": 30,
+      "min": 1470,
+      "max": 1500,
+      "window": 3,
+      "startMedian": 1476,
+      "endMedian": 1494,
+      "medianDelta": 18,
+      "increases": 5,
+      "decreases": 0
+    },
+    "listeners": {
+      "first": 474,
+      "last": 474,
+      "delta": 0,
+      "min": 474,
+      "max": 474,
+      "window": 3,
+      "startMedian": 474,
+      "endMedian": 474,
+      "medianDelta": 0,
+      "increases": 0,
+      "decreases": 0
+    },
+    "heapBytes": {
+      "first": 11771796,
+      "last": 13639380,
+      "delta": 1867584,
+      "min": 11771796,
+      "max": 13639380,
+      "window": 3,
+      "startMedian": 12461432,
+      "endMedian": 13509416,
+      "medianDelta": 1047984,
+      "increases": 5,
+      "decreases": 0
+    },
+    "preGCHeapBytes": {
+      "first": 18549680,
+      "last": 18851488,
+      "delta": 301808,
+      "min": 13243212,
+      "max": 19457448,
+      "window": 3,
+      "startMedian": 13450236,
+      "endMedian": 18851488,
+      "medianDelta": 5401252,
+      "increases": 3,
+      "decreases": 2
+    },
+    "backingBytes": {
+      "first": 1652728,
+      "last": 1652819,
+      "delta": 91,
+      "min": 1652728,
+      "max": 1652819,
+      "window": 3,
+      "startMedian": 1652819,
+      "endMedian": 1652819,
+      "medianDelta": 0,
+      "increases": 1,
+      "decreases": 0
+    },
+    "embedderBytes": {
+      "first": 5410048,
+      "last": 6288768,
+      "delta": 878720,
+      "min": 5410048,
+      "max": 6288768,
+      "window": 3,
+      "startMedian": 5671096,
+      "endMedian": 6082936,
+      "medianDelta": 411840,
+      "increases": 5,
+      "decreases": 0
+    }
+  }
+}

@@ -1,0 +1,111 @@
+diff --git a/src/components/upstream/engine.ts b/src/components/upstream/engine.ts
+index 992a09a..295afe6 100644
+--- a/src/components/upstream/engine.ts
++++ b/src/components/upstream/engine.ts
+@@ -2540,6 +2540,8 @@ function createEngine(): Engine | null {
+     ;[a.pic, a.next] = [a.next, a.pic]
+     a.since = 0
+   }
++  // settle swaps the pictures. Track their owner, not the current texture slot.
++  let mixed: Mirrored | undefined
+   /**
+    * Draws the picture the glass reads as its two mixed, `share` of the new one in it, and leaves
+    * it bound on the texture unit of the surroundings. The pictures are a few thousand texels:
+@@ -2561,10 +2563,12 @@ function createEngine(): Engine | null {
+       m.sure = true
+       if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+         gl.bindFramebuffer(gl.FRAMEBUFFER, null)
++        gl.deleteFramebuffer(m.fbo)
+         mixer.disable()
+         return settle(a)
+       }
+     }
++    mixed = a
+     gl.viewport(0, 0, a.w, a.h)
+     gl.useProgram(m.program)
+     gl.uniform4f(m.at, a.dx, a.dy, share, 0)
+@@ -2620,6 +2624,21 @@ function createEngine(): Engine | null {
+   let frostInput: number[] | undefined
+   let frostProgram: Drawing | undefined
+   let frostStep = 0
++  const freeFrost = () => {
++    if (frostPic.fbo) gl.deleteFramebuffer(frostPic.fbo)
++    if (frostPic.tex) gl.deleteTexture(frostPic.tex)
++    // A non-frosted draw still has an active sampler on unit 3.
++    gl.activeTexture(gl.TEXTURE3)
++    gl.bindTexture(gl.TEXTURE_2D, blank.front)
++    frostPic.fbo = frostPic.tex = null
++    frostInput = undefined
++    frostPic.w = frostPic.h = 0
++  }
++  const breakFrost = () => {
++    freeFrost()
++    frostPic.broken = true
++    return false
++  }
+   /** Makes room in the frost's picture for w × h texels (it only grows). False where this GPU cannot draw into it. */
+   const frostRoom = (w: number, h: number) => {
+     if (frostPic.broken) return false
+@@ -2629,19 +2648,22 @@ function createEngine(): Engine | null {
+     const th = Math.max(frostPic.h, h)
+     if (frostPic.tex) gl.deleteTexture(frostPic.tex)
+     frostPic.tex = gl.createTexture()
++    if (!frostPic.tex) return breakFrost()
+     gl.activeTexture(gl.TEXTURE3)
+     gl.bindTexture(gl.TEXTURE_2D, frostPic.tex)
+     filters(false)
+     gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, tw, th)
+     frostPic.fbo ??= gl.createFramebuffer()
++    if (!frostPic.fbo) return breakFrost()
+     gl.bindFramebuffer(gl.FRAMEBUFFER, frostPic.fbo)
+     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, frostPic.tex, 0)
+     // Asked once for each size the picture grows to: the answer waits for the GPU.
+-    frostPic.broken = gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE
++    const complete = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE
+     gl.bindFramebuffer(gl.FRAMEBUFFER, null)
++    if (!complete) return breakFrost()
+     frostPic.w = tw
+     frostPic.h = th
+-    return !frostPic.broken
++    return true
+   }
+   /** Puts a program that has linked in use, and tells it once which texture unit holds what. */
+   const drawingOf = (of: WebGLProgram): Drawing => {
+@@ -2752,6 +2774,16 @@ function createEngine(): Engine | null {
+       mirrored.delete(v)
+       turning.delete(v)
+       clearTimeout(a.timer)
++      // Deleting a texture does not detach it from an unbound framebuffer.
++      if (mixed === a) {
++        mixed = undefined
++        const target = mixer.poll()
++        if (target) {
++          gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo)
++          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, null, 0)
++          gl.bindFramebuffer(gl.FRAMEBUFFER, null)
++        }
++      }
+       gl.deleteTexture(a.pic.tex)
+       gl.deleteTexture(a.was.tex)
+       gl.deleteTexture(a.next.tex)
+@@ -2772,11 +2804,7 @@ function createEngine(): Engine | null {
+     layersOf.clear()
+     for (const c of [strip.canvas, around.canvas, glance]) c.width = c.height = 0
+     if (dead) return
+-    if (frostPic.fbo) gl.deleteFramebuffer(frostPic.fbo)
+-    if (frostPic.tex) gl.deleteTexture(frostPic.tex)
+-    frostPic.fbo = frostPic.tex = null
+-    frostInput = undefined
+-    frostPic.w = frostPic.h = 0
++    if (frostPic.fbo || frostPic.tex) freeFrost()
+     initialW = initialH = 0
+     glCanvas.width = glCanvas.height = 1
+   }
+@@ -4349,6 +4377,7 @@ function createEngine(): Engine | null {
+     frostInput = undefined
+     offscreen.clear()
+     for (const a of mirrored.values()) clearTimeout(a.timer)
++    mixed = undefined
+     mirrored.clear()
+     painted.clear()
+     turning.clear()

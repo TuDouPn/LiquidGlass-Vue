@@ -1,0 +1,566 @@
+{
+  "config": {
+    "sources": {
+      "a": "perf/out/candidate03/src",
+      "b": "perf/out/p14-icons/src"
+    },
+    "scenarios": [
+      "front",
+      "dual"
+    ],
+    "rounds": 3,
+    "colours": 128
+  },
+  "notes": [
+    "Two clean Chrome profiles, one per source. No Vue app, SSR, WebGL, network images or server.",
+    "Each isolated tab mounts one SVG. Both detached output canvases are cleared before each real paintOptions call.",
+    "front matches separateLabels=true. dual includes a static back-layer icon and an animated front layer.",
+    "Image counts refer to new Image() calls and load events. They do not count native decoder jobs.",
+    "Readback occurs one rAF later, before the following paint. A final stationary retry is reported separately."
+  ],
+  "a": {
+    "sha256": "ce09b6d7d35bfca468070fd86d0e4801aa0efe2e489ac5e065b89cc67fdbb8be",
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/159.0.8154.113",
+      "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "jsVersion": "15.9.128.73"
+    },
+    "front": {
+      "mode": "front",
+      "url": "about:blank",
+      "viewport": [
+        400,
+        300,
+        2
+      ],
+      "total": {
+        "created": 128,
+        "loaded": 128,
+        "failed": 0,
+        "redraw": 128
+      },
+      "settled": {
+        "retries": 0,
+        "pending": 0,
+        "cache": {
+          "entries": 128,
+          "onload": 128
+        },
+        "front": {
+          "opaque": 1600,
+          "centre": [
+            127,
+            155,
+            183,
+            255
+          ],
+          "visible": true,
+          "correct": true
+        }
+      },
+      "stats": [
+        {
+          "round": 1,
+          "frames": 128,
+          "created": 128,
+          "loaded": 128,
+          "failed": 0,
+          "redraw": 128,
+          "pending": 0,
+          "cache": {
+            "entries": 128,
+            "onload": 128
+          },
+          "front": {
+            "images": 0,
+            "correct": 0,
+            "missing": 128,
+            "wrong": 0,
+            "longestGap": 128,
+            "transitions": 0
+          }
+        },
+        {
+          "round": 2,
+          "frames": 128,
+          "created": 0,
+          "loaded": 0,
+          "failed": 0,
+          "redraw": 0,
+          "pending": 0,
+          "cache": {
+            "entries": 128,
+            "onload": 128
+          },
+          "front": {
+            "images": 128,
+            "correct": 128,
+            "missing": 0,
+            "wrong": 0,
+            "longestGap": 0,
+            "transitions": 0
+          }
+        },
+        {
+          "round": 3,
+          "frames": 128,
+          "created": 0,
+          "loaded": 0,
+          "failed": 0,
+          "redraw": 0,
+          "pending": 0,
+          "cache": {
+            "entries": 128,
+            "onload": 128
+          },
+          "front": {
+            "images": 128,
+            "correct": 128,
+            "missing": 0,
+            "wrong": 0,
+            "longestGap": 0,
+            "transitions": 0
+          }
+        }
+      ],
+      "exceptions": []
+    },
+    "dual": {
+      "mode": "dual",
+      "url": "about:blank",
+      "viewport": [
+        400,
+        300,
+        2
+      ],
+      "total": {
+        "created": 129,
+        "loaded": 129,
+        "failed": 0,
+        "redraw": 129
+      },
+      "settled": {
+        "retries": 0,
+        "pending": 0,
+        "cache": {
+          "entries": 129,
+          "onload": 129
+        },
+        "front": {
+          "opaque": 1600,
+          "centre": [
+            127,
+            155,
+            183,
+            255
+          ],
+          "visible": true,
+          "correct": true
+        },
+        "back": {
+          "opaque": 1600,
+          "centre": [
+            221,
+            20,
+            32,
+            255
+          ],
+          "visible": true,
+          "correct": true
+        }
+      },
+      "stats": [
+        {
+          "round": 1,
+          "frames": 128,
+          "created": 129,
+          "loaded": 129,
+          "failed": 0,
+          "redraw": 129,
+          "pending": 0,
+          "cache": {
+            "entries": 129,
+            "onload": 129
+          },
+          "front": {
+            "images": 0,
+            "correct": 0,
+            "missing": 128,
+            "wrong": 0,
+            "longestGap": 128,
+            "transitions": 0
+          },
+          "back": {
+            "images": 127,
+            "correct": 127,
+            "missing": 1,
+            "wrong": 0,
+            "longestGap": 1,
+            "transitions": 1
+          }
+        },
+        {
+          "round": 2,
+          "frames": 128,
+          "created": 0,
+          "loaded": 0,
+          "failed": 0,
+          "redraw": 0,
+          "pending": 0,
+          "cache": {
+            "entries": 129,
+            "onload": 129
+          },
+          "front": {
+            "images": 128,
+            "correct": 128,
+            "missing": 0,
+            "wrong": 0,
+            "longestGap": 0,
+            "transitions": 0
+          },
+          "back": {
+            "images": 128,
+            "correct": 128,
+            "missing": 0,
+            "wrong": 0,
+            "longestGap": 0,
+            "transitions": 0
+          }
+        },
+        {
+          "round": 3,
+          "frames": 128,
+          "created": 0,
+          "loaded": 0,
+          "failed": 0,
+          "redraw": 0,
+          "pending": 0,
+          "cache": {
+            "entries": 129,
+            "onload": 129
+          },
+          "front": {
+            "images": 128,
+            "correct": 128,
+            "missing": 0,
+            "wrong": 0,
+            "longestGap": 0,
+            "transitions": 0
+          },
+          "back": {
+            "images": 128,
+            "correct": 128,
+            "missing": 0,
+            "wrong": 0,
+            "longestGap": 0,
+            "transitions": 0
+          }
+        }
+      ],
+      "exceptions": []
+    }
+  },
+  "b": {
+    "sha256": "cd2ffa93eb3799b66bfd5ecedd6314aefb720a12ebf826b5e5b65fabba484379",
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/159.0.8154.113",
+      "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "jsVersion": "15.9.128.73"
+    },
+    "front": {
+      "mode": "front",
+      "url": "about:blank",
+      "viewport": [
+        400,
+        300,
+        2
+      ],
+      "total": {
+        "created": 384,
+        "loaded": 384,
+        "failed": 0,
+        "redraw": 384
+      },
+      "settled": {
+        "retries": 1,
+        "pending": 0,
+        "cache": {
+          "entries": 32,
+          "onload": 0
+        },
+        "front": {
+          "opaque": 1600,
+          "centre": [
+            127,
+            155,
+            183,
+            255
+          ],
+          "visible": true,
+          "correct": true
+        }
+      },
+      "stats": [
+        {
+          "round": 1,
+          "frames": 128,
+          "created": 128,
+          "loaded": 128,
+          "failed": 0,
+          "redraw": 128,
+          "pending": 0,
+          "cache": {
+            "entries": 32,
+            "onload": 0
+          },
+          "front": {
+            "images": 0,
+            "correct": 0,
+            "missing": 128,
+            "wrong": 0,
+            "longestGap": 128,
+            "transitions": 0
+          }
+        },
+        {
+          "round": 2,
+          "frames": 128,
+          "created": 128,
+          "loaded": 128,
+          "failed": 0,
+          "redraw": 128,
+          "pending": 0,
+          "cache": {
+            "entries": 32,
+            "onload": 0
+          },
+          "front": {
+            "images": 94,
+            "correct": 94,
+            "missing": 34,
+            "wrong": 0,
+            "longestGap": 34,
+            "transitions": 2
+          }
+        },
+        {
+          "round": 3,
+          "frames": 128,
+          "created": 128,
+          "loaded": 128,
+          "failed": 0,
+          "redraw": 128,
+          "pending": 0,
+          "cache": {
+            "entries": 32,
+            "onload": 0
+          },
+          "front": {
+            "images": 128,
+            "correct": 128,
+            "missing": 0,
+            "wrong": 0,
+            "longestGap": 0,
+            "transitions": 0
+          }
+        }
+      ],
+      "exceptions": []
+    },
+    "dual": {
+      "mode": "dual",
+      "url": "about:blank",
+      "viewport": [
+        400,
+        300,
+        2
+      ],
+      "total": {
+        "created": 397,
+        "loaded": 397,
+        "failed": 0,
+        "redraw": 397
+      },
+      "settled": {
+        "retries": 2,
+        "pending": 0,
+        "cache": {
+          "entries": 32,
+          "onload": 0
+        },
+        "front": {
+          "opaque": 1600,
+          "centre": [
+            127,
+            155,
+            183,
+            255
+          ],
+          "visible": true,
+          "correct": true
+        },
+        "back": {
+          "opaque": 1600,
+          "centre": [
+            221,
+            20,
+            32,
+            255
+          ],
+          "visible": true,
+          "correct": true
+        }
+      },
+      "stats": [
+        {
+          "round": 1,
+          "frames": 128,
+          "created": 132,
+          "loaded": 132,
+          "failed": 0,
+          "redraw": 132,
+          "pending": 0,
+          "cache": {
+            "entries": 32,
+            "onload": 0
+          },
+          "front": {
+            "images": 0,
+            "correct": 0,
+            "missing": 128,
+            "wrong": 0,
+            "longestGap": 128,
+            "transitions": 0
+          },
+          "back": {
+            "images": 127,
+            "correct": 127,
+            "missing": 1,
+            "wrong": 0,
+            "longestGap": 1,
+            "transitions": 1
+          }
+        },
+        {
+          "round": 2,
+          "frames": 128,
+          "created": 132,
+          "loaded": 132,
+          "failed": 0,
+          "redraw": 132,
+          "pending": 0,
+          "cache": {
+            "entries": 32,
+            "onload": 0
+          },
+          "front": {
+            "images": 93,
+            "correct": 93,
+            "missing": 35,
+            "wrong": 0,
+            "longestGap": 35,
+            "transitions": 2
+          },
+          "back": {
+            "images": 128,
+            "correct": 128,
+            "missing": 0,
+            "wrong": 0,
+            "longestGap": 0,
+            "transitions": 0
+          }
+        },
+        {
+          "round": 3,
+          "frames": 128,
+          "created": 132,
+          "loaded": 132,
+          "failed": 0,
+          "redraw": 132,
+          "pending": 0,
+          "cache": {
+            "entries": 32,
+            "onload": 0
+          },
+          "front": {
+            "images": 128,
+            "correct": 128,
+            "missing": 0,
+            "wrong": 0,
+            "longestGap": 0,
+            "transitions": 0
+          },
+          "back": {
+            "images": 128,
+            "correct": 128,
+            "missing": 0,
+            "wrong": 0,
+            "longestGap": 0,
+            "transitions": 0
+          }
+        }
+      ],
+      "exceptions": []
+    }
+  },
+  "differences": [
+    {
+      "mode": "front",
+      "round": 1,
+      "visibleDelta": 0,
+      "correctDelta": 0,
+      "createdDelta": 0,
+      "loadedDelta": 0
+    },
+    {
+      "mode": "front",
+      "round": 2,
+      "visibleDelta": -34,
+      "correctDelta": -34,
+      "createdDelta": 128,
+      "loadedDelta": 128
+    },
+    {
+      "mode": "front",
+      "round": 3,
+      "visibleDelta": 0,
+      "correctDelta": 0,
+      "createdDelta": 128,
+      "loadedDelta": 128
+    },
+    {
+      "mode": "dual",
+      "round": 1,
+      "visibleDelta": 0,
+      "correctDelta": 0,
+      "createdDelta": 3,
+      "loadedDelta": 3,
+      "backCorrectDelta": 0
+    },
+    {
+      "mode": "dual",
+      "round": 2,
+      "visibleDelta": -35,
+      "correctDelta": -35,
+      "createdDelta": 132,
+      "loadedDelta": 132,
+      "backCorrectDelta": 0
+    },
+    {
+      "mode": "dual",
+      "round": 3,
+      "visibleDelta": 0,
+      "correctDelta": 0,
+      "createdDelta": 132,
+      "loadedDelta": 132,
+      "backCorrectDelta": 0
+    }
+  ],
+  "failures": [],
+  "status": "regression"
+}

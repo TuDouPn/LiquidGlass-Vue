@@ -1,0 +1,224 @@
+diff --git a/src/components/upstream/engine.ts b/src/components/upstream/engine.ts
+index f20511e..96dad34 100644
+--- a/src/components/upstream/engine.ts
++++ b/src/components/upstream/engine.ts
+@@ -1066,22 +1066,19 @@ uniform float uBand;
+ uniform vec4 uCorners, uFieldCorners;
+ // Resolve unused shapes at compile time. The driver otherwise expands the
+ // distance field again for each normal, shadow and radial blur sample.
+-#if defined(BUTTON) || defined(PANEL) || defined(CONTROL) || defined(CARD_FACE)
+-#define BASIC
+-#endif
+-#if defined(SINGLE) || defined(BASIC)
++#ifndef DROPS
+ const vec3 uDrop = vec3(0.0);
+ const float uDropCount = 0.0;
+ #else
+ uniform vec3 uDrop;
+ uniform float uDropCount;
+ #endif
+-#if defined(SINGLE) || defined(BUTTON)
++#ifndef BLOB
+ const vec2 uBlobShape = vec2(0.0);
+ #else
+ uniform vec2 uBlobShape;
+ #endif
+-#if defined(SINGLE) || defined(PANEL)
++#ifndef NEARBY
+ const float uNearCount = 0.0;
+ #else
+ uniform float uNearCount;
+@@ -1102,7 +1099,7 @@ uniform float uOutlineWidth;
+ uniform sampler2D uBack, uFront;
+ uniform float uTextured, uRefract, uMag, uDisp, uBlurCenter, uBlurEdge, uBlurShift, uFrost, uFrostBlur, uFrostMix;
+ uniform float uFrostEdge, uSaturation, uBendCurve, uEdgeBand;
+-#ifdef BASIC
++#ifndef BEND
+ const vec2 uRadial = vec2(0.0);
+ const vec4 uBezel = vec4(0.0);
+ #else
+@@ -1111,7 +1108,7 @@ uniform vec4 uBezel;
+ #endif
+ uniform float uBezelShine;
+ #ifdef FACE
+-#ifdef BASIC
++#ifndef TAB
+ const vec4 uTab = vec4(0.0);
+ #else
+ uniform vec4 uTab;
+@@ -2297,7 +2294,7 @@ function createEngine(): Engine | null {
+       }
+       return (result = init(program))
+     }
+-    return { start, poll, disable: () => { result = null } }
++    return { start, poll, ready: () => !!result, failed: () => result === null, disable: () => { result = null } }
+   }
+   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+@@ -2719,43 +2716,82 @@ function createEngine(): Engine | null {
+   }
+   /** The kit's own glass, and the one in use now (it, or the one below). */
+   let drawing: Drawing
+-  const lensProgram = (...features: string[]) =>
+-    programFor(FRAGMENT.replace('\n', '\n' + features.map(name => `#define ${name}\n`).join('')), drawingOf)
+-  const plain = lensProgram()
+-  const faced = lensProgram('FACE')
+-  const shaped = lensProgram('SHAPED', 'FACE')
+-  const cardFace = lensProgram('CARD_FACE', 'SINGLE', 'SHAPED', 'FACE')
+-  const cardFrame = lensProgram('CARD_FRAME', 'SINGLE', 'SHAPED', 'FACE')
+-  const single = lensProgram('SINGLE', 'FACE')
+-  const control = lensProgram('CONTROL', 'SINGLE', 'FACE')
+-  const button = lensProgram('BUTTON', 'FACE')
+-  const panel = lensProgram('PANEL', 'SHAPED', 'FACE')
+-  // Keep buttons capable of melting into their neighbours, and the popup
+-  // capable of drawing its bridge throughout opening and closing.
+-  const programOf = (v: GlassView, m: GlassLens) => {
++  // A separate bit for each independent shader feature. Keep the FACE
++  // family stable even when a liquid control temporarily has no face:
++  // switching families can change rounding on the rim.
++  const FACE = 1, TAB = 2, BEND = 4, DROPS = 8, BLOB = 16, NEARBY = 32
++  const SHAPED = 64, PANEL = 128, CARD_FACE = 256, CARD_FRAME = 512
++  const defines = ['FACE', 'TAB', 'BEND', 'DROPS', 'BLOB', 'NEARBY', 'SHAPED', 'PANEL', 'CARD_FACE', 'CARD_FRAME']
++  const family = FACE | SHAPED | PANEL | CARD_FACE | CARD_FRAME
++  const expensive = DROPS | BLOB | NEARBY
++  const bits = (value: number) => {
++    let count = 0
++    for (; value; value &= value - 1) count++
++    return count
++  }
++  const makeProgram = (parts: number) => {
++    const flags = defines.map((name, i) => parts & (1 << i) ? `#define ${name}\n` : '').join('')
++    const job = programFor(FRAGMENT.replace('\n', '\n' + flags), drawingOf)
++    return { parts, ...job }
++  }
++  type Variant = ReturnType<typeof makeProgram>
++  const programs = new Map<number, Variant>()
++  const chosen = new Map<number, Variant>()
++  const programForParts = (need: number) => {
++    const known = chosen.get(need)
++    if (known && !known.failed()) return known
++    // Never poll a candidate just to inspect it: poll can bind a program.
++    // Prefer a matching job that has linked, then the smallest
++    // superset. Never cross a specialised shape or face boundary.
++    let best: Variant | undefined
++    let cost = Infinity
++    for (const p of programs.values()) {
++      if ((p.parts & need) !== need || ((p.parts ^ need) & family) || p.failed()) continue
++      const extra = p.parts ^ need
++      const score = (p.ready() ? 0 : 64) + bits(extra & expensive) * 8 + bits(extra)
++      if (score < cost) {
++        best = p
++        cost = score
++      }
++    }
++    if (!best) {
++      // Bound unusual custom combinations. After the first nine jobs use
++      // one general shader per family; the three dedicated paths stay exact.
++      const parts = programs.size < 9 || (need & (PANEL | CARD_FACE | CARD_FRAME))
++        ? need : (need & family) | expensive | BEND | (need & FACE ? TAB : 0)
++      best = programs.get(parts) ?? makeProgram(parts)
++      programs.set(parts, best)
++      best.start()
++    }
++    chosen.set(need, best)
++    return best
++  }
++  const partsOf = (v: GlassView, m: GlassLens) => {
+     const r = m.refraction
+     const drops = m.droplet || m.droplets?.length
+-    // Partial texture uploads use the isolated program warmed by prepare().
+-    const basic = !drops && !r?.part && !r?.radial && !r?.bezel && !r?.tab
+     const face = m.face
+-    // faceOf always supplies at least 0.25 CSS px. Keep smaller custom
+-    // values on the shader that tests the uploaded float itself.
++    // Specialised card lighting assumes a complete face or a bare frame.
+     if (face?.squircle && !v.button && !m.blob && !m.frame && !drops && !r?.tab && !r?.part &&
+-      face.bezel >= 0.25 && (face.share ?? 1) >= 1 && face.kitLight === undefined && (face.follow ?? 0) >= 0) return cardFace
+-    if (m.frame || m.face?.squircle) {
+-      // Only a whole, isolated radial frame. Keep the popup's translating
+-      // viewport and morphing bridge on their original programs.
+-      if (m.frame?.body === 1 && !face && v.button === false && !v.near?.length && !m.lightOf &&
+-        !m.blob && !drops && (r?.radial ?? 0) > 0 && !r?.bezel && !r?.tab && !r?.part && !r?.viewport) return cardFrame
+-      return basic && m.frame && !m.band && !v.button ? panel : shaped
+-    }
+-    if (!m.blob && !drops) {
+-      if (basic) return v.button ? button : control
+-      if (!v.button) return single
+-    }
+-    return m.face || r?.tab ? faced : plain
++      face.bezel >= 0.25 && (face.share ?? 1) >= 1 && face.kitLight === undefined && (face.follow ?? 0) >= 0)
++      return FACE | SHAPED | CARD_FACE
++    if (m.frame?.body === 1 && !face && v.button === false && !v.near?.length && !m.lightOf &&
++      !m.blob && !drops && (r?.radial ?? 0) > 0 && !r?.bezel && !r?.tab && !r?.part && !r?.viewport)
++      return FACE | SHAPED | CARD_FRAME | BEND
++
++    const shaped = m.frame || face?.squircle
++    const bend = r?.radial || r?.bezel
++    const basic = !drops && !r?.part && !bend && !r?.tab
++    // Keep the bridge available throughout the popup's entire animation.
++    if (basic && m.frame && !m.band && !v.button) return FACE | SHAPED | PANEL | BLOB
++
++    const faced = shaped || face || r?.tab || (!drops && !m.blob && (basic || !v.button))
++    // Cohesion is measured before the buttons draw. A lone button cannot
++    // melt, but retain neighbours through a group press or separation.
++    const near = v.button && COHESION.on && (shownButtons.size > 1 || nears.get(v)?.length)
++    return (faced ? FACE : 0) | (shaped ? SHAPED : 0) | (r?.tab ? TAB : 0) |
++      (bend ? BEND : 0) | (drops ? DROPS : 0) | (m.blob ? BLOB : 0) | (near ? NEARBY : 0)
+   }
+-  const prepare = single.start
++  const prepare = () => { programForParts(FACE | TAB) }
+   // A driver's first draw can still compile native code after a successful
+   // link. Let it finish before resizing its buffer or reading another canvas.
+   const started = new Set<Drawing>()
+@@ -3427,8 +3463,7 @@ function createEngine(): Engine | null {
+       on.sent.length = 0
+       return
+     }
+-    const variant = programOf(v, m)
+-    variant.start()
++    const variant = programForParts(partsOf(v, m))
+     const dpr = Math.min(window.devicePixelRatio || 1, 2)
+     const devW = Math.max(2, Math.round(m.width * dpr))
+     const devH = Math.max(2, Math.round(m.height * dpr))
+@@ -3442,7 +3477,7 @@ function createEngine(): Engine | null {
+       // Keep CSS or the previous canvas until this view can actually paint.
+       // Polling the panel program does not invalidate the colours already
+       // read by its lens. Real style/size invalidations still set dirty.
+-      if (variant === panel) v.repaint = true
++      if (variant.parts & PANEL) v.repaint = true
+       else v.dirty = true
+       wake()
+       return
+@@ -3723,7 +3758,7 @@ function createEngine(): Engine | null {
+     set('uBezel', bezel ? bezel.depth / unit : 0, bezel ? bezel.bend / unit : 0, bezel ? clamp(bezel.zoom ?? 1, 0.25, 8) : 1, bezel ? Math.max(0, bezel.split ?? 0) : 0)
+     set('uBezelShine', bezel ? clamp(bezel.shine ?? 0) : 0)
+     const face = m.face
+-    if (variant !== plain) {
++    if (variant.parts & FACE) {
+       // Reset face and tab uniforms too when an isolated liquid lens follows a frosted one.
+       const frame = m.frame
+       set('uFrame', frame?.shine ?? 0, frame?.sheen ?? 0, frame?.hairline ?? 0, frame?.hairlineCap ?? 0)
+@@ -4467,7 +4502,7 @@ function createEngine(): Engine | null {
+   return {
+     prepare,
+     prepareButtons: () => {
+-      if (!dead && gl.getExtension('KHR_parallel_shader_compile')) button.start()
++      if (!dead && gl.getExtension('KHR_parallel_shader_compile')) programForParts(FACE | NEARBY)
+     },
+     add: (v) => {
+       views.add(v)
+diff --git a/src/components/GlassSlideToConfirm.vue b/src/components/GlassSlideToConfirm.vue
+index a05e72d..551c5cb 100644
+--- a/src/components/GlassSlideToConfirm.vue
++++ b/src/components/GlassSlideToConfirm.vue
+@@ -987,8 +987,9 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
+     }, HINT_EVERY)
+     measure()
+     write()
++    // The partial track upload uses the ordinary face shader. Only tab
++    // lenses need the extra program started by engine.prepare().
+     engine?.add(view)
+-    if (kind.value !== 'liquid') engine?.prepare()
+ 
+     onCleanup(() => {
+       cancelSnapshots(invalidatePage)

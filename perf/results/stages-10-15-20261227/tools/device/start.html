@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>LiquidGlass-Vue 本地设备检查</title>
+<style>
+  * { box-sizing:border-box }
+  body { font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:#1b2638; background:#f3f6fa; margin:0 }
+  main { max-width:600px; padding:26px 22px; margin:auto }
+  h1 { font-size:26px; line-height:1.2 }
+  small { font-weight:650; color:#3150aa }
+  button { display:block; padding:14px 18px; width:100%; font:inherit; cursor:pointer; border-radius:14px; border:1px solid #233d87; background:#23439b; color:white; margin:12px auto }
+  button+button { background:white; color:#23439b }
+  p { color:#455468 }
+  #error { color:#a3321c }
+</style>
+<main>
+<small>LiquidGlass-Vue · 本地生产包</small>
+<h1>设备交互检查</h1>
+<p>保持页面在前台，按提示完成按钮、滚动、主题、选择和滑块操作。页面会自动切换示例，通常需要 1–2 分钟。</p>
+<p>仅在对应设备上选择下方选项。浏览器发出的可信事件也可能来自自动化，报告会单独标明你的设备声明。</p>
+<button data-mode="android">我在 Android Chrome 上，用手指操作</button>
+<button data-mode="safari">我在 Mac Safari 上，用鼠标或触控板操作</button>
+<p id="error" role="alert"></p>
+<p>结果只在当前标签页内存中生成。完成或中止后请保存 JSON，刷新会清空记录。报告包含浏览器型号、视口、渲染信息和本次操作计时，不包含网页正文或输入内容。</p>
+</main>
+<script>
+  for (const button of document.querySelectorAll('button')) {
+    button.addEventListener('click', event => {
+      if (!event.isTrusted) return
+      const mode = button.dataset.mode
+      try {
+        sessionStorage.setItem('lg-device', JSON.stringify({ mode, at: Date.now() }))
+        location.href = '/components/button?probe=' + mode
+      } catch {
+        document.querySelector('#error').textContent = '无法使用当前标签页的临时存储。请使用允许会话存储的普通标签页。'
+      }
+    })
+  }
+</script>
+</html>

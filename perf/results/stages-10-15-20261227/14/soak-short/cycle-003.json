@@ -1,0 +1,278 @@
+{
+  "cycle": 3,
+  "start": {
+    "utc": "2026-12-26T19:23:17.362Z",
+    "ms": 68402.2
+  },
+  "actions": [
+    {
+      "utc": "2026-12-26T19:23:17.362Z",
+      "ms": 68402.3,
+      "cycle": 3,
+      "phase": "surface-Liquid"
+    },
+    {
+      "utc": "2026-12-26T19:23:17.909Z",
+      "ms": 68949.2,
+      "cycle": 3,
+      "phase": "surface-Hybrid"
+    },
+    {
+      "utc": "2026-12-26T19:23:18.404Z",
+      "ms": 69445.1,
+      "cycle": 3,
+      "phase": "button-press"
+    },
+    {
+      "utc": "2026-12-26T19:23:19.649Z",
+      "ms": 70690,
+      "cycle": 3,
+      "phase": "button-away"
+    },
+    {
+      "utc": "2026-12-26T19:23:22.474Z",
+      "ms": 73514.3,
+      "cycle": 3,
+      "phase": "button-resource",
+      "before": {
+        "at": 70460.19999998808,
+        "visible": true,
+        "ready": true,
+        "id": 372,
+        "width": 406,
+        "height": 250,
+        "paints": 348,
+        "filled": 41272,
+        "snapshot": {
+          "id": 369,
+          "texture": 403,
+          "width": 102,
+          "height": 63,
+          "collected": false
+        },
+        "deletedTextures": 235,
+        "scrollY": 540
+      },
+      "leave": {
+        "requested": 70467.59999999404,
+        "notified": 70511.09999999404,
+        "eventTime": 70503.79999998212
+      },
+      "scheduled": {
+        "at": 73268.69999998808,
+        "visible": false,
+        "ready": true,
+        "id": 372,
+        "width": 406,
+        "height": 250,
+        "paints": 351,
+        "snapshot": {
+          "id": 369,
+          "texture": 403,
+          "width": 0,
+          "height": 0,
+          "collected": false
+        },
+        "deletedTextures": 246,
+        "scrollY": 1890
+      },
+      "away": {
+        "at": 73270.39999997616,
+        "visible": false,
+        "ready": true,
+        "id": 372,
+        "width": 406,
+        "height": 250,
+        "paints": 351,
+        "snapshot": {
+          "id": 369,
+          "texture": 403,
+          "width": 0,
+          "height": 0,
+          "collected": false
+        },
+        "deletedTextures": 246,
+        "scrollY": 1890
+      }
+    },
+    {
+      "utc": "2026-12-26T19:23:22.793Z",
+      "ms": 73834.2,
+      "cycle": 3,
+      "phase": "button-recovered",
+      "back": {
+        "at": 73477.19999998808,
+        "visible": true,
+        "ready": true,
+        "id": 372,
+        "width": 406,
+        "height": 250,
+        "paints": 352,
+        "filled": 41272,
+        "snapshot": {
+          "id": 369,
+          "texture": 444,
+          "width": 102,
+          "height": 63,
+          "collected": false
+        },
+        "deletedTextures": 246,
+        "scrollY": 540
+      },
+      "awayMs": 2759.3,
+      "after": false
+    },
+    {
+      "utc": "2026-12-26T19:23:22.794Z",
+      "ms": 73834.2,
+      "cycle": 3,
+      "phase": "theme-dark"
+    },
+    {
+      "utc": "2026-12-26T19:23:24.173Z",
+      "ms": 75213.8,
+      "cycle": 3,
+      "phase": "route-select"
+    },
+    {
+      "utc": "2026-12-26T19:23:25.118Z",
+      "ms": 76158.9,
+      "cycle": 3,
+      "phase": "surface-Frosted"
+    },
+    {
+      "utc": "2026-12-26T19:23:25.629Z",
+      "ms": 76669.8,
+      "cycle": 3,
+      "phase": "select-open"
+    },
+    {
+      "utc": "2026-12-26T19:23:29.891Z",
+      "ms": 80932,
+      "cycle": 3,
+      "phase": "select-chosen",
+      "label": "Next-day delivery"
+    },
+    {
+      "utc": "2026-12-26T19:23:33.413Z",
+      "ms": 84454.1,
+      "cycle": 3,
+      "phase": "select-escape",
+      "focusReturned": true
+    },
+    {
+      "utc": "2026-12-26T19:23:33.414Z",
+      "ms": 84454.2,
+      "cycle": 3,
+      "phase": "route-slider"
+    },
+    {
+      "utc": "2026-12-26T19:23:35.496Z",
+      "ms": 86536.2,
+      "cycle": 3,
+      "phase": "slider-drag-key",
+      "initial": 40,
+      "dragged": 83,
+      "final": 100
+    },
+    {
+      "utc": "2026-12-26T19:23:35.496Z",
+      "ms": 86536.4,
+      "cycle": 3,
+      "phase": "route-switch"
+    },
+    {
+      "utc": "2026-12-26T19:23:37.196Z",
+      "ms": 88236.2,
+      "cycle": 3,
+      "phase": "switch-roundtrip"
+    },
+    {
+      "utc": "2026-12-26T19:23:37.196Z",
+      "ms": 88236.3,
+      "cycle": 3,
+      "phase": "route-checkbox"
+    },
+    {
+      "utc": "2026-12-26T19:23:38.899Z",
+      "ms": 89939.8,
+      "cycle": 3,
+      "phase": "checkbox-roundtrip"
+    },
+    {
+      "utc": "2026-12-26T19:23:38.899Z",
+      "ms": 89940,
+      "cycle": 3,
+      "phase": "route-tabs"
+    },
+    {
+      "utc": "2026-12-26T19:23:40.540Z",
+      "ms": 91580.8,
+      "cycle": 3,
+      "phase": "tabs-Month"
+    },
+    {
+      "utc": "2026-12-26T19:23:41.280Z",
+      "ms": 92320.4,
+      "cycle": 3,
+      "phase": "tabs-Day"
+    },
+    {
+      "utc": "2026-12-26T19:23:41.280Z",
+      "ms": 92320.5,
+      "cycle": 3,
+      "phase": "theme-light"
+    },
+    {
+      "utc": "2026-12-26T19:23:42.566Z",
+      "ms": 93606.8,
+      "cycle": 3,
+      "phase": "route-button"
+    },
+    {
+      "utc": "2026-12-26T19:23:43.508Z",
+      "ms": 94549,
+      "cycle": 3,
+      "phase": "button-idle"
+    }
+  ],
+  "idle": {
+    "attachedElements": 720,
+    "mountedHosts": 20,
+    "canvases": 21,
+    "visibleCanvases": 2,
+    "canvasPixels": 244156,
+    "visiblePixels": 244156,
+    "createdContexts": 3,
+    "liveContexts": 3,
+    "drawingBufferPixels": 364501,
+    "createdTextures": 358,
+    "deletedTextures": 347,
+    "collectedTextures": 0,
+    "textureBalance": 11,
+    "texturePixels": 204851,
+    "liveTexture": 11,
+    "liveBuffer": 5,
+    "liveFramebuffer": 1,
+    "liveRenderbuffer": 0,
+    "liveShader": 1,
+    "liveProgram": 9,
+    "liveVertexArray": 0,
+    "liveSampler": 0,
+    "liveQuery": 0,
+    "liveTransformFeedback": 0,
+    "liveSync": 0,
+    "documents": 24,
+    "nodes": 1482,
+    "listeners": 480,
+    "heapBytes": 13034516,
+    "preGCHeapBytes": 16011060,
+    "backingBytes": 1593197,
+    "embedderBytes": 5816312
+  },
+  "end": {
+    "utc": "2026-12-26T19:23:46.584Z",
+    "ms": 97624.3
+  },
+  "durationMs": 29222.05
+}

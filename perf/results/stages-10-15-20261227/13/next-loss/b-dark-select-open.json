@@ -1,0 +1,630 @@
+{
+  "id": "b-dark-select-open",
+  "url": "http://127.0.0.1:5222",
+  "cpu": 6,
+  "theme": "dark",
+  "stage": "open",
+  "kind": "select",
+  "log": [],
+  "failures": [],
+  "checks": {
+    "initial": {
+      "page": "/components/select",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.5,
+          "y": 432.96875,
+          "w": 256,
+          "h": 48
+        },
+        "text": "Choose delivery speed",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": true,
+        "copy": {
+          "id": 1,
+          "count": 1,
+          "filled": 57434
+        },
+        "expanded": false,
+        "focused": false
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "",
+      "panel": null,
+      "contexts": [
+        {
+          "id": 1,
+          "lost": false
+        },
+        {
+          "id": 2,
+          "lost": false
+        }
+      ],
+      "events": [],
+      "active": "BODY"
+    },
+    "first": {
+      "page": "/components/select",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.5,
+          "y": 432.96875,
+          "w": 256,
+          "h": 48
+        },
+        "text": "Choose delivery speed",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": true,
+        "copy": {
+          "id": 1,
+          "count": 55,
+          "filled": 56888
+        },
+        "expanded": true,
+        "focused": false
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "",
+      "panel": {
+        "off": false,
+        "open": true,
+        "gray": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "copy": {
+          "id": 1,
+          "count": 45,
+          "filled": 241484
+        },
+        "out": "1.000",
+        "arriving": false,
+        "rows": [
+          {
+            "point": {
+              "x": 197,
+              "y": 571,
+              "w": 244,
+              "h": 40
+            },
+            "text": "Standard delivery",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 611,
+              "w": 244,
+              "h": 40
+            },
+            "text": "Next-day delivery",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 679,
+              "w": 244,
+              "h": 40
+            },
+            "text": "Store pickup",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          }
+        ]
+      },
+      "contexts": [
+        {
+          "id": 1,
+          "lost": false
+        },
+        {
+          "id": 2,
+          "lost": false
+        }
+      ],
+      "events": [],
+      "active": "select-content"
+    },
+    "lost": {
+      "page": "/components/select",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.5,
+          "y": 432.96875,
+          "w": 256,
+          "h": 48
+        },
+        "text": "Choose delivery speed",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": false,
+        "copy": {
+          "id": 1,
+          "count": 57,
+          "filled": 0
+        },
+        "expanded": true,
+        "focused": false
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "",
+      "panel": {
+        "off": true,
+        "open": true,
+        "gray": true,
+        "css": "rgba(51, 51, 51, 0.7)",
+        "copy": {
+          "id": 1,
+          "count": 47,
+          "filled": 0
+        },
+        "out": "1.000",
+        "arriving": false,
+        "rows": [
+          {
+            "point": {
+              "x": 197,
+              "y": 572,
+              "w": 242,
+              "h": 40
+            },
+            "text": "Standard delivery",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 612,
+              "w": 242,
+              "h": 40
+            },
+            "text": "Next-day delivery",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 680,
+              "w": 242,
+              "h": 40
+            },
+            "text": "Store pickup",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          }
+        ]
+      },
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 4613
+        }
+      ],
+      "lostId": 1,
+      "active": "select-content"
+    },
+    "held": {
+      "page": "/components/select",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.5,
+          "y": 432.96875,
+          "w": 256,
+          "h": 48
+        },
+        "text": "Choose delivery speed",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": false,
+        "copy": {
+          "id": 1,
+          "count": 57,
+          "filled": 0
+        },
+        "expanded": true,
+        "focused": false
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "",
+      "panel": {
+        "off": true,
+        "open": true,
+        "gray": true,
+        "css": "rgba(51, 51, 51, 0.7)",
+        "copy": {
+          "id": 1,
+          "count": 47,
+          "filled": 0
+        },
+        "out": "1.000",
+        "arriving": false,
+        "rows": [
+          {
+            "point": {
+              "x": 197,
+              "y": 572,
+              "w": 242,
+              "h": 40
+            },
+            "text": "Standard delivery",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 612,
+              "w": 242,
+              "h": 40
+            },
+            "text": "Next-day delivery",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 680,
+              "w": 242,
+              "h": 40
+            },
+            "text": "Store pickup",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          }
+        ]
+      },
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 4613
+        }
+      ],
+      "lostId": 1,
+      "active": "select-content"
+    },
+    "selected": {
+      "page": "/components/select",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.5,
+          "y": 432.96875,
+          "w": 256,
+          "h": 48
+        },
+        "text": "Next-day delivery",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": false,
+        "copy": {
+          "id": 1,
+          "count": 57,
+          "filled": 0
+        },
+        "expanded": false,
+        "focused": true
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "",
+      "panel": null,
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 4613
+        }
+      ],
+      "lostId": 1,
+      "active": "select-trigger"
+    },
+    "reopened": {
+      "page": "/components/select",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.5,
+          "y": 432.96875,
+          "w": 256,
+          "h": 48
+        },
+        "text": "Next-day delivery",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": true,
+        "copy": {
+          "id": 3,
+          "count": 59,
+          "filled": 57436
+        },
+        "expanded": true,
+        "focused": false
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "",
+      "panel": {
+        "off": false,
+        "open": true,
+        "gray": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "copy": {
+          "id": 3,
+          "count": 49,
+          "filled": 242416
+        },
+        "out": "1.000",
+        "arriving": false,
+        "rows": [
+          {
+            "point": {
+              "x": 197,
+              "y": 571,
+              "w": 244,
+              "h": 40
+            },
+            "text": "Standard delivery",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 611,
+              "w": 244,
+              "h": 40
+            },
+            "text": "Next-day delivery",
+            "opacity": 1,
+            "visible": true,
+            "selected": true,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 679,
+              "w": 244,
+              "h": 40
+            },
+            "text": "Store pickup",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          }
+        ]
+      },
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        },
+        {
+          "id": 3,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 4613
+        }
+      ],
+      "lostId": 1,
+      "active": "select-content"
+    },
+    "reselected": {
+      "page": "/components/select",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.5,
+          "y": 432.96876525878906,
+          "w": 263.14239501953125,
+          "h": 49.339202880859375
+        },
+        "text": "Standard delivery",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": true,
+        "copy": {
+          "id": 3,
+          "count": 91,
+          "filled": 65643
+        },
+        "expanded": false,
+        "focused": true
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "",
+      "panel": null,
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        },
+        {
+          "id": 3,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 4613
+        }
+      ],
+      "lostId": 1,
+      "active": "select-trigger"
+    },
+    "settled": {
+      "page": "/components/select",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.5,
+          "y": 432.96875,
+          "w": 256,
+          "h": 48
+        },
+        "text": "Standard delivery",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": true,
+        "copy": {
+          "id": 3,
+          "count": 219,
+          "filled": 56648
+        },
+        "expanded": false,
+        "focused": true
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "",
+      "panel": null,
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        },
+        {
+          "id": 3,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 4613
+        }
+      ],
+      "lostId": 1,
+      "active": "select-trigger"
+    }
+  },
+  "glErrors": [],
+  "ok": true
+}

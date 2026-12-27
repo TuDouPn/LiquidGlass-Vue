@@ -1,0 +1,121 @@
+{
+  "started": "2026-12-26T17:23:20.396Z",
+  "base": "http://127.0.0.1:5222",
+  "config": {
+    "minCycles": 1,
+    "minSeconds": 0,
+    "cpu": 6,
+    "idleMs": 2800,
+    "gc": true,
+    "viewport": [
+      393,
+      780,
+      2
+    ]
+  },
+  "notes": [
+    "The minimum count and elapsed time both start after the cold Button checkpoint.",
+    "All checkpoints use the same light Button page with the Hybrid control and no open popup.",
+    "Counts are successful GL creation calls and matched explicit deletions. Collected wrappers are sampled separately via WeakRef.",
+    "Live handles and level-zero 2D texture pixels are estimates, not driver allocation measurements.",
+    "The probe attaches two context event listeners per GL canvas. No GC is forced during interaction.",
+    "Per-cycle data are archived separately. Positive deltas alone are insufficient evidence of a leak."
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "start": {
+        "utc": "2026-12-26T17:23:27.554Z",
+        "ms": 7158.2
+      },
+      "idle": {
+        "attachedElements": 712,
+        "mountedHosts": 20,
+        "canvases": 21,
+        "visibleCanvases": 2,
+        "canvasPixels": 244156,
+        "visiblePixels": 244156,
+        "createdContexts": 3,
+        "liveContexts": 3,
+        "drawingBufferPixels": 364501,
+        "createdTextures": 121,
+        "deletedTextures": 110,
+        "collectedTextures": 0,
+        "textureBalance": 11,
+        "texturePixels": 204851,
+        "liveTexture": 11,
+        "liveBuffer": 5,
+        "liveFramebuffer": 1,
+        "liveRenderbuffer": 0,
+        "liveShader": 1,
+        "liveProgram": 9,
+        "liveVertexArray": 0,
+        "liveSampler": 0,
+        "liveQuery": 0,
+        "liveTransformFeedback": 0,
+        "liveSync": 0,
+        "documents": 20,
+        "nodes": 1462,
+        "listeners": 480,
+        "heapBytes": 11972656,
+        "preGCHeapBytes": 19067048,
+        "backingBytes": 1709554,
+        "embedderBytes": 5414400
+      },
+      "end": {
+        "utc": "2026-12-26T17:23:59.817Z",
+        "ms": 39421.7
+      },
+      "durationMs": 32263.43
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "status": "completed",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.113",
+    "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.73"
+  },
+  "cold": {
+    "attachedElements": 698,
+    "mountedHosts": 20,
+    "canvases": 21,
+    "visibleCanvases": 2,
+    "canvasPixels": 244156,
+    "visiblePixels": 244156,
+    "createdContexts": 1,
+    "liveContexts": 1,
+    "drawingBufferPixels": 193500,
+    "createdTextures": 8,
+    "deletedTextures": 0,
+    "collectedTextures": 0,
+    "textureBalance": 8,
+    "texturePixels": 152518,
+    "liveTexture": 8,
+    "liveBuffer": 1,
+    "liveFramebuffer": 1,
+    "liveRenderbuffer": 0,
+    "liveShader": 1,
+    "liveProgram": 3,
+    "liveVertexArray": 0,
+    "liveSampler": 0,
+    "liveQuery": 0,
+    "liveTransformFeedback": 0,
+    "liveSync": 0,
+    "documents": 2,
+    "nodes": 1179,
+    "listeners": 422,
+    "heapBytes": 8666568,
+    "preGCHeapBytes": 12264680,
+    "backingBytes": 1460767,
+    "embedderBytes": 2712232
+  },
+  "measurementStarted": "2026-12-26T17:23:27.553Z",
+  "updated": "2026-12-26T17:23:59.818Z",
+  "measuredSeconds": 32.265,
+  "totalSeconds": 39.422,
+  "trends": {}
+}

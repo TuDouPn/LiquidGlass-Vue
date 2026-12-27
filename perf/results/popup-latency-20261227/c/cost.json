@@ -1,0 +1,222 @@
+{
+  "select80": {
+    "load.tbtOverlap": {
+      "a": 48.5,
+      "aMad": 1,
+      "b": 50,
+      "bMad": 1,
+      "delta": 1.5,
+      "bar": 3,
+      "down": 0,
+      "up": 4,
+      "n": 4,
+      "verdict": "same"
+    },
+    "load.links": {
+      "a": 2,
+      "aMad": 0,
+      "b": 3,
+      "bMad": 0,
+      "delta": 1,
+      "bar": 0.1,
+      "down": 0,
+      "up": 4,
+      "n": 4,
+      "verdict": "loss"
+    },
+    "motion.links": {
+      "a": 1,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": -1,
+      "bar": 0.05,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "all.links": {
+      "a": 3,
+      "aMad": 0,
+      "b": 3,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0.15,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "all.copies": {
+      "a": 71.5,
+      "aMad": 2.5,
+      "b": 138,
+      "bMad": 3.5,
+      "delta": 66.5,
+      "bar": 7.5,
+      "down": 0,
+      "up": 4,
+      "n": 4,
+      "verdict": "loss"
+    },
+    "all.copyMs": {
+      "a": 39.4,
+      "aMad": 0.9,
+      "b": 82.45,
+      "bMad": 1.6,
+      "delta": 43.05,
+      "bar": 2.7,
+      "down": 0,
+      "up": 4,
+      "n": 4,
+      "verdict": "loss"
+    },
+    "all.draws": {
+      "a": 111,
+      "aMad": 2,
+      "b": 176,
+      "bMad": 5.5,
+      "delta": 65,
+      "bar": 6,
+      "down": 0,
+      "up": 4,
+      "n": 4,
+      "verdict": "loss"
+    },
+    "all.rafMs": {
+      "a": 2432.2,
+      "aMad": 21.6,
+      "b": 2613.45,
+      "bMad": 4.9,
+      "delta": 181.25,
+      "bar": 121.61,
+      "down": 0,
+      "up": 4,
+      "n": 4,
+      "verdict": "loss"
+    },
+    "motion.copyPerCall": {
+      "a": 0.548,
+      "aMad": 0.005,
+      "b": 0.592,
+      "bMad": 0.002,
+      "delta": 0.044,
+      "bar": 0.027,
+      "down": 0,
+      "up": 4,
+      "n": 4,
+      "verdict": "loss"
+    }
+  },
+  "menu80": {
+    "load.tbtOverlap": {
+      "a": 27.5,
+      "aMad": 0.5,
+      "b": 30,
+      "bMad": 2,
+      "delta": 2.5,
+      "bar": 1.5,
+      "down": 2,
+      "up": 2,
+      "n": 4,
+      "verdict": "same"
+    },
+    "load.links": {
+      "a": 2,
+      "aMad": 0,
+      "b": 3,
+      "bMad": 0,
+      "delta": 1,
+      "bar": 0.1,
+      "down": 0,
+      "up": 4,
+      "n": 4,
+      "verdict": "loss"
+    },
+    "motion.links": {
+      "a": 1,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": -1,
+      "bar": 0.05,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "all.links": {
+      "a": 3,
+      "aMad": 0,
+      "b": 3,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0.15,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "all.copies": {
+      "a": 57,
+      "aMad": 2,
+      "b": 168.5,
+      "bMad": 5,
+      "delta": 111.5,
+      "bar": 6,
+      "down": 0,
+      "up": 4,
+      "n": 4,
+      "verdict": "loss"
+    },
+    "all.copyMs": {
+      "a": 29.15,
+      "aMad": 1.35,
+      "b": 90.45,
+      "bMad": 0.45,
+      "delta": 61.3,
+      "bar": 4.05,
+      "down": 0,
+      "up": 4,
+      "n": 4,
+      "verdict": "loss"
+    },
+    "all.draws": {
+      "a": 106,
+      "aMad": 3.5,
+      "b": 261.5,
+      "bMad": 5.5,
+      "delta": 155.5,
+      "bar": 10.5,
+      "down": 0,
+      "up": 4,
+      "n": 4,
+      "verdict": "loss"
+    },
+    "all.rafMs": {
+      "a": 2391.55,
+      "aMad": 34.55,
+      "b": 2127.85,
+      "bMad": 7.65,
+      "delta": -263.7,
+      "bar": 119.577,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "motion.copyPerCall": {
+      "a": 0.51,
+      "aMad": 0.004,
+      "b": 0.541,
+      "bMad": 0.01,
+      "delta": 0.031,
+      "bar": 0.025,
+      "down": 1,
+      "up": 3,
+      "n": 4,
+      "verdict": "same"
+    }
+  }
+}

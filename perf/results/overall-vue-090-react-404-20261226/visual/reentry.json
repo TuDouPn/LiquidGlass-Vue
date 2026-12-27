@@ -1,0 +1,398 @@
+{
+  "base": "http://127.0.0.1:5222",
+  "phone": {
+    "width": 393,
+    "height": 780,
+    "dpr": 2,
+    "cpu": 6,
+    "userAgent": "Mozilla/5.0 (Linux; Android 13; M2101K6G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+  },
+  "button": {
+    "results": [
+      {
+        "delay": 300,
+        "notificationMs": 51.39999997615814,
+        "elapsed": 689.2000000178814,
+        "late": false,
+        "before": {
+          "width": 376,
+          "height": 250,
+          "filled": 36832,
+          "paints": 1,
+          "visible": true,
+          "private": {
+            "id": 3,
+            "width": 94,
+            "height": 63,
+            "resets": 0
+          },
+          "buffer": {
+            "id": 2,
+            "width": 774,
+            "height": 250,
+            "resets": 0
+          },
+          "time": 4442.5
+        },
+        "away": {
+          "width": 376,
+          "height": 250,
+          "filled": 36832,
+          "paints": 2,
+          "visible": false,
+          "private": {
+            "id": 3,
+            "width": 94,
+            "height": 63,
+            "resets": 0
+          },
+          "buffer": {
+            "id": 2,
+            "width": 774,
+            "height": 258,
+            "resets": 0
+          },
+          "time": 5188.0999999940395
+        },
+        "back": {
+          "width": 376,
+          "height": 250,
+          "filled": 36832,
+          "paints": 19,
+          "visible": true,
+          "private": {
+            "id": 3,
+            "width": 94,
+            "height": 63,
+            "resets": 0
+          },
+          "buffer": {
+            "id": 2,
+            "width": 774,
+            "height": 258,
+            "resets": 0
+          },
+          "time": 5414.5
+        },
+        "value": "true"
+      },
+      {
+        "delay": 2800,
+        "notificationMs": 31,
+        "elapsed": 2973.399999976158,
+        "releaseMs": 2962,
+        "late": true,
+        "scheduled": {
+          "width": 406,
+          "height": 250,
+          "filled": 41272,
+          "paints": 242,
+          "visible": false,
+          "private": {
+            "id": 3,
+            "width": 102,
+            "height": 63,
+            "resets": 0
+          },
+          "buffer": {
+            "id": 2,
+            "width": 774,
+            "height": 258,
+            "resets": 0
+          },
+          "time": 9701.59999999404
+        },
+        "before": {
+          "width": 406,
+          "height": 250,
+          "filled": 41272,
+          "paints": 239,
+          "visible": true,
+          "private": {
+            "id": 3,
+            "width": 102,
+            "height": 63,
+            "resets": 0
+          },
+          "buffer": {
+            "id": 2,
+            "width": 774,
+            "height": 258,
+            "resets": 0
+          },
+          "time": 6707.299999982119
+        },
+        "away": {
+          "width": 406,
+          "height": 250,
+          "filled": 41272,
+          "paints": 242,
+          "visible": false,
+          "private": {
+            "id": 3,
+            "width": 0,
+            "height": 0,
+            "resets": 1,
+            "resetAt": 9707
+          },
+          "buffer": {
+            "id": 2,
+            "width": 774,
+            "height": 258,
+            "resets": 0
+          },
+          "time": 9718.399999976158
+        },
+        "back": {
+          "width": 406,
+          "height": 250,
+          "filled": 41272,
+          "paints": 243,
+          "visible": true,
+          "private": {
+            "id": 3,
+            "width": 102,
+            "height": 63,
+            "resets": 1,
+            "resetAt": 9707
+          },
+          "buffer": {
+            "id": 2,
+            "width": 774,
+            "height": 258,
+            "resets": 0
+          },
+          "time": 9916.09999999404
+        },
+        "value": "false"
+      }
+    ],
+    "idle": {
+      "before": {
+        "width": 376,
+        "height": 250,
+        "filled": 36832,
+        "paints": 489,
+        "visible": true,
+        "private": {
+          "id": 3,
+          "width": 94,
+          "height": 63,
+          "resets": 1,
+          "resetAt": 9707
+        },
+        "buffer": {
+          "id": 2,
+          "width": 774,
+          "height": 258,
+          "resets": 0
+        },
+        "time": 11155.799999982119
+      },
+      "hidden": {
+        "width": 376,
+        "height": 250,
+        "filled": 36832,
+        "paints": 492,
+        "visible": false,
+        "private": {
+          "id": 3,
+          "width": 0,
+          "height": 0,
+          "resets": 2,
+          "resetAt": 13229.299999982119
+        },
+        "buffer": {
+          "id": 2,
+          "width": 1,
+          "height": 1,
+          "resets": 0
+        },
+        "time": 13346.899999976158
+      },
+      "after": {
+        "width": 376,
+        "height": 250,
+        "filled": 36832,
+        "paints": 493,
+        "visible": true,
+        "private": {
+          "id": 3,
+          "width": 94,
+          "height": 63,
+          "resets": 2,
+          "resetAt": 13229.299999982119
+        },
+        "buffer": {
+          "id": 2,
+          "width": 774,
+          "height": 250,
+          "resets": 0
+        },
+        "time": 13477.59999999404
+      }
+    },
+    "errors": []
+  },
+  "slider": {
+    "results": [
+      {
+        "delay": 300,
+        "notificationMs": 39,
+        "elapsed": 418.59999999403954,
+        "late": false,
+        "before": {
+          "width": 760,
+          "height": 225,
+          "filled": 17631,
+          "paints": 1,
+          "visible": true,
+          "private": {
+            "id": 0,
+            "width": 760,
+            "height": 225,
+            "resets": 0
+          },
+          "buffer": {
+            "id": 1,
+            "width": 760,
+            "height": 225,
+            "resets": 0
+          },
+          "time": 3382.9000000059605
+        },
+        "away": {
+          "width": 760,
+          "height": 225,
+          "filled": 17631,
+          "paints": 1,
+          "visible": false,
+          "private": {
+            "id": 0,
+            "width": 760,
+            "height": 225,
+            "resets": 0
+          },
+          "buffer": {
+            "id": 1,
+            "width": 760,
+            "height": 225,
+            "resets": 0
+          },
+          "time": 3845.7999999821186
+        },
+        "back": {
+          "width": 760,
+          "height": 225,
+          "filled": 17631,
+          "paints": 2,
+          "visible": true,
+          "private": {
+            "id": 0,
+            "width": 760,
+            "height": 225,
+            "resets": 0
+          },
+          "buffer": {
+            "id": 1,
+            "width": 760,
+            "height": 225,
+            "resets": 0
+          },
+          "time": 3987.5999999940395
+        },
+        "value": 83
+      },
+      {
+        "delay": 2800,
+        "notificationMs": 17.30000001192093,
+        "elapsed": 2946.199999988079,
+        "releaseMs": 2929.199999988079,
+        "late": true,
+        "scheduled": {
+          "width": 760,
+          "height": 225,
+          "filled": 17632,
+          "paints": 414,
+          "visible": false,
+          "private": {
+            "id": 0,
+            "width": 760,
+            "height": 225,
+            "resets": 0
+          },
+          "buffer": {
+            "id": 1,
+            "width": 760,
+            "height": 225,
+            "resets": 0
+          },
+          "time": 9271.199999988079
+        },
+        "before": {
+          "width": 760,
+          "height": 225,
+          "filled": 17632,
+          "paints": 414,
+          "visible": true,
+          "private": {
+            "id": 0,
+            "width": 760,
+            "height": 225,
+            "resets": 0
+          },
+          "buffer": {
+            "id": 1,
+            "width": 760,
+            "height": 225,
+            "resets": 0
+          },
+          "time": 6323.5
+        },
+        "away": {
+          "width": 760,
+          "height": 225,
+          "filled": 17632,
+          "paints": 414,
+          "visible": false,
+          "private": {
+            "id": 0,
+            "width": 0,
+            "height": 225,
+            "resets": 1,
+            "resetAt": 9274.199999988079
+          },
+          "buffer": {
+            "id": 1,
+            "width": 760,
+            "height": 225,
+            "resets": 0
+          },
+          "time": 9291.199999988079
+        },
+        "back": {
+          "width": 760,
+          "height": 225,
+          "filled": 17632,
+          "paints": 415,
+          "visible": true,
+          "private": {
+            "id": 16,
+            "width": 760,
+            "height": 225,
+            "resets": 0
+          },
+          "buffer": {
+            "id": 1,
+            "width": 760,
+            "height": 225,
+            "resets": 0
+          },
+          "time": 9438.40000000596
+        },
+        "value": 20
+      }
+    ],
+    "errors": []
+  }
+}

@@ -1,0 +1,2559 @@
+{
+  "notes": [
+    "Profiler samples diagnose main-thread work only. Time in the shader, GPU pipeline, compositor, screen scanout or OS queues cannot be assigned to JavaScript.",
+    "Dispatch is the browser PointerEvent.timeStamp, not the Node request time. Captured and bubbled are window listeners. Submission ends when the hero slider drawImage call returns.",
+    "Elapsed times are in milliseconds. Sample counts are not duration estimates. CPU throttling, scheduling and profiling can change the results.",
+    "A move can overlap another event or share a copy. Each phase summary uses the union of its windows. Do not sum sample counts across phases. CopyBody is a subset of BubbleToCopy.",
+    "Self and inclusive ranks use active samples only. Idle and V8 (program) samples are shown separately. Inclusive frames are counted once per stack.",
+    "Coordinates refer to the sampled function start. V8 does not provide an exact source line for each instruction. Source-context names are hints and are marked separately."
+  ],
+  "a": {
+    "profiles": 2,
+    "excluded": [],
+    "mergedMoves": 48,
+    "phases": {
+      "dispatchToCapture": {
+        "medianOfMediansMs": 16.075,
+        "medianOfP95Ms": 25.765,
+        "samples": 1517,
+        "active": 335,
+        "idle": 20,
+        "program": 1162,
+        "mapped": 182,
+        "self": [
+          {
+            "label": "drawImage",
+            "samples": 39,
+            "share": 11.642
+          },
+          {
+            "label": "src/components/GlassCounter.vue:76:9 paint",
+            "samples": 37,
+            "share": 11.045
+          },
+          {
+            "label": "texSubImage2D",
+            "samples": 34,
+            "share": 10.149
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:935:11 tick",
+            "samples": 29,
+            "share": 8.657
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:865:11 render",
+            "samples": 18,
+            "share": 5.373
+          },
+          {
+            "label": "getBoundingClientRect",
+            "samples": 14,
+            "share": 4.179
+          },
+          {
+            "label": "requestAnimationFrame",
+            "samples": 12,
+            "share": 3.582
+          },
+          {
+            "label": "src/components/upstream/engine.ts:4133:5 e",
+            "samples": 9,
+            "share": 2.687
+          },
+          {
+            "label": "slider-probe-events.js:33:35 sliderCopy",
+            "samples": 7,
+            "share": 2.09
+          },
+          {
+            "label": "src/components/GlassSlider.vue:68:9 glassCenter",
+            "samples": 6,
+            "share": 1.791
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:803:11 present",
+            "samples": 6,
+            "share": 1.791
+          },
+          {
+            "label": "src/components/GlassCounter.vue:87:9 tick",
+            "samples": 6,
+            "share": 1.791
+          },
+          {
+            "label": "drawArrays",
+            "samples": 6,
+            "share": 1.791
+          },
+          {
+            "label": "src/components/upstream/controls/glass/draw.ts:34:16 drawTrack",
+            "samples": 6,
+            "share": 1.791
+          },
+          {
+            "label": "src/components/upstream/controls/glass/physics.ts:6:16 stepSpring",
+            "samples": 5,
+            "share": 1.493
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:741:11 pointerLight",
+            "samples": 5,
+            "share": 1.493
+          },
+          {
+            "label": "fill",
+            "samples": 5,
+            "share": 1.493
+          },
+          {
+            "label": "@vue/shared/dist/shared.esm-bundler.js:10:10 val",
+            "samples": 4,
+            "share": 1.194
+          },
+          {
+            "label": "bufferSubData",
+            "samples": 4,
+            "share": 1.194
+          },
+          {
+            "label": "src/components/upstream/controls/glass/useGlassCanvas.ts:18:50 i.createView.c.style.visibility",
+            "samples": 4,
+            "share": 1.194
+          },
+          {
+            "label": "save",
+            "samples": 4,
+            "share": 1.194
+          },
+          {
+            "label": "src/components/GlassSlider.vue:89:4 step",
+            "samples": 4,
+            "share": 1.194
+          },
+          {
+            "label": "clearRect",
+            "samples": 4,
+            "share": 1.194
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:430:9 setVec3",
+            "samples": 4,
+            "share": 1.194
+          }
+        ],
+        "inclusive": [
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:935:11 tick",
+            "samples": 260,
+            "share": 77.612
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:865:11 render",
+            "samples": 192,
+            "share": 57.313
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:803:11 present",
+            "samples": 69,
+            "share": 20.597
+          },
+          {
+            "label": "src/components/GlassCounter.vue:87:9 tick",
+            "samples": 48,
+            "share": 14.328
+          },
+          {
+            "label": "slider-probe-events.js:33:35 sliderCopy",
+            "samples": 46,
+            "share": 13.731
+          },
+          {
+            "label": "src/components/GlassSlider.vue:110:4 draw",
+            "samples": 43,
+            "share": 12.836
+          },
+          {
+            "label": "drawImage",
+            "samples": 39,
+            "share": 11.642
+          },
+          {
+            "label": "src/components/GlassCounter.vue:76:9 paint",
+            "samples": 39,
+            "share": 11.642
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:514:11 upload",
+            "samples": 39,
+            "share": 11.642
+          },
+          {
+            "label": "texSubImage2D",
+            "samples": 34,
+            "share": 10.149
+          },
+          {
+            "label": "src/components/upstream/controls/glass/draw.ts:34:16 drawTrack",
+            "samples": 28,
+            "share": 8.358
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:784:11 aimLight",
+            "samples": 16,
+            "share": 4.776
+          },
+          {
+            "label": "getBoundingClientRect",
+            "samples": 14,
+            "share": 4.179
+          },
+          {
+            "label": "src/components/upstream/engine.ts:4133:5 e",
+            "samples": 14,
+            "share": 4.179
+          },
+          {
+            "label": "requestAnimationFrame",
+            "samples": 12,
+            "share": 3.582
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:741:11 pointerLight",
+            "samples": 11,
+            "share": 3.284
+          },
+          {
+            "label": "src/components/GlassSlider.vue:68:9 glassCenter",
+            "samples": 10,
+            "share": 2.985
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:873:27 next",
+            "samples": 10,
+            "share": 2.985
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:1035:2 get",
+            "samples": 9,
+            "share": 2.687
+          },
+          {
+            "label": "src/components/GlassSlider.vue:89:4 step",
+            "samples": 8,
+            "share": 2.388
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:423:9 themeOf",
+            "samples": 7,
+            "share": 2.09
+          },
+          {
+            "label": "src/components/GlassSwitch.vue:43:4 step",
+            "samples": 7,
+            "share": 2.09
+          },
+          {
+            "label": "drawArrays",
+            "samples": 6,
+            "share": 1.791
+          },
+          {
+            "label": "src/components/upstream/controls/glass/physics.ts:6:16 stepSpring",
+            "samples": 5,
+            "share": 1.493
+          }
+        ],
+        "groups": [
+          {
+            "label": "native or anonymous",
+            "samples": 144,
+            "share": 42.985
+          },
+          {
+            "label": "control renderer",
+            "samples": 94,
+            "share": 28.06
+          },
+          {
+            "label": "counter",
+            "samples": 44,
+            "share": 13.134
+          },
+          {
+            "label": "other glass",
+            "samples": 16,
+            "share": 4.776
+          },
+          {
+            "label": "slider",
+            "samples": 12,
+            "share": 3.582
+          },
+          {
+            "label": "Vue",
+            "samples": 12,
+            "share": 3.582
+          },
+          {
+            "label": "instrumentation",
+            "samples": 9,
+            "share": 2.687
+          },
+          {
+            "label": "UI SDK",
+            "samples": 4,
+            "share": 1.194
+          }
+        ]
+      },
+      "captureToBubble": {
+        "medianOfMediansMs": 7.55,
+        "medianOfP95Ms": 11.155,
+        "samples": 631,
+        "active": 612,
+        "idle": 0,
+        "program": 19,
+        "mapped": 583,
+        "self": [
+          {
+            "label": "@ui-sdk/vue/dist/use-primitive.js:204:4 slot",
+            "samples": 24,
+            "share": 3.922
+          },
+          {
+            "label": "src/components/GlassCounter.vue:23:24 number",
+            "samples": 24,
+            "share": 3.922
+          },
+          {
+            "label": "@vue/runtime-dom/dist/runtime-dom.esm-bundler.js:652:9 setStyle",
+            "samples": 23,
+            "share": 3.758
+          },
+          {
+            "label": "@vue/runtime-dom/dist/runtime-dom.esm-bundler.js:48:18 setElementText",
+            "samples": 15,
+            "share": 2.451
+          },
+          {
+            "label": "src/components/GlassCounter.vue:76:9 paint",
+            "samples": 14,
+            "share": 2.288
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:256:2 run",
+            "samples": 11,
+            "share": 1.797
+          },
+          {
+            "label": "@ui-sdk/core/dist/components/slider/slider-api.js:322:6 syncInput",
+            "samples": 10,
+            "share": 1.634
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:5724:16 patch",
+            "samples": 10,
+            "share": 1.634
+          },
+          {
+            "label": "src/components/GlassSlider.vue:154:21 f",
+            "samples": 9,
+            "share": 1.471
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6387:30 componentUpdateFn",
+            "samples": 9,
+            "share": 1.471
+          },
+          {
+            "label": "@ui-sdk/vue/dist/use-primitive.js:446:17 render",
+            "samples": 9,
+            "share": 1.471
+          },
+          {
+            "label": "@ui-sdk/core/dist/foundation/kernel/part.js:68:9 attrs",
+            "samples": 9,
+            "share": 1.471
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:5150:9 updateProps",
+            "samples": 9,
+            "share": 1.471
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:1035:2 get",
+            "samples": 8,
+            "share": 1.307
+          },
+          {
+            "label": "@vue/shared/dist/shared.esm-bundler.js:10:10 val",
+            "samples": 8,
+            "share": 1.307
+          },
+          {
+            "label": "src/components/GlassCounter.vue:106:9 update",
+            "samples": 8,
+            "share": 1.307
+          },
+          {
+            "label": "setAttribute",
+            "samples": 8,
+            "share": 1.307
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6179:21 patchProps",
+            "samples": 7,
+            "share": 1.144
+          },
+          {
+            "label": "getBoundingClientRect",
+            "samples": 7,
+            "share": 1.144
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:4817:9 renderComponentRoot",
+            "samples": 7,
+            "share": 1.144
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6051:23 patchElement",
+            "samples": 6,
+            "share": 0.98
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:1093:2 set",
+            "samples": 6,
+            "share": 0.98
+          },
+          {
+            "label": "src/components/GlassSlider.vue:210:4 (anonymous)",
+            "samples": 6,
+            "share": 0.98
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:680:9 track",
+            "samples": 6,
+            "share": 0.98
+          }
+        ],
+        "inclusive": [
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:197:9 callWithErrorHandling",
+            "samples": 583,
+            "share": 95.261
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:426:9 flushJobs",
+            "samples": 553,
+            "share": 90.359
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:304:2 runIfDirty",
+            "samples": 501,
+            "share": 81.863
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:256:2 run",
+            "samples": 500,
+            "share": 81.699
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6387:30 componentUpdateFn",
+            "samples": 492,
+            "share": 80.392
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:5724:16 patch",
+            "samples": 410,
+            "share": 66.993
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:5900:25 processElement",
+            "samples": 408,
+            "share": 66.667
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6051:23 patchElement",
+            "samples": 406,
+            "share": 66.34
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6147:29 patchBlockChildren",
+            "samples": 362,
+            "share": 59.15
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6362:26 updateComponent",
+            "samples": 361,
+            "share": 58.987
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6282:27 processComponent",
+            "samples": 361,
+            "share": 58.987
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6722:29 patchKeyedChildren",
+            "samples": 301,
+            "share": 49.183
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6601:24 patchChildren",
+            "samples": 301,
+            "share": 49.183
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:4817:9 renderComponentRoot",
+            "samples": 202,
+            "share": 33.007
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:204:9 callWithAsyncErrorHandling",
+            "samples": 177,
+            "share": 28.922
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6590:35 updateComponentPreRender",
+            "samples": 151,
+            "share": 24.673
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:1954:15 immediateFirstRun",
+            "samples": 142,
+            "share": 23.203
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:979:26 Fi.i.call",
+            "samples": 134,
+            "share": 21.895
+          },
+          {
+            "label": "@ui-sdk/vue/dist/use-primitive.js:446:17 render",
+            "samples": 108,
+            "share": 17.647
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:1907:15 d",
+            "samples": 99,
+            "share": 16.176
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:342:9 flushPreFlushCbs",
+            "samples": 98,
+            "share": 16.013
+          },
+          {
+            "label": "@ui-sdk/vue/dist/use-primitive.js:168:14 (anonymous)",
+            "samples": 93,
+            "share": 15.196
+          },
+          {
+            "label": "@ui-sdk/core/dist/foundation/kernel/primitive.js:204:6 setOptions",
+            "samples": 88,
+            "share": 14.379
+          },
+          {
+            "label": "@ui-sdk/core/dist/foundation/kernel/store.js:93:4 set",
+            "samples": 78,
+            "share": 12.745
+          }
+        ],
+        "groups": [
+          {
+            "label": "Vue",
+            "samples": 293,
+            "share": 47.876
+          },
+          {
+            "label": "UI SDK",
+            "samples": 199,
+            "share": 32.516
+          },
+          {
+            "label": "counter",
+            "samples": 58,
+            "share": 9.477
+          },
+          {
+            "label": "slider",
+            "samples": 23,
+            "share": 3.758
+          },
+          {
+            "label": "native or anonymous",
+            "samples": 23,
+            "share": 3.758
+          },
+          {
+            "label": "instrumentation",
+            "samples": 6,
+            "share": 0.98
+          },
+          {
+            "label": "site",
+            "samples": 4,
+            "share": 0.654
+          },
+          {
+            "label": "control renderer",
+            "samples": 4,
+            "share": 0.654
+          },
+          {
+            "label": "other glass",
+            "samples": 2,
+            "share": 0.327
+          }
+        ]
+      },
+      "bubbleToCopy": {
+        "medianOfMediansMs": 5.35,
+        "medianOfP95Ms": 8.56,
+        "samples": 481,
+        "active": 419,
+        "idle": 0,
+        "program": 62,
+        "mapped": 59,
+        "self": [
+          {
+            "label": "getBoundingClientRect",
+            "samples": 151,
+            "share": 36.038
+          },
+          {
+            "label": "getPropertyValue",
+            "samples": 114,
+            "share": 27.208
+          },
+          {
+            "label": "texSubImage2D",
+            "samples": 34,
+            "share": 8.115
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:865:11 render",
+            "samples": 18,
+            "share": 4.296
+          },
+          {
+            "label": "drawImage",
+            "samples": 18,
+            "share": 4.296
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:935:11 tick",
+            "samples": 9,
+            "share": 2.148
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:803:11 present",
+            "samples": 9,
+            "share": 2.148
+          },
+          {
+            "label": "clearRect",
+            "samples": 5,
+            "share": 1.193
+          },
+          {
+            "label": "drawArrays",
+            "samples": 5,
+            "share": 1.193
+          },
+          {
+            "label": "bufferSubData",
+            "samples": 4,
+            "share": 0.955
+          },
+          {
+            "label": "bindTexture",
+            "samples": 4,
+            "share": 0.955
+          },
+          {
+            "label": "slider-probe-events.js:21:18 bubbled",
+            "samples": 4,
+            "share": 0.955
+          },
+          {
+            "label": "fill",
+            "samples": 3,
+            "share": 0.716
+          },
+          {
+            "label": "roundRect",
+            "samples": 3,
+            "share": 0.716
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:784:11 aimLight",
+            "samples": 3,
+            "share": 0.716
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:741:11 pointerLight",
+            "samples": 3,
+            "share": 0.716
+          },
+          {
+            "label": "contains",
+            "samples": 3,
+            "share": 0.716
+          },
+          {
+            "label": "closest",
+            "samples": 2,
+            "share": 0.477
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:873:27 next",
+            "samples": 2,
+            "share": 0.477
+          },
+          {
+            "label": "slider-probe-events.js:33:35 sliderCopy",
+            "samples": 2,
+            "share": 0.477
+          },
+          {
+            "label": "src/components/GlassSlider.vue:110:4 draw",
+            "samples": 2,
+            "share": 0.477
+          },
+          {
+            "label": "src/components/upstream/controls/glass/draw.ts:34:16 drawTrack",
+            "samples": 2,
+            "share": 0.477
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:96:9 redrawArea",
+            "samples": 2,
+            "share": 0.477
+          },
+          {
+            "label": "setTransform",
+            "samples": 2,
+            "share": 0.477
+          }
+        ],
+        "inclusive": [
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:935:11 tick",
+            "samples": 415,
+            "share": 99.045
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:865:11 render",
+            "samples": 395,
+            "share": 94.272
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:784:11 aimLight",
+            "samples": 154,
+            "share": 36.754
+          },
+          {
+            "label": "getBoundingClientRect",
+            "samples": 151,
+            "share": 36.038
+          },
+          {
+            "label": "getPropertyValue",
+            "samples": 114,
+            "share": 27.208
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:803:11 present",
+            "samples": 44,
+            "share": 10.501
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:514:11 upload",
+            "samples": 39,
+            "share": 9.308
+          },
+          {
+            "label": "texSubImage2D",
+            "samples": 34,
+            "share": 8.115
+          },
+          {
+            "label": "src/components/GlassSlider.vue:110:4 draw",
+            "samples": 23,
+            "share": 5.489
+          },
+          {
+            "label": "src/components/upstream/controls/glass/draw.ts:34:16 drawTrack",
+            "samples": 20,
+            "share": 4.773
+          },
+          {
+            "label": "slider-probe-events.js:33:35 sliderCopy",
+            "samples": 20,
+            "share": 4.773
+          },
+          {
+            "label": "drawImage",
+            "samples": 18,
+            "share": 4.296
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:741:11 pointerLight",
+            "samples": 9,
+            "share": 2.148
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:873:27 next",
+            "samples": 9,
+            "share": 2.148
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:423:9 themeOf",
+            "samples": 6,
+            "share": 1.432
+          },
+          {
+            "label": "src/components/upstream/controls/glass/draw.ts:3:16 roundRect",
+            "samples": 5,
+            "share": 1.193
+          },
+          {
+            "label": "clearRect",
+            "samples": 5,
+            "share": 1.193
+          },
+          {
+            "label": "drawArrays",
+            "samples": 5,
+            "share": 1.193
+          },
+          {
+            "label": "bufferSubData",
+            "samples": 4,
+            "share": 0.955
+          },
+          {
+            "label": "bindTexture",
+            "samples": 4,
+            "share": 0.955
+          },
+          {
+            "label": "slider-probe-events.js:21:18 bubbled",
+            "samples": 4,
+            "share": 0.955
+          },
+          {
+            "label": "fill",
+            "samples": 3,
+            "share": 0.716
+          },
+          {
+            "label": "roundRect",
+            "samples": 3,
+            "share": 0.716
+          },
+          {
+            "label": "contains",
+            "samples": 3,
+            "share": 0.716
+          }
+        ],
+        "groups": [
+          {
+            "label": "native or anonymous",
+            "samples": 354,
+            "share": 84.487
+          },
+          {
+            "label": "control renderer",
+            "samples": 54,
+            "share": 12.888
+          },
+          {
+            "label": "instrumentation",
+            "samples": 6,
+            "share": 1.432
+          },
+          {
+            "label": "slider",
+            "samples": 3,
+            "share": 0.716
+          },
+          {
+            "label": "Vue",
+            "samples": 2,
+            "share": 0.477
+          }
+        ]
+      },
+      "copyBody": {
+        "medianOfMediansMs": 0.3,
+        "medianOfP95Ms": 0.492,
+        "samples": 27,
+        "active": 27,
+        "idle": 0,
+        "program": 0,
+        "mapped": 4,
+        "self": [
+          {
+            "label": "drawImage",
+            "samples": 18,
+            "share": 66.667
+          },
+          {
+            "label": "slider-probe-events.js:33:35 sliderCopy",
+            "samples": 2,
+            "share": 7.407
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:803:11 present",
+            "samples": 2,
+            "share": 7.407
+          },
+          {
+            "label": "drawArrays",
+            "samples": 2,
+            "share": 7.407
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:865:11 render",
+            "samples": 2,
+            "share": 7.407
+          },
+          {
+            "label": "bufferSubData",
+            "samples": 1,
+            "share": 3.704
+          }
+        ],
+        "inclusive": [
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:865:11 render",
+            "samples": 27,
+            "share": 100
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:935:11 tick",
+            "samples": 27,
+            "share": 100
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:803:11 present",
+            "samples": 25,
+            "share": 92.593
+          },
+          {
+            "label": "slider-probe-events.js:33:35 sliderCopy",
+            "samples": 20,
+            "share": 74.074
+          },
+          {
+            "label": "drawImage",
+            "samples": 18,
+            "share": 66.667
+          },
+          {
+            "label": "drawArrays",
+            "samples": 2,
+            "share": 7.407
+          },
+          {
+            "label": "bufferSubData",
+            "samples": 1,
+            "share": 3.704
+          }
+        ],
+        "groups": [
+          {
+            "label": "native or anonymous",
+            "samples": 21,
+            "share": 77.778
+          },
+          {
+            "label": "control renderer",
+            "samples": 4,
+            "share": 14.815
+          },
+          {
+            "label": "instrumentation",
+            "samples": 2,
+            "share": 7.407
+          }
+        ]
+      },
+      "total": {
+        "medianOfMediansMs": 30.075,
+        "medianOfP95Ms": 44.888,
+        "samples": 2620,
+        "active": 1357,
+        "idle": 20,
+        "program": 1243,
+        "mapped": 823,
+        "self": [
+          {
+            "label": "getBoundingClientRect",
+            "samples": 165,
+            "share": 12.159
+          },
+          {
+            "label": "getPropertyValue",
+            "samples": 114,
+            "share": 8.401
+          },
+          {
+            "label": "texSubImage2D",
+            "samples": 68,
+            "share": 5.011
+          },
+          {
+            "label": "drawImage",
+            "samples": 56,
+            "share": 4.127
+          },
+          {
+            "label": "src/components/GlassCounter.vue:76:9 paint",
+            "samples": 51,
+            "share": 3.758
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:935:11 tick",
+            "samples": 38,
+            "share": 2.8
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:865:11 render",
+            "samples": 36,
+            "share": 2.653
+          },
+          {
+            "label": "@ui-sdk/vue/dist/use-primitive.js:204:4 slot",
+            "samples": 24,
+            "share": 1.769
+          },
+          {
+            "label": "src/components/GlassCounter.vue:23:24 number",
+            "samples": 24,
+            "share": 1.769
+          },
+          {
+            "label": "@vue/runtime-dom/dist/runtime-dom.esm-bundler.js:652:9 setStyle",
+            "samples": 23,
+            "share": 1.695
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:803:11 present",
+            "samples": 15,
+            "share": 1.105
+          },
+          {
+            "label": "@vue/runtime-dom/dist/runtime-dom.esm-bundler.js:48:18 setElementText",
+            "samples": 15,
+            "share": 1.105
+          },
+          {
+            "label": "@vue/shared/dist/shared.esm-bundler.js:10:10 val",
+            "samples": 12,
+            "share": 0.884
+          },
+          {
+            "label": "requestAnimationFrame",
+            "samples": 12,
+            "share": 0.884
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:256:2 run",
+            "samples": 11,
+            "share": 0.811
+          },
+          {
+            "label": "drawArrays",
+            "samples": 11,
+            "share": 0.811
+          },
+          {
+            "label": "@ui-sdk/core/dist/components/slider/slider-api.js:322:6 syncInput",
+            "samples": 10,
+            "share": 0.737
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:5724:16 patch",
+            "samples": 10,
+            "share": 0.737
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:1035:2 get",
+            "samples": 9,
+            "share": 0.663
+          },
+          {
+            "label": "src/components/GlassSlider.vue:154:21 f",
+            "samples": 9,
+            "share": 0.663
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6387:30 componentUpdateFn",
+            "samples": 9,
+            "share": 0.663
+          },
+          {
+            "label": "slider-probe-events.js:33:35 sliderCopy",
+            "samples": 9,
+            "share": 0.663
+          },
+          {
+            "label": "clearRect",
+            "samples": 9,
+            "share": 0.663
+          },
+          {
+            "label": "@ui-sdk/vue/dist/use-primitive.js:446:17 render",
+            "samples": 9,
+            "share": 0.663
+          }
+        ],
+        "inclusive": [
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:935:11 tick",
+            "samples": 666,
+            "share": 49.079
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:197:9 callWithErrorHandling",
+            "samples": 584,
+            "share": 43.036
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:865:11 render",
+            "samples": 578,
+            "share": 42.594
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:426:9 flushJobs",
+            "samples": 553,
+            "share": 40.752
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:304:2 runIfDirty",
+            "samples": 501,
+            "share": 36.92
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:256:2 run",
+            "samples": 500,
+            "share": 36.846
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6387:30 componentUpdateFn",
+            "samples": 492,
+            "share": 36.256
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:5724:16 patch",
+            "samples": 410,
+            "share": 30.214
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:5900:25 processElement",
+            "samples": 408,
+            "share": 30.066
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6051:23 patchElement",
+            "samples": 406,
+            "share": 29.919
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6147:29 patchBlockChildren",
+            "samples": 362,
+            "share": 26.676
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6362:26 updateComponent",
+            "samples": 361,
+            "share": 26.603
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6282:27 processComponent",
+            "samples": 361,
+            "share": 26.603
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6722:29 patchKeyedChildren",
+            "samples": 301,
+            "share": 22.181
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6601:24 patchChildren",
+            "samples": 301,
+            "share": 22.181
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:4817:9 renderComponentRoot",
+            "samples": 202,
+            "share": 14.886
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:204:9 callWithAsyncErrorHandling",
+            "samples": 178,
+            "share": 13.117
+          },
+          {
+            "label": "getBoundingClientRect",
+            "samples": 165,
+            "share": 12.159
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:784:11 aimLight",
+            "samples": 162,
+            "share": 11.938
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6590:35 updateComponentPreRender",
+            "samples": 151,
+            "share": 11.127
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:1954:15 immediateFirstRun",
+            "samples": 142,
+            "share": 10.464
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:979:26 Fi.i.call",
+            "samples": 134,
+            "share": 9.875
+          },
+          {
+            "label": "getPropertyValue",
+            "samples": 114,
+            "share": 8.401
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:803:11 present",
+            "samples": 112,
+            "share": 8.254
+          }
+        ],
+        "groups": [
+          {
+            "label": "native or anonymous",
+            "samples": 513,
+            "share": 37.804
+          },
+          {
+            "label": "Vue",
+            "samples": 307,
+            "share": 22.623
+          },
+          {
+            "label": "UI SDK",
+            "samples": 203,
+            "share": 14.959
+          },
+          {
+            "label": "control renderer",
+            "samples": 151,
+            "share": 11.127
+          },
+          {
+            "label": "counter",
+            "samples": 102,
+            "share": 7.517
+          },
+          {
+            "label": "slider",
+            "samples": 38,
+            "share": 2.8
+          },
+          {
+            "label": "instrumentation",
+            "samples": 21,
+            "share": 1.548
+          },
+          {
+            "label": "other glass",
+            "samples": 18,
+            "share": 1.326
+          },
+          {
+            "label": "site",
+            "samples": 4,
+            "share": 0.295
+          }
+        ]
+      }
+    }
+  },
+  "b": {
+    "profiles": 2,
+    "excluded": [],
+    "mergedMoves": 48,
+    "phases": {
+      "dispatchToCapture": {
+        "medianOfMediansMs": 16.175,
+        "medianOfP95Ms": 29.015,
+        "samples": 1567,
+        "active": 342,
+        "idle": 25,
+        "program": 1200,
+        "mapped": 173,
+        "self": [
+          {
+            "label": "texSubImage2D",
+            "samples": 40,
+            "share": 11.696
+          },
+          {
+            "label": "drawImage",
+            "samples": 36,
+            "share": 10.526
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:935:11 tick",
+            "samples": 26,
+            "share": 7.602
+          },
+          {
+            "label": "requestAnimationFrame",
+            "samples": 19,
+            "share": 5.556
+          },
+          {
+            "label": "src/components/GlassCounter.vue:77:9 paint",
+            "samples": 18,
+            "share": 5.263
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:865:11 render",
+            "samples": 17,
+            "share": 4.971
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:741:11 pointerLight",
+            "samples": 15,
+            "share": 4.386
+          },
+          {
+            "label": "getBoundingClientRect",
+            "samples": 15,
+            "share": 4.386
+          },
+          {
+            "label": "clearRect",
+            "samples": 9,
+            "share": 2.632
+          },
+          {
+            "label": "src/components/upstream/engine.ts:4106:5 e",
+            "samples": 8,
+            "share": 2.339
+          },
+          {
+            "label": "src/components/GlassCounter.vue:98:9 tick",
+            "samples": 8,
+            "share": 2.339
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:803:11 present",
+            "samples": 7,
+            "share": 2.047
+          },
+          {
+            "label": "slider-probe-events.js:33:35 sliderCopy",
+            "samples": 7,
+            "share": 2.047
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:784:11 aimLight",
+            "samples": 7,
+            "share": 2.047
+          },
+          {
+            "label": "src/components/GlassSwitch.vue:43:4 step",
+            "samples": 6,
+            "share": 1.754
+          },
+          {
+            "label": "src/components/GlassSlider.vue:122:4 draw",
+            "samples": 6,
+            "share": 1.754
+          },
+          {
+            "label": "src/components/GlassSlider.vue:101:4 step",
+            "samples": 5,
+            "share": 1.462
+          },
+          {
+            "label": "src/components/upstream/controls/glass/tokens.ts:42:16 hexToRgb",
+            "samples": 5,
+            "share": 1.462
+          },
+          {
+            "label": "src/components/upstream/controls/glass/useGlassCanvas.ts:18:50 i.createView.c.style.visibility",
+            "samples": 5,
+            "share": 1.462
+          },
+          {
+            "label": "roundRect",
+            "samples": 5,
+            "share": 1.462
+          },
+          {
+            "label": "bindTexture",
+            "samples": 4,
+            "share": 1.17
+          },
+          {
+            "label": "setTransform",
+            "samples": 4,
+            "share": 1.17
+          },
+          {
+            "label": "bufferSubData",
+            "samples": 4,
+            "share": 1.17
+          },
+          {
+            "label": "src/components/upstream/controls/glass/draw.ts:34:16 drawTrack",
+            "samples": 4,
+            "share": 1.17
+          }
+        ],
+        "inclusive": [
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:935:11 tick",
+            "samples": 290,
+            "share": 84.795
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:865:11 render",
+            "samples": 206,
+            "share": 60.234
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:803:11 present",
+            "samples": 68,
+            "share": 19.883
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:514:11 upload",
+            "samples": 49,
+            "share": 14.327
+          },
+          {
+            "label": "slider-probe-events.js:33:35 sliderCopy",
+            "samples": 43,
+            "share": 12.573
+          },
+          {
+            "label": "src/components/GlassSlider.vue:122:4 draw",
+            "samples": 42,
+            "share": 12.281
+          },
+          {
+            "label": "texSubImage2D",
+            "samples": 40,
+            "share": 11.696
+          },
+          {
+            "label": "drawImage",
+            "samples": 36,
+            "share": 10.526
+          },
+          {
+            "label": "src/components/upstream/controls/glass/draw.ts:34:16 drawTrack",
+            "samples": 32,
+            "share": 9.357
+          },
+          {
+            "label": "src/components/GlassCounter.vue:98:9 tick",
+            "samples": 30,
+            "share": 8.772
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:741:11 pointerLight",
+            "samples": 24,
+            "share": 7.018
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:784:11 aimLight",
+            "samples": 22,
+            "share": 6.433
+          },
+          {
+            "label": "requestAnimationFrame",
+            "samples": 19,
+            "share": 5.556
+          },
+          {
+            "label": "src/components/GlassCounter.vue:77:9 paint",
+            "samples": 18,
+            "share": 5.263
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:873:27 next",
+            "samples": 15,
+            "share": 4.386
+          },
+          {
+            "label": "getBoundingClientRect",
+            "samples": 15,
+            "share": 4.386
+          },
+          {
+            "label": "src/components/GlassSwitch.vue:43:4 step",
+            "samples": 10,
+            "share": 2.924
+          },
+          {
+            "label": "clearRect",
+            "samples": 9,
+            "share": 2.632
+          },
+          {
+            "label": "src/components/upstream/engine.ts:4106:5 e",
+            "samples": 8,
+            "share": 2.339
+          },
+          {
+            "label": "src/components/GlassSlider.vue:101:4 step",
+            "samples": 6,
+            "share": 1.754
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:423:9 themeOf",
+            "samples": 6,
+            "share": 1.754
+          },
+          {
+            "label": "src/components/upstream/controls/glass/useGlassCanvas.ts:18:50 i.createView.c.style.visibility",
+            "samples": 6,
+            "share": 1.754
+          },
+          {
+            "label": "src/components/upstream/engine.ts:4133:5 e",
+            "samples": 6,
+            "share": 1.754
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:430:9 setVec3",
+            "samples": 5,
+            "share": 1.462
+          }
+        ],
+        "groups": [
+          {
+            "label": "native or anonymous",
+            "samples": 159,
+            "share": 46.491
+          },
+          {
+            "label": "control renderer",
+            "samples": 107,
+            "share": 31.287
+          },
+          {
+            "label": "counter",
+            "samples": 28,
+            "share": 8.187
+          },
+          {
+            "label": "other glass",
+            "samples": 22,
+            "share": 6.433
+          },
+          {
+            "label": "slider",
+            "samples": 12,
+            "share": 3.509
+          },
+          {
+            "label": "instrumentation",
+            "samples": 9,
+            "share": 2.632
+          },
+          {
+            "label": "Vue",
+            "samples": 4,
+            "share": 1.17
+          },
+          {
+            "label": "gc",
+            "samples": 1,
+            "share": 0.292
+          }
+        ]
+      },
+      "captureToBubble": {
+        "medianOfMediansMs": 7.625,
+        "medianOfP95Ms": 11.755,
+        "samples": 643,
+        "active": 618,
+        "idle": 0,
+        "program": 25,
+        "mapped": 594,
+        "self": [
+          {
+            "label": "src/components/GlassCounter.vue:23:24 number",
+            "samples": 23,
+            "share": 3.722
+          },
+          {
+            "label": "@vue/runtime-dom/dist/runtime-dom.esm-bundler.js:652:9 setStyle",
+            "samples": 21,
+            "share": 3.398
+          },
+          {
+            "label": "@vue/runtime-dom/dist/runtime-dom.esm-bundler.js:48:18 setElementText",
+            "samples": 17,
+            "share": 2.751
+          },
+          {
+            "label": "@ui-sdk/vue/dist/use-primitive.js:204:4 slot",
+            "samples": 15,
+            "share": 2.427
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:256:2 run",
+            "samples": 14,
+            "share": 2.265
+          },
+          {
+            "label": "src/components/GlassCounter.vue:117:9 update",
+            "samples": 13,
+            "share": 2.104
+          },
+          {
+            "label": "@ui-sdk/core/dist/components/slider/slider-api.js:322:6 syncInput",
+            "samples": 12,
+            "share": 1.942
+          },
+          {
+            "label": "@vue/shared/dist/shared.esm-bundler.js:10:10 val",
+            "samples": 12,
+            "share": 1.942
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6387:30 componentUpdateFn",
+            "samples": 12,
+            "share": 1.942
+          },
+          {
+            "label": "@ui-sdk/core/dist/foundation/forms/value.js:33:9 writeValue",
+            "samples": 11,
+            "share": 1.78
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:4817:9 renderComponentRoot",
+            "samples": 11,
+            "share": 1.78
+          },
+          {
+            "label": "src/components/GlassCounter.vue:77:9 paint",
+            "samples": 9,
+            "share": 1.456
+          },
+          {
+            "label": "setAttribute",
+            "samples": 9,
+            "share": 1.456
+          },
+          {
+            "label": "@ui-sdk/core/dist/foundation/kernel/part.js:68:9 attrs",
+            "samples": 9,
+            "share": 1.456
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:5724:16 patch",
+            "samples": 9,
+            "share": 1.456
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:4630:6 set",
+            "samples": 9,
+            "share": 1.456
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6051:23 patchElement",
+            "samples": 8,
+            "share": 1.294
+          },
+          {
+            "label": "@ui-sdk/core/dist/foundation/number/steps.js:16:9 stepCount",
+            "samples": 8,
+            "share": 1.294
+          },
+          {
+            "label": "@ui-sdk/core/dist/foundation/kernel/primitive.js:74:13 part",
+            "samples": 8,
+            "share": 1.294
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:1093:2 set",
+            "samples": 8,
+            "share": 1.294
+          },
+          {
+            "label": "@ui-sdk/vue/dist/use-primitive.js:446:17 render",
+            "samples": 8,
+            "share": 1.294
+          },
+          {
+            "label": "@ui-sdk/core/dist/foundation/number/format.js:4:9 numberFormatter",
+            "samples": 8,
+            "share": 1.294
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:197:9 callWithErrorHandling",
+            "samples": 8,
+            "share": 1.294
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:1522:9 toRaw",
+            "samples": 8,
+            "share": 1.294
+          }
+        ],
+        "inclusive": [
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:197:9 callWithErrorHandling",
+            "samples": 584,
+            "share": 94.498
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:426:9 flushJobs",
+            "samples": 548,
+            "share": 88.673
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:256:2 run",
+            "samples": 508,
+            "share": 82.201
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:304:2 runIfDirty",
+            "samples": 505,
+            "share": 81.715
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6387:30 componentUpdateFn",
+            "samples": 501,
+            "share": 81.068
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:5724:16 patch",
+            "samples": 415,
+            "share": 67.152
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:5900:25 processElement",
+            "samples": 411,
+            "share": 66.505
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6051:23 patchElement",
+            "samples": 409,
+            "share": 66.181
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6147:29 patchBlockChildren",
+            "samples": 369,
+            "share": 59.709
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6282:27 processComponent",
+            "samples": 368,
+            "share": 59.547
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6362:26 updateComponent",
+            "samples": 366,
+            "share": 59.223
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6601:24 patchChildren",
+            "samples": 291,
+            "share": 47.087
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6722:29 patchKeyedChildren",
+            "samples": 289,
+            "share": 46.764
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:4817:9 renderComponentRoot",
+            "samples": 202,
+            "share": 32.686
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:204:9 callWithAsyncErrorHandling",
+            "samples": 189,
+            "share": 30.583
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6590:35 updateComponentPreRender",
+            "samples": 157,
+            "share": 25.405
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:1954:15 immediateFirstRun",
+            "samples": 149,
+            "share": 24.11
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:979:26 Fi.i.call",
+            "samples": 137,
+            "share": 22.168
+          },
+          {
+            "label": "@ui-sdk/vue/dist/use-primitive.js:446:17 render",
+            "samples": 112,
+            "share": 18.123
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:342:9 flushPreFlushCbs",
+            "samples": 107,
+            "share": 17.314
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:1907:15 d",
+            "samples": 107,
+            "share": 17.314
+          },
+          {
+            "label": "@ui-sdk/vue/dist/use-primitive.js:168:14 (anonymous)",
+            "samples": 101,
+            "share": 16.343
+          },
+          {
+            "label": "@ui-sdk/core/dist/foundation/kernel/primitive.js:204:6 setOptions",
+            "samples": 90,
+            "share": 14.563
+          },
+          {
+            "label": "@ui-sdk/core/dist/foundation/kernel/primitive.js:230:31 (anonymous)",
+            "samples": 84,
+            "share": 13.592
+          }
+        ],
+        "groups": [
+          {
+            "label": "Vue",
+            "samples": 301,
+            "share": 48.706
+          },
+          {
+            "label": "UI SDK",
+            "samples": 213,
+            "share": 34.466
+          },
+          {
+            "label": "counter",
+            "samples": 55,
+            "share": 8.9
+          },
+          {
+            "label": "native or anonymous",
+            "samples": 17,
+            "share": 2.751
+          },
+          {
+            "label": "slider",
+            "samples": 16,
+            "share": 2.589
+          },
+          {
+            "label": "instrumentation",
+            "samples": 7,
+            "share": 1.133
+          },
+          {
+            "label": "site",
+            "samples": 6,
+            "share": 0.971
+          },
+          {
+            "label": "other glass",
+            "samples": 2,
+            "share": 0.324
+          },
+          {
+            "label": "control renderer",
+            "samples": 1,
+            "share": 0.162
+          }
+        ]
+      },
+      "bubbleToCopy": {
+        "medianOfMediansMs": 5.15,
+        "medianOfP95Ms": 9.622,
+        "samples": 496,
+        "active": 437,
+        "idle": 1,
+        "program": 58,
+        "mapped": 65,
+        "self": [
+          {
+            "label": "getBoundingClientRect",
+            "samples": 172,
+            "share": 39.359
+          },
+          {
+            "label": "getPropertyValue",
+            "samples": 103,
+            "share": 23.57
+          },
+          {
+            "label": "texSubImage2D",
+            "samples": 38,
+            "share": 8.696
+          },
+          {
+            "label": "drawImage",
+            "samples": 25,
+            "share": 5.721
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:865:11 render",
+            "samples": 11,
+            "share": 2.517
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:935:11 tick",
+            "samples": 8,
+            "share": 1.831
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:741:11 pointerLight",
+            "samples": 7,
+            "share": 1.602
+          },
+          {
+            "label": "bufferSubData",
+            "samples": 4,
+            "share": 0.915
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:430:9 setVec3",
+            "samples": 4,
+            "share": 0.915
+          },
+          {
+            "label": "src/components/upstream/controls/glass/draw.ts:34:16 drawTrack",
+            "samples": 4,
+            "share": 0.915
+          },
+          {
+            "label": "clearRect",
+            "samples": 4,
+            "share": 0.915
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:514:11 upload",
+            "samples": 3,
+            "share": 0.686
+          },
+          {
+            "label": "src/components/GlassSlider.vue:101:4 step",
+            "samples": 3,
+            "share": 0.686
+          },
+          {
+            "label": "pixelStorei",
+            "samples": 3,
+            "share": 0.686
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:803:11 present",
+            "samples": 3,
+            "share": 0.686
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:85:9 bounds",
+            "samples": 3,
+            "share": 0.686
+          },
+          {
+            "label": "enable",
+            "samples": 3,
+            "share": 0.686
+          },
+          {
+            "label": "drawArrays",
+            "samples": 3,
+            "share": 0.686
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:423:9 themeOf",
+            "samples": 2,
+            "share": 0.458
+          },
+          {
+            "label": "closest",
+            "samples": 2,
+            "share": 0.458
+          },
+          {
+            "label": "slider-probe-events.js:21:18 bubbled",
+            "samples": 2,
+            "share": 0.458
+          },
+          {
+            "label": "setTransform",
+            "samples": 2,
+            "share": 0.458
+          },
+          {
+            "label": "save",
+            "samples": 2,
+            "share": 0.458
+          },
+          {
+            "label": "bindTexture",
+            "samples": 2,
+            "share": 0.458
+          }
+        ],
+        "inclusive": [
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:935:11 tick",
+            "samples": 435,
+            "share": 99.542
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:865:11 render",
+            "samples": 407,
+            "share": 93.135
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:784:11 aimLight",
+            "samples": 174,
+            "share": 39.817
+          },
+          {
+            "label": "getBoundingClientRect",
+            "samples": 172,
+            "share": 39.359
+          },
+          {
+            "label": "getPropertyValue",
+            "samples": 103,
+            "share": 23.57
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:514:11 upload",
+            "samples": 47,
+            "share": 10.755
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:803:11 present",
+            "samples": 44,
+            "share": 10.069
+          },
+          {
+            "label": "texSubImage2D",
+            "samples": 38,
+            "share": 8.696
+          },
+          {
+            "label": "drawImage",
+            "samples": 25,
+            "share": 5.721
+          },
+          {
+            "label": "slider-probe-events.js:33:35 sliderCopy",
+            "samples": 25,
+            "share": 5.721
+          },
+          {
+            "label": "src/components/GlassSlider.vue:122:4 draw",
+            "samples": 21,
+            "share": 4.805
+          },
+          {
+            "label": "src/components/upstream/controls/glass/draw.ts:34:16 drawTrack",
+            "samples": 17,
+            "share": 3.89
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:741:11 pointerLight",
+            "samples": 11,
+            "share": 2.517
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:873:27 next",
+            "samples": 8,
+            "share": 1.831
+          },
+          {
+            "label": "src/components/GlassSlider.vue:101:4 step",
+            "samples": 6,
+            "share": 1.373
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:430:9 setVec3",
+            "samples": 6,
+            "share": 1.373
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:423:9 themeOf",
+            "samples": 5,
+            "share": 1.144
+          },
+          {
+            "label": "bufferSubData",
+            "samples": 4,
+            "share": 0.915
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:1779:6 get value",
+            "samples": 4,
+            "share": 0.915
+          },
+          {
+            "label": "clearRect",
+            "samples": 4,
+            "share": 0.915
+          },
+          {
+            "label": "src/components/GlassSlider.vue:80:9 glassCenter",
+            "samples": 3,
+            "share": 0.686
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:402:9 refreshComputed",
+            "samples": 3,
+            "share": 0.686
+          },
+          {
+            "label": "pixelStorei",
+            "samples": 3,
+            "share": 0.686
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:85:9 bounds",
+            "samples": 3,
+            "share": 0.686
+          }
+        ],
+        "groups": [
+          {
+            "label": "native or anonymous",
+            "samples": 370,
+            "share": 84.668
+          },
+          {
+            "label": "control renderer",
+            "samples": 56,
+            "share": 12.815
+          },
+          {
+            "label": "slider",
+            "samples": 7,
+            "share": 1.602
+          },
+          {
+            "label": "instrumentation",
+            "samples": 2,
+            "share": 0.458
+          },
+          {
+            "label": "Vue",
+            "samples": 2,
+            "share": 0.458
+          }
+        ]
+      },
+      "copyBody": {
+        "medianOfMediansMs": 0.35,
+        "medianOfP95Ms": 0.45,
+        "samples": 31,
+        "active": 31,
+        "idle": 0,
+        "program": 0,
+        "mapped": 3,
+        "self": [
+          {
+            "label": "drawImage",
+            "samples": 25,
+            "share": 80.645
+          },
+          {
+            "label": "bufferSubData",
+            "samples": 2,
+            "share": 6.452
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:803:11 present",
+            "samples": 2,
+            "share": 6.452
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:865:11 render",
+            "samples": 1,
+            "share": 3.226
+          },
+          {
+            "label": "drawArrays",
+            "samples": 1,
+            "share": 3.226
+          }
+        ],
+        "inclusive": [
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:865:11 render",
+            "samples": 31,
+            "share": 100
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:935:11 tick",
+            "samples": 31,
+            "share": 100
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:803:11 present",
+            "samples": 30,
+            "share": 96.774
+          },
+          {
+            "label": "drawImage",
+            "samples": 25,
+            "share": 80.645
+          },
+          {
+            "label": "slider-probe-events.js:33:35 sliderCopy",
+            "samples": 25,
+            "share": 80.645
+          },
+          {
+            "label": "bufferSubData",
+            "samples": 2,
+            "share": 6.452
+          },
+          {
+            "label": "drawArrays",
+            "samples": 1,
+            "share": 3.226
+          }
+        ],
+        "groups": [
+          {
+            "label": "native or anonymous",
+            "samples": 28,
+            "share": 90.323
+          },
+          {
+            "label": "control renderer",
+            "samples": 3,
+            "share": 9.677
+          }
+        ]
+      },
+      "total": {
+        "medianOfMediansMs": 30.1,
+        "medianOfP95Ms": 47.508,
+        "samples": 2683,
+        "active": 1379,
+        "idle": 25,
+        "program": 1279,
+        "mapped": 826,
+        "self": [
+          {
+            "label": "getBoundingClientRect",
+            "samples": 183,
+            "share": 13.27
+          },
+          {
+            "label": "getPropertyValue",
+            "samples": 103,
+            "share": 7.469
+          },
+          {
+            "label": "texSubImage2D",
+            "samples": 78,
+            "share": 5.656
+          },
+          {
+            "label": "drawImage",
+            "samples": 60,
+            "share": 4.351
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:935:11 tick",
+            "samples": 34,
+            "share": 2.466
+          },
+          {
+            "label": "src/components/GlassCounter.vue:77:9 paint",
+            "samples": 27,
+            "share": 1.958
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:865:11 render",
+            "samples": 26,
+            "share": 1.885
+          },
+          {
+            "label": "src/components/GlassCounter.vue:23:24 number",
+            "samples": 23,
+            "share": 1.668
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:741:11 pointerLight",
+            "samples": 22,
+            "share": 1.595
+          },
+          {
+            "label": "@vue/runtime-dom/dist/runtime-dom.esm-bundler.js:652:9 setStyle",
+            "samples": 21,
+            "share": 1.523
+          },
+          {
+            "label": "requestAnimationFrame",
+            "samples": 21,
+            "share": 1.523
+          },
+          {
+            "label": "@vue/runtime-dom/dist/runtime-dom.esm-bundler.js:48:18 setElementText",
+            "samples": 17,
+            "share": 1.233
+          },
+          {
+            "label": "@ui-sdk/vue/dist/use-primitive.js:204:4 slot",
+            "samples": 15,
+            "share": 1.088
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:256:2 run",
+            "samples": 14,
+            "share": 1.015
+          },
+          {
+            "label": "src/components/GlassCounter.vue:117:9 update",
+            "samples": 13,
+            "share": 0.943
+          },
+          {
+            "label": "clearRect",
+            "samples": 13,
+            "share": 0.943
+          },
+          {
+            "label": "@ui-sdk/core/dist/components/slider/slider-api.js:322:6 syncInput",
+            "samples": 12,
+            "share": 0.87
+          },
+          {
+            "label": "@vue/shared/dist/shared.esm-bundler.js:10:10 val",
+            "samples": 12,
+            "share": 0.87
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6387:30 componentUpdateFn",
+            "samples": 12,
+            "share": 0.87
+          },
+          {
+            "label": "@ui-sdk/core/dist/foundation/forms/value.js:33:9 writeValue",
+            "samples": 11,
+            "share": 0.798
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:4817:9 renderComponentRoot",
+            "samples": 11,
+            "share": 0.798
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:803:11 present",
+            "samples": 9,
+            "share": 0.653
+          },
+          {
+            "label": "src/components/upstream/engine.ts:4106:5 e",
+            "samples": 9,
+            "share": 0.653
+          },
+          {
+            "label": "setAttribute",
+            "samples": 9,
+            "share": 0.653
+          }
+        ],
+        "inclusive": [
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:935:11 tick",
+            "samples": 707,
+            "share": 51.269
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:865:11 render",
+            "samples": 596,
+            "share": 43.22
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:197:9 callWithErrorHandling",
+            "samples": 584,
+            "share": 42.35
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:426:9 flushJobs",
+            "samples": 548,
+            "share": 39.739
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:256:2 run",
+            "samples": 508,
+            "share": 36.838
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:304:2 runIfDirty",
+            "samples": 505,
+            "share": 36.621
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6387:30 componentUpdateFn",
+            "samples": 501,
+            "share": 36.331
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:5724:16 patch",
+            "samples": 415,
+            "share": 30.094
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:5900:25 processElement",
+            "samples": 411,
+            "share": 29.804
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6051:23 patchElement",
+            "samples": 409,
+            "share": 29.659
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6147:29 patchBlockChildren",
+            "samples": 369,
+            "share": 26.759
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6282:27 processComponent",
+            "samples": 368,
+            "share": 26.686
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6362:26 updateComponent",
+            "samples": 366,
+            "share": 26.541
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6601:24 patchChildren",
+            "samples": 291,
+            "share": 21.102
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6722:29 patchKeyedChildren",
+            "samples": 289,
+            "share": 20.957
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:4817:9 renderComponentRoot",
+            "samples": 202,
+            "share": 14.648
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:204:9 callWithAsyncErrorHandling",
+            "samples": 189,
+            "share": 13.706
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:784:11 aimLight",
+            "samples": 187,
+            "share": 13.561
+          },
+          {
+            "label": "getBoundingClientRect",
+            "samples": 183,
+            "share": 13.27
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:6590:35 updateComponentPreRender",
+            "samples": 157,
+            "share": 11.385
+          },
+          {
+            "label": "@vue/reactivity/dist/reactivity.esm-bundler.js:1954:15 immediateFirstRun",
+            "samples": 149,
+            "share": 10.805
+          },
+          {
+            "label": "@vue/runtime-core/dist/runtime-core.esm-bundler.js:979:26 Fi.i.call",
+            "samples": 137,
+            "share": 9.935
+          },
+          {
+            "label": "@ui-sdk/vue/dist/use-primitive.js:446:17 render",
+            "samples": 112,
+            "share": 8.122
+          },
+          {
+            "label": "src/components/upstream/controls/glass/runtime.ts:803:11 present",
+            "samples": 109,
+            "share": 7.904
+          }
+        ],
+        "groups": [
+          {
+            "label": "native or anonymous",
+            "samples": 534,
+            "share": 38.724
+          },
+          {
+            "label": "Vue",
+            "samples": 307,
+            "share": 22.263
+          },
+          {
+            "label": "UI SDK",
+            "samples": 213,
+            "share": 15.446
+          },
+          {
+            "label": "control renderer",
+            "samples": 158,
+            "share": 11.458
+          },
+          {
+            "label": "counter",
+            "samples": 83,
+            "share": 6.019
+          },
+          {
+            "label": "slider",
+            "samples": 35,
+            "share": 2.538
+          },
+          {
+            "label": "other glass",
+            "samples": 24,
+            "share": 1.74
+          },
+          {
+            "label": "instrumentation",
+            "samples": 18,
+            "share": 1.305
+          },
+          {
+            "label": "site",
+            "samples": 6,
+            "share": 0.435
+          },
+          {
+            "label": "gc",
+            "samples": 1,
+            "share": 0.073
+          }
+        ]
+      }
+    }
+  }
+}

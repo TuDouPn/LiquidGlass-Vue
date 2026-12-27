@@ -1,0 +1,33 @@
+{
+  "file": "perf/budget.json",
+  "sha256": "f06593508deeddd37d59b8a9d394258a6931d2b836c5c40d4639fba2ecc5030a",
+  "pages": {
+    "select@2x": {
+      "pictures": {
+        "limit": 25,
+        "a": 11,
+        "b": 11.5
+      },
+      "uploads": {
+        "limit": 33,
+        "a": 15,
+        "b": 15.5
+      },
+      "contexts": {
+        "limit": 2,
+        "a": 2,
+        "b": 2
+      },
+      "lateFrames": {
+        "limit": 37,
+        "a": 30.5,
+        "b": 29
+      }
+    }
+  },
+  "over": {
+    "a": [],
+    "b": []
+  },
+  "missing": []
+}

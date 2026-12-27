@@ -1,0 +1,393 @@
+diff --git a/src/components/upstream/engine.ts b/src/components/upstream/engine.ts
+index 96dad34..1041baa 100644
+--- a/src/components/upstream/engine.ts
++++ b/src/components/upstream/engine.ts
+@@ -300,6 +300,8 @@ export type GlassView = {
+    * itself has not, as on scroll: the layers are painted again, sizes and colours are not re-read.
+    */
+   repaint?: boolean
++  /** The view invalidates its own layout. A pending program alone does not change it. */
++  reuseWhileLinking?: boolean
+   /**
+    * What surrounds the glass, when it changes and neither the glass nor what lies behind it
+    * does, as a box that scrolls beside it. `'moving'` while it changes: the picture the rim
+@@ -2294,7 +2296,14 @@ function createEngine(): Engine | null {
+       }
+       return (result = init(program))
+     }
+-    return { start, poll, ready: () => !!result, failed: () => result === null, disable: () => { result = null } }
++    // For an optional parallel link, submit the completion query even if
++    // the page is about to become idle. Do not initialize or bind it here.
++    const submit = () => {
++      if (result !== undefined || !program) return
++      complete()
++      gl.flush()
++    }
++    return { start, poll, submit, ready: () => !!result, failed: () => result === null, disable: () => { result = null } }
+   }
+   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+@@ -2357,7 +2366,7 @@ function createEngine(): Engine | null {
+    * that one is uploaded: browsers do not agree on which part of a canvas a sub-rectangle upload
+    * takes once it is flipped, as these are.)
+    */
+-  const upload = (to: Picture, from: HTMLCanvasElement, mipmapped: boolean, part?: Part | null): Part | null => {
++  const upload = (to: Picture, from: HTMLCanvasElement, mipmapped: boolean, part?: Part | null, levels = mipmapped): Part | null => {
+     const w = from.width
+     const h = from.height
+     if (room(to, w, h, mipmapped) || to.blocked) part = null
+@@ -2394,7 +2403,7 @@ function createEngine(): Engine | null {
+       to.blocked = true
+       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, from)
+     }
+-    if (mipmapped) gl.generateMipmap(gl.TEXTURE_2D)
++    if (levels) gl.generateMipmap(gl.TEXTURE_2D)
+     return part ?? null
+   }
+   const front = layer()
+@@ -2443,7 +2452,7 @@ function createEngine(): Engine | null {
+     return soft > 0 ? clamp(Math.floor(Math.log2(soft * 0.8) - 0.5), 0, BACK_SKIP.most) : 0
+   }
+   /** `held`: what of the page's picture its texture holds (refraction.part), null = all of it. */
+-  type Painted = { back: Picture; front: Picture; w: number; h: number; skip: number; at: number; held: Part | null; near: number }
++  type Painted = { back: Picture; front: Picture; w: number; h: number; skip: number; at: number; held: Part | null; near: number; levels?: boolean }
+   const painted = new Map<GlassView, Painted>()
+   // A third, small one for what surrounds a lens (its reflection), and each view's own texture of it:
+   // where the picture was taken (the canvas's box then, CSS px) and how far past it it reaches.
+@@ -2838,7 +2847,7 @@ function createEngine(): Engine | null {
+     }
+   }
+   /** What a view's canvas shows now: its uniforms (empty = nothing usable) and its CSS box. */
+-  const shown = new WeakMap<GlassView, { sent: number[]; box: string }>()
++  const shown = new WeakMap<GlassView, { sent: number[]; box: string; refreshPending?: boolean }>()
+ 
+   const views = new Set<GlassView>()
+   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+@@ -3463,7 +3472,11 @@ function createEngine(): Engine | null {
+       on.sent.length = 0
+       return
+     }
+-    const variant = programForParts(partsOf(v, m))
++    // An empty field can paint with the ordinary face program. Prepare
++    // its clear-button variant after the first copy, before typing starts.
++    const need = partsOf(v, m)
++    const dormant = m.droplet?.r === 0 && !m.droplets?.length && !v.button && m.face && !m.face.squircle
++    const variant = programForParts(dormant ? need & ~DROPS : need)
+     const dpr = Math.min(window.devicePixelRatio || 1, 2)
+     const devW = Math.max(2, Math.round(m.width * dpr))
+     const devH = Math.max(2, Math.round(m.height * dpr))
+@@ -3475,9 +3488,12 @@ function createEngine(): Engine | null {
+     const wanted = sizingFrame !== frameId && !pending ? variant.poll() : undefined
+     if (wanted === undefined) {
+       // Keep CSS or the previous canvas until this view can actually paint.
+-      // Polling the panel program does not invalidate the colours already
+-      // read by its lens. Real style/size invalidations still set dirty.
+-      if (variant.parts & PANEL) v.repaint = true
++      // Retry without reading the same host styles on every compiler poll.
++      // Retain any pending reflection refresh until a draw can consume it.
++      if (v.reuseWhileLinking) {
++        if (refresh) on.refreshPending = true
++        v.repaint = true
++      } else if (variant.parts & PANEL) v.repaint = true
+       else v.dirty = true
+       wake()
+       return
+@@ -3492,6 +3508,10 @@ function createEngine(): Engine | null {
+       drawing = wanted
+       gl.useProgram(wanted.program)
+     }
++    if (on.refreshPending) {
++      refresh = true
++      on.refreshPending = false
++    }
+     // The canvas's box is written only when it changes.
+     const box = `${m.left}|${m.top}|${m.width}|${m.height}`
+     if (box !== on.box) {
+@@ -3739,7 +3759,8 @@ function createEngine(): Engine | null {
+     set('uBlurCenter', r?.blurCenter ?? 0)
+     set('uBlurEdge', r?.blurEdge ?? 0)
+     // Blur level follows screen density (reference: 2.27 device px per design unit).
+-    set('uBlurShift', Math.log2(Math.max((unit * dpr) / 2.27, 1e-3)))
++    const blurShift = Math.log2(Math.max((unit * dpr) / 2.27, 1e-3))
++    set('uBlurShift', blurShift)
+     set('uFrost', r?.frost ?? 0)
+     if (viewport) {
+       // WebGL uploads are flipped. Translate only the texture coordinates,
+@@ -3940,8 +3961,21 @@ function createEngine(): Engine | null {
+     // What lies beneath, what rides on top and what surrounds the glass: the pictures taken on
+     // this frame are uploaded, the others are the ones this view already has.
+     gl.activeTexture(gl.TEXTURE0)
+-    if (p && layers && uploadBack) p.held = upload(p.back, layers.back.canvas, mipmapped, part)
+-    else gl.bindTexture(gl.TEXTURE_2D, p?.back.tex ?? blank.back)
++    // As in upstream's sharp path, a lens sampling only LOD 0 needs no
++    // mip build. Keep storage so the lens can grow into a blur mid-gesture.
++    const sharp = r && !viewport && !count && !m.face && !m.frame && !m.blob && !m.droplet && !m.droplets?.length &&
++      !r.blur && !r.radial && !r.bezel && !r.tab && Math.max(r.blurCenter ?? 0, r.blurEdge ?? 0) + blurShift < -0.01
++    const levels = mipmapped && !sharp
++    if (p && layers && uploadBack) {
++      p.held = upload(p.back, layers.back.canvas, mipmapped, part, levels)
++      p.levels = levels
++    } else {
++      gl.bindTexture(gl.TEXTURE_2D, p?.back.tex ?? blank.back)
++      if (p && levels && !p.levels && p.back.tex) {
++        gl.generateMipmap(gl.TEXTURE_2D)
++        p.levels = true
++      }
++    }
+     gl.activeTexture(gl.TEXTURE1)
+     if (p && layers?.front && uploadFront) upload(p.front, layers.front.canvas, false)
+     else gl.bindTexture(gl.TEXTURE_2D, (fronted && p?.front.tex) || blank.front)
+@@ -4016,6 +4050,9 @@ function createEngine(): Engine | null {
+       pending = afterGpuWork(gl)
+     }
+     v.drawn?.()
++    if (dormant && !chosen.has(need) && gl.getExtension('KHR_parallel_shader_compile')) {
++      programForParts(need).submit()
++    }
+   }
+ 
+   /** Motion handed over from outside (see `drive` on GlassEngine): stepped first on every frame, until it rests. */
+diff --git a/src/components/upstream/GlassLayer.vue b/src/components/upstream/GlassLayer.vue
+index 9530bb8..f9b01b8 100644
+--- a/src/components/upstream/GlassLayer.vue
++++ b/src/components/upstream/GlassLayer.vue
+@@ -248,6 +248,7 @@ watch(() => [
+       canvas,
+       ctx,
+       dirty: true,
++      reuseWhileLinking: true,
+       visible: false,
+       releaseOffscreen: () => {
+         cancelSnapshots(invalidatePage, dirty, refreshWhenStill)
+@@ -596,7 +597,7 @@ watch(() => [
+                 }
+               // A contracted droplet has zero radius. Keep its shader while it
+               // is tucked in so the next press needs no new program.
+-              : swell && hasDroplet && !droplets?.length ? { x: 0, r: 0, k: 0 } : undefined,
++              : hasDroplet && (swell || (face && !row)) && !droplets?.length ? { x: 0, r: 0, k: 0 } : undefined,
+           // Shading bands deeper than a square corner would meet in diagonal seams: the bevel
+           // stays within the corner, and the bend keeps the depth it has on a pill.
+           bevel: (corner === null ? bevel : Math.min(bevel, (radius / unit) * 1.2)) * Math.max(0.05, o?.bevel ?? 1),
+diff --git a/src/components/upstream/controls/glass/runtime.ts b/src/components/upstream/controls/glass/runtime.ts
+index 948736c..f411da3 100644
+--- a/src/components/upstream/controls/glass/runtime.ts
++++ b/src/components/upstream/controls/glass/runtime.ts
+@@ -832,6 +832,10 @@ async function createRuntime() {
+ 
+   /** Aims the cursor light. False when it lands where it already was: nothing to draw again. */
+   function aimLight(v: View, spec: GlassViewSpec) {
++    const mix = spec.cursorLight ? pointer.mix : 0
++    // Fixed lighting is independent of the cursor direction. In particular,
++    // toggling a group by keyboard or tap should not measure every canvas.
++    if (mix === 0 && v.u.lightMix === 0) return false
+     const rect = v.canvas.getBoundingClientRect()
+     const dx = pointer.x - (rect.left + v.lensX * spec.unit)
+     const dy = pointer.y - (rect.top + v.lensY * spec.unit)
+@@ -839,8 +843,7 @@ async function createRuntime() {
+     // The light turns in half-degree steps (one step is less than a level of rim light on an
+     // 8-bit screen): a cursor moving far from a control leaves it as it is.
+     const aim = d > 0.5 ? Math.round(Math.atan2(dy, dx) * (360 / Math.PI)) : v.aim
+-    const mix = spec.cursorLight ? pointer.mix : 0
+-    const same = mix === v.u.lightMix && (mix === 0 || aim === v.aim)
++    const same = mix === v.u.lightMix && aim === v.aim
+     if (aim !== v.aim) {
+       v.aim = aim
+       v.u.lightDir[0] = Math.cos((aim * Math.PI) / 360)
+@@ -985,7 +988,9 @@ async function createRuntime() {
+     v.ctx.drawImage(glCanvas, x, sourceY, width, height, x, y, width, height)
+     if (copies) for (const member of copies) {
+       member.ctx.clearRect(x, y, width, height)
+-      member.ctx.drawImage(glCanvas, x, sourceY, width, height, x, y, width, height)
++      // This exact patch is already on the leader's 2D canvas. Fan out
++      // from there instead of resolving the shared GL buffer for each peer.
++      member.ctx.drawImage(v.canvas, x, y, width, height, x, y, width, height)
+     }
+   }
+ 
+diff --git a/src/components/upstream/carousel-edges.ts b/src/components/upstream/carousel-edges.ts
+index 2697be1..e9212aa 100644
+--- a/src/components/upstream/carousel-edges.ts
++++ b/src/components/upstream/carousel-edges.ts
+@@ -1,7 +1,7 @@
+ // Liquid Glass UI, MIT. Edge optics adapted from glass-carousel.tsx at 2107a38.
+ // Copyright (c) 2026 Bilal Abdullah Gürşen. See LICENSE.upstream.
+ // The exponential push and swell follow HorizonX's Glass Edge Slider.
+-import { cancelSnapshots, drawDom } from './dom-snapshot'
++import { cancelSnapshots, drawDom, snapshotStrips } from './dom-snapshot'
+ import { getGlassEngine } from './engine'
+ import { linkTransition } from './glass-gpu'
+ import { emptyCanvas } from './offscreen'
+@@ -137,6 +137,7 @@ function createRenderer() {
+   })
+   return {
+     gl, canvas, clients,
++    configured: null as WebGLTexture | null,
+     get shader() { return shader },
+     dispose() {
+       shader?.link.cancel()
+@@ -195,6 +196,7 @@ export function bindCarouselEdges(host: HTMLElement, ends: [HTMLCanvasElement, H
+   let renderer: ReturnType<typeof createRenderer>
+   let texture: WebGLTexture | null = null
+   let picture: ReturnType<typeof snapshot>
++  let packed: CanvasRenderingContext2D | null = null
+   let stale = true, visible = false, stopped = false
+   let cancel: (() => void) | undefined
+   let sleepTimer = 0, watchUntil = 0
+@@ -205,10 +207,19 @@ export function bindCarouselEdges(host: HTMLElement, ends: [HTMLCanvasElement, H
+   let redraw = true
+ 
+   function show(on: boolean) {
+-    if (!on) redraw = true
++    if (!on) {
++      redraw = true
++      releaseStrips()
++    }
+     host.toggleAttribute('data-glass-bent', on)
+     host.toggleAttribute('data-edge-fade', on && fadeWidth > 0)
+   }
++  function releaseStrips() {
++    if (!packed) return
++    for (const end of ends) snapshotStrips.delete(end)
++    packed.canvas.width = packed.canvas.height = 0
++    packed = null
++  }
+   function contextChanged(lost: boolean) {
+     texture = null
+     if (lost) show(false)
+@@ -221,7 +232,10 @@ export function bindCarouselEdges(host: HTMLElement, ends: [HTMLCanvasElement, H
+     cancelSnapshots(invalidate)
+     if (renderer) {
+       renderer.clients.delete(contextChanged)
+-      if (texture) renderer.gl.deleteTexture(texture)
++      if (texture) {
++        if (renderer.configured === texture) renderer.configured = null
++        renderer.gl.deleteTexture(texture)
++      }
+       if (!renderer.clients.size) { renderer.dispose(); shared = undefined }
+       renderer = undefined
+     }
+@@ -283,6 +297,7 @@ export function bindCarouselEdges(host: HTMLElement, ends: [HTMLCanvasElement, H
+       if (!picture) { show(false); return false }
+       texture ??= gl.createTexture()
+       if (!texture) { show(false); return false }
++      renderer.configured = null
+       gl.bindTexture(gl.TEXTURE_2D, texture)
+       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
+       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
+@@ -302,13 +317,14 @@ export function bindCarouselEdges(host: HTMLElement, ends: [HTMLCanvasElement, H
+       host.style.setProperty('--bend-end', endAt + 'px')
+       host.style.setProperty('--bend-depth', depth + 'px')
+     }
++    const configure = redraw
+     items.forEach((item, i) => {
+       const face = item.firstElementChild!
+       const rect = face.getBoundingClientRect()
+       const x = Math.fround(rect.left - box.left), y = Math.fround(rect.top - box.top)
+       const alpha = Math.fround(Number(getComputedStyle(face).opacity))
+       const j = i * 4
+-      if (boxes[j] !== x || boxes[j + 1] !== y || boxes[j + 2] !== rect.width || boxes[j + 3] !== rect.height || opacity[i] !== alpha) {
++      if (boxes[j] !== x || boxes[j + 1] !== y || boxes[j + 2] !== Math.fround(rect.width) || boxes[j + 3] !== Math.fround(rect.height) || opacity[i] !== alpha) {
+         boxes[j] = x
+         boxes[j + 1] = y
+         boxes[j + 2] = rect.width
+@@ -326,35 +342,54 @@ export function bindCarouselEdges(host: HTMLElement, ends: [HTMLCanvasElement, H
+       show(false)
+       return false
+     }
+-    gl.useProgram(program)
+-    gl.bindTexture(gl.TEXTURE_2D, texture)
+-    gl.viewport(0, 0, canvas.width, canvas.height)
+-    gl.uniform2f(at('windowSize'), along, across)
+-    gl.uniform2f(at('pixelSize'), vertical ? across / w : endAt / w, vertical ? endAt / h : across / h)
+-    gl.uniform2f(at('cell'), picture.width, picture.height)
+-    gl.uniform1i(at('columns'), picture.columns)
+-    gl.uniform1i(at('vertical'), Number(vertical))
+-    gl.uniform1i(at('count'), items.length)
++    // A scrolling carousel changes only the transformed boxes and opacity.
++    // Restore constants after another carousel used the shared context.
++    if (renderer.configured !== texture || configure) {
++      gl.useProgram(program)
++      gl.bindTexture(gl.TEXTURE_2D, texture)
++      gl.viewport(0, 0, canvas.width, canvas.height)
++      gl.uniform2f(at('windowSize'), along, across)
++      gl.uniform2f(at('pixelSize'), vertical ? across / w : endAt / w, vertical ? endAt / h : across / h)
++      gl.uniform2f(at('cell'), picture.width, picture.height)
++      gl.uniform1i(at('columns'), picture.columns)
++      gl.uniform1i(at('vertical'), Number(vertical))
++      gl.uniform1i(at('count'), items.length)
++      const scale = depth / (settings.reach * settings.depth)
++      gl.uniform1f(at('depth'), depth)
++      gl.uniform1f(at('endAt'), endAt)
++      gl.uniform1f(at('fade'), fadeWidth)
++      gl.uniform1f(at('reach'), Math.max(0.01, settings.reach * scale))
++      gl.uniform1f(at('swellReach'), Math.max(0.01, settings.swellReach * scale))
++      gl.uniform1f(at('push'), settings.push * scale)
++      gl.uniform1f(at('swell'), settings.swell)
++      gl.uniform1f(at('bow'), settings.bow)
++      gl.uniform1f(at('split'), settings.split)
++      renderer.configured = texture
++    }
+     gl.uniform4fv(at('boxes[0]'), boxes)
+     gl.uniform1fv(at('opacity[0]'), opacity)
+-    const scale = depth / (settings.reach * settings.depth)
+-    gl.uniform1f(at('depth'), depth)
+-    gl.uniform1f(at('endAt'), endAt)
+-    gl.uniform1f(at('fade'), fadeWidth)
+-    gl.uniform1f(at('reach'), Math.max(0.01, settings.reach * scale))
+-    gl.uniform1f(at('swellReach'), Math.max(0.01, settings.swellReach * scale))
+-    gl.uniform1f(at('push'), settings.push * scale)
+-    gl.uniform1f(at('swell'), settings.swell)
+-    gl.uniform1f(at('bow'), settings.bow)
+-    gl.uniform1f(at('split'), settings.split)
+     gl.drawArrays(gl.TRIANGLES, 0, 3)
+     if (gl.isContextLost()) { show(false); return false }
++    // Horizontal arrows repeatedly sample the edge under them. Keep the
++    // packed WebGL result in one private 2D buffer (at most 1 MiB RGBA).
++    // Splitting this copy avoids reading back the visible canvases.
++    if (!vertical && bufferWidth * bufferHeight <= 262144) {
++      packed ??= emptyCanvas().getContext('2d')
++      if (packed) {
++        if (packed.canvas.width !== bufferWidth) packed.canvas.width = bufferWidth
++        if (packed.canvas.height !== bufferHeight) packed.canvas.height = bufferHeight
++        packed.globalCompositeOperation = 'copy'
++        packed.drawImage(canvas, 0, 0)
++      }
++    } else releaseStrips()
+     ends.forEach((end, i) => {
+       if (end.width !== w) end.width = w
+       if (end.height !== h) end.height = h
+       const ctx = contexts[i]!
+       ctx.globalCompositeOperation = 'copy'
+-      ctx.drawImage(canvas, vertical ? 0 : i * w, vertical ? i * h : 0, w, h, 0, 0, w, h)
++      const x = vertical ? 0 : i * w, y = vertical ? i * h : 0
++      if (packed && snapshotStrips.get(end)?.x !== x) snapshotStrips.set(end, { source: packed.canvas, x, y })
++      ctx.drawImage(packed?.canvas ?? canvas, x, y, w, h, 0, 0, w, h)
+     })
+     redraw = false
+     show(true)
+diff --git a/src/components/upstream/dom-snapshot.ts b/src/components/upstream/dom-snapshot.ts
+index cc3c92b..4435527 100644
+--- a/src/components/upstream/dom-snapshot.ts
++++ b/src/components/upstream/dom-snapshot.ts
+@@ -92,6 +92,9 @@ function placeOf(position: string, freeX: number, freeY: number): [number, numbe
+ const verdicts = new WeakMap<HTMLImageElement, { key: string; cors: string | null; ok: boolean }>()
+ let liveProbe: CanvasRenderingContext2D | null | undefined
+ const sampled = new WeakSet<Drawable>()
++// A renderer can reuse its own private, origin-clean source when another
++// lens samples its output. Never trust the contents of a public canvas.
++export const snapshotStrips = new WeakMap<HTMLCanvasElement, { source: HTMLCanvasElement; x: number; y: number }>()
+ 
+ function makeProbe() {
+   const canvas = document.createElement('canvas')
+@@ -1215,7 +1218,10 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
+       return
+     }
+     if (element instanceof HTMLCanvasElement) {
+-      if (element.width && element.height && isClean(element)) ctx.drawImage(element, box.x, box.y, box.w, box.h)
++      if (!element.width || !element.height) return
++      const strip = snapshotStrips.get(element)
++      if (strip) ctx.drawImage(strip.source, strip.x, strip.y, element.width, element.height, box.x, box.y, box.w, box.h)
++      else if (isClean(element)) ctx.drawImage(element, box.x, box.y, box.w, box.h)
+       return
+     }
+     if (element instanceof HTMLImageElement) {

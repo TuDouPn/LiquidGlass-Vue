@@ -1,0 +1,5 @@
+node perf/kit/check-visibility-components.mjs perf/results/overall-vue-090-react-404-20261226/visual/visibility-components.json
+badge a { enter: false, leave: true, resume: true, errors: [] }
+badge b { enter: true, leave: false, resume: true, errors: [] }
+thinking-orbs a { enter: false, leave: true, resume: true, errors: [] }
+thinking-orbs b { enter: true, leave: false, resume: true, errors: [] }

@@ -1,0 +1,645 @@
+diff --git a/src/components/GlassAccordion.vue b/src/components/GlassAccordion.vue
+index 85babc9..ad752b6 100644
+--- a/src/components/GlassAccordion.vue
++++ b/src/components/GlassAccordion.vue
+@@ -4,7 +4,8 @@ import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTri
+ import { computed, shallowRef, watch } from 'vue'
+ import GlassButton from './GlassButton.vue'
+ import GlassLayer from './upstream/GlassLayer.vue'
+-import { useGlassTempo, type GlassOptics } from './upstream/layer'
++import { panelBackground, useGlassTempo, type GlassOptics } from './upstream/layer'
++import { PANEL_DARK, usePanelDark } from './upstream/glass-surface'
+ import type { GlassTempo } from './upstream/engine'
+ import {
+   STIFFNESS, DAMPING, TILES_QUICK, TINT, BLUR, OPTICS, DARK, SLACK, TILES, ROOM, PILLS,
+@@ -15,7 +16,7 @@ import {
+ const props = withDefaults(defineProps<{
+   items: { value: string; title: string; content: string; disabled?: boolean }[]; multiple?: boolean;
+   variant?: 'pills' | 'tiles'; bounce?: boolean; tint?: number; blur?: number; optics?: GlassOptics; tempo?: GlassTempo;
+-}>(), { variant: 'pills', bounce: true, tint: TINT, blur: BLUR })
++}>(), { variant: 'pills', bounce: true, blur: BLUR })
+ const model = defineModel<string[]>({ default: () => [] })
+ const root = shallowRef<HTMLElement>()
+ const itemList = shallowRef<HTMLElement>()
+@@ -24,14 +25,16 @@ const tempo = useGlassTempo(() => props.tempo)
+ const quick = computed(() => tempo() === 'quick')
+ const controller = createAccordionController()
+ const tiles = computed(() => props.variant === 'tiles')
++const panel = usePanelDark()
+ const glass = computed(() => ({
+   ...OPTICS, ...props.optics,
+-  dark: { ...DARK, tint: props.tint,
++  dark: { ...DARK, tintColor: panel.value.color, tint: props.tint ?? panel.value.tint,
+     ...(props.optics?.borderColor ? { borderColor: props.optics.borderColor } : null),
+     ...(props.optics?.borderAlpha !== undefined ? { borderAlpha: props.optics.borderAlpha } : null), ...props.optics?.dark },
+ }))
+ const look = computed(() => ({
+-  '--glass-accordion-tint': Math.min(1, Math.max(0, props.tint)) * 100 + '%',
++  '--glass-accordion-tint': Math.min(1, Math.max(0, props.tint ?? TINT)) * 100 + '%',
++  '--glass-accordion-dark': panelBackground(glass.value),
+   '--glass-accordion-blur': Math.max(0, props.blur) + 'px',
+ }))
+ watch([root, itemList, tiles], ([host, list, isTiles], _, cleanup) => {
+@@ -66,9 +69,10 @@ function close(event?: KeyboardEvent) {
+       @keydown.esc="close">
+       <div ref="itemList" :role="tiles ? undefined : 'list'" :class="tiles ? 'contents' : 'flex flex-col items-start gap-3'">
+         <AccordionItem v-for="item in items" :key="item.value" :value="item.value" :disabled="item.disabled"
++          :data-glass-panel-gray="panel === PANEL_DARK.controls ? '' : undefined"
+           :role="tiles ? undefined : 'listitem'" data-glass-host="" :data-glass-accordion-item="tiles ? '' : item.value"
+           :class="tiles ? [TILE, FALLBACK] : [PILL, FROST]" :style="look">
+-          <GlassLayer material="clear" :tint="tint" :blur="blur" :swell="false" :slack="tiles ? SLACK : ROOM"
++          <GlassLayer material="clear" dark-surface="liquid" :tint="tint ?? TINT" :blur="blur" :swell="false" :slack="tiles ? SLACK : ROOM"
+             :except="tiles ? TILES : PILLS" :optics="glass" />
+           <span aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[0_1px_2px_rgb(0_0_0/0.05)]" :style="{ zIndex: -2 }" />
+           <div data-glass-accordion-clip="" :class="tiles ? 'contents' : 'relative size-full overflow-hidden rounded-[inherit]'">
+diff --git a/src/components/GlassDialog.vue b/src/components/GlassDialog.vue
+index 67545ee..7b5a715 100644
+--- a/src/components/GlassDialog.vue
++++ b/src/components/GlassDialog.vue
+@@ -4,19 +4,20 @@ import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription,
+ import { AlertDialog, AlertDialogBackdrop, AlertDialogClose, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@ui-sdk/vue/alert-dialog'
+ import { computed } from 'vue'
+ import GlassCard from './GlassCard.vue'
+-import { panelOptics, type GlassOptics } from './upstream/layer'
++import { panelBackground, panelOptics, type GlassOptics } from './upstream/layer'
++import { PANEL_DARK, usePanelDark } from './upstream/glass-surface'
+ 
+ const DIM = 0.3
+ /**
+  * The pane's own glass, tuned over a page of text, and the glass of every surface that opens
+  * over the page (GlassPopup's surfaces have the same values): Card's saturation with a 60% tint
+- * (white, or black on a dark page), a 10.25 px frost that lets 11% of the sharp page through
++ * (white on light pages, PANEL_DARK on dark pages), a 10.25 px frost that lets 11% of the sharp page through
+  * and is a little heavier at the rim, a bend that stays close to the edge and a card frame.
+  */
+ const TINT = 0.6
+ const BLUR = 10.25
+ const PANE: GlassOptics = { frame: true, borderColor: '#000000', borderAlpha: 0, frostMix: 0.89, frostEdge: 1.15, bendDepth: 0.7, bendCurve: 12 }
+-const PANE_DARK = { tintColor: '#000000', borderColor: '#ffffff', borderAlpha: 0 }
++const PANE_DARK = { borderColor: '#ffffff', borderAlpha: 0 }
+ /**
+  * The pane's way in and out. It only fades and grows about its own middle, so the page the glass
+  * pictured behind it is the page behind it at every size. In: up from 92% on a spring
+@@ -52,12 +53,15 @@ const LOOK = {
+ const props = withDefaults(defineProps<{
+   title: string; description?: string; confirmLabel?: string; cancelLabel?: string;
+   dim?: number; tint?: number; blur?: number; optics?: GlassOptics; inline?: boolean; modal?: boolean; alert?: boolean;
+-}>(), { dim: DIM, tint: TINT, blur: BLUR, modal: true, confirmLabel: '确定' })
++}>(), { dim: DIM, blur: BLUR, modal: true, confirmLabel: '确定' })
+ const model = defineModel<boolean>({ required: true })
+ const parts = computed(() => props.alert
+   ? { root: AlertDialog, backdrop: AlertDialogBackdrop, content: AlertDialogContent, title: AlertDialogTitle, description: AlertDialogDescription, close: AlertDialogClose }
+   : { root: Dialog, backdrop: DialogBackdrop, content: DialogContent, title: DialogTitle, description: DialogDescription, close: DialogClose })
+-const glass = computed(() => panelOptics(PANE, PANE_DARK, props.optics))
++const panel = usePanelDark()
++const glass = computed(() => panelOptics(PANE, {
++  ...PANE_DARK, tintColor: panel.value.color, tint: props.tint ?? panel.value.tint,
++}, props.optics))
+ const place = computed(() => props.inline ? 'absolute z-50' : 'fixed')
+ const within = computed(() => props.inline ? 'max-h-[calc(100%-2rem)]' : 'max-h-[calc(100dvh-2rem)]')
+ 
+@@ -75,9 +79,12 @@ function commandPeriod(event: KeyboardEvent) {
+       :class="place" :style="{ '--glass-dialog-dim': Math.min(1, dim) * 100 + '%' }" />
+     <component :is="parts.content" data-glass-skip="" :inline="inline" @keydown="commandPeriod">
+       <template #render="{ props: contentProps, children }">
+-        <GlassCard surface="liquid" v-bind="contentProps" :tint="tint" :blur="blur" :optics="glass"
++        <GlassCard surface="liquid" v-bind="contentProps" :tint="tint ?? TINT" :blur="blur" :optics="glass"
++          :data-glass-panel-gray="panel === PANEL_DARK.controls ? '' : undefined"
+           class="group/glass inset-0 m-auto flex h-fit overflow-visible! text-[15px] outline-none"
+-          :class="[place, within, WIDTH[alert ? 'alert' : 'dialog'], PANE_LAYOUT, MOTION]">
++          :style="{ '--glass-dialog-dark': panelBackground(glass) }"
++          :class="[place, within, WIDTH[alert ? 'alert' : 'dialog'], PANE_LAYOUT, MOTION,
++            panel === PANEL_DARK.controls && 'dark:[&:not([data-glass-ready])]:bg-(--glass-dialog-dark)']">
+           <component :is="children" />
+         </GlassCard>
+       </template>
+diff --git a/src/components/GlassMenu.vue b/src/components/GlassMenu.vue
+index f04847c..2518d7d 100644
+--- a/src/components/GlassMenu.vue
++++ b/src/components/GlassMenu.vue
+@@ -1,17 +1,17 @@
+ <script setup lang="ts">
+-import type { GlassSurface } from './upstream/glass-surface'
++import { usePanelDark, type GlassSurface } from './upstream/glass-surface'
+ // Liquid Glass UI, MIT. Original grow and stretch/morph mode from glass-menu.tsx and glass-dropdown-menu.tsx.
+ import type { MenuData } from '@ui-sdk/core/menu'
+ import { Menu, MenuContent, MenuTrigger } from '@ui-sdk/vue/menu'
+-import { provide } from 'vue'
++import { computed, provide } from 'vue'
+ import GlassMenuItem from './upstream/GlassMenuItem.vue'
+ import GlassPopupAnchor from './upstream/GlassPopupAnchor.vue'
+ import GlassPopupSurface from './upstream/GlassPopupSurface.vue'
+ import GlassPopupText from './upstream/GlassPopupText.vue'
+ import type { GlassTempo } from './upstream/engine'
+ import type { GlassMenuEntry } from './upstream/menu-types'
+-import { menuPopupKey } from './upstream/menu-context'
+-import { OVER_CENTER, OVER_EDGE, useGlassPopup } from './upstream/popup'
++import { menuCardKey, menuPopupKey } from './upstream/menu-context'
++import { OVER_CENTER, OVER_EDGE, surfaceCard, useGlassPopup } from './upstream/popup'
+ 
+ defineOptions({ inheritAttrs: false })
+ const props = withDefaults(defineProps<{
+@@ -34,6 +34,8 @@ const popup = useGlassPopup(() => ({
+   tempo: props.tempo,
+ }))
+ provide(menuPopupKey, popup)
++const panel = usePanelDark(() => props.surface)
++provide(menuCardKey, computed(() => surfaceCard(panel.value)))
+ </script>
+ 
+ <template>
+diff --git a/src/components/GlassToaster.vue b/src/components/GlassToaster.vue
+index 7e8d9c6..7add316 100644
+--- a/src/components/GlassToaster.vue
++++ b/src/components/GlassToaster.vue
+@@ -5,13 +5,14 @@ import { computed, ref, shallowRef, watch } from 'vue'
+ import GlassToastItem from './upstream/GlassToastItem.vue'
+ import GlassToastHead from './upstream/GlassToastHead.vue'
+ import { BLUR, DARK, GAP, HEAD, OPTICS, ROW, TINT } from './upstream/toast-motion'
+-import { panelOptics, type GlassOptics } from './upstream/layer'
++import { panelBackground, panelOptics, type GlassOptics } from './upstream/layer'
++import { PANEL_DARK, usePanelDark } from './upstream/glass-surface'
+ 
+ const props = withDefaults(defineProps<{
+   gather?: boolean; side?: 'top' | 'bottom'; align?: 'start' | 'center' | 'end'; offset?: number;
+   title?: string; labels?: { less?: string; clear?: string }; expanded?: boolean;
+   tint?: number; blur?: number; optics?: GlassOptics; toaster?: Toaster<ToastContent>; maxVisible?: number;
+-}>(), { gather: true, side: 'top', align: 'end', offset: 16, tint: TINT, blur: BLUR })
++}>(), { gather: true, side: 'top', align: 'end', offset: 16, blur: BLUR })
+ const listed = ref(false)
+ const count = ref(0)
+ const staying = ref(0)
+@@ -50,7 +51,10 @@ watch(count, (count, _, cleanup) => {
+   cleanup(() => clearTimeout(timer))
+ })
+ 
+-const glass = computed(() => panelOptics(OPTICS, DARK, props.optics))
++const panel = usePanelDark()
++const glass = computed(() => panelOptics(OPTICS, {
++  ...DARK, tintColor: panel.value.color, tint: props.tint ?? panel.value.tint,
++}, props.optics))
+ const lift = computed(() => props.side === 'bottom'
+   ? headed.value
+     ? `calc(-1 * (var(--toast-stack-height, 0px) + (var(--toast-count, 1) - 1) * ${GAP}px + ${HEAD - ROW}px))`
+@@ -64,7 +68,8 @@ const place = computed(() => {
+     ...(props.align === 'center' ? { left: '50%', translate: '-50% 0' } : props.align === 'start' ? { insetInlineStart: `calc(env(safe-area-inset-left, 0px) + ${edge})` } : { insetInlineEnd: `calc(env(safe-area-inset-right, 0px) + ${edge})` }),
+     '--glass-toast-gap': GAP + 'px', '--glass-toast-open': Number(open.value), '--glass-toast-head': head.value ? HEAD + 'px' : '0px',
+     '--glass-toast-behind': open.value ? 'visible' : 'hidden',
+-    '--glass-toast-tint': Math.min(1, Math.max(0, props.tint)) * 100 + '%', '--glass-toast-blur': Math.max(0, props.blur) + 'px',
++    '--glass-toast-tint': Math.min(1, Math.max(0, props.tint ?? TINT)) * 100 + '%',
++    '--glass-toast-dark': panelBackground(glass.value), '--glass-toast-blur': Math.max(0, props.blur) + 'px',
+   }
+ })
+ 
+@@ -82,7 +87,8 @@ function focus(event: FocusEvent) {
+     :max-visible="maxVisible" :expanded="open" :style="place" @pointerdown="down = { x: $event.clientX, y: $event.clientY }" @click="press" @focusin="focus"
+     class="group/toaster m-0 h-(--toast-front-height) [contain:layout] [-webkit-tap-highlight-color:transparent] [interpolate-size:numeric-only] w-[min(22.5rem,calc(100vw-2rem))] overflow-visible border-0 bg-transparent p-0 text-inherit data-[listed]:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*var(--glass-toast-gap)+var(--glass-toast-head))]">
+     <template #default="{ toast: data, item }">
+-      <GlassToastItem :data="data" :side="side" :gather="gather" :tint="tint" :blur="blur" :optics="glass" @seen="region = $event">
++      <GlassToastItem :data="data" :side="side" :gather="gather" :tint="tint ?? TINT" :blur="blur" :optics="glass"
++        :data-glass-panel-gray="panel === PANEL_DARK.controls ? '' : undefined" @seen="region = $event">
+         <template v-if="$slots.default" #default><slot :toast="data" :item="item" /></template>
+       </GlassToastItem>
+     </template>
+diff --git a/src/components/menu-parts.ts b/src/components/menu-parts.ts
+index 6c1c3ed..b272331 100644
+--- a/src/components/menu-parts.ts
++++ b/src/components/menu-parts.ts
+@@ -13,8 +13,8 @@ import GlassCard from './GlassCard.vue'
+ import GlassMenuRoot from './GlassMenu.vue'
+ import GlassPopupAnchor from './upstream/GlassPopupAnchor.vue'
+ import GlassPopupSurface from './upstream/GlassPopupSurface.vue'
+-import { groupPopupKey, menuPopupKey } from './upstream/menu-context'
+-import { installPopupStyles, SURFACE_CARD } from './upstream/popup'
++import { groupPopupKey, menuCardKey, menuPopupKey } from './upstream/menu-context'
++import { installPopupStyles, surfaceCard } from './upstream/popup'
+ 
+ const row = 'relative flex h-10 cursor-pointer items-center gap-2.5 rounded-2xl px-3.5 font-medium whitespace-nowrap outline-none select-none data-[disabled]:cursor-not-allowed data-[highlighted]:bg-current/10 [&_svg]:size-4 [&_svg]:shrink-0'
+ const surface = 'min-w-44 rounded-3xl p-1.5 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900'
+@@ -128,14 +128,16 @@ export const GlassMenuSub = MenuSub
+ export const GlassMenuSubTrigger = styledPart<GlassMenuSubTriggerProps>(MenuSubTrigger, row + ' data-[open]:bg-current/10',
+   () => lineIcon('M9 6l6 6-6 6', 'ml-auto opacity-50 rtl:-scale-x-100'), true)
+ 
+-export const GlassMenuSubContent: FunctionalComponent<GlassMenuSubContentProps, {}, MenuSlots> = (_, { attrs, slots }) =>
+-  h(MenuSubContent, mergeProps({
++export const GlassMenuSubContent: FunctionalComponent<GlassMenuSubContentProps, {}, MenuSlots> = (_, { attrs, slots }) => {
++  const subCard = inject(menuCardKey, null)
++  return h(MenuSubContent, mergeProps({
+     sideOffset: 14, alignOffset: -6, 'data-glass-skip': '', class: [surface, submenuMotion],
+   }, attrs), {
+     render: ({ props, children }: { props: Record<string, unknown>; children: Component }) =>
+-      h(GlassCard, mergeProps(SURFACE_CARD, props), { default: () => [h(children)] }),
++      h(GlassCard, mergeProps(subCard?.value ?? surfaceCard(), props), { default: () => [h(children)] }),
+     default: (scope: PartState) => h('div', { class: 'flex flex-col' }, [slots.default?.(scope)]),
+   })
++}
+ GlassMenuSubContent.inheritAttrs = false
+ 
+ export const GlassButtonGroupItem: FunctionalComponent<PartProps<typeof ToolbarButton>, {}, MenuSlots> = (_, { attrs, slots }) => {
+diff --git a/src/components/upstream/GlassLayer.vue b/src/components/upstream/GlassLayer.vue
+index dea5d1d..f64e03a 100644
+--- a/src/components/upstream/GlassLayer.vue
++++ b/src/components/upstream/GlassLayer.vue
+@@ -72,8 +72,9 @@ watch(() => [
+     let borderAlpha = 1
+     /** Clear glass: the optional outline on its very edge (GlassOptics). */
+     let outline: { color: Rgb; alpha: number } | null = null
+-    /** Clear glass: the tint ended up dark (optics.dark applies). */
++    /** Text contrast follows the resolved colour. Panel defaults follow the page. */
+     let darkGlass = false
++    let darkOptics = false
+     let colorT = 1
+     let unpaintable = false
+     let sampled = false
+@@ -377,6 +378,7 @@ watch(() => [
+             // Light or dark glass: lets the host pick a readable text colour (data-[glass-tone=…]:).
+             const tone = 0.2126 * tc[0] + 0.7152 * tc[1] + 0.0722 * tc[2] > 0.5 ? 'light' : 'dark'
+             darkGlass = tone === 'dark'
++            darkOptics = host.hasAttribute('data-glass-panel-gray') ? luminance <= 0.5 : darkGlass
+             const appearance = look.value
+             const c = appearance?.color ? engine.resolveColor(appearance.color) : null
+             dyed = c ? { color: [c[0], c[1], c[2]], alpha: c[3] } : undefined
+@@ -390,7 +392,7 @@ watch(() => [
+             setTone()
+             color = [tc, tc]
+             // An optional line just inside the rim.
+-            const line = darkGlass ? { ...o, ...o?.dark } : o
++            const line = darkOptics ? { ...o, ...o?.dark } : o
+             const bc = line?.borderColor && (line.borderAlpha ?? 0) > 0 ? engine.resolveColor(line.borderColor) : null
+             border = bc ? [[bc[0], bc[1], bc[2]], [bc[0], bc[1], bc[2]]] : null
+             borderAlpha = bc ? clamp((line?.borderAlpha ?? 0) * bc[3]) : 1
+@@ -468,14 +470,14 @@ watch(() => [
+         // A drop shadow tuned softer or further than the kit's own (GlassOptics) needs more room
+         // below and beside the glass; the kit's own keeps the room it always had.
+         const tuned = props.optics
+-        const surfaceKind = darkGlass ? props.darkSurface ?? kind.value : kind.value
++        const surfaceKind = darkOptics ? props.darkSurface ?? kind.value : kind.value
+         const face = surfaceKind === 'liquid' ? undefined : faceOf(surfaceKind, w, sh, darkGlass, props.floating, look.value?.amount)
+         if (face && look.value) {
+           face.squircle = true
+           face.tint = dyed
+           adapting?.apply(face, dyed && labelsOn(dyed.color, dyed.alpha))
+         }
+-        const frame = !face && tuned?.frame ? frameOf(darkGlass) : undefined
++        const frame = !face && tuned?.frame ? frameOf(darkOptics) : undefined
+         const room = face ? Math.ceil(2.5 * Math.max(FROSTED.frost, face.frost ?? 0, face.shadow.sigma)) + 2 : frame ? (fixedWidth ? 14 : 26) : 0
+         const cast = (tuned?.shadow ?? 1) > 0
+         const softly = (swell ? 34 : 34 * 0.6) * Math.max(0.05, tuned?.shadowSoftness ?? 1) * 1.5
+@@ -525,7 +527,7 @@ watch(() => [
+         const over = covers.value || face?.kitLight !== undefined ? cover : 0
+         const tint = lerp(baseTint, Math.max(baseTint, OVER_TEXT.tint), over)
+         const blur = lerp(baseBlur, Math.max(baseBlur, OVER_TEXT.blur), over)
+-        const own = clamp(darkGlass ? (o?.dark?.tint ?? tint) : tint)
++        const own = clamp(darkOptics ? (o?.dark?.tint ?? tint) : tint)
+         if (face?.kitLight !== undefined) face.kitLight = own
+         // The engine scales the shadow with the light too; divide it back out, so they tune apart.
+         const strength = Math.max(clamp(o?.light ?? 1, 0, 3), 1e-4)
+diff --git a/src/components/upstream/GlassMenuItem.vue b/src/components/upstream/GlassMenuItem.vue
+index 4cc83fd..7ef38b6 100644
+--- a/src/components/upstream/GlassMenuItem.vue
++++ b/src/components/upstream/GlassMenuItem.vue
+@@ -1,12 +1,15 @@
+ <script setup lang="ts">
+ // Liquid Glass UI, MIT. Original submenu surface and motion from glass-menu.tsx.
+ import { MenuItem, MenuSub, MenuSubContent, MenuSubTrigger } from '@ui-sdk/vue/menu'
++import { inject, mergeProps } from 'vue'
+ import GlassCard from '../GlassCard.vue'
+-import { SURFACE_CARD } from './popup'
++import { surfaceCard } from './popup'
++import { menuCardKey } from './menu-context'
+ import type { GlassMenuEntry } from './menu-types'
+ 
+ defineProps<{ item: GlassMenuEntry; index?: number }>()
+ const emit = defineEmits<{ select: [value: string] }>()
++const subCard = inject(menuCardKey, null)
+ const row = 'relative flex h-10 cursor-pointer items-center gap-2.5 rounded-2xl px-3.5 font-medium whitespace-nowrap outline-none select-none data-[disabled]:cursor-not-allowed data-[highlighted]:bg-current/10 [&_svg]:size-4 [&_svg]:shrink-0'
+ const surface = 'min-w-44 rounded-3xl p-1.5 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900'
+ const motion = 'overflow-visible! origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] data-[ending-style]:duration-100 data-[ending-style]:scale-[0.97] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.97] data-[starting-style]:opacity-0 motion-reduce:scale-100! data-[glass-tone=dark]:[&_[data-destructive]]:text-red-400'
+@@ -22,7 +25,7 @@ const motion = 'overflow-visible! origin-(--transform-origin) transition-[opacit
+     </MenuSubTrigger>
+     <MenuSubContent data-glass-skip="" :side-offset="14" :align-offset="-6">
+       <template #render="{ props: contentProps, children }">
+-        <GlassCard v-bind="{ ...contentProps, ...SURFACE_CARD }" :class="[surface, motion]"><component :is="children" /></GlassCard>
++        <GlassCard v-bind="mergeProps(contentProps, subCard ?? surfaceCard())" :class="[surface, motion]"><component :is="children" /></GlassCard>
+       </template>
+       <div class="flex flex-col">
+         <GlassMenuItem v-for="(child, index) in item.items" :key="child.value" :item="child" :index="index" @select="emit('select', $event)" />
+diff --git a/src/components/upstream/GlassToastItem.vue b/src/components/upstream/GlassToastItem.vue
+index 3014978..3295524 100644
+--- a/src/components/upstream/GlassToastItem.vue
++++ b/src/components/upstream/GlassToastItem.vue
+@@ -97,7 +97,7 @@ const stroke = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', str
+   <Toast data-glass-host="" data-glass-toast="" :data-arriving="arriving ? '' : undefined"
+     class="group/toast rounded-[22px] text-sm select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF]"
+     :class="[side === 'top' ? FROM_TOP : FROM_BOTTOM, PLACE, MOTION, FALLBACK]">
+-    <GlassLayer material="clear" :tint="tint" :blur="blur" :swell="false" :slack="SLACK" :optics="optics" />
++    <GlassLayer material="clear" dark-surface="liquid" :tint="tint" :blur="blur" :swell="false" :slack="SLACK" :optics="optics" />
+     <span aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[0_10px_30px_rgb(0_0_0/0.1)]" :style="{ zIndex: -2 }" />
+     <div ref="inner" class="flex h-full items-center gap-3 overflow-hidden rounded-[inherit] py-3 pr-3 pl-4 transition-opacity duration-200 group-[:not([data-front])]/toast:opacity-(--glass-toast-open) group-[:not([data-front])]/toast:[transition-delay:calc((1-var(--glass-toast-open))*300ms)] motion-safe:group-data-[ending-style]/toast:[filter:blur(var(--glass-toast-leave-blur,10px))] motion-safe:group-data-[ending-style]/toast:[transition:filter_var(--glass-toast-leave,.15s)_linear(0.2,0.55,0.8,0.93,1)]">
+       <svg v-if="data.type === 'success'" v-bind="stroke" class="size-5 shrink-0"><circle cx="12" cy="12" r="9" opacity=".35" /><path data-glass-draw="" d="M8 12.5l2.75 2.75L16 9.5" /></svg>
+diff --git a/src/components/upstream/accordion-motion.ts b/src/components/upstream/accordion-motion.ts
+index d65fddd..99a4407 100644
+--- a/src/components/upstream/accordion-motion.ts
++++ b/src/components/upstream/accordion-motion.ts
+@@ -34,8 +34,8 @@ const CORNER = 18
+ 
+ /**
+  * The accordion's own glass: that of every surface that opens over the page (Dialog's pane and
+- * GlassPopup's surfaces have the same values). Card's saturation under a 60% tint (white, or
+- * black on a dark page), a 10.25 px frost that lets 11% of the sharp page through and is a
++ * GlassPopup's surfaces have the same values). Card's saturation under a 60% white tint on
++ * a light page (PANEL_DARK on a dark one), a 10.25 px frost that lets 11% of the sharp page through and is a
+  * little heavier at the rim, a bend that stays close to the edge, and a 0.3 px line: black at
+  * 8% on light glass, white at 79% on dark. No light of its own: a pill, a card and a tile are
+  * surfaces. (The up, down and close buttons are the kit's GlassButton, with its own glass.)
+@@ -59,7 +59,7 @@ const OPTICS: GlassOptics = {
+   cursorLight: false,
+   shadow: 0,
+ }
+-const DARK = { tintColor: '#000000', borderColor: '#ffffff', borderAlpha: 0.79 }
++const DARK = { borderColor: '#ffffff', borderAlpha: 0.79 }
+ /**
+  * The tiles travel over a page that stays where it is. Each takes its picture of that page this
+  * many px taller than itself, above and below (a tile only goes up and down), and reads from it
+@@ -90,7 +90,7 @@ const TILE =
+ // The look before the glass draws (first paint, and the permanent look without WebGL2).
+ // Text follows the glass's own tone once it draws, so it reads on any backdrop.
+ const FALLBACK =
+-  'border border-black/8 bg-white/(--glass-accordion-tint) text-neutral-900 backdrop-blur-(--glass-accordion-blur) backdrop-saturate-150 dark:border-white/8 dark:bg-black/(--glass-accordion-tint) dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900'
++  'border border-black/8 bg-white/(--glass-accordion-tint) text-neutral-900 backdrop-blur-(--glass-accordion-blur) backdrop-saturate-150 dark:border-white/8 dark:bg-(--glass-accordion-dark) dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900'
+ /** The answer clears as it comes: 0.3 s, from a 2 px blur and nothing to sharp, and back as it goes. */
+ const ANSWER =
+   'transition-[opacity,filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[closed]/panel:opacity-0 group-data-[closed]/panel:blur-[2px] group-data-[starting-style]/panel:opacity-0 group-data-[starting-style]/panel:blur-[2px] motion-reduce:blur-none! motion-reduce:transition-none'
+@@ -103,7 +103,7 @@ const ANSWER =
+  */
+ const PILL = 'group/item w-fit max-w-full rounded-[28px]'
+ const FROST =
+-  'bg-white/(--glass-accordion-tint) text-neutral-900 ring-1 ring-black/8 backdrop-blur-(--glass-accordion-blur) backdrop-saturate-150 dark:bg-black/(--glass-accordion-tint) dark:text-white dark:ring-white/8 data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900'
++  'bg-white/(--glass-accordion-tint) text-neutral-900 ring-1 ring-black/8 backdrop-blur-(--glass-accordion-blur) backdrop-saturate-150 dark:bg-(--glass-accordion-dark) dark:text-white dark:ring-white/8 data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900'
+ const HEADING = 'flex w-max max-w-[calc(100cqw-3rem)] rounded-[inherit] group-data-[open]/item:absolute group-data-[open]/item:start-0 group-data-[open]/item:top-0'
+ /** The label gets out of the way at once (and out of the tab order as it has gone), and returns only after the card has mostly shrunk back, so it never spills over the card. */
+ const LABEL_BASE =
+diff --git a/src/components/upstream/engine.ts b/src/components/upstream/engine.ts
+index ee36ee0..c09e97c 100644
+--- a/src/components/upstream/engine.ts
++++ b/src/components/upstream/engine.ts
+@@ -1064,7 +1064,7 @@ uniform float uBand;
+ uniform vec4 uCorners, uFieldCorners;
+ // Resolve unused shapes at compile time. The driver otherwise expands the
+ // distance field again for each normal, shadow and radial blur sample.
+-#if defined(BUTTON) || defined(PANEL) || defined(CONTROL)
++#if defined(BUTTON) || defined(PANEL) || defined(CONTROL) || defined(CARD_FACE)
+ #define BASIC
+ #endif
+ #if defined(SINGLE) || defined(BASIC)
+@@ -1599,9 +1599,21 @@ void main() {
+   float dist = shape(local);
+ #endif
+ #ifdef FACE
++#ifdef CARD_FACE
++  // An isolated card with its own complete face never falls through to
++  // the liquid bend and kit lighting below.
++  const bool faced = true;
++  const bool blends = false;
++#elif defined(CARD_FRAME)
++  // Only the frame is present. Keep its rounded corners, radial bend and
++  // lighting, including the shared normal used by the outer hairline.
++  const bool faced = false;
++  const bool blends = false;
++#else
+   bool faced = uFaceBend.x > 0.0;
+   // Laid over the lens's own glass: that one is drawn too, and has the frost's own pass to itself.
+   bool blends = faced && uFaceMore.x < 1.0;
++#endif
+   if (faced && uTab.x > 0.0) {
+     outColor = pre ? vec4(0.0) : tabFace((local - vec2(uBodyX, 0.0)) / uCssPx);
+     return;
+@@ -1859,7 +1871,11 @@ void main() {
+     }
+     vec3 face = faceGlass(frost * (1.0 - uFaceBend.z), local, n, dist);
+     faceBody = face;
++#ifdef CARD_FACE
++    {
++#else
+     if (uFaceAim >= 0.0) {
++#endif
+       // The light of a press is the kit's own (GLOW, LIGHT).
+       float glow = glowAt;
+       if (uNearCount > 0.0) glow = glow * ownLight + glowNear;
+@@ -2633,6 +2649,8 @@ function createEngine(): Engine | null {
+   const plain = lensProgram()
+   const faced = lensProgram('FACE')
+   const shaped = lensProgram('SHAPED', 'FACE')
++  const cardFace = lensProgram('CARD_FACE', 'SINGLE', 'SHAPED', 'FACE')
++  const cardFrame = lensProgram('CARD_FRAME', 'SINGLE', 'SHAPED', 'FACE')
+   const single = lensProgram('SINGLE', 'FACE')
+   const control = lensProgram('CONTROL', 'SINGLE', 'FACE')
+   const button = lensProgram('BUTTON', 'FACE')
+@@ -2644,7 +2662,14 @@ function createEngine(): Engine | null {
+     const drops = m.droplet || m.droplets?.length
+     // Partial texture uploads use the isolated program warmed by prepare().
+     const basic = !drops && !r?.part && !r?.radial && !r?.bezel && !r?.tab
++    const face = m.face
++    if (face?.squircle && !v.button && !m.blob && !m.frame && !drops && !r?.tab && !r?.part &&
++      face.bezel > 0 && (face.share ?? 1) >= 1 && face.kitLight === undefined && (face.follow ?? 0) >= 0) return cardFace
+     if (m.frame || m.face?.squircle) {
++      // Only a whole, isolated radial frame. Keep the popup's translating
++      // viewport and morphing bridge on their original programs.
++      if (m.frame?.body === 1 && !face && v.button === false && !v.near?.length && !m.lightOf &&
++        !m.blob && !drops && (r?.radial ?? 0) > 0 && !r?.bezel && !r?.tab && !r?.part && !r?.viewport) return cardFrame
+       return basic && m.frame && !m.band && !v.button ? panel : shaped
+     }
+     if (!m.blob && !drops) {
+diff --git a/src/components/upstream/glass-surface.ts b/src/components/upstream/glass-surface.ts
+index f66267e..c20a741 100644
+--- a/src/components/upstream/glass-surface.ts
++++ b/src/components/upstream/glass-surface.ts
+@@ -70,6 +70,23 @@ export function useGlassSurface(own?: MaybeRefOrGetter<GlassSurface | undefined>
+   return computed(() => toValue(own) ?? inherited?.value ?? toValue(otherwise))
+ }
+ 
++// The flat tint of panels over dark pages, from upstream 4.0.5. Controls
++// themselves keep their own face and the library default stays liquid.
++export const PANEL_DARK = {
++  liquid: { color: '#000000', rgb: [0, 0, 0] as Rgb, tint: 0.6 },
++  controls: { color: '#333333', rgb: [0.2, 0.2, 0.2] as Rgb, tint: 0.7 },
++}
++export type GlassPanelDark = typeof PANEL_DARK.controls
++
++export function panelDarkOf(surface: GlassSurface): GlassPanelDark {
++  return surface === 'liquid' ? PANEL_DARK.liquid : PANEL_DARK.controls
++}
++
++export function usePanelDark(own?: MaybeRefOrGetter<GlassSurface | undefined>) {
++  const surface = useGlassSurface(own)
++  return computed(() => panelDarkOf(surface.value))
++}
++
+ /** Lengths in CSS px, the rest shares. `lift`, `gain` and `curve` are the face's tone. */
+ export const FROSTED = {
+   frost: 10,
+diff --git a/src/components/upstream/layer.ts b/src/components/upstream/layer.ts
+index 6449aec..391b7e1 100644
+--- a/src/components/upstream/layer.ts
++++ b/src/components/upstream/layer.ts
+@@ -119,6 +119,17 @@ export function panelOptics(base: GlassOptics, dark: GlassOptics['dark'], custom
+   return { ...base, ...line(0.08), ...custom, dark: { ...dark, ...line(0.79), ...custom?.dark } }
+ }
+ 
++// Match GlassLayer's colour precedence during first paint and without WebGL.
++export function panelBackground(optics: GlassOptics) {
++  const color = optics.tintColor || `var(--glass-tint, ${optics.dark?.tintColor ?? '#000000'})`
++  const amount = clamp(optics.dark?.tint ?? 0.6)
++  // Like the shader, replace source alpha with the panel's own tint.
++  if (typeof CSS !== 'undefined' && CSS.supports('color', 'rgb(from red r g b / 0.5)')) {
++    return `rgb(from ${color} r g b / ${amount})`
++  }
++  return `color-mix(in srgb, ${color} ${amount * 100}%, transparent)`
++}
++
+ export type GlassLayerProps = {
+   surface?: GlassSurface | 'clear'
+   darkSurface?: GlassSurface
+diff --git a/src/components/upstream/menu-context.ts b/src/components/upstream/menu-context.ts
+index eb106f7..ab12529 100644
+--- a/src/components/upstream/menu-context.ts
++++ b/src/components/upstream/menu-context.ts
+@@ -1,7 +1,10 @@
+ import type { ComputedRef, InjectionKey } from 'vue'
+-import type { GlassPopup } from './popup'
++import type { GlassPopup, surfaceCard } from './popup'
+ 
+ export const menuPopupKey: InjectionKey<ComputedRef<GlassPopup> | null> = Symbol('GlassMenu popup')
++// Content consumes the popup once. Its nested cards still use this menu's
++// resolved finish, including a local override of the page provider.
++export const menuCardKey: InjectionKey<ComputedRef<ReturnType<typeof surfaceCard>>> = Symbol('GlassMenu card')
+ export const groupPopupKey: InjectionKey<{
+   itemClass: ComputedRef<string>
+   register: (popup: GlassPopup) => () => void
+diff --git a/src/components/upstream/popup.ts b/src/components/upstream/popup.ts
+index a82e7f1..4ea1fc8 100644
+--- a/src/components/upstream/popup.ts
++++ b/src/components/upstream/popup.ts
+@@ -1,5 +1,5 @@
+ /* Liquid Glass UI, MIT. DOM rendering and motion from glass-popup.tsx at 476bd84. */
+-import { DEFAULT_SURFACE, useGlassSurface, faceOf, frameOf, FROSTED, type GlassSurface } from './glass-surface'
++import { DEFAULT_SURFACE, useGlassSurface, faceOf, frameOf, FROSTED, PANEL_DARK, panelDarkOf, type GlassPanelDark, type GlassSurface } from './glass-surface'
+ import { computed, watchEffect } from 'vue'
+ import { drawAround, drawDom } from './dom-snapshot'
+ import { GLOW, GLOW_SMALL, GOOEY, HANDED_ON, MENU, MORPH, MORPH_GLOW, MORPH_GLOW_SMALL, QUICK, SPRINGS, TEMPO_CSS, clamp, getGlassEngine, lerp, mixRgb, rgbCss, smooth, stepSpring, surfaceColorOf, tempoOf, type GlassEngine, type GlassTempo, type GlassLens, type GlassView, type Rgb, type Spring } from './engine'
+@@ -11,19 +11,20 @@ const TINT = 0.6
+ /**
+  * The surface wears the glass of everything that opens over the page (a dialog's pane has the same
+  * values, glass-dialog.tsx), from the moment it leaves the control. It is tuned over a page of
+- * text: a 60% tint, white on a light page and black on a dark one, a 10.25 px frost that lets
++ * text: a 60% white tint on a light page, PANEL_DARK on a dark one, a 10.25 px frost that lets
+  * 11% of the sharp page through and is a little heavier at the rim, what shows through 1.5 times
+  * as vivid, and a bend that stays close to the edge.
+  */
+-const CARD = { tint: 0.6, darkTint: 0.6, dark: [0, 0, 0] as Rgb, blur: 10.25, frostMix: 0.89, frostEdge: 1.15, saturation: 1.5, bendCurve: 12, bendDepth: 0.7 }
++const CARD = { tint: 0.6, blur: 10.25, frostMix: 0.89, frostEdge: 1.15, saturation: 1.5, bendCurve: 12, bendDepth: 0.7 }
+ /** Under a control painted in its own colour, the surface's tint covers this much. */
+ const FILLED = 0.92
+ /**
+  * The same glass as a GlassCard's props, for a card that belongs to a surface and lies beside it
+- * (a menu's submenu): `<GlassCard {...SURFACE_CARD} />`.
++ * (a menu's submenu). Retain the card's own fallback on liquid.
+  */
+-export const SURFACE_CARD: { surface: GlassSurface; tint: number; blur: number; optics: GlassOptics } = {
++export const surfaceCard = (dark: GlassPanelDark = PANEL_DARK.liquid): { surface: GlassSurface; tint: number; blur: number; optics: GlassOptics; class?: string } => ({
+   surface: 'liquid',
++  class: dark === PANEL_DARK.controls ? 'dark:[&:not([data-glass-ready])]:bg-[#333333]/70' : undefined,
+   tint: CARD.tint,
+   blur: CARD.blur,
+   optics: {
+@@ -34,9 +35,9 @@ export const SURFACE_CARD: { surface: GlassSurface; tint: number; blur: number;
+     saturation: CARD.saturation,
+     bendDepth: CARD.bendDepth,
+     bendCurve: CARD.bendCurve,
+-    dark: { tintColor: '#000000', borderAlpha: 0 },
++    dark: { tintColor: dark.color, tint: dark.tint, borderAlpha: 0 },
+   },
+-}
++})
+ /** Room around the trigger's own canvas, and around the popup's. */
+ const TRIGGER_PAD = 16
+ /** How far (px) the control's canvas reaches past the seam, under the popup's, so no line shows where they meet. */
+@@ -123,6 +124,7 @@ ${[...RIDE, '--glass-list-lit'].map((name) => `@property ${name}{syntax:'*';inhe
+ [data-glass-popup]{isolation:isolate;overflow:visible!important;background:transparent;border:0}
+ [data-glass-popup][data-glass-off]{background:rgb(255 255 255 / .86);border:1px solid rgb(0 0 0 / .1);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+ :is(.dark,[data-theme=dark]) [data-glass-popup][data-glass-off]{background:rgb(23 23 23 / .86);border-color:rgb(255 255 255 / .14);color:white}
++:is(.dark,[data-theme=dark]) [data-glass-popup][data-glass-off][data-glass-panel-gray]{background:rgb(51 51 51 / .7)}
+ [data-glass-popup]:not([data-glass-off]) ${movingList}{opacity:var(--glass-out,0)}
+ [data-glass-popup]:not([data-glass-off]) :is([role=option],[role=menuitem],[data-glass-item],[data-glass-reveal]){--glass-in:clamp(0,calc((var(--glass-items,0) - min(var(--glass-i,0),${LAST_STAGGERED_PLACE}) * var(--glass-gap)) / var(--glass-fade)),1);opacity:calc(var(--glass-base,1) * var(--glass-in));translate:0 calc((1 - var(--glass-in)) * 6px)}
+ [data-glass-popup] :is([role=option],[role=menuitem],[data-glass-item])[data-disabled]{--glass-base:.4}
+@@ -1033,8 +1035,9 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
+     let light = 0.2126 * s[0] + 0.7152 * s[1] + 0.0722 * s[2] > 0.5
+     tint = light ? [1, 1, 1] : [0, 0, 0]
+     cover = TINT
+-    cardCover = light ? CARD.tint : CARD.darkTint
+-    cardTint = light ? [1, 1, 1] : CARD.dark
++    const dark = panelDarkOf(kind)
++    cardCover = light ? CARD.tint : dark.tint
++    cardTint = light ? [1, 1, 1] : dark.rgb
+     if ('glassFill' in host.dataset) {
+       // A control painted in its own CSS background (`data-glass-fill`, as a tinted
+       // GlassButtonGroup is): the glass takes that colour whole, and the surface follows it.
+@@ -1513,13 +1516,18 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
+     const el = canvas?.parentElement
+     const ctx = canvas?.getContext('2d')
+     if (!canvas || !el || !ctx) return () => {}
++    content = el
++    el.toggleAttribute('data-glass-panel-gray', kind !== 'liquid')
+     const e = getGlassEngine()
+     if (!e) {
+       el.dataset.glassOff = ''
+-      return () => { delete el.dataset.glassOff }
++      return () => {
++        delete el.dataset.glassOff
++        delete el.dataset.glassPanelGray
++        content = null
++      }
+     }
+     engine = e
+-    content = el
+     frameRect = undefined
+     revealItems = undefined
+     el.toggleAttribute('data-glass-off', !host)
+@@ -1682,6 +1690,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
+       io.disconnect()
+       delete el.dataset.glassTone
+       delete el.dataset.glassOff
++      delete el.dataset.glassPanelGray
+       rows.disconnect()
+       revealItems = undefined
+       frameRect = undefined
+@@ -1706,6 +1715,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
+   const setSurface = (next: GlassSurface) => {
+     if (next === kind) return
+     kind = next
++    content?.toggleAttribute('data-glass-panel-gray', kind !== 'liquid')
+     dirty()
+   }
+   return { setTrigger, setPanel, setTempo, setSurface }
+diff --git a/src/components/upstream/toast-motion.ts b/src/components/upstream/toast-motion.ts
+index f20de95..1c5a991 100644
+--- a/src/components/upstream/toast-motion.ts
++++ b/src/components/upstream/toast-motion.ts
+@@ -20,7 +20,7 @@ const OPTICS: GlassOptics = {
+   cursorLight: false,
+   shadow: 0,
+ }
+-const DARK = { tintColor: '#000000', borderColor: '#ffffff', borderAlpha: 0 }
++const DARK = { borderColor: '#ffffff', borderAlpha: 0 }
+ /**
+  * The toasts travel over a page that stays where it is: back as a newer one arrives, apart as
+  * the stack opens, aside under a swipe. Each takes its picture of that page this many px wider
+@@ -114,7 +114,7 @@ function springEasing({ mass, stiffness, damping }: { mass: number; stiffness: n
+ // The look before the glass draws (first paint, and the permanent look without WebGL2).
+ // Text follows the glass's own tone once it draws, so it reads on any backdrop.
+ const FALLBACK =
+-  'border border-black/8 bg-white/(--glass-toast-tint) text-neutral-900 backdrop-blur-(--glass-toast-blur) backdrop-saturate-150 dark:border-white/8 dark:bg-black/(--glass-toast-tint) dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900'
++  'border border-black/8 bg-white/(--glass-toast-tint) text-neutral-900 backdrop-blur-(--glass-toast-blur) backdrop-saturate-150 dark:border-white/8 dark:bg-(--glass-toast-dark) dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900'
+ /**
+  * A toast's place in the stack, from what UI SDK measures (`--toast-index`, `--toast-offset`,
+  * `--toast-height`, `--toast-front-height`, and the region's `--toast-count` and

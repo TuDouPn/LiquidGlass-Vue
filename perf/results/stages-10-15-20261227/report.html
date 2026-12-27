@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>LiquidGlass-Vue · 第九至十五阶段验收报告</title>
+<style>
+:root{--paper:#f6f7f5;--ink:#162731;--quiet:#52666b;--line:#d6dfdc;--accent:#076858;--base:#fff;--tint:#e0eee8;--mast:64px}
+@media(prefers-color-scheme:dark){:root{--paper:#0e191e;--ink:#e1eeeb;--quiet:#abc3c2;--line:#32484b;--accent:#75dfc0;--base:#122329;--tint:#173832}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 system-ui,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent);overflow-wrap:anywhere}
+a:hover{text-decoration-color:currentColor}a:focus-visible,.wrap:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header{position:sticky;top:0;background:var(--paper);z-index:3;border-bottom:1px solid var(--line)}
+.bar,.page{margin:auto;width:min(1240px,92vw)}
+.bar{display:flex;align-items:center;height:var(--mast);gap:12px;font-size:14px}
+.bar strong{font-weight:680;font-size:17px;letter-spacing:-.03em}
+.bar b{font-size:12px;color:var(--quiet);font-weight:500;border-left:1px solid var(--line);padding-left:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.brand svg{color:var(--accent)}
+.tools{margin-left:auto;display:flex;gap:18px;font-weight:600}
+.tools a,.cap a{text-decoration:none}
+meter{appearance:none}
+#progress{height:2px;position:absolute;bottom:-1px;inset-inline:0;transform-origin:left;transform:scaleX(0);background:var(--accent)}
+.page{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(28px,5vw,85px);align-items:start}
+nav{position:sticky;top:calc(var(--mast) + 38px);padding:5px 4px;max-height:calc(100vh - 115px);overflow:auto}
+nav a{color:var(--quiet);text-decoration:none;display:flex;align-items:center;gap:14px;padding:10px 13px;font-size:14px;border-radius:9px;margin:1px}
+nav a:hover{background:var(--base)}
+nav span{width:22px;display:inline-block;font:12px ui-monospace,Consolas,monospace}
+nav [aria-current]{color:var(--accent);background:var(--tint);font-weight:650}
+article{scroll-margin-top:var(--mast);padding:clamp(40px,5vw,70px) 0 54px;border-bottom:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+article:first-child{padding-top:43px}
+.cap{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--accent)}
+.cap a{color:var(--quiet);letter-spacing:normal;font-weight:400}
+h1,h2,h3,h4{line-height:1.38;text-wrap:balance}
+h1{text-wrap:balance;font-size:clamp(27px,3.1vw,38px);margin:12px 0 25px;letter-spacing:-.035em}
+h2{margin:40px 0 18px;font-size:23px;letter-spacing:-.018em}
+h3{font-size:18px;margin:29px 0 10px}
+article>p:first-of-type{font-size:1.08em}
+p{margin:14px 0}
+strong{font-weight:670}
+article strong{color:var(--accent)}
+ul,ol{padding-left:1.35em}
+li{padding-left:.22em;margin:.48em 0}
+li::marker{color:var(--accent)}
+.wrap{margin:22px 0;overflow-x:auto;background:var(--base);border-radius:14px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55;letter-spacing:.002em}
+th,td{padding:13px 15px;text-align:left;vertical-align:top;min-width:6.5em;overflow-wrap:normal}
+th{background:var(--tint);font-size:13px;vertical-align:bottom}
+td{border-top:1px solid var(--line)}
+td.num,th.num{text-align:right;white-space:nowrap}
+td:first-child{font-weight:550;min-width:8em}
+tbody tr:hover{background:color-mix(in srgb,var(--tint) 36%,var(--base))}
+code,pre{font: .88em/1.65 ui-monospace,Consolas,monospace;color:var(--ink);background:var(--base)}
+code{padding:.06em .28em;border:1px solid var(--line);border-radius:5px;overflow-wrap:anywhere}
+pre{padding:18px;border-radius:10px;white-space:pre-wrap;word-break:break-all}
+aside{background:var(--tint);border-left:3px solid var(--accent);padding:17px 21px;margin:22px 0}
+footer{padding:30px 0 60px;color:var(--quiet);font-size:14px}
+footer a{float:right}
+@media(max-width:920px){
+ :root{--mast:56px}
+ .page{display:block}
+ nav{display:flex;top:var(--mast);gap:3px;background:var(--paper);border-bottom:1px solid var(--line);padding:7px 0;z-index:2;white-space:nowrap;scrollbar-width:thin}
+ nav a{padding:6px 10px;gap:6px}nav span{width:auto}
+ article{scroll-margin-top:116px}
+ article:first-child{padding-top:27px}.tools{font-size:13px;gap:13px}
+}
+@media(max-width:680px){
+ body{font-size:15px;line-height:1.8}
+ .bar,.page{width:calc(100% - 36px)}
+ .bar b,.tools a:nth-child(n+3){display:none}
+ .brand{gap:6px}.brand svg{width:23px}.bar strong{font-size:15px}
+ .tools{font-size:12px;gap:8px}.bar{gap:6px}
+ h2{font-size:20px}
+ th,td{padding:11px 12px}
+ .wrap{border-radius:11px}
+}
+@media(max-width:390px){.tools a:nth-child(2){display:none}}
+@media print{
+ :root{--paper:white;--base:white;--ink:#151c1b;--line:#c1c3c3;--accent:#07574a;--quiet:#43494d;--tint:#edf5f0}
+ body{font-size:10pt}
+ nav,header,footer,.cap a{display:none}
+ .page{display:block;width:100%}
+ article{break-before:page;border:0;padding:0}
+ article:first-child{break-before:auto;padding:0}
+ h1,h2,h3,tr{break-inside:avoid}
+ h1,h2,h3{break-after:avoid}
+ .wrap{overflow:visible}
+ th,td,th.num,td.num{font-size:8pt;white-space:normal;min-width:0;padding:6px;overflow-wrap:anywhere}
+ td:first-child{min-width:0}a{text-decoration:none}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar">
+<a class="brand" href="#top">
+<svg aria-hidden="true" viewBox="0 0 31 31" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="2" y="2" width="27" height="27" rx="10"/><path d="M3 18Q10 8 17 15T29 12M5 23Q10 15 17 21T28 19"/></svg>
+<strong>LiquidGlass-Vue</strong></a><b>0.9.0 · 工作区验收</b>
+<div class="tools"><a href="index.html">指标看板 ↗</a><a href="13/compare.html">深色面板 ↗</a><a href="../overall-vue-090-react-404-20261226/visual/gallery.html">三方截图 ↗</a></div>
+</div><div id="progress"></div></header>
+<div class="page">
+<nav aria-label="报告目录"><a href="#overview"><span>↗</span>结论与建议</a>
+<a href="#phase9"><span>09</span>三方整体对比</a>
+<a href="#phase10"><span>10</span>交互延迟</a>
+<a href="#phase11"><span>11</span>背景与磨砂</a>
+<a href="#phase12"><span>12</span>GPU 与多实例</a>
+<a href="#phase13"><span>13</span>深色面板</a>
+<a href="#phase14"><span>14</span>网络与稳定性</a>
+<a href="#phase15"><span>15</span>发布前验收</a>
+<a href="#method"><span>M</span>测试方法</a></nav>
+<main><article id="overview"><div class="cap"><span>结论与建议</span><a href="README.md">Markdown ↗</a></div><h1>LiquidGlass-Vue · 第九至十五阶段验收</h1>
+<p>本轮从第八阶段结束时的本地工作区接手。为判断累积收益，同时保留 Vue 0.9.0 原始代码和第八阶段快照。第九阶段另用 React 4.0.4 作同场景参考。提交基线为 <code>a58f2a88d65053f55ad84aa96d101c45d6d03950</code>，版本保持 0.9.0。改动均为本地待发布内容。</p>
+<h2>当前结论</h2>
+<p>2026 年 12 月 27 日按要求停止后续长测。第九至十四阶段已有实现和专项结果，第十四阶段的实机与长稳验证、第十五阶段的完整验收仍有缺口。建议保留本地优化，暂缓发布。当前报告覆盖已完成的测试。</p>
+<p><a href="index.html">性能指标与四轮明细</a> · <a href="13/compare.html">深色面板截图对照</a> · <a href="15/base/validation.json">原始版 25 页校验</a> · <a href="15/previous-part/validation.json">第八阶段 16 页校验</a></p>
+<div class="wrap" tabindex="0" role="region" aria-label="实验"><table><thead><tr><th>实验</th><th>结果与边界</th></tr></thead><tbody><tr><td>原始 Vue 0.9.0 对最终工作区</td><td>25 页 200 份样本。24 页有首次玻璃复制记录，其中 23 页达到改善门槛，组件目录未过门槛，Date Reel 无此读数。</td></tr><tr><td>第八阶段对最终工作区</td><td>16 页 128 份样本。Select 首次玻璃复制 2,266.75 → 1,957.30 ms，帧间隔 P99 为 46.83 → 40.85 ms，两项均改善。Slider 输入至下一帧 16.4 → 20.7 ms，未过门槛。</td></tr><tr><td>背景与 GPU 专项</td><td>静态背景重复失效 32 次，上传从 32 次降至 0 次。静态单卡片磨砂预处理从 95 次降到 3 次。独立 Frosted 卡面首次绘制缩短 94.2%，不能外推到全站。</td></tr><tr><td>暗色与窄屏</td><td>60 对面板截图中 32 对按设计改变，28 对不变。162 组布局检查通过。Windows WebKit 通过 28 组检查。</td></tr><tr><td>模拟限速下的拆包实验</td><td>首页请求 26 → 16，入口滑块提前 358 ms。目录请求 55 → 39，分类控件提前 743 ms。限速测量使用所选分组方案的中间构建。</td></tr><tr><td>发布准备</td><td>类型、完整构建、本地安装包、SSR、水合与 15 套功能回归通过。深浅主题共 240 个检查点，224 次中英文源码复制核对通过。</td></tr></tbody></table></div>
+<p><strong>仍有风险。</strong> 原始版对照中，首页和 Carousel 的帧间隔 P95 上升，组件目录首次滚动出现长帧。第八阶段对照中，Carousel 首次内容绘制变慢，ButtonGroup 的输入响应变慢，Select 的加载最长任务增加。原始版对照的最终工作区仍有 13 项既有预算超限。见<a href="#phase15">验收详情</a>。</p>
+<p>未完成其余 9 个页面的第八阶段对照、额外 8 个场景、整合包的全站逐帧复测、连续 1 小时稳定性测试、真机与 Safari 检查。专项比图仍有暗色卡片的单像素色差和 Slider 缩放首帧差异。未发布。</p>
+<h2>按问题查阅</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="阶段"><table><thead><tr><th>阶段</th><th>内容</th></tr></thead><tbody><tr><td><a href="#phase9">09 · 三方整体对比</a></td><td>从 276 份正式样本核对前八阶段的收益，定位 Select 和 Slider 的等待区间。</td></tr><tr><td><a href="#phase10">10 · 交互延迟</a></td><td>弹出列表、选项文案、紧凑型分组搜索和滑动响应。</td></tr><tr><td><a href="#phase11">11 · 背景与磨砂</a></td><td>稳定画面的重复工作、持续变化的内容、上传失败、跨域恢复和纹理释放。</td></tr><tr><td><a href="#phase12">12 · GPU 与多实例</a></td><td>卡片着色器、同步开关、局部重绘和未采用的纹理试验。</td></tr><tr><td><a href="#phase13">13 · 深色面板</a></td><td>Hybrid 与 Frosted 的暗色底色、文字对比度、自定义色罩和上下文中断。</td></tr><tr><td><a href="#phase14">14 · 网络与稳定性</a></td><td>请求合并、弱网、窄屏交互、WebKit 与长时间切页。</td></tr><tr><td><a href="#phase15">15 · 发布前验收</a></td><td>两组生产构建对照、逐帧检查、预算、示例与本地安装包。</td></tr></tbody></table></div>
+<p><a href="#method">测试方法</a>给出设备、四轮交替、变化门槛和各项测量边界。所有性能百分比都针对对应的场景和指标，不能换算成整套组件库的统一提速。</p></article>
+<article id="phase9"><div class="cap"><span>阶段 9</span><a href="../overall-vue-090-react-404-20261226/README.md">Markdown ↗</a></div><h1>第九阶段 · Vue 八阶段整体性能复测</h1>
+<p>2026-12-26 至 27 日。建议保留八阶段的首绘、转场、局部上传与路由拆包。下一轮优先处理 Select 展开和高频复制，单独排查首页阻塞。当前证据不支持给整套组件库一个统一的加速百分比。</p>
+<p><strong>276 份正式样本完成校验。</strong> 独立场景 156 份，官网加载 40 份，官网标准交互 24 份，拖动专项 8 份，冷启动 32 份，转场 16 份。视觉、资源和其他诊断不计入性能样本。没有把旧报告的轮次混入本次统计。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="A · 原始 Vue 0.9.0"><table><thead><tr><th>A · 原始 Vue 0.9.0</th><th>B · 八阶段 Vue 0.9.0</th><th>C · React 4.0.4</th></tr></thead><tbody><tr><td><a href="https://github.com/TuDouPn/LiquidGlass-Vue/commit/a58f2a88d65053f55ad84aa96d101c45d6d03950">a58f2a8</a></td><td>同一提交上的完整工作区快照，未提交</td><td><a href="https://github.com/bilalgursen/liquid-glass/commit/b467fca70a57142a82e77e1bdaae4f7352e30537">b467fca</a></td></tr></tbody></table></div>
+<p>Windows、Chrome 159 无头模式、RTX 5060 Ti、D3D11。393 × 780 模拟触屏、DPR 2、CPU 六倍降速、GPU 全速。每项四轮交替，取中位数，单位为毫秒。表中改善或回退均按项目门槛判定。未过门槛不能说明两版相同。</p>
+<p><a href="../overall-vue-090-react-404-20261226/METHOD.md">测试方法与复现</a> · <a href="../overall-vue-090-react-404-20261226/artifacts.json">构建清单和哈希</a> · <a href="../overall-vue-090-react-404-20261226/cross/TABLES.md">三方逐项结果</a> · <a href="../overall-vue-090-react-404-20261226/cross/rounds.csv">四轮数据</a> · <a href="../overall-vue-090-react-404-20261226/cross/samples.zip">原始探针记录</a> · <a href="../overall-vue-090-react-404-20261226/cross/validation.json">交互校验</a> · <a href="../overall-vue-090-react-404-20261226/cross/comparison.json">全部三方判定</a> · <a href="../overall-vue-090-react-404-20261226/supplement.csv">专项判定</a></p>
+<h2>三方主要结果</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="场景和指标"><table><thead><tr><th>场景和指标</th><th class="num">A</th><th class="num">B</th><th class="num">C</th><th>B 相对 A</th><th>B 相对 C</th></tr></thead><tbody><tr><td>Button 首次玻璃</td><td class="num">7153.25</td><td class="num">1652.35</td><td class="num">1634.90</td><td>改善 76.9%</td><td>未过门槛</td></tr><tr><td>Tabs 首次玻璃</td><td class="num">2494.70</td><td class="num">1112.85</td><td class="num">1732.30</td><td>改善 55.4%</td><td>改善 35.8%</td></tr><tr><td>TabBar 首次玻璃</td><td class="num">2567.50</td><td class="num">1156.95</td><td class="num">5200.60</td><td>改善 54.9%</td><td>改善 77.8%</td></tr><tr><td>Card 滚动页首次玻璃</td><td class="num">2487.50</td><td class="num">2535.50</td><td class="num">1765.65</td><td>未过门槛</td><td>回退 43.6%</td></tr><tr><td>Select 8 项触发器首次玻璃</td><td class="num">2563.60</td><td class="num">1226.15</td><td class="num">4219.15</td><td>改善 52.2%</td><td>改善 70.9%</td></tr><tr><td>Select 40 项帧间隔 P99</td><td class="num">134.25</td><td class="num">62.01</td><td class="num">102.86</td><td>改善 53.8%</td><td>改善 39.7%</td></tr><tr><td>Select 80 项帧间隔 P99</td><td class="num">203.29</td><td class="num">64.86</td><td class="num">134.76</td><td>改善 68.1%</td><td>改善 51.9%</td></tr><tr><td>10 个 Switch 帧间隔 P99</td><td class="num">18.18</td><td class="num">20.33</td><td class="num">18.70</td><td>回退 11.8%</td><td>回退 8.7%</td></tr><tr><td>Sweep 最大帧间隔</td><td class="num">318.80</td><td class="num">120.30</td><td class="num">253.15</td><td>改善 62.3%</td><td>改善 52.5%</td></tr><tr><td>Gather 输入至后续 rAF 时间戳</td><td class="num">269.65</td><td class="num">255.50</td><td class="num">275.10</td><td>未过门槛</td><td>未过门槛</td></tr></tbody></table></div>
+<p>首绘按页面第一次 GL 至 2D 画布复制记录。独立场景仅挂载指定组件。官网还包含其他玻璃，页面第一笔复制不一定属于示例。跨框架差异涉及实现、编译、动效及开销分布，不能推断框架本身快慢。React 的三个 Select 场景在最长帧内，程序状态查询耗时中位数分别为 6594、6385、5761 ms。第二次点按随之推迟，实际操作窗口明显不同。详见<a href="../overall-vue-090-react-404-20261226/cross/README.md">场景说明</a>与<a href="../overall-vue-090-react-404-20261226/cross/intervals.csv">最长帧明细</a>。</p>
+<h2>Select 的三种等待</h2>
+<p>专用<a href="../overall-vue-090-react-404-20261226/first">冷启动页面</a>让列表保持展开，直至面板绘制，再核对非透明像素和 City 2 回调。下表从按下开始计时。加粗的变化过门槛。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="项数"><table><thead><tr><th>项数</th><th class="num">文字可见 A → B</th><th class="num">滚动解锁 A → B</th><th class="num">面板玻璃首绘 A → B</th></tr></thead><tbody><tr><td><a href="../overall-vue-090-react-404-20261226/first/select-comparison.json">8</a></td><td class="num">739.70 → 734.55</td><td class="num">1358.75 → 1341.50</td><td class="num"><strong>28673.65 → 2323.10</strong></td></tr><tr><td><a href="../overall-vue-090-react-404-20261226/first/select40-comparison.json">40</a></td><td class="num"><strong>1059.85 → 825.30</strong></td><td class="num"><strong>2028.15 → 1471.50</strong></td><td class="num"><strong>28730.35 → 2367.50</strong></td></tr><tr><td><a href="../overall-vue-090-react-404-20261226/first/select80-comparison.json">80</a></td><td class="num"><strong>1442.50 → 995.05</strong></td><td class="num"><strong>3058.75 → 1670.35</strong></td><td class="num"><strong>30739.00 → 2491.85</strong></td></tr></tbody></table></div>
+<p>三种长度的面板首绘耗时减少约 92%。用户能先操作 CSS 后备层。这组等待与常规点选时的停顿分开计算。专用 <a href="../overall-vue-090-react-404-20261226/first/button-comparison.json">Button</a> 首绘 6749.50 → 1578.00 ms，点按至 click 的变化未过门槛。</p>
+<p>三方常规点选中，B 的 12 个 Select 样本最长帧都在第一次按下后、第二次按下前。该帧没有记录到 GL 输出复制。8、40、80 项最大间隔分别为 281.3、415.6、490.6 ms，与 A 的变化都未过门槛。80 项超过 50 ms 的间隔从 25.5 降至 9 个，25–50 ms 区间却从 2 增至 31 个。下一轮需分解事件分发、选项挂载、样式布局和浏览器绘制。仅凭当前探针无法把剩余时间归因给某一项。</p>
+<p><a href="../overall-vue-090-react-404-20261226/standard/ab.json">官网交互</a>的 Select P99 从 77.34 降至 62.73 ms，最大帧间隔 428.15 → 418.75 ms 未过门槛。非 GL 输出的 2D 绘制次数从 136 降至 4，样式读取次数从 644 降至 214。GL 输出复制面积上升 59.2%，复制累计时间从 54.20 增至 68.85 ms。同类回退也出现在独立页。独立 40 和 80 项的单次复制均耗时下降，累计耗时上升，伴随复制次数接近翻倍。详见<a href="../overall-vue-090-react-404-20261226/cross/DERIVED.md">派生分析及输入时间戳限制</a>。</p>
+<h2>控件与转场</h2>
+<ul><li>Slider、Switch、Checkbox 独立操作的上传面积分别下降 99.8%、92.9%、78.6%。同场景 B 的三项上传面积也均小于 C。Slider 的复制面积下降约 86%，累计耗时却从 132.85 增至 146.15 ms。官网 Slider 的 mipmap 累计耗时从 3.55 降到 1.00 ms，P99 与输入至后续 rAF 时间戳均未过门槛。</li><li><a href="../overall-vue-090-react-404-20261226/drag/summary.json">Slider 专项</a>的 8 次手势各包含 24 个移动事件，值均从 40 到 83。按下至目标画布复制返回从 23.0 降至 20.4 ms。移动至复制中位数 38.825 → 39.300 ms，P95 为 50.287 → 50.920 ms，均未过门槛。</li><li>10 个 Switch 同步切换时，上传面积下降 93.3%，复制次数从 1781 增至 2122.5，累计耗时从 526.15 增至 657.15 ms。React 的同项为 412.25 ms。Tabs 的 P99 从 12.56 增至 15.66 ms，累计复制从 96.65 增至 101.80 ms。官网 Radio 最终选中项正确，累计复制从 179.4 增至 190 ms。</li><li><a href="../overall-vue-090-react-404-20261226/transitions/wave.json">波纹</a>和<a href="../overall-vue-090-react-404-20261226/transitions/band.json">色带</a>首次同步调用分别从 300.20 降至 95.15 ms、244.35 降至 155.15 ms。首次可见覆盖层绘制从 472.30 降至 401.90 ms、255.10 降至 225.30 ms。两种效果重复调用和再次绘制均无稳定改善。Gather 整体响应未过门槛，最慢帧 rAF 脚本从 4 增至 11.2 ms。</li><li>其他超过门槛的成本还包括单个 Switch 和 Checkbox 的编译至首绘等待增加约 10 ms，Card 滚动同步操作累计从 21.75 增至 30.55 ms。各场景的工作量、双向变化和未过门槛项见<a href="../overall-vue-090-react-404-20261226/cross/metrics.csv">完整明细</a>。</li></ul>
+<h2>官网</h2>
+<p>五个页面的首次 gzip JS 均下降，幅度 11.7%–45.7%。首页 482.64 → 324.24 KB，滑块提前 305.6 ms 进入 DOM。首页加载期长任务阻塞却从 2263 增至 2714.5 ms。目录 507.87 → 448.22 KB，请求从 8 增至 55 个。首页滑进目录再滚动的整条路径 507.87 → 460.05 KB，请求从 8 增至 61 个，更新回调多花 81.85 ms。整体转场就绪和首次滚动未过门槛。首次看源码，Select 增加 3.3 ms，Button 增加 0.9 ms 未过门槛。</p>
+<p>详见<a href="../overall-vue-090-react-404-20261226/site/README.md">官网逐页表格和样本</a>。本机预压缩 HTTP 服务没有模拟网络往返延迟，不能据此承诺弱网体验。</p>
+<h2>离屏与重新显示</h2>
+<p>同样的操作后，整页仍分配的 GL 二维纹理第 0 级像素如下。压缩格式、mipmap、帧缓冲和驱动内部占用不在计数中。每页各跑一次，两侧的滚动与后续操作均成功。新入屏组件产生的分配也计入总量。详见 <a href="../overall-vue-090-react-404-20261226/offscreen-a.json">A 记录</a> 和 <a href="../overall-vue-090-react-404-20261226/offscreen-b.json">B 记录</a>。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="离屏后"><table><thead><tr><th>离屏后</th><th class="num">A</th><th class="num">B</th><th class="num">减少</th></tr></thead><tbody><tr><td>Button</td><td class="num">403,274</td><td class="num">250,758</td><td class="num">37.8%</td></tr><tr><td>Select</td><td class="num">1,279,805</td><td class="num">411,629</td><td class="num">67.8%</td></tr><tr><td>Slider</td><td class="num">1,230,091</td><td class="num">1,059,091</td><td class="num">13.9%</td></tr></tbody></table></div>
+<p>收起 Select 后，隐藏面板的展示画布从 626 × 762 变为 0 × 0。不能用这个数推断全部弹层或浏览器进程的显存差值。</p>
+<h2>画面与交互</h2>
+<p><a href="../overall-vue-090-react-404-20261226/visual/gallery.html">可拖动的截图对照</a>展示从首轮原图选取的代表帧。以下 3,218 帧按场景计数，复录不重复计入。两边均等待程序链接并使用相同的动画时钟。原始比较同时核对完整截图和画布哈希。第二列差异只豁免一侧 300 × 150、另一侧零尺寸且完全透明的占位画布，保留所有已绘制像素的差异。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="测试"><table><thead><tr><th>测试</th><th class="num">帧数</th><th class="num">原始差异帧</th><th class="num">排除透明占位后</th><th>复录与原因</th></tr></thead><tbody><tr><td>七个组件</td><td class="num">1,135</td><td class="num"><a href="../overall-vue-090-react-404-20261226/visual/main-strict.json">616</a></td><td class="num"><a href="../overall-vue-090-react-404-20261226/visual/main-content.json">37</a></td><td>Tabs 共 630 像素，最大 1/255。<a href="../overall-vue-090-react-404-20261226/visual/main-aa.json">A 自比</a>有同一组差异，两次 B 均能匹配<a href="../overall-vue-090-react-404-20261226/visual/main-dual.json">双基线</a></td></tr><tr><td>离屏返回</td><td class="num">32</td><td class="num"><a href="../overall-vue-090-react-404-20261226/visual/return-strict.json">32</a></td><td class="num"><a href="../overall-vue-090-react-404-20261226/visual/return-content.json">18</a></td><td>四页返回当帧均未闪白。随后六帧的材质切换条在 Button、Select、Tabs 页分别有 174、296、272 个像素不同，最大 1/255。Slider 一致</td></tr><tr><td>官网与代码面板</td><td class="num">117</td><td class="num"><a href="../overall-vue-090-react-404-20261226/visual/routes-strict.json">117</a></td><td class="num"><a href="../overall-vue-090-react-404-20261226/visual/routes-content.json">47</a></td><td><a href="../overall-vue-090-react-404-20261226/visual/routes-dual.json">首次双基线</a>仍有 45 帧不同。<a href="../overall-vue-090-react-404-20261226/visual/routes-repeat.json">B 复录</a>仅剩更新日志 23 帧，页面本身增加了内容。首页动态场景和目录底部出现过较大差异</td></tr><tr><td>Tabs 与 TabBar 五种组合</td><td class="num">1,265</td><td class="num"><a href="../overall-vue-090-react-404-20261226/visual/tabs/strict.json">32</a></td><td class="num"><a href="../overall-vue-090-react-404-20261226/visual/tabs/normalized.json">7</a></td><td><a href="../overall-vue-090-react-404-20261226/visual/tabs/aa.json">A 自比</a> 6 帧、<a href="../overall-vue-090-react-404-20261226/visual/tabs/bb.json">B 自比</a> 5 帧。<a href="../overall-vue-090-react-404-20261226/visual/tabs/dual.json">首轮</a>和<a href="../overall-vue-090-react-404-20261226/visual/tabs/repeat.json">复录</a>对双基线仍分别有 5 帧和 2 帧差异，后者仅 hybrid TabBar，累计 29 像素，最大 2/255</td></tr><tr><td>Sweep 波纹、色带与 Gather</td><td class="num">669</td><td class="num"><a href="../overall-vue-090-react-404-20261226/visual/transitions/strict.json">0</a></td><td class="num">0</td><td>逐帧通过</td></tr></tbody></table></div>
+<p>首轮官网 B 录制中调试连接中断，保留已完整录完的两页，重启后补齐另三页。针对差异的复录重跑相同场景。不能把复录的一致性等同于每次录制均完全一致。</p>
+<p><a href="../overall-vue-090-react-404-20261226/visual/check-glass.log">玻璃与交互</a>、<a href="../overall-vue-090-react-404-20261226/visual/check-controls.log">表单控件</a>、<a href="../overall-vue-090-react-404-20261226/visual/check-tabs.log">Tabs</a>、<a href="../overall-vue-090-react-404-20261226/visual/check-transitions.log">转场</a>、<a href="../overall-vue-090-react-404-20261226/visual/check-site-routes.log">路由与加载恢复</a>、<a href="../overall-vue-090-react-404-20261226/visual/visibility-b.json">可见性与跨域</a>、<a href="../overall-vue-090-react-404-20261226/visual/check-visibility-components.log">动画进出视口</a>通过。原版 <a href="../overall-vue-090-react-404-20261226/visual/visibility-a.json">A 故障对照</a>在补发可见通知后超过了原先 6 秒等待，按原版着色器实际冷启动延长该步等待后复现了预期的缺陷，保留原判定与<a href="../overall-vue-090-react-404-20261226/visual/check-visibility-a.log">初次日志</a>。<a href="../overall-vue-090-react-404-20261226/visual/tasks.jsonl">执行清单</a>保留失败、复跑和像素差异退出码。</p>
+<h3>释放时刻的复核</h3>
+<p><a href="../overall-vue-090-react-404-20261226/visual/reentry.json">快速折返与长时间离屏</a>中，300 ms 后两者复用快照。长离屏时，Button 和 Slider 的私有画布从实际离屏通知到释放分别经过 2,962 ms 和 2,929 ms。<strong>都晚于 2,800 ms 的检查点</strong>。<a href="../overall-vue-090-react-404-20261226/visual/check-reentry.log">第一次</a>与<a href="../overall-vue-090-react-404-20261226/visual/check-reentry-retry.log">改为按通知计时后的第二次</a>均保留了到点未释放的失败。最后一次记录保持原检查点，另等到实际释放，区分延迟和未回收。2 秒是排队的宽限时间，实际执行仍受下一个渲染帧和浏览器调度影响。Button 两次点击为 true、false，Slider 两次拖动到 83、20。全部移出后共享缓冲缩至 1 × 1，返屏后重新绘制。</p>
+<h2>后续决策</h2>
+<p>优先调查 Select 首次展开中选项创建和定位产生的主线程工作，再复测 Slider 各阶段输入耗时。GPU 实验同时观察纹理、绘制、复制与像素，尤其留意多控件同步变化和大面积磨砂的代价。官网另外调查首页阻塞与目录请求数，在模拟高延迟下复测。将上游 4.0.5 的深色视觉改动与性能实验分开验收。</p></article>
+<article id="phase10"><div class="cap"><span>阶段 10</span><a href="10/README.md">Markdown ↗</a></div><h1>第十阶段 · Select 长帧、Slider 事件和首页阻塞</h1>
+<p>将第九阶段发现的等待拆为触发、选项挂载、绘制和提交。主表中的交互测试均为独立的四轮 A/B。除后文另列的集成实验外，A 都是第八阶段结束时的快照。每行取四对中位数，单位为毫秒。详见<a href="#method">计时口径</a>。</p>
+<h2>Select</h2>
+<p>保留<a href="10/label.patch">标签同步和样式调整</a>。选择后在关闭状态修改选项文案，触发器仍能显示当前名称。选项列表不继承弹层反复变化的定位变量。行数已到动画序号上限时，省去逐行读取序号。动画时长、选项顺序和原有搜索组件不变。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="对照"><table><thead><tr><th>对照</th><th class="num">A → B</th><th>判定</th></tr></thead><tbody><tr><td><a href="10/safe-site/ab.json">官网仅调整样式和序号</a> · 帧间隔 P99</td><td class="num">56.00 → 46.01</td><td>改善</td></tr><tr><td>同组 · 最长间隔</td><td class="num">287.45 → 267.20</td><td>未过门槛</td></tr><tr><td>同组 · 输入到后续帧</td><td class="num">65.15 → 57.25</td><td>未过门槛</td></tr><tr><td>同组 · GL 输出复制累计</td><td class="num">76.60 → 71.65</td><td>未过门槛</td></tr><tr><td><a href="10/label/select80.json">80 项加标签同步</a> · 帧间隔 P95</td><td class="num">31.18 → 25.98</td><td>改善</td></tr><tr><td>同组 · 最长间隔</td><td class="num">334.40 → 289.15</td><td>未过门槛</td></tr><tr><td><a href="10/label/select40.json">40 项</a> · 最长间隔</td><td class="num">328.20 → 246.80</td><td>未过门槛</td></tr><tr><td><a href="10/label/select8.json">8 项</a> · 最长间隔</td><td class="num">259.45 → 209.40</td><td>未过门槛</td></tr></tbody></table></div>
+<p>40 和 80 项的同步操作次数分别从 138.5 增到 146、120.5 增到 140，达到回退门槛。样式调整的<a href="10/safe-frames/strict.json">首次逐帧比较</a>中，191 帧里有两张整页截图不同，已绘制画布哈希全部相同。<a href="10/select-repeat/strict.json">第二次录制</a>的 191 帧截图和画布都相同。</p>
+<h3>哪些方案没有采用</h3>
+<ul><li><a href="10/select/select80.json">精简选项结构</a>、<a href="10/select-css/select80.json">CSS 试验</a>和<a href="10/safe/select80.json">仅限制样式传播</a>都没有稳定改善 80 项的最长帧。<a href="10/split/select80.json">拆分列表动画</a>使每帧脚本 P95 降至 18.91 ms，最长帧仍为 429.75 ms。</li><li><a href="10/touch.patch">触摸按下时准备列表</a>使 <a href="10/touch/select80.json">80 项</a>最长帧从 387.55 缩到 214.10 ms，<a href="10/touch/select40.json">40 项</a>从 293.75 缩到 195.30 ms。但 40 项最长事件耗时由 344 增至 396 ms。一次 <a href="10/events/trace-touch/a-select80.json">A</a> 和 <a href="10/events/trace-touch/b-select80.json">B</a> 的触摸记录中，松开事件从 80.1 推迟到 306.7 ms，点击冒泡从 418.9 推迟到 488.7 ms。缩短某一帧也可能把工作挪到更早的输入事件。</li><li><a href="10/items.patch">总是传入完整选项</a>在<a href="10/select-tests/mouse-items/search-failure.log">分组搜索</a>中应只显示两项，测试超时，现场记录三行。保留方案通过<a href="10/select-tests/mouse-label/b/fallback.json">鼠标与降级</a>、<a href="10/select-tests/mouse-label/b/keys.json">键盘</a>、<a href="10/select-tests/mouse-label/b/touch.json">触摸</a>及<a href="10/select-tests/mouse-label/b/virtual.json">虚拟点击</a>的检查。</li><li><a href="10/idle.patch">空闲时常驻整个列表</a>在 <a href="10/idle/select80.json">80 项</a>中使最长帧 326.55 → 135.95 ms、P99 44.52 → 34.35 ms。但加载阻塞 16 → 84.5 ms，静置时 GL 绘制从 0 升至每秒 241 次。<a href="10/idle/select40.json">40 项</a>每秒约 289 次。两组都不适合启用。<a href="10/events/trace-idle/b-select80.json">单次事件记录</a>表明大量工作在首次点击前已完成。</li></ul>
+<h3>空闲工作会拖慢其他输入</h3>
+<p>在<a href="10/idle-diagnosis/report.json">常驻列表的诊断页</a>里，预热 80 项时向另一个控件发出输入，等待时间从 68 增到 193.5 ms。将选项扩大至 500 项，等待从 78.9 增到 703.9 ms。这两项各是一次特定时机下的操作，不能用作普遍延迟。</p>
+<p>第二次试验<a href="10/prime.patch">限制预加载范围</a>。每个文档至多提前挂载一个没有搜索、分组的可见列表，仅接受 40 至 96 项，未展开时不挂载面板画布。A 为本轮的整合中间版，B 仅增加此项。两组的稳定空闲期都没有额外 GL 绘制。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="指标"><table><thead><tr><th>指标</th><th><a href="10/prime/select40.json">40 项</a></th><th><a href="10/prime/select80.json">80 项</a></th></tr></thead><tbody><tr><td>最长帧间隔</td><td>278.05 → 170.30，未过门槛</td><td>404.70 → 193.75，改善</td></tr><tr><td>最长输入事件</td><td>312 → 192，未过门槛</td><td>448 → 244，改善</td></tr><tr><td>加载阻塞时间</td><td>12 → 66，回退</td><td>15 → 111，回退</td></tr><tr><td>首次输入到后续帧</td><td>29.75 → 25.55，改善</td><td>28.95 → 33.75，回退</td></tr></tbody></table></div>
+<p><a href="10/prime-tasks.json">按首次玻璃绘制划分长任务</a>，A 在第一次玻璃绘制至加载窗口结束的区间内没有新长任务。B 每轮有一项，40 项时为 79–139 ms，80 项时为 122–167 ms。另做<a href="tools/prime-tasks.mjs">事后计算</a>，把从首次内容绘制到交互结束期间开始的长任务逐个减去 50 ms 并累计，40 项时 274 → 235.5 ms 未过门槛，80 项时 387.5 → 325 ms 过改善门槛。这个区间假定每个人都会展开列表。</p>
+<p><a href="10/prime-four/report.json">单独四轮复测</a>共 24 份观察。80 项的单列表在预热后打开，从输入到点击后首次动画回调为 381.9 → 271.6 ms。若同一时段点另一个按钮，从发出点击请求到回调出帧为 73.15 → 187.30 ms，同时挂载多个列表时为 72.70 → 164.60 ms，均达到回退门槛。这里将输入安排在预热发生的时段，无法估算普通浏览时的发生率。</p>
+<p>即使稳定空闲期不绘制，提前挂载仍会阻塞其他工作。选项预加载还引入第二个开关状态，在外部直接改变打开状态时可能与 SDK 脱节。没有合入这一路径。</p>
+<h3>紧凑模式和分组搜索</h3>
+<p>为紧凑模式和搜索同时开启的 Select 输入 North。<a href="10/filter-base/report.json">原行为</a>同时显示 South 组的同名选项与 North 组的三项，旧选项仍能参与交互。<a href="10/filter.patch">修正后</a>，搜索时由实际参与渲染的分组和选项管理匹配。紧凑但不搜索的触发器仍可按完整列表解析当前值。</p>
+<p>首次<a href="10/filter-proxy/report.json">八组测试</a>均能找到正确选项、关闭和重新打开。但浏览器向外返回响应式嵌套数组时，表单实际值以带数字键的对象传回，未通过数组比较。另两次<a href="10/prime-diagnosis/report.json">键盘诊断</a>与<a href="10/prime-pair/report.json">对照</a>分别遇到事件数组和提交对象的同类问题。补测在页面内先把每一项转成普通数组或对象。保留对顺序、事件次数和提交值的检查。</p>
+<p><a href="10/filter-check/report.json">修正序列化后</a>，四种使用方式各在 CSS 和 WebGL 下走了一次，8 组通过。也复测了两种预加载方案的<a href="10/prime-pair-keys/report.json">键盘与表单提交</a>，两组通过。<a href="13/contrast/filter-checked/report.json">标准颜色</a>与<a href="13/contrast/filter-checked-relative/report.json">相对颜色</a>两项独立测试各核对七个状态，包括清空查询后仍保持外部选中值。</p>
+<h3>复录与异常恢复</h3>
+<p>Select 同一版的两次录制在<a href="10/select-repeat/aa.json">基线</a>第 11 帧和<a href="10/select-repeat/bb.json">候选</a>第 86 帧各有一张截图不同，两组的画布哈希均相同。用两份基线核对第一份候选时，<a href="10/select-repeat/multi.json">第 86 帧</a>仍有 89,227 个像素不同，通道差最大 25/255。单独复录整组相同，不能把第一组差异删去。</p>
+<p><a href="10/edge/summary.json">边界测试</a>比较第八阶段和整合中间版。前者在 <a href="10/edge/a/loss.json">WebGL 上下文丢失后重新打开</a>等待弹层重建超时，后者通过<a href="10/edge/b/loss.json">故障恢复</a>和带有自定义触发器的 <a href="10/edge/b/select.json">SSR 交互</a>。同一套测试还检查 Slider、Switch 和 Counter。</p>
+<p><a href="10/prime-keys/report.json">修正数组序列化后的键盘复核</a>中，预热试验和对照都通过。另用第八阶段与整合中间版分别检查 9 组<a href="10/startup-cases/report.json">提前打开和状态切换</a>。共 18 组均满足各自的准备状态、选项和事件断言。包括玻璃就绪前打开、隐藏再显示、多列表、外部输入以及打开后卸载。这里每条路径只取一次结果，用于检验行为。</p>
+<h3>自定义选中标签</h3>
+<p>修正选中项改名时，曾让默认插槽覆盖调用方传给底层选择器的格式化函数。以两个原标签都为 <code>Shared</code> 的城市为例，调用方需要按不同的实际值显示 <code>City / south</code> 或 <code>City / north</code>。<a href="10/formatter/report.json">只改变插槽条件的对照</a>中，修正前的 6 组服务端渲染只通过未使用自定义文案的 2 组，12 组浏览器操作仅通过 4 组。</p>
+<p><a href="10/formatter.patch">修正后</a>继续使用自定义格式化函数，默认路径保留关闭时改名的修复。六组服务端渲染和 12 组浏览器操作全部通过，包括 <code>itemToLabel</code>、<code>item-to-label</code>、无格式化器，分别采用常规及自定义触发器。浏览器还检查水合、焦点、键盘打开、触摸点选、表单提交及动态启停格式化器。</p>
+<p>相同脚本在<a href="10/formatter-original/report.json">第八阶段原实现</a>中能通过六组初始服务端文案检查。浏览器动态操作只有 2/12 组完整通过。移除格式化函数后可能仍显示旧的自定义文案，关闭时改名也可能显示旧名称。最终要求两个场景同时满足。</p>
+<h2>Slider</h2>
+<p>试验了<a href="10/controls.patch">控件状态与颜色复用</a>和<a href="10/slider2.patch">滚动计数器与几何样式复用</a>。<a href="10/controls/slider.json">第一组 Slider</a>的上传次数由 205 降至 181，但复制累计从 116.05 增至 131.95 ms。第二组的<a href="10/slider-site/changes.csv">官网对照</a>中首次事件到达由 8.05 增至 8.70 ms，加载同步耗时从 1.40 增至 2.25 ms，两者均过回退门槛。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="拖动专项"><table><thead><tr><th>拖动专项</th><th class="num">首次按下到画布复制</th><th class="num">移动到复制</th><th class="num">移动到复制 P95</th></tr></thead><tbody><tr><td><a href="10/drag/summary.json">第一组</a></td><td class="num">18.45 → 20.45</td><td class="num">35.15 → 34.95</td><td class="num">45.90 → 48.85</td></tr><tr><td><a href="10/drag2/summary.json">第二组</a></td><td class="num">16.50 → 19.85</td><td class="num">33.10 → 32.90</td><td class="num">45.49 → 45.84</td></tr></tbody></table></div>
+<p>这里都没有超过改善门槛。移动指标止于滑块自己的画布复制返回。第二组<a href="10/slider-frames/strict.json">逐帧录制</a>中 Slider 的 137 帧完全相同，Counter 页有 101 帧不同，<a href="10/reel-repeat/strict.json">复录</a>仍有 102 帧不同。没有合入这两套试验补丁。</p>
+<p>Counter 的<a href="10/reel-repeat/aa.json">基线内对照</a>有 105 帧画布不同，<a href="10/reel-repeat/bb.json">候选内对照</a>仅一张截图不同。第二次候选与<a href="10/reel-repeat/multi.json">两次基线</a>仍有 96 帧未对齐。两次录制共同页只有 Counter，未用这次对照评判 Slider。</p>
+<h3>事件分段与 CPU 采样</h3>
+<p><a href="10/profile/summary.json">单独采样</a>每版两次，每次 24 个可信移动事件，比较第八阶段和第二组实验。该组开启了 JS 采样器，仅用于定位。事件分段各自取中位数，各段不能直接相加。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="阶段"><table><thead><tr><th>阶段</th><th class="num">A</th><th class="num">B</th></tr></thead><tbody><tr><td>事件时间戳到窗口捕获</td><td class="num">16.075</td><td class="num">16.175</td></tr><tr><td>窗口捕获到冒泡</td><td class="num">7.550</td><td class="num">7.625</td></tr><tr><td>冒泡到滑块画布复制返回</td><td class="num">5.350</td><td class="num">5.150</td></tr><tr><td>其中复制调用本身</td><td class="num">0.300</td><td class="num">0.350</td></tr><tr><td>整段中位数</td><td class="num">30.075</td><td class="num">30.100</td></tr><tr><td>整段 P95</td><td class="num">44.888</td><td class="num">47.508</td></tr></tbody></table></div>
+<p>在 A 的活跃采样中，捕获到冒泡约 90% 的调用栈经过 Vue 的 <code>flushJobs</code>，冒泡到复制约 37% 经过 <code>aimLight</code>。调用栈有重叠，这些比例不能相加，不能当作 GPU 用时。诊断构建打开隐藏源映射，191 份 JS 均有映射，128 个文件名与先前生产构建不同。同名文件未发现内容变化，见<a href="10/profile/manifest.json">清单</a>。每轮保留事件及压缩分析，不保留包含本地路径的原始浏览器跟踪。</p>
+<h2>首页大图的等待</h2>
+<p><a href="10/origin.patch">实验补丁</a>只改变超过一百万像素的图片在检查读取权限时采用的采样位置。仍在同一张画布上检查跨域污染。A 使用已整合多个优化的中间版，B 只改变这个分支。</p>
+<ul><li><a href="10/origin-trace/home-a.json">两次相反顺序的采样</a>中，第一次最长的单次 <code>getImageData</code> 调用从 316.5 变成 <a href="10/origin-trace/home-b.json">326.3 ms</a>。第二次先跑 <a href="10/origin-trace2/home-b.json">B</a>，再跑 <a href="10/origin-trace2/home-a.json">A</a>，A 为 332.3 ms，B 为 249.5 ms。这两次记录用于定位等待位置，不能推出平均收益。</li><li><a href="10/origin/ab.json">常规四轮 A/B</a>首次玻璃 2,138.3 → 2,119.8 ms，加载同步累计 391.25 → 380.20 ms，最长任务 1,071 → 1,080 ms，阻塞时间 2,582.5 → 1,529 ms。没有一项越过门槛。<a href="10/origin-site/home.json">另一次首页就绪</a>从 1,259.95 变为 1,191.95 ms，也未达门槛。</li><li><a href="10/origin-visibility.json">大图和跨域检查</a>通过，<a href="10/origin-visual/strict.json">21 帧比图</a>全部相同。没有采用额外的面积分支。</li></ul></article>
+<article id="phase11"><div class="cap"><span>阶段 11</span><a href="11/README.md">Markdown ↗</a></div><h1>第十一阶段 · 背景和磨砂复用</h1>
+<p>两项优化分别做了对照。背景复用针对已触发重新采样的组件。磨砂复用针对背景不变、灯光持续变化的卡片。没有给每张玻璃增加一份长期保存的 GPU 纹理。</p>
+<h2>背景绘制</h2>
+<p><a href="11/snapshot2.patch">第二版改动</a>沿用 Vue 八阶段的 DOM 遍历和跨域检查，只为符合条件的单个背景记录实际的 Canvas 2D 调用。记录覆盖尺寸、变换、位置、底色、渐变、形状和合成状态。连续两次完整记录一致且上一张纹理已提交时，省去从私有背景到公共画布的复制和上传。没有省去 DOM 遍历本身。</p>
+<ul><li>每个处于观察中的图层最多记 512 个数值或短字符串。录制中断、离屏回收、位移读区发生变化时丢弃失效记录。</li><li>遇到图片、文字、视频、实时画布、遮罩、未知绘图调用或不等的指令，继续绘制，随后 22 次走正常采集。比较前需重新建立基线。未用 DOM 节点身份推断像素不变。</li><li><a href="11/blocked.patch">纹理上传重试修正</a>针对自定义绘制器绕过安全预检的情形。浏览器拒绝上传时清空污染的暂存画布，下一次绘制强制完整上传。只有上传成功后才能复用该纹理。</li></ul>
+<h3>强制失效实验</h3>
+<p><a href="11/snapshot2/comparison.json">官网 Button 的四轮数据</a>在每个测试窗口重复使背景失效 32 次。8 份样本逐一确认触发重新采集、点击状态、视口、控制台和 WebGL 状态。采样结束后再读回像素，检查纯色、透明度、渐变、变换、同一画布或图片内容变化、文字以及移除媒体等 13 个检查点。明暗主题与跨域恢复另有专项验证。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="指标"><table><thead><tr><th>指标</th><th class="num">静态背景 A → B</th><th class="num">持续变化 A → B</th></tr></thead><tbody><tr><td>上传次数</td><td class="num"><strong>32 → 0</strong></td><td class="num">32 → 32</td></tr><tr><td>最大单帧脚本值，ms</td><td class="num"><strong>7.55 → 5.95</strong></td><td class="num">6.55 → 8.15</td></tr><tr><td>累计脚本，ms</td><td class="num">120.25 → 88.35</td><td class="num">134.70 → 135.75</td></tr><tr><td>最大帧间隔，ms</td><td class="num">9.45 → 10.95</td><td class="num">14.10 → 15.55</td></tr></tbody></table></div>
+<p>粗体表示超过项目改善门槛。两个窗口的累计脚本、最大帧间隔均未过门槛。静态窗口的输出复制也从 32 降至 0。这是刻意重复采集的压力场景，不能用来估计普通浏览时的缓存命中率。保留<a href="11/snapshot/comparison.json">第一版</a>以便比较动态背景的额外代价。</p>
+<h2>磨砂预处理</h2>
+<p><a href="11/frost.patch">改动</a>仅复用已经存在的最后一次预处理附件。需要同一个程序、同一份有效输入、相同步长、同样的非光照参数，且附件没有被其他绘制覆盖。标签、邻近透镜、滴状物和局部视口等场景回到原路径。释放资源、纹理更新和上下文丢失会使复用失效。没有放宽颜色、位置或光学参数的比较。</p>
+<p><a href="../../fixtures/frost">测试夹具</a>中每轮以相同轨迹模拟 96 次指针移动或按下与松开，最后核对点击回调、画布和 GL 错误。每项 4 对，共 40 份常规计时样本。两侧都已启用第十二阶段的卡片专用程序，唯一改变是是否复用预处理结果。GPU 查询另取 24 份，避免把计时探针成本混入常规结果。</p>
+<p>引擎只保留一张共享的 RGBA8 附件。它延续第八阶段的分配规则，分别增长到用过的最大宽和高，在视图全部离屏回收或分配失败时释放。代码里的 150,000 像素是启用预处理的面积门槛。当前没有对该附件另设像素上限，也没有测量驱动实际显存。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="场景"><table><thead><tr><th>场景</th><th class="num">预处理次数</th><th class="num">GL 绘制次数</th><th class="num">常规帧间隔 P95，ms</th></tr></thead><tbody><tr><td><a href="11/press/frosted.json">Frosted</a></td><td class="num">95 → 3</td><td class="num">190 → 98</td><td class="num">5.19 → 4.48</td></tr><tr><td><a href="11/press/hybrid.json">Hybrid</a></td><td class="num">95 → 3</td><td class="num">190 → 98</td><td class="num">4.33 → 4.40</td></tr><tr><td><a href="11/press/liquid.json">Liquid</a></td><td class="num">95 → 3</td><td class="num">190 → 98</td><td class="num">4.61 → 4.56</td></tr><tr><td><a href="11/press/pair.json">两张卡片交替</a></td><td class="num">167 → 144</td><td class="num">334 → 311</td><td class="num">7.58 → 8.00</td></tr><tr><td><a href="11/press/live.json">实时改变背景</a></td><td class="num">96 → 79</td><td class="num">262.5 → 241</td><td class="num">8.79 → 8.29</td></tr></tbody></table></div>
+<p>五组预处理和绘制次数均达到改善门槛。五组帧间隔 P95 均未过门槛。GPU 查询到的 GL 调用合计在 <a href="11/gpu-retry/frosted.json">Frosted</a> 从 11.479 降至 8.777 ms，在 <a href="11/gpu-retry/hybrid.json">Hybrid</a> 从 7.299 降至 5.561 ms，均过门槛。<a href="11/gpu-retry/pair.json">两张卡片</a>从 19.649 变至 19.307 ms，未过门槛。GL 计时不覆盖 Canvas 复制、合成或最终屏幕显示。出现 GPU 计时器失效时丢弃该次查询并重跑，初测资料留在 <a href="11/press-gpu">press-gpu</a>。</p>
+<h3>视觉核对</h3>
+<p><a href="11/press-fixed">固定时钟</a>从页面脚本启动前控制动画，每个场景记录 120 帧。Frosted、Hybrid、Liquid、双卡、实时背景和切换参数共 <strong>720 帧</strong>，逐帧比较各玻璃画布的尺寸和像素哈希，无差异。这里核对的是卡片画布，整页截图另见最终验收。</p>
+<p><a href="11/press-visual/live.json">首次录制</a>在页面实际运行后才接管时钟，实时背景有 77 帧哈希不同，<a href="11/live-aa/live.json">同版复录</a>未发现该差异。此组中两侧均执行了全部 120 次预处理。统一到页面加载前接管时钟后无差异，保留原结果，不据此断言所有非同步录制都会一致。</p>
+<h2>集成后复测</h2>
+<p>在第十四阶段的中间构建中叠加路由、面板、着色器和资源清理改动，再与第八阶段比较。重复了<a href="11/integrated/comparison.json">静态与移动背景</a>各 32 次失效的四对测试。静态场景的上传、mipmap 和 GL 绘制都从 32 降至 0，脚本累计从 113.90 降到 66.65 ms，帧间隔 P95 从 8.47 降到 4.40 ms。持续移动的背景仍上传和绘制各 32 次，脚本累计 124.45 → 125.40 ms 未过门槛，最慢帧脚本 6.00 → 7.05 ms 达到回退门槛。未据此推断实际页面的命中率。</p>
+<p><a href="11/upload-retry/summary.json">上传异常专项</a>让自定义绘制器绕过常规媒体检测。A 保留原来的上传失败路径，B 强制下次完整上传。每版分别取 15 个检查点，在静态和实时内容恢复、离屏释放及返屏时检查像素。两版均符合预设的故障或恢复断言。</p>
+<h2>采集失败与释放</h2>
+<p><a href="11/lifetime/summary.json">生命周期对照</a>模拟 CSS 背景可以显示、同一 URL 的匿名采样最初被拒绝的情况。旧实现只发起一次匿名采样，授权恢复后快照内仍为底色 <code>[199,22,48,255]</code>。加入<a href="11/lifetime.patch">重试与取消订阅</a>后共三次请求，最后读到图片的 <code>[13,197,62,255]</code>。失败后至少等待五秒，由下一次采集触发重试。没有持续轮询。</p>
+<p>同一测试里，慢速图片或大图解码一直未完成，连续挂载和卸载六次。单个仍挂载组件对一个等待中的来源只需一条订阅。旧版在所有组件移除后仍有 113 和 114 个回调，改后都为 0。已有订阅者的请求仍可继续。</p>
+<p><a href="11/frost-room/summary.json">磨砂分支的故障注入</a>抽取实际的分配与绘制分支，在初始化、已有缓存、扩大缓冲等情形模拟纹理或帧缓冲分配失败及附件不完整。第八阶段仅通过 3/11，加入<a href="11/attachment.patch">资源清理</a>后通过 11/11。无法建立预处理目标时释放半成品，恢复纹理单元 3 的占位纹理，用主着色器继续绘制。这组是离线状态检查，未耗尽物理显存。</p>
+<h3>真实 WebGL 上的故障注入</h3>
+<p>在浏览器的实际 WebGL2 上下文里分别模拟一次创建纹理返回空值、创建帧缓冲返回空值和附件不完整。<a href="11/frost-allocation/summary.json">对照数据</a>显示，原版在前两种场景都得到 GL 错误 1282，第二种还把准备失败误判为成功。第三种会保留无效的纹理和缓冲对象。修正后，三项都明确返回预处理不可用、撤销不完整的分配、恢复空白采样器，GL 错误为零。无故障的对照都能正常建立预处理目标。测试没有用尽实际设备的显存。</p>
+<p><a href="11/mixer-integrated/summary.json">合成器专项</a>将纹理绑定到帧缓冲，切换到其他目标，再删除该纹理并检查原附件。原版重新绑定后仍能读到旧像素 <code>[64,150,120,255]</code>。新版在释放前先解除附件关联，重新绑定后附件为空，与手动解绑的对照相同。</p>
+<h3>超过普通图片缓存容量</h3>
+<p>每次采集准备 202 个可见 URL。第一个跨域，其余 201 个同源。分别让跨域采样被拒绝或一直等不到结果，核对设置图像地址的次数、服务器收到的请求和实际显示。对照是已有重试逻辑的整合中间版，候选另加<a href="11/capacity.patch">单独记录待处理跨域来源与清理附近节点</a>。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="[浏览器对照](capacity/summary.json)"><table><thead><tr><th><a href="11/capacity/summary.json">浏览器对照</a></th><th class="num">改前</th><th class="num">改后</th></tr></thead><tbody><tr><td>被拒绝时设置匿名图片地址</td><td class="num">6</td><td class="num">1</td></tr><tr><td>被拒绝时服务器收到匿名请求</td><td class="num">6</td><td class="num">1</td></tr><tr><td>响应挂起时设置匿名图片地址</td><td class="num">6</td><td class="num">1</td></tr><tr><td>响应挂起时服务器收到匿名请求</td><td class="num">1</td><td class="num">1</td></tr></tbody></table></div>
+<p>响应挂起时浏览器已经合并了重复网络请求。新逻辑避免创建多余的 Image 实例。待处理索引最多保留 200 个独立跨域来源，超过容量时最早的来源可能被淘汰。五秒冷却只适用于仍有记录的失败项。</p>
+<p>同一测试保存离屏和丢失 WebGL 上下文两个时点的采集引用。<a href="11/capacity/a.json">改前</a>两次都能读到已经脱离文档的背景元素。<a href="11/capacity/b.json">改后</a>两组引用均为空。这里只检查渲染视图持有的引用。</p>
+<h2>整合后的离屏与返屏</h2>
+<p><a href="11/return.json">整合中间版</a>中，Button 和 Slider 短暂离屏 300 ms 再返回时均继续复用原有缓存。目标离屏 2,800 ms 时两者都观测到释放，返屏后按键状态为 true、false，滑块值分别达到 83、20。</p>
+<p><a href="11/texture-return.json">按原纹理编号追踪</a>，Button、Select、Slider 各释放 152,516、325,212、171,000 个原有纹理像素。Select 重新展开后能选中 express。统计仅包括跟踪到的 WebGL2 二维基础层，离屏后新进入视口的内容可能分配另外的纹理。</p>
+<h2>暗色卡片与专用着色器一起使用</h2>
+<p>早期的卡片夹具虽然切换了页面的深色类名，但首个不透明背景仍是浅蓝色。新增的独立页面将这层实际底色从 <code>#d4e5fa</code> 变为 <code>#111111</code>，同时核对玻璃识别出的主题、GL 的背景、色罩及面层参数。每版每种卡片各 168 帧，含移入光照、背景颜色和尺寸调整。</p>
+<p><a href="11/dark-pair/summary.json">首次严格测试</a>发现两处不同。<a href="11/dark-diagnostic/summary.json">逐像素诊断</a>保留严格结果，另按相同操作历史<a href="11/dark-diagnostic/review.json">复核</a>。指针松开后，直接读取的第一张显式 70% 图像还保留约 0.000067 的光强，切换色罩后光强为零。两版都由此出现 3,415 个不同像素，单通道最多差 6。按同样顺序逐项对照七个状态，两版图像全部相同。先切到零再切回 70% 时，候选的默认与显式色罩也相同。</p>
+<ul><li>径向边框卡片从 161 次预处理减到 15 次。168 帧与基线一致。</li><li>完整磨砂卡片从 163 次预处理减到 51 次。在缩放后的第六帧，坐标 (681, 493) 的绿色通道由 122 变为 121，其他像素一致。强制关闭候选的磨砂复用后，预处理次数回到 163，仍有相同的一处差异。候选开关复用前后的 168 帧全部相同。该差异无法归因于缓存命中。</li></ul>
+<p>这里保留了专用着色器及其首绘收益，接受这项已记录的单像素变化。此组启用了同步读回，不能用于估算实际帧率。</p>
+<h2>最终工作区复核</h2>
+<ul><li><a href="11/final-visibility.json">污染与恢复</a>在明暗两种主题下都确认污染源绘制数降到 0、同帧正常来源继续绘制。恢复跨域视频权限后再次绘制，Select 仍能通过触控和键盘选中 express。</li><li><a href="11/final-lifetime/summary.json">生命周期</a>每版检测 37 个状态，包含 6 次重复挂载和移除。恢复授权后工作区实测背景像素为 <code>[13,197,62,255]</code>。<a href="11/final-capacity/summary.json">202 个来源</a>的压力用例也通过。故障注入中预设的 CORS 拒绝单独记账，正式工作区两组均无额外错误。</li><li><a href="11/final-room/summary.json">磨砂分配</a>回放 11 个资源状态，原第八阶段正确处理 3 个，当前工作区正确处理 11 个。<a href="11/final-alloc/summary.json">真实 WebGL 上下文</a>中模拟纹理、帧缓冲或附件失败后，检查均回退到默认帧缓冲。<a href="11/final-mixer/summary.json">混合器</a>在释放前解除附件，未遗留丢失的上下文。这类注入不能代表物理内存耗尽时的全部行为。</li></ul>
+<p><a href="11/dark-final/summary.json">暗色严格复测</a>仍未通过。将显式色罩和回退色罩置于相同的光照历史后，<a href="11/dark-final-diagnostic/review.json">七种状态</a>全部匹配。缩放后第六帧的单像素差异仍在，关闭复用后也存在。保留<a href="11/dark-final-diagnostic/summary.json">完整对照</a>及失败标记，未用单色阶容差改写原判定。</p></article>
+<article id="phase12"><div class="cap"><span>阶段 12</span><a href="12/README.md">Markdown ↗</a></div><h1>第十二阶段 · 着色器和密集控件</h1>
+<p>同一台 Windows 电脑，Chrome 159 无头模式，D3D11、RTX 5060 Ti。计时组采用 393 × 780 触屏、DPR 2、CPU 六倍降速、GPU 全速。每项 4 对，顺序 AB、BA、AB、BA。帧录制、GPU 查询与常规计时分开执行。</p>
+<h2>卡片专用着色器</h2>
+<p><a href="12/card.patch">完整卡面</a>和<a href="12/frame.patch">独立径向边框</a>各使用一个更小的程序。完整卡面要求单个圆角矩形、整面覆盖、无水滴和局部折射等。独立径向边框还要排除相邻透镜、其他光源和局部视口。其他组合保留原程序。新程序按需链接。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="独立场景"><table><thead><tr><th>独立场景</th><th class="num">首次玻璃 A → B，ms</th><th>性能判定</th></tr></thead><tbody><tr><td><a href="12/card-full/frosted.json">整面 Frosted</a></td><td class="num">17,441.85 → 1,013.00</td><td>改善 94.2%</td></tr><tr><td><a href="12/frame-full/frame.json">独立径向边框</a></td><td class="num">16,799.40 → 2,535.40</td><td>改善 84.9%</td></tr><tr><td><a href="12/card-full/hybrid.json">Hybrid 对照</a></td><td class="num">2,375.30 → 2,393.55</td><td>未过门槛</td></tr></tbody></table></div>
+<p>从导航到首次 GL 输出复制。A 是第八阶段在独立页面上的通用程序。卡面实验的 B 只含卡面程序改动。边框实验的 B 包含两个专用程序，测试形状只命中边框程序。这里只能说明特定卡片和当前驱动的首绘差异。官网还有其他组件先启动的着色器，不能将这里的耗时当作所有用户的等待时间。</p>
+<ul><li><a href="12/card-visual">整面</a>和<a href="12/frame-visual">边框</a>各覆盖不变参数与中途调整两组。共 480 帧，比较卡片输出画布尺寸和像素哈希。四组均相同。</li><li>对内置形状组合及自定义参数另做离线分派验证。额外加入<a href="12/bezel.patch">极小参数保护</a>，防止 JavaScript 中大于零的自定义 bezel 在传入 GPU 单精度浮点数后变成零。小于 0.25 CSS 像素时继续使用通用程序。</li></ul>
+<h2>多个开关同时切换</h2>
+<p><a href="12/reuse.patch">同帧复用</a>只允许紧邻且同一次调度里的两个开关共用一次绘制。按实际单精度参数、几何、DPR、填充、前后裁剪位置、主题、材质和光照判断，发生按压或独立指针光时各画各的。后一个开关保留自己的模型、运动和背景。单独更新前补传尚未同步的纹理，不跨帧读另一个组件的展示画布。</p>
+<p><a href="12/reuse">独立开关实验</a>只包含 Switch 改动。表中计时单位为毫秒，非整数次数为四轮中位数。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="指标"><table><thead><tr><th>指标</th><th class="num"><a href="12/reuse/switch-10-all.json">10 个同时切换</a></th><th class="num"><a href="12/reuse/switch-30-all.json">30 个同时切换</a></th></tr></thead><tbody><tr><td>GL 绘制次数</td><td class="num">1,086 → 494</td><td class="num">1,249.5 → 295</td></tr><tr><td>纹理上传面积，百万像素</td><td class="num">3.25 → 1.30</td><td class="num">4.559 → 0.899</td></tr><tr><td>脚本累计</td><td class="num">878.00 → 720.15</td><td class="num">1,057.05 → 755.20</td></tr><tr><td>GL 输出复制累计</td><td class="num">319.75 → 221.20</td><td class="num">405.40 → 253.70</td></tr><tr><td>复制次数</td><td class="num">1,086 → 1,828</td><td class="num">1,249.5 → 2,820.5</td></tr><tr><td>全窗口帧间隔 P95</td><td class="num">9.303 → 6.250</td><td class="num">3.30 → 9.34</td></tr><tr><td>最长间隔</td><td class="num">45.25 → 51.60</td><td class="num">101.60 → 89.15</td></tr></tbody></table></div>
+<p>前四行均达到改善门槛。两组的复制次数都增加。10 个同时切换时全窗口 P95 改善，30 个时该项回退。最长间隔均未过门槛。现有控件脚本在按下后等待 4.5 秒，期间还包括大量没有实际输出的动画帧。较快完成一笔复制可能让同一段动画得到更多次输出。这里不能用复制次数直接反推卡顿。</p>
+<p><a href="12/active">补测</a>保留整段统计，并另外选择有 GL 输出复制的帧。该实验包还含独立的 Radio 方案。10 个开关同时变化时，输出帧间隔 P95 从 15.105 降到 9.40 ms，30 个时从 47.237 降到 19.925 ms，均越过改善门槛。30 个的全窗口 P95 仍从 3.30 增加至 9.30 ms。单个开关及只切换 10 个中的第一个，脚本、复制和输入均未过门槛。两种计时窗口都保留。</p>
+<h3>GPU 计时与画面</h3>
+<ul><li>只在独立场景加入 GPU 查询，检查 disjoint、待返回查询和 drawArrays 次数。<a href="12/gpu-reuse/gpu-switch-30-all.json">30 个</a>的 mipmap GPU 时间从 71.130 降至 15.254 ms，绘制从 5.339 降至 1.313 ms。<a href="12/gpu-reuse/gpu-switch-10-all.json">10 个</a>分别从 34.702 降至 18.515 ms、2.623 降至 1.819 ms。GPU 上传时间未过门槛。</li><li>开启逐调用查询后，10 个开关的输入至后续帧时间戳从 13.0 增至 16.3 ms，达到回退门槛。常规补测 14.5 → 14.0 ms 未过门槛。两种模式的数值分开解读。</li><li><a href="12/reuse-matrix/comparison.json">8 个开关视觉矩阵</a>里触屏 DPR 2 和桌面 DPR 1.25 分别录制 121 帧、968 个画布哈希，全部相同。固定进度时两组复制次数均为 790，实际 GL 绘制从 790 降到 349 和 368。</li></ul>
+<h3>不含 Radio 试验的复测</h3>
+<p>第二次使用与<a href="12/reuse/builds.json">开关单项</a>逐个文件哈希相同的<a href="12/reuse-active/builds.json">构建</a>，在探针中另记有实际输出的帧。下面的结果不与上面的轮次合并。</p>
+<ul><li><a href="12/reuse-active/switch-10-all.json">10 个同步</a>时，输出帧间隔 P95 从 14.065 降到 9.40 ms，但首次输入至绘制从 12.25 增到 15.10 ms，至下一帧时间戳从 11.75 增到 15.70 ms。三项均过门槛，不能用动画持续期间的改善抵消首帧等待。</li><li><a href="12/reuse-active/switch-30-all.json">30 个同步</a>时，输出帧间隔 P95 从 40.015 降到 18.705 ms，脚本累计从 1,066.90 降到 753.45 ms，复制累计从 416.45 降到 251.00 ms。全窗口 P95 从 3.30 增到 9.35 ms，仍有回退。</li><li><a href="12/reuse-active/switch-10-one.json">仅切换十个中的一个</a>及<a href="12/reuse-active/switch.json">单开关</a>保留作对照。独立 GPU 计时里，10 个同步的上传、mipmap 和绘制三项合计从 41.909 降到 22.319 ms，30 个从 83.025 降到 21.801 ms。计时合计先逐轮求和再取中位数，不含复制、合成和显示。见<a href="tools/gpu-total.mjs">计算脚本</a>和<a href="12/timed-operations.json">逐轮结果</a>。</li></ul>
+<h2>Checkbox 的局部绘制</h2>
+<p><a href="12/check.patch">复选框</a>按当前和上一帧的透镜、阴影以及底图变化确定范围。仅在几何和纹理可用时缩小 WebGL 绘制及 2D 复制，首次绘制和尺寸变化保留完整路径。</p>
+<ul><li><a href="12/check/checkbox.json">第八阶段与单项改动</a>的着色和复制区域都从 4.534 降到 3.806 百万像素，减少 16.1%。主线程的上传累计从 79.75 降到 75.20 ms。上述指标均通过改善门槛。</li><li><a href="12/gpu-check/gpu-checkbox.json">逐调用 GPU 查询</a>中，绘制从 2.955 降到 2.270 ms，上传从 41.177 降到 8.980 ms，mipmap 从 3.121 增到 16.814 ms。三项合计 47.080 → 28.091 ms。开启查询的脚本累计 754.20 → 905.05 ms，达到回退门槛。单个 GL 调用可能承担排在前面的操作，分项的变化不能直接用来判断瓶颈。</li><li><a href="12/checkbox-matrix/comparison.json">逐帧矩阵</a>同时覆盖触摸屏和分数 DPR。每种环境 169 帧、6 个控件，共 2,028 个画布哈希，另有 26 对截图。两版全部匹配。</li></ul>
+<h3>另一批四轮结果</h3>
+<p><a href="12/check-repeat/checkbox.json">不启用 GPU 查询</a>时，着色和复制区域再次减少，4.543 → 3.710 百万像素。脚本累计 571.45 → 628.75 ms 达到回退门槛，第一组对应的 580.30 → 588.00 ms 未过门槛。两组输入至下一帧以及有实际输出的帧间隔 P95 均未过门槛。</p>
+<p><a href="12/gpu-check-repeat/gpu-checkbox.json">开启 GPU 查询</a>时，三项累计 48.027 → 30.309 ms，脚本累计 775.80 → 926.65 ms，都达到对应的变化门槛。该组的 GPU 绘制 3.002 → 2.063 ms、上传 40.857 → 8.609 ms、生成 mipmap 3.881 → 19.181 ms。两轮实验中，GPU 所测三项合计都下降，记录这些操作时的脚本时间都增加。</p>
+<h3>不同数量同时切换</h3>
+<p><a href="12/check-many/checkbox-1-all.json">单个</a>、<a href="12/check-many/checkbox-8-all.json">8 个</a>、<a href="12/check-many/checkbox-24-all.json">24 个</a>各 4 对。用一次真实按下触发所有模型变化，逐轮检查选中数量、交互记录、WebGL 及视口。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="同步数量"><table><thead><tr><th class="num">同步数量</th><th class="num">着色及复制面积，百万像素</th><th class="num">脚本累计，ms</th><th class="num">单次复制，ms</th><th class="num">输出帧间隔 P95，ms</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">2.238 → 1.870</td><td class="num">297.95 → 301.20</td><td class="num">0.203 → 0.189</td><td class="num">3.200 → 3.200</td></tr><tr><td class="num">8</td><td class="num">4.404 → 3.506</td><td class="num">533.00 → 541.15</td><td class="num">0.260 → 0.274</td><td class="num">12.598 → 12.777</td></tr><tr><td class="num">24</td><td class="num">4.926 → 3.941</td><td class="num">625.55 → 642.25</td><td class="num">0.288 → 0.310</td><td class="num">34.090 → 34.407</td></tr></tbody></table></div>
+<p>三个数量下，面积和单次复制耗时的变化都过线，后者在 8、24 个时回退。单个复制累计 50.95 → 47.00 ms 有改善。8 个时上传累计 82.35 → 75.35 ms 有改善。三组脚本累计、输出帧间隔 P95、按下至下一帧均未过门槛。考虑到两组 GPU 试验和三种数量下的面积变化，保留局部绘制。不保证每个场景的脚本耗时下降。</p>
+<p><a href="12/check-combined/comparison.json">整合后第一次矩阵</a>在分数 DPR 下有 67 帧未满足相同绘制顺序的严格要求。<a href="12/check-combined/order.json">逐帧核对</a>显示控件集合、尺寸、绘制及上传次数、选择状态均一致。差异出在同一帧内多个目标的复制先后次序。2,028 个画布哈希和 26 对截图均相同。</p>
+<p>对分数 DPR 的同一组合再<a href="12/check-combined-again/order.json">单独复录</a>时，1,014 个画布哈希、13 对截图和 169 帧的复制顺序都一致。</p>
+<h2>Slider 的纹理层级</h2>
+<p>在包含前几项优化的中间版本上，单独<a href="12/lod.patch">限制 Slider 轨道生成的纹理层级</a>。按静止模糊、边缘模糊和屏幕缩放计算上界。底图以原分辨率采样，额外保留一级给自动选择层级的路径。同一张纹理只会提高上限，防止来回拖动反复改变深度。</p>
+<ul><li><a href="12/range.json">离线参数检查</a>覆盖 224,952 组单精度运算，未出现显式采样超出所设上限。<a href="12/lod-matrix/comparison.json">实际画布和截图</a>覆盖桌面、分数 DPR 和触屏。每组 133 帧、4 个滑块，合计 1,596 个哈希和 33 对截图均匹配。包括改变宽度、改变模糊强度、连续拖动和重建纹理。</li><li><a href="12/gpu-lod/gpu-slider.json">单个滑块</a>生成 mipmap 的 GPU 记录从 15.669 降至 9.175 ms，<a href="12/gpu-lod/gpu-slider-8-all.json">8 个同步</a>从 62.744 降至 39.917 ms，均达到改善门槛。8 个时 GPU 上传累计 6.940 → 8.699 ms 达到回退门槛。上传、mipmap 和绘制三项的逐轮合计中位数分别为 20.513 → 15.300 ms 和 75.962 → 54.422 ms，只有前者通过门槛。</li><li><a href="12/lod/slider.json">常规单个</a>和<a href="12/lod/slider-8-all.json">常规 8 个</a>未测到达到门槛的变化。<a href="10/drag-lod/summary.json">官网拖动专项</a>中，移动到画布复制从 30.625 变为 31.325 ms，P95 从 42.563 变为 44.568 ms，两项也未过门槛。</li></ul>
+<p>画布矩阵的常规操作段按纹理尺寸估算，非零层级的像素总数在桌面、分数 DPR、触屏分别减少 6.0%、3.1%、1.5%。测试另将磨砂参数从低值调到极大值再恢复，此时需要增加纹理层级。把极端操作也算入，三组的完整上传次数均为 24 → 36，生成 mipmap 的次数为 262 → 274，像素总数反而增加。实际分配由驱动决定。</p>
+<h3>第二次 LOD 对照与底图复用</h3>
+<p><a href="12/gpu-lod-repeat/gpu-slider.json">单个控件</a>的 mipmap GPU 累计耗时在复测中为 13.405 → 10.995 ms，未过门槛。<a href="12/gpu-lod-repeat/gpu-slider-8-all.json">8 个同步</a>为 64.436 → 40.178 ms，仍有改善。上传累计 7.481 → 7.827 ms，这次没有达到回退门槛。开启 GPU 查询时，单个控件的按下到绘制从 15.25 → 11.30 ms，达到改善门槛。关掉逐调用查询的<a href="12/lod-repeat/slider.json">单个</a>与<a href="12/lod-repeat/slider-8-all.json">8 个</a>均无过门槛的变化。<a href="10/drag04/summary.json">另测官网拖动</a>时，移动至 Slider 自身复制中位数 31.70 → 31.125 ms，P95 为 41.21 → 40.633 ms，两项都未过门槛。</p>
+<p>随后<a href="12/level-zero.patch">改变层级加深时的处理</a>，轨道不变时，直接从已提交的基础层生成更多层级。保留轨道变化、待上传和全新纹理的更新逻辑。</p>
+<p><a href="12/lod-base-level/comparison.json">再与第八阶段比对</a>，三个 DPR 档位共 1,596 个画布哈希、33 对截图都相同。手动调高模糊强度时，12 个滑块均在提高了层级上限的同时保留原有底图版本。每档完整上传从实验版的 36 次回落到与基线相同的 24 次。极端调参仍要多生成 12 次 mipmap。包含这段操作时，估算的非零层像素量依次增加约 0.9%、2.8%、4.1%。</p>
+<p><a href="12/lod-combined/comparison.json">较早一次整合测试</a>中桌面 DPR 1 与 1.25 在尺寸变化后第一帧各有 4 个画布尺寸不同，下一帧都一致。发生在第一次读取时，桌面画布宽 354 与 327，分数 DPR 为 443 与 409。33 对检查点截图相同。</p>
+<h3>复用底图后的四轮计时</h3>
+<p>与第八阶段单页夹具对照。单位为毫秒，合计按每轮实际三项之和再取中位数，详见<a href="12/timed-operations.json">逐轮 GPU 数据</a>。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="指标"><table><thead><tr><th>指标</th><th class="num"><a href="12/gpu-level-zero/gpu-slider.json">单个 Slider</a></th><th class="num"><a href="12/gpu-level-zero/gpu-slider-8-all.json">8 个同步</a></th></tr></thead><tbody><tr><td>GPU 生成 mipmap</td><td class="num"><strong>14.194 → 7.764</strong></td><td class="num"><strong>66.673 → 41.933</strong></td></tr><tr><td>GPU 上传</td><td class="num">2.713 → 2.222</td><td class="num">6.045 → 9.068，回退</td></tr><tr><td>GPU 绘制</td><td class="num">2.546 → 2.618</td><td class="num">5.468 → 5.266</td></tr><tr><td>GPU 三项合计</td><td class="num"><strong>19.714 → 12.737</strong></td><td class="num"><strong>78.367 → 56.682</strong></td></tr><tr><td>开启查询时，输出帧间隔 P95</td><td class="num">6.30 → 6.30</td><td class="num"><strong>57.510 → 50.435</strong></td></tr><tr><td>关闭查询时，输出帧间隔 P95</td><td class="num"><a href="12/level-zero/slider.json">3.910 → 4.725</a></td><td class="num"><a href="12/level-zero/slider-8-all.json">39.15 → 39.77</a></td></tr></tbody></table></div>
+<p>粗体达到改善门槛。常规计时中，单个和 8 个同步的所有指标都未达到变化门槛，包括输入到下一帧的 14.80 → 14.25 和 12.65 → 16.65。保留限制 mipmap 深度的做法，同时记录 8 个同步时 GPU 上传的增加。这几组实际拖动不含人为调高磨砂强度的步骤，不能将常规拖动的全部变化归因于最后一项底图修正。</p>
+<p><a href="12/lod-aa/comparison.json">第八阶段两次录制</a>相互吻合。同一个<a href="12/lod-bb/comparison.json">候选版的两次录制</a>里，触屏首个 resize 帧的 4 张画布也出现尺寸差异，后一帧恢复一致。改为在页面上先等浏览器的原生 ResizeObserver 确认四个容器都到达新宽度，再按同一时钟比较。<a href="12/lod-aligned/comparison.json">对齐尺寸通知的对照</a>中，1,596 个哈希与 33 对截图完全吻合。原始录制的首帧差异保留。此项不能证明从变更布局到尺寸通知的实际时长一致。</p>
+<h2>交错使用三种控件</h2>
+<p><a href="12/mixed-retry/comparison.json">同屏混合测试</a>把 6 个 Switch、1 个 Checkbox 和 1 个 Slider 交错排列，使用触屏 DPR 2 和桌面 DPR 1.25。每组 16 个检查点，包含独立光照、补传底图、局部裁剪、加深模糊、离屏返回和 WebGL 恢复。两档同步绘制次数都由 8 次降到 5 次。共 256 个画布哈希全部相同。测试打开了减少动态效果和同步读回，用于确认正确性。</p>
+<p><a href="12/mixed/comparison.json">首轮脚本</a>假设所有滑块都有显式 <code>aria-valuenow</code>，读到空值时误判为 0，未取得有效画面。实际控件为原生范围输入框，复测读取 <code>valueAsNumber</code> 并与模型比较。</p>
+<h2>Radio 的取舍</h2>
+<p><a href="12/mip/radio.json">局部上传</a>将上传面积从 6.859 降至 1.556 百万像素，主线程上传时间从 166.45 降至 131.25 ms。<a href="12/radio-full/radio.json">保守版本</a>保留完整上传，只在可复用时跳过，面积降到 5.269 百万像素。两者的帧间隔和输入至下一帧均未过门槛。<a href="12/gpu-mip/gpu-radio.json">GPU 专项</a>的 mipmap 时间变化也没有达到门槛。</p>
+<p>两版分别进行触屏和分数 DPR 录制。每组 143 帧、8 个实例。初次<a href="12/radio-matrix/comparison.json">局部版</a>触屏有 48 个哈希不同，<a href="12/radio-conservative/comparison.json">保守版</a>有 38 个。部分差异也在同一版的不同录制出现。<a href="12/radio-observed.json">逐帧归因</a>显示分数 DPR 一处低透明度边缘原始通道差可达 13/255，预乘后仅透明度相差 1/255。触屏仍有未能匹配已录基线的哈希。决定保留第八阶段的 Radio 路径。</p>
+<h2>合并后校验</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="专项"><table><thead><tr><th>专项</th><th>最终复查</th></tr></thead><tbody><tr><td><a href="12/checkbox-final/comparison.json">Checkbox</a></td><td>触屏、分数 DPR 各 169 帧。合计 2,028 个画布哈希和 26 对页面截图全部相同，绘制顺序也相同。目标复制面积分别减少 20.45% 和 17.92%。</td></tr><tr><td><a href="12/mixed-final/comparison.json">交错控件</a></td><td>两种环境各 16 个状态，256 个画布哈希匹配。8 个控件同时更新时，绘制次数从 8 次变为 5 次。</td></tr><tr><td>Switch <a href="12/reuse-final/touch.json">触摸</a>和<a href="12/reuse-final/fractional.json">分数 DPR</a></td><td>检查复用、可见性、实例属性以及丢失上下文时的后备处理，均通过。</td></tr><tr><td>Slider <a href="12/lod-final/comparison.json">自然通知时序</a></td><td>桌面和分数 DPR 完全相同。移动尺寸改变时，第一个采样帧的 4 个画布哈希不同，其余一致。严格测试未通过。</td></tr><tr><td>Slider <a href="12/lod-final-synced/comparison.json">等待 ResizeObserver 后</a></td><td>3 个环境各 133 帧，共 1,596 个画布哈希和 33 对截图都匹配。结果支持尺寸生效后的画面一致，保留原来通知前后的瞬时差异。</td></tr></tbody></table></div>
+<p>对应的两组 Slider 测试都包含自定义模糊参数。限制生成的最高级别可以缩减工作量，但不保证调用次数同时下降。</p></article>
+<article id="phase13"><div class="cap"><span>阶段 13</span><a href="13/README.md">Markdown ↗</a></div><h1>第十三阶段 · 深色面板与降级恢复</h1>
+<p>从最初移植的 <a href="https://github.com/bilalgursen/liquid-glass/commit/476bd84cf60d344ce76c76625bfde2ece43bfe4b">476bd84</a> 到 React 4.0.4 的性能差异见<a href="#phase9">第九阶段</a>。视觉参照使用已经合入的 <a href="https://github.com/bilalgursen/liquid-glass/pull/188">4.0.5 PR #188</a> 和 <a href="https://github.com/bilalgursen/liquid-glass/commit/2107a389cc0afecacc98e94c3ebb935123eea4d9">2107a38</a>，不把未合并的提案算作该版本行为。</p>
+<h2>外观范围</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="场景"><table><thead><tr><th>场景</th><th>默认表现</th></tr></thead><tbody><tr><td>深色 Hybrid、Frosted</td><td>面板采用 <code>#333333</code>，tint 为 70%</td></tr><tr><td>深色 Liquid</td><td>沿用原有面板和 CSS 后备色，组件库默认仍是 Liquid</td></tr><tr><td>浅色页面</td><td>保留原有材质及默认色</td></tr><tr><td>局部材质与子菜单</td><td>按所在组件和当前 Provider 求值，切换后更新</td></tr><tr><td>显式配置</td><td>保留 tint 为 0 的情况、颜色、边框、optics.dark 和局部选项</td></tr></tbody></table></div>
+<p>覆盖 Menu、DropdownMenu、Popover、Select、Dialog、Toast、Accordion。没有给普通按钮、全站背景或所有玻璃卡片统一加灰。Vue 侧也处理了嵌套菜单、异步提示、SSR 及无 WebGL 后备，以免在打开过程中或恢复后切回错误的文字颜色。</p>
+<h2>从试验中发现的问题</h2>
+<ul><li><strong>WebGL 丢失后的菜单交互。</strong> 在没有恢复上下文、打开前丢失或打开中丢失时，菜单或下拉列表有可能在 DOM 中存在却看不到。让触发器与弹出层切换到同一个可用引擎，使用后备样式保证可操作。<a href="13/recovery/summary.json">明暗两组受控复现</a>中第八阶段通过 6/18，修复后通过 18/18。<a href="13/lifetime-recovery/summary.json">叠加引擎清理后</a>通过 18/18。<a href="13/popover/summary.json">Popover</a>的 10 个独立场景全部通过。</li><li><strong>显式白色 tint 的文字可读性。</strong> 首版 <a href="13/contrast/original/report.json">CSS 面板检查</a>有 40/60 项未通过。调整后，<a href="13/contrast/next/report.json">支持 contrast-color 的浏览器</a>和<a href="13/contrast/next-relative/report.json">仅相对颜色的分支</a>都满足 60/60 项面板断言。这里根据测试背景、前景和合成色计算对比度，不代表对任意背景的无障碍认证。三个早期报告内另有一个独立的分组搜索错误，单列在<a href="#phase10">第十阶段</a>。</li><li><strong>多处传入颜色和强度。</strong> 中间版<a href="13/contrast-explicit/panels.json">显式参数矩阵</a>通过 104 项，<a href="13/contrast-ssr/results.json">服务端渲染与水合</a>通过 10 组。随后增加了<a href="13/custom.patch">浅色页面保护</a>，用于检查浅色页面中仅指定暗色参数的情况。</li><li><strong>原版比图的预期值。</strong> 首次<a href="13/settled-a/panels.json">旧版参数检查</a>有 7 项把深色 Hybrid/Frosted 的 Toast 和 Accordion 当作 Liquid 检查。原版 GlassLayer 实际使用非 Liquid 的 face 分支，额外玻璃 tint 为 0。已将旧版断言改为同时验证材质分支和强度。保留首次失败记录与复录，不对候选版调低要求。</li></ul>
+<h2>浅色、Liquid 与自定义参数</h2>
+<p>第八阶段和初次集成版相比，<a href="13/light-before/report.json">48 项小样</a>有 10 项不同。主要是浅色页显式使用黑色色罩时，边框或磨砂参数跟着深色面板一起变了。修改后继续在 Dialog、Alert、Toast 和两种 Accordion 上检查浅色的三种材质、深色 Liquid 和不指定 Provider 的情形。</p>
+<p><a href="13/light-after/report.json">初次大矩阵</a>原定 450 项。实际记录到 60 项有效对照，均吻合。另外 390 项缺少可用对照，不能用来判断视觉。连续修改仅在深色下才生效的参数时，新版能略过输入不变的绘制，但测试要求每一次变更后必须捕获新画布。后续测试在每两项之间先提交另一种颜色，仍要求两版都提交新的目标画布。</p>
+<p>当调用方传入 <code>tint=0</code>，又在 <code>optics.dark</code> 中保留一个值为 <code>undefined</code> 的 <code>tint</code> 键，早期实现会回到默认的 70%。<a href="13/optional.patch">修正</a>使未定义的属性沿用上层配置，显式零值仍然有效。<a href="13/optional.json">48 组表达式检查</a>只有 18 组空值配置的结果改变。这里核对的是中间参数，实际合成另验。</p>
+<h3>外部传入可选参数和丢失上下文</h3>
+<p><a href="13/optional-inputs/unpatched/report.json">未修正的早期整合版</a>在服务端渲染、客户端挂载与原地切换的 67 个检查点中只通过 40 个。将 16 组参数分别独立渲染后，<a href="13/optional-inputs/overlay/report.json">修正可选参数的临时版本</a>和<a href="13/optional-inputs/integrated/report.json">整合版本</a>都通过 48 项 SSR、64 项客户端检查。这部分把每种配置作为初始状态，原地切换另验。</p>
+<p>随后强制 WebGL 上下文丢失，切换深色默认面板至浅色，再另测显式白色色罩至 Liquid 默认。Accordion 两种样式、Dialog 和 Toast 各测试两次。初版会沿用失效前的文字颜色，<a href="13/optional-inputs/overlay/post-loss.json">8 项均未通过</a>。<a href="13/tone-loss.patch">清理过期标记</a>后，<a href="13/optional-inputs/integrated/post-loss.json">8 项均通过</a>。前四项文字变为深灰，后四项为白色。</p>
+<h3>确认第八阶段的实际颜色</h3>
+<p><a href="13/settled-a/panels.json">第一份基线检查</a>中有 7 个参数断言失败，均为 Accordion 与 Toast。初始判断把深色面板都当成 Liquid 的黑色色罩。查看第八阶段的 GlassLayer 后发现，这两个组件的非 Liquid 材质走另一条路径，WebGL 采用面层颜色，显式 tint 为零。调整基线的预期值后重新录制，未修改第八阶段的组件。</p>
+<p><a href="13/settled-original/panels.json">复核后的基线</a>共 100 项，99 项在 2.5 秒内取得结果。WebGL 子菜单一项等待 15.94 秒后才取得画面，最终参数符合原实现。候选另加 30 项显式参数测试。<a href="13/settled-b/panels.json">中间版</a>的 130 项都在时限内完成。<a href="13/pilot2.json">两组各 60 张截图的比较</a>中，预期维持原样的 28 组浅色与 Liquid 场景都符合要求。采集画面时允许追加等待，等待时间不能代替正式性能对照。</p>
+<h3>早期浅色页面录制</h3>
+<p><a href="13/frames/strict.json">首录</a>在七个页面的 1,415 帧中发现三个差异帧。另对 Accordion、Menu 和 Toast <a href="13/frames-repeat/strict.json">复录 619 帧</a>，已绘制画布哈希全部对齐。Toast 有一帧截图的 364 个像素相差一个色阶。与两次基线比较时，<a href="13/frames-repeat/multi.json">第一次候选</a>只有 Menu 的一帧不同，<a href="13/frames-repeat/again.json">第二次候选</a>只有 Toast 的一帧不同。<a href="13/frames-repeat/aa.json">基线内部</a>和<a href="13/frames-repeat/bb.json">候选内部</a>各有四帧差异。保留这些记录，不将不同录制拼成一次完全一致的结果。</p>
+<h2>合并后的补测</h2>
+<ul><li><a href="13/contrast/glow02/gl.json">WebGL</a>共 45 个检查点。<a href="13/contrast/css02/report.json">CSS</a>和<a href="13/contrast/css02-relative/report.json">相对颜色</a>各有 60 个颜色检查点和 7 个列表状态检查点。两种后备模式都在清除查询后再次检查外部选中值。</li><li><a href="13/next-loss/summary.json">Select、Menu、DropdownMenu 的上下文丢失测试</a>覆盖两种主题和三个中断位置。18 组均完成了预期的关闭、重开或再选择操作。</li></ul>
+<h2>正式构建中的弹层操作</h2>
+<p><a href="13/final-loss/summary.json">Select、Menu、DropdownMenu</a>的两种主题和三种中断位置共 18 组、132 个状态检查通过。<a href="13/final-popover/summary.json">Popover</a>共 10 组、86 个采集点。两次操作后共 20 次都回到触发器，重新打开、Escape 关闭及后续交互正常。</p>
+<p><a href="13/final/panels.json">最终面板矩阵</a>的 130 项测试都在原定时限内通过。第八阶段的对照里，<code>gl-menu-submenu</code> 一次未赶上原定采集点，最终稳定后再取样。<a href="13/compare.html">60 对截图</a>中有 32 对按设计改变、28 对应保持且逐像素一致，未发现预期之外的变化。<a href="13/compare.json">逐对明细</a>保留尺寸、差异区域和两侧检查时间。</p>
+<p><a href="13/light-final/report.json">亮色和自定义颜色</a>的 450 个配对状态全部命中第八阶段对照。另有<a href="13/explicit-final/panels.json">显式参数检查</a> 104 项和<a href="13/ssr-final/results.json">服务端渲染与水合</a> 10 组通过。</p></article>
+<article id="phase14"><div class="cap"><span>阶段 14</span><a href="14/README.md">Markdown ↗</a></div><h1>第十四阶段 · 网络、兼容性与持续运行</h1>
+<h2>目录与路由</h2>
+<p>先检查生产入口静态依赖，再交替启动全新浏览器访问。静态分析不会执行路由内的动态导入，实测还包含目录首屏等按需加载项。两个请求数分开列。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="构建"><table><thead><tr><th>构建</th><th class="num">首页静态 JS 数</th><th class="num">目录静态 JS 数</th><th class="num">详情静态 JS 数</th><th class="num">首页静态 JS gzip 字节</th></tr></thead><tbody><tr><td><a href="14/base-splits.json">第八阶段</a></td><td class="num">25</td><td class="num">48</td><td class="num">15</td><td class="num">315,530</td></tr><tr><td><a href="14/route-b-splits.json">分组 B</a></td><td class="num">15</td><td class="num">28</td><td class="num">9</td><td class="num">329,663</td></tr><tr><td><a href="14/route-c-splits.json">分组 C</a></td><td class="num">30</td><td class="num">39</td><td class="num">28</td><td class="num">323,230</td></tr><tr><td><a href="14/route-d-splits.json">分组 D</a></td><td class="num">15</td><td class="num">32</td><td class="num">8</td><td class="num">316,986</td></tr><tr><td><a href="14/route-e-splits.json">分组 E</a></td><td class="num">13</td><td class="num">25</td><td class="num">8</td><td class="num">328,749</td></tr><tr><td><a href="14/route-f-splits.json">分组 F</a></td><td class="num">20</td><td class="num">36</td><td class="num">11</td><td class="num">319,310</td></tr></tbody></table></div>
+<p><a href="14/pilot-splits.json">首次试验</a>把部分示例源码并进常用模块，已排除。后续显式保留组件预览与完整源码的分界，并递归预载当前路由依赖。分组 D 的小模块合并目标为 6,144 字节，详情的静态 JS 数量与 E 相同，首页和详情比 E 少约 12 KB。使用 D 继续测量。保留旧哈希链接迁移，加载失败仍可手动重试。</p>
+<h3>单独验证分组 D</h3>
+<p>每一行 4 对。入口脚本、CSS、HTML 和额外字体分开取证。就绪时间是示例控件或日志条目进入 DOM 的时刻。首页对应入口滑块，目录对应分类选项。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="页面"><table><thead><tr><th>页面</th><th class="num">JS 请求数</th><th class="num">限速下 JS gzip 字节</th><th class="num">限速就绪，ms</th><th class="num">回环就绪，ms</th></tr></thead><tbody><tr><td>首页</td><td class="num">26 → 16</td><td class="num">324,237 → 325,695</td><td class="num"><strong>3,631.2 → 3,273.3</strong></td><td class="num">1,237.25 → 1,173.15</td></tr><tr><td>目录</td><td class="num">55 → 39</td><td class="num">448,224 → 450,518</td><td class="num"><strong>5,184.5 → 4,441.8</strong></td><td class="num">1,886.25 → 1,850.40</td></tr><tr><td>Button</td><td class="num">22 → 13</td><td class="num">398,292 → 399,996</td><td class="num">3,396.10 → 3,372.95</td><td class="num">1,319.15 → 1,391.25</td></tr><tr><td>Select</td><td class="num">24 → 16</td><td class="num">422,943 → 425,236</td><td class="num">3,517.50 → 3,399.70</td><td class="num">1,439.20 → 1,434.70</td></tr><tr><td>更新日志</td><td class="num">8 → 4</td><td class="num">257,982 → 262,275</td><td class="num">2,901.35 → 2,891.20</td><td class="num">1,067.90 → 1,112.50</td></tr></tbody></table></div>
+<ul><li><a href="14/slow-d/validation.json">限速 40 份</a>的 TTFB 中位数 150.1 ms，<a href="14/local-d/validation.json">回环 40 份</a>的中位数 0.8 ms。两组的请求数降幅都过线。就绪列中只有加粗两项过线。目录与 Select 在限速下的加载阻塞也下降。</li><li>每条路径传输的 JS 字节都有少量增加，单独看 JS 都未过门槛。预载代码令首页文档 gzip 从 1,782 增至 4,175 字节，全部页面同样过线。首次查看 Button 示例源码另请求 409 字节源码和 43,490 字节语法模块，两版相同。</li><li><a href="14/local-d/home.json">回环首页</a>的首次内容绘制中位数由 372 变为 1,928 ms，四轮三慢一快，未过判定门槛。早于挂载的 FCP 也不能证明用户已经看到了首页交互控件。保留逐轮值并单独复查。</li></ul>
+<h3>首次内容绘制与实际出现的控件</h3>
+<p>用<a href="14/fcp-lean/summary.json">另一组四轮交替</a>只在页面中记录时间和标记，未采集屏幕或开启浏览器性能跟踪。两版各有三轮在入口滑块挂载之前记录了 FCP，另各有一轮在挂载后才记录。四轮 FCP 中位数为 378 → 374 ms，入口滑块挂载为 1,201.05 → 1,156.50 ms，都未过门槛。早期结果的大幅延后没有在本组稳定重现。</p>
+<p>还对比了把依赖提示移到样式表之前的策略。A 是分组 D，B 提前插入预载提示。两页在两种网络下，主要控件就绪时间和加载阻塞时间都没有稳定变化。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="依赖提示提前"><table><thead><tr><th>依赖提示提前</th><th class="num">FCP 中位数，ms</th><th class="num">控件就绪中位数，ms</th></tr></thead><tbody><tr><td><a href="14/early-local/home.json">回环首页</a></td><td class="num">2,032 → 1,150，改善</td><td class="num">1,299.45 → 1,277.55</td></tr><tr><td><a href="14/early-local/components.json">回环目录</a></td><td class="num">388 → 400，未过门槛</td><td class="num">1,857.55 → 1,897.75</td></tr><tr><td><a href="14/early-slow/home.json">限速首页</a></td><td class="num">740 → 950，回退</td><td class="num">3,279.35 → 3,289.05</td></tr><tr><td><a href="14/early-slow/components.json">限速目录</a></td><td class="num">752 → 900，回退</td><td class="num">4,400.30 → 4,456.30</td></tr></tbody></table></div>
+<p>以<a href="14/fcp-early-visual/a-0.json">首页第一组诊断</a>为例，浏览器记录的 FCP 是 264 ms，<a href="14/fcp-early-visual/a-0-f001.png">260.8 ms 的画面</a>为纯色。滑块在 1,176.2 ms 挂载。<a href="14/fcp-early-visual/a-0-f005.png">1,923.4 ms</a> 录到开场文字轮廓，<a href="14/fcp-early-visual/a-0-f091.png">2,823.4 ms</a> 录到品牌文字和背景。捕获有额外开销，帧与帧之间有采样间隔。这组影像只用于识别浏览器计时对应的内容，不计入四轮比较。</p>
+<p>在提前加载脚本的基础上，再为首页添加 CSS 传输提示。<a href="14/css-slow/home.json">限速首页</a>的就绪时间 3,309.90 → 3,130.15 ms、FCP 952 → 864 ms，两项改善。<a href="14/css-local/home.json">回环</a>两项均未过门槛。这组比较并未使用分组 D 作为直接对照，不能把差值当作相对 D 的改善。</p>
+<p>第一次跟踪遇到浏览器 DOM 快照的空属性值，未能生成完整时序。仅存<a href="14/fcp-visual/captures.csv">残留截图的文件清单</a>。修改探针，跳过缺失的可选标签字符，不改变实测页面。另记录<a href="14/fcp-early-visual/summary.json">提前加载</a>、<a href="14/fcp-deferred/summary.json">推迟加载</a>、<a href="14/fcp-none/summary.json">不作路由预载</a>和<a href="14/fcp-css/summary.json">提前提示样式</a>各两对诊断。</p>
+<p><a href="14/fcp-trace/summary.json">同时录屏并跟踪的两对样本</a>中，FCP 为 280–336 ms，最接近记录时间的压缩帧四次都仍是近乎纯色的背景。滑块节点在 1,137–1,276 ms 出现，录屏首次检测到明显对比为 1,924–2,042 ms。录屏和跟踪会给浏览器增加负担，这里只用来判断当时看到什么。</p>
+<p>另测<a href="14/home-css.patch">提前请求首页独立样式</a>，继续用脚本合并后的实际生产页面，保持样式应用顺序不变。<a href="14/styles-local/home.json">回环</a>下滑块就绪为 1,198.90 → 1,220.05 ms，<a href="14/styles-slow/home.json">限速</a>下为 3,244.65 → 3,136.35 ms。两种条件下 FCP、滑块就绪、阻塞和其他受测指标均未越过门槛。保留路由依赖预载，不额外生成 CSS 提示。</p>
+<h2>生命周期</h2>
+<ul><li>官网首页、首屏玻璃、轨道、安装提示及 Card 示例也有只处理首条可见性通知的路径。同批通知中用最后一条确定当前状态。受控案例 A 的<a href="14/io-a/checks.json">六个场景</a>都复现错误方向，B 的<a href="14/io-b/checks.json">六个场景</a>均与最后一次通知一致。</li><li>在单独反复模拟六次 WebGL 上下文丢失后，<a href="14/lifetime/baseline.json">原实现</a>累计残留 132 个监听器和 12 个观察器。<a href="14/lifetime/candidate.json">清理实现</a>在六次释放后都回到 0。计数只针对被替换的共享引擎。</li><li><a href="14/icons-data/summary.json">图标缓存试验</a>给同一 SVG 设置最多 32 个颜色槽。重播 128 色动画时，第二轮前景和双层分别少 34、35 个正确帧，需反复新建图像，已排除该上限。另单独验证完成后清理回调，见<a href="14/handlers.jsonl">离线记录</a>。</li><li><a href="14/soak-short/summary.json">初次连续操作</a>用同一标签页完成 6 个周期，共 178.4 秒。回到 Button 静置并回收后，第 1 至 6 次的元素数维持 720，监听器维持 480，存活纹理维持 11 张。浏览器计数的文档从 20 增至 30，节点从 1,470 增至 1,500，JS 堆从 11.91 增至 13.77 MB。该短测不能单独证明泄漏或排除泄漏。</li></ul>
+<h2>重复导航与资源检查</h2>
+<p><a href="14/inventory/summary.json">跟踪元素引用的六轮测试</a>中，每轮静置后均有 720 个已挂载元素、21 个 Canvas、3 个可见于探针的图形上下文和 11 张存活纹理。第六轮累计创建 707 张纹理，删除 696 张。没有追踪到连续两轮未释放的已移除元素。存活计数还不能证明驱动已归还所有底层存储。</p>
+<p>去掉所有浏览器原型和 GL 钩子后，<a href="14/control/summary.json">对照测试</a>仍从 20 个文档增长到 30 个，节点同样为 1,470 → 1,500，监听器固定为 474 个，回收后的 JS 堆为 11.77 → 13.64 MB。说明先前增加的计数在移除插桩后仍能复现。</p>
+<h3>多出来的文档</h3>
+<p><a href="14/heap/summary.json">独立浏览器的堆快照</a>只保留汇总和到达对象的引用路径类别，不保存浏览器堆内容。第 2 至 6 轮，DOM 文档计数 22 → 30。堆里能追溯到浏览器 SVG 图片宿主的 XMLDocument 为 21 → 29。计数方法不同，两边的增量都是 8。HTMLImageElement 包装对象维持 14 个，活跃 V8 上下文数据维持 1 份，分离脚本状态为 0。GC 后 JS 使用量增加约 1.16 MB，不能由文档个数推出这部分堆的全部归属。浏览器没有提供被请求的额外渲染进程清理能力。</p>
+<p>另用<a href="14/icon-handlers/summary.json">128 色的 SVG 动画</a>验证<a href="14/handlers.patch">图像完成时解绑重绘回调</a>。只测前景和前后两层同时测各 3 轮。每一轮的可见帧、颜色正确帧、创建量及加载量均与旧实现相同。</p>
+<p><a href="14/icon-trace/summary.json">单独统计 SVG 图像来源</a>时，第 1 至 4 轮末尾累计有 19、21、23、24 种序列化结果。后三轮新增的 2、2、1 个图像均出现在 Button 路由，都只含一个 path。对应文档计数为 20、22、24、25。出现新图像时仍可能命中浏览器中的旧资源，不能仅凭写入图像地址的次数断言占用持续增长。</p>
+<p>再追踪哪些字段改变。连续<a href="14/svg-fields/summary.json">三轮正常操作</a>共执行 74 步，第一轮到第三轮，唯一 SVG 数量 19 → 21 → 23，文档数 20 → 22 → 24。后两次都只在按钮图标的 <code>width</code>、<code>height</code> 上出现新值，宽度从约 20.64 到 20.82 像素。每轮在按钮操作后<a href="14/svg-settled/summary.json">额外等一秒</a>，仍执行 74 步，三轮结束时唯一 SVG 均为 18，文档均为 19。结果与动画尚未结束时采样到不同尺寸相符。这里的等待只用于定位来源。</p>
+<p><a href="14/svg-natural.patch">原始布局尺寸方案</a>仅针对等比缩放按钮里的正方形、单路径、固定描边 SVG。通过按钮当前的等比缩放还原整数布局尺寸。如果图标包含其他属性、子节点、非正方形视口或不能还原出稳定尺寸，走原始处理。只统一序列化时的宽高，最终的绘制仍用当前动画的坐标和大小。</p>
+<p>在 <a href="14/svg-same/svg.json">Chrome 同版对照</a>、<a href="14/svg-natural/svg.json">还原原始尺寸</a>和<a href="14/svg-rounded/svg.json">按缩放后的像素取整</a>中，每组录制 522 帧、13 个场景与 3 种 DPR。三组都没有空画面或像素差异。逐档统计的 SVG 地址种类数相加为 330、240 和 267。每档按压场景里，还原原始尺寸能将 10 个不同地址收敛为 1 个。重挂载时由 12 个收敛为 1 个。</p>
+<p>在同样三轮、74 步的<a href="14/svg-controls/summary.json">官网切页复测</a>中，不增加人为等待。采用原始尺寸后，三轮末尾均为 18 个 SVG 地址和 19 个文档。该结果针对这个具体用例，不能据此推断其他图标、视频、任意浏览器缓存的长期占用。</p>
+<h3>为什么没有采用两种图标尺寸改写</h3>
+<p><a href="14/svg-candidate/summary.json">恢复布局尺寸的四轮切页</a>仍为每轮 19 个文档。Windows WebKit 的<a href="14/svg-kit-natural/svg.json">还原尺寸</a>与<a href="14/svg-kit-rounded/svg.json">按像素取整</a>各 522 帧均相同。首次检查遇到 WebKit 无 OffscreenCanvas，已改用相同尺寸的离屏 HTML Canvas 作为读回目标，并先做<a href="14/svg-kit-same/svg.json">同版核验</a>。Chrome 强制使用适合频繁读回的 2D 上下文后，原始尺寸方案在<a href="14/svg-natural-cpu/svg.json">首测</a>与<a href="14/svg-cpu-natural/svg.json">复测</a>同一帧中都有 6 个像素不同，单通道最多差 4。相应的<a href="14/svg-cpu-rounded/svg.json">按像素取整</a>在这 522 帧中没有差异。</p>
+<p>随后给取整方案增加五种尺寸、连续缩放、位移和反复挂载。下表各组含 2,160 帧，地址数为三个 DPR 的独立数量相加，不等于真实内存占用。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="绘制条件"><table><thead><tr><th>绘制条件</th><th class="num">地址种类</th><th class="num">差异帧</th><th class="num">差异像素</th><th class="num">单通道最大差值</th></tr></thead><tbody><tr><td><a href="14/svg-dense-gpu/svg.json.gz">Chrome 常规</a></td><td class="num">432 → 48</td><td class="num">1</td><td class="num">1</td><td class="num">64</td></tr><tr><td><a href="14/svg-dense-cpu/svg.json.gz">Chrome 频繁读回</a></td><td class="num">432 → 48</td><td class="num">6</td><td class="num">25</td><td class="num">11</td></tr><tr><td><a href="14/svg-dense-webkit/svg.json.gz">Windows WebKit</a></td><td class="num">424 → 48</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr></tbody></table></div>
+<p>两种方案都能减少地址种类，都测到了像素变化。最终版没有采用这两项尺寸改写，保留加载回调解绑及其他已经核验的生命周期修复。长期切页仍需观察浏览器对不同尺寸 SVG 图像的缓存。</p>
+<h3>释放指针目标</h3>
+<p>在按下期间移除目标节点，随后松手或取消。使用<a href="14/beam/summary.json">单独页面核对引用</a>，每组记录已移除的节点、子树和相邻节点。无玻璃引擎的五个对照中没有残留。改前引擎七例中有六例、控件六例中有五例仍能读取已移除的目标，直到下一次换目标。<a href="14/beam.patch">在松手、取消和引擎退役时清除目标</a>后，13 例均不再持有已移除节点。这一组可以定位到具体引用，不能据此解释其他页面全部文档计数。</p>
+<h2>窄屏布局与搜索操作</h2>
+<p>第八阶段页面在 320、360、393 像素宽的模拟触屏上分别把布局撑到 415、415、416 像素。在 320 像素下点选 Calendar 两次均未得到选择结果。单独<a href="14/search-explore/checks.json">限制横向溢出</a>后选择成功。进一步<a href="14/layout.patch">调整示例网格和根容器</a>后，<a href="14/search-layout/checks.json">320、360、393、430 四个宽度</a>的候选版都保持原屏宽，输入及点选后能看到已选状态。此对照保留了旧版的操作失败。</p>
+<p>同一布局版本的 <a href="14/mobile-layout/checks.json">108 个窄屏组合</a>和 <a href="14/desktop-layout/checks.json">54 个桌面组合</a>通过几何检查。覆盖 27 个组件详情页，分别切换中英文和明暗主题。检查针对首个可见示例，单独打开的子菜单需要另测。</p>
+<p><a href="15/test13/validation.json">Search 单页四轮 A/B</a>中的八份记录通过屏幕大小、输入及状态检查。原版四轮中布局都大于 393 像素，候选均未超出。<a href="15/test13/changes.csv">累计复制时间</a>从 12.05 降至 11.05 ms，首次输入事件到达从 3.45 增至 4.45 ms，分别达到改善和回退门槛。布局宽度本身已经改变，不能单独归因给渲染器。</p>
+<p>随后的 <a href="15/pilot2-light/search.json">浅色</a>与<a href="15/pilot2-dark/search.json">深色</a>测试覆盖了一个额外的可访问性问题。能选中 Calendar，查询已清空且结果列表已移除，但输入框仍声明 <code>aria-expanded=&quot;true&quot;</code>。SDK 默认将内联的 Command 当作已展开。<a href="14/search.patch">通过 SDK 插槽</a>转发输入属性、事件和 ref，仅覆盖实际的展开状态。单独的 <a href="14/search-sdk.json">七组 SSR 核对</a>中，除此属性以外的序列化标记完全相同。</p>
+<p>合入 Search 修正后，<a href="14/aria-light/search.json">浅色</a>和<a href="14/aria-dark/search.json">深色</a>页面各四个检查点通过。两组都核对了真正的选中结果、清除后的查询文本和列表收起状态。</p>
+<p><a href="14/search-ax.json">无障碍状态测试</a>在浅、深两种主题下分别输入本地和异步搜索查询，检验输入框、列表和选中状态。四组共 36 步均通过。</p>
+<h3>二级菜单</h3>
+<p><a href="14/submenu.patch">定位修正</a>读取定位器翻转后的物理方向及可用空间，只把越界的部分向内移。保留菜单自身的进出动画。列表在高度不够时可以滚动，弹出式底部面板沿用原布局。</p>
+<p>Windows WebKit 27.2 的<a href="14/kit-extra-a/summary.json">调整前</a>和<a href="14/kit-extra-b/summary.json">调整后</a>各测 12 个组合，包含 Search 和菜单，分别走 WebGL 和 CSS。320 像素宽时，子菜单的左右边界从 256–432 改为 136–312。393 像素宽时由 −75–101 改为 8–184。1280 像素宽时保持 783–959。原版 4 个窄屏菜单组合越界，修改后 12 个组合均通过。除测量边界外也检查实际命中和点选后的状态。</p>
+<p>Chrome 的独立组件测试分别覆盖 Menu 与 DropdownMenu，宽度 320、393 和 1280，分别使用原生 WebGL 和 CSS。每个组合先在深色英文页面用键盘打开子菜单、按两次 Escape，再原地切为浅色中文，点第二项、重新打开并回车选第一项，最后确认页面可以滚动。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="组别"><table><thead><tr><th>组别</th><th class="num">选项、焦点与滚动通过</th><th class="num">完整落在视口内</th></tr></thead><tbody><tr><td><a href="14/submenu-baseline/submenu.json">修正前</a></td><td class="num">12/12</td><td class="num">4/12</td></tr><tr><td><a href="14/submenu-patched/submenu.json">修正后</a></td><td class="num">12/12</td><td class="num">12/12</td></tr><tr><td><a href="14/submenu-reduced/submenu.json">修正后，减少动态效果</a></td><td class="num">12/12</td><td class="num">12/12</td></tr></tbody></table></div>
+<p><a href="14/submenu-a/submenu.json">首次旧版</a>和<a href="14/submenu-b/submenu.json">首次新版</a>已能记录几何信息，但测试从浏览器取出空响应式数组时得到空对象，无法核对选择顺序。上表在页面内先复制为普通数组再比较，仍要求只收到第二项和第一项各一次。</p>
+<p>屏幕无法同时放下两层时，子菜单会盖住部分父菜单，优先保证正在操作的选项完整。可比较 320 像素英文下拉菜单的<a href="14/submenu-baseline/320-gl-dropdown-menu-dark-en.png">修正前</a>和<a href="14/submenu-patched/320-gl-dropdown-menu-dark-en.png">修正后</a>，以及 393 像素中文菜单的<a href="14/submenu-baseline/393-gl-menu-light-zh.png">修正前</a>和<a href="14/submenu-patched/393-gl-menu-light-zh.png">修正后</a>。</p>
+<h2>最终工作区布局和焦点</h2>
+<p><a href="14/mobile-final/checks.json">窄屏</a>和<a href="14/desktop-final/checks.json">桌面</a>共检查 27 页 × 6 种配置，162 组全部通过。配置分别为 320 × 700 英文深色、360 × 740 中文浅色、393 × 780 中文深色、430 × 880 英文浅色、1280 × 820 中文浅色、1440 × 900 英文深色。主要检查页面滚动宽度、演示区域和可见控件边界。每种尺寸固定一种语言和主题，未穷举所有组合。</p>
+<ul><li><a href="14/search-ax-final.json">搜索框无障碍属性</a>覆盖本地与异步搜索，共 36 步。语义来自浏览器的无障碍树，未听测实际读屏软件。</li><li><a href="14/submenu-final/submenu.json">Menu、DropdownMenu 二级菜单</a>12 组覆盖指针、键盘、焦点、选中顺序和滚动恢复，均通过严格视口范围检查。</li><li><a href="14/beam-final/summary.json">移除按下目标后的引用</a>用中间版复现 6/7 个引擎场景和 5/6 个控件场景的残留。正式工作区两项均为 0。对照页为 0/5。</li></ul>
+<h2>浏览器范围</h2>
+<p><a href="14/kit-integrated/results.json">Windows WebKit 较早的集成版</a>与<a href="14/kit-review/results.json">后续版</a>各验证 16 个场景，四组分别覆盖桌面鼠标与窄屏触摸输入、原生 WebGL2 与强制 CSS 后备。每组包括组件目录、Select、Slider 和 Switch。两版均通过。浏览器由 Playwright 启动，系统报告的触点能力不完整，事件记录和触点能力分别列示。</p>
+<p><a href="14/hardware.json">设备清点</a>中没有可用的连接手机、Apple 移动设备或 Safari。未接入外部设备服务，也未将用户代码发送到第三方。保留<a href="tools/device/README.md">本地设备验证工具</a>，用于实际 iOS、Android 和 Safari 环境。当前数据不能代替这三项验证。</p>
+<p><a href="14/webkit-final/results.json">最终版 Windows WebKit 27.2</a>通过 16/16 项。桌面与模拟触摸输入各测原生 WebGL2 和强制 CSS。另测<a href="14/webkit-popup-final/summary.json">搜索与二级菜单</a>共 12 项，覆盖 320、393 和 1280 像素宽度，全部通过。收到受信任的触摸事件，但触点能力字段未正常报告。原生上下文可用，单凭浏览器屏蔽后的设备信息不能确认实际 GPU 加速路径。</p></article>
+<article id="phase15"><div class="cap"><span>阶段 15</span><a href="15/README.md">Markdown ↗</a></div><h1>第十五阶段 · 发布前验收</h1>
+<p>基线使用 Vue 0.9.0 的提交 <code>a58f2a88d65053f55ad84aa96d101c45d6d03950</code>。另一组基线使用第八阶段完成时的未提交快照。正式验收在同一台 Windows 电脑上串行测试独立生产构建。测试时不改动项目的性能预算或官网历史性能页。</p>
+<h2>先验证消费端</h2>
+<p>在本地打包后，另建临时项目，从 tarball 安装组件库，显式导入 <code>@thegw/liquidglass-vue/style.css</code>。测试不使用项目源码别名。清单保留包内路径、大小及 npm 的完整性记录。</p>
+<p><a href="15/legacy/checks.json">首次打包</a>中，浏览器能显示 Slider 并响应键盘，但开启严格声明检查后，Bundler 模块解析有 2 条错误，NodeNext 有 50 条。主要涉及未发布的源码 CSS 导入和缺少扩展名的声明引用。现在用<a href="../../../scripts/prepare-library-types.mjs">声明整理脚本</a>处理生成的相对引用，并为公共样式入口提供类型。未向应用添加全局的 CSS 通配声明。</p>
+<p>在<a href="15/typed/checks.json">仅修正声明的复测</a>中，两种模式错误都降至 0。安装包从 89 个文件增加到 90 个，压缩后从 312,175 增至 312,266 字节。这里隔离检验的是声明整理步骤，最终安装包的大小另列。</p>
+<h2>回归测试的判定</h2>
+<ul><li>官网计时使用 <a href="tools/verify-ab.mjs">verify-ab.mjs</a> 核对原始样本、输入、绘制、控制台、WebGL 和计时判定。预算比较以 <a href="../../budget.json">现有上限</a> 为准，分别列出图片绘制、上传、存活上下文和长帧数。</li><li><a href="tools/check-release.mjs">生产交互检查</a>独立于计时。组件目录、示例源码和页面导航测试操作实际网站。玻璃、控件、Tabs、转场等专项在独立夹具中构建。</li><li>页面出现变化时保留第一次逐帧比较，并另做同一版本的复录。确认差异时区分画面像素和按 DOM 顺序读取的画布哈希，详见<a href="#method">测量方法</a>。</li></ul>
+<h2>正式计时前的操作复核</h2>
+<p><a href="15/preflight/summary.json">首次预演</a>中，Chrome 接受了合成滚动命令，组件目录在两版都停在距顶部 3,736 像素的位置，更新日志在两版都停在顶部。这一组不计入正式轮次。改在屏幕边缘实际发出触摸按下、12 次移动和松手，并核对每次滑动后页面至少前进 200 像素。更新日志还要求累计超过 900 像素。与历史不含滚动的采样不能直接比较。</p>
+<p>标准交互增加<a href="../../kit/outcomes.mjs">结束状态读取</a>。时钟停止并取出性能数据后才读取页面结果。部分场景在结束时已恢复初始状态，例如连续点击两次的开关。这些样本同时检查输入次数，中间状态由单独的目录功能检查覆盖。</p>
+<p><a href="15/preflight-all/summary.json">25 个标准场景预演</a>在原始版和第五个整合候选上各执行一遍，50 份记录通过。两版的目录都由 3,736 滚至 4,321 像素。Slider 与计数器均为 83，Select 同时显示次日送达和表单值 express，按 Escape 后菜单、气泡和对话框都归还焦点。此组用于检查操作脚本与选择器，不进入正式四轮中位数。</p>
+<p><a href="15/preflight-scroll/summary.json">独立复验滚动</a>在第八阶段、整合候选各运行一次目录与更新日志。目录两次均前进 585 像素，日志两次分别前进 3,477 和 3,466 像素。后者在两版都有 11 组发布记录，文档和时间轴内均无画布，浏览器也未建立 GL 上下文。仅对已成功滚动且同时符合这三个条件的更新日志样本豁免活跃上下文要求。</p>
+<h2>工作区构建与本地安装验证</h2>
+<p><code>npm run check</code> 和 <code>npm run build</code> 均成功。按 Git 归档和三份差异文件在临时目录重建三棵源码树。最终树与当前工作区的 <a href="15/sources.json">209 个构建输入</a>逐字节一致，合并 SHA-256 为 <code>ff3679bca4ec76444765baae74da785c1f77c01ee4f664d1e83f5096c0bee2b9</code>。这一串值用于确认测试内容。Git 基线仍为上文所列提交。</p>
+<ul><li><a href="15/artifacts.json">构建清单</a>记录官网 310 个文件和组件库 87 个文件。<a href="15/final-audit.json">官网静态核对</a>在 165 个 JS 文件中找到 56 个预览入口和 56 个配套源码模块，源码逐个匹配，未发现循环依赖。</li><li><a href="15/versioned.json">带路径前缀的本机演练</a>使用入口文件内容哈希的前 12 位模拟版本目录。15 次文档请求覆盖直接进入、旧链接、刷新和跳转。记录的 87 个静态资源均有响应，语言、材质、复制、延迟切页和请求失败后恢复通过。线上仍须使用实际发布提交的 SHA。</li><li><a href="15/final-pack/checks.json">本地 npm 打包与安装</a>得到 92 个文件，压缩 321,266 字节，解压 1,215,468 字节。<a href="15/final-pack/files.json">包内清单</a>可查文件大小。安装后的 Vue 为 3.5.47，两个 UI SDK 依赖均为 0.1.0-beta.13。Bundler、NodeNext 严格类型检查均为 0 条错误。</li><li><a href="15/final-hydration/review.json">独立消费端核对</a>确认安装的 87 个库文件与构建一致，67 个运行时导出无遗漏或新增，另查验 41 个类型名和 Vue 单文件组件类型。仅使用 QUICK 的产物通过残留代码检查。渲染 HTML 为 11,970 字节。<a href="15/final-hydration/webgl.png">WebGL</a> 和 <a href="15/final-hydration/css.png">CSS 降级</a>都从 <code>40-one</code> 交互到 <code>42-two</code>，未发现水合告警、已监测节点被替换或页面异常。</li><li><a href="../../../src/site/component-updates.ts">组件记录</a>新增 26 个组件共 69 条中英双语待发布记录。同一组件的不同变化可分别检索。<a href="../../../src/site/ChangelogView.vue">全站更新</a>另列文档加载、类型声明及采样和回收。<a href="../../../README.md">中文</a>与<a href="../../../README.en.md">英文</a>说明同步更新。</li></ul>
+<p>这里只做本地发布准备。版本仍为 0.9.0，未创建提交、标签、GitHub Release 或 npm 版本，未更新线上网站。正式发布需要按<a href="../../../RELEASE.md">发布流程</a>从新的版本提交重新构建、测试并确认部署结果。</p>
+<h2>生产回归</h2>
+<p><a href="15/checks/summary.json">15 套回归测试</a>全部退出成功。计时与这些测试分开运行。<a href="15/checks/light/summary.json">浅色</a>、<a href="15/checks/dark/summary.json">深色</a>各通过 27 个组件的 29 个场景，共 240 个检查点。两套目录测试内警告、控制台错误与 WebGL 错误均为 0。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="方向"><table><thead><tr><th>方向</th><th>覆盖范围与结果</th></tr></thead><tbody><tr><td><a href="15/checks/docs/report.json">文档与示例</a></td><td>28 页 × 4 种语言和主题组合，共 112 种状态，224 个预览及 224 次本地化全文复制通过，额外检查 23 次设置。详情和总更新日志各找到 69 条对应组件记录，三条全站说明在四种模式下均可见。</td></tr><tr><td><a href="15/checks/glass.log">玻璃与浮层</a>、<a href="15/checks/controls.log">控件</a>、<a href="15/checks/tabs.log">分段导航</a></td><td>快速重开、触摸与键盘、反向拖动、取消、禁用、分数 DPR、缩放、无 WebGL2 及上下文恢复通过。</td></tr><tr><td><a href="15/checks/transitions.log">转场</a></td><td>模拟延迟、禁用并行扩展、初始化失败、中断、缺少视图转场接口及减少动态效果。</td></tr><tr><td><a href="15/checks/visibility.json">可见性与跨域</a>、<a href="15/checks/animated.json">动态组件</a>、<a href="15/checks/observers/checks.json">官网观察器</a></td><td>复验跨域污染与恢复、同批可见性变化和首页、卡片、演示区的初始化条件。</td></tr><tr><td><a href="15/checks/textures.json">资源释放</a></td><td>Button、Select、Slider 完成离屏回收，稳定时全页第 0 级纹理分别为 250,758、411,629 和 1,059,091 像素。Select 面板 626 × 762 → 0 × 0，再打开能选中 express。未测驱动显存。</td></tr><tr><td><a href="15/checks/listeners/candidate.json">事件监听器</a></td><td>6 次独立引擎创建和销毁，每轮活跃时 22 个被测监听器、1 个观察器，销毁后均归零。</td></tr><tr><td><a href="15/checks/device/summary.json">设备测试页</a></td><td>CDP 触摸和鼠标两种方式分别通过操作检查。仅证明桌面模拟工具可用。</td></tr></tbody></table></div>
+<p><a href="15/checks/reentry.json">快速折返和长离屏</a>中，短暂离屏继续使用原有快照，长离屏后私有面积归零。Button 两次点击得到 true、false，Slider 先到 83 再回到 20。整页离屏时共享缓冲从 774 × 258 缩到 1 × 1，恢复到 774 × 250。三次读数中按钮都保留 36,832 个非透明像素。</p>
+<p>回收有 2 秒宽限期，实际执行取决于可见性通知和事件循环。以测试观察器收到离屏通知为起点，首次 Button 约 2,874 ms、Slider 约 2,932 ms 执行清理。Slider 在计划采样时仍占用内存，约 2.8 ms 后才清理，复检通过。保留原始晚到记录，不能将宽限期理解为最迟释放时限。</p>
+<h2>计时收尾与未完成项</h2>
+<p><a href="15/base/ab.json">原始版四轮结果</a>完整覆盖 25 页 200 份样本。<a href="15/previous-part/ab.json">第八阶段四轮结果</a>覆盖 16 页 128 份样本，两个批次分别有 14 页和 2 页。另有<a href="15/excluded/selection.json">未成组的 3 份样本</a>单列。两组都按页面独立配对，328 份终态检查无异常。原始版 Button 有几次输入缺少后续绘制或帧时间戳，涉及两项配对不足的指标，未据此判断。Date Reel 无玻璃复制读数。</p>
+<div class="wrap" tabindex="0" role="region" aria-label="对照"><table><thead><tr><th>对照</th><th>指标</th><th class="num">基线 → 工作区，ms</th><th>方向</th></tr></thead><tbody><tr><td>原始版</td><td>Select 帧间隔 P99</td><td class="num">50.72 → 40.28</td><td>改善</td></tr><tr><td>原始版</td><td>Select 累计画布复制</td><td class="num">56.10 → 73.55</td><td>回退</td></tr><tr><td>原始版</td><td>首页帧间隔 P95</td><td class="num">65.62 → 74.77</td><td>回退</td></tr><tr><td>原始版</td><td>Carousel 帧间隔 P95</td><td class="num">43.70 → 65.64</td><td>回退</td></tr><tr><td>原始版</td><td>目录最大帧间隔</td><td class="num">84.45 → 232.80</td><td>回退</td></tr><tr><td>第八阶段</td><td>目录加载阻塞时间</td><td class="num">2,244 → 567.50</td><td>改善</td></tr><tr><td>第八阶段</td><td>Select 帧间隔 P99</td><td class="num">46.83 → 40.85</td><td>改善</td></tr><tr><td>第八阶段</td><td>Select 最长间隔</td><td class="num">272 → 257.75</td><td>未过门槛</td></tr><tr><td>第八阶段</td><td>Select 加载最长任务</td><td class="num">944.50 → 1,006</td><td>回退</td></tr><tr><td>第八阶段</td><td>Slider 输入到下一帧</td><td class="num">16.40 → 20.70</td><td>未过门槛</td></tr><tr><td>第八阶段</td><td>Carousel 首次内容绘制</td><td class="num">364 → 964</td><td>回退</td></tr><tr><td>第八阶段</td><td>ButtonGroup 输入到下一帧</td><td class="num">38 → 46.85</td><td>回退</td></tr></tbody></table></div>
+<p><a href="15/base/budget.json">原始版组预算</a>共 25 页 100 项，原始版超 10 项，工作区超 13 项，涉及首页、目录、Tabs、Slide to Confirm、Carousel、Radio 和 ButtonGroup。<a href="15/previous-part/budget.json">第八阶段组预算</a>只覆盖 16 页，两边各超 13 项。未放宽预算。补测稳态滚动、额外控件压力、最终版限速和全站复录均未执行完毕。</p></article>
+<article id="method"><div class="cap"><span>测试方法</span><a href="METHOD.md">Markdown ↗</a></div><h1>怎么读这轮测试</h1>
+<h2>比较对象</h2>
+<ul><li>原始版为 Vue 0.9.0 的 <a href="https://github.com/TuDouPn/LiquidGlass-Vue/commit/a58f2a88d65053f55ad84aa96d101c45d6d03950">a58f2a8</a>。第八阶段版是接手时同一提交上的工作区快照。第九阶段在独立、相同交互页面上加入 React 4.0.4，见<a href="#phase9">三方报告</a>。其余阶段只测 Vue。React 的版本、测试实现和官网产物不能互换。</li><li>第十至十四阶段有隔离试验、失败诊断和整合复测。各章给出相关改动和对照组。标题中的 A 和 B 只在本次实验内有效。未采纳的分支也保留数据。</li><li>第十五阶段分两场。第一场比较原始版与最终版，第二场比较第八阶段版与最终版。两场各自重新采集最终版。两场的运行时刻不同，不能拿第一场的 A 减第二场的 B，也不能把各阶段的百分比相加。构建取证见各目录的 <code>builds.json</code>，内容为相对文件名、字节数、SHA-256。</li><li>第十三阶段的深灰面板是有意的外观调整。另行核验应当变化的面板和应保持的浅色、Liquid、显式配置。全站检查也保留原版光学效果、修复后的移动布局、动画或调度造成的差异。</li></ul>
+<h2>计时条件</h2>
+<p>在同一台 Windows 电脑上串行运行本地生产包。Chrome 159 无头模式，ANGLE D3D11，RTX 5060 Ti。常规测试都设为 393 × 780 模拟触屏、DPR 2、CPU 降速 6 倍、GPU 全速。服务只监听本机，静态 JS 和 CSS 在请求前压缩。计时期间不运行另一组构建、录制、GPU 查询或浏览器回归。诊断、录制和兼容性检查各自的环境另列。</p>
+<ul><li>每页四对，交替 AB、BA、AB、BA。每份常规样本用新的浏览器配置。报告值为各轮中位数，毫秒保留小数，整数次的中位数可出现半次。P95、P99 先在每轮内部计算，再对四轮取中位数。</li><li>使用 <a href="../../kit/stats.mjs">stats.mjs</a> 中的项目规则。中位数差值的绝对值须大于基线中位数绝对值的 5% 和基线 MAD 的 3 倍，且至少 80% 的配对同向。四对时须四对同向。MAD 是各值与中位数的绝对距离的中位数。</li><li>这是筛选波动的工程门槛，未做显著性检验或多重比较校正。样本少、同时观察指标多，单次过线不证明因果关系。未过门槛不能证明两个实现相同。对配对不足的可选指标另行记录，不能补成零。帧数、绘制次数、面积即使过线，仍需结合动画完成情况解读。</li><li>弱网单独运行。Chrome 网络模拟设置 150 ms 延迟、1.6 Mbps 下行、0.75 Mbps 上行。用 TTFB、请求记录和传输字节验证限速。模拟无法覆盖真实无线丢包、设备发热、移动 GPU、HTTP/2 或线上 CDN。</li><li>浏览器校验包含真实输入、动作结果、程序状态、GL 错误、控制台和页面可见性。标准脚本只在设有结果断言的页面提供 <code>verification</code>，其余页面用独立交互套件补充。已回收的临时 WebGL 对象和仍存活却发生上下文丢失的对象分开记录。故障注入会故意触发请求失败、权限错误或上下文丢失。</li></ul>
+<h2>指标边界</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="观测值"><table><thead><tr><th>观测值</th><th>能说明什么</th></tr></thead><tbody><tr><td>首次玻璃</td><td>导航开始到第一次 WebGL 输出复制。在官网可能属于页头，在独立单控件场景才对应那个控件。</td></tr><tr><td>首次输入到达</td><td>第一个按下或按键时间戳到页面监听器收到事件，包含进入处理器之前的等待。</td></tr><tr><td>输入到绘制和后续帧</td><td>截至页面探针记录的下一次绘制或动画帧时间戳。Slider 专项取滑块自身复制。都不等于显示器实际呈现时间。</td></tr><tr><td>交互帧间隔</td><td>在指定操作及等候动画结束的窗口内记录。静止等待会影响分位数，极少的首开卡顿需结合最大间隔。</td></tr><tr><td>同步、上传、复制</td><td>主线程在相应 API 里花的时间。不同的调用可能承担先前 GPU 队列的等待。</td></tr><tr><td>GPU 查询</td><td>单独开启计时扩展，检查支持、丢失、待回和 disjoint。只覆盖选定 GL 操作，不含全部合成、屏幕扫描和 JS。</td></tr><tr><td>上传百万像素</td><td>纹理区域计数换算，不能代替驱动层内存、耗电或帧率。</td></tr><tr><td>前台内存</td><td>指定导航周期、静置点的 JS 堆、DOM、监听器与可见资源。受回收策略影响，短时增长不能单独判定泄漏。</td></tr></tbody></table></div>
+<p>主表把耗时下降记为改善、上升记为回退。原始 <code>stats.mjs</code> 的 <code>gain</code> 和 <code>loss</code> 统一表示过线的数值降低和升高。帧数、滚动距离、布局查询、绘制和复制次数仅表示输出或工作量变化。仪表板用“下降”和“上升”展示数值方向。不要将全部指标的方向汇总成一项体验分数。</p>
+<ul><li><code>motion.mipMP</code> 是每次生成多级纹理时的第 0 级像素面积，不包含其余层。</li><li><code>idle.*</code> 按空闲观察窗口的秒数归一化。脚本时间为每秒毫秒数，唤醒、绘制和上传为每秒次数。</li><li>终态与初态相同的交互需要结合独立过程测试。计时脚本会数按下事件并检查结果。主页滑动、操作按钮、双次切换一类测试只看终态无法排除中间操作未生效的可能。</li></ul>
+<h2>视觉与回归</h2>
+<p><a href="../../kit/frames.mjs">frames.mjs</a> 固定动画时钟和输入帧，按需等待着色器。真实浏览器截图和画布哈希都在独立测试中采集。等着色器、同步读回和比图过程不参与性能结论。页面声明为 GL 直出且未映射到 2D 的画布可能只有类型标记，仍检查最终页面截图。</p>
+<ol><li><a href="../../kit/pixels.mjs">pixels.mjs</a> 首次比较使用零容差。PNG 字节不同时解码比较 RGBA。分别报告截图和同序画布列表。原始 Vue 会给空画布分配 300 × 150，因此另列仅将已确认透明的默认尺寸空画布与同位置零尺寸画布视为等价的结果，不放宽实际绘制像素。</li><li><a href="tools/film.mjs">film.mjs</a> 对有内容差异的页面各自再录一次。保留 A1/B1、A1/A2、B1/B2 和双参考结果。双参考的画布列表必须完整匹配某次 A。截图只将两次 A 均一致、B 有别的像素计为差异。该规则不改变原始结果。</li><li><a href="tools/verify-film.mjs">verify-film.mjs</a> 复查录制数量、索引、哈希、异常日志和逐帧差异。额外统计两次 A 同色、两次 B 同色且 A 与 B 不同的像素。画布按 DOM 序号查看，顺序改变可能影响计数。两次可重复仍不能独自证明具体改动是原因。</li><li>长帧、补录和逻辑故障分开处理。看不到证据的项目会明确标记。浏览器模拟触屏和 Windows WebKit 不代替实机与 Safari。</li></ol>
+<h2>复核工具</h2>
+<ul><li><a href="tools/pair.mjs">pair.mjs</a> 启停两个回环服务，保存构建清单，调用项目测试。</li><li><a href="tools/verify-ab.mjs">verify-ab.mjs</a> 重算每一轮的派生指标和配对判定，读取 <a href="../../budget.json">budget.json</a> 的既有限值。预算超限与 A/B 判定是两个问题。较原版更快也可能仍超既有绝对上限。</li><li><a href="tools/verify-routes.mjs">verify-routes.mjs</a> 验证请求、构建切分、网络和路由结果。<a href="tools/audit-site.mjs">audit-site.mjs</a> 逐个匹配组件预览和原始 Vue 示例文本。</li><li><a href="tools/verify-experiments.mjs">verify-experiments.mjs</a> 独立复算隔离场景的原始数据与断言。脚本与数据见各章链接。需要解压的单轮 JSON 使用 gzip，试验改动用补丁保存。</li><li><a href="tools/device/README.md">设备检查页</a> 适用于后续实机测量。测试工具不执行线上发布，不写项目性能预算，也不刷新官网历史性能页。</li></ul>
+<p><a href="REPRO.md">复现步骤与命令</a> · <a href="#overview">返回总报告</a></p></article>
+<footer>LiquidGlass-Vue · 2026 年 12 月 <a href="#top">回到开头 ↑</a></footer>
+</main>
+</div>
+<script>
+const links=Array.from(document.querySelectorAll('nav a'))
+const toc=document.querySelector('nav')
+let current
+function sync(){
+ const active=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=135).at(-1)||links[0]
+ if(current!==active){
+   if(current)current.removeAttribute('aria-current')
+   current=active
+   current.setAttribute('aria-current','location')
+   if(innerWidth<=920)toc.scrollLeft=current.offsetLeft-24
+ }
+ const span=document.documentElement.scrollHeight-innerHeight
+ document.getElementById('progress').style.transform='scaleX('+(span>0?scrollY/span:0)+')'
+}
+addEventListener('scroll',sync,{passive:true})
+addEventListener('resize',sync)
+sync()
+</script>
+</body>
+</html>

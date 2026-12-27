@@ -1,0 +1,156 @@
+[
+  {
+    "id": "a",
+    "expected": "stuck",
+    "samples": 15,
+    "failures": [],
+    "errors": [],
+    "frames": [
+      {
+        "frame": "static-1",
+        "same": true,
+        "uploads": 1,
+        "rgba": [
+          19,
+          91,
+          174,
+          255
+        ]
+      },
+      {
+        "frame": "static-2-error",
+        "same": false,
+        "uploads": 1,
+        "rgba": [
+          244,
+          244,
+          244,
+          255
+        ]
+      },
+      {
+        "frame": "static-3",
+        "same": false,
+        "uploads": 0,
+        "rgba": [
+          244,
+          244,
+          244,
+          255
+        ]
+      },
+      {
+        "frame": "static-4",
+        "same": false,
+        "uploads": 0,
+        "rgba": [
+          244,
+          244,
+          244,
+          255
+        ]
+      },
+      {
+        "frame": "static-5",
+        "same": false,
+        "uploads": 0,
+        "rgba": [
+          244,
+          244,
+          244,
+          255
+        ]
+      },
+      {
+        "frame": "static-6",
+        "same": false,
+        "uploads": 0,
+        "rgba": [
+          244,
+          244,
+          244,
+          255
+        ]
+      }
+    ],
+    "src": "perf/out/candidate01/src",
+    "engineOverride": null
+  },
+  {
+    "id": "b",
+    "expected": "recovered",
+    "samples": 15,
+    "failures": [],
+    "errors": [],
+    "frames": [
+      {
+        "frame": "static-1",
+        "same": true,
+        "uploads": 1,
+        "rgba": [
+          19,
+          91,
+          174,
+          255
+        ]
+      },
+      {
+        "frame": "static-2-error",
+        "same": false,
+        "uploads": 1,
+        "rgba": [
+          244,
+          244,
+          244,
+          255
+        ]
+      },
+      {
+        "frame": "static-3",
+        "same": true,
+        "uploads": 1,
+        "rgba": [
+          220,
+          40,
+          53,
+          255
+        ]
+      },
+      {
+        "frame": "static-4",
+        "same": true,
+        "uploads": 1,
+        "rgba": [
+          220,
+          40,
+          53,
+          255
+        ]
+      },
+      {
+        "frame": "static-5",
+        "same": true,
+        "uploads": 0,
+        "rgba": [
+          220,
+          40,
+          53,
+          255
+        ]
+      },
+      {
+        "frame": "static-6",
+        "same": true,
+        "uploads": 0,
+        "rgba": [
+          220,
+          40,
+          53,
+          255
+        ]
+      }
+    ],
+    "src": "src",
+    "engineOverride": "perf/out/p11-audit/engine.ts"
+  }
+]

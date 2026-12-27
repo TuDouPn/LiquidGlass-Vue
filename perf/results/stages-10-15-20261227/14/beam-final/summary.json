@@ -1,0 +1,352 @@
+{
+  "options": {
+    "baseline": "perf/out/candidate03/src",
+    "src": "src",
+    "out": "perf/results/stages-10-15-20261227/14/beam-final"
+  },
+  "observations": [
+    {
+      "side": "baseline",
+      "mode": "plain",
+      "case": "none/null",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "baseline",
+      "mode": "plain",
+      "case": "synthetic/pointerup",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "baseline",
+      "mode": "plain",
+      "case": "trusted/pointerup",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "baseline",
+      "mode": "plain",
+      "case": "synthetic/pointercancel",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "baseline",
+      "mode": "plain",
+      "case": "trusted/pointercancel",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "baseline",
+      "mode": "engine",
+      "case": "none/null",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "baseline",
+      "mode": "engine",
+      "case": "synthetic/pointerup",
+      "leaf": true,
+      "tree": true,
+      "sibling": true,
+      "connected": false,
+      "descendants": 32,
+      "afterReplacement": false
+    },
+    {
+      "side": "baseline",
+      "mode": "engine",
+      "case": "trusted/pointerup",
+      "leaf": true,
+      "tree": true,
+      "sibling": true,
+      "connected": false,
+      "descendants": 32,
+      "afterReplacement": false
+    },
+    {
+      "side": "baseline",
+      "mode": "engine",
+      "case": "synthetic/pointercancel",
+      "leaf": true,
+      "tree": true,
+      "sibling": true,
+      "connected": false,
+      "descendants": 32,
+      "afterReplacement": false
+    },
+    {
+      "side": "baseline",
+      "mode": "engine",
+      "case": "trusted/pointercancel",
+      "leaf": true,
+      "tree": true,
+      "sibling": true,
+      "connected": false,
+      "descendants": 32,
+      "afterReplacement": false
+    },
+    {
+      "side": "baseline",
+      "mode": "engine",
+      "case": "other-id/pointerup",
+      "leaf": true,
+      "tree": true,
+      "sibling": true,
+      "connected": false,
+      "descendants": 32,
+      "afterReplacement": false
+    },
+    {
+      "side": "baseline",
+      "mode": "engine",
+      "case": "retire/pointercancel",
+      "leaf": true,
+      "tree": true,
+      "sibling": true,
+      "connected": false,
+      "descendants": 32,
+      "afterReplacement": null
+    },
+    {
+      "side": "baseline",
+      "mode": "controls",
+      "case": "none/null",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "baseline",
+      "mode": "controls",
+      "case": "synthetic/pointerup",
+      "leaf": true,
+      "tree": true,
+      "sibling": true,
+      "connected": false,
+      "descendants": 32,
+      "afterReplacement": false
+    },
+    {
+      "side": "baseline",
+      "mode": "controls",
+      "case": "trusted/pointerup",
+      "leaf": true,
+      "tree": true,
+      "sibling": true,
+      "connected": false,
+      "descendants": 32,
+      "afterReplacement": false
+    },
+    {
+      "side": "baseline",
+      "mode": "controls",
+      "case": "synthetic/pointercancel",
+      "leaf": true,
+      "tree": true,
+      "sibling": true,
+      "connected": false,
+      "descendants": 32,
+      "afterReplacement": false
+    },
+    {
+      "side": "baseline",
+      "mode": "controls",
+      "case": "trusted/pointercancel",
+      "leaf": true,
+      "tree": true,
+      "sibling": true,
+      "connected": false,
+      "descendants": 32,
+      "afterReplacement": false
+    },
+    {
+      "side": "baseline",
+      "mode": "controls",
+      "case": "other-id/pointerup",
+      "leaf": true,
+      "tree": true,
+      "sibling": true,
+      "connected": false,
+      "descendants": 32,
+      "afterReplacement": false
+    },
+    {
+      "side": "candidate",
+      "mode": "engine",
+      "case": "none/null",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "candidate",
+      "mode": "engine",
+      "case": "synthetic/pointerup",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "candidate",
+      "mode": "engine",
+      "case": "trusted/pointerup",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "candidate",
+      "mode": "engine",
+      "case": "synthetic/pointercancel",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "candidate",
+      "mode": "engine",
+      "case": "trusted/pointercancel",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "candidate",
+      "mode": "engine",
+      "case": "other-id/pointerup",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "candidate",
+      "mode": "engine",
+      "case": "retire/pointercancel",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": null
+    },
+    {
+      "side": "candidate",
+      "mode": "controls",
+      "case": "none/null",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "candidate",
+      "mode": "controls",
+      "case": "synthetic/pointerup",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "candidate",
+      "mode": "controls",
+      "case": "trusted/pointerup",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "candidate",
+      "mode": "controls",
+      "case": "synthetic/pointercancel",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "candidate",
+      "mode": "controls",
+      "case": "trusted/pointercancel",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    },
+    {
+      "side": "candidate",
+      "mode": "controls",
+      "case": "other-id/pointerup",
+      "leaf": false,
+      "tree": false,
+      "sibling": false,
+      "connected": false,
+      "descendants": 0,
+      "afterReplacement": false
+    }
+  ],
+  "issues": [],
+  "browserRetention": []
+}

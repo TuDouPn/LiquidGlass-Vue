@@ -1,0 +1,106 @@
+{
+  "data": {
+    "a": [
+      {
+        "startInMs": 1153.7000000238422,
+        "endInMs": 1241.3000000238426,
+        "nextFullFrameEnd": 1241.3000000238426,
+        "fullFieldCopies": 146
+      },
+      {
+        "startInMs": 995.8999999642365,
+        "endInMs": 1189.6999999642376,
+        "nextFullFrameEnd": 1189.6999999642376,
+        "fullFieldCopies": 163
+      },
+      {
+        "startInMs": 1100.299999964238,
+        "endInMs": 1194.0999999642372,
+        "nextFullFrameEnd": 1194.0999999642372,
+        "fullFieldCopies": 153
+      },
+      {
+        "startInMs": 1177.9000000238411,
+        "endInMs": 1246.6000000238419,
+        "nextFullFrameEnd": 1246.6000000238419,
+        "fullFieldCopies": 144
+      }
+    ],
+    "b": [
+      {
+        "startInMs": -19.800000023842586,
+        "endInMs": 155.29999997615778,
+        "nextFullFrameEnd": 230.19999997615741,
+        "fullFieldCopies": 224
+      },
+      {
+        "startInMs": -20.799999988079435,
+        "endInMs": 129.20000001192057,
+        "nextFullFrameEnd": 154.30000001192093,
+        "fullFieldCopies": 217
+      },
+      {
+        "startInMs": -23.099999988078707,
+        "endInMs": 139.4000000119213,
+        "nextFullFrameEnd": 170.70000001192057,
+        "fullFieldCopies": 195
+      },
+      {
+        "startInMs": -22.300000023842586,
+        "endInMs": 102.79999997615778,
+        "nextFullFrameEnd": 146.4999999761585,
+        "fullFieldCopies": 191
+      }
+    ]
+  },
+  "result": {
+    "startInMs": {
+      "a": 1127,
+      "aMad": 38.8,
+      "b": -21.55,
+      "bMad": 1.15,
+      "delta": -1148.55,
+      "bar": 116.4,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "endInMs": {
+      "a": 1217.7,
+      "aMad": 25.8,
+      "b": 134.3,
+      "bMad": 13.05,
+      "delta": -1083.4,
+      "bar": 77.4,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "nextFullFrameEnd": {
+      "a": 1217.7,
+      "aMad": 25.8,
+      "b": 162.5,
+      "bMad": 12.1,
+      "delta": -1055.2,
+      "bar": 77.4,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "fullFieldCopies": {
+      "a": 149.5,
+      "aMad": 4.5,
+      "b": 206,
+      "bMad": 13,
+      "delta": 56.5,
+      "bar": 13.5,
+      "down": 0,
+      "up": 4,
+      "n": 4,
+      "verdict": "loss"
+    }
+  }
+}

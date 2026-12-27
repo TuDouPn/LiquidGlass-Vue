@@ -1,0 +1,912 @@
+{
+  "name": "desktop-forced-css",
+  "forced": true,
+  "profile": {
+    "width": 1366,
+    "height": 900,
+    "dpr": 1,
+    "touch": false,
+    "lang": "zh-CN",
+    "dark": false
+  },
+  "cases": [
+    {
+      "test": "catalog",
+      "path": "/components",
+      "profile": {
+        "width": 1366,
+        "height": 900,
+        "dpr": 1,
+        "touch": false,
+        "lang": "zh-CN",
+        "dark": false
+      },
+      "requireGL": false,
+      "states": [
+        {
+          "path": "/components",
+          "title": "组件 · LiquidGlass-Vue",
+          "lang": "zh-CN",
+          "dark": false,
+          "dpr": 1,
+          "width": 1366,
+          "height": 900,
+          "touchPoints": 0,
+          "viewport": {
+            "width": 1366,
+            "height": 900,
+            "scale": 1,
+            "rootWidth": 1366,
+            "rootHeight": 900
+          },
+          "pointers": {},
+          "events": [],
+          "glAttempts": {
+            "webgl2": 2
+          },
+          "contexts": 0,
+          "gl2Contexts": 0,
+          "drawCount": 0,
+          "copyCount": 0,
+          "glErrors": [],
+          "contextLost": false,
+          "glassReady": 0,
+          "canvases": 38
+        },
+        {
+          "path": "/components/select",
+          "title": "Select · LiquidGlass-Vue",
+          "lang": "en",
+          "dark": true,
+          "dpr": 1,
+          "width": 1366,
+          "height": 900,
+          "touchPoints": 0,
+          "viewport": {
+            "width": 1366,
+            "height": 900,
+            "scale": 1,
+            "rootWidth": 1366,
+            "rootHeight": 900
+          },
+          "pointers": {
+            "mouse": 4
+          },
+          "events": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 525,
+              "x": 1100,
+              "y": 31,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 531,
+              "x": 1100,
+              "y": 31,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 599,
+              "x": 1150,
+              "y": 128,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 600,
+              "x": 1150,
+              "y": 128,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 813,
+              "x": 1194,
+              "y": 31,
+              "role": null,
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 814,
+              "x": 1194,
+              "y": 31,
+              "role": null,
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 1103,
+              "x": 666,
+              "y": 482,
+              "role": null,
+              "tag": "A"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 1104,
+              "x": 666,
+              "y": 482,
+              "role": null,
+              "tag": "A"
+            }
+          ],
+          "glAttempts": {
+            "webgl2": 2
+          },
+          "contexts": 0,
+          "gl2Contexts": 0,
+          "drawCount": 0,
+          "copyCount": 0,
+          "glErrors": [],
+          "contextLost": false,
+          "glassReady": 0,
+          "canvases": 9
+        },
+        {
+          "path": "/components",
+          "title": "Components · LiquidGlass-Vue",
+          "lang": "en",
+          "dark": true,
+          "dpr": 1,
+          "width": 1366,
+          "height": 900,
+          "touchPoints": 0,
+          "viewport": {
+            "width": 1366,
+            "height": 900,
+            "scale": 1,
+            "rootWidth": 1366,
+            "rootHeight": 900
+          },
+          "pointers": {
+            "mouse": 4
+          },
+          "events": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 525,
+              "x": 1100,
+              "y": 31,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 531,
+              "x": 1100,
+              "y": 31,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 599,
+              "x": 1150,
+              "y": 128,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 600,
+              "x": 1150,
+              "y": 128,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 813,
+              "x": 1194,
+              "y": 31,
+              "role": null,
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 814,
+              "x": 1194,
+              "y": 31,
+              "role": null,
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 1103,
+              "x": 666,
+              "y": 482,
+              "role": null,
+              "tag": "A"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 1104,
+              "x": 666,
+              "y": 482,
+              "role": null,
+              "tag": "A"
+            }
+          ],
+          "glAttempts": {
+            "webgl2": 2
+          },
+          "contexts": 0,
+          "gl2Contexts": 0,
+          "drawCount": 0,
+          "copyCount": 0,
+          "glErrors": [],
+          "contextLost": false,
+          "glassReady": 0,
+          "canvases": 44
+        }
+      ],
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "screenshots": [
+        "desktop-forced-css-catalog.png",
+        "desktop-forced-css-switched.png"
+      ],
+      "imageSizes": [
+        {
+          "file": "desktop-forced-css-catalog.png",
+          "width": 1366,
+          "height": 900
+        },
+        {
+          "file": "desktop-forced-css-switched.png",
+          "width": 1366,
+          "height": 900
+        }
+      ],
+      "cards": 27,
+      "inputs": {
+        "input": "mouse",
+        "pairs": 4,
+        "pointerCancels": 0,
+        "touchStarts": 0,
+        "touchEnds": 0,
+        "touchCancels": 0
+      },
+      "actionsPassed": true,
+      "ok": true
+    },
+    {
+      "test": "select",
+      "path": "/#/components/select",
+      "profile": {
+        "width": 1366,
+        "height": 900,
+        "dpr": 1,
+        "touch": false,
+        "lang": "zh-CN",
+        "dark": false
+      },
+      "requireGL": false,
+      "states": [
+        {
+          "path": "/components/select",
+          "title": "Select · LiquidGlass-Vue",
+          "lang": "en",
+          "dark": true,
+          "dpr": 1,
+          "width": 1366,
+          "height": 900,
+          "touchPoints": 0,
+          "viewport": {
+            "width": 1366,
+            "height": 900,
+            "scale": 1,
+            "rootWidth": 1366,
+            "rootHeight": 900
+          },
+          "pointers": {
+            "mouse": 5
+          },
+          "events": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 528,
+              "x": 730,
+              "y": 482,
+              "slot": "select-value",
+              "role": null,
+              "tag": "SPAN"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 540,
+              "x": 730,
+              "y": 482,
+              "slot": "select-value",
+              "role": null,
+              "tag": "SPAN"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 676,
+              "x": 731,
+              "y": 621,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 677,
+              "x": 731,
+              "y": 621,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 873,
+              "x": 730,
+              "y": 482,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 879,
+              "x": 730,
+              "y": 482,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 1090,
+              "x": 445,
+              "y": 250,
+              "role": "tab",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 1091,
+              "x": 445,
+              "y": 250,
+              "role": "tab",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 1581,
+              "x": 363,
+              "y": 250,
+              "role": "tab",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 1581,
+              "x": 363,
+              "y": 250,
+              "role": "tab",
+              "tag": "BUTTON"
+            }
+          ],
+          "glAttempts": {
+            "webgl2": 2
+          },
+          "contexts": 0,
+          "gl2Contexts": 0,
+          "drawCount": 0,
+          "copyCount": 0,
+          "glErrors": [],
+          "contextLost": false,
+          "glassReady": 0,
+          "canvases": 10
+        }
+      ],
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [
+        {
+          "url": "http://127.0.0.1:5222/assets/typescript-BPQ3VLAy.js",
+          "reason": "Load request cancelled"
+        }
+      ],
+      "httpErrors": [],
+      "screenshots": [
+        "desktop-forced-css-select-open.png",
+        "desktop-forced-css-select-closed.png"
+      ],
+      "imageSizes": [
+        {
+          "file": "desktop-forced-css-select-open.png",
+          "width": 1366,
+          "height": 900
+        },
+        {
+          "file": "desktop-forced-css-select-closed.png",
+          "width": 1366,
+          "height": 900
+        }
+      ],
+      "renderer": {
+        "mode": "css",
+        "css": true,
+        "nonblank": false,
+        "filled": 0,
+        "size": [
+          0,
+          0
+        ],
+        "onScreen": true
+      },
+      "popup": {
+        "fallback": true,
+        "options": 3,
+        "background": "rgba(51, 51, 51, 0.7)",
+        "filled": 0,
+        "size": [
+          0,
+          0
+        ]
+      },
+      "choice": "Store pickup",
+      "focusRestored": true,
+      "inputs": {
+        "input": "mouse",
+        "pairs": 5,
+        "pointerCancels": 0,
+        "touchStarts": 0,
+        "touchEnds": 0,
+        "touchCancels": 0
+      },
+      "actionsPassed": true,
+      "ok": true
+    },
+    {
+      "test": "slider",
+      "path": "/components/slider",
+      "profile": {
+        "width": 1366,
+        "height": 900,
+        "dpr": 1,
+        "touch": false,
+        "lang": "zh-CN",
+        "dark": false
+      },
+      "requireGL": false,
+      "states": [
+        {
+          "path": "/components/slider",
+          "title": "Slider · LiquidGlass-Vue",
+          "lang": "en",
+          "dark": true,
+          "dpr": 1,
+          "width": 1366,
+          "height": 900,
+          "touchPoints": 0,
+          "viewport": {
+            "width": 1366,
+            "height": 900,
+            "scale": 1,
+            "rootWidth": 1366,
+            "rootHeight": 900
+          },
+          "pointers": {
+            "mouse": 2
+          },
+          "events": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 665,
+              "x": 698,
+              "y": 481,
+              "slot": "slider-track",
+              "role": null,
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 701,
+              "x": 839,
+              "y": 481,
+              "slot": "slider-track",
+              "role": null,
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 928,
+              "x": 839,
+              "y": 481,
+              "slot": "slider-track",
+              "role": null,
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 960,
+              "x": 631,
+              "y": 481,
+              "slot": "slider-track",
+              "role": null,
+              "tag": "DIV"
+            }
+          ],
+          "glAttempts": {
+            "webgl2": 2
+          },
+          "contexts": 0,
+          "gl2Contexts": 0,
+          "drawCount": 0,
+          "copyCount": 0,
+          "glErrors": [],
+          "contextLost": false,
+          "glassReady": 0,
+          "canvases": 13
+        }
+      ],
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "screenshots": [
+        "desktop-forced-css-slider.png"
+      ],
+      "imageSizes": [
+        {
+          "file": "desktop-forced-css-slider.png",
+          "width": 1366,
+          "height": 900
+        }
+      ],
+      "renderer": {
+        "mode": "css",
+        "css": true,
+        "nonblank": false,
+        "filled": 0,
+        "size": [
+          0,
+          0
+        ],
+        "onScreen": true
+      },
+      "input": "mouse drags",
+      "values": [
+        40,
+        84,
+        19,
+        20
+      ],
+      "inputs": {
+        "input": "mouse",
+        "pairs": 2,
+        "pointerCancels": 0,
+        "touchStarts": 0,
+        "touchEnds": 0,
+        "touchCancels": 0
+      },
+      "actionsPassed": true,
+      "ok": true
+    },
+    {
+      "test": "switch",
+      "path": "/components/switch",
+      "profile": {
+        "width": 1366,
+        "height": 900,
+        "dpr": 1,
+        "touch": false,
+        "lang": "zh-CN",
+        "dark": false
+      },
+      "requireGL": false,
+      "states": [
+        {
+          "path": "/components/switch",
+          "title": "Switch · LiquidGlass-Vue",
+          "lang": "en",
+          "dark": true,
+          "dpr": 1,
+          "width": 1366,
+          "height": 900,
+          "touchPoints": 0,
+          "viewport": {
+            "width": 1366,
+            "height": 900,
+            "scale": 1,
+            "rootWidth": 1366,
+            "rootHeight": 900
+          },
+          "pointers": {
+            "mouse": 1
+          },
+          "events": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 619,
+              "x": 630,
+              "y": 482,
+              "slot": "switch",
+              "role": "switch",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "mouse",
+              "id": 1,
+              "at": 620,
+              "x": 630,
+              "y": 482,
+              "slot": "switch",
+              "role": "switch",
+              "tag": "BUTTON"
+            }
+          ],
+          "glAttempts": {
+            "webgl2": 2
+          },
+          "contexts": 0,
+          "gl2Contexts": 0,
+          "drawCount": 0,
+          "copyCount": 0,
+          "glErrors": [],
+          "contextLost": false,
+          "glassReady": 0,
+          "canvases": 5
+        }
+      ],
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "screenshots": [
+        "desktop-forced-css-switch-off.png",
+        "desktop-forced-css-switch-on.png"
+      ],
+      "imageSizes": [
+        {
+          "file": "desktop-forced-css-switch-off.png",
+          "width": 1366,
+          "height": 900
+        },
+        {
+          "file": "desktop-forced-css-switch-on.png",
+          "width": 1366,
+          "height": 900
+        }
+      ],
+      "renderer": {
+        "mode": "css",
+        "css": true,
+        "nonblank": false,
+        "filled": 0,
+        "size": [
+          0,
+          0
+        ],
+        "onScreen": true
+      },
+      "values": [
+        "true",
+        "false",
+        "true"
+      ],
+      "inputs": {
+        "input": "mouse",
+        "pairs": 1,
+        "pointerCancels": 0,
+        "touchStarts": 0,
+        "touchEnds": 0,
+        "touchCancels": 0
+      },
+      "actionsPassed": true,
+      "ok": true
+    }
+  ],
+  "externalRequests": [
+    "api.github.com",
+    "api.open-meteo.com",
+    "api.github.com",
+    "api.github.com",
+    "api.github.com",
+    "api.github.com"
+  ],
+  "ok": true,
+  "engineCapabilities": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "platform": "Win32",
+    "touchPoints": 0,
+    "touchEventAPI": true,
+    "touchStartAPI": true,
+    "coarsePointer": false,
+    "visualViewport": true,
+    "webgl2": {
+      "available": true,
+      "error": 0,
+      "pixel": [
+        0,
+        255,
+        0,
+        255
+      ],
+      "canDraw": true,
+      "version": "WebGL 2.0",
+      "renderer": "WebKit WebGL",
+      "vendor": "WebKit",
+      "debugRendererInfo": true,
+      "unmaskedRenderer": "Apple GPU",
+      "unmaskedVendor": "Apple Inc.",
+      "backend": "unverified",
+      "maxTextureSize": 16384,
+      "parallelShaderCompile": true
+    },
+    "webgl": {
+      "available": true,
+      "error": 0,
+      "pixel": [
+        0,
+        255,
+        0,
+        255
+      ],
+      "canDraw": true,
+      "version": "WebGL 1.0",
+      "renderer": "WebKit WebGL",
+      "vendor": "WebKit",
+      "debugRendererInfo": true,
+      "unmaskedRenderer": "Apple GPU",
+      "unmaskedVendor": "Apple Inc.",
+      "backend": "unverified",
+      "maxTextureSize": 16384,
+      "parallelShaderCompile": true
+    },
+    "canvas2D": true
+  },
+  "inputProbe": {
+    "events": [
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "input": "mouse",
+        "id": 1,
+        "at": 32,
+        "x": 24,
+        "y": 24,
+        "role": null,
+        "tag": "BODY"
+      },
+      {
+        "type": "pointerup",
+        "trusted": true,
+        "input": "mouse",
+        "id": 1,
+        "at": 32,
+        "x": 24,
+        "y": 24,
+        "role": null,
+        "tag": "BODY"
+      }
+    ],
+    "input": "mouse",
+    "pairs": 1,
+    "pointerCancels": 0,
+    "touchStarts": 0,
+    "touchEnds": 0,
+    "touchCancels": 0,
+    "trustedTouchEventPair": false
+  },
+  "requireGL": false,
+  "renderMode": "forced-css"
+}

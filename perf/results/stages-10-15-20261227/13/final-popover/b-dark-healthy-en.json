@@ -1,0 +1,1064 @@
+{
+  "id": "b-dark-healthy-en",
+  "url": "http://127.0.0.1:5222/components/popover",
+  "cpu": 6,
+  "theme": "dark",
+  "stage": "healthy",
+  "lang": "en",
+  "log": [],
+  "errors": [],
+  "captures": {
+    "initial": {
+      "time": 3195.800000011921,
+      "sequence": 2,
+      "blocked": false,
+      "refused": 0,
+      "path": "/components/popover",
+      "lang": "en",
+      "dark": true,
+      "viewport": [
+        393,
+        780,
+        2
+      ],
+      "hidden": false,
+      "identity": true,
+      "active": "BODY",
+      "expanded": "false",
+      "inputCount": 0,
+      "trigger": {
+        "point": {
+          "x": 196.4921875,
+          "y": 418.96875
+        },
+        "text": "Remind meRemind me",
+        "hit": true,
+        "hitTarget": "trigger",
+        "opacity": 1,
+        "shown": true,
+        "disabled": false,
+        "ready": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "filled": 27031,
+        "copy": {
+          "id": 1,
+          "seq": 2,
+          "at": 2692.800000011921
+        },
+        "size": [
+          314,
+          266
+        ]
+      },
+      "status": "",
+      "panel": null,
+      "overflow": [
+        "",
+        ""
+      ],
+      "contexts": [
+        {
+          "id": 1,
+          "lost": false
+        }
+      ],
+      "transitions": [],
+      "events": []
+    },
+    "first": {
+      "time": 5804.200000017881,
+      "sequence": 274,
+      "blocked": false,
+      "refused": 0,
+      "path": "/components/popover",
+      "lang": "en",
+      "dark": true,
+      "viewport": [
+        393,
+        780,
+        2
+      ],
+      "hidden": false,
+      "identity": true,
+      "active": "inside",
+      "expanded": "true",
+      "inputCount": 5,
+      "trigger": {
+        "point": {
+          "x": 196.4921875,
+          "y": 418.96875
+        },
+        "text": "Remind meRemind me",
+        "hit": false,
+        "hitTarget": "inside",
+        "opacity": 1,
+        "shown": true,
+        "disabled": false,
+        "ready": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "filled": 0,
+        "copy": {
+          "id": 1,
+          "seq": 117,
+          "at": 5458.9000000059605
+        },
+        "size": [
+          314,
+          266
+        ]
+      },
+      "status": "",
+      "panel": {
+        "point": {
+          "x": 197,
+          "y": 419
+        },
+        "text": "In one hourTomorrow morning",
+        "hit": true,
+        "hitTarget": "inside",
+        "opacity": 1,
+        "shown": true,
+        "disabled": false,
+        "ready": false,
+        "css": "rgba(0, 0, 0, 0)",
+        "filled": 137820,
+        "copy": {
+          "id": 1,
+          "seq": 118,
+          "at": 5472.5
+        },
+        "size": [
+          688,
+          528
+        ],
+        "owned": true,
+        "label": "Set reminder",
+        "open": true,
+        "closing": false,
+        "off": false,
+        "gray": true,
+        "arriving": false,
+        "rows": [
+          {
+            "point": {
+              "x": 197,
+              "y": 399
+            },
+            "text": "In one hour",
+            "hit": true,
+            "hitTarget": "reminder-0",
+            "opacity": 1,
+            "shown": true,
+            "disabled": false,
+            "ready": true,
+            "css": "rgba(0, 0, 0, 0)",
+            "filled": 39300,
+            "copy": {
+              "id": 1,
+              "seq": 273,
+              "at": 5800.9000000059605
+            },
+            "size": [
+              588,
+              186
+            ]
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 439
+            },
+            "text": "Tomorrow morning",
+            "hit": true,
+            "hitTarget": "reminder-1",
+            "opacity": 1,
+            "shown": true,
+            "disabled": false,
+            "ready": true,
+            "css": "rgba(0, 0, 0, 0)",
+            "filled": 39300,
+            "copy": {
+              "id": 1,
+              "seq": 274,
+              "at": 5801.700000017881
+            },
+            "size": [
+              588,
+              186
+            ]
+          }
+        ]
+      },
+      "overflow": [
+        "",
+        ""
+      ],
+      "contexts": [
+        {
+          "id": 1,
+          "lost": false
+        }
+      ],
+      "transitions": [
+        {
+          "at": 3425,
+          "old": "false",
+          "value": "true"
+        }
+      ],
+      "events": []
+    },
+    "tomorrow": {
+      "time": 7099.300000011921,
+      "sequence": 418,
+      "blocked": false,
+      "refused": 0,
+      "path": "/components/popover",
+      "lang": "en",
+      "dark": true,
+      "viewport": [
+        393,
+        780,
+        2
+      ],
+      "hidden": false,
+      "identity": true,
+      "active": "trigger",
+      "expanded": "false",
+      "inputCount": 10,
+      "trigger": {
+        "point": {
+          "x": 196.4921875,
+          "y": 402.96875
+        },
+        "text": "Remind meRemind me",
+        "hit": true,
+        "hitTarget": "trigger",
+        "opacity": 1,
+        "shown": true,
+        "disabled": false,
+        "ready": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "filled": 27031,
+        "copy": {
+          "id": 1,
+          "seq": 418,
+          "at": 7095.5999999940395
+        },
+        "size": [
+          314,
+          266
+        ]
+      },
+      "status": "Reminder: Tomorrow morning",
+      "panel": null,
+      "overflow": [
+        "",
+        ""
+      ],
+      "contexts": [
+        {
+          "id": 1,
+          "lost": false
+        }
+      ],
+      "transitions": [
+        {
+          "at": 3425,
+          "old": "false",
+          "value": "true"
+        },
+        {
+          "at": 6027.300000011921,
+          "old": "true",
+          "value": "false"
+        }
+      ],
+      "events": []
+    },
+    "key-open": {
+      "time": 7689.800000011921,
+      "sequence": 425,
+      "blocked": false,
+      "refused": 0,
+      "path": "/components/popover",
+      "lang": "en",
+      "dark": true,
+      "viewport": [
+        393,
+        780,
+        2
+      ],
+      "hidden": false,
+      "identity": true,
+      "active": "reminder-0",
+      "expanded": "true",
+      "inputCount": 14,
+      "trigger": {
+        "point": {
+          "x": 196.4921875,
+          "y": 402.96875
+        },
+        "text": "Remind meRemind me",
+        "hit": false,
+        "hitTarget": "inside",
+        "opacity": 1,
+        "shown": true,
+        "disabled": false,
+        "ready": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "filled": 0,
+        "copy": {
+          "id": 1,
+          "seq": 422,
+          "at": 7300.0999999940395
+        },
+        "size": [
+          314,
+          266
+        ]
+      },
+      "status": "Reminder: Tomorrow morning",
+      "panel": {
+        "point": {
+          "x": 197,
+          "y": 403
+        },
+        "text": "In one hourTomorrow morning",
+        "hit": true,
+        "hitTarget": "inside",
+        "opacity": 1,
+        "shown": true,
+        "disabled": false,
+        "ready": false,
+        "css": "rgba(0, 0, 0, 0)",
+        "filled": 137820,
+        "copy": {
+          "id": 1,
+          "seq": 423,
+          "at": 7313.5999999940395
+        },
+        "size": [
+          688,
+          528
+        ],
+        "owned": true,
+        "label": "Set reminder",
+        "open": true,
+        "closing": false,
+        "off": false,
+        "gray": true,
+        "arriving": false,
+        "rows": [
+          {
+            "point": {
+              "x": 197,
+              "y": 383
+            },
+            "text": "In one hour",
+            "hit": true,
+            "hitTarget": "reminder-0",
+            "opacity": 1,
+            "shown": true,
+            "disabled": false,
+            "ready": true,
+            "css": "rgba(0, 0, 0, 0)",
+            "filled": 39300,
+            "copy": {
+              "id": 1,
+              "seq": 424,
+              "at": 7364.700000017881
+            },
+            "size": [
+              588,
+              186
+            ]
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 423
+            },
+            "text": "Tomorrow morning",
+            "hit": true,
+            "hitTarget": "reminder-1",
+            "opacity": 1,
+            "shown": true,
+            "disabled": false,
+            "ready": true,
+            "css": "rgba(0, 0, 0, 0)",
+            "filled": 39300,
+            "copy": {
+              "id": 1,
+              "seq": 425,
+              "at": 7381.5999999940395
+            },
+            "size": [
+              588,
+              186
+            ]
+          }
+        ]
+      },
+      "overflow": [
+        "",
+        ""
+      ],
+      "contexts": [
+        {
+          "id": 1,
+          "lost": false
+        }
+      ],
+      "transitions": [
+        {
+          "at": 3425,
+          "old": "false",
+          "value": "true"
+        },
+        {
+          "at": 6027.300000011921,
+          "old": "true",
+          "value": "false"
+        },
+        {
+          "at": 7267.200000017881,
+          "old": "false",
+          "value": "true"
+        }
+      ],
+      "events": []
+    },
+    "escape": {
+      "time": 8175.9000000059605,
+      "sequence": 427,
+      "blocked": false,
+      "refused": 0,
+      "path": "/components/popover",
+      "lang": "en",
+      "dark": true,
+      "viewport": [
+        393,
+        780,
+        2
+      ],
+      "hidden": false,
+      "identity": true,
+      "active": "trigger",
+      "expanded": "false",
+      "inputCount": 17,
+      "trigger": {
+        "point": {
+          "x": 196.4921875,
+          "y": 402.96875
+        },
+        "text": "Remind meRemind me",
+        "hit": true,
+        "hitTarget": "trigger",
+        "opacity": 1,
+        "shown": true,
+        "disabled": false,
+        "ready": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "filled": 27031,
+        "copy": {
+          "id": 1,
+          "seq": 427,
+          "at": 7809.700000017881
+        },
+        "size": [
+          314,
+          266
+        ]
+      },
+      "status": "Reminder: Tomorrow morning",
+      "panel": null,
+      "overflow": [
+        "",
+        ""
+      ],
+      "contexts": [
+        {
+          "id": 1,
+          "lost": false
+        }
+      ],
+      "transitions": [
+        {
+          "at": 3425,
+          "old": "false",
+          "value": "true"
+        },
+        {
+          "at": 6027.300000011921,
+          "old": "true",
+          "value": "false"
+        },
+        {
+          "at": 7267.200000017881,
+          "old": "false",
+          "value": "true"
+        },
+        {
+          "at": 7758.300000011921,
+          "old": "true",
+          "value": "false"
+        }
+      ],
+      "events": []
+    },
+    "reopened": {
+      "time": 9231.90000000596,
+      "sequence": 462,
+      "blocked": false,
+      "refused": 0,
+      "path": "/components/popover",
+      "lang": "en",
+      "dark": true,
+      "viewport": [
+        393,
+        780,
+        2
+      ],
+      "hidden": false,
+      "identity": true,
+      "active": "inside",
+      "expanded": "true",
+      "inputCount": 21,
+      "trigger": {
+        "point": {
+          "x": 196.4921875,
+          "y": 402.96875
+        },
+        "text": "Remind meRemind me",
+        "hit": false,
+        "hitTarget": "inside",
+        "opacity": 1,
+        "shown": true,
+        "disabled": false,
+        "ready": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "filled": 0,
+        "copy": {
+          "id": 1,
+          "seq": 435,
+          "at": 8402.59999999404
+        },
+        "size": [
+          314,
+          266
+        ]
+      },
+      "status": "Reminder: Tomorrow morning",
+      "panel": {
+        "point": {
+          "x": 197,
+          "y": 403
+        },
+        "text": "In one hourTomorrow morning",
+        "hit": true,
+        "hitTarget": "inside",
+        "opacity": 1,
+        "shown": true,
+        "disabled": false,
+        "ready": false,
+        "css": "rgba(0, 0, 0, 0)",
+        "filled": 175896,
+        "copy": {
+          "id": 1,
+          "seq": 462,
+          "at": 9225.90000000596
+        },
+        "size": [
+          688,
+          528
+        ],
+        "owned": true,
+        "label": "Set reminder",
+        "open": true,
+        "closing": false,
+        "off": false,
+        "gray": true,
+        "arriving": false,
+        "rows": [
+          {
+            "point": {
+              "x": 197,
+              "y": 386.6759948730469
+            },
+            "text": "In one hour",
+            "hit": true,
+            "hitTarget": "reminder-0",
+            "opacity": 1,
+            "shown": true,
+            "disabled": false,
+            "ready": true,
+            "css": "rgba(0, 0, 0, 0)",
+            "filled": 36178,
+            "copy": {
+              "id": 1,
+              "seq": 442,
+              "at": 8623.300000011921
+            },
+            "size": [
+              588,
+              186
+            ]
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 426.54400634765625
+            },
+            "text": "Tomorrow morning",
+            "hit": true,
+            "hitTarget": "reminder-1",
+            "opacity": 1,
+            "shown": true,
+            "disabled": false,
+            "ready": true,
+            "css": "rgba(0, 0, 0, 0)",
+            "filled": 43844,
+            "copy": {
+              "id": 1,
+              "seq": 443,
+              "at": 8642.90000000596
+            },
+            "size": [
+              588,
+              186
+            ]
+          }
+        ]
+      },
+      "overflow": [
+        "",
+        ""
+      ],
+      "contexts": [
+        {
+          "id": 1,
+          "lost": false
+        }
+      ],
+      "transitions": [
+        {
+          "at": 3425,
+          "old": "false",
+          "value": "true"
+        },
+        {
+          "at": 6027.300000011921,
+          "old": "true",
+          "value": "false"
+        },
+        {
+          "at": 7267.200000017881,
+          "old": "false",
+          "value": "true"
+        },
+        {
+          "at": 7758.300000011921,
+          "old": "true",
+          "value": "false"
+        },
+        {
+          "at": 8360.700000017881,
+          "old": "false",
+          "value": "true"
+        }
+      ],
+      "events": []
+    },
+    "hour": {
+      "time": 10490.59999999404,
+      "sequence": 630,
+      "blocked": false,
+      "refused": 0,
+      "path": "/components/popover",
+      "lang": "en",
+      "dark": true,
+      "viewport": [
+        393,
+        780,
+        2
+      ],
+      "hidden": false,
+      "identity": true,
+      "active": "trigger",
+      "expanded": "false",
+      "inputCount": 26,
+      "trigger": {
+        "point": {
+          "x": 196.4921875,
+          "y": 402.96875
+        },
+        "text": "Remind meRemind me",
+        "hit": true,
+        "hitTarget": "trigger",
+        "opacity": 1,
+        "shown": true,
+        "disabled": false,
+        "ready": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "filled": 27031,
+        "copy": {
+          "id": 1,
+          "seq": 630,
+          "at": 10486.90000000596
+        },
+        "size": [
+          314,
+          266
+        ]
+      },
+      "status": "Reminder: In one hour",
+      "panel": null,
+      "overflow": [
+        "",
+        ""
+      ],
+      "contexts": [
+        {
+          "id": 1,
+          "lost": false
+        }
+      ],
+      "transitions": [
+        {
+          "at": 3425,
+          "old": "false",
+          "value": "true"
+        },
+        {
+          "at": 6027.300000011921,
+          "old": "true",
+          "value": "false"
+        },
+        {
+          "at": 7267.200000017881,
+          "old": "false",
+          "value": "true"
+        },
+        {
+          "at": 7758.300000011921,
+          "old": "true",
+          "value": "false"
+        },
+        {
+          "at": 8360.700000017881,
+          "old": "false",
+          "value": "true"
+        },
+        {
+          "at": 9465.800000011921,
+          "old": "true",
+          "value": "false"
+        }
+      ],
+      "events": []
+    },
+    "idle": {
+      "time": 11313.40000000596,
+      "sequence": 686,
+      "blocked": false,
+      "refused": 0,
+      "path": "/components/popover",
+      "lang": "en",
+      "dark": true,
+      "viewport": [
+        393,
+        780,
+        2
+      ],
+      "hidden": false,
+      "identity": true,
+      "active": "trigger",
+      "expanded": "false",
+      "inputCount": 26,
+      "trigger": {
+        "point": {
+          "x": 196.4921875,
+          "y": 402.96875
+        },
+        "text": "Remind meRemind me",
+        "hit": true,
+        "hitTarget": "trigger",
+        "opacity": 1,
+        "shown": true,
+        "disabled": false,
+        "ready": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "filled": 27031,
+        "copy": {
+          "id": 1,
+          "seq": 686,
+          "at": 10678.90000000596
+        },
+        "size": [
+          314,
+          266
+        ]
+      },
+      "status": "Reminder: In one hour",
+      "panel": null,
+      "overflow": [
+        "",
+        ""
+      ],
+      "contexts": [
+        {
+          "id": 1,
+          "lost": false
+        }
+      ],
+      "transitions": [
+        {
+          "at": 3425,
+          "old": "false",
+          "value": "true"
+        },
+        {
+          "at": 6027.300000011921,
+          "old": "true",
+          "value": "false"
+        },
+        {
+          "at": 7267.200000017881,
+          "old": "false",
+          "value": "true"
+        },
+        {
+          "at": 7758.300000011921,
+          "old": "true",
+          "value": "false"
+        },
+        {
+          "at": 8360.700000017881,
+          "old": "false",
+          "value": "true"
+        },
+        {
+          "at": 9465.800000011921,
+          "old": "true",
+          "value": "false"
+        }
+      ],
+      "events": []
+    }
+  },
+  "assistedFocus": [],
+  "focusAfterAction": [
+    {
+      "label": "tomorrow",
+      "active": "trigger"
+    },
+    {
+      "label": "hour",
+      "active": "trigger"
+    }
+  ],
+  "inputs": [
+    {
+      "type": "pointerdown",
+      "trusted": true,
+      "pointer": "touch",
+      "target": "trigger",
+      "outer": true,
+      "at": 3229.9000000059605
+    },
+    {
+      "type": "pointerup",
+      "trusted": true,
+      "pointer": "touch",
+      "target": "trigger",
+      "outer": true,
+      "at": 3321.9000000059605
+    },
+    {
+      "type": "focusin",
+      "trusted": true,
+      "target": "trigger",
+      "outer": true,
+      "at": 3341.300000011921
+    },
+    {
+      "type": "click",
+      "trusted": true,
+      "pointer": "touch",
+      "target": "trigger",
+      "outer": true,
+      "at": 3342.5999999940395
+    },
+    {
+      "type": "focusin",
+      "trusted": true,
+      "target": "inside",
+      "outer": false,
+      "at": 3435.0999999940395
+    },
+    {
+      "type": "pointerdown",
+      "trusted": true,
+      "pointer": "touch",
+      "target": "reminder-1",
+      "outer": false,
+      "at": 5894.4000000059605
+    },
+    {
+      "type": "pointerup",
+      "trusted": true,
+      "pointer": "touch",
+      "target": "reminder-1",
+      "outer": false,
+      "at": 5991.5999999940395
+    },
+    {
+      "type": "focusin",
+      "trusted": true,
+      "target": "reminder-1",
+      "outer": false,
+      "at": 5998
+    },
+    {
+      "type": "click",
+      "trusted": true,
+      "pointer": "touch",
+      "target": "reminder-1",
+      "outer": false,
+      "at": 5998.800000011921
+    },
+    {
+      "type": "focusin",
+      "trusted": true,
+      "target": "trigger",
+      "outer": true,
+      "at": 6018
+    },
+    {
+      "type": "keydown",
+      "trusted": true,
+      "key": "Enter",
+      "target": "trigger",
+      "outer": true,
+      "at": 7227.5999999940395
+    },
+    {
+      "type": "click",
+      "trusted": true,
+      "pointer": "",
+      "target": "trigger",
+      "outer": true,
+      "at": 7232.700000017881
+    },
+    {
+      "type": "focusin",
+      "trusted": true,
+      "target": "reminder-0",
+      "outer": false,
+      "at": 7276.5999999940395
+    },
+    {
+      "type": "keyup",
+      "trusted": true,
+      "key": "Enter",
+      "target": "reminder-0",
+      "outer": false,
+      "at": 7328.5999999940395
+    },
+    {
+      "type": "keydown",
+      "trusted": true,
+      "key": "Escape",
+      "target": "reminder-0",
+      "outer": false,
+      "at": 7733.0999999940395
+    },
+    {
+      "type": "focusin",
+      "trusted": true,
+      "target": "trigger",
+      "outer": true,
+      "at": 7752.300000011921
+    },
+    {
+      "type": "keyup",
+      "trusted": true,
+      "key": "Escape",
+      "target": "trigger",
+      "outer": true,
+      "at": 7805.4000000059605
+    },
+    {
+      "type": "pointerdown",
+      "trusted": true,
+      "pointer": "touch",
+      "target": "trigger",
+      "outer": true,
+      "at": 8215.59999999404
+    },
+    {
+      "type": "pointerup",
+      "trusted": true,
+      "pointer": "touch",
+      "target": "trigger",
+      "outer": true,
+      "at": 8312.09999999404
+    },
+    {
+      "type": "click",
+      "trusted": true,
+      "pointer": "touch",
+      "target": "trigger",
+      "outer": true,
+      "at": 8317.200000017881
+    },
+    {
+      "type": "focusin",
+      "trusted": true,
+      "target": "inside",
+      "outer": false,
+      "at": 8369.800000011921
+    },
+    {
+      "type": "pointerdown",
+      "trusted": true,
+      "pointer": "touch",
+      "target": "reminder-0",
+      "outer": false,
+      "at": 9331.800000011921
+    },
+    {
+      "type": "pointerup",
+      "trusted": true,
+      "pointer": "touch",
+      "target": "reminder-0",
+      "outer": false,
+      "at": 9431.90000000596
+    },
+    {
+      "type": "focusin",
+      "trusted": true,
+      "target": "reminder-0",
+      "outer": false,
+      "at": 9452.300000011921
+    },
+    {
+      "type": "click",
+      "trusted": true,
+      "pointer": "touch",
+      "target": "reminder-0",
+      "outer": false,
+      "at": 9453.300000011921
+    },
+    {
+      "type": "focusin",
+      "trusted": true,
+      "target": "trigger",
+      "outer": true,
+      "at": 9460.90000000596
+    }
+  ],
+  "glErrors": [],
+  "ok": true
+}

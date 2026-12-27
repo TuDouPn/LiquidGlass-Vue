@@ -1,0 +1,60 @@
+[
+  {
+    "theme": "light",
+    "first": false,
+    "stages": {
+      "clean": {
+        "probes": 1,
+        "painted": 4,
+        "sibling": 4,
+        "output": 81,
+        "rejected": 0,
+        "readable": true
+      },
+      "taint": {
+        "probes": 0,
+        "painted": 3,
+        "sibling": 3,
+        "output": 48,
+        "rejected": 3,
+        "readable": false
+      }
+    },
+    "expectedErrors": [
+      "SecurityError: Failed to execute 'texSubImage2D' on 'WebGL2RenderingContext': Tainted canvases may not be loaded.",
+      "SecurityError: Failed to execute 'texSubImage2D' on 'WebGL2RenderingContext': Tainted canvases may not be loaded.",
+      "SecurityError: Failed to execute 'texSubImage2D' on 'WebGL2RenderingContext': Tainted canvases may not be loaded."
+    ],
+    "select": "express",
+    "touchAndKeyboard": null
+  },
+  {
+    "theme": "dark",
+    "first": false,
+    "stages": {
+      "clean": {
+        "probes": 1,
+        "painted": 4,
+        "sibling": 4,
+        "output": 85,
+        "rejected": 0,
+        "readable": true
+      },
+      "taint": {
+        "probes": 0,
+        "painted": 3,
+        "sibling": 3,
+        "output": 42,
+        "rejected": 3,
+        "readable": false
+      }
+    },
+    "expectedErrors": [
+      "SecurityError: Failed to execute 'texSubImage2D' on 'WebGL2RenderingContext': Tainted canvases may not be loaded.",
+      "SecurityError: Failed to execute 'texSubImage2D' on 'WebGL2RenderingContext': Tainted canvases may not be loaded.",
+      "SecurityError: Failed to execute 'texSubImage2D' on 'WebGL2RenderingContext': Tainted canvases may not be loaded."
+    ],
+    "select": "express",
+    "touchAndKeyboard": null
+  }
+]

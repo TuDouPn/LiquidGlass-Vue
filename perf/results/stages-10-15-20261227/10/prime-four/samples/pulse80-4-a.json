@@ -1,0 +1,553 @@
+{
+  "id": "pulse80-4-a",
+  "side": "a",
+  "round": 4,
+  "scenario": {
+    "name": "pulse80",
+    "n": 80,
+    "mode": "pulse"
+  },
+  "snapshots": {
+    "warm": {
+      "ui": {
+        "t": 2659.9000000059605,
+        "hidden": false,
+        "dom": 24,
+        "options": 0,
+        "owners": {},
+        "triggers": [
+          {
+            "id": "field-0",
+            "ready": true,
+            "value": "Field 1 city 1",
+            "expanded": "false",
+            "disabled": false
+          }
+        ],
+        "visible": [
+          "field-0"
+        ],
+        "panels": [],
+        "focus": "pulse",
+        "selected": [],
+        "value": "Field 1 city 1",
+        "form": {
+          "city0": "1"
+        },
+        "actions": [],
+        "submits": [],
+        "pulse": 1
+      },
+      "memory": {
+        "documents": 4,
+        "nodes": 80,
+        "jsEventListeners": 59
+      },
+      "perf": {
+        "Timestamp": 231886.10546,
+        "AudioHandlers": 0,
+        "AudioWorkletProcessors": 0,
+        "Documents": 4,
+        "Frames": 4,
+        "JSEventListeners": 59,
+        "LayoutObjects": 33,
+        "MediaKeySessions": 0,
+        "MediaKeys": 0,
+        "Nodes": 80,
+        "Resources": 2,
+        "ContextLifecycleStateObservers": 21,
+        "V8PerContextDatas": 2,
+        "WorkerGlobalScopes": 0,
+        "UACSSResources": 0,
+        "RTCPeerConnections": 0,
+        "ResourceFetchers": 4,
+        "AdSubframes": 0,
+        "DetachedScriptStates": 1,
+        "ArrayBufferContents": 4,
+        "LayoutCount": 6,
+        "RecalcStyleCount": 11,
+        "LayoutDuration": 0.04006,
+        "RecalcStyleDuration": 0.016267,
+        "DevToolsCommandDuration": 0.021145,
+        "ScriptDuration": 0.486966,
+        "V8CompileDuration": 0,
+        "TaskDuration": 1.013446,
+        "TaskOtherDuration": 0.449008,
+        "ThreadTime": 0.147547,
+        "ProcessTime": 2.907074,
+        "JSHeapUsedSize": 3652420,
+        "JSHeapTotalSize": 6029312,
+        "FirstMeaningfulPaint": 231883.875913,
+        "DomContentLoaded": 231883.785679,
+        "NavigationStart": 231883.44157
+      }
+    },
+    "removed": {
+      "ui": {
+        "t": 3035.5999999940395,
+        "hidden": false,
+        "dom": 16,
+        "options": 0,
+        "owners": {},
+        "triggers": [],
+        "visible": [],
+        "panels": [],
+        "focus": "pulse",
+        "selected": [],
+        "form": {},
+        "actions": [],
+        "submits": [],
+        "pulse": 1
+      },
+      "memory": {
+        "documents": 4,
+        "nodes": 80,
+        "jsEventListeners": 73
+      },
+      "perf": {
+        "Timestamp": 231886.479084,
+        "AudioHandlers": 0,
+        "AudioWorkletProcessors": 0,
+        "Documents": 4,
+        "Frames": 4,
+        "JSEventListeners": 73,
+        "LayoutObjects": 33,
+        "MediaKeySessions": 0,
+        "MediaKeys": 0,
+        "Nodes": 80,
+        "Resources": 2,
+        "ContextLifecycleStateObservers": 21,
+        "V8PerContextDatas": 2,
+        "WorkerGlobalScopes": 0,
+        "UACSSResources": 0,
+        "RTCPeerConnections": 0,
+        "ResourceFetchers": 4,
+        "AdSubframes": 0,
+        "DetachedScriptStates": 1,
+        "ArrayBufferContents": 4,
+        "LayoutCount": 7,
+        "RecalcStyleCount": 12,
+        "LayoutDuration": 0.040463,
+        "RecalcStyleDuration": 0.016457,
+        "DevToolsCommandDuration": 0.041858,
+        "ScriptDuration": 0.497364,
+        "V8CompileDuration": 0,
+        "TaskDuration": 1.091426,
+        "TaskOtherDuration": 0.495284,
+        "ThreadTime": 0.15965,
+        "ProcessTime": 3.300663,
+        "JSHeapUsedSize": 3739392,
+        "JSHeapTotalSize": 6029312,
+        "FirstMeaningfulPaint": 231883.875913,
+        "DomContentLoaded": 231883.785679,
+        "NavigationStart": 231883.44157
+      }
+    }
+  },
+  "console": [],
+  "failures": [],
+  "glErrors": [],
+  "valid": true,
+  "activation": {
+    "name": "dispatch-request",
+    "t": 1030.0999999940395,
+    "reason": "native-idle-after-ready",
+    "point": [
+      75,
+      32
+    ],
+    "origin": 1798316894403.7,
+    "receivedEpoch": 1798316895434
+  },
+  "sent": [
+    {
+      "trigger": "native-idle-after-ready",
+      "type": "touchStart",
+      "stamp": 1798316895434,
+      "x": 75,
+      "y": 32
+    },
+    {
+      "trigger": "native-idle-after-ready",
+      "type": "touchEnd",
+      "stamp": 1798316895485,
+      "x": 75,
+      "y": 32
+    }
+  ],
+  "trace": {
+    "mode": "pulse",
+    "origin": 1798316894403.7,
+    "marks": [
+      {
+        "name": "app-start",
+        "t": 145.09999999403954
+      },
+      {
+        "name": "mounted",
+        "t": 340.40000000596046,
+        "dom": 24,
+        "ready": false
+      },
+      {
+        "name": "trigger-ready",
+        "t": 1022.3000000119209,
+        "field": "field-0"
+      },
+      {
+        "name": "dispatch-request",
+        "t": 1030.0999999940395,
+        "reason": "native-idle-after-ready",
+        "point": [
+          75,
+          32
+        ],
+        "origin": 1798316894403.7
+      },
+      {
+        "name": "pulse-handler",
+        "t": 1092.0999999940395,
+        "value": 1
+      },
+      {
+        "name": "pulse-dom",
+        "t": 1094.800000011921,
+        "value": "Count 1"
+      },
+      {
+        "name": "pulse-frame",
+        "t": 1099.0999999940395,
+        "since": 1092.0999999940395
+      },
+      {
+        "name": "warm-end",
+        "t": 2657.699999988079
+      },
+      {
+        "name": "trigger-lost",
+        "t": 2683.4000000059605
+      },
+      {
+        "name": "done",
+        "t": 3039
+      }
+    ],
+    "long": [
+      {
+        "t": 119.69999998807907,
+        "d": 279,
+        "name": "self"
+      },
+      {
+        "t": 947.0999999940395,
+        "d": 78,
+        "name": "self"
+      }
+    ],
+    "loaf": [
+      {
+        "t": 103.40000000596046,
+        "d": 308.5,
+        "blocking": 241.3,
+        "render": 400.09999999403954,
+        "scripts": [
+          {
+            "name": "http://127.0.0.1:5269/assets/index-C_EGVPEu.js",
+            "fn": "",
+            "t": 119.69999998807907,
+            "d": 224,
+            "layout": 0
+          },
+          {
+            "name": "FrameRequestCallback",
+            "fn": "pn",
+            "t": 401.40000000596046,
+            "d": 8.799999982118607,
+            "layout": 0
+          }
+        ]
+      },
+      {
+        "t": 944.9000000059605,
+        "d": 79.59999999403954,
+        "blocking": 27.4,
+        "render": 947.0999999940395,
+        "scripts": [
+          {
+            "name": "FrameRequestCallback",
+            "fn": "pn",
+            "t": 947.1999999880791,
+            "d": 75.80000001192093,
+            "layout": 0.8
+          }
+        ]
+      }
+    ],
+    "idle": [],
+    "events": [
+      {
+        "type": "pointerdown",
+        "t": 1037,
+        "stamp": 1030.4000000059605,
+        "subject": "pulse",
+        "ready": true,
+        "trusted": true
+      },
+      {
+        "type": "touchstart",
+        "t": 1038.0999999940395,
+        "stamp": 1030.4000000059605,
+        "subject": "pulse",
+        "ready": true,
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "t": 1086.699999988079,
+        "stamp": 1081.4000000059605,
+        "subject": "pulse",
+        "ready": true,
+        "trusted": true
+      },
+      {
+        "type": "touchend",
+        "t": 1087.300000011921,
+        "stamp": 1081.4000000059605,
+        "subject": "pulse",
+        "ready": true,
+        "trusted": true
+      },
+      {
+        "type": "focusin",
+        "t": 1089.199999988079,
+        "stamp": 1088.9000000059605,
+        "subject": "pulse",
+        "ready": true,
+        "trusted": true
+      },
+      {
+        "type": "click",
+        "t": 1089.9000000059605,
+        "stamp": 1081.4000000059605,
+        "subject": "pulse",
+        "ready": true,
+        "trusted": true,
+        "frame": 1098.800000011921
+      }
+    ],
+    "frames": [
+      {
+        "t": 429.19999998807907,
+        "d": 34.80000001192093
+      },
+      {
+        "t": 947.0999999940395,
+        "d": 80.80000001192093
+      }
+    ],
+    "timing": [
+      {
+        "type": "gotpointercapture",
+        "t": 1081.4000000059605,
+        "start": 1085.300000011921,
+        "d": 24,
+        "end": 1085.300000011921,
+        "id": 0
+      },
+      {
+        "type": "pointerup",
+        "t": 1081.4000000059605,
+        "start": 1085.300000011921,
+        "d": 24,
+        "end": 1086.9000000059605,
+        "id": 1852
+      },
+      {
+        "type": "lostpointercapture",
+        "t": 1081.4000000059605,
+        "start": 1086.9000000059605,
+        "d": 24,
+        "end": 1086.9000000059605,
+        "id": 0
+      },
+      {
+        "type": "pointerout",
+        "t": 1081.4000000059605,
+        "start": 1086.9000000059605,
+        "d": 24,
+        "end": 1086.9000000059605,
+        "id": 0
+      },
+      {
+        "type": "pointerleave",
+        "t": 1081.4000000059605,
+        "start": 1086.9000000059605,
+        "d": 24,
+        "end": 1086.9000000059605,
+        "id": 0
+      },
+      {
+        "type": "pointerleave",
+        "t": 1081.4000000059605,
+        "start": 1086.9000000059605,
+        "d": 24,
+        "end": 1086.9000000059605,
+        "id": 0
+      },
+      {
+        "type": "pointerleave",
+        "t": 1081.4000000059605,
+        "start": 1086.9000000059605,
+        "d": 24,
+        "end": 1086.9000000059605,
+        "id": 0
+      },
+      {
+        "type": "pointerleave",
+        "t": 1081.4000000059605,
+        "start": 1086.9000000059605,
+        "d": 24,
+        "end": 1087.0999999940395,
+        "id": 0
+      },
+      {
+        "type": "pointerleave",
+        "t": 1081.4000000059605,
+        "start": 1087.0999999940395,
+        "d": 24,
+        "end": 1087.0999999940395,
+        "id": 0
+      },
+      {
+        "type": "touchend",
+        "t": 1081.4000000059605,
+        "start": 1087.300000011921,
+        "d": 24,
+        "end": 1087.300000011921,
+        "id": 0
+      },
+      {
+        "type": "mouseover",
+        "t": 1081.4000000059605,
+        "start": 1088.699999988079,
+        "d": 24,
+        "end": 1088.699999988079,
+        "id": 0
+      },
+      {
+        "type": "mousedown",
+        "t": 1081.4000000059605,
+        "start": 1088.800000011921,
+        "d": 24,
+        "end": 1088.800000011921,
+        "id": 0
+      },
+      {
+        "type": "mouseup",
+        "t": 1081.4000000059605,
+        "start": 1089.699999988079,
+        "d": 24,
+        "end": 1089.800000011921,
+        "id": 0
+      },
+      {
+        "type": "click",
+        "t": 1081.4000000059605,
+        "start": 1089.9000000059605,
+        "d": 24,
+        "end": 1094.9000000059605,
+        "id": 1852
+      }
+    ],
+    "pending": 0,
+    "nativeIdle": true,
+    "supported": [
+      "element",
+      "event",
+      "first-input",
+      "interaction-contentful-paint",
+      "largest-contentful-paint",
+      "layout-shift",
+      "long-animation-frame",
+      "longtask",
+      "mark",
+      "measure",
+      "navigation",
+      "paint",
+      "resource",
+      "soft-navigation",
+      "visibility-state"
+    ],
+    "paint": [
+      {
+        "name": "first-paint",
+        "t": 436
+      },
+      {
+        "name": "first-contentful-paint",
+        "t": 436
+      }
+    ]
+  },
+  "evidence": {
+    "idleTasks": [],
+    "firstPulseMode": "native-idle-after-ready",
+    "pulseDuringIdle": false,
+    "fastBeforeReady": null,
+    "trusted": true
+  },
+  "metrics": {
+    "load.mounted": 340.4,
+    "load.firstReady": 1022.3,
+    "load.firstContentfulPaint": 436,
+    "load.longCount": 2,
+    "load.longMax": 253.6,
+    "load.longTotal": 331.6,
+    "load.blocking": 231.6,
+    "load.rafGapOver25": 80.8,
+    "load.loafBlocking": 268.7,
+    "beforeReady.longCount": 2,
+    "beforeReady.longMax": 253.6,
+    "beforeReady.longTotal": 328.8,
+    "beforeReady.blocking": 228.8,
+    "beforeReady.rafGapOver25": 75.2,
+    "beforeReady.loafBlocking": 268.7,
+    "afterReady.longCount": 1,
+    "afterReady.longMax": 2.8,
+    "afterReady.longTotal": 2.8,
+    "afterReady.blocking": 0,
+    "afterReady.rafGapOver25": 5.6,
+    "afterReady.loafBlocking": 27.4,
+    "idle.calls": 0,
+    "idle.callbackMax": 0,
+    "idle.microtaskMax": 0,
+    "idle.nextTaskMax": 0,
+    "idle.longMax": 0,
+    "idle.longTotal": 0,
+    "idle.longCount": 0,
+    "idle.blocking": 0,
+    "pulse.requestToCapture": 6.9,
+    "pulse.queue": 6.6,
+    "pulse.requestToHandler": 62,
+    "pulse.requestToDOM": 64.7,
+    "pulse.requestToFrame": 69,
+    "pulse.eventToFrame": 68.7,
+    "pulse.clickQueue": 8.5,
+    "warm.dom": 24,
+    "warm.options": 0,
+    "warm.panelCanvases": 0,
+    "warm.nodes": 80,
+    "warm.listeners": 59,
+    "warm.heapMiB": 3.48,
+    "warm.scriptMs": 486.97,
+    "warm.layoutMs": 40.06,
+    "removed.dom": 16,
+    "removed.options": 0,
+    "removed.panelCanvases": 0,
+    "removed.nodes": 80,
+    "removed.listeners": 73,
+    "removed.heapMiB": 3.57,
+    "removed.scriptMs": 497.36,
+    "removed.layoutMs": 40.46
+  }
+}

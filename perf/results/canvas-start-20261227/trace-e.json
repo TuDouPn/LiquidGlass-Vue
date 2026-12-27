@@ -1,0 +1,547 @@
+{
+  "top": [
+    [
+      "RunTask",
+      {
+        "count": 1,
+        "total": 662.113,
+        "max": 662.113
+      }
+    ],
+    [
+      "ThreadControllerImpl::RunTask",
+      {
+        "count": 1,
+        "total": 661.902,
+        "max": 661.902
+      }
+    ],
+    [
+      "HTMLDocumentParser::NotifyScriptLoaded",
+      {
+        "count": 1,
+        "total": 661.899,
+        "max": 661.899
+      }
+    ],
+    [
+      "HTMLParserScriptRunner::executeScriptsWaitingForParsing",
+      {
+        "count": 1,
+        "total": 599.201,
+        "max": 599.201
+      }
+    ],
+    [
+      "AsyncTask Run",
+      {
+        "count": 2,
+        "total": 599.191,
+        "max": 599.183
+      }
+    ],
+    [
+      "HTMLParserScriptRunner ExecuteScript",
+      {
+        "count": 1,
+        "total": 599.19,
+        "max": 599.19
+      }
+    ],
+    [
+      "PendingScript::ExecuteScriptBlock",
+      {
+        "count": 1,
+        "total": 599.185,
+        "max": 599.185
+      }
+    ],
+    [
+      "v8.evaluateModule",
+      {
+        "count": 1,
+        "total": 525.899,
+        "max": 525.899
+      }
+    ],
+    [
+      "RunMicrotasks",
+      {
+        "count": 1,
+        "total": 72.709,
+        "max": 72.709
+      }
+    ],
+    [
+      "Document::FinishedParsing",
+      {
+        "count": 1,
+        "total": 62.521,
+        "max": 62.521
+      }
+    ],
+    [
+      "FunctionCall",
+      {
+        "count": 211,
+        "total": 40.71500000000003,
+        "max": 3.443
+      }
+    ],
+    [
+      "Document::UpdateStyleAndLayout",
+      {
+        "count": 1,
+        "total": 31.292,
+        "max": 31.292
+      }
+    ],
+    [
+      "Blink.ForcedStyleAndLayout.UpdateTime",
+      {
+        "count": 1,
+        "total": 31.291,
+        "max": 31.291
+      }
+    ],
+    [
+      "LocalFrameView::UpdateStyleAndLayout",
+      {
+        "count": 1,
+        "total": 31.289,
+        "max": 31.289
+      }
+    ],
+    [
+      "Blink.Layout.UpdateTime",
+      {
+        "count": 1,
+        "total": 31.279,
+        "max": 31.279
+      }
+    ],
+    [
+      "LocalFrameView::layout",
+      {
+        "count": 1,
+        "total": 31.267,
+        "max": 31.267
+      }
+    ],
+    [
+      "Layout",
+      {
+        "count": 1,
+        "total": 31.265,
+        "max": 31.265
+      }
+    ],
+    [
+      "LocalFrameView::performLayout",
+      {
+        "count": 1,
+        "total": 31.078,
+        "max": 31.078
+      }
+    ],
+    [
+      "Blink.Style.UpdateTime",
+      {
+        "count": 1,
+        "total": 27.435,
+        "max": 27.435
+      }
+    ],
+    [
+      "UpdateLayoutTree",
+      {
+        "count": 1,
+        "total": 27.43,
+        "max": 27.43
+      }
+    ],
+    [
+      "Document::updateStyle",
+      {
+        "count": 1,
+        "total": 23.194,
+        "max": 23.194
+      }
+    ],
+    [
+      "Document::recalcStyle",
+      {
+        "count": 1,
+        "total": 20.573,
+        "max": 20.573
+      }
+    ],
+    [
+      "V8.StackGuard",
+      {
+        "count": 158,
+        "total": 18.853000000000012,
+        "max": 0.622
+      }
+    ],
+    [
+      "V8.HandleInterrupts",
+      {
+        "count": 158,
+        "total": 17.125999999999998,
+        "max": 0.62
+      }
+    ],
+    [
+      "V8.BytecodeBudgetInterrupt",
+      {
+        "count": 476,
+        "total": 11.729999999999986,
+        "max": 0.386
+      }
+    ],
+    [
+      "MinorGC",
+      {
+        "count": 3,
+        "total": 7.8740000000000006,
+        "max": 3.826
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER",
+      {
+        "count": 3,
+        "total": 6.641,
+        "max": 3.225
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE",
+      {
+        "count": 3,
+        "total": 6.276,
+        "max": 3.048
+      }
+    ],
+    [
+      "Document::updateActiveStyle",
+      {
+        "count": 1,
+        "total": 4.226,
+        "max": 4.226
+      }
+    ],
+    [
+      "StyleEngine::updateActiveStyleSheets",
+      {
+        "count": 1,
+        "total": 4.035,
+        "max": 4.035
+      }
+    ],
+    [
+      "InlineNode::ShapeTextIncludingFirstLine",
+      {
+        "count": 61,
+        "total": 3.283999999999993,
+        "max": 3.029
+      }
+    ],
+    [
+      "RuleSet::addRulesFromSheet",
+      {
+        "count": 1,
+        "total": 3.048,
+        "max": 3.048
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+      {
+        "count": 3,
+        "total": 2.597,
+        "max": 0.997
+      }
+    ],
+    [
+      "Document::rebuildLayoutTree",
+      {
+        "count": 1,
+        "total": 2.426,
+        "max": 2.426
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_ROOTS",
+      {
+        "count": 3,
+        "total": 1.6019999999999999,
+        "max": 0.603
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_FINALIZE",
+      {
+        "count": 3,
+        "total": 1.58,
+        "max": 0.991
+      }
+    ],
+    [
+      "V8.BytecodeBudgetInterruptWithStackCheck",
+      {
+        "count": 23,
+        "total": 1.1539999999999992,
+        "max": 0.19
+      }
+    ],
+    [
+      "AsyncTask Scheduled",
+      {
+        "count": 27,
+        "total": 0.929,
+        "max": 0.189
+      }
+    ],
+    [
+      "ResourceFetcher::requestResource",
+      {
+        "count": 1,
+        "total": 0.801,
+        "max": 0.801
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY",
+      {
+        "count": 3,
+        "total": 0.594,
+        "max": 0.205
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS",
+      {
+        "count": 3,
+        "total": 0.247,
+        "max": 0.212
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_TRACED_HANDLES_RESET_PARALLEL",
+      {
+        "count": 3,
+        "total": 0.21800000000000003,
+        "max": 0.203
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL",
+      {
+        "count": 3,
+        "total": 0.215,
+        "max": 0.195
+      }
+    ],
+    [
+      "V8.GC_HEAP_EPILOGUE",
+      {
+        "count": 3,
+        "total": 0.196,
+        "max": 0.186
+      }
+    ],
+    [
+      "EventDispatch",
+      {
+        "count": 4,
+        "total": 0.189,
+        "max": 0.182
+      }
+    ],
+    [
+      "HTMLPreloadScanner::~HTMLPreloadScanner",
+      {
+        "count": 1,
+        "total": 0.175,
+        "max": 0.175
+      }
+    ],
+    [
+      "V8.GC_HEAP_EXTERNAL_EPILOGUE",
+      {
+        "count": 3,
+        "total": 0.021,
+        "max": 0.008
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_FREE_REMEMBERED_SET",
+      {
+        "count": 3,
+        "total": 0.020999999999999998,
+        "max": 0.011
+      }
+    ],
+    [
+      "Document::SetReadyState",
+      {
+        "count": 1,
+        "total": 0.019,
+        "max": 0.019
+      }
+    ],
+    [
+      "V8.GC_HEAP_EXTERNAL_PROLOGUE",
+      {
+        "count": 3,
+        "total": 0.011,
+        "max": 0.005
+      }
+    ],
+    [
+      "V8.GC_HEAP_PROLOGUE",
+      {
+        "count": 3,
+        "total": 0.007,
+        "max": 0.005
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_COLLECT_OLD_TO_NEW_PAGES",
+      {
+        "count": 3,
+        "total": 0.006,
+        "max": 0.002
+      }
+    ],
+    [
+      "V8.GC_HEAP_EPILOGUE_SAFEPOINT",
+      {
+        "count": 3,
+        "total": 0.005,
+        "max": 0.002
+      }
+    ],
+    [
+      "Receive mojo reply",
+      {
+        "count": 3,
+        "total": 0.005,
+        "max": 0.002
+      }
+    ],
+    [
+      "Parallel scavenge started",
+      {
+        "count": 3,
+        "total": 0.004,
+        "max": 0.002
+      }
+    ],
+    [
+      "Document::BeginLifecycleUpdatesIfRenderingReady",
+      {
+        "count": 1,
+        "total": 0.004,
+        "max": 0.004
+      }
+    ],
+    [
+      "LocalFrameView::PropagateFrameRects",
+      {
+        "count": 1,
+        "total": 0.004,
+        "max": 0.004
+      }
+    ],
+    [
+      "LocalFrameView::performPostLayoutTasks",
+      {
+        "count": 1,
+        "total": 0.004,
+        "max": 0.004
+      }
+    ],
+    [
+      "V8.GC_HEAP_PROLOGUE_SAFEPOINT",
+      {
+        "count": 3,
+        "total": 0.003,
+        "max": 0.001
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_RESTORE_AND_QUARANTINE_PINNED",
+      {
+        "count": 2,
+        "total": 0.003,
+        "max": 0.002
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_RESIZE_NEW_SPACE",
+      {
+        "count": 3,
+        "total": 0.003,
+        "max": 0.001
+      }
+    ],
+    [
+      "V8.GC_TIME_TO_SAFEPOINT",
+      {
+        "count": 2,
+        "total": 0.002,
+        "max": 0.001
+      }
+    ],
+    [
+      "ComputeWeaknessProcessor start",
+      {
+        "count": 2,
+        "total": 0.002,
+        "max": 0.001
+      }
+    ],
+    [
+      "LocalFrameView::BeginLifecycleUpdates",
+      {
+        "count": 1,
+        "total": 0.002,
+        "max": 0.002
+      }
+    ],
+    [
+      "LocalFrameView::HandleLoadCompleted",
+      {
+        "count": 1,
+        "total": 0.002,
+        "max": 0.002
+      }
+    ]
+  ],
+  "timeline": [
+    {
+      "t": 526.47,
+      "name": "RunMicrotasks",
+      "ms": 72.709
+    },
+    {
+      "t": 533.318,
+      "name": "FunctionCall",
+      "ms": 3.443,
+      "fn": ""
+    },
+    {
+      "t": 599.785,
+      "name": "UpdateLayoutTree",
+      "ms": 27.43
+    },
+    {
+      "t": 628.428,
+      "name": "Layout",
+      "ms": 31.265
+    }
+  ]
+}

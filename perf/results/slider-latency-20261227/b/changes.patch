@@ -1,0 +1,68 @@
+diff --git a/src/components/GlassSlider.vue b/src/components/GlassSlider.vue
+index f2e091c..57b492b 100644
+--- a/src/components/GlassSlider.vue
++++ b/src/components/GlassSlider.vue
+@@ -216,7 +216,10 @@ watch(() => props.disabled, disabled => {
+     <Slider :value="current" :min="min" :max="max" :step="step" :large-step="(max - min) / 10" :name="name" :disabled="disabled"
+       class="flex items-center gap-4 text-neutral-600 dark:text-neutral-400" @value-change="current = Number($event)">
+       <slot name="start-icon" />
+-      <SliderTrack @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp"
++      <!-- Only the CSS fallback needs a new track vnode on every value.
++           The SDK thumb still observes its own keyboard and form state. -->
++      <SliderTrack v-memo="[layout, ready, !ready && fraction, theme, color]"
++        @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp"
+         class="relative flex-1 cursor-grab touch-pan-y [-webkit-tap-highlight-color:transparent] rounded-full select-none active:cursor-grabbing has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#3291FF]"
+         :style="{ height: layout.areaH + 'px' }">
+         <span v-if="!ready" aria-hidden="true" class="pointer-events-none absolute inset-0">
+diff --git a/src/components/upstream/controls/glass/runtime.ts b/src/components/upstream/controls/glass/runtime.ts
+index f411da3..f783e04 100644
+--- a/src/components/upstream/controls/glass/runtime.ts
++++ b/src/components/upstream/controls/glass/runtime.ts
+@@ -132,8 +132,8 @@ function bounds(v: View, left: number, top: number, right: number, bottom: numbe
+ function redrawArea(v: View, change: Rect | null | undefined): Rect | undefined {
+   if (!v.backdrop) return
+   const u = v.u
+-  const checkbox = v.backdrop.kind === 'checkbox'
+-  if (checkbox && (u.shSoft < 0 || u.shOff < 0 || !Number.isFinite(u.shSoft + u.shOff + u.half[1]))) {
++  const downward = v.backdrop.kind === 'checkbox' || v.backdrop.kind === 'slider'
++  if (downward && (u.shSoft < 0 || u.shOff < 0 || !Number.isFinite(u.shSoft + u.shOff + u.half[1]))) {
+     v.previousLens = undefined
+     return
+   }
+@@ -143,9 +143,9 @@ function redrawArea(v: View, change: Rect | null | undefined): Rect | undefined
+   const w = (u.half[0] + shadow) * u.stretch[0] * u.unit
+   const h = (u.half[1] + shadow) * u.stretch[1] * u.unit
+   const down = u.shOp > 0 ? u.shOff * 1.6 * u.stretch[1] * u.unit : 0
+-  // The checkbox has two downward shadows. Cover the top of the lens,
++  // The slider and checkbox have two downward shadows. Cover the lens,
+   // the near shadow and the far shadow before adding the pixel guard.
+-  const above = checkbox && u.shOp > 0
++  const above = downward && u.shOp > 0
+     ? (u.half[1] + Math.max(0, u.shSoft - u.shOff, shadow - u.shOff * 1.6)) * u.stretch[1] * u.unit
+     : h
+   const prev = v.previousLens
+@@ -956,18 +956,20 @@ async function createRuntime() {
+     const u = v.u
+     // The base texture is read 1:1. The three blurred taps interpolate
+     // between blurC and blurE plus blurShift. Keep one level for the
+-    // implicit derivatives and include the slider's resting blur (4).
++    // implicit derivatives. A held slider samples less blur than a
++    // resting one, so only build the levels needed by the current lens.
+     const previousLimit = v.bgTex ? v.mipLimit ?? 1000 : 1000
+     let limit = 1000
+     if (track?.kind === 'slider') {
+-      const lod = Math.max(4, u.blurC, u.blurE) + u.blurShift
++      const lod = Math.max(u.blurC, u.blurE) + u.blurShift
+       if (Number.isFinite(lod)) limit = Math.min(1000, Math.max(1, Math.ceil(lod + 0.001)))
+-      if (v.bgTex) limit = Math.max(previousLimit, limit)
++      // Already generated levels stay valid until the next track update.
++      if (v.bgTex && change === null && !v.pendingTrack) limit = Math.max(previousLimit, limit)
+     }
+     // A stronger blur can require deeper levels even if the track
+     // pixels are unchanged. Regenerate those from the current base.
+     if (change !== null || v.pendingTrack || limit !== previousLimit) {
+-      const dirty = change ? pendingArea(v.pendingTrack, change) : change === null ? v.pendingTrack : undefined
++      const dirty = change ? pendingArea(v.pendingTrack, change) : change === null ? v.pendingTrack ?? null : undefined
+       v.bgTex = updateBackdrop(v.bgTex, v.bgCanvas, dirty, limit === previousLimit ? undefined : limit)
+       v.mipLimit = limit
+       v.pendingTrack = undefined

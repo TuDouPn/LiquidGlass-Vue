@@ -1,0 +1,340 @@
+{
+  "side": "a",
+  "paths": [
+    "search",
+    "accordion"
+  ],
+  "screens": [
+    [
+      320,
+      700,
+      "en",
+      "dark"
+    ],
+    [
+      360,
+      740,
+      "zh-CN",
+      "light"
+    ],
+    [
+      393,
+      780,
+      "zh-CN",
+      "dark"
+    ],
+    [
+      430,
+      880,
+      "en",
+      "light"
+    ]
+  ],
+  "complete": true,
+  "rows": [
+    {
+      "width": 320,
+      "height": 700,
+      "locale": "en",
+      "theme": "dark",
+      "slug": "search",
+      "actual": {
+        "url": "/components/search",
+        "lang": "en",
+        "dark": true,
+        "width": 415,
+        "height": 908,
+        "client": 320,
+        "scroll": 415,
+        "scale": 1,
+        "stage": [
+          19,
+          315.9,
+          282,
+          280
+        ],
+        "header": [
+          0,
+          0,
+          320,
+          58
+        ],
+        "ready": 1,
+        "canvases": 1,
+        "controls": 1,
+        "overflow": [
+          [
+            "INPUT",
+            "combobox",
+            [
+              80,
+              359.9,
+              260,
+              48
+            ]
+          ]
+        ]
+      },
+      "ok": false,
+      "reason": "Expected values to be strictly equal:\n\n415 !== 320\n"
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "locale": "en",
+      "theme": "dark",
+      "slug": "accordion",
+      "actual": {
+        "url": "/components/accordion",
+        "lang": "en",
+        "dark": true,
+        "width": 320,
+        "height": 700,
+        "client": 320,
+        "scroll": 320,
+        "scale": 1,
+        "stage": [
+          19,
+          239,
+          282,
+          280
+        ],
+        "header": [
+          0,
+          0,
+          320,
+          58
+        ],
+        "ready": 0,
+        "canvases": 0,
+        "controls": 2,
+        "overflow": []
+      },
+      "ok": true
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "locale": "zh-CN",
+      "theme": "light",
+      "slug": "search",
+      "actual": {
+        "url": "/components/search",
+        "lang": "zh-CN",
+        "dark": false,
+        "width": 415,
+        "height": 854,
+        "client": 360,
+        "scroll": 415,
+        "scale": 1,
+        "stage": [
+          19,
+          259,
+          322,
+          280
+        ],
+        "header": [
+          0,
+          0,
+          360,
+          58
+        ],
+        "ready": 1,
+        "canvases": 1,
+        "controls": 1,
+        "overflow": []
+      },
+      "ok": false,
+      "reason": "Expected values to be strictly equal:\n\n415 !== 360\n"
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "locale": "zh-CN",
+      "theme": "light",
+      "slug": "accordion",
+      "actual": {
+        "url": "/components/accordion",
+        "lang": "zh-CN",
+        "dark": false,
+        "width": 360,
+        "height": 740,
+        "client": 360,
+        "scroll": 360,
+        "scale": 1,
+        "stage": [
+          19,
+          259.1,
+          322,
+          280
+        ],
+        "header": [
+          0,
+          0,
+          360,
+          58
+        ],
+        "ready": 5,
+        "canvases": 5,
+        "controls": 2,
+        "overflow": []
+      },
+      "ok": true
+    },
+    {
+      "width": 393,
+      "height": 780,
+      "locale": "zh-CN",
+      "theme": "dark",
+      "slug": "search",
+      "actual": {
+        "url": "/components/search",
+        "lang": "zh-CN",
+        "dark": true,
+        "width": 416,
+        "height": 824,
+        "client": 393,
+        "scroll": 416,
+        "scale": 1,
+        "stage": [
+          19,
+          279,
+          355,
+          280
+        ],
+        "header": [
+          0,
+          0,
+          393,
+          58
+        ],
+        "ready": 1,
+        "canvases": 1,
+        "controls": 1,
+        "overflow": []
+      },
+      "ok": false,
+      "reason": "Expected values to be strictly equal:\n\n416 !== 393\n"
+    },
+    {
+      "width": 393,
+      "height": 780,
+      "locale": "zh-CN",
+      "theme": "dark",
+      "slug": "accordion",
+      "actual": {
+        "url": "/components/accordion",
+        "lang": "zh-CN",
+        "dark": true,
+        "width": 393,
+        "height": 780,
+        "client": 393,
+        "scroll": 393,
+        "scale": 1,
+        "stage": [
+          19,
+          279.1,
+          355,
+          280
+        ],
+        "header": [
+          0,
+          0,
+          393,
+          58
+        ],
+        "ready": 5,
+        "canvases": 5,
+        "controls": 2,
+        "overflow": []
+      },
+      "ok": true
+    },
+    {
+      "width": 430,
+      "height": 880,
+      "locale": "en",
+      "theme": "light",
+      "slug": "search",
+      "actual": {
+        "url": "/components/search",
+        "lang": "en",
+        "dark": false,
+        "width": 430,
+        "height": 880,
+        "client": 430,
+        "scroll": 430,
+        "scale": 1,
+        "stage": [
+          19,
+          329,
+          392,
+          280
+        ],
+        "header": [
+          0,
+          0,
+          430,
+          58
+        ],
+        "ready": 1,
+        "canvases": 1,
+        "controls": 1,
+        "overflow": []
+      },
+      "ok": true
+    },
+    {
+      "width": 430,
+      "height": 880,
+      "locale": "en",
+      "theme": "light",
+      "slug": "accordion",
+      "actual": {
+        "url": "/components/accordion",
+        "lang": "en",
+        "dark": false,
+        "width": 430,
+        "height": 880,
+        "client": 430,
+        "scroll": 430,
+        "scale": 1,
+        "stage": [
+          19,
+          329,
+          392,
+          280
+        ],
+        "header": [
+          0,
+          0,
+          430,
+          58
+        ],
+        "ready": 5,
+        "canvases": 5,
+        "controls": 2,
+        "overflow": []
+      },
+      "ok": true
+    }
+  ],
+  "issues": [
+    [
+      320,
+      "search",
+      "Expected values to be strictly equal:\n\n415 !== 320\n"
+    ],
+    [
+      360,
+      "search",
+      "Expected values to be strictly equal:\n\n415 !== 360\n"
+    ],
+    [
+      393,
+      "search",
+      "Expected values to be strictly equal:\n\n416 !== 393\n"
+    ]
+  ],
+  "errors": []
+}

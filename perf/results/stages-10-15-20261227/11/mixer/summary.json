@@ -1,0 +1,128 @@
+{
+  "note": "Rebind and read after deleting the texture. This checks attachment lifetime only. It does not measure driver memory bytes.",
+  "baseline": {
+    "before": {
+      "attached": true,
+      "complete": true,
+      "pixel": [
+        64,
+        150,
+        120,
+        255
+      ],
+      "error": 0
+    },
+    "after": {
+      "attached": true,
+      "complete": true,
+      "pixel": [
+        64,
+        150,
+        120,
+        255
+      ],
+      "error": 0
+    },
+    "released": {
+      "attached": false,
+      "complete": false,
+      "pixel": null,
+      "error": 0
+    },
+    "unbound": true,
+    "deleted": true,
+    "removed": true,
+    "error": 0,
+    "contextLost": false
+  },
+  "baselineDetachControl": {
+    "before": {
+      "attached": true,
+      "complete": true,
+      "pixel": [
+        64,
+        150,
+        120,
+        255
+      ],
+      "error": 0
+    },
+    "after": {
+      "attached": false,
+      "complete": false,
+      "pixel": null,
+      "error": 0
+    },
+    "released": {
+      "attached": false,
+      "complete": false,
+      "pixel": null,
+      "error": 0
+    },
+    "unbound": true,
+    "deleted": true,
+    "removed": true,
+    "error": 0,
+    "contextLost": false
+  },
+  "final": {
+    "before": {
+      "attached": true,
+      "complete": true,
+      "pixel": [
+        64,
+        150,
+        120,
+        255
+      ],
+      "error": 0
+    },
+    "after": {
+      "attached": false,
+      "complete": false,
+      "pixel": null,
+      "error": 0
+    },
+    "released": {
+      "attached": false,
+      "complete": false,
+      "pixel": null,
+      "error": 0
+    },
+    "unbound": true,
+    "deleted": true,
+    "removed": true,
+    "error": 0,
+    "contextLost": false
+  },
+  "finalDetachControl": {
+    "before": {
+      "attached": true,
+      "complete": true,
+      "pixel": [
+        64,
+        150,
+        120,
+        255
+      ],
+      "error": 0
+    },
+    "after": {
+      "attached": false,
+      "complete": false,
+      "pixel": null,
+      "error": 0
+    },
+    "released": {
+      "attached": false,
+      "complete": false,
+      "pixel": null,
+      "error": 0
+    },
+    "unbound": true,
+    "deleted": true,
+    "removed": true,
+    "error": 0,
+    "contextLost": false
+  }
+}

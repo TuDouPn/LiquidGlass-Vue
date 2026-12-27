@@ -1,0 +1,26 @@
+﻿TASK 2026-12-27T03:10:22.2855445+08:00 perf/out/p10-select/check-select.mjs perf/out/p10-items/src mouse-items b
+b touch OK []
+b keys OK []
+fallback {
+  errors: [],
+  warnings: [],
+  debug: {
+    expanded: true,
+    focus: '<input aria-label="Search cities" placeholder="Search cities" autocomplete="off" autocorrect="off" spellcheck="false" class="glass-native h-10 min-w-0 flex-1 text-base outline-none! placeholder:text-c',
+    trigger: '<button data-glass-host="" class="glass-native relative flex h-12 cursor-pointer items-center rounded-full border border-black/10 bg-white/60 text-[15px] font-medium text-neutral-900 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi',
+    form: '1',
+    rows: 3,
+    active: 0,
+    actions: [],
+    locks: []
+  }
+}
+perf/lib/cdp.mjs:229
+      throw new Error(`timed out waiting for ${expression}`)
+            ^
+Error: timed out waiting for ui.rows.filter(r=>!r.hidden).length===2
+    at waitFor (perf/lib/cdp.mjs:229:13)
+    at async exercise (perf/out/p10-select/check-select.mjs:166:7)
+    at async perf/out/p10-select/check-select.mjs:200:31
+Node.js v24.11.1
+EXIT 1 2026-12-27T03:10:32.8156878+08:00

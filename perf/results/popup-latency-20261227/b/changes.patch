@@ -1,0 +1,114 @@
+diff --git a/src/components/GlassMenu.vue b/src/components/GlassMenu.vue
+index bcc4211..e314912 100644
+--- a/src/components/GlassMenu.vue
++++ b/src/components/GlassMenu.vue
+@@ -5,6 +5,7 @@ import type { MenuData } from '@ui-sdk/core/menu'
+ import { Menu, MenuContent, MenuTrigger } from '@ui-sdk/vue/menu'
+ import { computed, provide } from 'vue'
+ import GlassMenuItem from './upstream/GlassMenuItem.vue'
++import { PlainMenuItem } from './upstream/popup-rows'
+ import GlassPopupAnchor from './upstream/GlassPopupAnchor.vue'
+ import GlassPopupSurface from './upstream/GlassPopupSurface.vue'
+ import GlassPopupText from './upstream/GlassPopupText.vue'
+@@ -57,7 +58,7 @@ provide(menuCardKey, computed(() => surfaceCard(panel.value)))
+         <GlassPopupSurface :popup="popup" />
+         <div data-glass-list="" class="flex flex-col">
+           <slot>
+-            <GlassMenuItem v-for="(item, index) in (items as GlassMenuEntry[] | undefined)" :key="item.value" :item="item" :index="index"
++            <component v-for="(item, index) in (items as GlassMenuEntry[] | undefined)" :is="item.items?.length ? GlassMenuItem : PlainMenuItem" :key="item.value" :item="item" :index="index"
+               @select="emit('select', $event)" />
+           </slot>
+         </div>
+diff --git a/src/components/GlassSelect.vue b/src/components/GlassSelect.vue
+index e89f09d..33d2119 100644
+--- a/src/components/GlassSelect.vue
++++ b/src/components/GlassSelect.vue
+@@ -8,6 +8,7 @@ import GlassPopupAnchor from './upstream/GlassPopupAnchor.vue'
+ import GlassPopupSurface from './upstream/GlassPopupSurface.vue'
+ import type { GlassTempo } from './upstream/engine'
+ import { LAST_STAGGERED_PLACE, useGlassPopup } from './upstream/popup'
++import { PlainOption, optionStyle } from './upstream/popup-rows'
+ 
+ const props = defineProps<{
+   surface?: GlassSurface
+@@ -115,12 +116,15 @@ const popup = useGlassPopup(() => ({
+             <SelectGroupLabel v-if="run.group" data-glass-reveal
+               :style="{ '--glass-i': revealIndex(run.from), '--glass-base': 0.7 }"
+               class="px-3.5 pt-2 pb-1 text-xs font-semibold opacity-70">{{ run.group }}</SelectGroupLabel>
++            <template v-if="!search && !compact && !$slots.option && !run.group">
++              <PlainOption v-for="(option, index) in run.items" :key="option.value" :option="option" :index="run.from + index" />
++            </template>
++            <template v-else>
+             <SelectItem v-for="(option, index) in run.items" :key="option.value" :value="option.value" v-slot="{ state }"
+               :label="$slots.option && search ? undefined : option.label" :disabled="option.disabled"
+               :aria-label="$slots.option ? option.label : undefined"
+               :style="{ '--glass-i': revealIndex(run.from + index) }"
+-              class="relative flex cursor-pointer items-center justify-between gap-2 rounded-2xl px-3.5 font-medium outline-none select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40 data-[highlighted]:bg-black/8 data-[selected]:font-semibold dark:data-[highlighted]:bg-white/12"
+-              :class="$slots.option ? 'min-h-10 py-2' : 'h-10'">
++              :class="[optionStyle, $slots.option ? 'min-h-10 py-2' : 'h-10']">
+               <slot v-if="$slots.option" name="option" :option="option" :index="run.from + index" :selected="isSelected(option.value, state)" :query="query" />
+               <span v-else-if="search && query" class="min-w-0 truncate">
+                 <span v-for="(part, i) in segments(option.label)" :key="i" :class="{ 'opacity-60': !part.match }">{{ part.text }}</span>
+@@ -129,6 +133,7 @@ const popup = useGlassPopup(() => ({
+               <svg v-if="(compact || search) && isSelected(option.value, state)" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0"><path d="m5 12 4 4L19 6" /></svg>
+             </SelectItem>
++            </template>
+           </component>
+         </SelectList>
+         <SelectEmpty v-if="search" data-glass-reveal style="--glass-base: 0.7"
+diff --git a/src/components/upstream/popup-rows.ts b/src/components/upstream/popup-rows.ts
+new file mode 100644
+index 0000000..15f2328
+--- /dev/null
++++ b/src/components/upstream/popup-rows.ts
+@@ -0,0 +1,49 @@
++import { defineComponent, h, useId, type PropType } from 'vue'
++import { usePart } from '@ui-sdk/vue/primitive'
++import { select } from '@ui-sdk/core/select'
++import { menu } from '@ui-sdk/core/menu'
++import type { GlassMenuEntry } from './menu-types'
++import { LAST_STAGGERED_PLACE } from './popup'
++
++// Plain rows need neither a per-row slot nor a wrapper for recursive
++// submenus. The SDK still binds each element, including focus, typeahead,
++// disabled state, selection and ARIA attributes.
++export const optionStyle = 'relative flex cursor-pointer items-center justify-between gap-2 rounded-2xl px-3.5 font-medium outline-none select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40 data-[highlighted]:bg-black/8 data-[selected]:font-semibold dark:data-[highlighted]:bg-white/12'
++export const menuRowStyle = 'relative flex h-10 cursor-pointer items-center gap-2.5 rounded-2xl px-3.5 font-medium whitespace-nowrap outline-none select-none data-[disabled]:cursor-not-allowed data-[highlighted]:bg-current/10 [&_svg]:size-4 [&_svg]:shrink-0'
++export const destructiveStyle = 'data-[destructive]:text-red-600 group-data-[glass-tone=dark]/glass:data-[destructive]:text-red-400'
++const positions = Array.from({ length: LAST_STAGGERED_PLACE + 1 }, (_, index) => ({ '--glass-i': index }))
++type Option = { value: string; label: string; disabled?: boolean }
++
++export const PlainOption = defineComponent({
++  inheritAttrs: false,
++  props: {
++    option: { type: Object as PropType<Option>, required: true },
++    index: { type: Number, required: true },
++  },
++  setup(props) {
++    return usePart(select, 'item', () => {
++      const { value, label, disabled } = props.option
++      return { id: value, value, label, disabled }
++    }, () => ({ class: optionStyle + ' h-10', style: positions[Math.min(props.index, LAST_STAGGERED_PLACE)] }), {
++      tag: 'div', children: () => h('span', { class: 'min-w-0 truncate' }, props.option.label),
++    })
++  },
++})
++
++export const PlainMenuItem = defineComponent({
++  inheritAttrs: false,
++  props: {
++    item: { type: Object as PropType<GlassMenuEntry>, required: true },
++    index: { type: Number, required: true },
++  },
++  emits: ['select'],
++  setup(props, { emit }) {
++    const id = useId()
++    const onSelect = () => emit('select', props.item.value)
++    return usePart(menu, 'item', () => ({ id, label: props.item.label, disabled: props.item.disabled, onSelect }), () => ({
++      class: menuRowStyle + ' ' + destructiveStyle,
++      style: positions[Math.min(props.index, LAST_STAGGERED_PLACE)],
++      'data-destructive': props.item.destructive ? '' : undefined,
++    }), { tag: 'div', children: () => props.item.label })
++  },
++})

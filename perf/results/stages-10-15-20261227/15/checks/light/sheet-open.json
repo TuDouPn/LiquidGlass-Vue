@@ -1,0 +1,243 @@
+{
+  "slug": "sheet-open",
+  "url": "http://127.0.0.1:5222/components/sheet",
+  "theme": "light",
+  "phone": {
+    "width": 393,
+    "height": 780,
+    "dpr": 2,
+    "cpu": 6,
+    "userAgent": "Mozilla/5.0 (Linux; Android 13; M2101K6G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+  },
+  "blocked": [
+    "*v.akalan.dev*",
+    "*api.github.com*",
+    "*api.open-meteo.com*"
+  ],
+  "startedAt": "2026-12-26T22:22:27.936Z",
+  "ok": true,
+  "steps": [
+    [
+      "tap",
+      {
+        "sel": ".album"
+      }
+    ]
+  ],
+  "checks": [
+    {
+      "label": "Main preview mounted at the correct URL, locale, theme and viewport",
+      "ok": true,
+      "state": {
+        "t": 5031,
+        "path": "/components/sheet",
+        "documentVisible": true,
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "lang": "en",
+        "dark": false,
+        "inView": true,
+        "stage": [
+          19,
+          279,
+          355,
+          280
+        ],
+        "y": 540,
+        "overflow": [
+          "",
+          ""
+        ],
+        "focus": {
+          "tag": "BODY",
+          "role": null,
+          "label": null,
+          "slot": null,
+          "trigger": false,
+          "field": false,
+          "inside": false
+        },
+        "ready": 0,
+        "canvases": 0,
+        "open": false,
+        "expanded": "false",
+        "snap": null,
+        "role": null,
+        "readyPanel": false,
+        "queue": 0,
+        "current": "",
+        "picked": "",
+        "heightPx": null
+      }
+    },
+    {
+      "label": "Album closed before gesture",
+      "ok": true,
+      "state": {
+        "t": 5034,
+        "path": "/components/sheet",
+        "documentVisible": true,
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "lang": "en",
+        "dark": false,
+        "inView": true,
+        "stage": [
+          19,
+          279,
+          355,
+          280
+        ],
+        "y": 540,
+        "overflow": [
+          "",
+          ""
+        ],
+        "focus": {
+          "tag": "BODY",
+          "role": null,
+          "label": null,
+          "slot": null,
+          "trigger": false,
+          "field": false,
+          "inside": false
+        },
+        "ready": 0,
+        "canvases": 0,
+        "open": false,
+        "expanded": "false",
+        "snap": null,
+        "role": null,
+        "readyPanel": false,
+        "queue": 0,
+        "current": "",
+        "picked": "",
+        "heightPx": null
+      }
+    },
+    {
+      "label": "Sheet settled with full queue at 60%",
+      "ok": true,
+      "state": {
+        "t": 7674,
+        "path": "/components/sheet",
+        "documentVisible": true,
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "lang": "en",
+        "dark": false,
+        "inView": true,
+        "stage": [
+          19,
+          279,
+          355,
+          280
+        ],
+        "y": 540,
+        "overflow": [
+          "hidden",
+          ""
+        ],
+        "focus": {
+          "tag": "BUTTON",
+          "role": null,
+          "label": "Resize sheet",
+          "slot": "drawer-handle",
+          "trigger": false,
+          "field": false,
+          "inside": true
+        },
+        "ready": 1,
+        "canvases": 1,
+        "open": true,
+        "expanded": "true",
+        "snap": 0.6,
+        "role": "dialog",
+        "readyPanel": true,
+        "queue": 7,
+        "current": "Blue Hour",
+        "picked": "Blue Hour 01",
+        "heightPx": 468.015625
+      }
+    }
+  ],
+  "console": [],
+  "gl": {
+    "errors": [],
+    "contexts": [
+      {
+        "type": "webgl2",
+        "t": 1162,
+        "asked": {
+          "alpha": true,
+          "premultipliedAlpha": true,
+          "antialias": false,
+          "depth": false,
+          "stencil": false
+        },
+        "got": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "default",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "from": "at c5 (http://127.0.0.1:5222/assets/index-xXUpGaAm.js:1210:62)",
+        "state": "live",
+        "w": 914,
+        "h": 1740,
+        "inDom": false
+      },
+      {
+        "type": "webgl2",
+        "t": 1366,
+        "asked": {
+          "alpha": true,
+          "premultipliedAlpha": true,
+          "antialias": false,
+          "depth": false,
+          "stencil": false
+        },
+        "got": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "default",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "from": "at Le (http://127.0.0.1:5222/assets/runtime-C-6Qv_Hy.js:220:704)",
+        "state": "live",
+        "w": 640,
+        "h": 176,
+        "inDom": false
+      }
+    ]
+  },
+  "failures": [],
+  "scope": [
+    "Checks DOM outcomes, accessibility attributes, visible geometry and GL errors. It cannot prove exact colour, optical effects, easing, frame pacing or screen-reader speech. Use separate frame comparisons.",
+    "The play queue is inspected without audio playback."
+  ],
+  "kit": {
+    "ok": true,
+    "open": true,
+    "ready": true,
+    "settled": true,
+    "snap": 0.6,
+    "height": 468.015625
+  },
+  "elapsedMs": 7716
+}

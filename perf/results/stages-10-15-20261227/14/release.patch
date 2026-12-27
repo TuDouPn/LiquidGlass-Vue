@@ -1,0 +1,198 @@
+diff --git a/src/components/upstream/engine.ts b/src/components/upstream/engine.ts
+index 2a20bd8..f2c2b03 100644
+--- a/src/components/upstream/engine.ts
++++ b/src/components/upstream/engine.ts
+@@ -4079,6 +4079,12 @@ function createEngine(): Engine | null {
+     scrolling.beside.clear()
+     if (any) wake()
+   }
++  // The next context gets its own input and theme listeners. The lost
++  // engine may still drive CSS motion, but must not react to new input.
++  const listeners = new AbortController()
++  const { signal } = listeners
++  const capture = { capture: true, signal }
++  const passiveCapture = { ...capture, passive: true }
+   window.addEventListener(
+     'scroll',
+     (e) => {
+@@ -4100,7 +4106,7 @@ function createEngine(): Engine | null {
+       scrolling.at = e.timeStamp
+       if (!scrolling.timer) scrolling.timer = window.setTimeout(rested, AROUND_REST)
+     },
+-    { passive: true, capture: true },
++    passiveCapture,
+   )
+ 
+   window.addEventListener(
+@@ -4113,13 +4119,13 @@ function createEngine(): Engine | null {
+       pointer.moved = true
+       wake()
+     },
+-    { passive: true },
++    { passive: true, signal },
+   )
+   document.documentElement.addEventListener('pointerleave', () => {
+     pointer.active = false
+     pointer.moved = true
+     wake()
+-  })
++  }, { signal })
+   // Pull (PULL): a press holds the innermost glass under it that asks to be pulled, and it is
+   // followed over the whole window until it lets go.
+   window.addEventListener(
+@@ -4150,7 +4156,7 @@ function createEngine(): Engine | null {
+       held.held = true
+       wake()
+     },
+-    { passive: true, capture: true },
++    passiveCapture,
+   )
+   window.addEventListener(
+     'pointermove',
+@@ -4162,7 +4168,7 @@ function createEngine(): Engine | null {
+         wake()
+       }
+     },
+-    { passive: true, capture: true },
++    passiveCapture,
+   )
+   const unhold = (e: PointerEvent) => {
+     for (const [v, p] of pulls) {
+@@ -4171,8 +4177,8 @@ function createEngine(): Engine | null {
+       wake()
+     }
+   }
+-  window.addEventListener('pointerup', unhold, { passive: true, capture: true })
+-  window.addEventListener('pointercancel', unhold, { passive: true, capture: true })
++  window.addEventListener('pointerup', unhold, passiveCapture)
++  window.addEventListener('pointercancel', unhold, passiveCapture)
+   // Pointer light (LIGHT): where the lighting pointer is, what it is over and whether it is held.
+   // Which glass that lights is decided when each glass is drawn, so every change asks for a frame.
+   const lightMoved = () => {
+@@ -4189,7 +4195,7 @@ function createEngine(): Engine | null {
+       beam.over = e.target
+       lightMoved()
+     },
+-    { passive: true, capture: true },
++    passiveCapture,
+   )
+   window.addEventListener(
+     'pointerdown',
+@@ -4201,7 +4207,7 @@ function createEngine(): Engine | null {
+       beam.id = e.pointerId
+       lightMoved()
+     },
+-    { passive: true, capture: true },
++    passiveCapture,
+   )
+   const lift = (e: PointerEvent) => {
+     if (e.pointerId !== beam.id) return
+@@ -4209,8 +4215,8 @@ function createEngine(): Engine | null {
+     for (const s of lights.values()) s.press = false
+     lightMoved()
+   }
+-  window.addEventListener('pointerup', lift, { passive: true, capture: true })
+-  window.addEventListener('pointercancel', lift, { passive: true, capture: true })
++  window.addEventListener('pointerup', lift, passiveCapture)
++  window.addEventListener('pointercancel', lift, passiveCapture)
+   // A button's flash (GLOW): a press lights the innermost button under it where it lands, and
+   // holds it until that pointer lets go; Space or Enter lights the focused button's centre.
+   window.addEventListener(
+@@ -4235,7 +4241,7 @@ function createEngine(): Engine | null {
+       const f = hit && flash(hit, e.clientX, e.clientY, hit.button === true || hit.flash ? undefined : (chosen ?? undefined))
+       if (f) f.by = e.pointerId
+     },
+-    { passive: true, capture: true },
++    passiveCapture,
+   )
+   const unflash = (e: PointerEvent) => {
+     for (const f of flashes.values()) {
+@@ -4244,8 +4250,8 @@ function createEngine(): Engine | null {
+       wake()
+     }
+   }
+-  window.addEventListener('pointerup', unflash, { passive: true, capture: true })
+-  window.addEventListener('pointercancel', unflash, { passive: true, capture: true })
++  window.addEventListener('pointerup', unflash, passiveCapture)
++  window.addEventListener('pointercancel', unflash, passiveCapture)
+   const flashKey = (e: KeyboardEvent) => {
+     if (e.key !== ' ' && e.key !== 'Enter') return
+     const down = e.type === 'keydown'
+@@ -4280,15 +4286,15 @@ function createEngine(): Engine | null {
+     }
+     wake()
+   }
+-  window.addEventListener('keydown', flashKey, true)
+-  window.addEventListener('keyup', flashKey, true)
++  window.addEventListener('keydown', flashKey, capture)
++  window.addEventListener('keyup', flashKey, capture)
+   window.addEventListener(
+     'focusout',
+     () => {
+       for (const f of flashes.values()) f.key = false
+       wake()
+     },
+-    true,
++    capture,
+   )
+   // Space or Enter on the focused control lights the middle of its glass while the key is down.
+   const key = (e: KeyboardEvent) => {
+@@ -4306,27 +4312,35 @@ function createEngine(): Engine | null {
+     }
+     wake()
+   }
+-  window.addEventListener('keydown', key, true)
+-  window.addEventListener('keyup', key, true)
++  window.addEventListener('keydown', key, capture)
++  window.addEventListener('keyup', key, capture)
+   window.addEventListener(
+     'focusout',
+     () => {
+       for (const s of lights.values()) s.key = false
+       wake()
+     },
+-    true,
++    capture,
+   )
+   // Theme switches (class="dark", data-theme, color-scheme) re-read every colour.
+-  new MutationObserver(invalidateAll).observe(document.documentElement, {
++  const themeObserver = new MutationObserver(invalidateAll)
++  themeObserver.observe(document.documentElement, {
+     attributes: true,
+     attributeFilter: ['class', 'data-theme', 'style'],
+   })
+-  new MutationObserver(invalidateAll).observe(document.body, { attributes: true, attributeFilter: ['data-theme'], subtree: true })
+-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', invalidateAll)
++  themeObserver.observe(document.body, { attributes: true, attributeFilter: ['data-theme'], subtree: true })
++  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', invalidateAll, { signal })
+   // A radial bend scales with the viewport.
+-  window.addEventListener('resize', invalidateAll, { passive: true })
++  window.addEventListener('resize', invalidateAll, { passive: true, signal })
+   glCanvas.addEventListener('webglcontextlost', () => {
+     dead = true
++    listeners.abort()
++    themeObserver.disconnect()
++    clearTimeout(scrolling.timer)
++    scrolling.beside.clear()
++    scrolling.boxes.clear()
++    if (raf) cancelAnimationFrame(raf)
++    frostInput = undefined
+     offscreen.clear()
+     for (const a of mirrored.values()) clearTimeout(a.timer)
+     mirrored.clear()
+@@ -4346,9 +4360,14 @@ function createEngine(): Engine | null {
+       if (host && p.scaled) host.style.scale = ''
+     }
+     pulls.clear()
++    views.clear()
++    lights.clear()
++    flashes.clear()
++    nears.clear()
++    shownButtons.clear()
+     startCoast()
+     engine = undefined
+-  })
++  }, { once: true })
+ 
+   return {
+     prepare,

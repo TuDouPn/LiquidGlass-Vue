@@ -1,0 +1,2845 @@
+{
+  "url": "http://127.0.0.1:5222/components/search",
+  "profile": {
+    "width": 393,
+    "height": 780,
+    "dpr": 2,
+    "cpu": 6,
+    "userAgent": "Mozilla/5.0 (Linux; Android 13; M2101K6G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "checks": [
+    {
+      "theme": "light",
+      "scenario": "main",
+      "steps": [
+        {
+          "name": "initial",
+          "expected": false,
+          "x": {
+            "t": 2381,
+            "same": true,
+            "focused": false,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": ""
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": false
+          }
+        },
+        {
+          "name": "focused",
+          "expected": false,
+          "x": {
+            "t": 2429,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": ""
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": false
+          }
+        },
+        {
+          "name": "typed Calendar",
+          "expected": true,
+          "x": {
+            "t": 2850,
+            "same": true,
+            "focused": true,
+            "query": "cal",
+            "expanded": "true",
+            "state": "open",
+            "retained": true,
+            "busy": false,
+            "controls": true,
+            "rows": [
+              "CalendarApps"
+            ],
+            "active": "CalendarApps",
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": ""
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": true
+          }
+        },
+        {
+          "name": "touch selects and clears",
+          "expected": false,
+          "x": {
+            "t": 4973,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": "Selected Calendar"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": false
+          }
+        },
+        {
+          "name": "empty message",
+          "expected": true,
+          "x": {
+            "t": 5066,
+            "same": true,
+            "focused": true,
+            "query": "zzzzz",
+            "expanded": "true",
+            "state": "open",
+            "retained": true,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "No matches found",
+            "status": "Selected Calendar"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": true
+          }
+        },
+        {
+          "name": "escape closes",
+          "expected": false,
+          "x": {
+            "t": 6411,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": "Selected Calendar"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": false
+          }
+        },
+        {
+          "name": "completion",
+          "expected": true,
+          "x": {
+            "t": 6529,
+            "same": true,
+            "focused": true,
+            "query": "Calendar",
+            "expanded": "true",
+            "state": "open",
+            "retained": true,
+            "busy": false,
+            "controls": true,
+            "rows": [
+              "CalendarApps"
+            ],
+            "active": "CalendarApps",
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": "Selected Calendar"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": true
+          }
+        },
+        {
+          "name": "choose layer",
+          "expected": true,
+          "x": {
+            "t": 9095,
+            "same": true,
+            "focused": true,
+            "query": "e",
+            "expanded": "true",
+            "state": "open",
+            "retained": true,
+            "busy": false,
+            "controls": true,
+            "rows": [
+              "Calendar",
+              "Notes"
+            ],
+            "active": "Calendar",
+            "refersToCurrentRow": true,
+            "selectedLayer": "Apps",
+            "empty": "",
+            "status": "Selected Calendar"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": true
+          }
+        },
+        {
+          "name": "empty query with layer",
+          "expected": true,
+          "x": {
+            "t": 9258,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "true",
+            "state": "open",
+            "retained": true,
+            "busy": false,
+            "controls": true,
+            "rows": [
+              "Calendar",
+              "Notes"
+            ],
+            "active": "Calendar",
+            "refersToCurrentRow": true,
+            "selectedLayer": "Apps",
+            "empty": "",
+            "status": "Selected Calendar"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": true
+          }
+        },
+        {
+          "name": "remove layer",
+          "expected": false,
+          "x": {
+            "t": 10700,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": "Selected Calendar"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": false
+          }
+        },
+        {
+          "name": "keyboard selects and clears",
+          "expected": false,
+          "x": {
+            "t": 11794,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": "Selected Notes"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": false
+          }
+        }
+      ],
+      "logs": [],
+      "ok": true,
+      "trace": [
+        {
+          "t": 1480,
+          "same": true,
+          "focused": false,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 1936,
+          "same": true,
+          "focused": false,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 2483,
+          "same": true,
+          "focused": true,
+          "query": "cal",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 2563,
+          "same": true,
+          "focused": true,
+          "query": "cal",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": "CalendarApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 3734,
+          "same": true,
+          "focused": true,
+          "query": "cal",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": "CalendarApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 3748,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": false,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 3750,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 4941,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 5017,
+          "same": true,
+          "focused": true,
+          "query": "zzzzz",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "No matches found",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 5168,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 6297,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 6434,
+          "same": true,
+          "focused": true,
+          "query": "cal",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 6439,
+          "same": true,
+          "focused": true,
+          "query": "cal",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": "CalendarApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 6479,
+          "same": true,
+          "focused": true,
+          "query": "Calendar",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": "CalendarApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 6656,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": false,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 6659,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 7789,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 7926,
+          "same": true,
+          "focused": true,
+          "query": "e",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps",
+            "NotesApps",
+            "Design proposalFiles",
+            "Meeting memoFiles"
+          ],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 7955,
+          "same": true,
+          "focused": true,
+          "query": "e",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps",
+            "NotesApps",
+            "Design proposalFiles",
+            "Meeting memoFiles"
+          ],
+          "active": "CalendarApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 9032,
+          "same": true,
+          "focused": true,
+          "query": "e",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "Calendar",
+            "Notes"
+          ],
+          "active": "Calendar",
+          "refersToCurrentRow": true,
+          "selectedLayer": "Apps",
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 9195,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "Calendar",
+            "Notes"
+          ],
+          "active": "Calendar",
+          "refersToCurrentRow": true,
+          "selectedLayer": "Apps",
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 9387,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": false,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 9389,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 9421,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 10641,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 10725,
+          "same": true,
+          "focused": true,
+          "query": "notes",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "NotesApps"
+          ],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 10731,
+          "same": true,
+          "focused": true,
+          "query": "notes",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "NotesApps"
+          ],
+          "active": "NotesApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 10776,
+          "same": true,
+          "focused": true,
+          "query": "notes",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "NotesApps"
+          ],
+          "active": "NotesApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Notes"
+        },
+        {
+          "t": 10784,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": false,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Notes"
+        },
+        {
+          "t": 10785,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Notes"
+        },
+        {
+          "t": 11754,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Notes"
+        }
+      ],
+      "gl": [
+        {
+          "error": 0,
+          "lost": false
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "scenario": "remote",
+      "steps": [
+        {
+          "name": "initial",
+          "expected": false,
+          "x": {
+            "t": 2418,
+            "same": true,
+            "focused": false,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": ""
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search by category",
+            "expanded": false
+          }
+        },
+        {
+          "name": "focused",
+          "expected": false,
+          "x": {
+            "t": 2444,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": ""
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search by category",
+            "expanded": false
+          }
+        },
+        {
+          "name": "remote results",
+          "expected": true,
+          "x": {
+            "t": 2982,
+            "same": true,
+            "focused": true,
+            "query": "Meeting",
+            "expanded": "true",
+            "state": "open",
+            "retained": true,
+            "busy": false,
+            "controls": true,
+            "rows": [
+              "Meeting agendaFiles",
+              "Meeting notesFiles"
+            ],
+            "active": "Meeting agendaFiles",
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": ""
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search by category",
+            "expanded": true
+          }
+        },
+        {
+          "name": "remote keyboard navigation",
+          "expected": true,
+          "x": {
+            "t": 3192,
+            "same": true,
+            "focused": true,
+            "query": "Meeting",
+            "expanded": "true",
+            "state": "open",
+            "retained": true,
+            "busy": false,
+            "controls": true,
+            "rows": [
+              "Meeting agendaFiles",
+              "Meeting notesFiles"
+            ],
+            "active": "Meeting notesFiles",
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": ""
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search by category",
+            "expanded": true
+          }
+        },
+        {
+          "name": "remote selection",
+          "expected": false,
+          "x": {
+            "t": 3699,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": "Selected Meeting notes"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search by category",
+            "expanded": false
+          }
+        },
+        {
+          "name": "local result when remote finishes",
+          "expected": true,
+          "x": {
+            "t": 4136,
+            "same": true,
+            "focused": true,
+            "query": "cal",
+            "expanded": "true",
+            "state": "open",
+            "retained": true,
+            "busy": false,
+            "controls": true,
+            "rows": [
+              "CalendarApps"
+            ],
+            "active": "CalendarApps",
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": "Selected Meeting notes"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search by category",
+            "expanded": true
+          }
+        },
+        {
+          "name": "cancel and ignore stale result",
+          "expected": false,
+          "x": {
+            "t": 5430,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": "Selected Meeting notes"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search by category",
+            "expanded": false
+          }
+        }
+      ],
+      "logs": [],
+      "ok": true,
+      "trace": [
+        {
+          "t": 1550,
+          "same": true,
+          "focused": false,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 2480,
+          "same": true,
+          "focused": true,
+          "query": "Meeting",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": true,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 2516,
+          "same": true,
+          "focused": true,
+          "query": "Meeting",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": true,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 2804,
+          "same": true,
+          "focused": true,
+          "query": "Meeting",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": true,
+          "controls": true,
+          "rows": [
+            "Meeting agendaFiles",
+            "Meeting notesFiles"
+          ],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 2896,
+          "same": true,
+          "focused": true,
+          "query": "Meeting",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "Meeting agendaFiles",
+            "Meeting notesFiles"
+          ],
+          "active": "Meeting agendaFiles",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 3113,
+          "same": true,
+          "focused": true,
+          "query": "Meeting",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "Meeting agendaFiles",
+            "Meeting notesFiles"
+          ],
+          "active": "Meeting notesFiles",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 3252,
+          "same": true,
+          "focused": true,
+          "query": "Meeting",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "Meeting agendaFiles",
+            "Meeting notesFiles"
+          ],
+          "active": "Meeting notesFiles",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 3266,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": false,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 3268,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 3677,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 3732,
+          "same": true,
+          "focused": true,
+          "query": "cal",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": true,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 3742,
+          "same": true,
+          "focused": true,
+          "query": "cal",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": true,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": "CalendarApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 4068,
+          "same": true,
+          "focused": true,
+          "query": "cal",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": "CalendarApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 4217,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": false,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 4219,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 4621,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 4742,
+          "same": true,
+          "focused": true,
+          "query": "Meet",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": true,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 4755,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 4775,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        }
+      ],
+      "gl": [
+        {
+          "error": 0,
+          "lost": false
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "scenario": "main",
+      "steps": [
+        {
+          "name": "initial",
+          "expected": false,
+          "x": {
+            "t": 2387,
+            "same": true,
+            "focused": false,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": ""
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": false
+          }
+        },
+        {
+          "name": "focused",
+          "expected": false,
+          "x": {
+            "t": 2425,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": ""
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": false
+          }
+        },
+        {
+          "name": "typed Calendar",
+          "expected": true,
+          "x": {
+            "t": 2605,
+            "same": true,
+            "focused": true,
+            "query": "cal",
+            "expanded": "true",
+            "state": "open",
+            "retained": true,
+            "busy": false,
+            "controls": true,
+            "rows": [
+              "CalendarApps"
+            ],
+            "active": "CalendarApps",
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": ""
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": true
+          }
+        },
+        {
+          "name": "touch selects and clears",
+          "expected": false,
+          "x": {
+            "t": 4746,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": "Selected Calendar"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": false
+          }
+        },
+        {
+          "name": "empty message",
+          "expected": true,
+          "x": {
+            "t": 4816,
+            "same": true,
+            "focused": true,
+            "query": "zzzzz",
+            "expanded": "true",
+            "state": "open",
+            "retained": true,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "No matches found",
+            "status": "Selected Calendar"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": true
+          }
+        },
+        {
+          "name": "escape closes",
+          "expected": false,
+          "x": {
+            "t": 6112,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": "Selected Calendar"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": false
+          }
+        },
+        {
+          "name": "completion",
+          "expected": true,
+          "x": {
+            "t": 6248,
+            "same": true,
+            "focused": true,
+            "query": "Calendar",
+            "expanded": "true",
+            "state": "open",
+            "retained": true,
+            "busy": false,
+            "controls": true,
+            "rows": [
+              "CalendarApps"
+            ],
+            "active": "CalendarApps",
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": "Selected Calendar"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": true
+          }
+        },
+        {
+          "name": "choose layer",
+          "expected": true,
+          "x": {
+            "t": 8583,
+            "same": true,
+            "focused": true,
+            "query": "e",
+            "expanded": "true",
+            "state": "open",
+            "retained": true,
+            "busy": false,
+            "controls": true,
+            "rows": [
+              "Calendar",
+              "Notes"
+            ],
+            "active": "Calendar",
+            "refersToCurrentRow": true,
+            "selectedLayer": "Apps",
+            "empty": "",
+            "status": "Selected Calendar"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": true
+          }
+        },
+        {
+          "name": "empty query with layer",
+          "expected": true,
+          "x": {
+            "t": 8750,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "true",
+            "state": "open",
+            "retained": true,
+            "busy": false,
+            "controls": true,
+            "rows": [
+              "Calendar",
+              "Notes"
+            ],
+            "active": "Calendar",
+            "refersToCurrentRow": true,
+            "selectedLayer": "Apps",
+            "empty": "",
+            "status": "Selected Calendar"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": true
+          }
+        },
+        {
+          "name": "remove layer",
+          "expected": false,
+          "x": {
+            "t": 10185,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": "Selected Calendar"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": false
+          }
+        },
+        {
+          "name": "keyboard selects and clears",
+          "expected": false,
+          "x": {
+            "t": 11301,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": "Selected Notes"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search apps and files",
+            "expanded": false
+          }
+        }
+      ],
+      "logs": [],
+      "ok": true,
+      "trace": [
+        {
+          "t": 1518,
+          "same": true,
+          "focused": false,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 2471,
+          "same": true,
+          "focused": true,
+          "query": "cal",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 2528,
+          "same": true,
+          "focused": true,
+          "query": "cal",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": "CalendarApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 3536,
+          "same": true,
+          "focused": true,
+          "query": "cal",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": "CalendarApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 3549,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": false,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 3552,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 4723,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 4777,
+          "same": true,
+          "focused": true,
+          "query": "zzzzz",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "No matches found",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 4907,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 6034,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 6144,
+          "same": true,
+          "focused": true,
+          "query": "cal",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 6149,
+          "same": true,
+          "focused": true,
+          "query": "cal",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": "CalendarApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 6203,
+          "same": true,
+          "focused": true,
+          "query": "Calendar",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": "CalendarApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 6318,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": false,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 6319,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 7425,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 7456,
+          "same": true,
+          "focused": true,
+          "query": "e",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps",
+            "NotesApps",
+            "Design proposalFiles",
+            "Meeting memoFiles"
+          ],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 7475,
+          "same": true,
+          "focused": true,
+          "query": "e",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps",
+            "NotesApps",
+            "Design proposalFiles",
+            "Meeting memoFiles"
+          ],
+          "active": "CalendarApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 8507,
+          "same": true,
+          "focused": true,
+          "query": "e",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "Calendar",
+            "Notes"
+          ],
+          "active": "Calendar",
+          "refersToCurrentRow": true,
+          "selectedLayer": "Apps",
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 8701,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "Calendar",
+            "Notes"
+          ],
+          "active": "Calendar",
+          "refersToCurrentRow": true,
+          "selectedLayer": "Apps",
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 8857,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": false,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 8858,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 8889,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 10111,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 10216,
+          "same": true,
+          "focused": true,
+          "query": "notes",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "NotesApps"
+          ],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 10220,
+          "same": true,
+          "focused": true,
+          "query": "notes",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "NotesApps"
+          ],
+          "active": "NotesApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Calendar"
+        },
+        {
+          "t": 10261,
+          "same": true,
+          "focused": true,
+          "query": "notes",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "NotesApps"
+          ],
+          "active": "NotesApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Notes"
+        },
+        {
+          "t": 10269,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": false,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Notes"
+        },
+        {
+          "t": 10270,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Notes"
+        },
+        {
+          "t": 11250,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Notes"
+        }
+      ],
+      "gl": [
+        {
+          "error": 0,
+          "lost": false
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "scenario": "remote",
+      "steps": [
+        {
+          "name": "initial",
+          "expected": false,
+          "x": {
+            "t": 2345,
+            "same": true,
+            "focused": false,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": ""
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search by category",
+            "expanded": false
+          }
+        },
+        {
+          "name": "focused",
+          "expected": false,
+          "x": {
+            "t": 2379,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": ""
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search by category",
+            "expanded": false
+          }
+        },
+        {
+          "name": "remote results",
+          "expected": true,
+          "x": {
+            "t": 2860,
+            "same": true,
+            "focused": true,
+            "query": "Meeting",
+            "expanded": "true",
+            "state": "open",
+            "retained": true,
+            "busy": false,
+            "controls": true,
+            "rows": [
+              "Meeting agendaFiles",
+              "Meeting notesFiles"
+            ],
+            "active": "Meeting agendaFiles",
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": ""
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search by category",
+            "expanded": true
+          }
+        },
+        {
+          "name": "remote keyboard navigation",
+          "expected": true,
+          "x": {
+            "t": 3082,
+            "same": true,
+            "focused": true,
+            "query": "Meeting",
+            "expanded": "true",
+            "state": "open",
+            "retained": true,
+            "busy": false,
+            "controls": true,
+            "rows": [
+              "Meeting agendaFiles",
+              "Meeting notesFiles"
+            ],
+            "active": "Meeting notesFiles",
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": ""
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search by category",
+            "expanded": true
+          }
+        },
+        {
+          "name": "remote selection",
+          "expected": false,
+          "x": {
+            "t": 3698,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": "Selected Meeting notes"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search by category",
+            "expanded": false
+          }
+        },
+        {
+          "name": "local result when remote finishes",
+          "expected": true,
+          "x": {
+            "t": 4158,
+            "same": true,
+            "focused": true,
+            "query": "cal",
+            "expanded": "true",
+            "state": "open",
+            "retained": true,
+            "busy": false,
+            "controls": true,
+            "rows": [
+              "CalendarApps"
+            ],
+            "active": "CalendarApps",
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": "Selected Meeting notes"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search by category",
+            "expanded": true
+          }
+        },
+        {
+          "name": "cancel and ignore stale result",
+          "expected": false,
+          "x": {
+            "t": 5404,
+            "same": true,
+            "focused": true,
+            "query": "",
+            "expanded": "false",
+            "state": "closed",
+            "retained": false,
+            "busy": false,
+            "controls": true,
+            "rows": [],
+            "active": null,
+            "refersToCurrentRow": true,
+            "selectedLayer": null,
+            "empty": "",
+            "status": "Selected Meeting notes"
+          },
+          "accessible": {
+            "role": "combobox",
+            "name": "Search by category",
+            "expanded": false
+          }
+        }
+      ],
+      "logs": [],
+      "ok": true,
+      "trace": [
+        {
+          "t": 1484,
+          "same": true,
+          "focused": false,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 2406,
+          "same": true,
+          "focused": true,
+          "query": "Meeting",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": true,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 2437,
+          "same": true,
+          "focused": true,
+          "query": "Meeting",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": true,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 2725,
+          "same": true,
+          "focused": true,
+          "query": "Meeting",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": true,
+          "controls": true,
+          "rows": [
+            "Meeting agendaFiles",
+            "Meeting notesFiles"
+          ],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 2800,
+          "same": true,
+          "focused": true,
+          "query": "Meeting",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "Meeting agendaFiles",
+            "Meeting notesFiles"
+          ],
+          "active": "Meeting agendaFiles",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 3018,
+          "same": true,
+          "focused": true,
+          "query": "Meeting",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "Meeting agendaFiles",
+            "Meeting notesFiles"
+          ],
+          "active": "Meeting notesFiles",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": ""
+        },
+        {
+          "t": 3182,
+          "same": true,
+          "focused": true,
+          "query": "Meeting",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "Meeting agendaFiles",
+            "Meeting notesFiles"
+          ],
+          "active": "Meeting notesFiles",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 3203,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": false,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 3205,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 3613,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 3732,
+          "same": true,
+          "focused": true,
+          "query": "cal",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": true,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 3742,
+          "same": true,
+          "focused": true,
+          "query": "cal",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": true,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": "CalendarApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 4079,
+          "same": true,
+          "focused": true,
+          "query": "cal",
+          "expanded": "true",
+          "state": "open",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [
+            "CalendarApps"
+          ],
+          "active": "CalendarApps",
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 4215,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": false,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 4216,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 4610,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 4698,
+          "same": true,
+          "focused": true,
+          "query": "Meet",
+          "expanded": "false",
+          "state": "closed",
+          "retained": true,
+          "busy": true,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 4711,
+          "same": true,
+          "focused": true,
+          "query": "Meet",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": true,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        },
+        {
+          "t": 4726,
+          "same": true,
+          "focused": true,
+          "query": "",
+          "expanded": "false",
+          "state": "closed",
+          "retained": false,
+          "busy": false,
+          "controls": true,
+          "rows": [],
+          "active": null,
+          "refersToCurrentRow": true,
+          "selectedLayer": null,
+          "empty": "",
+          "status": "Selected Meeting notes"
+        }
+      ],
+      "gl": [
+        {
+          "error": 0,
+          "lost": false
+        }
+      ]
+    }
+  ],
+  "valid": true,
+  "notes": [
+    "An expanded combobox has active interaction, even if it is showing only the no-result message or a selected layer with no query.",
+    "The exit animation can keep data-glass-search-expanded briefly. The non-interactive leaving rows are aria-hidden.",
+    "AX properties use the browser accessibility tree; this check does not simulate screen reader speech."
+  ]
+}

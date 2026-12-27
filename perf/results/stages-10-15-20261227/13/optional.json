@@ -1,0 +1,126 @@
+﻿{
+  "checked": 48,
+  "changed": 18,
+  "zero": [
+    {
+      "kind": "Dialog",
+      "case": "zero-undefined",
+      "p9": {
+        "color": "#000000",
+        "own": 0,
+        "style": null,
+        "alpha": 0
+      },
+      "final": {
+        "color": "#333333",
+        "own": 0.7,
+        "style": {
+          "--glass-panel-color": "var(--glass-tint, #333333)",
+          "--glass-panel-tint": "70%"
+        },
+        "alpha": 0
+      },
+      "fix": {
+        "color": "#333333",
+        "own": 0,
+        "style": {
+          "--glass-panel-color": "var(--glass-tint, #333333)",
+          "--glass-panel-tint": "0%"
+        },
+        "alpha": 0
+      }
+    },
+    {
+      "kind": "Toaster",
+      "case": "zero-undefined",
+      "p9": {
+        "color": "#000000",
+        "own": 0,
+        "style": null,
+        "alpha": 0
+      },
+      "final": {
+        "color": "#333333",
+        "own": 0.7,
+        "style": {
+          "--glass-panel-color": "var(--glass-tint, #333333)",
+          "--glass-panel-tint": "70%"
+        },
+        "alpha": 0
+      },
+      "fix": {
+        "color": "#333333",
+        "own": 0,
+        "style": {
+          "--glass-panel-color": "var(--glass-tint, #333333)",
+          "--glass-panel-tint": "0%"
+        },
+        "alpha": 0
+      }
+    },
+    {
+      "kind": "Accordion",
+      "case": "zero-undefined",
+      "p9": {
+        "color": "#000000",
+        "own": 0,
+        "style": null,
+        "alpha": 0.79
+      },
+      "final": {
+        "color": "#333333",
+        "own": 0.7,
+        "style": {
+          "--glass-panel-color": "var(--glass-tint, #333333)",
+          "--glass-panel-tint": "70%"
+        },
+        "alpha": 0.79
+      },
+      "fix": {
+        "color": "#333333",
+        "own": 0,
+        "style": {
+          "--glass-panel-color": "var(--glass-tint, #333333)",
+          "--glass-panel-tint": "0%"
+        },
+        "alpha": 0.79
+      }
+    }
+  ],
+  "color": {
+    "kind": "Dialog",
+    "case": "no-color",
+    "p9": {
+      "color": "#000000",
+      "own": 0.6,
+      "style": null,
+      "alpha": 0
+    },
+    "final": {
+      "color": "#000000",
+      "own": 0.7,
+      "style": {
+        "--glass-panel-color": "var(--glass-tint, #000000)",
+        "--glass-panel-tint": "70%"
+      },
+      "alpha": 0
+    },
+    "fix": {
+      "color": "#333333",
+      "own": 0.7,
+      "style": {
+        "--glass-panel-color": "var(--glass-tint, #333333)",
+        "--glass-panel-tint": "70%"
+      },
+      "alpha": 0
+    }
+  },
+  "cases": [
+    "zero-undefined",
+    "partial-undefined",
+    "no-color",
+    "js-null",
+    "explicit-top",
+    "explicit-variable"
+  ]
+}

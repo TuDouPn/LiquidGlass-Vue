@@ -1,0 +1,998 @@
+{
+  "url": "http://127.0.0.1:5222",
+  "profile": {
+    "width": 393,
+    "height": 780,
+    "dpr": 2,
+    "cpu": 6,
+    "userAgent": "Mozilla/5.0 (Linux; Android 13; M2101K6G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+  },
+  "scope": "Whole document attached canvas backing pixels and all WebGL2 TEXTURE_2D level-0 pixels allocated via texStorage2D/texImage2D less deleteTexture. Excludes detached canvases, mipmaps, framebuffers and actual driver memory. IDs are page-local.",
+  "pages": {
+    "select": {
+      "errors": [],
+      "start": {
+        "time": 5411,
+        "releases": [],
+        "y": 511,
+        "target": {
+          "width": 578,
+          "height": 240,
+          "pixels": 138720,
+          "paints": 1,
+          "hidden": false,
+          "visible": true
+        },
+        "panel": null,
+        "domCanvases": 7,
+        "canvasPixels": 321964,
+        "created": 10,
+        "deleted": 0,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 33088,
+          "5": 9506,
+          "6": 36974,
+          "7": 138720,
+          "8": 32976,
+          "9": 36974,
+          "10": 36974
+        },
+        "texturePixels": 325215,
+        "errors": []
+      },
+      "open": {
+        "time": 9386.90000000596,
+        "releases": [],
+        "y": 511,
+        "target": {
+          "width": 578,
+          "height": 240,
+          "pixels": 138720,
+          "paints": 63,
+          "hidden": false,
+          "visible": true
+        },
+        "panel": {
+          "width": 626,
+          "height": 762,
+          "pixels": 477012,
+          "paints": 18,
+          "hidden": false,
+          "visible": true
+        },
+        "domCanvases": 8,
+        "canvasPixels": 798976,
+        "created": 14,
+        "deleted": 0,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 33088,
+          "5": 9506,
+          "6": 36974,
+          "7": 138720,
+          "8": 32976,
+          "9": 36974,
+          "10": 36974,
+          "11": 32976,
+          "12": 32976,
+          "13": 53550,
+          "14": 477012
+        },
+        "texturePixels": 921729,
+        "errors": []
+      },
+      "closed": {
+        "time": 13383.90000000596,
+        "releases": [
+          {
+            "id": 14,
+            "at": 11569.800000011921
+          }
+        ],
+        "y": 511,
+        "target": {
+          "width": 578,
+          "height": 240,
+          "pixels": 138720,
+          "paints": 92,
+          "hidden": false,
+          "visible": true
+        },
+        "panel": {
+          "width": 0,
+          "height": 0,
+          "pixels": 0,
+          "paints": 18,
+          "hidden": true,
+          "visible": false
+        },
+        "domCanvases": 8,
+        "canvasPixels": 321964,
+        "created": 14,
+        "deleted": 1,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 33088,
+          "5": 9506,
+          "6": 36974,
+          "7": 138720,
+          "8": 32976,
+          "9": 36974,
+          "10": 36974,
+          "11": 32976,
+          "12": 32976,
+          "13": 53550
+        },
+        "texturePixels": 444717,
+        "errors": []
+      },
+      "away": {
+        "time": 13728.199999988079,
+        "leftAt": 13454.90000000596,
+        "releases": [
+          {
+            "id": 14,
+            "at": 11569.800000011921
+          }
+        ],
+        "y": 1771,
+        "target": {
+          "width": 578,
+          "height": 240,
+          "pixels": 138720,
+          "paints": 93,
+          "hidden": false,
+          "visible": false
+        },
+        "panel": {
+          "width": 0,
+          "height": 0,
+          "pixels": 0,
+          "paints": 18,
+          "hidden": true,
+          "visible": false
+        },
+        "domCanvases": 8,
+        "canvasPixels": 610840,
+        "created": 18,
+        "deleted": 1,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 33088,
+          "5": 9506,
+          "6": 36974,
+          "7": 138720,
+          "8": 32976,
+          "9": 36974,
+          "10": 36974,
+          "11": 32976,
+          "12": 32976,
+          "13": 53550,
+          "15": 9506,
+          "16": 36974,
+          "17": 138720,
+          "18": 32976
+        },
+        "texturePixels": 662893,
+        "errors": []
+      },
+      "settled": {
+        "time": 18057.19999998808,
+        "leftAt": 13454.90000000596,
+        "releases": [
+          {
+            "id": 14,
+            "at": 11569.800000011921
+          },
+          {
+            "id": 4,
+            "at": 17467.30000001192
+          },
+          {
+            "id": 9,
+            "at": 17468.90000000596
+          },
+          {
+            "id": 6,
+            "at": 17469.09999999404
+          },
+          {
+            "id": 10,
+            "at": 17469.09999999404
+          },
+          {
+            "id": 5,
+            "at": 17469.09999999404
+          },
+          {
+            "id": 11,
+            "at": 17470.80000001192
+          },
+          {
+            "id": 8,
+            "at": 17470.80000001192
+          },
+          {
+            "id": 12,
+            "at": 17470.80000001192
+          },
+          {
+            "id": 7,
+            "at": 17470.90000000596
+          }
+        ],
+        "y": 1771,
+        "target": {
+          "width": 578,
+          "height": 240,
+          "pixels": 138720,
+          "paints": 93,
+          "hidden": false,
+          "visible": false
+        },
+        "panel": {
+          "width": 0,
+          "height": 0,
+          "pixels": 0,
+          "paints": 18,
+          "hidden": true,
+          "visible": false
+        },
+        "domCanvases": 8,
+        "canvasPixels": 610840,
+        "created": 22,
+        "deleted": 10,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "13": 53550,
+          "15": 9506,
+          "16": 36974,
+          "17": 138720,
+          "18": 32976,
+          "19": 36974,
+          "20": 36974,
+          "21": 32976,
+          "22": 32976
+        },
+        "texturePixels": 411629,
+        "errors": []
+      },
+      "back": {
+        "time": 19038,
+        "leftAt": 13454.90000000596,
+        "releases": [
+          {
+            "id": 14,
+            "at": 11569.800000011921
+          },
+          {
+            "id": 4,
+            "at": 17467.30000001192
+          },
+          {
+            "id": 9,
+            "at": 17468.90000000596
+          },
+          {
+            "id": 6,
+            "at": 17469.09999999404
+          },
+          {
+            "id": 10,
+            "at": 17469.09999999404
+          },
+          {
+            "id": 5,
+            "at": 17469.09999999404
+          },
+          {
+            "id": 11,
+            "at": 17470.80000001192
+          },
+          {
+            "id": 8,
+            "at": 17470.80000001192
+          },
+          {
+            "id": 12,
+            "at": 17470.80000001192
+          },
+          {
+            "id": 7,
+            "at": 17470.90000000596
+          }
+        ],
+        "y": 511,
+        "target": {
+          "width": 578,
+          "height": 240,
+          "pixels": 138720,
+          "paints": 94,
+          "hidden": false,
+          "visible": true
+        },
+        "panel": {
+          "width": 0,
+          "height": 0,
+          "pixels": 0,
+          "paints": 18,
+          "hidden": true,
+          "visible": false
+        },
+        "domCanvases": 8,
+        "canvasPixels": 610840,
+        "created": 27,
+        "deleted": 10,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "13": 53550,
+          "15": 9506,
+          "16": 36974,
+          "17": 138720,
+          "18": 32976,
+          "19": 36974,
+          "20": 36974,
+          "21": 32976,
+          "22": 32976,
+          "23": 9506,
+          "24": 36974,
+          "25": 138720,
+          "26": 32976,
+          "27": 33088
+        },
+        "texturePixels": 662893,
+        "errors": []
+      },
+      "interacted": {
+        "time": 21582.30000001192,
+        "leftAt": 13454.90000000596,
+        "releases": [
+          {
+            "id": 14,
+            "at": 11569.800000011921
+          },
+          {
+            "id": 4,
+            "at": 17467.30000001192
+          },
+          {
+            "id": 9,
+            "at": 17468.90000000596
+          },
+          {
+            "id": 6,
+            "at": 17469.09999999404
+          },
+          {
+            "id": 10,
+            "at": 17469.09999999404
+          },
+          {
+            "id": 5,
+            "at": 17469.09999999404
+          },
+          {
+            "id": 11,
+            "at": 17470.80000001192
+          },
+          {
+            "id": 8,
+            "at": 17470.80000001192
+          },
+          {
+            "id": 12,
+            "at": 17470.80000001192
+          },
+          {
+            "id": 7,
+            "at": 17470.90000000596
+          },
+          {
+            "id": 28,
+            "at": 19508
+          },
+          {
+            "id": 29,
+            "at": 19575.40000000596
+          },
+          {
+            "id": 30,
+            "at": 19634.09999999404
+          },
+          {
+            "id": 31,
+            "at": 19697.40000000596
+          },
+          {
+            "id": 19,
+            "at": 20230.30000001192
+          },
+          {
+            "id": 16,
+            "at": 20230.30000001192
+          },
+          {
+            "id": 20,
+            "at": 20230.30000001192
+          },
+          {
+            "id": 15,
+            "at": 20230.30000001192
+          },
+          {
+            "id": 21,
+            "at": 20231.09999999404
+          },
+          {
+            "id": 18,
+            "at": 20231.09999999404
+          },
+          {
+            "id": 22,
+            "at": 20231.19999998808
+          },
+          {
+            "id": 17,
+            "at": 20231.19999998808
+          }
+        ],
+        "y": 511,
+        "target": {
+          "width": 578,
+          "height": 240,
+          "pixels": 138720,
+          "paints": 173,
+          "hidden": false,
+          "visible": true
+        },
+        "panel": {
+          "width": 626,
+          "height": 762,
+          "pixels": 477012,
+          "paints": 63,
+          "hidden": true,
+          "visible": false
+        },
+        "domCanvases": 8,
+        "canvasPixels": 1087852,
+        "created": 34,
+        "deleted": 22,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "13": 53550,
+          "23": 9506,
+          "24": 36974,
+          "25": 138720,
+          "26": 32976,
+          "27": 33088,
+          "32": 477012,
+          "33": 32976,
+          "34": 32976
+        },
+        "texturePixels": 847781,
+        "errors": []
+      },
+      "interaction": {
+        "assertion": "document.querySelector('.docs-primary [name=delivery]')?.value === 'express'",
+        "ok": true
+      },
+      "released": 325212
+    },
+    "slider": {
+      "errors": [],
+      "start": {
+        "time": 3759.5999999940395,
+        "releases": [],
+        "y": 471,
+        "target": {
+          "width": 760,
+          "height": 225,
+          "pixels": 171000,
+          "paints": 2,
+          "hidden": false,
+          "visible": true
+        },
+        "panel": null,
+        "domCanvases": 11,
+        "canvasPixels": 1230088,
+        "created": 11,
+        "deleted": 0,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 171000,
+          "5": 171000,
+          "6": 33088,
+          "7": 171000,
+          "8": 171000,
+          "9": 171000,
+          "10": 171000,
+          "11": 171000
+        },
+        "texturePixels": 1230091,
+        "errors": []
+      },
+      "away": {
+        "time": 3916.5,
+        "leftAt": 3798.300000011921,
+        "releases": [],
+        "y": 1731,
+        "target": {
+          "width": 760,
+          "height": 225,
+          "pixels": 171000,
+          "paints": 2,
+          "hidden": false,
+          "visible": false
+        },
+        "panel": null,
+        "domCanvases": 11,
+        "canvasPixels": 1230088,
+        "created": 11,
+        "deleted": 0,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 171000,
+          "5": 171000,
+          "6": 33088,
+          "7": 171000,
+          "8": 171000,
+          "9": 171000,
+          "10": 171000,
+          "11": 171000
+        },
+        "texturePixels": 1230091,
+        "errors": []
+      },
+      "settled": {
+        "time": 14995.300000011921,
+        "leftAt": 3798.300000011921,
+        "releases": [
+          {
+            "id": 10,
+            "at": 5962.200000017881
+          }
+        ],
+        "y": 1731,
+        "target": {
+          "width": 760,
+          "height": 225,
+          "pixels": 171000,
+          "paints": 2,
+          "hidden": false,
+          "visible": false
+        },
+        "panel": null,
+        "domCanvases": 11,
+        "canvasPixels": 1230088,
+        "created": 11,
+        "deleted": 1,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 171000,
+          "5": 171000,
+          "6": 33088,
+          "7": 171000,
+          "8": 171000,
+          "9": 171000,
+          "11": 171000
+        },
+        "texturePixels": 1059091,
+        "errors": []
+      },
+      "back": {
+        "time": 15925.09999999404,
+        "leftAt": 3798.300000011921,
+        "releases": [
+          {
+            "id": 10,
+            "at": 5962.200000017881
+          }
+        ],
+        "y": 471,
+        "target": {
+          "width": 760,
+          "height": 225,
+          "pixels": 171000,
+          "paints": 3,
+          "hidden": false,
+          "visible": true
+        },
+        "panel": null,
+        "domCanvases": 11,
+        "canvasPixels": 1230088,
+        "created": 12,
+        "deleted": 1,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 171000,
+          "5": 171000,
+          "6": 33088,
+          "7": 171000,
+          "8": 171000,
+          "9": 171000,
+          "11": 171000,
+          "12": 171000
+        },
+        "texturePixels": 1230091,
+        "errors": []
+      },
+      "interacted": {
+        "time": 18156.09999999404,
+        "leftAt": 3798.300000011921,
+        "releases": [
+          {
+            "id": 10,
+            "at": 5962.200000017881
+          },
+          {
+            "id": 4,
+            "at": 17030.20000001788
+          },
+          {
+            "id": 5,
+            "at": 17030.20000001788
+          },
+          {
+            "id": 6,
+            "at": 17030.20000001788
+          },
+          {
+            "id": 7,
+            "at": 17030.30000001192
+          },
+          {
+            "id": 8,
+            "at": 17030.30000001192
+          },
+          {
+            "id": 9,
+            "at": 17030.40000000596
+          },
+          {
+            "id": 11,
+            "at": 17030.90000000596
+          }
+        ],
+        "y": 471,
+        "target": {
+          "width": 760,
+          "height": 225,
+          "pixels": 171000,
+          "paints": 349,
+          "hidden": false,
+          "visible": true
+        },
+        "panel": null,
+        "domCanvases": 11,
+        "canvasPixels": 1230088,
+        "created": 12,
+        "deleted": 8,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "12": 171000
+        },
+        "texturePixels": 171003,
+        "errors": []
+      },
+      "interaction": {
+        "assertion": "Number(document.querySelector('.docs-primary [role=slider]').value) > 60",
+        "ok": true
+      },
+      "released": 171000
+    },
+    "button": {
+      "errors": [],
+      "start": {
+        "time": 5835.699999988079,
+        "releases": [],
+        "y": 540,
+        "target": {
+          "width": 376,
+          "height": 250,
+          "pixels": 94000,
+          "paints": 1,
+          "hidden": false,
+          "visible": true
+        },
+        "panel": null,
+        "domCanvases": 21,
+        "canvasPixels": 244156,
+        "created": 8,
+        "deleted": 0,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "3": 9506,
+          "4": 36974,
+          "5": 36974,
+          "6": 36974,
+          "7": 5922,
+          "8": 26166
+        },
+        "texturePixels": 152518,
+        "errors": []
+      },
+      "away": {
+        "time": 6493.5999999940395,
+        "leftAt": 5912.399999976158,
+        "releases": [],
+        "y": 1800,
+        "target": {
+          "width": 376,
+          "height": 250,
+          "pixels": 94000,
+          "paints": 2,
+          "hidden": false,
+          "visible": false
+        },
+        "panel": null,
+        "domCanvases": 21,
+        "canvasPixels": 842668,
+        "created": 21,
+        "deleted": 0,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "3": 9506,
+          "4": 36974,
+          "5": 36974,
+          "6": 36974,
+          "7": 5922,
+          "8": 26166,
+          "9": 3905,
+          "10": 21545,
+          "11": 23048,
+          "12": 3886,
+          "13": 30272,
+          "14": 4556,
+          "15": 27176,
+          "16": 4288,
+          "17": 30272,
+          "18": 4556,
+          "19": 23048,
+          "20": 4565,
+          "21": 23213
+        },
+        "texturePixels": 356848,
+        "errors": []
+      },
+      "settled": {
+        "time": 12743.59999999404,
+        "leftAt": 5912.399999976158,
+        "releases": [
+          {
+            "id": 5,
+            "at": 9359.09999999404
+          },
+          {
+            "id": 4,
+            "at": 9359.399999976158
+          },
+          {
+            "id": 6,
+            "at": 9359.399999976158
+          },
+          {
+            "id": 3,
+            "at": 9359.399999976158
+          },
+          {
+            "id": 8,
+            "at": 9361.399999976158
+          },
+          {
+            "id": 7,
+            "at": 9361.699999988079
+          }
+        ],
+        "y": 1800,
+        "target": {
+          "width": 376,
+          "height": 250,
+          "pixels": 94000,
+          "paints": 2,
+          "hidden": false,
+          "visible": false
+        },
+        "panel": null,
+        "domCanvases": 21,
+        "canvasPixels": 842668,
+        "created": 23,
+        "deleted": 6,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "9": 3905,
+          "10": 21545,
+          "11": 23048,
+          "12": 3886,
+          "13": 30272,
+          "14": 4556,
+          "15": 27176,
+          "16": 4288,
+          "17": 30272,
+          "18": 4556,
+          "19": 23048,
+          "20": 4565,
+          "21": 23213,
+          "22": 23213,
+          "23": 23213
+        },
+        "texturePixels": 250758,
+        "errors": []
+      },
+      "back": {
+        "time": 13787.799999982119,
+        "leftAt": 5912.399999976158,
+        "releases": [
+          {
+            "id": 5,
+            "at": 9359.09999999404
+          },
+          {
+            "id": 4,
+            "at": 9359.399999976158
+          },
+          {
+            "id": 6,
+            "at": 9359.399999976158
+          },
+          {
+            "id": 3,
+            "at": 9359.399999976158
+          },
+          {
+            "id": 8,
+            "at": 9361.399999976158
+          },
+          {
+            "id": 7,
+            "at": 9361.699999988079
+          }
+        ],
+        "y": 540,
+        "target": {
+          "width": 376,
+          "height": 250,
+          "pixels": 94000,
+          "paints": 3,
+          "hidden": false,
+          "visible": true
+        },
+        "panel": null,
+        "domCanvases": 21,
+        "canvasPixels": 842668,
+        "created": 27,
+        "deleted": 6,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "9": 3905,
+          "10": 21545,
+          "11": 23048,
+          "12": 3886,
+          "13": 30272,
+          "14": 4556,
+          "15": 27176,
+          "16": 4288,
+          "17": 30272,
+          "18": 4556,
+          "19": 23048,
+          "20": 4565,
+          "21": 23213,
+          "22": 23213,
+          "23": 23213,
+          "24": 9506,
+          "25": 36974,
+          "26": 5922,
+          "27": 26166
+        },
+        "texturePixels": 329326,
+        "errors": []
+      },
+      "interacted": {
+        "time": 14835.199999988079,
+        "leftAt": 5912.399999976158,
+        "releases": [
+          {
+            "id": 5,
+            "at": 9359.09999999404
+          },
+          {
+            "id": 4,
+            "at": 9359.399999976158
+          },
+          {
+            "id": 6,
+            "at": 9359.399999976158
+          },
+          {
+            "id": 3,
+            "at": 9359.399999976158
+          },
+          {
+            "id": 8,
+            "at": 9361.399999976158
+          },
+          {
+            "id": 7,
+            "at": 9361.699999988079
+          },
+          {
+            "id": 26,
+            "at": 13918
+          }
+        ],
+        "y": 540,
+        "target": {
+          "width": 406,
+          "height": 250,
+          "pixels": 101500,
+          "paints": 91,
+          "hidden": false,
+          "visible": true
+        },
+        "panel": null,
+        "domCanvases": 21,
+        "canvasPixels": 850168,
+        "created": 28,
+        "deleted": 7,
+        "textures": {
+          "1": 1,
+          "2": 1,
+          "9": 3905,
+          "10": 21545,
+          "11": 23048,
+          "12": 3886,
+          "13": 30272,
+          "14": 4556,
+          "15": 27176,
+          "16": 4288,
+          "17": 30272,
+          "18": 4556,
+          "19": 23048,
+          "20": 4565,
+          "21": 23213,
+          "22": 23213,
+          "23": 23213,
+          "24": 9506,
+          "25": 36974,
+          "27": 26166,
+          "28": 6426
+        },
+        "texturePixels": 329830,
+        "errors": []
+      },
+      "interaction": {
+        "assertion": "document.querySelector('.docs-primary button[aria-pressed]').getAttribute('aria-pressed') === 'true'",
+        "ok": true
+      },
+      "released": 152516
+    }
+  }
+}

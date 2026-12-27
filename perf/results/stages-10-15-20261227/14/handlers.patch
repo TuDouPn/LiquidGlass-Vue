@@ -1,0 +1,20 @@
+diff --git a/src/components/upstream/paint-options.ts b/src/components/upstream/paint-options.ts
+index e9d8ecf..b2b1991 100644
+--- a/src/components/upstream/paint-options.ts
++++ b/src/components/upstream/paint-options.ts
+@@ -32,7 +32,14 @@ function drawSvg(ctx: CanvasRenderingContext2D, el: SVGSVGElement, color: string
+     clone.style.color = color
+     img = new Image()
+     if (clone.querySelector('animate,animateMotion,animateTransform,set,style,[style*="animation"]')) dynamicIcons.add(img)
+-    img.onload = redraw
++    // A cached image can outlive its lens when the glass material changes.
++    const icon = img
++    const detach = () => { icon.onload = icon.onerror = null }
++    icon.onerror = detach
++    icon.onload = () => {
++      detach()
++      redraw()
++    }
+     img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(clone))}`
+     byColor.set(color, img)
+   }

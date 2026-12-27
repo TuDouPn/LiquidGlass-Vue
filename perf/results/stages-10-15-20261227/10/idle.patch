@@ -1,0 +1,116 @@
+diff --git a/src/components/GlassSelect.vue b/src/components/GlassSelect.vue
+index b50b89a..73ad507 100644
+--- a/src/components/GlassSelect.vue
++++ b/src/components/GlassSelect.vue
+@@ -1,7 +1,7 @@
+ <script setup lang="ts">
+ import type { GlassSurface } from './upstream/glass-surface'
+ // Liquid Glass UI, MIT. Based on upstream glass-select.tsx at 476bd84.
+-import { computed, ref } from 'vue'
++import { computed, ref, watch } from 'vue'
+ import { matchRanges, matchSegments } from '@ui-sdk/vue/text-match'
+ import { SelectInput, SelectEmpty, SelectGroup, SelectGroupLabel, Select, SelectContent, SelectItem, SelectLabel, SelectList, SelectTrigger, SelectValue } from '@ui-sdk/vue/select'
+ import GlassPopupAnchor from './upstream/GlassPopupAnchor.vue'
+@@ -45,6 +45,48 @@ function deferTouchHover(event: PointerEvent) {
+   }
+ }
+ const model = defineModel<string | null>({ required: true })
++// Keep an existing selection in sync with labels edited while the popup is closed.
++const selectedLabel = computed(() => {
++  const selected = model.value
++  return selected == null ? undefined : props.options.find(item => item.value === selected)?.label
++})
++const root = ref<HTMLElement>()
++const warmed = ref(false)
++const longList = computed(() => !props.compact && !props.search && !props.disabled && props.options.length >= 40)
++watch(() => longList.value && root.value, (el, _, cleanup) => {
++  if (!el || !window.requestIdleCallback || !window.IntersectionObserver) return
++  const trigger = el.querySelector<HTMLElement>('[data-slot=select-trigger]')
++  if (!trigger) return
++  let idle = 0
++  let visible = false
++  const stop = () => {
++    window.cancelIdleCallback(idle)
++    idle = 0
++    warmed.value = false
++  }
++  const sync = () => {
++    if (!visible || document.hidden || !trigger.hasAttribute('data-glass-ready')) return stop()
++    if (idle || warmed.value || trigger.matches(':disabled,[aria-expanded=true]')) return
++    idle = window.requestIdleCallback(() => {
++      idle = 0
++      if (!trigger.matches(':disabled,[aria-expanded=true]')) warmed.value = true
++    })
++  }
++  const io = new IntersectionObserver(entries => {
++    visible = entries[entries.length - 1].isIntersecting
++    sync()
++  })
++  io.observe(trigger)
++  const mo = new MutationObserver(sync)
++  mo.observe(trigger, { attributes: true, attributeFilter: ['data-glass-ready'] })
++  document.addEventListener('visibilitychange', sync)
++  cleanup(() => {
++    stop()
++    mo.disconnect()
++    io.disconnect()
++    document.removeEventListener('visibilitychange', sync)
++  })
++}, { flush: 'post' })
+ const popup = useGlassPopup(() => ({
+   surface: props.surface,
+   matchWidth: !props.compact,
+@@ -55,24 +97,28 @@ const popup = useGlassPopup(() => ({
+ <template>
+   <Select :filter="search ? matches : undefined" :value="model" :items="compact ? options : undefined" :placeholder="placeholder" :disabled="disabled" :name="name" :required="required"
+     @query-change="query = $event" @value-change="model = typeof $event === 'string' ? $event : null">
+-    <div @pointerenter.capture="deferTouchHover" class="flex max-w-full flex-col" :class="compact ? 'items-start' : 'w-64 gap-2'">
++    <div ref="root" @pointerenter.capture="deferTouchHover" class="flex max-w-full flex-col" :class="compact ? 'items-start' : 'w-64 gap-2'">
+       <SelectLabel :class="compact ? 'sr-only' : 'text-sm font-medium text-neutral-900 dark:text-white'">{{ label }}</SelectLabel>
+       <SelectTrigger data-glass-host=""
+         class="glass-native relative flex h-12 cursor-pointer items-center rounded-full border border-black/10 bg-white/60 text-[15px] font-medium text-neutral-900 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
+         :class="compact ? 'justify-center gap-1.5 px-3' : 'w-full justify-between pr-4 pl-5'">
+         <GlassPopupAnchor :popup="popup" />
+-        <SelectValue class="min-w-0 truncate" :class="{ 'sr-only': $slots.trigger }" />
++        <SelectValue class="min-w-0 truncate" :class="{ 'sr-only': $slots.trigger }">
++          <template v-if="selectedLabel != null">{{ selectedLabel }}</template>
++        </SelectValue>
+         <slot name="trigger">
+           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 opacity-60"><path d="m6 9 6 6 6-6" /></svg>
+         </slot>
+       </SelectTrigger>
+     </div>
+-    <SelectContent data-glass-popup="" data-glass-skip="" :side-offset="12"
++    <SelectContent data-glass-popup="" data-glass-skip="" :side-offset="12" :keep-mounted="warmed"
+       class="rounded-3xl p-1.5 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
+       :class="{ 'min-w-36': compact }">
+       <GlassPopupSurface :popup="popup" />
+-      <!-- Move and fade the search field, results and empty state as one panel. -->
+-      <div :data-glass-list="search ? '' : undefined">
++      <!-- Keep the SDK's changing anchor measurements on the popup. The
++           list only needs its own reveal and motion properties. -->
++      <div :data-glass-list="search ? '' : undefined"
++        style="--anchor-height: initial; --anchor-width: initial; --available-height: initial; --available-width: initial; --transform-origin: initial; --arrow-offset: initial">
+         <div v-if="search" data-glass-item class="m-1 flex items-center gap-2 rounded-2xl bg-current/5 px-3 focus-within:ring-1 focus-within:ring-[#3291FF]">
+           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 opacity-60">
+             <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+diff --git a/src/components/upstream/popup.ts b/src/components/upstream/popup.ts
+index a82e7f1..d96e59a 100644
+--- a/src/components/upstream/popup.ts
++++ b/src/components/upstream/popup.ts
+@@ -353,9 +353,13 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
+     // in, and the value stops changing. Every change of it restyles the whole list.
+     if (reveal === 0) lastPlace = -1
+     else if (lastPlace < 0 || count !== placed) {
+-      lastPlace = 0
++      // The reveal end is capped at the last staggered place. Once the row
++      // count alone reaches it, no inline or computed index can extend it.
++      lastPlace = count >= LAST_STAGGERED_PLACE ? LAST_STAGGERED_PLACE : 0
+       placed = count
+-      for (const el of items) lastPlace = Math.max(lastPlace, parseFloat(el.style.getPropertyValue('--glass-i') || getComputedStyle(el).getPropertyValue('--glass-i')) || 0)
++      if (count < LAST_STAGGERED_PLACE) {
++        for (const el of items) lastPlace = Math.max(lastPlace, parseFloat(el.style.getPropertyValue('--glass-i') || getComputedStyle(el).getPropertyValue('--glass-i')) || 0)
++      }
+     }
+     const fade = Math.max(TUNE.itemsFade, 0.01)
+     const revealEnd = itemRevealEnd(Math.max(lastPlace, count))

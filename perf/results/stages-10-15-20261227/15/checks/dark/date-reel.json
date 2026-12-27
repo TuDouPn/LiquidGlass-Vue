@@ -1,0 +1,317 @@
+{
+  "slug": "date-reel",
+  "url": "http://127.0.0.1:5222/components/date-reel",
+  "theme": "dark",
+  "phone": {
+    "width": 393,
+    "height": 780,
+    "dpr": 2,
+    "cpu": 6,
+    "userAgent": "Mozilla/5.0 (Linux; Android 13; M2101K6G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+  },
+  "blocked": [
+    "*v.akalan.dev*",
+    "*api.github.com*",
+    "*api.open-meteo.com*"
+  ],
+  "startedAt": "2026-12-26T22:25:52.140Z",
+  "ok": true,
+  "steps": [
+    [
+      "drag",
+      {
+        "sel": "[data-reel]",
+        "nth": 1
+      },
+      [
+        0.5,
+        0.72
+      ],
+      [
+        0.5,
+        0.18
+      ],
+      16,
+      18
+    ]
+  ],
+  "checks": [
+    {
+      "label": "Main preview mounted at the correct URL, locale, theme and viewport",
+      "ok": true,
+      "state": {
+        "t": 4856,
+        "path": "/components/date-reel",
+        "documentVisible": true,
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "lang": "en",
+        "dark": true,
+        "inView": true,
+        "stage": [
+          19,
+          279,
+          355,
+          280
+        ],
+        "y": 500,
+        "overflow": [
+          "",
+          ""
+        ],
+        "focus": {
+          "tag": "BODY",
+          "role": null,
+          "label": null,
+          "slot": null,
+          "trigger": false,
+          "field": false,
+          "inside": false
+        },
+        "ready": 0,
+        "canvases": 0,
+        "reels": [
+          {
+            "type": "month",
+            "value": "12",
+            "min": "1",
+            "max": "12",
+            "spoken": "12",
+            "window": true
+          },
+          {
+            "type": "day",
+            "value": "27",
+            "min": "1",
+            "max": "31",
+            "spoken": "27",
+            "window": true
+          },
+          {
+            "type": "year",
+            "value": "2026",
+            "min": "1",
+            "max": "9999",
+            "spoken": "2026",
+            "window": true
+          },
+          {
+            "type": "hour",
+            "value": "6",
+            "min": "0",
+            "max": "23",
+            "spoken": "06",
+            "window": true
+          },
+          {
+            "type": "minute",
+            "value": "25",
+            "min": "0",
+            "max": "59",
+            "spoken": "25",
+            "window": true
+          }
+        ]
+      }
+    },
+    {
+      "label": "Five visible date and time spinbuttons",
+      "ok": true,
+      "state": {
+        "t": 4870,
+        "path": "/components/date-reel",
+        "documentVisible": true,
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "lang": "en",
+        "dark": true,
+        "inView": true,
+        "stage": [
+          19,
+          279,
+          355,
+          280
+        ],
+        "y": 500,
+        "overflow": [
+          "",
+          ""
+        ],
+        "focus": {
+          "tag": "BODY",
+          "role": null,
+          "label": null,
+          "slot": null,
+          "trigger": false,
+          "field": false,
+          "inside": false
+        },
+        "ready": 0,
+        "canvases": 0,
+        "reels": [
+          {
+            "type": "month",
+            "value": "12",
+            "min": "1",
+            "max": "12",
+            "spoken": "12",
+            "window": true
+          },
+          {
+            "type": "day",
+            "value": "27",
+            "min": "1",
+            "max": "31",
+            "spoken": "27",
+            "window": true
+          },
+          {
+            "type": "year",
+            "value": "2026",
+            "min": "1",
+            "max": "9999",
+            "spoken": "2026",
+            "window": true
+          },
+          {
+            "type": "hour",
+            "value": "6",
+            "min": "0",
+            "max": "23",
+            "spoken": "06",
+            "window": true
+          },
+          {
+            "type": "minute",
+            "value": "25",
+            "min": "0",
+            "max": "59",
+            "spoken": "25",
+            "window": true
+          }
+        ]
+      }
+    },
+    {
+      "label": "Second reel value changed within bounds",
+      "ok": true,
+      "state": {
+        "t": 8238,
+        "path": "/components/date-reel",
+        "documentVisible": true,
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "lang": "en",
+        "dark": true,
+        "inView": true,
+        "stage": [
+          19,
+          279,
+          355,
+          280
+        ],
+        "y": 500,
+        "overflow": [
+          "",
+          ""
+        ],
+        "focus": {
+          "tag": "INPUT",
+          "role": "spinbutton",
+          "label": "day",
+          "slot": "date-input-segment",
+          "trigger": false,
+          "field": false,
+          "inside": false
+        },
+        "ready": 0,
+        "canvases": 0,
+        "reels": [
+          {
+            "type": "month",
+            "value": "12",
+            "min": "1",
+            "max": "12",
+            "spoken": "12",
+            "window": true
+          },
+          {
+            "type": "day",
+            "value": "28",
+            "min": "1",
+            "max": "31",
+            "spoken": "28",
+            "window": true
+          },
+          {
+            "type": "year",
+            "value": "2026",
+            "min": "1",
+            "max": "9999",
+            "spoken": "2026",
+            "window": true
+          },
+          {
+            "type": "hour",
+            "value": "6",
+            "min": "0",
+            "max": "23",
+            "spoken": "06",
+            "window": true
+          },
+          {
+            "type": "minute",
+            "value": "25",
+            "min": "0",
+            "max": "59",
+            "spoken": "25",
+            "window": true
+          }
+        ]
+      }
+    }
+  ],
+  "console": [],
+  "gl": {
+    "errors": [],
+    "contexts": [
+      {
+        "type": "webgl2",
+        "t": 1332,
+        "asked": {
+          "alpha": true,
+          "premultipliedAlpha": true,
+          "antialias": false,
+          "depth": false,
+          "stencil": false
+        },
+        "got": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "default",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "from": "at c5 (http://127.0.0.1:5222/assets/index-xXUpGaAm.js:1210:62)",
+        "state": "live",
+        "w": 300,
+        "h": 150,
+        "inDom": false
+      }
+    ]
+  },
+  "failures": [],
+  "scope": [
+    "Checks DOM outcomes, accessibility attributes, visible geometry and GL errors. It cannot prove exact colour, optical effects, easing, frame pacing or screen-reader speech. Use separate frame comparisons."
+  ],
+  "kit": null,
+  "elapsedMs": 8291
+}

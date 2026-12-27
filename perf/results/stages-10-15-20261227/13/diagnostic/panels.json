@@ -1,0 +1,4258 @@
+{
+  "source": "D:\\code\\LiquidGlass-Vue\\perf\\out\\p13b\\src\\components",
+  "modes": [
+    "gl"
+  ],
+  "kinds": [
+    "menu",
+    "dropdown-menu",
+    "dialog"
+  ],
+  "results": [
+    {
+      "mode": "gl",
+      "kind": "menu",
+      "name": "hybrid",
+      "ok": true,
+      "byDeadline": true,
+      "started": 941.1999999880791,
+      "deadline": 3441.199999988079,
+      "observedAt": 2937.4000000059605,
+      "waitMs": 1996.2000000178814,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.7
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.7,
+          "face": false,
+          "frame": true
+        },
+        "rect": {
+          "x": 157,
+          "y": 383,
+          "width": 176,
+          "height": 52,
+          "top": 383,
+          "right": 333,
+          "bottom": 435,
+          "left": 157
+        },
+        "readyAttribute": false,
+        "glOff": false,
+        "status": {
+          "at": 2938.7999999821186,
+          "view": 2,
+          "calls": 644,
+          "drawn": 1,
+          "copies": 1,
+          "firstReady": {
+            "at": 2936.199999988079,
+            "returned": 2936.199999988079,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "lastLens": {
+            "at": 2934.0999999940395,
+            "width": 233,
+            "height": 192,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": false
+          },
+          "lastDrawn": {
+            "at": 2936.199999988079,
+            "returned": 2936.199999988079,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "width": 466,
+          "height": 384,
+          "attached": true,
+          "filled": 35668
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "menu",
+      "name": "frosted",
+      "ok": true,
+      "byDeadline": true,
+      "started": 3053.5999999940395,
+      "deadline": 5553.5999999940395,
+      "observedAt": 3054.0999999940395,
+      "waitMs": 0.5,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.7
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.7,
+          "face": false,
+          "frame": true
+        },
+        "rect": {
+          "x": 157,
+          "y": 383,
+          "width": 176,
+          "height": 52,
+          "top": 383,
+          "right": 333,
+          "bottom": 435,
+          "left": 157
+        },
+        "readyAttribute": false,
+        "glOff": false,
+        "status": {
+          "at": 3055.0999999940395,
+          "view": 2,
+          "calls": 645,
+          "drawn": 1,
+          "copies": 1,
+          "firstReady": {
+            "at": 2936.199999988079,
+            "returned": 2936.199999988079,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "lastLens": {
+            "at": 3028.9000000059605,
+            "width": 233,
+            "height": 192,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 2936.199999988079,
+            "returned": 2936.199999988079,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "width": 466,
+          "height": 384,
+          "attached": true,
+          "filled": 35668
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "menu",
+      "name": "liquid",
+      "ok": true,
+      "byDeadline": true,
+      "started": 3062.9000000059605,
+      "deadline": 5562.9000000059605,
+      "observedAt": 3063.5,
+      "waitMs": 0.5999999940395355,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "tint": 0.6
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            0,
+            0,
+            0
+          ],
+          "tint": 0.6,
+          "face": false,
+          "frame": true
+        },
+        "rect": {
+          "x": 157,
+          "y": 383,
+          "width": 176,
+          "height": 52,
+          "top": 383,
+          "right": 333,
+          "bottom": 435,
+          "left": 157
+        },
+        "readyAttribute": false,
+        "glOff": false,
+        "status": {
+          "at": 3064.5999999940395,
+          "view": 2,
+          "calls": 646,
+          "drawn": 2,
+          "copies": 2,
+          "firstReady": {
+            "at": 2936.199999988079,
+            "returned": 2936.199999988079,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "lastLens": {
+            "at": 3060,
+            "width": 233,
+            "height": 192,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0,
+              0,
+              0
+            ],
+            "tint": 0.6,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 3060.2999999821186,
+            "returned": 3060.2999999821186,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "width": 466,
+          "height": 384,
+          "attached": true,
+          "filled": 35668
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "menu",
+      "name": "light",
+      "ok": true,
+      "byDeadline": true,
+      "started": 3113,
+      "deadline": 5613,
+      "observedAt": 3113.5999999940395,
+      "waitMs": 0.5999999940395355,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "tint": 0.6,
+        "face": false
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "tint": 0.6,
+          "face": false,
+          "frame": true
+        },
+        "rect": {
+          "x": 157,
+          "y": 383,
+          "width": 176,
+          "height": 52,
+          "top": 383,
+          "right": 333,
+          "bottom": 435,
+          "left": 157
+        },
+        "readyAttribute": false,
+        "glOff": false,
+        "status": {
+          "at": 3114.5999999940395,
+          "view": 2,
+          "calls": 647,
+          "drawn": 3,
+          "copies": 3,
+          "firstReady": {
+            "at": 2936.199999988079,
+            "returned": 2936.199999988079,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "lastLens": {
+            "at": 3107.0999999940395,
+            "width": 233,
+            "height": 192,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              1,
+              1,
+              1
+            ],
+            "tint": 0.6,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 3107.199999988079,
+            "returned": 3107.199999988079,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "width": 466,
+          "height": 384,
+          "attached": true,
+          "filled": 36232
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "menu",
+      "name": "back-to-dark",
+      "ok": true,
+      "byDeadline": true,
+      "started": 3150.5,
+      "deadline": 5650.5,
+      "observedAt": 3151,
+      "waitMs": 0.5,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.7
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.7,
+          "face": false,
+          "frame": true
+        },
+        "rect": {
+          "x": 157,
+          "y": 383,
+          "width": 176,
+          "height": 52,
+          "top": 383,
+          "right": 333,
+          "bottom": 435,
+          "left": 157
+        },
+        "readyAttribute": false,
+        "glOff": false,
+        "status": {
+          "at": 3151.9000000059605,
+          "view": 2,
+          "calls": 648,
+          "drawn": 4,
+          "copies": 4,
+          "firstReady": {
+            "at": 2936.199999988079,
+            "returned": 2936.199999988079,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "lastLens": {
+            "at": 3146.7999999821186,
+            "width": 233,
+            "height": 192,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 3147,
+            "returned": 3147,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "width": 466,
+          "height": 384,
+          "attached": true,
+          "filled": 35668
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "menu",
+      "name": "local-liquid",
+      "ok": true,
+      "byDeadline": true,
+      "started": 3159.699999988079,
+      "deadline": 5659.699999988079,
+      "observedAt": 3160.2999999821186,
+      "waitMs": 0.5999999940395355,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "tint": 0.6
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            0,
+            0,
+            0
+          ],
+          "tint": 0.6,
+          "face": false,
+          "frame": true
+        },
+        "rect": {
+          "x": 157,
+          "y": 383,
+          "width": 176,
+          "height": 52,
+          "top": 383,
+          "right": 333,
+          "bottom": 435,
+          "left": 157
+        },
+        "readyAttribute": false,
+        "glOff": false,
+        "status": {
+          "at": 3161.2999999821186,
+          "view": 2,
+          "calls": 649,
+          "drawn": 5,
+          "copies": 5,
+          "firstReady": {
+            "at": 2936.199999988079,
+            "returned": 2936.199999988079,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "lastLens": {
+            "at": 3156.7999999821186,
+            "width": 233,
+            "height": 192,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0,
+              0,
+              0
+            ],
+            "tint": 0.6,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 3156.9000000059605,
+            "returned": 3156.9000000059605,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "width": 466,
+          "height": 384,
+          "attached": true,
+          "filled": 35668
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "menu",
+      "name": "local-hybrid",
+      "ok": true,
+      "byDeadline": true,
+      "started": 3175.5999999940395,
+      "deadline": 5675.5999999940395,
+      "observedAt": 3176.0999999940395,
+      "waitMs": 0.5,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.7
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.7,
+          "face": false,
+          "frame": true
+        },
+        "rect": {
+          "x": 157,
+          "y": 383,
+          "width": 176,
+          "height": 52,
+          "top": 383,
+          "right": 333,
+          "bottom": 435,
+          "left": 157
+        },
+        "readyAttribute": false,
+        "glOff": false,
+        "status": {
+          "at": 3177,
+          "view": 2,
+          "calls": 650,
+          "drawn": 6,
+          "copies": 6,
+          "firstReady": {
+            "at": 2936.199999988079,
+            "returned": 2936.199999988079,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "lastLens": {
+            "at": 3168.9000000059605,
+            "width": 233,
+            "height": 192,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 3169,
+            "returned": 3169,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "width": 466,
+          "height": 384,
+          "attached": true,
+          "filled": 35668
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "menu",
+      "name": "submenu",
+      "ok": true,
+      "byDeadline": false,
+      "started": 3250.9000000059605,
+      "deadline": 5750.9000000059605,
+      "observedAt": 23758.19999998808,
+      "waitMs": 20507.29999998212,
+      "extended": true,
+      "deadlineSample": {
+        "at": 5753.199999988079,
+        "actual": {
+          "webgl": true,
+          "css": "rgba(51, 51, 51, 0.7)",
+          "rgba": [
+            51,
+            51,
+            51,
+            179
+          ],
+          "visible": true,
+          "ready": false,
+          "lens": {
+            "rgb": [
+              51,
+              51,
+              51
+            ],
+            "tint": 0.7,
+            "face": false,
+            "frame": true,
+            "alpha": 1,
+            "width": 0.95
+          },
+          "rect": {
+            "x": -27,
+            "y": 383,
+            "width": 176,
+            "height": 94,
+            "top": 383,
+            "right": 149,
+            "bottom": 477,
+            "left": -27
+          },
+          "readyAttribute": false,
+          "glOff": false,
+          "status": {
+            "at": 5753.299999982119,
+            "view": 3,
+            "calls": 804,
+            "drawn": 0,
+            "copies": 0,
+            "lastLens": {
+              "at": 5753.0999999940395,
+              "width": 228,
+              "height": 146,
+              "face": false,
+              "frame": true,
+              "rgb": [
+                0.2,
+                0.2,
+                0.2
+              ],
+              "tint": 0.7,
+              "refresh": true
+            },
+            "width": 0,
+            "height": 0,
+            "attached": true
+          }
+        }
+      },
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.7
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.7,
+          "face": false,
+          "frame": true,
+          "alpha": 1,
+          "width": 0.95
+        },
+        "rect": {
+          "x": -27,
+          "y": 383,
+          "width": 176,
+          "height": 94,
+          "top": 383,
+          "right": 149,
+          "bottom": 477,
+          "left": -27
+        },
+        "readyAttribute": true,
+        "glOff": false,
+        "status": {
+          "at": 23759.5,
+          "view": 3,
+          "calls": 6544,
+          "drawn": 1,
+          "copies": 1,
+          "firstReady": {
+            "at": 23695.5,
+            "returned": 23695.59999999404,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "lastLens": {
+            "at": 23690.90000000596,
+            "width": 228,
+            "height": 146,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 23695.5,
+            "returned": 23695.59999999404,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "width": 456,
+          "height": 292,
+          "attached": true,
+          "filled": 65472
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "menu",
+      "name": "submenu-liquid",
+      "ok": true,
+      "byDeadline": true,
+      "started": 23810.40000000596,
+      "deadline": 26310.40000000596,
+      "observedAt": 23811,
+      "waitMs": 0.5999999940395355,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "tint": 0.6
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            0,
+            0,
+            0
+          ],
+          "tint": 0.6,
+          "face": false,
+          "frame": true,
+          "alpha": 1,
+          "width": 0.95
+        },
+        "rect": {
+          "x": -27,
+          "y": 383,
+          "width": 176,
+          "height": 94,
+          "top": 383,
+          "right": 149,
+          "bottom": 477,
+          "left": -27
+        },
+        "readyAttribute": true,
+        "glOff": false,
+        "status": {
+          "at": 23812,
+          "view": 3,
+          "calls": 6545,
+          "drawn": 2,
+          "copies": 2,
+          "firstReady": {
+            "at": 23695.5,
+            "returned": 23695.59999999404,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "lastLens": {
+            "at": 23805.19999998808,
+            "width": 228,
+            "height": 146,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0,
+              0,
+              0
+            ],
+            "tint": 0.6,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 23805.59999999404,
+            "returned": 23805.59999999404,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "width": 456,
+          "height": 292,
+          "attached": true,
+          "filled": 65472
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "menu",
+      "name": "submenu-frosted",
+      "ok": true,
+      "byDeadline": true,
+      "started": 23825.79999998212,
+      "deadline": 26325.79999998212,
+      "observedAt": 23826.40000000596,
+      "waitMs": 0.6000000238418579,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.7
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.7,
+          "face": false,
+          "frame": true,
+          "alpha": 1,
+          "width": 0.95
+        },
+        "rect": {
+          "x": -27,
+          "y": 383,
+          "width": 176,
+          "height": 94,
+          "top": 383,
+          "right": 149,
+          "bottom": 477,
+          "left": -27
+        },
+        "readyAttribute": true,
+        "glOff": false,
+        "status": {
+          "at": 23827.09999999404,
+          "view": 3,
+          "calls": 6546,
+          "drawn": 3,
+          "copies": 3,
+          "firstReady": {
+            "at": 23695.5,
+            "returned": 23695.59999999404,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "lastLens": {
+            "at": 23819.5,
+            "width": 228,
+            "height": 146,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 23819.90000000596,
+            "returned": 23819.90000000596,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "width": 456,
+          "height": 292,
+          "attached": true,
+          "filled": 65472
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dropdown-menu",
+      "name": "hybrid",
+      "ok": true,
+      "byDeadline": true,
+      "started": 233.7000000178814,
+      "deadline": 2733.7000000178814,
+      "observedAt": 309.2000000178814,
+      "waitMs": 75.5,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.7
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.7,
+          "face": false,
+          "frame": true
+        },
+        "rect": {
+          "x": 109,
+          "y": 383,
+          "width": 176,
+          "height": 52,
+          "top": 383,
+          "right": 285,
+          "bottom": 435,
+          "left": 109
+        },
+        "readyAttribute": false,
+        "glOff": false,
+        "status": {
+          "at": 310.30000001192093,
+          "view": 2,
+          "calls": 7,
+          "drawn": 1,
+          "copies": 1,
+          "firstReady": {
+            "at": 241,
+            "returned": 241,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "lastLens": {
+            "at": 239,
+            "width": 232,
+            "height": 188,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": false
+          },
+          "lastDrawn": {
+            "at": 241,
+            "returned": 241,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "width": 464,
+          "height": 376,
+          "attached": true,
+          "filled": 35668
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dropdown-menu",
+      "name": "frosted",
+      "ok": true,
+      "byDeadline": true,
+      "started": 352.10000002384186,
+      "deadline": 2852.100000023842,
+      "observedAt": 352.60000002384186,
+      "waitMs": 0.5,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.7
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.7,
+          "face": false,
+          "frame": true
+        },
+        "rect": {
+          "x": 109,
+          "y": 383,
+          "width": 176,
+          "height": 52,
+          "top": 383,
+          "right": 285,
+          "bottom": 435,
+          "left": 109
+        },
+        "readyAttribute": false,
+        "glOff": false,
+        "status": {
+          "at": 353.7000000178814,
+          "view": 2,
+          "calls": 8,
+          "drawn": 1,
+          "copies": 1,
+          "firstReady": {
+            "at": 241,
+            "returned": 241,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "lastLens": {
+            "at": 345.80000001192093,
+            "width": 232,
+            "height": 188,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 241,
+            "returned": 241,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "width": 464,
+          "height": 376,
+          "attached": true,
+          "filled": 35668
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dropdown-menu",
+      "name": "liquid",
+      "ok": true,
+      "byDeadline": true,
+      "started": 367.80000001192093,
+      "deadline": 2867.800000011921,
+      "observedAt": 368.40000000596046,
+      "waitMs": 0.5999999940395355,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "tint": 0.6
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            0,
+            0,
+            0
+          ],
+          "tint": 0.6,
+          "face": false,
+          "frame": true
+        },
+        "rect": {
+          "x": 109,
+          "y": 383,
+          "width": 176,
+          "height": 52,
+          "top": 383,
+          "right": 285,
+          "bottom": 435,
+          "left": 109
+        },
+        "readyAttribute": false,
+        "glOff": false,
+        "status": {
+          "at": 369.40000000596046,
+          "view": 2,
+          "calls": 9,
+          "drawn": 2,
+          "copies": 2,
+          "firstReady": {
+            "at": 241,
+            "returned": 241,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "lastLens": {
+            "at": 361.7000000178814,
+            "width": 232,
+            "height": 188,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0,
+              0,
+              0
+            ],
+            "tint": 0.6,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 361.90000000596046,
+            "returned": 361.90000000596046,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "width": 464,
+          "height": 376,
+          "attached": true,
+          "filled": 35668
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dropdown-menu",
+      "name": "light",
+      "ok": true,
+      "byDeadline": true,
+      "started": 405.5,
+      "deadline": 2905.5,
+      "observedAt": 406.30000001192093,
+      "waitMs": 0.800000011920929,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "tint": 0.6,
+        "face": false
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "tint": 0.6,
+          "face": false,
+          "frame": true
+        },
+        "rect": {
+          "x": 109,
+          "y": 383,
+          "width": 176,
+          "height": 52,
+          "top": 383,
+          "right": 285,
+          "bottom": 435,
+          "left": 109
+        },
+        "readyAttribute": false,
+        "glOff": false,
+        "status": {
+          "at": 407.5,
+          "view": 2,
+          "calls": 10,
+          "drawn": 3,
+          "copies": 3,
+          "firstReady": {
+            "at": 241,
+            "returned": 241,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "lastLens": {
+            "at": 401.60000002384186,
+            "width": 232,
+            "height": 188,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              1,
+              1,
+              1
+            ],
+            "tint": 0.6,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 401.90000000596046,
+            "returned": 401.90000000596046,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "width": 464,
+          "height": 376,
+          "attached": true,
+          "filled": 36232
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dropdown-menu",
+      "name": "back-to-dark",
+      "ok": true,
+      "byDeadline": true,
+      "started": 449.2000000178814,
+      "deadline": 2949.2000000178814,
+      "observedAt": 449.80000001192093,
+      "waitMs": 0.5999999940395355,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.7
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.7,
+          "face": false,
+          "frame": true
+        },
+        "rect": {
+          "x": 109,
+          "y": 383,
+          "width": 176,
+          "height": 52,
+          "top": 383,
+          "right": 285,
+          "bottom": 435,
+          "left": 109
+        },
+        "readyAttribute": false,
+        "glOff": false,
+        "status": {
+          "at": 451,
+          "view": 2,
+          "calls": 11,
+          "drawn": 4,
+          "copies": 4,
+          "firstReady": {
+            "at": 241,
+            "returned": 241,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "lastLens": {
+            "at": 443.30000001192093,
+            "width": 232,
+            "height": 188,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 443.5,
+            "returned": 443.5,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "width": 464,
+          "height": 376,
+          "attached": true,
+          "filled": 35668
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dropdown-menu",
+      "name": "local-liquid",
+      "ok": true,
+      "byDeadline": true,
+      "started": 464.60000002384186,
+      "deadline": 2964.600000023842,
+      "observedAt": 465.2000000178814,
+      "waitMs": 0.5999999940395355,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "tint": 0.6
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            0,
+            0,
+            0
+          ],
+          "tint": 0.6,
+          "face": false,
+          "frame": true
+        },
+        "rect": {
+          "x": 109,
+          "y": 383,
+          "width": 176,
+          "height": 52,
+          "top": 383,
+          "right": 285,
+          "bottom": 435,
+          "left": 109
+        },
+        "readyAttribute": false,
+        "glOff": false,
+        "status": {
+          "at": 466.10000002384186,
+          "view": 2,
+          "calls": 12,
+          "drawn": 5,
+          "copies": 5,
+          "firstReady": {
+            "at": 241,
+            "returned": 241,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "lastLens": {
+            "at": 458.40000000596046,
+            "width": 232,
+            "height": 188,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0,
+              0,
+              0
+            ],
+            "tint": 0.6,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 458.60000002384186,
+            "returned": 458.60000002384186,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "width": 464,
+          "height": 376,
+          "attached": true,
+          "filled": 35668
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dropdown-menu",
+      "name": "local-hybrid",
+      "ok": true,
+      "byDeadline": true,
+      "started": 480.5,
+      "deadline": 2980.5,
+      "observedAt": 481.2000000178814,
+      "waitMs": 0.7000000178813934,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.7
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.7,
+          "face": false,
+          "frame": true
+        },
+        "rect": {
+          "x": 109,
+          "y": 383,
+          "width": 176,
+          "height": 52,
+          "top": 383,
+          "right": 285,
+          "bottom": 435,
+          "left": 109
+        },
+        "readyAttribute": false,
+        "glOff": false,
+        "status": {
+          "at": 482.30000001192093,
+          "view": 2,
+          "calls": 13,
+          "drawn": 6,
+          "copies": 6,
+          "firstReady": {
+            "at": 241,
+            "returned": 241,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "lastLens": {
+            "at": 474.10000002384186,
+            "width": 232,
+            "height": 188,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 474.30000001192093,
+            "returned": 474.30000001192093,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "width": 464,
+          "height": 376,
+          "attached": true,
+          "filled": 35668
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dropdown-menu",
+      "name": "submenu",
+      "ok": true,
+      "byDeadline": true,
+      "started": 499.2000000178814,
+      "deadline": 2999.2000000178814,
+      "observedAt": 572.9000000059605,
+      "waitMs": 73.69999998807907,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.7
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.7,
+          "face": false,
+          "frame": true,
+          "alpha": 1,
+          "width": 0.95
+        },
+        "rect": {
+          "x": -75,
+          "y": 383,
+          "width": 176,
+          "height": 94,
+          "top": 383,
+          "right": 101,
+          "bottom": 477,
+          "left": -75
+        },
+        "readyAttribute": true,
+        "glOff": false,
+        "status": {
+          "at": 574.1000000238419,
+          "view": 3,
+          "calls": 6,
+          "drawn": 1,
+          "copies": 1,
+          "firstReady": {
+            "at": 512.6000000238419,
+            "returned": 512.6000000238419,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "lastLens": {
+            "at": 511.40000000596046,
+            "width": 228,
+            "height": 146,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 512.6000000238419,
+            "returned": 512.6000000238419,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "width": 456,
+          "height": 292,
+          "attached": true,
+          "filled": 65472
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dropdown-menu",
+      "name": "submenu-liquid",
+      "ok": true,
+      "byDeadline": true,
+      "started": 611.4000000059605,
+      "deadline": 3111.4000000059605,
+      "observedAt": 611.9000000059605,
+      "waitMs": 0.5,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "tint": 0.6
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            0,
+            0,
+            0
+          ],
+          "tint": 0.6,
+          "face": false,
+          "frame": true,
+          "alpha": 1,
+          "width": 0.95
+        },
+        "rect": {
+          "x": -75,
+          "y": 383,
+          "width": 176,
+          "height": 94,
+          "top": 383,
+          "right": 101,
+          "bottom": 477,
+          "left": -75
+        },
+        "readyAttribute": true,
+        "glOff": false,
+        "status": {
+          "at": 612.9000000059605,
+          "view": 3,
+          "calls": 7,
+          "drawn": 2,
+          "copies": 2,
+          "firstReady": {
+            "at": 512.6000000238419,
+            "returned": 512.6000000238419,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "lastLens": {
+            "at": 608.3000000119209,
+            "width": 228,
+            "height": 146,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0,
+              0,
+              0
+            ],
+            "tint": 0.6,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 608.6000000238419,
+            "returned": 608.6000000238419,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "width": 456,
+          "height": 292,
+          "attached": true,
+          "filled": 65472
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dropdown-menu",
+      "name": "submenu-frosted",
+      "ok": true,
+      "byDeadline": true,
+      "started": 627.2000000178814,
+      "deadline": 3127.2000000178814,
+      "observedAt": 627.7000000178814,
+      "waitMs": 0.5,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.7
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.7,
+          "face": false,
+          "frame": true,
+          "alpha": 1,
+          "width": 0.95
+        },
+        "rect": {
+          "x": -75,
+          "y": 383,
+          "width": 176,
+          "height": 94,
+          "top": 383,
+          "right": 101,
+          "bottom": 477,
+          "left": -75
+        },
+        "readyAttribute": true,
+        "glOff": false,
+        "status": {
+          "at": 628.7000000178814,
+          "view": 3,
+          "calls": 8,
+          "drawn": 3,
+          "copies": 3,
+          "firstReady": {
+            "at": 512.6000000238419,
+            "returned": 512.6000000238419,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "lastLens": {
+            "at": 621,
+            "width": 228,
+            "height": 146,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 621.3000000119209,
+            "returned": 621.3000000119209,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "width": 456,
+          "height": 292,
+          "attached": true,
+          "filled": 65472
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dialog",
+      "name": "hybrid",
+      "ok": true,
+      "byDeadline": true,
+      "started": 52.599999994039536,
+      "deadline": 2552.5999999940395,
+      "observedAt": 121.19999998807907,
+      "waitMs": 68.59999999403954,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.7
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.7,
+          "face": false,
+          "frame": true,
+          "alpha": 1,
+          "width": 0.95
+        },
+        "rect": {
+          "x": 16,
+          "y": 314.5,
+          "width": 361,
+          "height": 151,
+          "top": 314.5,
+          "right": 377,
+          "bottom": 465.5,
+          "left": 16
+        },
+        "readyAttribute": true,
+        "glOff": false,
+        "status": {
+          "at": 122.40000000596046,
+          "view": 1,
+          "calls": 6,
+          "drawn": 1,
+          "copies": 1,
+          "firstReady": {
+            "at": 73.19999998807907,
+            "returned": 73.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "lastLens": {
+            "at": 70.2999999821186,
+            "width": 413,
+            "height": 203,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 73.19999998807907,
+            "returned": 73.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "width": 826,
+          "height": 406,
+          "attached": true,
+          "filled": 215248
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dialog",
+      "name": "frosted",
+      "ok": true,
+      "byDeadline": true,
+      "started": 170.69999998807907,
+      "deadline": 2670.699999988079,
+      "observedAt": 171.19999998807907,
+      "waitMs": 0.5,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.7
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.7,
+          "face": false,
+          "frame": true,
+          "alpha": 1,
+          "width": 0.95
+        },
+        "rect": {
+          "x": 16,
+          "y": 314.5,
+          "width": 361,
+          "height": 151,
+          "top": 314.5,
+          "right": 377,
+          "bottom": 465.5,
+          "left": 16
+        },
+        "readyAttribute": true,
+        "glOff": false,
+        "status": {
+          "at": 172.19999998807907,
+          "view": 1,
+          "calls": 6,
+          "drawn": 1,
+          "copies": 1,
+          "firstReady": {
+            "at": 73.19999998807907,
+            "returned": 73.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "lastLens": {
+            "at": 70.2999999821186,
+            "width": 413,
+            "height": 203,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 73.19999998807907,
+            "returned": 73.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "width": 826,
+          "height": 406,
+          "attached": true,
+          "filled": 215248
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dialog",
+      "name": "liquid",
+      "ok": true,
+      "byDeadline": true,
+      "started": 186.19999998807907,
+      "deadline": 2686.199999988079,
+      "observedAt": 186.90000000596046,
+      "waitMs": 0.7000000178813934,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "tint": 0.6
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            0,
+            0,
+            0
+          ],
+          "tint": 0.6,
+          "face": false,
+          "frame": true,
+          "alpha": 1,
+          "width": 0.95
+        },
+        "rect": {
+          "x": 16,
+          "y": 314.5,
+          "width": 361,
+          "height": 151,
+          "top": 314.5,
+          "right": 377,
+          "bottom": 465.5,
+          "left": 16
+        },
+        "readyAttribute": true,
+        "glOff": false,
+        "status": {
+          "at": 187.90000000596046,
+          "view": 1,
+          "calls": 7,
+          "drawn": 2,
+          "copies": 2,
+          "firstReady": {
+            "at": 73.19999998807907,
+            "returned": 73.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "lastLens": {
+            "at": 180.09999999403954,
+            "width": 413,
+            "height": 203,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0,
+              0,
+              0
+            ],
+            "tint": 0.6,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 180.7999999821186,
+            "returned": 180.7999999821186,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "width": 826,
+          "height": 406,
+          "attached": true,
+          "filled": 215248
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dialog",
+      "name": "light",
+      "ok": true,
+      "byDeadline": true,
+      "started": 236.40000000596046,
+      "deadline": 2736.4000000059605,
+      "observedAt": 236.90000000596046,
+      "waitMs": 0.5,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "tint": 0.6,
+        "face": false
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "tint": 0.6,
+          "face": false,
+          "frame": true,
+          "alpha": 1,
+          "width": 0.95
+        },
+        "rect": {
+          "x": 16,
+          "y": 314.5,
+          "width": 361,
+          "height": 151,
+          "top": 314.5,
+          "right": 377,
+          "bottom": 465.5,
+          "left": 16
+        },
+        "readyAttribute": true,
+        "glOff": false,
+        "status": {
+          "at": 237.7999999821186,
+          "view": 1,
+          "calls": 8,
+          "drawn": 3,
+          "copies": 3,
+          "firstReady": {
+            "at": 73.19999998807907,
+            "returned": 73.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "lastLens": {
+            "at": 230.19999998807907,
+            "width": 413,
+            "height": 203,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              1,
+              1,
+              1
+            ],
+            "tint": 0.6,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 230.69999998807907,
+            "returned": 230.69999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "width": 826,
+          "height": 406,
+          "attached": true,
+          "filled": 216420
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dialog",
+      "name": "back-to-dark",
+      "ok": true,
+      "byDeadline": true,
+      "started": 283.2999999821186,
+      "deadline": 2783.2999999821186,
+      "observedAt": 283.90000000596046,
+      "waitMs": 0.6000000238418579,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.7
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.7,
+          "face": false,
+          "frame": true,
+          "alpha": 1,
+          "width": 0.95
+        },
+        "rect": {
+          "x": 16,
+          "y": 314.5,
+          "width": 361,
+          "height": 151,
+          "top": 314.5,
+          "right": 377,
+          "bottom": 465.5,
+          "left": 16
+        },
+        "readyAttribute": true,
+        "glOff": false,
+        "status": {
+          "at": 284.59999999403954,
+          "view": 1,
+          "calls": 9,
+          "drawn": 4,
+          "copies": 4,
+          "firstReady": {
+            "at": 73.19999998807907,
+            "returned": 73.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "lastLens": {
+            "at": 277.19999998807907,
+            "width": 413,
+            "height": 203,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 277.69999998807907,
+            "returned": 277.69999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "width": 826,
+          "height": 406,
+          "attached": true,
+          "filled": 215188
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dialog",
+      "name": "zero",
+      "ok": true,
+      "byDeadline": true,
+      "started": 299,
+      "deadline": 2799,
+      "observedAt": 299.59999999403954,
+      "waitMs": 0.5999999940395355,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0,
+          "face": false,
+          "frame": true,
+          "alpha": 1,
+          "width": 0.95
+        },
+        "rect": {
+          "x": 16,
+          "y": 314.5,
+          "width": 361,
+          "height": 151,
+          "top": 314.5,
+          "right": 377,
+          "bottom": 465.5,
+          "left": 16
+        },
+        "readyAttribute": true,
+        "glOff": false,
+        "status": {
+          "at": 300.5,
+          "view": 1,
+          "calls": 10,
+          "drawn": 5,
+          "copies": 5,
+          "firstReady": {
+            "at": 73.19999998807907,
+            "returned": 73.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "lastLens": {
+            "at": 292.2999999821186,
+            "width": 413,
+            "height": 203,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 292.7999999821186,
+            "returned": 292.7999999821186,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "width": 826,
+          "height": 406,
+          "attached": true,
+          "filled": 215248
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dialog",
+      "name": "explicit",
+      "ok": true,
+      "byDeadline": true,
+      "started": 314.5,
+      "deadline": 2814.5,
+      "observedAt": 315,
+      "waitMs": 0.5,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.45
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.45,
+          "face": false,
+          "frame": true,
+          "alpha": 1,
+          "width": 0.95
+        },
+        "rect": {
+          "x": 16,
+          "y": 314.5,
+          "width": 361,
+          "height": 151,
+          "top": 314.5,
+          "right": 377,
+          "bottom": 465.5,
+          "left": 16
+        },
+        "readyAttribute": true,
+        "glOff": false,
+        "status": {
+          "at": 315.69999998807907,
+          "view": 1,
+          "calls": 11,
+          "drawn": 6,
+          "copies": 6,
+          "firstReady": {
+            "at": 73.19999998807907,
+            "returned": 73.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "lastLens": {
+            "at": 308,
+            "width": 413,
+            "height": 203,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.45,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 308.5,
+            "returned": 308.5,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "width": 826,
+          "height": 406,
+          "attached": true,
+          "filled": 215248
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dialog",
+      "name": "dark-optics",
+      "ok": true,
+      "byDeadline": true,
+      "started": 330.09999999403954,
+      "deadline": 2830.0999999940395,
+      "observedAt": 330.59999999403954,
+      "waitMs": 0.5,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          33,
+          67,
+          101
+        ],
+        "tint": 0.27,
+        "border": [
+          255,
+          128,
+          0
+        ],
+        "alpha": 0.43
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            33,
+            67,
+            101
+          ],
+          "tint": 0.27,
+          "face": false,
+          "frame": true,
+          "border": [
+            255,
+            128,
+            0
+          ],
+          "alpha": 0.43,
+          "width": 2
+        },
+        "rect": {
+          "x": 16,
+          "y": 314.5,
+          "width": 361,
+          "height": 151,
+          "top": 314.5,
+          "right": 377,
+          "bottom": 465.5,
+          "left": 16
+        },
+        "readyAttribute": true,
+        "glOff": false,
+        "status": {
+          "at": 331.19999998807907,
+          "view": 1,
+          "calls": 12,
+          "drawn": 7,
+          "copies": 7,
+          "firstReady": {
+            "at": 73.19999998807907,
+            "returned": 73.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "lastLens": {
+            "at": 323.7999999821186,
+            "width": 413,
+            "height": 203,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.12941176470588237,
+              0.2627450980392157,
+              0.396078431372549
+            ],
+            "tint": 0.27,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 324.2999999821186,
+            "returned": 324.2999999821186,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "width": 826,
+          "height": 406,
+          "attached": true,
+          "filled": 215248
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dialog",
+      "name": "own-color",
+      "ok": true,
+      "byDeadline": true,
+      "started": 342.5,
+      "deadline": 2842.5,
+      "observedAt": 342.90000000596046,
+      "waitMs": 0.4000000059604645,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          64,
+          48,
+          32
+        ],
+        "tint": 0.45,
+        "noLine": true
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            64,
+            48,
+            32
+          ],
+          "tint": 0.45,
+          "face": false,
+          "frame": true,
+          "alpha": 1,
+          "width": 0.95
+        },
+        "rect": {
+          "x": 16,
+          "y": 314.5,
+          "width": 361,
+          "height": 151,
+          "top": 314.5,
+          "right": 377,
+          "bottom": 465.5,
+          "left": 16
+        },
+        "readyAttribute": true,
+        "glOff": false,
+        "status": {
+          "at": 343.69999998807907,
+          "view": 1,
+          "calls": 13,
+          "drawn": 8,
+          "copies": 8,
+          "firstReady": {
+            "at": 73.19999998807907,
+            "returned": 73.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "lastLens": {
+            "at": 338.69999998807907,
+            "width": 413,
+            "height": 203,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.25098039215686274,
+              0.18823529411764706,
+              0.12549019607843137
+            ],
+            "tint": 0.45,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 339.19999998807907,
+            "returned": 339.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "width": 826,
+          "height": 406,
+          "attached": true,
+          "filled": 215248
+        }
+      }
+    },
+    {
+      "mode": "gl",
+      "kind": "dialog",
+      "name": "reset",
+      "ok": true,
+      "byDeadline": true,
+      "started": 358.2999999821186,
+      "deadline": 2858.2999999821186,
+      "observedAt": 358.7999999821186,
+      "waitMs": 0.5,
+      "extended": false,
+      "expected": {
+        "rgb": [
+          51,
+          51,
+          51
+        ],
+        "tint": 0.7
+      },
+      "actual": {
+        "webgl": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": true,
+        "ready": true,
+        "lens": {
+          "rgb": [
+            51,
+            51,
+            51
+          ],
+          "tint": 0.7,
+          "face": false,
+          "frame": true,
+          "alpha": 1,
+          "width": 0.95
+        },
+        "rect": {
+          "x": 16,
+          "y": 314.5,
+          "width": 361,
+          "height": 151,
+          "top": 314.5,
+          "right": 377,
+          "bottom": 465.5,
+          "left": 16
+        },
+        "readyAttribute": true,
+        "glOff": false,
+        "status": {
+          "at": 359.40000000596046,
+          "view": 1,
+          "calls": 14,
+          "drawn": 9,
+          "copies": 9,
+          "firstReady": {
+            "at": 73.19999998807907,
+            "returned": 73.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "lastLens": {
+            "at": 351.5,
+            "width": 413,
+            "height": 203,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastDrawn": {
+            "at": 352.19999998807907,
+            "returned": 352.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "width": 826,
+          "height": 406,
+          "attached": true,
+          "filled": 215248
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "log": [],
+  "diagnostics": {
+    "gl-menu": {
+      "timeOrigin": 1798306411085.6,
+      "now": 23831.40000000596,
+      "programs": [
+        {
+          "id": 1,
+          "seen": 289.59999999403954,
+          "shaders": [
+            {
+              "length": 76,
+              "defines": []
+            },
+            {
+              "length": 58913,
+              "defines": [
+                "#define CONTROL",
+                "#define SINGLE",
+                "#define FACE",
+                "#define BASIC"
+              ]
+            }
+          ],
+          "polls": 156,
+          "statusChecks": 1,
+          "draws": 22,
+          "link": {
+            "at": 289.69999998807907,
+            "returned": 289.69999998807907
+          },
+          "firstPoll": {
+            "at": 290.2999999821186,
+            "returned": 290.2999999821186,
+            "value": false
+          },
+          "lastIncomplete": {
+            "at": 787.2999999821186,
+            "returned": 787.2999999821186
+          },
+          "complete": {
+            "at": 790.4000000059605,
+            "returned": 790.4000000059605
+          },
+          "linked": {
+            "at": 790.4000000059605,
+            "returned": 790.4000000059605
+          },
+          "firstUse": 790.4000000059605,
+          "firstDraw": {
+            "at": 795.5,
+            "returned": 795.5999999940395
+          }
+        },
+        {
+          "id": 2,
+          "seen": 793.2999999821186,
+          "shaders": [
+            {
+              "length": 76,
+              "defines": []
+            },
+            {
+              "length": 278,
+              "defines": []
+            }
+          ],
+          "polls": 1,
+          "statusChecks": 1,
+          "draws": 20,
+          "link": {
+            "at": 793.4000000059605,
+            "returned": 793.4000000059605
+          },
+          "firstPoll": {
+            "at": 817.9000000059605,
+            "returned": 817.9000000059605,
+            "value": true
+          },
+          "complete": {
+            "at": 817.9000000059605,
+            "returned": 817.9000000059605
+          },
+          "linked": {
+            "at": 817.9000000059605,
+            "returned": 817.9000000059605
+          },
+          "firstUse": 818,
+          "firstDraw": {
+            "at": 818.7999999821186,
+            "returned": 818.7999999821186
+          }
+        },
+        {
+          "id": 3,
+          "seen": 884.6999999880791,
+          "shaders": [
+            {
+              "length": 76,
+              "defines": []
+            },
+            {
+              "length": 58911,
+              "defines": [
+                "#define PANEL",
+                "#define SHAPED",
+                "#define FACE",
+                "#define BASIC"
+              ]
+            }
+          ],
+          "polls": 643,
+          "statusChecks": 1,
+          "draws": 9,
+          "link": {
+            "at": 884.7999999821186,
+            "returned": 884.7999999821186
+          },
+          "firstPoll": {
+            "at": 884.7999999821186,
+            "returned": 884.7999999821186,
+            "value": false
+          },
+          "lastIncomplete": {
+            "at": 2927.9000000059605,
+            "returned": 2927.9000000059605
+          },
+          "complete": {
+            "at": 2931,
+            "returned": 2931
+          },
+          "linked": {
+            "at": 2931,
+            "returned": 2931
+          },
+          "firstUse": 2931.0999999940395,
+          "firstDraw": {
+            "at": 2931.5,
+            "returned": 2931.5
+          }
+        },
+        {
+          "id": 4,
+          "seen": 3198.199999988079,
+          "shaders": [
+            {
+              "length": 76,
+              "defines": []
+            },
+            {
+              "length": 58897,
+              "defines": [
+                "#define SHAPED",
+                "#define FACE",
+                "#define BASIC"
+              ]
+            }
+          ],
+          "polls": 6544,
+          "statusChecks": 1,
+          "draws": 3,
+          "link": {
+            "at": 3198.199999988079,
+            "returned": 3198.2999999821186
+          },
+          "firstPoll": {
+            "at": 3198.2999999821186,
+            "returned": 3198.2999999821186,
+            "value": false
+          },
+          "lastIncomplete": {
+            "at": 23687.79999998212,
+            "returned": 23687.79999998212
+          },
+          "complete": {
+            "at": 23690.90000000596,
+            "returned": 23690.90000000596
+          },
+          "linked": {
+            "at": 23690.90000000596,
+            "returned": 23690.90000000596
+          },
+          "firstUse": 23690.90000000596,
+          "firstDraw": {
+            "at": 23695.40000000596,
+            "returned": 23695.40000000596
+          }
+        }
+      ],
+      "views": [
+        {
+          "id": 1,
+          "at": 133.69999998807907,
+          "host": {
+            "tag": "BUTTON",
+            "role": null,
+            "slot": "menu-trigger",
+            "popup": false,
+            "toast": false,
+            "accordion": false
+          },
+          "calls": 831,
+          "nulls": 8,
+          "copies": 23,
+          "drawn": 23,
+          "lost": 0,
+          "mutations": [
+            {
+              "at": 289.7999999821186,
+              "name": "data-glass-tone",
+              "old": null,
+              "value": "dark"
+            },
+            {
+              "at": 795.9000000059605,
+              "name": "data-glass-ready",
+              "old": null,
+              "value": ""
+            },
+            {
+              "at": 883,
+              "name": "data-open",
+              "old": null,
+              "value": ""
+            },
+            {
+              "at": 3107.199999988079,
+              "name": "data-glass-tone",
+              "old": "dark",
+              "value": "light"
+            },
+            {
+              "at": 3147,
+              "name": "data-glass-tone",
+              "old": "light",
+              "value": "dark"
+            }
+          ],
+          "visibility": [
+            {
+              "at": 286.40000000596046,
+              "visible": true
+            }
+          ],
+          "lastLens": {
+            "at": 2931,
+            "width": 113,
+            "height": 120,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": false
+          },
+          "firstLens": {
+            "at": 289,
+            "width": 113,
+            "height": 120,
+            "face": true,
+            "frame": false,
+            "rgb": [
+              0,
+              0,
+              0
+            ],
+            "tint": 0.6,
+            "refresh": true
+          },
+          "lastCopy": {
+            "draw": {
+              "at": 2931.5,
+              "returned": 2931.5,
+              "program": 3
+            },
+            "at": 2931.5999999940395,
+            "returned": 2931.5999999940395
+          },
+          "firstCopy": {
+            "draw": {
+              "at": 795.5,
+              "returned": 795.5999999940395,
+              "program": 1
+            },
+            "at": 795.6999999880791,
+            "returned": 795.6999999880791
+          },
+          "lastDrawn": {
+            "at": 2931.5999999940395,
+            "returned": 2931.5999999940395,
+            "ready": true,
+            "width": 226,
+            "height": 240,
+            "program": 3
+          },
+          "firstDrawn": {
+            "at": 795.9000000059605,
+            "returned": 795.9000000059605,
+            "ready": true,
+            "width": 226,
+            "height": 240,
+            "program": 1
+          },
+          "firstReady": {
+            "at": 795.9000000059605,
+            "returned": 795.9000000059605,
+            "ready": true,
+            "width": 226,
+            "height": 240,
+            "program": 1
+          },
+          "registrationToReadyMs": 662.2000000178814,
+          "lensToReadyMs": 506.90000000596046,
+          "linkConfirmedToReadyMs": 5.5,
+          "linkCallToReadyMs": 506.2000000178814,
+          "linkCallToConfirmedMs": 500.7000000178814
+        },
+        {
+          "id": 2,
+          "at": 882.9000000059605,
+          "host": {
+            "tag": "DIV",
+            "role": "menu",
+            "slot": "menu-content",
+            "popup": true,
+            "toast": false,
+            "accordion": false
+          },
+          "calls": 652,
+          "nulls": 0,
+          "copies": 8,
+          "drawn": 8,
+          "lost": 0,
+          "mutations": [
+            {
+              "at": 885.0999999940395,
+              "name": "data-glass-tone",
+              "old": null,
+              "value": "dark"
+            },
+            {
+              "at": 3107.2999999821186,
+              "name": "data-glass-tone",
+              "old": "dark",
+              "value": "light"
+            },
+            {
+              "at": 3147,
+              "name": "data-glass-tone",
+              "old": "light",
+              "value": "dark"
+            }
+          ],
+          "visibility": [
+            {
+              "at": 884.9000000059605,
+              "visible": true
+            }
+          ],
+          "lastLens": {
+            "at": 23819.29999998212,
+            "width": 233,
+            "height": 192,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "firstLens": {
+            "at": 885,
+            "width": 233,
+            "height": 192,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastCopy": {
+            "draw": {
+              "at": 23819.5,
+              "returned": 23819.5,
+              "program": 3
+            },
+            "at": 23819.5,
+            "returned": 23819.5
+          },
+          "firstCopy": {
+            "draw": {
+              "at": 2936.0999999940395,
+              "returned": 2936.0999999940395,
+              "program": 3
+            },
+            "at": 2936.199999988079,
+            "returned": 2936.199999988079
+          },
+          "lastDrawn": {
+            "at": 23819.5,
+            "returned": 23819.5,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "firstDrawn": {
+            "at": 2936.199999988079,
+            "returned": 2936.199999988079,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "firstReady": {
+            "at": 2936.199999988079,
+            "returned": 2936.199999988079,
+            "ready": true,
+            "width": 466,
+            "height": 384,
+            "program": 3
+          },
+          "registrationToReadyMs": 2053.2999999821186,
+          "lensToReadyMs": 2051.199999988079,
+          "linkConfirmedToReadyMs": 5.199999988079071,
+          "linkCallToReadyMs": 2051.4000000059605,
+          "linkCallToConfirmedMs": 2046.2000000178814
+        },
+        {
+          "id": 3,
+          "at": 3187.5999999940395,
+          "host": {
+            "tag": "DIV",
+            "role": "menu",
+            "slot": "menu-content",
+            "popup": false,
+            "toast": false,
+            "accordion": false
+          },
+          "calls": 6546,
+          "nulls": 0,
+          "copies": 3,
+          "drawn": 3,
+          "lost": 0,
+          "mutations": [
+            {
+              "at": 3198.2999999821186,
+              "name": "data-glass-tone",
+              "old": null,
+              "value": "dark"
+            },
+            {
+              "at": 23695.59999999404,
+              "name": "data-glass-ready",
+              "old": null,
+              "value": ""
+            }
+          ],
+          "visibility": [
+            {
+              "at": 3196.199999988079,
+              "visible": true
+            }
+          ],
+          "lastLens": {
+            "at": 23819.5,
+            "width": 228,
+            "height": 146,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "firstLens": {
+            "at": 3197.9000000059605,
+            "width": 228,
+            "height": 146,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastCopy": {
+            "draw": {
+              "at": 23819.90000000596,
+              "returned": 23819.90000000596,
+              "program": 4
+            },
+            "at": 23819.90000000596,
+            "returned": 23819.90000000596
+          },
+          "firstCopy": {
+            "draw": {
+              "at": 23695.40000000596,
+              "returned": 23695.40000000596,
+              "program": 4
+            },
+            "at": 23695.5,
+            "returned": 23695.5
+          },
+          "lastDrawn": {
+            "at": 23819.90000000596,
+            "returned": 23819.90000000596,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "firstDrawn": {
+            "at": 23695.5,
+            "returned": 23695.59999999404,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "firstReady": {
+            "at": 23695.5,
+            "returned": 23695.59999999404,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "registrationToReadyMs": 20508,
+          "lensToReadyMs": 20497.69999998808,
+          "linkConfirmedToReadyMs": 4.699999988079071,
+          "linkCallToReadyMs": 20497.40000000596,
+          "linkCallToConfirmedMs": 20492.70000001788
+        }
+      ],
+      "warnings": []
+    },
+    "gl-dropdown-menu": {
+      "timeOrigin": 1798306434921.8,
+      "now": 633.6000000238419,
+      "programs": [
+        {
+          "id": 1,
+          "seen": 29.5,
+          "shaders": [
+            {
+              "length": 76,
+              "defines": []
+            },
+            {
+              "length": 58913,
+              "defines": [
+                "#define CONTROL",
+                "#define SINGLE",
+                "#define FACE",
+                "#define BASIC"
+              ]
+            }
+          ],
+          "polls": 5,
+          "statusChecks": 1,
+          "draws": 2,
+          "link": {
+            "at": 29.600000023841858,
+            "returned": 29.600000023841858
+          },
+          "firstPoll": {
+            "at": 30.200000017881393,
+            "returned": 30.200000017881393,
+            "value": false
+          },
+          "lastIncomplete": {
+            "at": 39,
+            "returned": 39
+          },
+          "complete": {
+            "at": 42.10000002384186,
+            "returned": 42.10000002384186
+          },
+          "linked": {
+            "at": 42.10000002384186,
+            "returned": 42.10000002384186
+          },
+          "firstUse": 42.10000002384186,
+          "firstDraw": {
+            "at": 44.5,
+            "returned": 44.5
+          }
+        },
+        {
+          "id": 2,
+          "seen": 42.900000005960464,
+          "shaders": [
+            {
+              "length": 76,
+              "defines": []
+            },
+            {
+              "length": 278,
+              "defines": []
+            }
+          ],
+          "polls": 0,
+          "statusChecks": 0,
+          "draws": 0,
+          "link": {
+            "at": 42.900000005960464,
+            "returned": 42.900000005960464
+          }
+        },
+        {
+          "id": 3,
+          "seen": 222.30000001192093,
+          "shaders": [
+            {
+              "length": 76,
+              "defines": []
+            },
+            {
+              "length": 58911,
+              "defines": [
+                "#define PANEL",
+                "#define SHAPED",
+                "#define FACE",
+                "#define BASIC"
+              ]
+            }
+          ],
+          "polls": 6,
+          "statusChecks": 1,
+          "draws": 17,
+          "link": {
+            "at": 222.30000001192093,
+            "returned": 222.30000001192093
+          },
+          "firstPoll": {
+            "at": 222.30000001192093,
+            "returned": 222.30000001192093,
+            "value": false
+          },
+          "lastIncomplete": {
+            "at": 232.7000000178814,
+            "returned": 232.80000001192093
+          },
+          "complete": {
+            "at": 235.90000000596046,
+            "returned": 235.90000000596046
+          },
+          "linked": {
+            "at": 235.90000000596046,
+            "returned": 235.90000000596046
+          },
+          "firstUse": 235.90000000596046,
+          "firstDraw": {
+            "at": 236.2000000178814,
+            "returned": 236.2000000178814
+          }
+        },
+        {
+          "id": 4,
+          "seen": 496.2000000178814,
+          "shaders": [
+            {
+              "length": 76,
+              "defines": []
+            },
+            {
+              "length": 58897,
+              "defines": [
+                "#define SHAPED",
+                "#define FACE",
+                "#define BASIC"
+              ]
+            }
+          ],
+          "polls": 6,
+          "statusChecks": 1,
+          "draws": 3,
+          "link": {
+            "at": 496.2000000178814,
+            "returned": 496.2000000178814
+          },
+          "firstPoll": {
+            "at": 496.2000000178814,
+            "returned": 496.2000000178814,
+            "value": false
+          },
+          "lastIncomplete": {
+            "at": 507.80000001192093,
+            "returned": 507.80000001192093
+          },
+          "complete": {
+            "at": 511.40000000596046,
+            "returned": 511.40000000596046
+          },
+          "linked": {
+            "at": 511.40000000596046,
+            "returned": 511.40000000596046
+          },
+          "firstUse": 511.40000000596046,
+          "firstDraw": {
+            "at": 512.3000000119209,
+            "returned": 512.3000000119209
+          }
+        }
+      ],
+      "views": [
+        {
+          "id": 1,
+          "at": 19.600000023841858,
+          "host": {
+            "tag": "BUTTON",
+            "role": null,
+            "slot": "menu-trigger",
+            "popup": false,
+            "toast": false,
+            "accordion": false
+          },
+          "calls": 24,
+          "nulls": 0,
+          "copies": 11,
+          "drawn": 11,
+          "lost": 0,
+          "mutations": [
+            {
+              "at": 29.600000023841858,
+              "name": "data-glass-tone",
+              "old": null,
+              "value": "dark"
+            },
+            {
+              "at": 44.80000001192093,
+              "name": "data-glass-ready",
+              "old": null,
+              "value": ""
+            },
+            {
+              "at": 220.30000001192093,
+              "name": "data-open",
+              "old": null,
+              "value": ""
+            },
+            {
+              "at": 401.90000000596046,
+              "name": "data-glass-tone",
+              "old": "dark",
+              "value": "light"
+            },
+            {
+              "at": 443.5,
+              "name": "data-glass-tone",
+              "old": "light",
+              "value": "dark"
+            }
+          ],
+          "visibility": [
+            {
+              "at": 28.30000001192093,
+              "visible": true
+            }
+          ],
+          "lastLens": {
+            "at": 620.4000000059605,
+            "width": 128,
+            "height": 105,
+            "face": true,
+            "frame": true,
+            "rgb": [
+              0,
+              0,
+              0
+            ],
+            "tint": 0.6,
+            "refresh": true
+          },
+          "firstLens": {
+            "at": 29.100000023841858,
+            "width": 128,
+            "height": 105,
+            "face": true,
+            "frame": false,
+            "rgb": [
+              0,
+              0,
+              0
+            ],
+            "tint": 0.6,
+            "refresh": true
+          },
+          "lastCopy": {
+            "draw": {
+              "at": 620.5,
+              "returned": 620.5,
+              "program": 3
+            },
+            "at": 620.5,
+            "returned": 620.8000000119209
+          },
+          "firstCopy": {
+            "draw": {
+              "at": 44.5,
+              "returned": 44.5,
+              "program": 1
+            },
+            "at": 44.60000002384186,
+            "returned": 44.80000001192093
+          },
+          "lastDrawn": {
+            "at": 620.8000000119209,
+            "returned": 620.8000000119209,
+            "ready": true,
+            "width": 256,
+            "height": 210,
+            "program": 3
+          },
+          "firstDrawn": {
+            "at": 44.80000001192093,
+            "returned": 44.80000001192093,
+            "ready": true,
+            "width": 256,
+            "height": 210,
+            "program": 1
+          },
+          "firstReady": {
+            "at": 44.80000001192093,
+            "returned": 44.80000001192093,
+            "ready": true,
+            "width": 256,
+            "height": 210,
+            "program": 1
+          },
+          "registrationToReadyMs": 25.19999998807907,
+          "lensToReadyMs": 15.699999988079071,
+          "linkConfirmedToReadyMs": 2.699999988079071,
+          "linkCallToReadyMs": 15.199999988079071,
+          "linkCallToConfirmedMs": 12.5
+        },
+        {
+          "id": 2,
+          "at": 220.30000001192093,
+          "host": {
+            "tag": "DIV",
+            "role": "menu",
+            "slot": "menu-content",
+            "popup": true,
+            "toast": false,
+            "accordion": false
+          },
+          "calls": 15,
+          "nulls": 0,
+          "copies": 8,
+          "drawn": 8,
+          "lost": 0,
+          "mutations": [
+            {
+              "at": 222.40000000596046,
+              "name": "data-glass-tone",
+              "old": null,
+              "value": "dark"
+            },
+            {
+              "at": 401.90000000596046,
+              "name": "data-glass-tone",
+              "old": "dark",
+              "value": "light"
+            },
+            {
+              "at": 443.5,
+              "name": "data-glass-tone",
+              "old": "light",
+              "value": "dark"
+            }
+          ],
+          "visibility": [
+            {
+              "at": 222.30000001192093,
+              "visible": true
+            }
+          ],
+          "lastLens": {
+            "at": 620.8000000119209,
+            "width": 232,
+            "height": 188,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "firstLens": {
+            "at": 222.40000000596046,
+            "width": 232,
+            "height": 188,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastCopy": {
+            "draw": {
+              "at": 620.8000000119209,
+              "returned": 620.8000000119209,
+              "program": 3
+            },
+            "at": 620.8000000119209,
+            "returned": 620.9000000059605
+          },
+          "firstCopy": {
+            "draw": {
+              "at": 241,
+              "returned": 241,
+              "program": 3
+            },
+            "at": 241,
+            "returned": 241
+          },
+          "lastDrawn": {
+            "at": 620.9000000059605,
+            "returned": 620.9000000059605,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "firstDrawn": {
+            "at": 241,
+            "returned": 241,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "firstReady": {
+            "at": 241,
+            "returned": 241,
+            "ready": true,
+            "width": 464,
+            "height": 376,
+            "program": 3
+          },
+          "registrationToReadyMs": 20.69999998807907,
+          "lensToReadyMs": 18.599999994039536,
+          "linkConfirmedToReadyMs": 5.0999999940395355,
+          "linkCallToReadyMs": 18.69999998807907,
+          "linkCallToConfirmedMs": 13.599999994039536
+        },
+        {
+          "id": 3,
+          "at": 490.40000000596046,
+          "host": {
+            "tag": "DIV",
+            "role": "menu",
+            "slot": "menu-content",
+            "popup": false,
+            "toast": false,
+            "accordion": false
+          },
+          "calls": 8,
+          "nulls": 0,
+          "copies": 3,
+          "drawn": 3,
+          "lost": 0,
+          "mutations": [
+            {
+              "at": 496.30000001192093,
+              "name": "data-glass-tone",
+              "old": null,
+              "value": "dark"
+            },
+            {
+              "at": 512.6000000238419,
+              "name": "data-glass-ready",
+              "old": null,
+              "value": ""
+            }
+          ],
+          "visibility": [
+            {
+              "at": 495.2000000178814,
+              "visible": true
+            }
+          ],
+          "lastLens": {
+            "at": 621,
+            "width": 228,
+            "height": 146,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "firstLens": {
+            "at": 496,
+            "width": 228,
+            "height": 146,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastCopy": {
+            "draw": {
+              "at": 621.2000000178814,
+              "returned": 621.2000000178814,
+              "program": 4
+            },
+            "at": 621.2000000178814,
+            "returned": 621.3000000119209
+          },
+          "firstCopy": {
+            "draw": {
+              "at": 512.3000000119209,
+              "returned": 512.3000000119209,
+              "program": 4
+            },
+            "at": 512.4000000059605,
+            "returned": 512.6000000238419
+          },
+          "lastDrawn": {
+            "at": 621.3000000119209,
+            "returned": 621.3000000119209,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "firstDrawn": {
+            "at": 512.6000000238419,
+            "returned": 512.6000000238419,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "firstReady": {
+            "at": 512.6000000238419,
+            "returned": 512.6000000238419,
+            "ready": true,
+            "width": 456,
+            "height": 292,
+            "program": 4
+          },
+          "registrationToReadyMs": 22.200000017881393,
+          "lensToReadyMs": 16.600000023841858,
+          "linkConfirmedToReadyMs": 1.2000000178813934,
+          "linkCallToReadyMs": 16.400000005960464,
+          "linkCallToConfirmedMs": 15.199999988079071
+        }
+      ],
+      "warnings": []
+    },
+    "gl-dialog": {
+      "timeOrigin": 1798306435559.5,
+      "now": 366.90000000596046,
+      "programs": [
+        {
+          "id": 1,
+          "seen": 33.599999994039536,
+          "shaders": [
+            {
+              "length": 76,
+              "defines": []
+            },
+            {
+              "length": 58897,
+              "defines": [
+                "#define SHAPED",
+                "#define FACE",
+                "#define BASIC"
+              ]
+            }
+          ],
+          "polls": 5,
+          "statusChecks": 1,
+          "draws": 18,
+          "link": {
+            "at": 33.69999998807907,
+            "returned": 33.79999998211861
+          },
+          "firstPoll": {
+            "at": 49.599999994039536,
+            "returned": 49.599999994039536,
+            "value": false
+          },
+          "lastIncomplete": {
+            "at": 57.79999998211861,
+            "returned": 57.79999998211861
+          },
+          "complete": {
+            "at": 70.2999999821186,
+            "returned": 70.2999999821186
+          },
+          "linked": {
+            "at": 70.2999999821186,
+            "returned": 70.2999999821186
+          },
+          "firstUse": 70.2999999821186,
+          "firstDraw": {
+            "at": 73,
+            "returned": 73
+          }
+        }
+      ],
+      "views": [
+        {
+          "id": 1,
+          "at": 24.799999982118607,
+          "host": {
+            "tag": "DIV",
+            "role": "dialog",
+            "slot": "dialog-content",
+            "popup": false,
+            "toast": false,
+            "accordion": false
+          },
+          "calls": 14,
+          "nulls": 0,
+          "copies": 9,
+          "drawn": 9,
+          "lost": 0,
+          "mutations": [
+            {
+              "at": 33.79999998211861,
+              "name": "data-glass-tone",
+              "old": null,
+              "value": "dark"
+            },
+            {
+              "at": 73.19999998807907,
+              "name": "data-glass-ready",
+              "old": null,
+              "value": ""
+            },
+            {
+              "at": 230.69999998807907,
+              "name": "data-glass-tone",
+              "old": "dark",
+              "value": "light"
+            },
+            {
+              "at": 277.69999998807907,
+              "name": "data-glass-tone",
+              "old": "light",
+              "value": "dark"
+            }
+          ],
+          "visibility": [
+            {
+              "at": 32.5,
+              "visible": true
+            }
+          ],
+          "lastLens": {
+            "at": 351.5,
+            "width": 413,
+            "height": 203,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "firstLens": {
+            "at": 33.400000005960464,
+            "width": 413,
+            "height": 203,
+            "face": false,
+            "frame": true,
+            "rgb": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "tint": 0.7,
+            "refresh": true
+          },
+          "lastCopy": {
+            "draw": {
+              "at": 352,
+              "returned": 352,
+              "program": 1
+            },
+            "at": 352,
+            "returned": 352.19999998807907
+          },
+          "firstCopy": {
+            "draw": {
+              "at": 73.09999999403954,
+              "returned": 73.09999999403954,
+              "program": 1
+            },
+            "at": 73.09999999403954,
+            "returned": 73.19999998807907
+          },
+          "lastDrawn": {
+            "at": 352.19999998807907,
+            "returned": 352.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "firstDrawn": {
+            "at": 73.19999998807907,
+            "returned": 73.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "firstReady": {
+            "at": 73.19999998807907,
+            "returned": 73.19999998807907,
+            "ready": true,
+            "width": 826,
+            "height": 406,
+            "program": 1
+          },
+          "registrationToReadyMs": 48.400000005960464,
+          "lensToReadyMs": 39.79999998211861,
+          "linkConfirmedToReadyMs": 2.9000000059604645,
+          "linkCallToReadyMs": 39.5,
+          "linkCallToConfirmedMs": 36.599999994039536
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "notes": [
+    "All renderer timestamps in milliseconds from the current document timeOrigin. Reduced motion, no CPU throttling.",
+    "The first check samples the original 2500 ms deadline. A missing initial WebGL draw then gets up to 45000 ms more.",
+    "A late WebGL result does not erase a missed deadline. The final pixel check reads a separate copy after the draw callback.",
+    "Link timing uses the first successful LINK_STATUS call made by the engine, not an extra blocking status query.",
+    "For a program reused by a later view, link to ready includes time before that later view was registered."
+  ],
+  "valid": true,
+  "late": [
+    {
+      "mode": "gl",
+      "kind": "menu",
+      "name": "submenu",
+      "waitMs": 20507.29999998212
+    }
+  ],
+  "validAtOriginalDeadline": false
+}

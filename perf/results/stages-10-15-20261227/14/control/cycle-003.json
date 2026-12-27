@@ -1,0 +1,214 @@
+{
+  "cycle": 3,
+  "start": {
+    "utc": "2026-12-26T19:41:37.040Z",
+    "ms": 68342.4
+  },
+  "actions": [
+    {
+      "utc": "2026-12-26T19:41:37.040Z",
+      "ms": 68342.5,
+      "cycle": 3,
+      "phase": "surface-Liquid"
+    },
+    {
+      "utc": "2026-12-26T19:41:37.603Z",
+      "ms": 68905.6,
+      "cycle": 3,
+      "phase": "surface-Hybrid"
+    },
+    {
+      "utc": "2026-12-26T19:41:38.083Z",
+      "ms": 69386.1,
+      "cycle": 3,
+      "phase": "button-press"
+    },
+    {
+      "utc": "2026-12-26T19:41:39.356Z",
+      "ms": 70658.7,
+      "cycle": 3,
+      "phase": "button-away"
+    },
+    {
+      "utc": "2026-12-26T19:41:42.186Z",
+      "ms": 73488.4,
+      "cycle": 3,
+      "phase": "button-control-away",
+      "before": {
+        "at": 70423.79999998212,
+        "visible": true,
+        "ready": true,
+        "id": 43,
+        "width": 406,
+        "height": 250,
+        "filled": 41272,
+        "scrollY": 540
+      },
+      "leave": {
+        "requested": 70430.89999997616,
+        "notified": 70476.29999998212,
+        "eventTime": 70468.89999997616
+      },
+      "away": {
+        "at": 73236.89999997616,
+        "visible": false,
+        "ready": true,
+        "id": 43,
+        "width": 406,
+        "height": 250,
+        "scrollY": 1890
+      }
+    },
+    {
+      "utc": "2026-12-26T19:41:42.543Z",
+      "ms": 73845.8,
+      "cycle": 3,
+      "phase": "button-recovered",
+      "back": {
+        "at": 73475.89999997616,
+        "visible": true,
+        "ready": true,
+        "id": 43,
+        "width": 406,
+        "height": 250,
+        "filled": 41272,
+        "scrollY": 540
+      },
+      "awayMs": 2760.6,
+      "after": false
+    },
+    {
+      "utc": "2026-12-26T19:41:42.543Z",
+      "ms": 73846,
+      "cycle": 3,
+      "phase": "theme-dark"
+    },
+    {
+      "utc": "2026-12-26T19:41:43.958Z",
+      "ms": 75261,
+      "cycle": 3,
+      "phase": "route-select"
+    },
+    {
+      "utc": "2026-12-26T19:41:44.919Z",
+      "ms": 76221.7,
+      "cycle": 3,
+      "phase": "surface-Frosted"
+    },
+    {
+      "utc": "2026-12-26T19:41:45.414Z",
+      "ms": 76716.8,
+      "cycle": 3,
+      "phase": "select-open"
+    },
+    {
+      "utc": "2026-12-26T19:41:49.786Z",
+      "ms": 81089.1,
+      "cycle": 3,
+      "phase": "select-chosen",
+      "label": "Next-day delivery"
+    },
+    {
+      "utc": "2026-12-26T19:41:53.430Z",
+      "ms": 84732.9,
+      "cycle": 3,
+      "phase": "select-escape",
+      "focusReturned": true
+    },
+    {
+      "utc": "2026-12-26T19:41:53.430Z",
+      "ms": 84733,
+      "cycle": 3,
+      "phase": "route-slider"
+    },
+    {
+      "utc": "2026-12-26T19:41:55.776Z",
+      "ms": 87078.4,
+      "cycle": 3,
+      "phase": "slider-drag-key",
+      "initial": 40,
+      "dragged": 83,
+      "final": 100
+    },
+    {
+      "utc": "2026-12-26T19:41:55.776Z",
+      "ms": 87078.5,
+      "cycle": 3,
+      "phase": "route-switch"
+    },
+    {
+      "utc": "2026-12-26T19:41:57.565Z",
+      "ms": 88867.7,
+      "cycle": 3,
+      "phase": "switch-roundtrip"
+    },
+    {
+      "utc": "2026-12-26T19:41:57.565Z",
+      "ms": 88867.8,
+      "cycle": 3,
+      "phase": "route-checkbox"
+    },
+    {
+      "utc": "2026-12-26T19:41:59.254Z",
+      "ms": 90557,
+      "cycle": 3,
+      "phase": "checkbox-roundtrip"
+    },
+    {
+      "utc": "2026-12-26T19:41:59.254Z",
+      "ms": 90557.1,
+      "cycle": 3,
+      "phase": "route-tabs"
+    },
+    {
+      "utc": "2026-12-26T19:42:00.903Z",
+      "ms": 92205.6,
+      "cycle": 3,
+      "phase": "tabs-Month"
+    },
+    {
+      "utc": "2026-12-26T19:42:01.646Z",
+      "ms": 92949.2,
+      "cycle": 3,
+      "phase": "tabs-Day"
+    },
+    {
+      "utc": "2026-12-26T19:42:01.647Z",
+      "ms": 92949.3,
+      "cycle": 3,
+      "phase": "theme-light"
+    },
+    {
+      "utc": "2026-12-26T19:42:02.981Z",
+      "ms": 94284.2,
+      "cycle": 3,
+      "phase": "route-button"
+    },
+    {
+      "utc": "2026-12-26T19:42:03.925Z",
+      "ms": 95227.5,
+      "cycle": 3,
+      "phase": "button-idle"
+    }
+  ],
+  "idle": {
+    "attachedElements": 720,
+    "mountedHosts": 20,
+    "canvases": 21,
+    "visibleCanvases": 2,
+    "canvasPixels": 244156,
+    "visiblePixels": 244156,
+    "documents": 24,
+    "nodes": 1482,
+    "listeners": 474,
+    "heapBytes": 12903428,
+    "preGCHeapBytes": 13450236,
+    "backingBytes": 1652819,
+    "embedderBytes": 5819464
+  },
+  "end": {
+    "utc": "2026-12-26T19:42:07.010Z",
+    "ms": 98312.3
+  },
+  "durationMs": 29969.95
+}

@@ -1,0 +1,61 @@
+﻿{
+  "checks": 12,
+  "mismatches": {
+    "before": 4,
+    "after": 0
+  },
+  "north": {
+    "a": {
+      "compact": true,
+      "search": true,
+      "q": "North",
+      "shown": [
+        "south",
+        "north",
+        "blocked",
+        "port"
+      ],
+      "headings": [
+        "South",
+        "North"
+      ],
+      "entries": [
+        "north",
+        "blocked",
+        "port"
+      ],
+      "enabled": [
+        "north",
+        "port"
+      ],
+      "first": "north",
+      "next": "port",
+      "data": true
+    },
+    "b": {
+      "compact": true,
+      "search": true,
+      "q": "North",
+      "shown": [
+        "north",
+        "blocked",
+        "port"
+      ],
+      "headings": [
+        "North"
+      ],
+      "entries": [
+        "north",
+        "blocked",
+        "port"
+      ],
+      "enabled": [
+        "north",
+        "port"
+      ],
+      "first": "north",
+      "next": "port",
+      "data": false
+    }
+  }
+}

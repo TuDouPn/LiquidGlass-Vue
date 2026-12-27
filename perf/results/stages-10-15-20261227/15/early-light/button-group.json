@@ -1,0 +1,233 @@
+{
+  "slug": "button-group",
+  "url": "http://127.0.0.1:5222/components/button-group",
+  "theme": "light",
+  "phone": {
+    "width": 393,
+    "height": 780,
+    "dpr": 2,
+    "cpu": 6,
+    "userAgent": "Mozilla/5.0 (Linux; Android 13; M2101K6G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+  },
+  "blocked": [
+    "*v.akalan.dev*",
+    "*api.github.com*",
+    "*api.open-meteo.com*"
+  ],
+  "startedAt": "2026-12-26T18:44:46.287Z",
+  "ok": true,
+  "steps": [
+    [
+      "tap",
+      {
+        "sel": "button",
+        "text": "Archive"
+      }
+    ],
+    [
+      "wait",
+      700
+    ],
+    [
+      "tap",
+      {
+        "sel": "button",
+        "text": "Report"
+      }
+    ]
+  ],
+  "checks": [
+    {
+      "label": "Main preview mounted at the correct URL, locale, theme and viewport",
+      "ok": true,
+      "state": {
+        "t": 4938,
+        "path": "/components/button-group",
+        "documentVisible": true,
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "lang": "en",
+        "dark": false,
+        "inView": true,
+        "stage": [
+          19,
+          279,
+          355,
+          280
+        ],
+        "y": 511,
+        "overflow": [
+          "",
+          ""
+        ],
+        "focus": {
+          "tag": "BODY",
+          "role": null,
+          "label": null,
+          "slot": null,
+          "trigger": false,
+          "field": false,
+          "inside": false
+        },
+        "ready": 2,
+        "canvases": 2,
+        "status": ""
+      }
+    },
+    {
+      "label": "No initial selection",
+      "ok": true,
+      "state": {
+        "t": 4947,
+        "path": "/components/button-group",
+        "documentVisible": true,
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "lang": "en",
+        "dark": false,
+        "inView": true,
+        "stage": [
+          19,
+          279,
+          355,
+          280
+        ],
+        "y": 511,
+        "overflow": [
+          "",
+          ""
+        ],
+        "focus": {
+          "tag": "BODY",
+          "role": null,
+          "label": null,
+          "slot": null,
+          "trigger": false,
+          "field": false,
+          "inside": false
+        },
+        "ready": 2,
+        "canvases": 2,
+        "status": ""
+      }
+    },
+    {
+      "label": "Archive selection announced",
+      "ok": true,
+      "state": {
+        "t": 5775,
+        "path": "/components/button-group",
+        "documentVisible": true,
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "lang": "en",
+        "dark": false,
+        "inView": true,
+        "stage": [
+          19,
+          279,
+          355,
+          280
+        ],
+        "y": 511,
+        "overflow": [
+          "",
+          ""
+        ],
+        "focus": {
+          "tag": "BUTTON",
+          "role": null,
+          "label": null,
+          "slot": "toolbar-button",
+          "trigger": false,
+          "field": false,
+          "inside": false
+        },
+        "ready": 2,
+        "canvases": 2,
+        "status": "Selected Archive"
+      }
+    },
+    {
+      "label": "Report selection announced",
+      "ok": true,
+      "state": {
+        "t": 7718,
+        "path": "/components/button-group",
+        "documentVisible": true,
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "lang": "en",
+        "dark": false,
+        "inView": true,
+        "stage": [
+          19,
+          279,
+          355,
+          280
+        ],
+        "y": 511,
+        "overflow": [
+          "",
+          ""
+        ],
+        "focus": {
+          "tag": "BUTTON",
+          "role": null,
+          "label": null,
+          "slot": "toolbar-button",
+          "trigger": false,
+          "field": false,
+          "inside": false
+        },
+        "ready": 2,
+        "canvases": 2,
+        "status": "Selected Report"
+      }
+    }
+  ],
+  "console": [],
+  "gl": {
+    "errors": [],
+    "contexts": [
+      {
+        "type": "webgl2",
+        "t": 1066,
+        "asked": {
+          "alpha": true,
+          "premultipliedAlpha": true,
+          "antialias": false,
+          "depth": false,
+          "stencil": false
+        },
+        "got": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "default",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "from": "at KR (http://127.0.0.1:5222/assets/index-VR5D-BTn.js:1210:62)",
+        "state": "live",
+        "w": 774,
+        "h": 206,
+        "inDom": false
+      }
+    ]
+  },
+  "failures": [],
+  "scope": [
+    "Checks DOM outcomes, accessibility attributes, visible geometry and GL errors. It cannot prove exact colour, optical effects, easing, frame pacing or screen-reader speech. Use separate frame comparisons."
+  ],
+  "kit": null,
+  "elapsedMs": 7758
+}

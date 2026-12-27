@@ -1,0 +1,336 @@
+{
+  "slug": "swipe-list",
+  "url": "http://127.0.0.1:5222/components/swipe-list",
+  "theme": "light",
+  "phone": {
+    "width": 393,
+    "height": 780,
+    "dpr": 2,
+    "cpu": 6,
+    "userAgent": "Mozilla/5.0 (Linux; Android 13; M2101K6G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+  },
+  "blocked": [
+    "*v.akalan.dev*",
+    "*api.github.com*",
+    "*api.open-meteo.com*"
+  ],
+  "startedAt": "2026-12-26T22:22:11.885Z",
+  "ok": true,
+  "steps": [
+    [
+      "drag",
+      {
+        "sel": ".glass-swipe-row"
+      },
+      [
+        0.72,
+        0.5
+      ],
+      [
+        0.1,
+        0.5
+      ],
+      14,
+      16
+    ],
+    [
+      "tap",
+      {
+        "sel": ".glass-swipe-row[data-open] .glass-swipe-action"
+      }
+    ]
+  ],
+  "checks": [
+    {
+      "label": "Main preview mounted at the correct URL, locale, theme and viewport",
+      "ok": true,
+      "state": {
+        "t": 4980,
+        "path": "/components/swipe-list",
+        "documentVisible": true,
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "lang": "en",
+        "dark": false,
+        "inView": true,
+        "stage": [
+          19,
+          273,
+          355,
+          292
+        ],
+        "y": 517,
+        "overflow": [
+          "",
+          ""
+        ],
+        "focus": {
+          "tag": "BODY",
+          "role": null,
+          "label": null,
+          "slot": null,
+          "trigger": false,
+          "field": false,
+          "inside": false
+        },
+        "ready": 2,
+        "canvases": 2,
+        "status": "",
+        "rows": [
+          {
+            "title": "Package delivered",
+            "expanded": "false",
+            "open": false,
+            "inert": true,
+            "hidden": "true",
+            "actions": []
+          },
+          {
+            "title": "New invitation",
+            "expanded": "false",
+            "open": false,
+            "inert": true,
+            "hidden": "true",
+            "actions": []
+          }
+        ]
+      }
+    },
+    {
+      "label": "Two closed rows, action lanes inert",
+      "ok": true,
+      "state": {
+        "t": 4988,
+        "path": "/components/swipe-list",
+        "documentVisible": true,
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "lang": "en",
+        "dark": false,
+        "inView": true,
+        "stage": [
+          19,
+          273,
+          355,
+          292
+        ],
+        "y": 517,
+        "overflow": [
+          "",
+          ""
+        ],
+        "focus": {
+          "tag": "BODY",
+          "role": null,
+          "label": null,
+          "slot": null,
+          "trigger": false,
+          "field": false,
+          "inside": false
+        },
+        "ready": 2,
+        "canvases": 2,
+        "status": "",
+        "rows": [
+          {
+            "title": "Package delivered",
+            "expanded": "false",
+            "open": false,
+            "inert": true,
+            "hidden": "true",
+            "actions": []
+          },
+          {
+            "title": "New invitation",
+            "expanded": "false",
+            "open": false,
+            "inert": true,
+            "hidden": "true",
+            "actions": []
+          }
+        ]
+      }
+    },
+    {
+      "label": "Swipe reveals two actions on first row only",
+      "ok": true,
+      "state": {
+        "t": 8036,
+        "path": "/components/swipe-list",
+        "documentVisible": true,
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "lang": "en",
+        "dark": false,
+        "inView": true,
+        "stage": [
+          19,
+          273,
+          355,
+          292
+        ],
+        "y": 517,
+        "overflow": [
+          "",
+          ""
+        ],
+        "focus": {
+          "tag": "BODY",
+          "role": null,
+          "label": null,
+          "slot": null,
+          "trigger": false,
+          "field": false,
+          "inside": false
+        },
+        "ready": 4,
+        "canvases": 4,
+        "status": "",
+        "rows": [
+          {
+            "title": "Package delivered",
+            "expanded": "true",
+            "open": true,
+            "inert": false,
+            "hidden": null,
+            "actions": [
+              "Archive",
+              "Clear"
+            ]
+          },
+          {
+            "title": "New invitation",
+            "expanded": "false",
+            "open": false,
+            "inert": true,
+            "hidden": "true",
+            "actions": []
+          }
+        ]
+      }
+    },
+    {
+      "label": "Archive removes first message and announces it",
+      "ok": true,
+      "state": {
+        "t": 8773,
+        "path": "/components/swipe-list",
+        "documentVisible": true,
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "lang": "en",
+        "dark": false,
+        "inView": true,
+        "stage": [
+          19,
+          273,
+          355,
+          292
+        ],
+        "y": 517,
+        "overflow": [
+          "",
+          ""
+        ],
+        "focus": {
+          "tag": "BUTTON",
+          "role": null,
+          "label": "Show actions: New invitation",
+          "slot": null,
+          "trigger": true,
+          "field": false,
+          "inside": false
+        },
+        "ready": 1,
+        "canvases": 1,
+        "status": "Archived · Package delivered",
+        "rows": [
+          {
+            "title": "New invitation",
+            "expanded": "false",
+            "open": false,
+            "inert": true,
+            "hidden": "true",
+            "actions": []
+          }
+        ]
+      }
+    }
+  ],
+  "console": [],
+  "gl": {
+    "errors": [],
+    "contexts": [
+      {
+        "type": "webgl2",
+        "t": 1101,
+        "asked": {
+          "alpha": true,
+          "premultipliedAlpha": true,
+          "antialias": false,
+          "depth": false,
+          "stencil": false
+        },
+        "got": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "default",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "from": "at c5 (http://127.0.0.1:5222/assets/index-xXUpGaAm.js:1210:62)",
+        "state": "live",
+        "w": 774,
+        "h": 280,
+        "inDom": false
+      },
+      {
+        "type": "webgl2",
+        "t": 1303,
+        "asked": {
+          "alpha": true,
+          "premultipliedAlpha": true,
+          "antialias": false,
+          "depth": false,
+          "stencil": false
+        },
+        "got": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "default",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "from": "at Le (http://127.0.0.1:5222/assets/runtime-C-6Qv_Hy.js:220:704)",
+        "state": "live",
+        "w": 188,
+        "h": 176,
+        "inDom": false
+      }
+    ]
+  },
+  "failures": [],
+  "scope": [
+    "Checks DOM outcomes, accessibility attributes, visible geometry and GL errors. It cannot prove exact colour, optical effects, easing, frame pacing or screen-reader speech. Use separate frame comparisons."
+  ],
+  "kit": {
+    "ok": true,
+    "open": true,
+    "rows": 2
+  },
+  "elapsedMs": 8810
+}

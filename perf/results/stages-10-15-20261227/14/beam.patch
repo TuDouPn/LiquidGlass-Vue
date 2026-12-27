@@ -1,0 +1,34 @@
+diff --git a/src/components/upstream/controls/glass/runtime.ts b/src/components/upstream/controls/glass/runtime.ts
+index 13df4fb..a2710f2 100644
+--- a/src/components/upstream/controls/glass/runtime.ts
++++ b/src/components/upstream/controls/glass/runtime.ts
+@@ -741,6 +741,7 @@ async function createRuntime() {
+   const lift = (e: PointerEvent) => {
+     if (e.pointerId !== beam.id) return
+     beam.id = -1
++    beam.over = null
+     for (const v of views) v.light.press = false
+   }
+   window.addEventListener('pointerup', lift, { passive: true, capture: true })
+diff --git a/src/components/upstream/engine.ts b/src/components/upstream/engine.ts
+index cea7aff..992a09a 100644
+--- a/src/components/upstream/engine.ts
++++ b/src/components/upstream/engine.ts
+@@ -4214,6 +4214,7 @@ function createEngine(): Engine | null {
+   const lift = (e: PointerEvent) => {
+     if (e.pointerId !== beam.id) return
+     beam.id = -1
++    beam.over = null
+     for (const s of lights.values()) s.press = false
+     lightMoved()
+   }
+@@ -4336,6 +4337,9 @@ function createEngine(): Engine | null {
+   window.addEventListener('resize', invalidateAll, { passive: true, signal })
+   glCanvas.addEventListener('webglcontextlost', () => {
+     dead = true
++    // This engine will never receive a pending pointerup after retirement.
++    beam.id = -1
++    beam.over = null
+     listeners.abort()
+     themeObserver.disconnect()
+     clearTimeout(scrolling.timer)

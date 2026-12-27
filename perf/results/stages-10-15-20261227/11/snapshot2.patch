@@ -1,0 +1,286 @@
+diff --git a/src/components/upstream/GlassLayer.vue b/src/components/upstream/GlassLayer.vue
+index dea5d1d..fc61b6e 100644
+--- a/src/components/upstream/GlassLayer.vue
++++ b/src/components/upstream/GlassLayer.vue
+@@ -4,6 +4,7 @@ import { computed, onMounted, shallowRef, watch } from 'vue'
+ import { createAdapting, readLevels } from './glass-adapt'
+ import { FROSTED, faceOf, frameOf, labelsOn, useGlassSurface } from './glass-surface'
+ import { drawAround, drawDom } from './dom-snapshot'
++import { SnapshotRecord } from './snapshot-record'
+ import { emptyCanvas } from './offscreen'
+ import {
+   BUD, DESIGN_HEIGHT, MIRROR, PULL, SPRINGS, clamp, cohesionSoftness, getGlassEngine,
+@@ -83,6 +84,7 @@ watch(() => [
+     const page = {
+       canvas: emptyCanvas(),
+       ctx: null as CanvasRenderingContext2D | null,
++      record: undefined as SnapshotRecord | undefined,
+       key: '',
+       at: 0,
+       stale: true,
+@@ -251,6 +253,7 @@ watch(() => [
+         page.timer = page.followTimer = page.under = 0
+         page.stale = true
+         page.key = page.size = page.read = ''
++        page.record = undefined
+         page.pinned = []
+         page.painted = []
+         page.pins = []
+@@ -337,6 +340,12 @@ watch(() => [
+         return a || b || c || d || e || greeting || nodding || nodDue || bend > 0 || fading || veiling || answering || (clear && live && view.visible)
+       },
+       lens: (refresh) => {
++        if (page.record?.waiting) {
++          // The preceding walk ended without a completed draw.
++          page.record = undefined
++          page.read = ''
++          page.stale = true
++        }
+         if (refresh) {
+           w = host.offsetWidth
+           h = host.offsetHeight
+@@ -625,7 +634,8 @@ watch(() => [
+           refraction: clear
+             ? {
+                 viewport,
+-                paint: (back) => {
++                // The default second parameter keeps this a single-layer painter.
++                paint: (back, _front = back, reuse = false) => {
+                   if (viewport) {
+                     clearTimeout(page.timer)
+                     page.stale = false
+@@ -717,6 +727,7 @@ watch(() => [
+                   // Room to spare only covers glass that moved over a still page. Content moving
+                   // under it has left that picture, so the spare room is not reused.
+                   const again = !!page.ctx && (page.stale || ((holds && !following) ? recoloured : (moved && !rides) || (aged && !carried)))
++                  let record: SnapshotRecord | undefined
+                   clearTimeout(page.timer)
+                   page.timer = 0
+                   if (page.ctx && again) {
+@@ -748,8 +759,15 @@ watch(() => [
+                     pc2.setTransform(1, 0, 0, 1, 0, 0)
+                     pc2.clearRect(0, 0, page.canvas.width, page.canvas.height)
+                     pc2.setTransform(at.a, at.b, at.c, at.d, at.e + ex, at.f + ey)
++                    // No recorder on the first paint, after a texture resize, on
++                    // live media, or during the cooldown of a changing picture.
++                    if (reuse && !live && !following) {
++                      record = (page.record ??= new SnapshotRecord(pc2)).start()
++                      record?.command(page.canvas.width, page.canvas.height, at.a, at.b, at.c, at.d, at.e, at.f, ex, ey,
++                        padX, padTop, w + 2 * padX + spare, h + padTop + padBottom, document.documentElement.className)
++                    } else page.record = undefined
+                     const found = { pinned: [] as Element[], touched: false, loose: false, text: false, within: { left: lx, top: ly, right: lx + w, bottom: ly + h } }
+-                    drawDom(pc2, snapshotRoot(r), {
++                    drawDom(record?.context ?? pc2, snapshotRoot(r), {
+                       shareLayout,
+                       origin: { left: lx, top: ly },
+                       region: reach,
+@@ -785,7 +803,12 @@ watch(() => [
+                   // on that resize, so the painter must still supply the pixels.
+                   const read = `${target.width}:${target.height}:${canvas.width}:${canvas.height}:${ox}:${oy}`
+                   const shifted = read !== page.read
+-                  if (again || recoloured || shifted) {
++                  const carriedBack = reuse && !recoloured && !shifted
++                  const unchanged = record?.finish(back, read, fill, carriedBack)
++                  const changed = !carriedBack || (again && !unchanged)
++                  if (changed) {
++                    // A shifted read from the old page is a new texture, too.
++                    if (!again) page.record = undefined
+                     back.save()
+                     back.setTransform(1, 0, 0, 1, 0, 0)
+                     back.drawImage(page.canvas, ox, oy)
+@@ -809,7 +832,7 @@ watch(() => [
+                   // The same picture of the page, read from the same place as last time: the engine keeps its texture.
+                   page.read = read
+                   if (kept && shifted) layerMotion.markMoved(now)
+-                  return again || recoloured || shifted
++                  return changed
+                 },
+                 refract: lerp(44, 37, pc) * Math.max(0, o?.refraction ?? 1),
+                 magnify: Math.max(0, o?.magnify ?? 0),
+@@ -830,12 +853,15 @@ watch(() => [
+         }
+       },
+       drawn: () => {
++        page.record?.drawn()
+         layerRedraws.get(canvas)?.()
+         if (ready) return
+         ready = true
+         host.dataset.glassReady = ''
+       },
+       lost: () => {
++        page.record = undefined
++        page.stale = true
+         ready = false
+         delete host.dataset.glassReady
+         view.grow = 1
+diff --git a/src/components/upstream/snapshot-record.ts b/src/components/upstream/snapshot-record.ts
+new file mode 100644
+index 0000000..307370a
+--- /dev/null
++++ b/src/components/upstream/snapshot-record.ts
+@@ -0,0 +1,165 @@
++// Liquid Glass UI, MIT. Compare the *actual* 2D calls of a single backdrop.
++// Only the private backdrop canvas gets a recorder. The normal drawDom path,
++// including its async image, font, origin and pinned-element checks, is intact.
++type Word = string | number
++
++class RecordedGradient {
++  constructor(readonly native: CanvasGradient, readonly id: number, readonly owner: SnapshotRecord) {}
++  addColorStop(offset: number, color: string) {
++    try {
++      this.native.addColorStop(offset, color)
++      this.owner.command('stop', this.id, offset, color)
++    } catch (err) {
++      this.owner.reject()
++      throw err
++    }
++  }
++}
++
++// A small forwarding surface for the CSS box operations in drawDom. Unknown
++// properties and operations pass through but disqualify this picture, including
++// paths, text, images, video, live canvases, masking and backdrop filters.
++function recordingContext(ctx: CanvasRenderingContext2D, log: SnapshotRecord): CanvasRenderingContext2D {
++  const passthrough = new Proxy(ctx, {
++    get(target, key) {
++      log.reject()
++      const value = Reflect.get(target, key, target)
++      return typeof value === 'function' ? value.bind(target) : value
++    },
++    set(target, key, value) {
++      log.reject()
++      return Reflect.set(target, key, value, target)
++    },
++  })
++  const face = Object.create(passthrough)
++  for (const name of ['save', 'restore', 'beginPath', 'fill', 'stroke', 'clip', 'translate', 'scale',
++    'moveTo', 'lineTo', 'fillRect', 'roundRect', 'setLineDash', 'createLinearGradient', 'createRadialGradient'] as const) {
++    const fn = ctx[name]
++    const gradient = name === 'createLinearGradient' || name === 'createRadialGradient'
++    Object.defineProperty(face, name, { value(...args: unknown[]) {
++      try {
++        const result = Reflect.apply(fn, ctx, args)
++        log.call(name, args)
++        if (gradient) return new RecordedGradient(result as CanvasGradient, ++log.gradients, log)
++        return result
++      } catch (err) {
++        log.reject()
++        throw err
++      }
++    } })
++  }
++  for (const name of ['globalAlpha', 'lineWidth', 'fillStyle', 'strokeStyle'] as const) {
++    Object.defineProperty(face, name, {
++      get() {
++        log.reject()
++        return ctx[name]
++      },
++      set(value: unknown) {
++        if (value instanceof RecordedGradient) {
++          if (value.owner !== log) log.reject()
++          Reflect.set(ctx, name, value.native)
++          log.command(name, 'gradient', value.id)
++        } else {
++          Reflect.set(ctx, name, value)
++          // Include the effective state. A browser can ignore invalid CSS.
++          log.call(name, [value, ctx[name]])
++        }
++      },
++    })
++  }
++  return face
++}
++
++export class SnapshotRecord {
++  readonly context: CanvasRenderingContext2D
++  private readonly words: Word[] = []
++  private index = -1
++  private comparing = false
++  private ready = false
++  waiting = false
++  private cooldown = 0
++  gradients = 0
++
++  constructor(private readonly source: CanvasRenderingContext2D) {
++    this.context = recordingContext(source, this)
++  }
++
++  start() {
++    // Once a walk changes or encounters a dynamic source, take the native
++    // path for the next 22 walks. Re-establish a baseline before comparing.
++    if (this.cooldown > 0) {
++      this.cooldown--
++      return
++    }
++    this.comparing = this.ready
++    this.ready = this.waiting = false
++    if (!this.comparing) this.words.length = 0
++    this.index = 0
++    this.gradients = 0
++    return this
++  }
++
++  reject() {
++    this.index = -1
++  }
++
++  private word(value: Word) {
++    if (this.index < 0) return
++    if (this.index >= 512 || (typeof value === 'string' ? value.length > 512 : !Number.isFinite(value))) return this.reject()
++    if (this.comparing) {
++      if (!Object.is(this.words[this.index], value)) return this.reject()
++    } else this.words.push(value)
++    this.index++
++  }
++
++  command(...values: Word[]) {
++    if (this.index < 0) return
++    for (const value of values) this.word(value)
++  }
++
++  call(name: string, args: unknown[]) {
++    if (this.index < 0) return
++    this.word(name)
++    this.word(args.length)
++    for (const a of args) {
++      if (typeof a === 'string' || typeof a === 'number') this.word(a)
++      else if (Array.isArray(a) && (name === 'roundRect' || name === 'setLineDash')) {
++        this.command('array', a.length)
++        for (const p of a) {
++          if (typeof p === 'number') this.word(p)
++          else if (name === 'roundRect' && typeof p?.x === 'number' && typeof p?.y === 'number') this.command('point', p.x, p.y)
++          else return this.reject()
++        }
++      } else return this.reject()
++    }
++  }
++
++  finish(back: CanvasRenderingContext2D, read: string, fill: string, reuse: boolean) {
++    // The staging canvas is shared by unrelated views. Include the state
++    // affecting its clear-colour fill and drawImage at the device offset.
++    if (this.index >= 0) {
++      if (this.source.isContextLost?.() || back.isContextLost?.()) this.reject()
++      this.command('compose', read, fill, back.globalAlpha, back.globalCompositeOperation, back.filter,
++        back.shadowColor, back.shadowBlur, back.shadowOffsetX, back.shadowOffsetY, +back.imageSmoothingEnabled,
++        back.imageSmoothingQuality, this.source.globalCompositeOperation, this.source.filter,
++        this.source.shadowColor, this.source.shadowBlur, this.source.shadowOffsetX, this.source.shadowOffsetY,
++        this.source.lineJoin, this.source.lineCap, this.source.miterLimit, this.source.lineDashOffset)
++    }
++    if (this.index < 0 || this.index !== this.words.length) {
++      this.words.length = 0
++      this.cooldown = 22
++      return false
++    }
++    this.ready = this.comparing && reuse
++    this.waiting = !this.ready
++    return this.ready
++  }
++
++  // The engine may keep a texture only after the recorded walk was submitted.
++  drawn() {
++    if (this.waiting) {
++      this.ready = true
++      this.waiting = false
++    }
++  }
++}

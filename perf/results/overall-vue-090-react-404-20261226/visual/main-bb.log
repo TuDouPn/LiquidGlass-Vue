@@ -1,0 +1,10 @@
+node perf/kit/pixels.mjs perf\out\p9\vis\main\b perf\out\p9\vis\main\b2 --json perf\results\overall-vue-090-react-404-20261226\visual\main-bb.json
+reference: perf\out\p9\vis\main\b
+other:     perf\out\p9\vis\main\b2
+
+page                     at rest      in motion
+tabs@2x                  0 of 3       0 of 170
+
+in one folder only: button@2x, checkbox@2x, radio@2x, select@2x, slider@2x, switch@2x
+
+1 page(s), 173 frames: all the same; noise px (where the references disagree with each other) 0

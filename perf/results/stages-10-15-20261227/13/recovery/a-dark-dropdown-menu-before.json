@@ -1,0 +1,630 @@
+{
+  "id": "a-dark-dropdown-menu-before",
+  "url": "http://127.0.0.1:5221",
+  "cpu": 6,
+  "theme": "dark",
+  "stage": "before",
+  "kind": "dropdown-menu",
+  "log": [],
+  "failures": [
+    "first: second row has no visible pixels according to CSS",
+    "selected: selected row is invisible",
+    "selected: trigger did not rejoin panel engine",
+    "selected: obsolete context used after close",
+    "reopened: second row has no visible pixels according to CSS",
+    "reselected: selected row is invisible",
+    "reselected: trigger did not rejoin panel engine",
+    "reselected: obsolete context used after close",
+    "GL trigger failed at rest"
+  ],
+  "checks": {
+    "initial": {
+      "page": "/components/dropdown-menu",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.4921875,
+          "y": 418.96875,
+          "w": 97.953125,
+          "h": 40
+        },
+        "text": "OptionsOptions",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": true,
+        "copy": {
+          "id": 1,
+          "count": 1,
+          "filled": 18477
+        },
+        "expanded": false,
+        "focused": false
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "",
+      "panel": null,
+      "contexts": [
+        {
+          "id": 1,
+          "lost": false
+        }
+      ],
+      "events": [],
+      "active": "BODY"
+    },
+    "lost": {
+      "page": "/components/dropdown-menu",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.4921875,
+          "y": 418.96875,
+          "w": 97.953125,
+          "h": 40
+        },
+        "text": "OptionsOptions",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": false,
+        "copy": {
+          "id": 1,
+          "count": 1,
+          "filled": 0
+        },
+        "expanded": false,
+        "focused": false
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "",
+      "panel": null,
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 2923
+        }
+      ],
+      "lostId": 1,
+      "active": "BODY"
+    },
+    "first": {
+      "page": "/components/dropdown-menu",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.4921875,
+          "y": 418.96875,
+          "w": 97.953125,
+          "h": 40
+        },
+        "text": "OptionsOptions",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": false,
+        "ready": false,
+        "copy": {
+          "id": 1,
+          "count": 1,
+          "filled": 0
+        },
+        "expanded": true,
+        "focused": false
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "",
+      "panel": {
+        "off": false,
+        "open": true,
+        "gray": false,
+        "css": "rgba(0, 0, 0, 0)",
+        "copy": {
+          "id": 2,
+          "count": 1,
+          "filled": 18551
+        },
+        "out": "",
+        "arriving": false,
+        "rows": [
+          {
+            "point": {
+              "x": 197,
+              "y": 379,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Rename",
+            "opacity": 0,
+            "visible": false,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 419,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Duplicate",
+            "opacity": 0,
+            "visible": false,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 459,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Delete",
+            "opacity": 0,
+            "visible": false,
+            "selected": false,
+            "hit": true
+          }
+        ]
+      },
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 2923
+        }
+      ],
+      "lostId": 1,
+      "active": "menu-content"
+    },
+    "selected": {
+      "page": "/components/dropdown-menu",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.4921875,
+          "y": 402.96875,
+          "w": 97.953125,
+          "h": 40
+        },
+        "text": "OptionsOptions",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": false,
+        "copy": {
+          "id": 1,
+          "count": 1,
+          "filled": 0
+        },
+        "expanded": false,
+        "focused": true
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "Selected Duplicate",
+      "panel": {
+        "off": false,
+        "open": false,
+        "gray": false,
+        "css": "rgba(0, 0, 0, 0)",
+        "copy": {
+          "id": 2,
+          "count": 24,
+          "filled": 0
+        },
+        "out": "",
+        "arriving": false,
+        "rows": [
+          {
+            "point": {
+              "x": 197,
+              "y": 363,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Rename",
+            "opacity": 0,
+            "visible": false,
+            "selected": false,
+            "hit": false
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 403,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Duplicate",
+            "opacity": 0,
+            "visible": false,
+            "selected": false,
+            "hit": false
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 443,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Delete",
+            "opacity": 0,
+            "visible": false,
+            "selected": false,
+            "hit": false
+          }
+        ]
+      },
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 2923
+        }
+      ],
+      "lostId": 1,
+      "active": "menu-trigger"
+    },
+    "reopened": {
+      "page": "/components/dropdown-menu",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.4921875,
+          "y": 402.96875,
+          "w": 97.953125,
+          "h": 40
+        },
+        "text": "OptionsOptions",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": false,
+        "ready": false,
+        "copy": {
+          "id": 1,
+          "count": 1,
+          "filled": 0
+        },
+        "expanded": true,
+        "focused": false
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "Selected Duplicate",
+      "panel": {
+        "off": false,
+        "open": true,
+        "gray": false,
+        "css": "rgba(0, 0, 0, 0)",
+        "copy": {
+          "id": 2,
+          "count": 25,
+          "filled": 18551
+        },
+        "out": "",
+        "arriving": false,
+        "rows": [
+          {
+            "point": {
+              "x": 197,
+              "y": 363,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Rename",
+            "opacity": 0,
+            "visible": false,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 403,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Duplicate",
+            "opacity": 0,
+            "visible": false,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 443,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Delete",
+            "opacity": 0,
+            "visible": false,
+            "selected": false,
+            "hit": true
+          }
+        ]
+      },
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 2923
+        }
+      ],
+      "lostId": 1,
+      "active": "menu-content"
+    },
+    "reselected": {
+      "page": "/components/dropdown-menu",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.4921875,
+          "y": 402.96875,
+          "w": 97.953125,
+          "h": 40
+        },
+        "text": "OptionsOptions",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": false,
+        "copy": {
+          "id": 1,
+          "count": 1,
+          "filled": 0
+        },
+        "expanded": false,
+        "focused": true
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "Selected Rename",
+      "panel": {
+        "off": false,
+        "open": false,
+        "gray": false,
+        "css": "rgba(0, 0, 0, 0)",
+        "copy": {
+          "id": 2,
+          "count": 26,
+          "filled": 0
+        },
+        "out": "",
+        "arriving": false,
+        "rows": [
+          {
+            "point": {
+              "x": 197,
+              "y": 363,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Rename",
+            "opacity": 0,
+            "visible": false,
+            "selected": false,
+            "hit": false
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 403,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Duplicate",
+            "opacity": 0,
+            "visible": false,
+            "selected": false,
+            "hit": false
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 443,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Delete",
+            "opacity": 0,
+            "visible": false,
+            "selected": false,
+            "hit": false
+          }
+        ]
+      },
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 2923
+        }
+      ],
+      "lostId": 1,
+      "active": "menu-trigger"
+    },
+    "settled": {
+      "page": "/components/dropdown-menu",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.4921875,
+          "y": 402.96875,
+          "w": 97.953125,
+          "h": 40
+        },
+        "text": "OptionsOptions",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": false,
+        "copy": {
+          "id": 1,
+          "count": 1,
+          "filled": 0
+        },
+        "expanded": false,
+        "focused": true
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "Selected Rename",
+      "panel": {
+        "off": false,
+        "open": false,
+        "gray": false,
+        "css": "rgba(0, 0, 0, 0)",
+        "copy": {
+          "id": 2,
+          "count": 26,
+          "filled": 0
+        },
+        "out": "",
+        "arriving": false,
+        "rows": [
+          {
+            "point": {
+              "x": 197,
+              "y": 363,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Rename",
+            "opacity": 0,
+            "visible": false,
+            "selected": false,
+            "hit": false
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 403,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Duplicate",
+            "opacity": 0,
+            "visible": false,
+            "selected": false,
+            "hit": false
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 443,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Delete",
+            "opacity": 0,
+            "visible": false,
+            "selected": false,
+            "hit": false
+          }
+        ]
+      },
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 2923
+        }
+      ],
+      "lostId": 1,
+      "active": "menu-trigger"
+    }
+  },
+  "glErrors": [],
+  "ok": false
+}

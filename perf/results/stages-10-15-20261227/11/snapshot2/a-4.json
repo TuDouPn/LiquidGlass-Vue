@@ -1,0 +1,2311 @@
+{
+  "id": "a",
+  "round": 4,
+  "count": 32,
+  "url": "http://127.0.0.1:5221",
+  "cpu": 6,
+  "valid": true,
+  "verification": {
+    "size": "94x63",
+    "checks": [
+      {
+        "name": "solid",
+        "expected": "#cb3145",
+        "ok": true,
+        "uploads": [
+          {
+            "size": "94x63",
+            "rgb": "#cb3145"
+          }
+        ]
+      },
+      {
+        "name": "opacity",
+        "expected": "#0785d9",
+        "ok": true,
+        "uploads": [
+          {
+            "size": "94x63",
+            "rgb": "#0785d9"
+          }
+        ]
+      },
+      {
+        "name": "gradient",
+        "expected": "#cb3145",
+        "ok": true,
+        "uploads": [
+          {
+            "size": "94x63",
+            "rgb": "#cb3145"
+          }
+        ]
+      },
+      {
+        "name": "gradient position",
+        "expected": "#0785d9",
+        "ok": true,
+        "uploads": [
+          {
+            "size": "94x63",
+            "rgb": "#0785d9"
+          }
+        ]
+      },
+      {
+        "name": "solid again",
+        "expected": "#cb3145",
+        "ok": true,
+        "uploads": [
+          {
+            "size": "94x63",
+            "rgb": "#cb3145"
+          }
+        ]
+      },
+      {
+        "name": "transform",
+        "expected": "#0785d9",
+        "ok": true,
+        "uploads": [
+          {
+            "size": "94x63",
+            "rgb": "#0785d9"
+          }
+        ]
+      },
+      {
+        "name": "canvas",
+        "expected": "#cb3145",
+        "ok": true,
+        "uploads": [
+          {
+            "size": "94x63",
+            "rgb": "#cb3145"
+          }
+        ]
+      },
+      {
+        "name": "same canvas new pixels",
+        "expected": "#0785d9",
+        "ok": true,
+        "uploads": [
+          {
+            "size": "94x63",
+            "rgb": "#0785d9"
+          }
+        ]
+      },
+      {
+        "name": "image",
+        "expected": "#cb3145",
+        "ok": true,
+        "uploads": [
+          {
+            "size": "94x63",
+            "rgb": "#cb3145"
+          }
+        ]
+      },
+      {
+        "name": "same image new pixels",
+        "expected": "#0785d9",
+        "ok": true,
+        "uploads": [
+          {
+            "size": "94x63",
+            "rgb": "#0785d9"
+          }
+        ]
+      },
+      {
+        "name": "text",
+        "expected": null,
+        "ok": true,
+        "uploads": [
+          {
+            "size": "94x63",
+            "rgb": "#0785d9"
+          }
+        ]
+      },
+      {
+        "name": "repeat text",
+        "expected": null,
+        "ok": true,
+        "uploads": [
+          {
+            "size": "94x63",
+            "rgb": "#0785d9"
+          }
+        ]
+      },
+      {
+        "name": "media removed",
+        "expected": "#cb3145",
+        "ok": true,
+        "uploads": [
+          {
+            "size": "94x63",
+            "rgb": "#cb3145"
+          }
+        ]
+      }
+    ],
+    "clicked": true,
+    "ready": true,
+    "viewport": [
+      393,
+      780,
+      2
+    ]
+  },
+  "errors": [],
+  "log": [],
+  "metrics": {
+    "static.frames": 33,
+    "static.gapMedian": 6.2,
+    "static.gapP95": 7.6,
+    "static.gapP99": 9.4,
+    "static.gapMax": 9.4,
+    "static.late": 0,
+    "static.scriptMedian": 2.8,
+    "static.scriptP95": 6.06,
+    "static.scriptMax": 7.4,
+    "static.scriptSum": 112.2,
+    "static.dd": 32,
+    "static.uploads": 32,
+    "static.uploadMP": 0.19,
+    "static.uploadMs": 7.2,
+    "static.realloc": 0,
+    "static.mips": 32,
+    "static.mipMP": 0.19,
+    "static.mipMs": 0.4,
+    "static.draws": 32,
+    "static.drawMs": 1.2,
+    "static.shadedMP": 2.142,
+    "static.shadedOffMP": 0,
+    "static.copies": 32,
+    "static.copyMP": 2.142,
+    "static.copyMs": 6.2,
+    "static.draw2d": 32,
+    "static.rects": 128,
+    "static.styles": 96,
+    "static.rangeRects": 0,
+    "static.resizes": 0,
+    "static.uniforms": 0,
+    "static.sync": 0,
+    "static.syncMs": 0,
+    "moving.frames": 33,
+    "moving.gapMedian": 9.4,
+    "moving.gapP95": 13.74,
+    "moving.gapP99": 15.668,
+    "moving.gapMax": 15.7,
+    "moving.late": 0,
+    "moving.scriptMedian": 4.5,
+    "moving.scriptP95": 6.32,
+    "moving.scriptMax": 6.5,
+    "moving.scriptSum": 143.3,
+    "moving.dd": 32,
+    "moving.uploads": 32,
+    "moving.uploadMP": 0.19,
+    "moving.uploadMs": 8.4,
+    "moving.realloc": 0,
+    "moving.mips": 32,
+    "moving.mipMP": 0.19,
+    "moving.mipMs": 0.2,
+    "moving.draws": 32,
+    "moving.drawMs": 1,
+    "moving.shadedMP": 2.142,
+    "moving.shadedOffMP": 0,
+    "moving.copies": 32,
+    "moving.copyMP": 2.142,
+    "moving.copyMs": 7.3,
+    "moving.draw2d": 32,
+    "moving.rects": 128,
+    "moving.styles": 96,
+    "moving.rangeRects": 0,
+    "moving.resizes": 0,
+    "moving.uniforms": 0,
+    "moving.sync": 0,
+    "moving.syncMs": 0
+  },
+  "wins": [
+    {
+      "name": "static",
+      "t0": 4651.5999999940395,
+      "t1": 4831.5,
+      "n": {
+        "wake.raf": 66,
+        "layout.rect": 128,
+        "dd": 32,
+        "layout.style": 96,
+        "g2d.drawImage": 32,
+        "gl.texSubImage2D": 32,
+        "gl.generateMipmap": 32,
+        "gl.drawArrays": 32,
+        "g2d.drawImageGL": 32
+      },
+      "ms": {
+        "g2d.drawImage": 7.500000059604645,
+        "gl.texSubImage2D": 7.200000077486038,
+        "gl.generateMipmap": 0.4000000059604645,
+        "gl.drawArrays": 1.1999999582767487,
+        "g2d.drawImageGL": 6.200000017881393,
+        "script.raf": 112.2000000178814
+      },
+      "px": {
+        "g2d.drawImage": 189504,
+        "gl.texSubImage2D": 189504,
+        "gl.generateMipmap": 189504,
+        "gl.shaded": 2141568,
+        "g2d.drawImageGL": 2141568
+      },
+      "frames": [
+        {
+          "ts": 4652.8,
+          "gap": 6.199999999999818,
+          "script": 5.899999976158142,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.20000001788139343,
+            "gl.texSubImage2D": 0.30000001192092896,
+            "gl.generateMipmap": 0.19999998807907104,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.3999999761581421,
+            "script.raf": 5.899999976158142
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4659,
+          "gap": 9.399999999999636,
+          "script": 7.4000000059604645,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.30000001192092896,
+            "gl.texSubImage2D": 0.20000001788139343,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.800000011920929,
+            "script.raf": 7.4000000059604645
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4668.4,
+          "gap": 9.400000000000546,
+          "script": 4.300000011920929,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.4000000059604645,
+            "gl.texSubImage2D": 0.4000000059604645,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.4000000059604645,
+            "script.raf": 4.300000011920929
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4677.8,
+          "gap": 6.300000000000182,
+          "script": 3.5,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.09999999403953552,
+            "gl.texSubImage2D": 0.30000001192092896,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.4000000059604645,
+            "script.raf": 3.5
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4684.1,
+          "gap": 3.0999999999994543,
+          "script": 3.199999988079071,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.19999998807907104,
+            "gl.texSubImage2D": 0.20000001788139343,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.19999998807907104,
+            "script.raf": 3.199999988079071
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4687.2,
+          "gap": 6.199999999999818,
+          "script": 4.199999988079071,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.20000001788139343,
+            "gl.texSubImage2D": 0.20000001788139343,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0.19999998807907104,
+            "g2d.drawImageGL": 0.30000001192092896,
+            "script.raf": 4.199999988079071
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4693.4,
+          "gap": 6.300000000000182,
+          "script": 2.0999999940395355,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.19999998807907104,
+            "gl.texSubImage2D": 0.30000001192092896,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0,
+            "script.raf": 2.0999999940395355
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4699.7,
+          "gap": 6.300000000000182,
+          "script": 4.799999982118607,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.29999998211860657,
+            "gl.texSubImage2D": 0,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.19999998807907104,
+            "script.raf": 4.799999982118607
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4706,
+          "gap": 3.100000000000364,
+          "script": 2.7000000178813934,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.20000001788139343,
+            "gl.texSubImage2D": 0,
+            "gl.generateMipmap": 0.20000001788139343,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.09999999403953552,
+            "script.raf": 2.7000000178813934
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4709.1,
+          "gap": 6.299999999999272,
+          "script": 2.800000011920929,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.20000001788139343,
+            "gl.texSubImage2D": 0.29999998211860657,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0,
+            "script.raf": 2.800000011920929
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4715.4,
+          "gap": 6.200000000000728,
+          "script": 4.4000000059604645,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.4000000059604645,
+            "gl.texSubImage2D": 0.5,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0.19999998807907104,
+            "g2d.drawImageGL": 0.20000001788139343,
+            "script.raf": 4.4000000059604645
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4721.6,
+          "gap": 6.099999999999454,
+          "script": 3.199999988079071,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0,
+            "gl.texSubImage2D": 0.20000001788139343,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.3999999761581421,
+            "script.raf": 3.199999988079071
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4727.7,
+          "gap": 6.300000000000182,
+          "script": 6.300000011920929,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.699999988079071,
+            "gl.texSubImage2D": 0.5,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0.09999999403953552,
+            "g2d.drawImageGL": 0.30000001192092896,
+            "script.raf": 6.300000011920929
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4734,
+          "gap": 6.300000000000182,
+          "script": 2.699999988079071,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.09999999403953552,
+            "gl.texSubImage2D": 0,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.09999999403953552,
+            "script.raf": 2.699999988079071
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4740.3,
+          "gap": 6.199999999999818,
+          "script": 4.4000000059604645,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.19999998807907104,
+            "gl.texSubImage2D": 0.800000011920929,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.20000001788139343,
+            "script.raf": 4.4000000059604645
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4746.5,
+          "gap": 6.399999999999636,
+          "script": 4.4000000059604645,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.20000001788139343,
+            "gl.texSubImage2D": 0.5,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0.09999999403953552,
+            "g2d.drawImageGL": 0,
+            "script.raf": 4.4000000059604645
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4752.9,
+          "gap": 6.200000000000728,
+          "script": 2.5999999940395355,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.20000001788139343,
+            "gl.texSubImage2D": 0,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.10000002384185791,
+            "script.raf": 2.5999999940395355
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4759.1,
+          "gap": 3.0999999999994543,
+          "script": 4.300000011920929,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.4000000059604645,
+            "gl.texSubImage2D": 0.20000001788139343,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.4000000059604645,
+            "script.raf": 4.300000011920929
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4762.2,
+          "gap": 6.199999999999818,
+          "script": 3.100000023841858,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.29999998211860657,
+            "gl.texSubImage2D": 0.19999998807907104,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0.30000001192092896,
+            "g2d.drawImageGL": 0,
+            "script.raf": 3.100000023841858
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4768.4,
+          "gap": 6.200000000000728,
+          "script": 2.699999988079071,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.20000001788139343,
+            "gl.texSubImage2D": 0.19999998807907104,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.19999998807907104,
+            "script.raf": 2.699999988079071
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4774.6,
+          "gap": 3.0999999999994543,
+          "script": 2.4000000059604645,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.19999998807907104,
+            "gl.texSubImage2D": 0.20000001788139343,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0,
+            "script.raf": 2.4000000059604645
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4777.7,
+          "gap": 3.199999999999818,
+          "script": 2.800000011920929,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.09999999403953552,
+            "gl.texSubImage2D": 0,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0.29999998211860657,
+            "g2d.drawImageGL": 0,
+            "script.raf": 2.800000011920929
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4780.9,
+          "gap": 6.300000000000182,
+          "script": 2.5,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.20000001788139343,
+            "gl.texSubImage2D": 0,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0,
+            "script.raf": 2.5
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4787.2,
+          "gap": 3,
+          "script": 2.5,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.4000000059604645,
+            "gl.texSubImage2D": 0.20000001788139343,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.19999998807907104,
+            "script.raf": 2.5
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4790.2,
+          "gap": 3.199999999999818,
+          "script": 2.800000011920929,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.19999998807907104,
+            "gl.texSubImage2D": 0.19999998807907104,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.19999998807907104,
+            "script.raf": 2.800000011920929
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4793.4,
+          "gap": 6.300000000000182,
+          "script": 2.699999988079071,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.30000001192092896,
+            "gl.texSubImage2D": 0.20000001788139343,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0,
+            "script.raf": 2.699999988079071
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4799.7,
+          "gap": 3.100000000000364,
+          "script": 2.5999999940395355,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.09999999403953552,
+            "gl.texSubImage2D": 0.19999998807907104,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.19999998807907104,
+            "script.raf": 2.5999999940395355
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4802.8,
+          "gap": 6.399999999999636,
+          "script": 2.800000011920929,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.30000001192092896,
+            "gl.texSubImage2D": 0.19999998807907104,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.30000001192092896,
+            "script.raf": 2.800000011920929
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4809.2,
+          "gap": 6.100000000000364,
+          "script": 3.800000011920929,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.09999999403953552,
+            "gl.texSubImage2D": 0.19999998807907104,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.20000001788139343,
+            "script.raf": 3.800000011920929
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4815.3,
+          "gap": 3.199999999999818,
+          "script": 3.199999988079071,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.19999998807907104,
+            "gl.texSubImage2D": 0.19999998807907104,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0,
+            "script.raf": 3.199999988079071
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4818.5,
+          "gap": 6.100000000000364,
+          "script": 2.699999988079071,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.19999998807907104,
+            "gl.texSubImage2D": 0.19999998807907104,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.09999999403953552,
+            "script.raf": 2.699999988079071
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4824.6,
+          "gap": 3.199999999999818,
+          "script": 2.4000000059604645,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.20000001788139343,
+            "gl.texSubImage2D": 0.09999999403953552,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.30000001192092896,
+            "script.raf": 2.4000000059604645
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4827.8,
+          "gap": 3.0999999999994543,
+          "script": 0,
+          "n": {
+            "wake.raf": 1
+          },
+          "ms": {
+            "script.raf": 0
+          },
+          "px": {}
+        }
+      ],
+      "inputs": []
+    },
+    {
+      "name": "moving",
+      "t0": 4831.5999999940395,
+      "t1": 5156.699999988079,
+      "n": {
+        "wake.raf": 66,
+        "layout.rect": 128,
+        "dd": 32,
+        "layout.style": 96,
+        "g2d.drawImage": 32,
+        "gl.texSubImage2D": 32,
+        "gl.generateMipmap": 32,
+        "gl.drawArrays": 32,
+        "g2d.drawImageGL": 32
+      },
+      "ms": {
+        "g2d.drawImage": 10,
+        "gl.texSubImage2D": 8.40000006556511,
+        "gl.generateMipmap": 0.20000001788139343,
+        "gl.drawArrays": 0.9999999701976776,
+        "g2d.drawImageGL": 7.299999982118607,
+        "script.raf": 143.29999992251396
+      },
+      "px": {
+        "g2d.drawImage": 189504,
+        "gl.texSubImage2D": 189504,
+        "gl.generateMipmap": 189504,
+        "gl.shaded": 2141568,
+        "g2d.drawImageGL": 2141568
+      },
+      "frames": [
+        {
+          "ts": 4834.1,
+          "gap": 9.299999999999272,
+          "script": 4.5,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.29999998211860657,
+            "gl.texSubImage2D": 0.10000002384185791,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.09999999403953552,
+            "script.raf": 4.5
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4843.4,
+          "gap": 9.400000000000546,
+          "script": 4.800000011920929,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.5999999940395355,
+            "gl.texSubImage2D": 0.19999998807907104,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.4000000059604645,
+            "script.raf": 4.800000011920929
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4852.8,
+          "gap": 9.399999999999636,
+          "script": 3.800000011920929,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.4000000059604645,
+            "gl.texSubImage2D": 0.20000001788139343,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.29999998211860657,
+            "script.raf": 3.800000011920929
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4862.2,
+          "gap": 9.300000000000182,
+          "script": 4.299999982118607,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.19999998807907104,
+            "gl.texSubImage2D": 0.5,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.20000001788139343,
+            "script.raf": 4.299999982118607
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4871.5,
+          "gap": 6.300000000000182,
+          "script": 3,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.19999998807907104,
+            "gl.texSubImage2D": 0,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.09999999403953552,
+            "script.raf": 3
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4877.8,
+          "gap": 9.399999999999636,
+          "script": 3.2999999821186066,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.30000001192092896,
+            "gl.texSubImage2D": 0.19999998807907104,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0.09999999403953552,
+            "g2d.drawImageGL": 0.19999998807907104,
+            "script.raf": 3.2999999821186066
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4887.2,
+          "gap": 9.400000000000546,
+          "script": 3.300000011920929,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.20000001788139343,
+            "gl.texSubImage2D": 0.30000001192092896,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0.19999998807907104,
+            "g2d.drawImageGL": 0,
+            "script.raf": 3.300000011920929
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4896.6,
+          "gap": 12.399999999999636,
+          "script": 6.0999999940395355,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.5999999940395355,
+            "gl.texSubImage2D": 0.19999998807907104,
+            "gl.generateMipmap": 0.20000001788139343,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.19999998807907104,
+            "script.raf": 6.0999999940395355
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4909,
+          "gap": 9.399999999999636,
+          "script": 5.199999988079071,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.30000001192092896,
+            "gl.texSubImage2D": 0.20000001788139343,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.10000002384185791,
+            "script.raf": 5.199999988079071
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4918.4,
+          "gap": 12.5,
+          "script": 6.5,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.3999999761581421,
+            "gl.texSubImage2D": 0.30000001192092896,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0,
+            "script.raf": 6.5
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4930.9,
+          "gap": 12.5,
+          "script": 5,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.4000000059604645,
+            "gl.texSubImage2D": 0.3999999761581421,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0.20000001788139343,
+            "g2d.drawImageGL": 0.4000000059604645,
+            "script.raf": 5
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4943.4,
+          "gap": 15.600000000000364,
+          "script": 6.199999988079071,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.4000000059604645,
+            "gl.texSubImage2D": 0.5,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.30000001192092896,
+            "script.raf": 6.199999988079071
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4959,
+          "gap": 9.399999999999636,
+          "script": 4.5,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.29999998211860657,
+            "gl.texSubImage2D": 0.4000000059604645,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.09999999403953552,
+            "script.raf": 4.5
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4968.4,
+          "gap": 12.5,
+          "script": 5,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.3999999761581421,
+            "gl.texSubImage2D": 0.20000001788139343,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.09999999403953552,
+            "script.raf": 5
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4980.9,
+          "gap": 12.5,
+          "script": 5.199999988079071,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.19999998807907104,
+            "gl.texSubImage2D": 0.19999998807907104,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.19999998807907104,
+            "script.raf": 5.199999988079071
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 4993.4,
+          "gap": 9.400000000000546,
+          "script": 5.199999988079071,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.5999999940395355,
+            "gl.texSubImage2D": 0.5,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.19999998807907104,
+            "script.raf": 5.199999988079071
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5002.8,
+          "gap": 15.699999999999818,
+          "script": 6.5,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.4000000059604645,
+            "gl.texSubImage2D": 0.30000001192092896,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0.29999998211860657,
+            "g2d.drawImageGL": 0.4000000059604645,
+            "script.raf": 6.5
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5018.5,
+          "gap": 12.5,
+          "script": 5,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.30000001192092896,
+            "gl.texSubImage2D": 0.4000000059604645,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0.19999998807907104,
+            "g2d.drawImageGL": 0.20000001788139343,
+            "script.raf": 5
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5031,
+          "gap": 12.5,
+          "script": 5.299999982118607,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.5,
+            "gl.texSubImage2D": 0.10000002384185791,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.5,
+            "script.raf": 5.299999982118607
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5043.5,
+          "gap": 12.399999999999636,
+          "script": 5.4000000059604645,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.20000001788139343,
+            "gl.texSubImage2D": 0.30000001192092896,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.19999998807907104,
+            "script.raf": 5.4000000059604645
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5055.9,
+          "gap": 9.400000000000546,
+          "script": 4.699999988079071,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.4000000059604645,
+            "gl.texSubImage2D": 0.3999999761581421,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.19999998807907104,
+            "script.raf": 4.699999988079071
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5065.3,
+          "gap": 9.300000000000182,
+          "script": 5.699999988079071,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.5999999940395355,
+            "gl.texSubImage2D": 0.4000000059604645,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.4000000059604645,
+            "script.raf": 5.699999988079071
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5074.6,
+          "gap": 9.399999999999636,
+          "script": 4,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.19999998807907104,
+            "gl.texSubImage2D": 0,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.30000001192092896,
+            "script.raf": 4
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5084,
+          "gap": 9.399999999999636,
+          "script": 3,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.09999999403953552,
+            "gl.texSubImage2D": 0.19999998807907104,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0,
+            "script.raf": 3
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5093.4,
+          "gap": 9.400000000000546,
+          "script": 4.100000023841858,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.09999999403953552,
+            "gl.texSubImage2D": 0.5999999940395355,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.20000001788139343,
+            "script.raf": 4.100000023841858
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5102.8,
+          "gap": 6.300000000000182,
+          "script": 3.300000011920929,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.30000001192092896,
+            "gl.texSubImage2D": 0.19999998807907104,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.19999998807907104,
+            "script.raf": 3.300000011920929
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5109.1,
+          "gap": 6.199999999999818,
+          "script": 3.0999999940395355,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.29999998211860657,
+            "gl.texSubImage2D": 0.30000001192092896,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.19999998807907104,
+            "script.raf": 3.0999999940395355
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5115.3,
+          "gap": 9.300000000000182,
+          "script": 3.2999999821186066,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.20000001788139343,
+            "gl.texSubImage2D": 0.20000001788139343,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.29999998211860657,
+            "script.raf": 3.2999999821186066
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5124.6,
+          "gap": 6.299999999999272,
+          "script": 3.199999988079071,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.19999998807907104,
+            "gl.texSubImage2D": 0,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.19999998807907104,
+            "script.raf": 3.199999988079071
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5130.9,
+          "gap": 6.300000000000182,
+          "script": 3.2000000178813934,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.10000002384185791,
+            "gl.texSubImage2D": 0.09999999403953552,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.20000001788139343,
+            "script.raf": 3.2000000178813934
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5137.2,
+          "gap": 9.300000000000182,
+          "script": 3.800000011920929,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.20000001788139343,
+            "gl.texSubImage2D": 0.4000000059604645,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.7000000178813934,
+            "script.raf": 3.800000011920929
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5146.5,
+          "gap": 6.300000000000182,
+          "script": 3.7999999821186066,
+          "n": {
+            "wake.raf": 2,
+            "layout.rect": 4,
+            "dd": 1,
+            "layout.style": 3,
+            "g2d.drawImage": 1,
+            "gl.texSubImage2D": 1,
+            "gl.generateMipmap": 1,
+            "gl.drawArrays": 1,
+            "g2d.drawImageGL": 1
+          },
+          "ms": {
+            "g2d.drawImage": 0.10000002384185791,
+            "gl.texSubImage2D": 0.09999999403953552,
+            "gl.generateMipmap": 0,
+            "gl.drawArrays": 0,
+            "g2d.drawImageGL": 0.19999998807907104,
+            "script.raf": 3.7999999821186066
+          },
+          "px": {
+            "g2d.drawImage": 5922,
+            "gl.texSubImage2D": 5922,
+            "gl.generateMipmap": 5922,
+            "gl.shaded": 66924,
+            "g2d.drawImageGL": 66924
+          }
+        },
+        {
+          "ts": 5152.8,
+          "gap": 3.0999999999994543,
+          "script": 0,
+          "n": {
+            "wake.raf": 1
+          },
+          "ms": {
+            "script.raf": 0
+          },
+          "px": {}
+        }
+      ],
+      "inputs": []
+    }
+  ]
+}

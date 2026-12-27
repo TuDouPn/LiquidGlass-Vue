@@ -1,0 +1,614 @@
+{
+  "marks": [
+    {
+      "ms": 278.2,
+      "task": "firstMeaningfulPaintCandidate",
+      "duration": 0,
+      "data": {
+        "navigationId": "A5108B1E969B5D6320D3BF10D13D7A18"
+      }
+    },
+    {
+      "ms": 278.2,
+      "task": "firstPaint",
+      "duration": 0,
+      "data": {
+        "navigationId": "A5108B1E969B5D6320D3BF10D13D7A18"
+      }
+    },
+    {
+      "ms": 287.7,
+      "task": "MarkDOMContent",
+      "duration": 0,
+      "data": {
+        "frame": "F46138D3CDAD2011B3516A95DFCF97C9",
+        "isMainFrame": true,
+        "isOutermostMainFrame": true,
+        "page": "F46138D3CDAD2011B3516A95DFCF97C9"
+      }
+    },
+    {
+      "ms": 343.8,
+      "task": "firstMeaningfulPaintCandidate",
+      "duration": 0,
+      "data": {
+        "navigationId": "A5108B1E969B5D6320D3BF10D13D7A18"
+      }
+    },
+    {
+      "ms": 343.8,
+      "task": "firstContentfulPaint",
+      "duration": 0,
+      "data": {
+        "navigationId": "A5108B1E969B5D6320D3BF10D13D7A18"
+      }
+    },
+    {
+      "ms": 350.9,
+      "task": "MarkLoad",
+      "duration": 0,
+      "data": {
+        "frame": "F46138D3CDAD2011B3516A95DFCF97C9",
+        "isMainFrame": true,
+        "isOutermostMainFrame": true,
+        "page": "F46138D3CDAD2011B3516A95DFCF97C9"
+      }
+    },
+    {
+      "ms": 1972.3,
+      "task": "firstMeaningfulPaintCandidate",
+      "duration": 0,
+      "data": {
+        "navigationId": "A5108B1E969B5D6320D3BF10D13D7A18"
+      }
+    },
+    {
+      "ms": 1972.3,
+      "task": "largestContentfulPaint::Candidate",
+      "duration": 0,
+      "data": {
+        "candidateIndex": 1,
+        "isMainFrame": true,
+        "isOutermostMainFrame": true,
+        "navigationId": "A5108B1E969B5D6320D3BF10D13D7A18",
+        "nodeId": 14,
+        "nodeName": "text",
+        "performanceTimelineNavigationId": 3268,
+        "size": 13801,
+        "type": "text"
+      }
+    },
+    {
+      "ms": 3219,
+      "task": "MarkDOMContent",
+      "duration": 0,
+      "data": {
+        "frame": "770667AEF14510F8C9AE1F0F3F9B5B7A",
+        "isMainFrame": true,
+        "isOutermostMainFrame": true,
+        "page": "770667AEF14510F8C9AE1F0F3F9B5B7A"
+      }
+    },
+    {
+      "ms": 3220.2,
+      "task": "MarkLoad",
+      "duration": 0,
+      "data": {
+        "frame": "770667AEF14510F8C9AE1F0F3F9B5B7A",
+        "isMainFrame": true,
+        "isOutermostMainFrame": true,
+        "page": "770667AEF14510F8C9AE1F0F3F9B5B7A"
+      }
+    },
+    {
+      "ms": 3226.7,
+      "task": "MarkDOMContent",
+      "duration": 0,
+      "data": {
+        "frame": "1A8B01F710B43D0CC0AF4C59CE3B2365",
+        "isMainFrame": true,
+        "isOutermostMainFrame": true,
+        "page": "1A8B01F710B43D0CC0AF4C59CE3B2365"
+      }
+    },
+    {
+      "ms": 3227.5,
+      "task": "MarkLoad",
+      "duration": 0,
+      "data": {
+        "frame": "1A8B01F710B43D0CC0AF4C59CE3B2365",
+        "isMainFrame": true,
+        "isOutermostMainFrame": true,
+        "page": "1A8B01F710B43D0CC0AF4C59CE3B2365"
+      }
+    },
+    {
+      "ms": 4122,
+      "task": "largestContentfulPaint::Candidate",
+      "duration": 0,
+      "data": {
+        "candidateIndex": 2,
+        "isMainFrame": true,
+        "isOutermostMainFrame": true,
+        "navigationId": "A5108B1E969B5D6320D3BF10D13D7A18",
+        "nodeId": 33,
+        "nodeName": "P",
+        "performanceTimelineNavigationId": 3268,
+        "size": 24480,
+        "type": "text"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "ms": 21.3,
+      "task": "RunTask",
+      "duration": 48.5,
+      "parts": []
+    },
+    {
+      "ms": 177.6,
+      "task": "RunTask",
+      "duration": 116.3,
+      "parts": [
+        {
+          "ms": 183.5,
+          "task": "v8.evaluateModule",
+          "duration": 79.4,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 263.1,
+          "task": "RunMicrotasks",
+          "duration": 23.5
+        },
+        {
+          "ms": 287.7,
+          "task": "UpdateLayoutTree",
+          "duration": 4.1
+        },
+        {
+          "ms": 181,
+          "task": "RunMicrotasks",
+          "duration": 2.2
+        }
+      ]
+    },
+    {
+      "ms": 364.9,
+      "task": "RunTask",
+      "duration": 1041,
+      "parts": [
+        {
+          "ms": 382.6,
+          "task": "RunMicrotasks",
+          "duration": 1022.6
+        },
+        {
+          "ms": 841.1,
+          "task": "Layout",
+          "duration": 357.7
+        },
+        {
+          "ms": 803.5,
+          "task": "UpdateLayoutTree",
+          "duration": 31.8
+        },
+        {
+          "ms": 366.2,
+          "task": "v8.evaluateModule",
+          "duration": 16.4,
+          "url": "HomeView-BpRRbEbr.js"
+        },
+        {
+          "ms": 1223.2,
+          "task": "UpdateLayoutTree",
+          "duration": 12.1
+        },
+        {
+          "ms": 1379.6,
+          "task": "FunctionCall",
+          "duration": 6.5,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 1310.8,
+          "task": "UpdateLayoutTree",
+          "duration": 3.6
+        },
+        {
+          "ms": 1370.6,
+          "task": "FunctionCall",
+          "duration": 3.6,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 1239.7,
+          "task": "UpdateLayoutTree",
+          "duration": 3.3
+        },
+        {
+          "ms": 1351.4,
+          "task": "UpdateLayoutTree",
+          "duration": 3
+        },
+        {
+          "ms": 1316.4,
+          "task": "UpdateLayoutTree",
+          "duration": 2.2
+        },
+        {
+          "ms": 1392.8,
+          "task": "FunctionCall",
+          "duration": 2.2,
+          "url": "field-D8OLBHS4.js"
+        }
+      ]
+    },
+    {
+      "ms": 1411.8,
+      "task": "RunTask",
+      "duration": 49.2,
+      "parts": [
+        {
+          "ms": 1439.5,
+          "task": "Paint",
+          "duration": 8.2
+        },
+        {
+          "ms": 1416.9,
+          "task": "FireAnimationFrame",
+          "duration": 7.4
+        },
+        {
+          "ms": 1416.9,
+          "task": "FunctionCall",
+          "duration": 7.4,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 1412,
+          "task": "FireAnimationFrame",
+          "duration": 4.7
+        },
+        {
+          "ms": 1430.2,
+          "task": "PrePaint",
+          "duration": 4.6
+        },
+        {
+          "ms": 1412.2,
+          "task": "FunctionCall",
+          "duration": 4.5,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 1424.5,
+          "task": "UpdateLayoutTree",
+          "duration": 3.6
+        }
+      ]
+    },
+    {
+      "ms": 1508.2,
+      "task": "RunTask",
+      "duration": 464.6,
+      "parts": []
+    },
+    {
+      "ms": 2013.3,
+      "task": "RunTask",
+      "duration": 48.2,
+      "parts": [
+        {
+          "ms": 2013.9,
+          "task": "FireAnimationFrame",
+          "duration": 34.8
+        },
+        {
+          "ms": 2014.1,
+          "task": "FunctionCall",
+          "duration": 33,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 2053.3,
+          "task": "Paint",
+          "duration": 3
+        },
+        {
+          "ms": 2035.5,
+          "task": "UpdateLayoutTree",
+          "duration": 3
+        },
+        {
+          "ms": 2049.9,
+          "task": "PrePaint",
+          "duration": 2.4
+        },
+        {
+          "ms": 2023.4,
+          "task": "UpdateLayoutTree",
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "ms": 2086.7,
+      "task": "RunTask",
+      "duration": 55.4,
+      "parts": [
+        {
+          "ms": 2097.5,
+          "task": "FireAnimationFrame",
+          "duration": 31.1
+        },
+        {
+          "ms": 2097.5,
+          "task": "FunctionCall",
+          "duration": 25.3,
+          "url": "runtime-BKM-VRac.js"
+        },
+        {
+          "ms": 2087,
+          "task": "FireAnimationFrame",
+          "duration": 10.5
+        },
+        {
+          "ms": 2087,
+          "task": "FunctionCall",
+          "duration": 10.3,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 2122.8,
+          "task": "RunMicrotasks",
+          "duration": 5.6
+        },
+        {
+          "ms": 2134.8,
+          "task": "Paint",
+          "duration": 2.6
+        },
+        {
+          "ms": 2088.6,
+          "task": "UpdateLayoutTree",
+          "duration": 2.6
+        }
+      ]
+    },
+    {
+      "ms": 2581.7,
+      "task": "RunTask",
+      "duration": 655.9,
+      "parts": [
+        {
+          "ms": 2582.3,
+          "task": "FireAnimationFrame",
+          "duration": 646
+        },
+        {
+          "ms": 2582.3,
+          "task": "FunctionCall",
+          "duration": 629.2,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 3211.7,
+          "task": "RunMicrotasks",
+          "duration": 16.6
+        },
+        {
+          "ms": 3230.7,
+          "task": "Paint",
+          "duration": 2.2
+        }
+      ]
+    },
+    {
+      "ms": 3242.6,
+      "task": "RunTask",
+      "duration": 302,
+      "parts": [
+        {
+          "ms": 3243.4,
+          "task": "FireAnimationFrame",
+          "duration": 290.7
+        },
+        {
+          "ms": 3243.4,
+          "task": "FunctionCall",
+          "duration": 290.3,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 3244.4,
+          "task": "UpdateLayoutTree",
+          "duration": 2.2
+        }
+      ]
+    },
+    {
+      "ms": 3547.6,
+      "task": "RunTask",
+      "duration": 156.8,
+      "parts": [
+        {
+          "ms": 3548.4,
+          "task": "FireAnimationFrame",
+          "duration": 144.7
+        },
+        {
+          "ms": 3548.4,
+          "task": "FunctionCall",
+          "duration": 144.3,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 3693.7,
+          "task": "PrePaint",
+          "duration": 2.8
+        },
+        {
+          "ms": 3697.1,
+          "task": "Paint",
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "ms": 3709.2,
+      "task": "RunTask",
+      "duration": 132.7,
+      "parts": [
+        {
+          "ms": 3710.2,
+          "task": "FireAnimationFrame",
+          "duration": 118.9
+        },
+        {
+          "ms": 3710.3,
+          "task": "FunctionCall",
+          "duration": 118.6,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 3832.9,
+          "task": "Paint",
+          "duration": 4.7
+        },
+        {
+          "ms": 3711.1,
+          "task": "UpdateLayoutTree",
+          "duration": 4.1
+        },
+        {
+          "ms": 3715.1,
+          "task": "Layout",
+          "duration": 2.8
+        },
+        {
+          "ms": 3829.7,
+          "task": "PrePaint",
+          "duration": 2.6
+        }
+      ]
+    },
+    {
+      "ms": 3846,
+      "task": "RunTask",
+      "duration": 53.6,
+      "parts": [
+        {
+          "ms": 3846.8,
+          "task": "FireAnimationFrame",
+          "duration": 45.2
+        },
+        {
+          "ms": 3847.2,
+          "task": "FunctionCall",
+          "duration": 44.5,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 3849.7,
+          "task": "Layout",
+          "duration": 3.1
+        }
+      ]
+    },
+    {
+      "ms": 3953.6,
+      "task": "RunTask",
+      "duration": 64.1,
+      "parts": [
+        {
+          "ms": 3954.4,
+          "task": "FireAnimationFrame",
+          "duration": 58.3
+        },
+        {
+          "ms": 3954.4,
+          "task": "FunctionCall",
+          "duration": 57.7,
+          "url": "index-C89Xu1TG.js"
+        }
+      ]
+    },
+    {
+      "ms": 4064.5,
+      "task": "RunTask",
+      "duration": 51.2,
+      "parts": [
+        {
+          "ms": 4065.1,
+          "task": "FireAnimationFrame",
+          "duration": 42
+        },
+        {
+          "ms": 4065.1,
+          "task": "FunctionCall",
+          "duration": 40.8,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 4109.4,
+          "task": "Paint",
+          "duration": 2.4
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "ms": 15,
+      "task": "Paint",
+      "duration": 0.6,
+      "id": 1,
+      "clip": [
+        0,
+        0,
+        980,
+        0,
+        980,
+        1946,
+        0,
+        1946
+      ]
+    },
+    {
+      "ms": 152.5,
+      "task": "Paint",
+      "duration": 0,
+      "id": 4,
+      "el": "#document",
+      "clip": [
+        0,
+        0,
+        393,
+        0,
+        393,
+        780,
+        0,
+        780
+      ]
+    },
+    {
+      "ms": 334.7,
+      "task": "Paint",
+      "duration": 0.8,
+      "id": 4,
+      "el": "#document",
+      "clip": [
+        0,
+        0,
+        393,
+        0,
+        393,
+        838,
+        0,
+        838
+      ]
+    }
+  ]
+}

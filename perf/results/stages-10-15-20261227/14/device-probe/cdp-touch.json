@@ -1,0 +1,968 @@
+{
+  "version": 1,
+  "buildIndexSha256": "2b652c31ac780a8fba1b1d4ec453558583787565faf1e13f2bb8ed9251de0b02",
+  "started": "2026-12-26T19:00:19.161Z",
+  "mode": "cdp-touch",
+  "input": "touch",
+  "automated": true,
+  "declared": false,
+  "browserMatches": null,
+  "hardwareProven": false,
+  "classification": "desktop-CDP-emulation",
+  "platform": {
+    "userAgent": "Mozilla/5.0 (Linux; Android 13; M2101K6G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+    "platform": "Android",
+    "maxTouchPoints": 5,
+    "webdriver": false,
+    "coarse": true,
+    "reducedMotion": false
+  },
+  "startViewport": {
+    "width": 980,
+    "height": 1946,
+    "dpr": 2,
+    "zoom": 0.4010204076766968,
+    "visualWidth": 980,
+    "visualHeight": 1945.0382080078125
+  },
+  "marks": [
+    {
+      "name": "DOM",
+      "at": 358.5,
+      "path": "/components/button"
+    },
+    {
+      "name": "scripted-position",
+      "at": 359,
+      "path": "/components/button"
+    },
+    {
+      "name": "surface",
+      "at": 2166.800000011921,
+      "label": "button",
+      "width": 376,
+      "height": 250,
+      "fallback": false,
+      "record": {
+        "firstCopy": 1853.6000000238419,
+        "count": 1,
+        "at": 1853.6000000238419,
+        "context": 1
+      },
+      "filled": 36832
+    },
+    {
+      "name": "surface",
+      "at": 3342.2000000178814,
+      "label": "before-away",
+      "width": 406,
+      "height": 250,
+      "fallback": false,
+      "record": {
+        "firstCopy": 1853.6000000238419,
+        "count": 217,
+        "at": 3341.800000011921,
+        "context": 1
+      },
+      "filled": 41276
+    },
+    {
+      "name": "away",
+      "at": 7181.200000017881,
+      "top": 999,
+      "events": 15,
+      "event": "touchmove",
+      "ms": 2823.2000000178814,
+      "deleted": 7,
+      "count": 499
+    },
+    {
+      "name": "surface",
+      "at": 7998,
+      "label": "reentered",
+      "width": 406,
+      "height": 250,
+      "fallback": false,
+      "record": {
+        "firstCopy": 1853.6000000238419,
+        "count": 538,
+        "at": 7995.9000000059605,
+        "context": 1
+      },
+      "filled": 41272
+    },
+    {
+      "name": "return",
+      "at": 8001.700000017881,
+      "top": 566,
+      "events": 24,
+      "event": "touchmove"
+    },
+    {
+      "name": "theme",
+      "at": 10723.300000011921,
+      "old": "light",
+      "next": "dark"
+    },
+    {
+      "name": "scripted-router-link",
+      "at": 10723.40000000596,
+      "path": "/components/select"
+    },
+    {
+      "name": "DOM",
+      "at": 10776.40000000596,
+      "path": "/components/select"
+    },
+    {
+      "name": "scripted-position",
+      "at": 10776.40000000596,
+      "path": "/components/select"
+    },
+    {
+      "name": "scripted-position",
+      "at": 11132.700000017881,
+      "path": "/components/select"
+    },
+    {
+      "name": "surface",
+      "at": 11382.90000000596,
+      "label": "select",
+      "width": 578,
+      "height": 240,
+      "fallback": false,
+      "record": {
+        "firstCopy": 10786.100000023842,
+        "count": 26,
+        "at": 11382.700000017881,
+        "context": 1
+      },
+      "filled": 57434
+    },
+    {
+      "name": "surface",
+      "at": 13880.40000000596,
+      "label": "panel",
+      "width": 626,
+      "height": 762,
+      "fallback": false,
+      "record": {
+        "firstCopy": 13873.300000011921,
+        "count": 2,
+        "at": 13874.40000000596,
+        "context": 1
+      },
+      "filled": 242244
+    },
+    {
+      "name": "select-closed",
+      "at": 14667.700000017881,
+      "focused": true,
+      "unlocked": true
+    },
+    {
+      "name": "scripted-router-link",
+      "at": 14667.800000011921,
+      "path": "/components/slider"
+    },
+    {
+      "name": "DOM",
+      "at": 14720.100000023842,
+      "path": "/components/slider"
+    },
+    {
+      "name": "scripted-position",
+      "at": 14720.200000017881,
+      "path": "/components/slider"
+    },
+    {
+      "name": "scripted-position",
+      "at": 15022.300000011921,
+      "path": "/components/slider"
+    },
+    {
+      "name": "surface",
+      "at": 15274,
+      "label": "slider",
+      "width": 760,
+      "height": 225,
+      "fallback": false,
+      "record": {
+        "firstCopy": 14704.40000000596,
+        "count": 2,
+        "at": 14726.600000023842,
+        "context": 3
+      },
+      "filled": 17631
+    },
+    {
+      "name": "surface",
+      "at": 16848.20000001788,
+      "label": "after-higher",
+      "width": 760,
+      "height": 225,
+      "fallback": false,
+      "record": {
+        "firstCopy": 14704.40000000596,
+        "count": 381,
+        "at": 16848.100000023842,
+        "context": 3
+      },
+      "filled": 17766
+    },
+    {
+      "name": "surface",
+      "at": 18414,
+      "label": "after-lower",
+      "width": 760,
+      "height": 225,
+      "fallback": false,
+      "record": {
+        "firstCopy": 14704.40000000596,
+        "count": 882,
+        "at": 18413.80000001192,
+        "context": 3
+      },
+      "filled": 17764
+    },
+    {
+      "name": "theme",
+      "at": 19917.100000023842,
+      "old": "dark",
+      "next": "light"
+    },
+    {
+      "name": "complete",
+      "at": 19917.100000023842
+    }
+  ],
+  "steps": [
+    {
+      "step": "prepare-button",
+      "at": 94.7000000178814,
+      "path": "/components/button"
+    },
+    {
+      "step": "play",
+      "at": 2175.300000011921,
+      "path": "/components/button",
+      "retries": 0,
+      "events": [
+        {
+          "type": "pointerdown",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 2578.5,
+          "received": 2583.600000023842
+        },
+        {
+          "type": "pointerup",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 2655.300000011921,
+          "received": 2660.9000000059605
+        }
+      ],
+      "from": 0.5,
+      "to": 0.5000000545650662,
+      "ended": 2689.4000000059605
+    },
+    {
+      "step": "away",
+      "at": 3345.100000023842,
+      "path": "/components/button"
+    },
+    {
+      "step": "hold",
+      "at": 4372.800000011921,
+      "path": "/components/button"
+    },
+    {
+      "step": "return",
+      "at": 7181.200000017881,
+      "path": "/components/button"
+    },
+    {
+      "step": "pause",
+      "at": 8001.700000017881,
+      "path": "/components/button",
+      "retries": 0,
+      "events": [
+        {
+          "type": "pointerdown",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 8591.90000000596,
+          "received": 8595.40000000596
+        },
+        {
+          "type": "pointerup",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 8668.800000011921,
+          "received": 8671.200000017881
+        }
+      ],
+      "from": 0.5,
+      "to": 0.49999995039771117,
+      "ended": 8714.700000017881
+    },
+    {
+      "step": "change",
+      "at": 9036.100000023842,
+      "path": "/components/button",
+      "retries": 0,
+      "events": [
+        {
+          "type": "pointerdown",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 9336.600000023842,
+          "received": 9339.5
+        },
+        {
+          "type": "pointerup",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 9413.100000023842,
+          "received": 9414.40000000596
+        }
+      ],
+      "from": 0.5,
+      "to": 0.5,
+      "ended": 9443.600000023842
+    },
+    {
+      "step": "prepare-select",
+      "at": 10723.300000011921,
+      "path": "/components/button"
+    },
+    {
+      "step": "open",
+      "at": 11386.800000011921,
+      "path": "/components/select",
+      "retries": 0,
+      "events": [
+        {
+          "type": "pointerdown",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 11689.700000017881,
+          "received": 11695.600000023842
+        },
+        {
+          "type": "pointerup",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 11766.90000000596,
+          "received": 11773.90000000596
+        }
+      ],
+      "from": 0.5,
+      "to": 0.5000000580998648,
+      "ended": 11812.100000023842
+    },
+    {
+      "step": "choose",
+      "at": 13888.600000023842,
+      "path": "/components/select",
+      "retries": 0,
+      "events": [
+        {
+          "type": "pointerdown",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 14183.600000023842,
+          "received": 14187.40000000596
+        },
+        {
+          "type": "pointerup",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 14259.90000000596,
+          "received": 14261.300000011921
+        }
+      ],
+      "from": 0.5,
+      "to": 0.5,
+      "ended": 14301
+    },
+    {
+      "step": "prepare-slider",
+      "at": 14667.700000017881,
+      "path": "/components/select"
+    },
+    {
+      "step": "higher",
+      "at": 15277.100000023842,
+      "path": "/components/slider",
+      "initial": 40,
+      "retries": 0,
+      "events": [
+        {
+          "type": "pointerdown",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 15663,
+          "received": 15664.200000017881,
+          "submitted": 15667
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 15664.300000011921,
+          "received": 15670,
+          "submitted": 15671.90000000596
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 15693.300000011921,
+          "received": 15698.100000023842,
+          "submitted": 15699.40000000596
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 15724.90000000596,
+          "received": 15727.90000000596,
+          "submitted": 15729.5
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 15756.100000023842,
+          "received": 15760.600000023842,
+          "submitted": 15761.800000011921
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 15786.90000000596,
+          "received": 15791.90000000596,
+          "submitted": 15793.200000017881
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 15817.600000023842,
+          "received": 15823.200000017881,
+          "submitted": 15824.300000011921
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 15848.700000017881,
+          "received": 15854.40000000596,
+          "submitted": 15855.700000017881
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 15880.40000000596,
+          "received": 15885.600000023842,
+          "submitted": 15886.800000011921
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 15911.200000017881,
+          "received": 15916.800000011921,
+          "submitted": 15918.100000023842
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 15942.200000017881,
+          "received": 15948,
+          "submitted": 15949.200000017881
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 15974,
+          "received": 15979.40000000596,
+          "submitted": 15980.5
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 16006,
+          "received": 16010.600000023842,
+          "submitted": 16011.700000017881
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 16036.5,
+          "received": 16041.90000000596,
+          "submitted": 16042.90000000596
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 16067.40000000596,
+          "received": 16073.200000017881,
+          "submitted": 16074.300000011921
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 16098.40000000596,
+          "received": 16104.40000000596,
+          "submitted": 16105.600000023842
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 16129.40000000596,
+          "received": 16135.700000017881,
+          "submitted": 16136.700000017881
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 16159.800000011921,
+          "received": 16163.800000011921,
+          "submitted": 16164.800000011921
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 16190.5,
+          "received": 16195,
+          "submitted": 16196.100000023842
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 16222.200000017881,
+          "received": 16226.200000017881,
+          "submitted": 16227.40000000596
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 16252.700000017881,
+          "received": 16257.600000023842,
+          "submitted": 16258.600000023842
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 16283.700000017881,
+          "received": 16288.800000011921,
+          "submitted": 16289.90000000596
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 16314.40000000596,
+          "received": 16320,
+          "submitted": 16321.100000023842
+        },
+        {
+          "type": "pointerup",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 16346.200000017881,
+          "received": 16349.700000017881,
+          "submitted": 16351.40000000596
+        }
+      ],
+      "from": 0.4,
+      "to": 0.85,
+      "ended": 16395.70000001788,
+      "final": 85,
+      "moveToCopy": {
+        "count": 22,
+        "validClock": true,
+        "medianMs": 6.4000000059604645,
+        "p95Ms": 7.295000012218952,
+        "captureToCopyMs": 1.1500000059604645
+      }
+    },
+    {
+      "step": "lower",
+      "at": 16850.5,
+      "path": "/components/slider",
+      "initial": 85,
+      "retries": 0,
+      "events": [
+        {
+          "type": "pointerdown",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17263.20000001788,
+          "received": 17264.5,
+          "submitted": 17266.90000000596
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17264.80000001192,
+          "received": 17269.90000000596,
+          "submitted": 17271.100000023842
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17293.600000023842,
+          "received": 17296.40000000596,
+          "submitted": 17298.30000001192
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17324.70000001788,
+          "received": 17329.40000000596,
+          "submitted": 17330.600000023842
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17355.90000000596,
+          "received": 17360.600000023842,
+          "submitted": 17361.70000001788
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17387.80000001192,
+          "received": 17392,
+          "submitted": 17393.30000001192
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17418.40000000596,
+          "received": 17423.100000023842,
+          "submitted": 17424.100000023842
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17449.80000001192,
+          "received": 17454.40000000596,
+          "submitted": 17455.40000000596
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17480.90000000596,
+          "received": 17485.600000023842,
+          "submitted": 17486.80000001192
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17510.90000000596,
+          "received": 17516.80000001192,
+          "submitted": 17517.90000000596
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17541.600000023842,
+          "received": 17545,
+          "submitted": 17546
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17572.80000001192,
+          "received": 17576.20000001788,
+          "submitted": 17577.30000001192
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17603.90000000596,
+          "received": 17607.40000000596,
+          "submitted": 17608.5
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17635.90000000596,
+          "received": 17641.90000000596,
+          "submitted": 17643
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17667,
+          "received": 17673.100000023842,
+          "submitted": 17674.20000001788
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17697.600000023842,
+          "received": 17701.30000001192,
+          "submitted": 17702.30000001192
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17728.20000001788,
+          "received": 17732.600000023842,
+          "submitted": 17733.600000023842
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17759.30000001192,
+          "received": 17763.70000001788,
+          "submitted": 17764.90000000596
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17790.70000001788,
+          "received": 17795,
+          "submitted": 17796.100000023842
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17821.20000001788,
+          "received": 17826.20000001788,
+          "submitted": 17827.30000001192
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17852.100000023842,
+          "received": 17857.5,
+          "submitted": 17858.5
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17882.600000023842,
+          "received": 17888.70000001788,
+          "submitted": 17889.80000001192
+        },
+        {
+          "type": "pointermove",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17913.30000001192,
+          "received": 17916.80000001192,
+          "submitted": 17917.90000000596
+        },
+        {
+          "type": "pointerup",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 17944.30000001192,
+          "received": 17946.20000001788,
+          "submitted": 17948.20000001788
+        }
+      ],
+      "from": 0.85,
+      "to": 0.1799999952316284,
+      "ended": 17961.80000001192,
+      "final": 18,
+      "moveToCopy": {
+        "count": 22,
+        "validClock": true,
+        "medianMs": 5.6500000059604645,
+        "p95Ms": 7.194999988377094,
+        "captureToCopyMs": 1.0999999940395355
+      }
+    },
+    {
+      "step": "restore",
+      "at": 18416.40000000596,
+      "path": "/components/slider",
+      "retries": 0,
+      "events": [
+        {
+          "type": "pointerdown",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 18733,
+          "received": 18736.40000000596
+        },
+        {
+          "type": "pointerup",
+          "input": "touch",
+          "trusted": true,
+          "stamp": 18810.20000001788,
+          "received": 18811.100000023842
+        }
+      ],
+      "from": 0.5,
+      "to": 0.5,
+      "ended": 18838
+    }
+  ],
+  "contexts": [
+    {
+      "id": 1,
+      "created": 280.30000001192093,
+      "draws": 2764,
+      "copies": 2073,
+      "lost": 0,
+      "restored": 0,
+      "firstDraw": 1296.4000000059605,
+      "lostNow": false,
+      "error": 0,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "WebKit WebGL",
+      "unmaskedRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": 2,
+      "created": 9418.300000011921,
+      "draws": 1737,
+      "copies": 0,
+      "lost": 0,
+      "restored": 0,
+      "firstDraw": 9618.200000017881,
+      "lostNow": false,
+      "error": 0,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "WebKit WebGL",
+      "unmaskedRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": 3,
+      "created": 10756.100000023842,
+      "draws": 1061,
+      "copies": 1061,
+      "lost": 0,
+      "restored": 0,
+      "firstDraw": 10803.200000017881,
+      "lostNow": false,
+      "error": 0,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "WebKit WebGL",
+      "unmaskedRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "blockedRequests": 1,
+  "notes": [
+    "Direct top-level document. The local server sends no-store. Existing browser, operating-system and GPU caches may be warm.",
+    "The site HTML includes an early probe. No CPU throttling. Driver identification can be masked.",
+    "Input-to-copy measures the return of drawImage on the selected canvas, not the physical presentation time.",
+    "Verified event pairs can be supplied by CDP. Device and browser declarations are operator statements, not attestation.",
+    "Only navigation and initial positioning are scripted. Scenario actions require trusted pointer or scroll input.",
+    "Physical hardware acceleration and device identity are not proven by this test."
+  ],
+  "status": "passed",
+  "startup": {
+    "probeStartMs": 72.80000001192093,
+    "firstButtonCopyMs": 1853.6000000238419,
+    "firstButtonReadyObservedMs": 1863.800000011921,
+    "paints": [
+      {
+        "name": "first-paint",
+        "start": 592
+      },
+      {
+        "name": "first-contentful-paint",
+        "start": 592
+      }
+    ],
+    "navigationType": "navigate",
+    "responseStartMs": 61.70000001788139,
+    "domContentLoadedMs": 94.7000000178814,
+    "scripts": 14,
+    "jsTransferBytes": 1309438,
+    "scriptsWithoutTransferSize": 0
+  },
+  "initialTheme": "light",
+  "glAttempts": 3,
+  "textureDeleteCalls": 40,
+  "endViewport": {
+    "width": 393,
+    "height": 780,
+    "dpr": 2,
+    "zoom": 1,
+    "visualWidth": 393,
+    "visualHeight": 780
+  },
+  "longFrameIntervals": [
+    {
+      "at": 288.1,
+      "ms": 71.90000000000003,
+      "step": "prepare-button"
+    },
+    {
+      "at": 585,
+      "ms": 290.7,
+      "step": "prepare-button"
+    },
+    {
+      "at": 728.7,
+      "ms": 134.4000000000001,
+      "step": "prepare-button"
+    },
+    {
+      "at": 1297.6,
+      "ms": 97,
+      "step": "prepare-button"
+    },
+    {
+      "at": 1369.4,
+      "ms": 68.80000000000018,
+      "step": "prepare-button"
+    },
+    {
+      "at": 3947.6,
+      "ms": 59.29999999999973,
+      "step": "away"
+    }
+  ],
+  "finished": "2026-12-26T19:00:39.006Z",
+  "elapsedMs": 19845.40000000596,
+  "lastStep": "settling"
+}

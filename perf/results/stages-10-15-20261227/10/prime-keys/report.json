@@ -1,0 +1,1024 @@
+{
+  "sources": {
+    "a": "./perf/out/assembly/src/components",
+    "b": "./perf/out/p10-prime/src/components"
+  },
+  "policies": {
+    "a": {
+      "idle": false,
+      "min": null,
+      "max": null,
+      "ungrouped": false,
+      "single": false,
+      "omitWarmCanvas": false
+    },
+    "b": {
+      "idle": true,
+      "min": 40,
+      "max": 96,
+      "ungrouped": true,
+      "single": true,
+      "omitWarmCanvas": true
+    }
+  },
+  "selected": [
+    {
+      "name": "keys",
+      "mode": "keys",
+      "n": 80
+    }
+  ],
+  "rounds": 1,
+  "hold": 1600,
+  "sides": [
+    "a",
+    "b"
+  ],
+  "expected": 2,
+  "started": "2026-12-26T21:20:04.026Z",
+  "valid": true,
+  "errors": [],
+  "records": [
+    {
+      "id": "keys-1-a",
+      "side": "a",
+      "round": 1,
+      "scenario": {
+        "name": "keys",
+        "mode": "keys",
+        "n": 80
+      },
+      "console": [],
+      "failures": [],
+      "glErrors": [],
+      "valid": true,
+      "opened": [
+        {
+          "ids": 81,
+          "disabled": "true",
+          "selected": 0,
+          "initial": "Updated city",
+          "last": "New city",
+          "focus": "select-item"
+        }
+      ],
+      "sent": [
+        {
+          "trigger": "document.querySelector(\"#submit\")",
+          "type": "touchStart",
+          "stamp": 1798320009526,
+          "x": 131.5,
+          "y": 202
+        },
+        {
+          "trigger": "document.querySelector(\"#submit\")",
+          "type": "touchEnd",
+          "stamp": 1798320009576,
+          "x": 131.5,
+          "y": 202
+        }
+      ],
+      "evidence": {
+        "idleTasks": [],
+        "pulseDuringIdle": null,
+        "fastBeforeReady": null,
+        "trusted": true
+      },
+      "metrics": {
+        "load.mounted": 398.5,
+        "load.firstReady": 1115.5,
+        "load.firstContentfulPaint": 504,
+        "load.longCount": 2,
+        "load.longMax": 317.5,
+        "load.longTotal": 412.5,
+        "load.blocking": 312.5,
+        "load.rafGapOver25": 96.6,
+        "load.loafBlocking": 348.4,
+        "beforeReady.longCount": 2,
+        "beforeReady.longMax": 317.5,
+        "beforeReady.longTotal": 410.3,
+        "beforeReady.blocking": 310.3,
+        "beforeReady.rafGapOver25": 92.8,
+        "beforeReady.loafBlocking": 348.4,
+        "afterReady.longCount": 1,
+        "afterReady.longMax": 2.2,
+        "afterReady.longTotal": 2.2,
+        "afterReady.blocking": 0,
+        "afterReady.rafGapOver25": 3.8,
+        "afterReady.loafBlocking": 44.3,
+        "idle.calls": 0,
+        "idle.callbackMax": 0,
+        "idle.microtaskMax": 0,
+        "idle.nextTaskMax": 0,
+        "idle.longMax": 0,
+        "idle.longTotal": 0,
+        "idle.longCount": 0,
+        "idle.blocking": 0,
+        "warm.dom": 24,
+        "warm.options": 0,
+        "warm.panelCanvases": 0,
+        "warm.nodes": 79,
+        "warm.listeners": 59,
+        "warm.heapMiB": 3.34,
+        "warm.scriptMs": 546.14,
+        "warm.layoutMs": 47.14,
+        "closed.dom": 194,
+        "closed.options": 81,
+        "closed.panelCanvases": 1,
+        "closed.nodes": 428,
+        "closed.listeners": 422,
+        "closed.heapMiB": 5.49,
+        "closed.scriptMs": 715.1,
+        "closed.layoutMs": 102.83,
+        "removed.dom": 17,
+        "removed.options": 0,
+        "removed.panelCanvases": 0,
+        "removed.nodes": 428,
+        "removed.listeners": 439,
+        "removed.heapMiB": 5.67,
+        "removed.scriptMs": 804.01,
+        "removed.layoutMs": 105.43
+      },
+      "raw": "./perf/out/night/prime-keys/samples/keys-1-a.json"
+    },
+    {
+      "id": "keys-1-b",
+      "side": "b",
+      "round": 1,
+      "scenario": {
+        "name": "keys",
+        "mode": "keys",
+        "n": 80
+      },
+      "console": [],
+      "failures": [],
+      "glErrors": [],
+      "valid": true,
+      "opened": [
+        {
+          "ids": 81,
+          "disabled": "true",
+          "selected": 0,
+          "initial": "Updated city",
+          "last": "New city",
+          "focus": "select-item"
+        }
+      ],
+      "sent": [
+        {
+          "trigger": "document.querySelector(\"#submit\")",
+          "type": "touchStart",
+          "stamp": 1798320014104,
+          "x": 131.5,
+          "y": 202
+        },
+        {
+          "trigger": "document.querySelector(\"#submit\")",
+          "type": "touchEnd",
+          "stamp": 1798320014150,
+          "x": 131.5,
+          "y": 202
+        }
+      ],
+      "evidence": {
+        "idleTasks": [
+          {
+            "t": 1121.0999999940395,
+            "d": 143,
+            "name": "self"
+          }
+        ],
+        "pulseDuringIdle": null,
+        "fastBeforeReady": null,
+        "trusted": true
+      },
+      "metrics": {
+        "load.mounted": 373.2,
+        "load.firstReady": 1111.7,
+        "load.firstContentfulPaint": 492,
+        "load.longCount": 3,
+        "load.longMax": 294.6,
+        "load.longTotal": 520.6,
+        "load.blocking": 370.6,
+        "load.rafGapOver25": 144.1,
+        "load.loafBlocking": 420.4,
+        "beforeReady.longCount": 2,
+        "beforeReady.longMax": 294.6,
+        "beforeReady.longTotal": 373.3,
+        "beforeReady.blocking": 273.3,
+        "beforeReady.rafGapOver25": 78.6,
+        "beforeReady.loafBlocking": 320.3,
+        "afterReady.longCount": 2,
+        "afterReady.longMax": 143,
+        "afterReady.longTotal": 147.3,
+        "afterReady.blocking": 93,
+        "afterReady.rafGapOver25": 144.1,
+        "afterReady.loafBlocking": 131.5,
+        "idle.calls": 1,
+        "idle.callbackMax": 0.9,
+        "idle.microtaskMax": 129.8,
+        "idle.nextTaskMax": 152.9,
+        "idle.longMax": 143,
+        "idle.longTotal": 143,
+        "idle.longCount": 1,
+        "idle.blocking": 93,
+        "warm.dom": 189,
+        "warm.options": 80,
+        "warm.panelCanvases": 0,
+        "warm.nodes": 418,
+        "warm.listeners": 382,
+        "warm.heapMiB": 4.7,
+        "warm.scriptMs": 536.7,
+        "warm.layoutMs": 51,
+        "closed.dom": 191,
+        "closed.options": 81,
+        "closed.panelCanvases": 0,
+        "closed.nodes": 434,
+        "closed.listeners": 425,
+        "closed.heapMiB": 6.49,
+        "closed.scriptMs": 702.23,
+        "closed.layoutMs": 116.4,
+        "removed.dom": 17,
+        "removed.options": 0,
+        "removed.panelCanvases": 0,
+        "removed.nodes": 439,
+        "removed.listeners": 447,
+        "removed.heapMiB": 6.89,
+        "removed.scriptMs": 785.24,
+        "removed.layoutMs": 117.64
+      },
+      "raw": "./perf/out/night/prime-keys/samples/keys-1-b.json"
+    }
+  ],
+  "notes": [
+    "Production fixture, new Chrome profile for each measurement. No forced GC, no forced GL completion.",
+    "All timings are in milliseconds. Idle cost includes the microtask checkpoint and observed long tasks overlapping app idle callbacks.",
+    "The pulse is an independent trusted touch on a counter, dispatched at app idle callback entry or native idle after readiness if no callback exists.",
+    "The fast case dispatches a trusted touch immediately after Vue mounts. Check fastBeforeReady to establish actual event ordering.",
+    "Guard uses held idle registrations and simulated visibility for deterministic cancellation. The hidden case records real/synthetic visibility separately.",
+    "Browser DOM counters may include detached nodes. UI.dom and UI.options count attached HTML elements and option nodes.",
+    "Single samples are diagnostics. Verdicts are omitted unless at least four matched pairs are valid."
+  ],
+  "profile": {
+    "width": 393,
+    "height": 780,
+    "dpr": 2,
+    "cpu": 6,
+    "userAgent": "Mozilla/5.0 (Linux; Android 13; M2101K6G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+  },
+  "results": {
+    "keys": {
+      "expected": 1,
+      "validPairs": 1,
+      "failures": [],
+      "a": {
+        "load.mounted": {
+          "n": 1,
+          "median": 398.5,
+          "mad": 0,
+          "min": 398.5,
+          "max": 398.5
+        },
+        "load.firstReady": {
+          "n": 1,
+          "median": 1115.5,
+          "mad": 0,
+          "min": 1115.5,
+          "max": 1115.5
+        },
+        "load.firstContentfulPaint": {
+          "n": 1,
+          "median": 504,
+          "mad": 0,
+          "min": 504,
+          "max": 504
+        },
+        "load.longCount": {
+          "n": 1,
+          "median": 2,
+          "mad": 0,
+          "min": 2,
+          "max": 2
+        },
+        "load.longMax": {
+          "n": 1,
+          "median": 317.5,
+          "mad": 0,
+          "min": 317.5,
+          "max": 317.5
+        },
+        "load.longTotal": {
+          "n": 1,
+          "median": 412.5,
+          "mad": 0,
+          "min": 412.5,
+          "max": 412.5
+        },
+        "load.blocking": {
+          "n": 1,
+          "median": 312.5,
+          "mad": 0,
+          "min": 312.5,
+          "max": 312.5
+        },
+        "load.rafGapOver25": {
+          "n": 1,
+          "median": 96.6,
+          "mad": 0,
+          "min": 96.6,
+          "max": 96.6
+        },
+        "load.loafBlocking": {
+          "n": 1,
+          "median": 348.4,
+          "mad": 0,
+          "min": 348.4,
+          "max": 348.4
+        },
+        "beforeReady.longCount": {
+          "n": 1,
+          "median": 2,
+          "mad": 0,
+          "min": 2,
+          "max": 2
+        },
+        "beforeReady.longMax": {
+          "n": 1,
+          "median": 317.5,
+          "mad": 0,
+          "min": 317.5,
+          "max": 317.5
+        },
+        "beforeReady.longTotal": {
+          "n": 1,
+          "median": 410.3,
+          "mad": 0,
+          "min": 410.3,
+          "max": 410.3
+        },
+        "beforeReady.blocking": {
+          "n": 1,
+          "median": 310.3,
+          "mad": 0,
+          "min": 310.3,
+          "max": 310.3
+        },
+        "beforeReady.rafGapOver25": {
+          "n": 1,
+          "median": 92.8,
+          "mad": 0,
+          "min": 92.8,
+          "max": 92.8
+        },
+        "beforeReady.loafBlocking": {
+          "n": 1,
+          "median": 348.4,
+          "mad": 0,
+          "min": 348.4,
+          "max": 348.4
+        },
+        "afterReady.longCount": {
+          "n": 1,
+          "median": 1,
+          "mad": 0,
+          "min": 1,
+          "max": 1
+        },
+        "afterReady.longMax": {
+          "n": 1,
+          "median": 2.2,
+          "mad": 0,
+          "min": 2.2,
+          "max": 2.2
+        },
+        "afterReady.longTotal": {
+          "n": 1,
+          "median": 2.2,
+          "mad": 0,
+          "min": 2.2,
+          "max": 2.2
+        },
+        "afterReady.blocking": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "afterReady.rafGapOver25": {
+          "n": 1,
+          "median": 3.8,
+          "mad": 0,
+          "min": 3.8,
+          "max": 3.8
+        },
+        "afterReady.loafBlocking": {
+          "n": 1,
+          "median": 44.3,
+          "mad": 0,
+          "min": 44.3,
+          "max": 44.3
+        },
+        "idle.calls": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "idle.callbackMax": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "idle.microtaskMax": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "idle.nextTaskMax": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "idle.longMax": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "idle.longTotal": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "idle.longCount": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "idle.blocking": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "warm.dom": {
+          "n": 1,
+          "median": 24,
+          "mad": 0,
+          "min": 24,
+          "max": 24
+        },
+        "warm.options": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "warm.panelCanvases": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "warm.nodes": {
+          "n": 1,
+          "median": 79,
+          "mad": 0,
+          "min": 79,
+          "max": 79
+        },
+        "warm.listeners": {
+          "n": 1,
+          "median": 59,
+          "mad": 0,
+          "min": 59,
+          "max": 59
+        },
+        "warm.heapMiB": {
+          "n": 1,
+          "median": 3.34,
+          "mad": 0,
+          "min": 3.34,
+          "max": 3.34
+        },
+        "warm.scriptMs": {
+          "n": 1,
+          "median": 546.14,
+          "mad": 0,
+          "min": 546.14,
+          "max": 546.14
+        },
+        "warm.layoutMs": {
+          "n": 1,
+          "median": 47.14,
+          "mad": 0,
+          "min": 47.14,
+          "max": 47.14
+        },
+        "closed.dom": {
+          "n": 1,
+          "median": 194,
+          "mad": 0,
+          "min": 194,
+          "max": 194
+        },
+        "closed.options": {
+          "n": 1,
+          "median": 81,
+          "mad": 0,
+          "min": 81,
+          "max": 81
+        },
+        "closed.panelCanvases": {
+          "n": 1,
+          "median": 1,
+          "mad": 0,
+          "min": 1,
+          "max": 1
+        },
+        "closed.nodes": {
+          "n": 1,
+          "median": 428,
+          "mad": 0,
+          "min": 428,
+          "max": 428
+        },
+        "closed.listeners": {
+          "n": 1,
+          "median": 422,
+          "mad": 0,
+          "min": 422,
+          "max": 422
+        },
+        "closed.heapMiB": {
+          "n": 1,
+          "median": 5.49,
+          "mad": 0,
+          "min": 5.49,
+          "max": 5.49
+        },
+        "closed.scriptMs": {
+          "n": 1,
+          "median": 715.1,
+          "mad": 0,
+          "min": 715.1,
+          "max": 715.1
+        },
+        "closed.layoutMs": {
+          "n": 1,
+          "median": 102.83,
+          "mad": 0,
+          "min": 102.83,
+          "max": 102.83
+        },
+        "removed.dom": {
+          "n": 1,
+          "median": 17,
+          "mad": 0,
+          "min": 17,
+          "max": 17
+        },
+        "removed.options": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "removed.panelCanvases": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "removed.nodes": {
+          "n": 1,
+          "median": 428,
+          "mad": 0,
+          "min": 428,
+          "max": 428
+        },
+        "removed.listeners": {
+          "n": 1,
+          "median": 439,
+          "mad": 0,
+          "min": 439,
+          "max": 439
+        },
+        "removed.heapMiB": {
+          "n": 1,
+          "median": 5.67,
+          "mad": 0,
+          "min": 5.67,
+          "max": 5.67
+        },
+        "removed.scriptMs": {
+          "n": 1,
+          "median": 804.01,
+          "mad": 0,
+          "min": 804.01,
+          "max": 804.01
+        },
+        "removed.layoutMs": {
+          "n": 1,
+          "median": 105.43,
+          "mad": 0,
+          "min": 105.43,
+          "max": 105.43
+        }
+      },
+      "b": {
+        "load.mounted": {
+          "n": 1,
+          "median": 373.2,
+          "mad": 0,
+          "min": 373.2,
+          "max": 373.2
+        },
+        "load.firstReady": {
+          "n": 1,
+          "median": 1111.7,
+          "mad": 0,
+          "min": 1111.7,
+          "max": 1111.7
+        },
+        "load.firstContentfulPaint": {
+          "n": 1,
+          "median": 492,
+          "mad": 0,
+          "min": 492,
+          "max": 492
+        },
+        "load.longCount": {
+          "n": 1,
+          "median": 3,
+          "mad": 0,
+          "min": 3,
+          "max": 3
+        },
+        "load.longMax": {
+          "n": 1,
+          "median": 294.6,
+          "mad": 0,
+          "min": 294.6,
+          "max": 294.6
+        },
+        "load.longTotal": {
+          "n": 1,
+          "median": 520.6,
+          "mad": 0,
+          "min": 520.6,
+          "max": 520.6
+        },
+        "load.blocking": {
+          "n": 1,
+          "median": 370.6,
+          "mad": 0,
+          "min": 370.6,
+          "max": 370.6
+        },
+        "load.rafGapOver25": {
+          "n": 1,
+          "median": 144.1,
+          "mad": 0,
+          "min": 144.1,
+          "max": 144.1
+        },
+        "load.loafBlocking": {
+          "n": 1,
+          "median": 420.4,
+          "mad": 0,
+          "min": 420.4,
+          "max": 420.4
+        },
+        "beforeReady.longCount": {
+          "n": 1,
+          "median": 2,
+          "mad": 0,
+          "min": 2,
+          "max": 2
+        },
+        "beforeReady.longMax": {
+          "n": 1,
+          "median": 294.6,
+          "mad": 0,
+          "min": 294.6,
+          "max": 294.6
+        },
+        "beforeReady.longTotal": {
+          "n": 1,
+          "median": 373.3,
+          "mad": 0,
+          "min": 373.3,
+          "max": 373.3
+        },
+        "beforeReady.blocking": {
+          "n": 1,
+          "median": 273.3,
+          "mad": 0,
+          "min": 273.3,
+          "max": 273.3
+        },
+        "beforeReady.rafGapOver25": {
+          "n": 1,
+          "median": 78.6,
+          "mad": 0,
+          "min": 78.6,
+          "max": 78.6
+        },
+        "beforeReady.loafBlocking": {
+          "n": 1,
+          "median": 320.3,
+          "mad": 0,
+          "min": 320.3,
+          "max": 320.3
+        },
+        "afterReady.longCount": {
+          "n": 1,
+          "median": 2,
+          "mad": 0,
+          "min": 2,
+          "max": 2
+        },
+        "afterReady.longMax": {
+          "n": 1,
+          "median": 143,
+          "mad": 0,
+          "min": 143,
+          "max": 143
+        },
+        "afterReady.longTotal": {
+          "n": 1,
+          "median": 147.3,
+          "mad": 0,
+          "min": 147.3,
+          "max": 147.3
+        },
+        "afterReady.blocking": {
+          "n": 1,
+          "median": 93,
+          "mad": 0,
+          "min": 93,
+          "max": 93
+        },
+        "afterReady.rafGapOver25": {
+          "n": 1,
+          "median": 144.1,
+          "mad": 0,
+          "min": 144.1,
+          "max": 144.1
+        },
+        "afterReady.loafBlocking": {
+          "n": 1,
+          "median": 131.5,
+          "mad": 0,
+          "min": 131.5,
+          "max": 131.5
+        },
+        "idle.calls": {
+          "n": 1,
+          "median": 1,
+          "mad": 0,
+          "min": 1,
+          "max": 1
+        },
+        "idle.callbackMax": {
+          "n": 1,
+          "median": 0.9,
+          "mad": 0,
+          "min": 0.9,
+          "max": 0.9
+        },
+        "idle.microtaskMax": {
+          "n": 1,
+          "median": 129.8,
+          "mad": 0,
+          "min": 129.8,
+          "max": 129.8
+        },
+        "idle.nextTaskMax": {
+          "n": 1,
+          "median": 152.9,
+          "mad": 0,
+          "min": 152.9,
+          "max": 152.9
+        },
+        "idle.longMax": {
+          "n": 1,
+          "median": 143,
+          "mad": 0,
+          "min": 143,
+          "max": 143
+        },
+        "idle.longTotal": {
+          "n": 1,
+          "median": 143,
+          "mad": 0,
+          "min": 143,
+          "max": 143
+        },
+        "idle.longCount": {
+          "n": 1,
+          "median": 1,
+          "mad": 0,
+          "min": 1,
+          "max": 1
+        },
+        "idle.blocking": {
+          "n": 1,
+          "median": 93,
+          "mad": 0,
+          "min": 93,
+          "max": 93
+        },
+        "warm.dom": {
+          "n": 1,
+          "median": 189,
+          "mad": 0,
+          "min": 189,
+          "max": 189
+        },
+        "warm.options": {
+          "n": 1,
+          "median": 80,
+          "mad": 0,
+          "min": 80,
+          "max": 80
+        },
+        "warm.panelCanvases": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "warm.nodes": {
+          "n": 1,
+          "median": 418,
+          "mad": 0,
+          "min": 418,
+          "max": 418
+        },
+        "warm.listeners": {
+          "n": 1,
+          "median": 382,
+          "mad": 0,
+          "min": 382,
+          "max": 382
+        },
+        "warm.heapMiB": {
+          "n": 1,
+          "median": 4.7,
+          "mad": 0,
+          "min": 4.7,
+          "max": 4.7
+        },
+        "warm.scriptMs": {
+          "n": 1,
+          "median": 536.7,
+          "mad": 0,
+          "min": 536.7,
+          "max": 536.7
+        },
+        "warm.layoutMs": {
+          "n": 1,
+          "median": 51,
+          "mad": 0,
+          "min": 51,
+          "max": 51
+        },
+        "closed.dom": {
+          "n": 1,
+          "median": 191,
+          "mad": 0,
+          "min": 191,
+          "max": 191
+        },
+        "closed.options": {
+          "n": 1,
+          "median": 81,
+          "mad": 0,
+          "min": 81,
+          "max": 81
+        },
+        "closed.panelCanvases": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "closed.nodes": {
+          "n": 1,
+          "median": 434,
+          "mad": 0,
+          "min": 434,
+          "max": 434
+        },
+        "closed.listeners": {
+          "n": 1,
+          "median": 425,
+          "mad": 0,
+          "min": 425,
+          "max": 425
+        },
+        "closed.heapMiB": {
+          "n": 1,
+          "median": 6.49,
+          "mad": 0,
+          "min": 6.49,
+          "max": 6.49
+        },
+        "closed.scriptMs": {
+          "n": 1,
+          "median": 702.23,
+          "mad": 0,
+          "min": 702.23,
+          "max": 702.23
+        },
+        "closed.layoutMs": {
+          "n": 1,
+          "median": 116.4,
+          "mad": 0,
+          "min": 116.4,
+          "max": 116.4
+        },
+        "removed.dom": {
+          "n": 1,
+          "median": 17,
+          "mad": 0,
+          "min": 17,
+          "max": 17
+        },
+        "removed.options": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "removed.panelCanvases": {
+          "n": 1,
+          "median": 0,
+          "mad": 0,
+          "min": 0,
+          "max": 0
+        },
+        "removed.nodes": {
+          "n": 1,
+          "median": 439,
+          "mad": 0,
+          "min": 439,
+          "max": 439
+        },
+        "removed.listeners": {
+          "n": 1,
+          "median": 447,
+          "mad": 0,
+          "min": 447,
+          "max": 447
+        },
+        "removed.heapMiB": {
+          "n": 1,
+          "median": 6.89,
+          "mad": 0,
+          "min": 6.89,
+          "max": 6.89
+        },
+        "removed.scriptMs": {
+          "n": 1,
+          "median": 785.24,
+          "mad": 0,
+          "min": 785.24,
+          "max": 785.24
+        },
+        "removed.layoutMs": {
+          "n": 1,
+          "median": 117.64,
+          "mad": 0,
+          "min": 117.64,
+          "max": 117.64
+        }
+      },
+      "comparison": null
+    }
+  },
+  "ended": "2026-12-26T21:20:15.065Z"
+}

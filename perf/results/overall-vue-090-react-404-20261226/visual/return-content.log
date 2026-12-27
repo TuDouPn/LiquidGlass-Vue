@@ -1,0 +1,12 @@
+node perf/kit/pixels.mjs perf\out\p9\vis\return\a perf\out\p9\vis\return\b --empty-placeholders --json perf\results\overall-vue-090-react-404-20261226\visual\return-content.json
+reference: perf\out\p9\vis\return\a
+other:     perf\out\p9\vis\return\b
+
+page                     at rest      in motion
+button@2x                0 of 1       6/7 frames, 174 px, ≤1, canvases 6  (f2 29px ≤1 @696,483 24x48)
+select@2x                0 of 1       6/7 frames, 296 px, ≤1, canvases 6  (f2 49px ≤1 @55,482 665x49)
+slider@2x                0 of 1       0 of 7
+tabs@2x                  0 of 1       6/7 frames, 272 px, ≤1, canvases 6  (f2 45px ≤1 @55,483 665x48)
+
+4 page(s), 32 frames: 18 DIFFER; noise px (where the references disagree with each other) 0
+Frames with only empty canvas size changes in their canvas list: 14

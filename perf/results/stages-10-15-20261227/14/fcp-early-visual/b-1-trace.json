@@ -1,0 +1,572 @@
+{
+  "marks": [
+    {
+      "ms": 274.3,
+      "task": "firstMeaningfulPaintCandidate",
+      "duration": 0,
+      "data": {
+        "navigationId": "35253211727DCD0D072BEDC50CFCC72E"
+      }
+    },
+    {
+      "ms": 274.3,
+      "task": "firstPaint",
+      "duration": 0,
+      "data": {
+        "navigationId": "35253211727DCD0D072BEDC50CFCC72E"
+      }
+    },
+    {
+      "ms": 297.9,
+      "task": "MarkDOMContent",
+      "duration": 0,
+      "data": {
+        "frame": "5E9A4FC195A33C33681ACD7C79B51A57",
+        "isMainFrame": true,
+        "isOutermostMainFrame": true,
+        "page": "5E9A4FC195A33C33681ACD7C79B51A57"
+      }
+    },
+    {
+      "ms": 349.3,
+      "task": "firstMeaningfulPaintCandidate",
+      "duration": 0,
+      "data": {
+        "navigationId": "35253211727DCD0D072BEDC50CFCC72E"
+      }
+    },
+    {
+      "ms": 349.3,
+      "task": "firstContentfulPaint",
+      "duration": 0,
+      "data": {
+        "navigationId": "35253211727DCD0D072BEDC50CFCC72E"
+      }
+    },
+    {
+      "ms": 353.2,
+      "task": "MarkLoad",
+      "duration": 0,
+      "data": {
+        "frame": "5E9A4FC195A33C33681ACD7C79B51A57",
+        "isMainFrame": true,
+        "isOutermostMainFrame": true,
+        "page": "5E9A4FC195A33C33681ACD7C79B51A57"
+      }
+    },
+    {
+      "ms": 2039.9,
+      "task": "firstMeaningfulPaintCandidate",
+      "duration": 0,
+      "data": {
+        "navigationId": "35253211727DCD0D072BEDC50CFCC72E"
+      }
+    },
+    {
+      "ms": 2039.9,
+      "task": "largestContentfulPaint::Candidate",
+      "duration": 0,
+      "data": {
+        "candidateIndex": 1,
+        "isMainFrame": true,
+        "isOutermostMainFrame": true,
+        "navigationId": "35253211727DCD0D072BEDC50CFCC72E",
+        "nodeId": 14,
+        "nodeName": "text",
+        "performanceTimelineNavigationId": 7758,
+        "size": 13801,
+        "type": "text"
+      }
+    },
+    {
+      "ms": 3375.7,
+      "task": "MarkDOMContent",
+      "duration": 0,
+      "data": {
+        "frame": "9B76BD28D7105ED024125047C39AD044",
+        "isMainFrame": true,
+        "isOutermostMainFrame": true,
+        "page": "9B76BD28D7105ED024125047C39AD044"
+      }
+    },
+    {
+      "ms": 3377.2,
+      "task": "MarkLoad",
+      "duration": 0,
+      "data": {
+        "frame": "9B76BD28D7105ED024125047C39AD044",
+        "isMainFrame": true,
+        "isOutermostMainFrame": true,
+        "page": "9B76BD28D7105ED024125047C39AD044"
+      }
+    },
+    {
+      "ms": 3386.9,
+      "task": "MarkDOMContent",
+      "duration": 0,
+      "data": {
+        "frame": "34C8F2B902C4398C358D3D245F323E48",
+        "isMainFrame": true,
+        "isOutermostMainFrame": true,
+        "page": "34C8F2B902C4398C358D3D245F323E48"
+      }
+    },
+    {
+      "ms": 3388.1,
+      "task": "MarkLoad",
+      "duration": 0,
+      "data": {
+        "frame": "34C8F2B902C4398C358D3D245F323E48",
+        "isMainFrame": true,
+        "isOutermostMainFrame": true,
+        "page": "34C8F2B902C4398C358D3D245F323E48"
+      }
+    },
+    {
+      "ms": 4202.5,
+      "task": "largestContentfulPaint::Candidate",
+      "duration": 0,
+      "data": {
+        "candidateIndex": 2,
+        "isMainFrame": true,
+        "isOutermostMainFrame": true,
+        "navigationId": "35253211727DCD0D072BEDC50CFCC72E",
+        "nodeId": 33,
+        "nodeName": "P",
+        "performanceTimelineNavigationId": 7758,
+        "size": 24480,
+        "type": "text"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "ms": 190.5,
+      "task": "RunTask",
+      "duration": 112.7,
+      "parts": [
+        {
+          "ms": 190.7,
+          "task": "v8.evaluateModule",
+          "duration": 83,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 273.7,
+          "task": "RunMicrotasks",
+          "duration": 23.5
+        },
+        {
+          "ms": 297.9,
+          "task": "UpdateLayoutTree",
+          "duration": 3.6
+        }
+      ]
+    },
+    {
+      "ms": 364.5,
+      "task": "RunTask",
+      "duration": 1105.3,
+      "parts": [
+        {
+          "ms": 379.1,
+          "task": "RunMicrotasks",
+          "duration": 1089
+        },
+        {
+          "ms": 878.3,
+          "task": "Layout",
+          "duration": 354.1
+        },
+        {
+          "ms": 806,
+          "task": "UpdateLayoutTree",
+          "duration": 63.8
+        },
+        {
+          "ms": 365.1,
+          "task": "v8.evaluateModule",
+          "duration": 13.8,
+          "url": "HomeView-BpRRbEbr.js"
+        },
+        {
+          "ms": 1254.8,
+          "task": "UpdateLayoutTree",
+          "duration": 9.5
+        },
+        {
+          "ms": 1342.1,
+          "task": "UpdateLayoutTree",
+          "duration": 7.1
+        },
+        {
+          "ms": 1433.5,
+          "task": "FunctionCall",
+          "duration": 6.7,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 1424.9,
+          "task": "FunctionCall",
+          "duration": 4,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 1353.2,
+          "task": "UpdateLayoutTree",
+          "duration": 4
+        },
+        {
+          "ms": 1402.8,
+          "task": "UpdateLayoutTree",
+          "duration": 3.4
+        },
+        {
+          "ms": 1349.2,
+          "task": "Layout",
+          "duration": 3
+        },
+        {
+          "ms": 1391.1,
+          "task": "UpdateLayoutTree",
+          "duration": 2.6
+        }
+      ]
+    },
+    {
+      "ms": 1478.5,
+      "task": "RunTask",
+      "duration": 53.5,
+      "parts": [
+        {
+          "ms": 1484.7,
+          "task": "FireAnimationFrame",
+          "duration": 10.7
+        },
+        {
+          "ms": 1484.8,
+          "task": "FunctionCall",
+          "duration": 10.7,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 1515.5,
+          "task": "Paint",
+          "duration": 8.3
+        },
+        {
+          "ms": 1495.7,
+          "task": "UpdateLayoutTree",
+          "duration": 5.9
+        },
+        {
+          "ms": 1504.4,
+          "task": "PrePaint",
+          "duration": 5.5
+        },
+        {
+          "ms": 1478.7,
+          "task": "FireAnimationFrame",
+          "duration": 5.5
+        },
+        {
+          "ms": 1478.9,
+          "task": "FunctionCall",
+          "duration": 5.1,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 1501.5,
+          "task": "Layout",
+          "duration": 2.6
+        }
+      ]
+    },
+    {
+      "ms": 1578.1,
+      "task": "RunTask",
+      "duration": 463.1,
+      "parts": []
+    },
+    {
+      "ms": 2068.8,
+      "task": "RunTask",
+      "duration": 53.3,
+      "parts": [
+        {
+          "ms": 2069.6,
+          "task": "FireAnimationFrame",
+          "duration": 46.1
+        },
+        {
+          "ms": 2069.6,
+          "task": "FunctionCall",
+          "duration": 44,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 2100.2,
+          "task": "UpdateLayoutTree",
+          "duration": 2.8
+        },
+        {
+          "ms": 2083,
+          "task": "UpdateLayoutTree",
+          "duration": 2.2
+        },
+        {
+          "ms": 2113.6,
+          "task": "RunMicrotasks",
+          "duration": 2
+        },
+        {
+          "ms": 2117.9,
+          "task": "Paint",
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "ms": 2194.3,
+      "task": "RunTask",
+      "duration": 50.8,
+      "parts": [
+        {
+          "ms": 2205.2,
+          "task": "FireAnimationFrame",
+          "duration": 28.7
+        },
+        {
+          "ms": 2205.3,
+          "task": "FunctionCall",
+          "duration": 22.8,
+          "url": "runtime-BKM-VRac.js"
+        },
+        {
+          "ms": 2194.9,
+          "task": "FireAnimationFrame",
+          "duration": 10.3
+        },
+        {
+          "ms": 2194.9,
+          "task": "FunctionCall",
+          "duration": 10.1,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 2228.1,
+          "task": "RunMicrotasks",
+          "duration": 5.7
+        }
+      ]
+    },
+    {
+      "ms": 2651.6,
+      "task": "RunTask",
+      "duration": 747.8,
+      "parts": [
+        {
+          "ms": 2652,
+          "task": "FireAnimationFrame",
+          "duration": 737.7
+        },
+        {
+          "ms": 2652,
+          "task": "FunctionCall",
+          "duration": 712.6,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 3364.8,
+          "task": "RunMicrotasks",
+          "duration": 24.7
+        },
+        {
+          "ms": 3359.7,
+          "task": "Layout",
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "ms": 3406.7,
+      "task": "RunTask",
+      "duration": 274.9,
+      "parts": [
+        {
+          "ms": 3407.7,
+          "task": "FireAnimationFrame",
+          "duration": 262.9
+        },
+        {
+          "ms": 3407.7,
+          "task": "FunctionCall",
+          "duration": 262.4,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 3408.9,
+          "task": "UpdateLayoutTree",
+          "duration": 2.7
+        }
+      ]
+    },
+    {
+      "ms": 3803.8,
+      "task": "RunTask",
+      "duration": 144.9,
+      "parts": [
+        {
+          "ms": 3805,
+          "task": "FireAnimationFrame",
+          "duration": 129.7
+        },
+        {
+          "ms": 3805,
+          "task": "FunctionCall",
+          "duration": 129.3,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 3939,
+          "task": "Paint",
+          "duration": 3.6
+        },
+        {
+          "ms": 3935.3,
+          "task": "PrePaint",
+          "duration": 2.9
+        },
+        {
+          "ms": 3807.5,
+          "task": "Layout",
+          "duration": 2.6
+        }
+      ]
+    },
+    {
+      "ms": 3950,
+      "task": "RunTask",
+      "duration": 67.3,
+      "parts": [
+        {
+          "ms": 3951,
+          "task": "FireAnimationFrame",
+          "duration": 58.3
+        },
+        {
+          "ms": 3951,
+          "task": "FunctionCall",
+          "duration": 57.4,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 3953.4,
+          "task": "Layout",
+          "duration": 2.6
+        },
+        {
+          "ms": 4011.6,
+          "task": "Paint",
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "ms": 4328.1,
+      "task": "RunTask",
+      "duration": 50.5,
+      "parts": [
+        {
+          "ms": 4336.6,
+          "task": "FireAnimationFrame",
+          "duration": 32
+        },
+        {
+          "ms": 4336.6,
+          "task": "FunctionCall",
+          "duration": 31.6,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 4331.2,
+          "task": "RunMicrotasks",
+          "duration": 5.4
+        },
+        {
+          "ms": 4337.6,
+          "task": "UpdateLayoutTree",
+          "duration": 4.2
+        },
+        {
+          "ms": 4371.5,
+          "task": "Paint",
+          "duration": 2.9
+        },
+        {
+          "ms": 4328.7,
+          "task": "FunctionCall",
+          "duration": 2.4,
+          "url": "index-C89Xu1TG.js"
+        },
+        {
+          "ms": 4368.8,
+          "task": "PrePaint",
+          "duration": 2.2
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "ms": 19.4,
+      "task": "Paint",
+      "duration": 1,
+      "id": 1,
+      "clip": [
+        0,
+        0,
+        980,
+        0,
+        980,
+        1946,
+        0,
+        1946
+      ]
+    },
+    {
+      "ms": 149.6,
+      "task": "Paint",
+      "duration": 0,
+      "id": 4,
+      "el": "#document",
+      "clip": [
+        0,
+        0,
+        393,
+        0,
+        393,
+        780,
+        0,
+        780
+      ]
+    },
+    {
+      "ms": 341.7,
+      "task": "Paint",
+      "duration": 0.6,
+      "id": 4,
+      "el": "#document",
+      "clip": [
+        0,
+        0,
+        393,
+        0,
+        393,
+        838,
+        0,
+        838
+      ]
+    }
+  ]
+}

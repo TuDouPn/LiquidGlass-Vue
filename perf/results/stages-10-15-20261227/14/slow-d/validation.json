@@ -1,0 +1,62 @@
+{
+  "samples": 40,
+  "network": {
+    "offline": false,
+    "latency": 150,
+    "downloadThroughput": 200000,
+    "uploadThroughput": 93750,
+    "connectionType": "cellular4g"
+  },
+  "ttfbMedian": 150.09999999403954,
+  "pages": {
+    "components": {
+      "count": 8,
+      "gains": [
+        "ready",
+        "blocking",
+        "requests"
+      ],
+      "losses": [
+        "htmlBytes"
+      ]
+    },
+    "home": {
+      "count": 8,
+      "gains": [
+        "ready",
+        "requests"
+      ],
+      "losses": [
+        "htmlBytes"
+      ]
+    },
+    "button": {
+      "count": 8,
+      "gains": [
+        "requests"
+      ],
+      "losses": [
+        "htmlBytes"
+      ]
+    },
+    "select": {
+      "count": 8,
+      "gains": [
+        "blocking",
+        "requests"
+      ],
+      "losses": [
+        "htmlBytes"
+      ]
+    },
+    "changelog": {
+      "count": 8,
+      "gains": [
+        "requests"
+      ],
+      "losses": [
+        "htmlBytes"
+      ]
+    }
+  }
+}

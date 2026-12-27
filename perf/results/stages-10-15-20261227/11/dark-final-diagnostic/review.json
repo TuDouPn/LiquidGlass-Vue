@@ -1,0 +1,188 @@
+{
+  "strictStatus": "failed",
+  "rawIssues": [
+    "frame-a: explicit differs from fallback",
+    "frame-b: explicit differs from fallback",
+    "face: 1 frame mismatches",
+    "face: 1 frame mismatches"
+  ],
+  "matchedLightingStates": [
+    {
+      "key": "explicit",
+      "tint": 0.699999988079071,
+      "light": [
+        50.61000061035156,
+        5.0490827560424805,
+        93.91304016113281,
+        0.00006694578769383952
+      ],
+      "hash": "c9320d323ab9e4554eee15508209318474fe90eac0d14511d612383b2cdc0e31"
+    },
+    {
+      "key": "transparent",
+      "tint": 0,
+      "light": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "hash": "bbb0abb76393f2055472b906091b4771cbff4a8332dced9b7008964421522117"
+    },
+    {
+      "key": "fallback",
+      "tint": 0.699999988079071,
+      "light": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "hash": "f033ef5cf4c3c2ed99006000407da0ac8567b6e5950f5dcf6257d2b21f23fe08"
+    },
+    {
+      "key": "zero2",
+      "tint": 0,
+      "light": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "hash": "bbb0abb76393f2055472b906091b4771cbff4a8332dced9b7008964421522117"
+    },
+    {
+      "key": "repeated",
+      "tint": 0.699999988079071,
+      "light": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "hash": "f033ef5cf4c3c2ed99006000407da0ac8567b6e5950f5dcf6257d2b21f23fe08"
+    },
+    {
+      "key": "zero3",
+      "tint": 0,
+      "light": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "hash": "bbb0abb76393f2055472b906091b4771cbff4a8332dced9b7008964421522117"
+    },
+    {
+      "key": "fallback2",
+      "tint": 0.699999988079071,
+      "light": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "hash": "f033ef5cf4c3c2ed99006000407da0ac8567b6e5950f5dcf6257d2b21f23fe08"
+    }
+  ],
+  "rows": {
+    "frame": {
+      "frames": 168,
+      "mismatch": [],
+      "totals": {
+        "a": {
+          "pre": 161,
+          "composite": 161,
+          "reused": 0,
+          "direct": 0,
+          "copies": 161,
+          "uploads": 21
+        },
+        "b": {
+          "pre": 15,
+          "composite": 161,
+          "reused": 146,
+          "direct": 0,
+          "copies": 161,
+          "uploads": 14
+        }
+      }
+    },
+    "face": {
+      "frames": 168,
+      "mismatch": [
+        {
+          "name": "resize",
+          "index": 5
+        }
+      ],
+      "totals": {
+        "a": {
+          "pre": 163,
+          "composite": 163,
+          "reused": 0,
+          "direct": 0,
+          "copies": 163,
+          "uploads": 23
+        },
+        "b": {
+          "pre": 51,
+          "composite": 163,
+          "reused": 112,
+          "direct": 0,
+          "copies": 163,
+          "uploads": 18
+        }
+      }
+    },
+    "a-vs-disabled": {
+      "frames": 168,
+      "mismatch": [
+        {
+          "name": "resize",
+          "index": 5
+        }
+      ],
+      "totals": {
+        "a": {
+          "pre": 163,
+          "composite": 163,
+          "reused": 0,
+          "direct": 0,
+          "copies": 163,
+          "uploads": 23
+        },
+        "b": {
+          "pre": 163,
+          "composite": 163,
+          "reused": 0,
+          "direct": 0,
+          "copies": 163,
+          "uploads": 18
+        }
+      }
+    },
+    "b-vs-disabled": {
+      "frames": 168,
+      "mismatch": [],
+      "totals": {
+        "a": {
+          "pre": 51,
+          "composite": 163,
+          "reused": 112,
+          "direct": 0,
+          "copies": 163,
+          "uploads": 18
+        },
+        "b": {
+          "pre": 163,
+          "composite": 163,
+          "reused": 0,
+          "direct": 0,
+          "copies": 163,
+          "uploads": 18
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2673 @@
+{
+  "valid": true,
+  "urls": {
+    "a": "http://127.0.0.1:5221",
+    "b": "http://127.0.0.1:5222"
+  },
+  "count": 32,
+  "rounds": 4,
+  "comparison": {
+    "static.frames": {
+      "a": 33,
+      "aMad": 0,
+      "b": 33,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 1.65,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.gapMedian": {
+      "a": 6.2,
+      "aMad": 0,
+      "b": 3.15,
+      "bMad": 0.05,
+      "delta": -3.05,
+      "bar": 0.31,
+      "down": 3,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.gapP95": {
+      "a": 9.35,
+      "aMad": 0.05,
+      "b": 6.3,
+      "bMad": 0.93,
+      "delta": -3.05,
+      "bar": 0.468,
+      "down": 3,
+      "up": 1,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.gapP99": {
+      "a": 9.418,
+      "aMad": 0.018,
+      "b": 9.462,
+      "bMad": 2.03,
+      "delta": 0.044,
+      "bar": 0.471,
+      "down": 2,
+      "up": 2,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.gapMax": {
+      "a": 9.45,
+      "aMad": 0.05,
+      "b": 10.95,
+      "bMad": 1.55,
+      "delta": 1.5,
+      "bar": 0.472,
+      "down": 2,
+      "up": 2,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.late": {
+      "a": 0,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.scriptMedian": {
+      "a": 3.2,
+      "aMad": 0.2,
+      "b": 2.55,
+      "bMad": 0.35,
+      "delta": -0.65,
+      "bar": 0.6,
+      "down": 3,
+      "up": 1,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.scriptP95": {
+      "a": 6.37,
+      "aMad": 0.33,
+      "b": 4.18,
+      "bMad": 0.52,
+      "delta": -2.19,
+      "bar": 0.99,
+      "down": 3,
+      "up": 1,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.scriptMax": {
+      "a": 7.55,
+      "aMad": 0.15,
+      "b": 5.95,
+      "bMad": 1.2,
+      "delta": -1.6,
+      "bar": 0.45,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "static.scriptSum": {
+      "a": 120.25,
+      "aMad": 5,
+      "b": 88.35,
+      "bMad": 11.95,
+      "delta": -31.9,
+      "bar": 15,
+      "down": 3,
+      "up": 1,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.dd": {
+      "a": 32,
+      "aMad": 0,
+      "b": 32,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 1.6,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.uploads": {
+      "a": 32,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": -32,
+      "bar": 1.6,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "static.uploadMP": {
+      "a": 0.19,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": -0.19,
+      "bar": 0.01,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "static.uploadMs": {
+      "a": 7.35,
+      "aMad": 0.3,
+      "b": 0,
+      "bMad": 0,
+      "delta": -7.35,
+      "bar": 0.9,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "static.realloc": {
+      "a": 0,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.mips": {
+      "a": 32,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": -32,
+      "bar": 1.6,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "static.mipMP": {
+      "a": 0.19,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": -0.19,
+      "bar": 0.01,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "static.mipMs": {
+      "a": 0.6,
+      "aMad": 0.05,
+      "b": 0,
+      "bMad": 0,
+      "delta": -0.6,
+      "bar": 0.15,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "static.draws": {
+      "a": 32,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": -32,
+      "bar": 1.6,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "static.drawMs": {
+      "a": 0.95,
+      "aMad": 0.25,
+      "b": 0,
+      "bMad": 0,
+      "delta": -0.95,
+      "bar": 0.75,
+      "down": 3,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.shadedMP": {
+      "a": 2.142,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": -2.142,
+      "bar": 0.107,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "static.shadedOffMP": {
+      "a": 0,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.copies": {
+      "a": 32,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": -32,
+      "bar": 1.6,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "static.copyMP": {
+      "a": 2.142,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": -2.142,
+      "bar": 0.107,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "static.copyMs": {
+      "a": 8.1,
+      "aMad": 0.4,
+      "b": 0,
+      "bMad": 0,
+      "delta": -8.1,
+      "bar": 1.2,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "static.draw2d": {
+      "a": 32,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": -32,
+      "bar": 1.6,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "static.rects": {
+      "a": 128,
+      "aMad": 0,
+      "b": 128,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 6.4,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.styles": {
+      "a": 96,
+      "aMad": 0,
+      "b": 96,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 4.8,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.rangeRects": {
+      "a": 0,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.resizes": {
+      "a": 0,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.uniforms": {
+      "a": 0,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.sync": {
+      "a": 0,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "static.syncMs": {
+      "a": 0,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.frames": {
+      "a": 33,
+      "aMad": 0,
+      "b": 33,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 1.65,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.gapMedian": {
+      "a": 9.35,
+      "aMad": 0.05,
+      "b": 9.4,
+      "bMad": 0,
+      "delta": 0.05,
+      "bar": 0.468,
+      "down": 1,
+      "up": 2,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.gapP95": {
+      "a": 13.12,
+      "aMad": 1.54,
+      "b": 12.57,
+      "bMad": 0.03,
+      "delta": -0.55,
+      "bar": 4.62,
+      "down": 2,
+      "up": 2,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.gapP99": {
+      "a": 14.084,
+      "aMad": 1.584,
+      "b": 14.606,
+      "bMad": 1.02,
+      "delta": 0.522,
+      "bar": 4.752,
+      "down": 2,
+      "up": 2,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.gapMax": {
+      "a": 14.1,
+      "aMad": 1.6,
+      "b": 15.55,
+      "bMad": 1.5,
+      "delta": 1.45,
+      "bar": 4.8,
+      "down": 2,
+      "up": 2,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.late": {
+      "a": 0,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.scriptMedian": {
+      "a": 4.1,
+      "aMad": 0.45,
+      "b": 3.85,
+      "bMad": 0.05,
+      "delta": -0.25,
+      "bar": 1.35,
+      "down": 2,
+      "up": 2,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.scriptP95": {
+      "a": 6.08,
+      "aMad": 0.33,
+      "b": 6.12,
+      "bMad": 0.29,
+      "delta": 0.04,
+      "bar": 0.99,
+      "down": 2,
+      "up": 2,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.scriptMax": {
+      "a": 6.55,
+      "aMad": 0.05,
+      "b": 8.15,
+      "bMad": 0.6,
+      "delta": 1.6,
+      "bar": 0.328,
+      "down": 1,
+      "up": 3,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.scriptSum": {
+      "a": 134.7,
+      "aMad": 9.5,
+      "b": 135.75,
+      "bMad": 4.7,
+      "delta": 1.05,
+      "bar": 28.5,
+      "down": 2,
+      "up": 2,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.dd": {
+      "a": 32,
+      "aMad": 0,
+      "b": 32,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 1.6,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.uploads": {
+      "a": 32,
+      "aMad": 0,
+      "b": 32,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 1.6,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.uploadMP": {
+      "a": 0.19,
+      "aMad": 0,
+      "b": 0.19,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0.01,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.uploadMs": {
+      "a": 8.55,
+      "aMad": 0.2,
+      "b": 8.35,
+      "bMad": 0.45,
+      "delta": -0.2,
+      "bar": 0.6,
+      "down": 3,
+      "up": 1,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.realloc": {
+      "a": 0,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.mips": {
+      "a": 32,
+      "aMad": 0,
+      "b": 32,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 1.6,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.mipMP": {
+      "a": 0.19,
+      "aMad": 0,
+      "b": 0.19,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0.01,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.mipMs": {
+      "a": 0.15,
+      "aMad": 0.1,
+      "b": 0.45,
+      "bMad": 0.1,
+      "delta": 0.3,
+      "bar": 0.3,
+      "down": 1,
+      "up": 3,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.draws": {
+      "a": 32,
+      "aMad": 0,
+      "b": 32,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 1.6,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.drawMs": {
+      "a": 1.1,
+      "aMad": 0.05,
+      "b": 0.5,
+      "bMad": 0.2,
+      "delta": -0.6,
+      "bar": 0.15,
+      "down": 3,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.shadedMP": {
+      "a": 2.142,
+      "aMad": 0,
+      "b": 2.142,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0.107,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.shadedOffMP": {
+      "a": 0,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.copies": {
+      "a": 32,
+      "aMad": 0,
+      "b": 32,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 1.6,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.copyMP": {
+      "a": 2.142,
+      "aMad": 0,
+      "b": 2.142,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0.107,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.copyMs": {
+      "a": 7.4,
+      "aMad": 0.5,
+      "b": 7.4,
+      "bMad": 0.6,
+      "delta": 0,
+      "bar": 1.5,
+      "down": 1,
+      "up": 1,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.draw2d": {
+      "a": 32,
+      "aMad": 0,
+      "b": 32,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 1.6,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.rects": {
+      "a": 128,
+      "aMad": 0,
+      "b": 128,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 6.4,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.styles": {
+      "a": 96,
+      "aMad": 0,
+      "b": 96,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 4.8,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.rangeRects": {
+      "a": 0,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.resizes": {
+      "a": 0,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.uniforms": {
+      "a": 0,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.sync": {
+      "a": 0,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "moving.syncMs": {
+      "a": 0,
+      "aMad": 0,
+      "b": 0,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    }
+  },
+  "samples": {
+    "a": [
+      {
+        "id": "a",
+        "round": 1,
+        "count": 32,
+        "url": "http://127.0.0.1:5221",
+        "cpu": 6,
+        "valid": true,
+        "verification": {
+          "size": "94x63",
+          "checks": [
+            {
+              "name": "solid",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "opacity",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "gradient",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "gradient position",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "solid again",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "transform",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "canvas",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "same canvas new pixels",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "image",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "same image new pixels",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "text",
+              "expected": null,
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "repeat text",
+              "expected": null,
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "media removed",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            }
+          ],
+          "clicked": true,
+          "ready": true,
+          "viewport": [
+            393,
+            780,
+            2
+          ]
+        },
+        "errors": [],
+        "log": [],
+        "metrics": {
+          "static.frames": 33,
+          "static.gapMedian": 6.2,
+          "static.gapP95": 9.4,
+          "static.gapP99": 9.4,
+          "static.gapMax": 9.4,
+          "static.late": 0,
+          "static.scriptMedian": 3.2,
+          "static.scriptP95": 6.68,
+          "static.scriptMax": 7.7,
+          "static.scriptSum": 122.2,
+          "static.dd": 32,
+          "static.uploads": 32,
+          "static.uploadMP": 0.19,
+          "static.uploadMs": 6.9,
+          "static.realloc": 0,
+          "static.mips": 32,
+          "static.mipMP": 0.19,
+          "static.mipMs": 0.7,
+          "static.draws": 32,
+          "static.drawMs": 1.2,
+          "static.shadedMP": 2.142,
+          "static.shadedOffMP": 0,
+          "static.copies": 32,
+          "static.copyMP": 2.142,
+          "static.copyMs": 8.7,
+          "static.draw2d": 32,
+          "static.rects": 128,
+          "static.styles": 96,
+          "static.rangeRects": 0,
+          "static.resizes": 0,
+          "static.uniforms": 0,
+          "static.sync": 0,
+          "static.syncMs": 0,
+          "moving.frames": 33,
+          "moving.gapMedian": 9.3,
+          "moving.gapP95": 10.66,
+          "moving.gapP99": 12.468,
+          "moving.gapMax": 12.5,
+          "moving.late": 0,
+          "moving.scriptMedian": 3.6,
+          "moving.scriptP95": 5.84,
+          "moving.scriptMax": 6.6,
+          "moving.scriptSum": 126.1,
+          "moving.dd": 32,
+          "moving.uploads": 32,
+          "moving.uploadMP": 0.19,
+          "moving.uploadMs": 8.7,
+          "moving.realloc": 0,
+          "moving.mips": 32,
+          "moving.mipMP": 0.19,
+          "moving.mipMs": 0.1,
+          "moving.draws": 32,
+          "moving.drawMs": 1.1,
+          "moving.shadedMP": 2.142,
+          "moving.shadedOffMP": 0,
+          "moving.copies": 32,
+          "moving.copyMP": 2.142,
+          "moving.copyMs": 6.5,
+          "moving.draw2d": 32,
+          "moving.rects": 128,
+          "moving.styles": 96,
+          "moving.rangeRects": 0,
+          "moving.resizes": 0,
+          "moving.uniforms": 0,
+          "moving.sync": 0,
+          "moving.syncMs": 0
+        }
+      },
+      {
+        "id": "a",
+        "round": 2,
+        "count": 32,
+        "url": "http://127.0.0.1:5221",
+        "cpu": 6,
+        "valid": true,
+        "verification": {
+          "size": "94x63",
+          "checks": [
+            {
+              "name": "solid",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "opacity",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "gradient",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "gradient position",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "solid again",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "transform",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "canvas",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "same canvas new pixels",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "image",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "same image new pixels",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "text",
+              "expected": null,
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "repeat text",
+              "expected": null,
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "media removed",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            }
+          ],
+          "clicked": true,
+          "ready": true,
+          "viewport": [
+            393,
+            780,
+            2
+          ]
+        },
+        "errors": [],
+        "log": [],
+        "metrics": {
+          "static.frames": 33,
+          "static.gapMedian": 6.2,
+          "static.gapP95": 9.3,
+          "static.gapP99": 9.436,
+          "static.gapMax": 9.5,
+          "static.late": 0,
+          "static.scriptMedian": 3.2,
+          "static.scriptP95": 5.84,
+          "static.scriptMax": 7.4,
+          "static.scriptSum": 118.3,
+          "static.dd": 32,
+          "static.uploads": 32,
+          "static.uploadMP": 0.19,
+          "static.uploadMs": 7.5,
+          "static.realloc": 0,
+          "static.mips": 32,
+          "static.mipMP": 0.19,
+          "static.mipMs": 0.6,
+          "static.draws": 32,
+          "static.drawMs": 0.7,
+          "static.shadedMP": 2.142,
+          "static.shadedOffMP": 0,
+          "static.copies": 32,
+          "static.copyMP": 2.142,
+          "static.copyMs": 7.9,
+          "static.draw2d": 32,
+          "static.rects": 128,
+          "static.styles": 96,
+          "static.rangeRects": 0,
+          "static.resizes": 0,
+          "static.uniforms": 0,
+          "static.sync": 0,
+          "static.syncMs": 0,
+          "moving.frames": 33,
+          "moving.gapMedian": 12.4,
+          "moving.gapP95": 15.6,
+          "moving.gapP99": 15.668,
+          "moving.gapMax": 15.7,
+          "moving.late": 0,
+          "moving.scriptMedian": 5.1,
+          "moving.scriptP95": 6.58,
+          "moving.scriptMax": 6.9,
+          "moving.scriptSum": 159.8,
+          "moving.dd": 32,
+          "moving.uploads": 32,
+          "moving.uploadMP": 0.19,
+          "moving.uploadMs": 9.8,
+          "moving.realloc": 0,
+          "moving.mips": 32,
+          "moving.mipMP": 0.19,
+          "moving.mipMs": 1.2,
+          "moving.draws": 32,
+          "moving.drawMs": 1.3,
+          "moving.shadedMP": 2.142,
+          "moving.shadedOffMP": 0,
+          "moving.copies": 32,
+          "moving.copyMP": 2.142,
+          "moving.copyMs": 9.2,
+          "moving.draw2d": 32,
+          "moving.rects": 128,
+          "moving.styles": 96,
+          "moving.rangeRects": 0,
+          "moving.resizes": 0,
+          "moving.uniforms": 0,
+          "moving.sync": 0,
+          "moving.syncMs": 0
+        }
+      },
+      {
+        "id": "a",
+        "round": 3,
+        "count": 32,
+        "url": "http://127.0.0.1:5221",
+        "cpu": 6,
+        "valid": true,
+        "verification": {
+          "size": "94x63",
+          "checks": [
+            {
+              "name": "solid",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "opacity",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "gradient",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "gradient position",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "solid again",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "transform",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "canvas",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "same canvas new pixels",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "image",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "same image new pixels",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "text",
+              "expected": null,
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "repeat text",
+              "expected": null,
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "media removed",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            }
+          ],
+          "clicked": true,
+          "ready": true,
+          "viewport": [
+            393,
+            780,
+            2
+          ]
+        },
+        "errors": [],
+        "log": [],
+        "metrics": {
+          "static.frames": 33,
+          "static.gapMedian": 6.3,
+          "static.gapP95": 9.4,
+          "static.gapP99": 11.508,
+          "static.gapMax": 12.5,
+          "static.late": 0,
+          "static.scriptMedian": 4.2,
+          "static.scriptP95": 6.72,
+          "static.scriptMax": 8.5,
+          "static.scriptSum": 138.5,
+          "static.dd": 32,
+          "static.uploads": 32,
+          "static.uploadMP": 0.19,
+          "static.uploadMs": 9.4,
+          "static.realloc": 0,
+          "static.mips": 32,
+          "static.mipMP": 0.19,
+          "static.mipMs": 0.6,
+          "static.draws": 32,
+          "static.drawMs": 0,
+          "static.shadedMP": 2.142,
+          "static.shadedOffMP": 0,
+          "static.copies": 32,
+          "static.copyMP": 2.142,
+          "static.copyMs": 8.3,
+          "static.draw2d": 32,
+          "static.rects": 128,
+          "static.styles": 96,
+          "static.rangeRects": 0,
+          "static.resizes": 0,
+          "static.uniforms": 0,
+          "static.sync": 0,
+          "static.syncMs": 0,
+          "moving.frames": 33,
+          "moving.gapMedian": 9.3,
+          "moving.gapP95": 12.5,
+          "moving.gapP99": 12.5,
+          "moving.gapMax": 12.5,
+          "moving.late": 0,
+          "moving.scriptMedian": 3.7,
+          "moving.scriptP95": 5.66,
+          "moving.scriptMax": 6.5,
+          "moving.scriptSum": 124.3,
+          "moving.dd": 32,
+          "moving.uploads": 32,
+          "moving.uploadMP": 0.19,
+          "moving.uploadMs": 8.3,
+          "moving.realloc": 0,
+          "moving.mips": 32,
+          "moving.mipMP": 0.19,
+          "moving.mipMs": 0,
+          "moving.draws": 32,
+          "moving.drawMs": 1.1,
+          "moving.shadedMP": 2.142,
+          "moving.shadedOffMP": 0,
+          "moving.copies": 32,
+          "moving.copyMP": 2.142,
+          "moving.copyMs": 7.5,
+          "moving.draw2d": 32,
+          "moving.rects": 128,
+          "moving.styles": 96,
+          "moving.rangeRects": 0,
+          "moving.resizes": 0,
+          "moving.uniforms": 0,
+          "moving.sync": 0,
+          "moving.syncMs": 0
+        }
+      },
+      {
+        "id": "a",
+        "round": 4,
+        "count": 32,
+        "url": "http://127.0.0.1:5221",
+        "cpu": 6,
+        "valid": true,
+        "verification": {
+          "size": "94x63",
+          "checks": [
+            {
+              "name": "solid",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "opacity",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "gradient",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "gradient position",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "solid again",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "transform",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "canvas",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "same canvas new pixels",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "image",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "same image new pixels",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "text",
+              "expected": null,
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "repeat text",
+              "expected": null,
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "media removed",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            }
+          ],
+          "clicked": true,
+          "ready": true,
+          "viewport": [
+            393,
+            780,
+            2
+          ]
+        },
+        "errors": [],
+        "log": [],
+        "metrics": {
+          "static.frames": 33,
+          "static.gapMedian": 6.2,
+          "static.gapP95": 7.6,
+          "static.gapP99": 9.4,
+          "static.gapMax": 9.4,
+          "static.late": 0,
+          "static.scriptMedian": 2.8,
+          "static.scriptP95": 6.06,
+          "static.scriptMax": 7.4,
+          "static.scriptSum": 112.2,
+          "static.dd": 32,
+          "static.uploads": 32,
+          "static.uploadMP": 0.19,
+          "static.uploadMs": 7.2,
+          "static.realloc": 0,
+          "static.mips": 32,
+          "static.mipMP": 0.19,
+          "static.mipMs": 0.4,
+          "static.draws": 32,
+          "static.drawMs": 1.2,
+          "static.shadedMP": 2.142,
+          "static.shadedOffMP": 0,
+          "static.copies": 32,
+          "static.copyMP": 2.142,
+          "static.copyMs": 6.2,
+          "static.draw2d": 32,
+          "static.rects": 128,
+          "static.styles": 96,
+          "static.rangeRects": 0,
+          "static.resizes": 0,
+          "static.uniforms": 0,
+          "static.sync": 0,
+          "static.syncMs": 0,
+          "moving.frames": 33,
+          "moving.gapMedian": 9.4,
+          "moving.gapP95": 13.74,
+          "moving.gapP99": 15.668,
+          "moving.gapMax": 15.7,
+          "moving.late": 0,
+          "moving.scriptMedian": 4.5,
+          "moving.scriptP95": 6.32,
+          "moving.scriptMax": 6.5,
+          "moving.scriptSum": 143.3,
+          "moving.dd": 32,
+          "moving.uploads": 32,
+          "moving.uploadMP": 0.19,
+          "moving.uploadMs": 8.4,
+          "moving.realloc": 0,
+          "moving.mips": 32,
+          "moving.mipMP": 0.19,
+          "moving.mipMs": 0.2,
+          "moving.draws": 32,
+          "moving.drawMs": 1,
+          "moving.shadedMP": 2.142,
+          "moving.shadedOffMP": 0,
+          "moving.copies": 32,
+          "moving.copyMP": 2.142,
+          "moving.copyMs": 7.3,
+          "moving.draw2d": 32,
+          "moving.rects": 128,
+          "moving.styles": 96,
+          "moving.rangeRects": 0,
+          "moving.resizes": 0,
+          "moving.uniforms": 0,
+          "moving.sync": 0,
+          "moving.syncMs": 0
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b",
+        "round": 1,
+        "count": 32,
+        "url": "http://127.0.0.1:5222",
+        "cpu": 6,
+        "valid": true,
+        "verification": {
+          "size": "94x63",
+          "checks": [
+            {
+              "name": "solid",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "opacity",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "gradient",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "gradient position",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "solid again",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "transform",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "canvas",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "same canvas new pixels",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "image",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "same image new pixels",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "text",
+              "expected": null,
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "repeat text",
+              "expected": null,
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "media removed",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            }
+          ],
+          "clicked": true,
+          "ready": true,
+          "viewport": [
+            393,
+            780,
+            2
+          ]
+        },
+        "errors": [],
+        "log": [],
+        "metrics": {
+          "static.frames": 33,
+          "static.gapMedian": 6.2,
+          "static.gapP95": 10.66,
+          "static.gapP99": 12.468,
+          "static.gapMax": 12.5,
+          "static.late": 0,
+          "static.scriptMedian": 4.4,
+          "static.scriptP95": 6.8,
+          "static.scriptMax": 7.4,
+          "static.scriptSum": 144.1,
+          "static.dd": 32,
+          "static.uploads": 0,
+          "static.uploadMP": 0,
+          "static.uploadMs": 0,
+          "static.realloc": 0,
+          "static.mips": 0,
+          "static.mipMP": 0,
+          "static.mipMs": 0,
+          "static.draws": 0,
+          "static.drawMs": 0,
+          "static.shadedMP": 0,
+          "static.shadedOffMP": 0,
+          "static.copies": 0,
+          "static.copyMP": 0,
+          "static.copyMs": 0,
+          "static.draw2d": 0,
+          "static.rects": 128,
+          "static.styles": 96,
+          "static.rangeRects": 0,
+          "static.resizes": 0,
+          "static.uniforms": 0,
+          "static.sync": 0,
+          "static.syncMs": 0,
+          "moving.frames": 33,
+          "moving.gapMedian": 9.4,
+          "moving.gapP95": 15.64,
+          "moving.gapP99": 17.808,
+          "moving.gapMax": 18.8,
+          "moving.late": 0,
+          "moving.scriptMedian": 3.9,
+          "moving.scriptP95": 8.3,
+          "moving.scriptMax": 9.1,
+          "moving.scriptSum": 154.6,
+          "moving.dd": 32,
+          "moving.uploads": 32,
+          "moving.uploadMP": 0.19,
+          "moving.uploadMs": 9,
+          "moving.realloc": 0,
+          "moving.mips": 32,
+          "moving.mipMP": 0.19,
+          "moving.mipMs": 0.6,
+          "moving.draws": 32,
+          "moving.drawMs": 0.7,
+          "moving.shadedMP": 2.142,
+          "moving.shadedOffMP": 0,
+          "moving.copies": 32,
+          "moving.copyMP": 2.142,
+          "moving.copyMs": 9.9,
+          "moving.draw2d": 32,
+          "moving.rects": 128,
+          "moving.styles": 96,
+          "moving.rangeRects": 0,
+          "moving.resizes": 0,
+          "moving.uniforms": 0,
+          "moving.sync": 0,
+          "moving.syncMs": 0
+        }
+      },
+      {
+        "id": "b",
+        "round": 2,
+        "count": 32,
+        "url": "http://127.0.0.1:5222",
+        "cpu": 6,
+        "valid": true,
+        "verification": {
+          "size": "94x63",
+          "checks": [
+            {
+              "name": "solid",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "opacity",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "gradient",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "gradient position",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "solid again",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "transform",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "canvas",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "same canvas new pixels",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "image",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "same image new pixels",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "text",
+              "expected": null,
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "repeat text",
+              "expected": null,
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "media removed",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            }
+          ],
+          "clicked": true,
+          "ready": true,
+          "viewport": [
+            393,
+            780,
+            2
+          ]
+        },
+        "errors": [],
+        "log": [],
+        "metrics": {
+          "static.frames": 33,
+          "static.gapMedian": 3.2,
+          "static.gapP95": 6.3,
+          "static.gapP99": 10.516,
+          "static.gapMax": 12.5,
+          "static.late": 0,
+          "static.scriptMedian": 2.7,
+          "static.scriptP95": 4.34,
+          "static.scriptMax": 6.9,
+          "static.scriptSum": 95.4,
+          "static.dd": 32,
+          "static.uploads": 0,
+          "static.uploadMP": 0,
+          "static.uploadMs": 0,
+          "static.realloc": 0,
+          "static.mips": 0,
+          "static.mipMP": 0,
+          "static.mipMs": 0,
+          "static.draws": 0,
+          "static.drawMs": 0,
+          "static.shadedMP": 0,
+          "static.shadedOffMP": 0,
+          "static.copies": 0,
+          "static.copyMP": 0,
+          "static.copyMs": 0,
+          "static.draw2d": 0,
+          "static.rects": 128,
+          "static.styles": 96,
+          "static.rangeRects": 0,
+          "static.resizes": 0,
+          "static.uniforms": 0,
+          "static.sync": 0,
+          "static.syncMs": 0,
+          "moving.frames": 33,
+          "moving.gapMedian": 9.3,
+          "moving.gapP95": 12.6,
+          "moving.gapP99": 14.572,
+          "moving.gapMax": 15.5,
+          "moving.late": 0,
+          "moving.scriptMedian": 3.5,
+          "moving.scriptP95": 5.56,
+          "moving.scriptMax": 8.4,
+          "moving.scriptSum": 126.9,
+          "moving.dd": 32,
+          "moving.uploads": 32,
+          "moving.uploadMP": 0.19,
+          "moving.uploadMs": 8.6,
+          "moving.realloc": 0,
+          "moving.mips": 32,
+          "moving.mipMP": 0.19,
+          "moving.mipMs": 0.3,
+          "moving.draws": 32,
+          "moving.drawMs": 0.3,
+          "moving.shadedMP": 2.142,
+          "moving.shadedOffMP": 0,
+          "moving.copies": 32,
+          "moving.copyMP": 2.142,
+          "moving.copyMs": 6.3,
+          "moving.draw2d": 32,
+          "moving.rects": 128,
+          "moving.styles": 96,
+          "moving.rangeRects": 0,
+          "moving.resizes": 0,
+          "moving.uniforms": 0,
+          "moving.sync": 0,
+          "moving.syncMs": 0
+        }
+      },
+      {
+        "id": "b",
+        "round": 3,
+        "count": 32,
+        "url": "http://127.0.0.1:5222",
+        "cpu": 6,
+        "valid": true,
+        "verification": {
+          "size": "94x63",
+          "checks": [
+            {
+              "name": "solid",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "opacity",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "gradient",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "gradient position",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "solid again",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "transform",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "canvas",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "same canvas new pixels",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "image",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "same image new pixels",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "text",
+              "expected": null,
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "repeat text",
+              "expected": null,
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "media removed",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            }
+          ],
+          "clicked": true,
+          "ready": true,
+          "viewport": [
+            393,
+            780,
+            2
+          ]
+        },
+        "errors": [],
+        "log": [],
+        "metrics": {
+          "static.frames": 33,
+          "static.gapMedian": 3.1,
+          "static.gapP95": 6.3,
+          "static.gapP99": 8.408,
+          "static.gapMax": 9.4,
+          "static.late": 0,
+          "static.scriptMedian": 2.4,
+          "static.scriptP95": 4.02,
+          "static.scriptMax": 5,
+          "static.scriptSum": 81.3,
+          "static.dd": 32,
+          "static.uploads": 0,
+          "static.uploadMP": 0,
+          "static.uploadMs": 0,
+          "static.realloc": 0,
+          "static.mips": 0,
+          "static.mipMP": 0,
+          "static.mipMs": 0,
+          "static.draws": 0,
+          "static.drawMs": 0,
+          "static.shadedMP": 0,
+          "static.shadedOffMP": 0,
+          "static.copies": 0,
+          "static.copyMP": 0,
+          "static.copyMs": 0,
+          "static.draw2d": 0,
+          "static.rects": 128,
+          "static.styles": 96,
+          "static.rangeRects": 0,
+          "static.resizes": 0,
+          "static.uniforms": 0,
+          "static.sync": 0,
+          "static.syncMs": 0,
+          "moving.frames": 33,
+          "moving.gapMedian": 9.4,
+          "moving.gapP95": 12.54,
+          "moving.gapP99": 12.6,
+          "moving.gapMax": 12.6,
+          "moving.late": 0,
+          "moving.scriptMedian": 3.9,
+          "moving.scriptP95": 6.1,
+          "moving.scriptMax": 6.3,
+          "moving.scriptSum": 135.2,
+          "moving.dd": 32,
+          "moving.uploads": 32,
+          "moving.uploadMP": 0.19,
+          "moving.uploadMs": 7.6,
+          "moving.realloc": 0,
+          "moving.mips": 32,
+          "moving.mipMP": 0.19,
+          "moving.mipMs": 0.4,
+          "moving.draws": 32,
+          "moving.drawMs": 1.1,
+          "moving.shadedMP": 2.142,
+          "moving.shadedOffMP": 0,
+          "moving.copies": 32,
+          "moving.copyMP": 2.142,
+          "moving.copyMs": 7.5,
+          "moving.draw2d": 32,
+          "moving.rects": 128,
+          "moving.styles": 96,
+          "moving.rangeRects": 0,
+          "moving.resizes": 0,
+          "moving.uniforms": 0,
+          "moving.sync": 0,
+          "moving.syncMs": 0
+        }
+      },
+      {
+        "id": "b",
+        "round": 4,
+        "count": 32,
+        "url": "http://127.0.0.1:5222",
+        "cpu": 6,
+        "valid": true,
+        "verification": {
+          "size": "94x63",
+          "checks": [
+            {
+              "name": "solid",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "opacity",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "gradient",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "gradient position",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "solid again",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "transform",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "canvas",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "same canvas new pixels",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "image",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            },
+            {
+              "name": "same image new pixels",
+              "expected": "#0785d9",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "text",
+              "expected": null,
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "repeat text",
+              "expected": null,
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#0785d9"
+                }
+              ]
+            },
+            {
+              "name": "media removed",
+              "expected": "#cb3145",
+              "ok": true,
+              "uploads": [
+                {
+                  "size": "94x63",
+                  "rgb": "#cb3145"
+                }
+              ]
+            }
+          ],
+          "clicked": true,
+          "ready": true,
+          "viewport": [
+            393,
+            780,
+            2
+          ]
+        },
+        "errors": [],
+        "log": [],
+        "metrics": {
+          "static.frames": 33,
+          "static.gapMedian": 3.1,
+          "static.gapP95": 4.44,
+          "static.gapP99": 6.3,
+          "static.gapMax": 6.3,
+          "static.late": 0,
+          "static.scriptMedian": 2,
+          "static.scriptP95": 3.3,
+          "static.scriptMax": 3.5,
+          "static.scriptSum": 71.5,
+          "static.dd": 32,
+          "static.uploads": 0,
+          "static.uploadMP": 0,
+          "static.uploadMs": 0,
+          "static.realloc": 0,
+          "static.mips": 0,
+          "static.mipMP": 0,
+          "static.mipMs": 0,
+          "static.draws": 0,
+          "static.drawMs": 0,
+          "static.shadedMP": 0,
+          "static.shadedOffMP": 0,
+          "static.copies": 0,
+          "static.copyMP": 0,
+          "static.copyMs": 0,
+          "static.draw2d": 0,
+          "static.rects": 128,
+          "static.styles": 96,
+          "static.rangeRects": 0,
+          "static.resizes": 0,
+          "static.uniforms": 0,
+          "static.sync": 0,
+          "static.syncMs": 0,
+          "moving.frames": 33,
+          "moving.gapMedian": 9.4,
+          "moving.gapP95": 12.54,
+          "moving.gapP99": 14.64,
+          "moving.gapMax": 15.6,
+          "moving.late": 0,
+          "moving.scriptMedian": 3.8,
+          "moving.scriptP95": 6.14,
+          "moving.scriptMax": 7.9,
+          "moving.scriptSum": 136.3,
+          "moving.dd": 32,
+          "moving.uploads": 32,
+          "moving.uploadMP": 0.19,
+          "moving.uploadMs": 8.1,
+          "moving.realloc": 0,
+          "moving.mips": 32,
+          "moving.mipMP": 0.19,
+          "moving.mipMs": 0.5,
+          "moving.draws": 32,
+          "moving.drawMs": 0.3,
+          "moving.shadedMP": 2.142,
+          "moving.shadedOffMP": 0,
+          "moving.copies": 32,
+          "moving.copyMP": 2.142,
+          "moving.copyMs": 7.3,
+          "moving.draw2d": 32,
+          "moving.rects": 128,
+          "moving.styles": 96,
+          "moving.rangeRects": 0,
+          "moving.resizes": 0,
+          "moving.uniforms": 0,
+          "moving.sync": 0,
+          "moving.syncMs": 0
+        }
+      }
+    ]
+  }
+}

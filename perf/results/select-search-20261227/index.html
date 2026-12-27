@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<div id="app"></div>
+<script type="module">
+  import { createApp, h, reactive } from 'vue'
+  import { GlassSelect } from '../../../dist-lib/liquidglass-vue.js'
+  import '../../../dist-lib/liquidglass-vue.css'
+  const changes = window.changes = []
+  const state = window.state = reactive({
+    options: [
+      {value:'a', label:'Alpha', note:'Design', group:'North', keywords:['sheji','美术']},
+      {value:'b', label:'Beta', note:'Café', group:'South', keywords:['barista']},
+      {value:'c', label:'Gamma', note:'Audit', group:'South', disabled:true},
+    ],
+    initial:'b', controlled:false, value:null, compact:false, version:0, custom:false,
+  })
+  createApp({
+    render: () => h('form', { onSubmit: e => e.preventDefault(), style:'margin:48px auto;width:256px' }, [
+      h(GlassSelect, {
+        key:state.version, label:'Team', name:'team', placeholder:'Pick', required:true,
+        options:state.options, defaultValue:state.initial, compact:state.compact,
+        search:state.compact ? undefined : 'Find',
+        itemToLabel:state.custom ? value => 'Team ' + value : undefined,
+        ...(state.controlled ? {modelValue:state.value} : {}),
+        'onUpdate:modelValue': value => changes.push(value),
+      }, {
+        option: ({option, selected, index}) => [
+          h('span', {'data-checked':String(selected),'data-index':index}, option.label),
+          h('small', option.note),
+          h('span', {'aria-hidden':'true'}, 'Decoration'),
+        ],
+        empty: ({query}) => 'Not found: ' + query,
+      }),
+    ]),
+  }).mount('#app')
+  window.trigger = () => document.querySelector('[data-slot=select-trigger]')
+  window.rows = () => [...document.querySelectorAll('[role=option]')].filter(el => el.getClientRects().length)
+  window.names = () => rows().map(el => el.getAttribute('aria-label')).join(',')
+  window.value = () => new FormData(document.querySelector('form')).get('team')
+</script>

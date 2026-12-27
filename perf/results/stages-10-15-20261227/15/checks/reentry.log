@@ -1,0 +1,183 @@
+button 300 {
+  delay: 300,
+  notificationMs: 35.30000001192093,
+  elapsed: 679.5,
+  releaseMs: undefined,
+  late: false,
+  scheduled: undefined,
+  before: {
+    width: 376,
+    height: 250,
+    filled: 36832,
+    paints: 1,
+    visible: true,
+    private: { id: 3, width: 94, height: 63, resets: 0 },
+    buffer: { id: 2, width: 774, height: 250, resets: 0 },
+    time: 4747.0999999940395
+  },
+  away: {
+    width: 376,
+    height: 250,
+    filled: 36832,
+    paints: 2,
+    visible: false,
+    private: { id: 3, width: 94, height: 63, resets: 0 },
+    buffer: { id: 2, width: 774, height: 258, resets: 0 },
+    time: 5465.4000000059605
+  },
+  back: {
+    width: 376,
+    height: 250,
+    filled: 36832,
+    paints: 13,
+    visible: true,
+    private: { id: 3, width: 94, height: 63, resets: 0 },
+    buffer: { id: 2, width: 774, height: 258, resets: 0 },
+    time: 5721.800000011921
+  },
+  value: 'true'
+}
+button 2800 {
+  delay: 2800,
+  notificationMs: 51.80000001192093,
+  elapsed: 2992.9000000059605,
+  releaseMs: 2873.699999988079,
+  late: false,
+  scheduled: undefined,
+  before: {
+    width: 406,
+    height: 250,
+    filled: 41272,
+    paints: 254,
+    visible: true,
+    private: { id: 3, width: 102, height: 63, resets: 0 },
+    buffer: { id: 2, width: 774, height: 258, resets: 0 },
+    time: 7020.9000000059605
+  },
+  away: {
+    width: 406,
+    height: 250,
+    filled: 41272,
+    paints: 257,
+    visible: false,
+    private: {
+      id: 3,
+      width: 0,
+      height: 0,
+      resets: 1,
+      resetAt: 9951.699999988079
+    },
+    buffer: { id: 2, width: 774, height: 258, resets: 0 },
+    time: 10070.90000000596
+  },
+  back: {
+    width: 406,
+    height: 250,
+    filled: 41272,
+    paints: 258,
+    visible: true,
+    private: {
+      id: 3,
+      width: 102,
+      height: 63,
+      resets: 1,
+      resetAt: 9951.699999988079
+    },
+    buffer: { id: 2, width: 774, height: 258, resets: 0 },
+    time: 10303.300000011921
+  },
+  value: 'false'
+}
+slider 300 {
+  delay: 300,
+  notificationMs: 33.19999998807907,
+  elapsed: 432.59999999403954,
+  releaseMs: undefined,
+  late: false,
+  scheduled: undefined,
+  before: {
+    width: 760,
+    height: 225,
+    filled: 17631,
+    paints: 1,
+    visible: true,
+    private: { id: 0, width: 760, height: 225, resets: 0 },
+    buffer: { id: 1, width: 760, height: 225, resets: 0 },
+    time: 3382.4000000059605
+  },
+  away: {
+    width: 760,
+    height: 225,
+    filled: 17631,
+    paints: 1,
+    visible: false,
+    private: { id: 0, width: 760, height: 225, resets: 0 },
+    buffer: { id: 1, width: 760, height: 225, resets: 0 },
+    time: 3853.5
+  },
+  back: {
+    width: 760,
+    height: 225,
+    filled: 17631,
+    paints: 2,
+    visible: true,
+    private: { id: 0, width: 760, height: 225, resets: 0 },
+    buffer: { id: 1, width: 760, height: 225, resets: 0 },
+    time: 3992.7000000178814
+  },
+  value: 83
+}
+slider 2800 {
+  delay: 2800,
+  notificationMs: 20.100000023841858,
+  elapsed: 2950.0999999940395,
+  releaseMs: 2932.199999988079,
+  late: true,
+  scheduled: {
+    width: 760,
+    height: 225,
+    filled: 17632,
+    paints: 432,
+    visible: false,
+    private: { id: 0, width: 760, height: 225, resets: 0 },
+    buffer: { id: 1, width: 760, height: 225, resets: 0 },
+    time: 9232.09999999404
+  },
+  before: {
+    width: 760,
+    height: 225,
+    filled: 17632,
+    paints: 432,
+    visible: true,
+    private: { id: 0, width: 760, height: 225, resets: 0 },
+    buffer: { id: 1, width: 760, height: 225, resets: 0 },
+    time: 6278.800000011921
+  },
+  away: {
+    width: 760,
+    height: 225,
+    filled: 17632,
+    paints: 432,
+    visible: false,
+    private: {
+      id: 0,
+      width: 0,
+      height: 225,
+      resets: 1,
+      resetAt: 9234.90000000596
+    },
+    buffer: { id: 1, width: 760, height: 225, resets: 0 },
+    time: 9252.800000011921
+  },
+  back: {
+    width: 760,
+    height: 225,
+    filled: 17632,
+    paints: 433,
+    visible: true,
+    private: { id: 16, width: 760, height: 225, resets: 0 },
+    buffer: { id: 1, width: 760, height: 225, resets: 0 },
+    time: 9389
+  },
+  value: 20
+}

@@ -1,0 +1,71 @@
+diff --git a/src/components/upstream/engine.ts b/src/components/upstream/engine.ts
+index ee36ee0..c09e97c 100644
+--- a/src/components/upstream/engine.ts
++++ b/src/components/upstream/engine.ts
+@@ -1064,7 +1064,7 @@ uniform float uBand;
+ uniform vec4 uCorners, uFieldCorners;
+ // Resolve unused shapes at compile time. The driver otherwise expands the
+ // distance field again for each normal, shadow and radial blur sample.
+-#if defined(BUTTON) || defined(PANEL) || defined(CONTROL)
++#if defined(BUTTON) || defined(PANEL) || defined(CONTROL) || defined(CARD_FACE)
+ #define BASIC
+ #endif
+ #if defined(SINGLE) || defined(BASIC)
+@@ -1599,9 +1599,21 @@ void main() {
+   float dist = shape(local);
+ #endif
+ #ifdef FACE
++#ifdef CARD_FACE
++  // An isolated card with its own complete face never falls through to
++  // the liquid bend and kit lighting below.
++  const bool faced = true;
++  const bool blends = false;
++#elif defined(CARD_FRAME)
++  // Only the frame is present. Keep its rounded corners, radial bend and
++  // lighting, including the shared normal used by the outer hairline.
++  const bool faced = false;
++  const bool blends = false;
++#else
+   bool faced = uFaceBend.x > 0.0;
+   // Laid over the lens's own glass: that one is drawn too, and has the frost's own pass to itself.
+   bool blends = faced && uFaceMore.x < 1.0;
++#endif
+   if (faced && uTab.x > 0.0) {
+     outColor = pre ? vec4(0.0) : tabFace((local - vec2(uBodyX, 0.0)) / uCssPx);
+     return;
+@@ -1859,7 +1871,11 @@ void main() {
+     }
+     vec3 face = faceGlass(frost * (1.0 - uFaceBend.z), local, n, dist);
+     faceBody = face;
++#ifdef CARD_FACE
++    {
++#else
+     if (uFaceAim >= 0.0) {
++#endif
+       // The light of a press is the kit's own (GLOW, LIGHT).
+       float glow = glowAt;
+       if (uNearCount > 0.0) glow = glow * ownLight + glowNear;
+@@ -2633,6 +2649,8 @@ function createEngine(): Engine | null {
+   const plain = lensProgram()
+   const faced = lensProgram('FACE')
+   const shaped = lensProgram('SHAPED', 'FACE')
++  const cardFace = lensProgram('CARD_FACE', 'SINGLE', 'SHAPED', 'FACE')
++  const cardFrame = lensProgram('CARD_FRAME', 'SINGLE', 'SHAPED', 'FACE')
+   const single = lensProgram('SINGLE', 'FACE')
+   const control = lensProgram('CONTROL', 'SINGLE', 'FACE')
+   const button = lensProgram('BUTTON', 'FACE')
+@@ -2644,7 +2662,14 @@ function createEngine(): Engine | null {
+     const drops = m.droplet || m.droplets?.length
+     // Partial texture uploads use the isolated program warmed by prepare().
+     const basic = !drops && !r?.part && !r?.radial && !r?.bezel && !r?.tab
++    const face = m.face
++    if (face?.squircle && !v.button && !m.blob && !m.frame && !drops && !r?.tab && !r?.part &&
++      face.bezel > 0 && (face.share ?? 1) >= 1 && face.kitLight === undefined && (face.follow ?? 0) >= 0) return cardFace
+     if (m.frame || m.face?.squircle) {
++      // Only a whole, isolated radial frame. Keep the popup's translating
++      // viewport and morphing bridge on their original programs.
++      if (m.frame?.body === 1 && !face && v.button === false && !v.near?.length && !m.lightOf &&
++        !m.blob && !drops && (r?.radial ?? 0) > 0 && !r?.bezel && !r?.tab && !r?.part && !r?.viewport) return cardFrame
+       return basic && m.frame && !m.band && !v.button ? panel : shaped
+     }
+     if (!m.blob && !drops) {

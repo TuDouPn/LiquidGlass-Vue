@@ -1,0 +1,23 @@
+--- a/src/components/upstream/paint-options.ts
++++ b/src/components/upstream/paint-options.ts
+@@ -32,8 +32,19 @@
+     clone.style.color = color
+     img = new Image()
+     if (clone.querySelector('animate,animateMotion,animateTransform,set,style,[style*="animation"]')) dynamicIcons.add(img)
+-    img.onload = redraw
++    const icon = img
++    const detach = () => { icon.onload = icon.onerror = null }
++    icon.onerror = detach
++    icon.onload = () => {
++      detach()
++      redraw()
++    }
+     img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(clone))}`
++    // Inherited colours may animate while the same SVG stays mounted.
++    if (byColor.size >= 32) {
++      const oldest = byColor.keys().next()
++      if (!oldest.done) byColor.delete(oldest.value)
++    }
+     byColor.set(color, img)
+   }
+   if (img.complete && img.naturalWidth) {

@@ -1,0 +1,541 @@
+{
+  "id": "b-dark-menu-before",
+  "url": "http://127.0.0.1:5222",
+  "cpu": 6,
+  "theme": "dark",
+  "stage": "before",
+  "kind": "menu",
+  "log": [],
+  "failures": [],
+  "checks": {
+    "initial": {
+      "page": "/components/menu",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.5,
+          "y": 398.859375,
+          "w": 48,
+          "h": 48
+        },
+        "text": "",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": true,
+        "copy": {
+          "id": 1,
+          "count": 1,
+          "filled": 9581
+        },
+        "expanded": false,
+        "focused": false
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "",
+      "panel": null,
+      "contexts": [
+        {
+          "id": 1,
+          "lost": false
+        },
+        {
+          "id": 2,
+          "lost": false
+        }
+      ],
+      "events": [],
+      "active": "BODY"
+    },
+    "lost": {
+      "page": "/components/menu",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.5,
+          "y": 398.859375,
+          "w": 48,
+          "h": 48
+        },
+        "text": "",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": false,
+        "copy": {
+          "id": 1,
+          "count": 1,
+          "filled": 0
+        },
+        "expanded": false,
+        "focused": false
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "",
+      "panel": null,
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 3209
+        }
+      ],
+      "lostId": 1,
+      "active": "BODY"
+    },
+    "first": {
+      "page": "/components/menu",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.5,
+          "y": 398.859375,
+          "w": 48,
+          "h": 48
+        },
+        "text": "",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": true,
+        "copy": {
+          "id": 3,
+          "count": 2,
+          "filled": 0
+        },
+        "expanded": true,
+        "focused": false
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "",
+      "panel": {
+        "off": false,
+        "open": true,
+        "gray": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "copy": {
+          "id": 3,
+          "count": 2,
+          "filled": 155895
+        },
+        "out": "1.000",
+        "arriving": false,
+        "rows": [
+          {
+            "point": {
+              "x": 197,
+              "y": 457,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Save to library",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 497,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Share",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 537,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Download",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 577,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Move to",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 197,
+              "y": 626,
+              "w": 164,
+              "h": 40
+            },
+            "text": "Delete",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          }
+        ]
+      },
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        },
+        {
+          "id": 3,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 3209
+        }
+      ],
+      "lostId": 1,
+      "active": "menu-content"
+    },
+    "selected": {
+      "page": "/components/menu",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.484375,
+          "y": 398.859375,
+          "w": 49.003204345703125,
+          "h": 49.003173828125
+        },
+        "text": "",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": true,
+        "copy": {
+          "id": 3,
+          "count": 36,
+          "filled": 11503
+        },
+        "expanded": false,
+        "focused": true
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "Share selected",
+      "panel": null,
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        },
+        {
+          "id": 3,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 3209
+        }
+      ],
+      "lostId": 1,
+      "active": "menu-trigger"
+    },
+    "reopened": {
+      "page": "/components/menu",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.484375,
+          "y": 398.859375,
+          "w": 47.97601318359375,
+          "h": 47.97601318359375
+        },
+        "text": "",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": true,
+        "copy": {
+          "id": 3,
+          "count": 60,
+          "filled": 0
+        },
+        "expanded": true,
+        "focused": false
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "Share selected",
+      "panel": {
+        "off": false,
+        "open": true,
+        "gray": true,
+        "css": "rgba(0, 0, 0, 0)",
+        "copy": {
+          "id": 3,
+          "count": 14,
+          "filled": 159785
+        },
+        "out": "1.000",
+        "arriving": false,
+        "rows": [
+          {
+            "point": {
+              "x": 196,
+              "y": 457.50990295410156,
+              "w": 168.231201171875,
+              "h": 41.032012939453125
+            },
+            "text": "Save to library",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 196,
+              "y": 498.5419158935547,
+              "w": 168.231201171875,
+              "h": 41.032012939453125
+            },
+            "text": "Share",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 196,
+              "y": 539.5739135742188,
+              "w": 168.231201171875,
+              "h": 41.031982421875
+            },
+            "text": "Download",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 196,
+              "y": 580.6058959960938,
+              "w": 168.231201171875,
+              "h": 41.031982421875
+            },
+            "text": "Move to",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          },
+          {
+            "point": {
+              "x": 196,
+              "y": 630.8701171875,
+              "w": 168.231201171875,
+              "h": 41.031982421875
+            },
+            "text": "Delete",
+            "opacity": 1,
+            "visible": true,
+            "selected": false,
+            "hit": true
+          }
+        ]
+      },
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        },
+        {
+          "id": 3,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 3209
+        }
+      ],
+      "lostId": 1,
+      "active": "menu-content"
+    },
+    "reselected": {
+      "page": "/components/menu",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.484375,
+          "y": 398.859375,
+          "w": 49.60321044921875,
+          "h": 49.60321044921875
+        },
+        "text": "",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": true,
+        "copy": {
+          "id": 3,
+          "count": 91,
+          "filled": 12446
+        },
+        "expanded": false,
+        "focused": true
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "Saved to library",
+      "panel": null,
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        },
+        {
+          "id": 3,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 3209
+        }
+      ],
+      "lostId": 1,
+      "active": "menu-trigger"
+    },
+    "settled": {
+      "page": "/components/menu",
+      "dark": true,
+      "exists": true,
+      "trigger": {
+        "point": {
+          "x": 196.484375,
+          "y": 398.859375,
+          "w": 48,
+          "h": 48
+        },
+        "text": "",
+        "opacity": 1,
+        "visible": true,
+        "selected": false,
+        "hit": true,
+        "ready": true,
+        "copy": {
+          "id": 3,
+          "count": 274,
+          "filled": 9577
+        },
+        "expanded": false,
+        "focused": true
+      },
+      "blocked": false,
+      "attemptsAfterBlock": 0,
+      "lang": "en",
+      "status": "Saved to library",
+      "panel": null,
+      "contexts": [
+        {
+          "id": 1,
+          "lost": true
+        },
+        {
+          "id": 2,
+          "lost": false
+        },
+        {
+          "id": 3,
+          "lost": false
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "name": "webglcontextlost",
+          "prevented": false,
+          "time": 3209
+        }
+      ],
+      "lostId": 1,
+      "active": "menu-trigger"
+    }
+  },
+  "glErrors": [],
+  "ok": true
+}

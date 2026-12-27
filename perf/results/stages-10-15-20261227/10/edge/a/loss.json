@@ -1,0 +1,249 @@
+{
+  "name": "loss",
+  "side": "a",
+  "profile": {
+    "width": 393,
+    "height": 780,
+    "dpr": 2,
+    "cpu": 6,
+    "userAgent": "Mozilla/5.0 (Linux; Android 13; M2101K6G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+  },
+  "steps": [
+    {
+      "label": "First popup and anchor share the same WebGL context",
+      "state": {
+        "hydrated": true,
+        "model": "b",
+        "form": "b",
+        "value": "Bergen",
+        "placeholder": false,
+        "slot": "My route",
+        "hidden": true,
+        "expanded": true,
+        "focused": false,
+        "focus": "select-item",
+        "rows": [
+          "Athens",
+          "Bergen",
+          "Cork"
+        ],
+        "selected": [
+          "Bergen"
+        ],
+        "active": "Bergen",
+        "locks": false,
+        "fallback": false,
+        "actions": [],
+        "anchor": {
+          "id": 1,
+          "draw": 13,
+          "n": 5
+        },
+        "popup": {
+          "id": 1,
+          "draw": 15,
+          "n": 2
+        }
+      }
+    },
+    {
+      "label": "Fallback remains operable after loss and an option update",
+      "state": {
+        "hydrated": true,
+        "model": "b",
+        "form": "b",
+        "value": "Bergen",
+        "placeholder": false,
+        "slot": "My route",
+        "hidden": true,
+        "expanded": true,
+        "focused": false,
+        "focus": "select-item",
+        "rows": [
+          "Athens Centre",
+          "Bergen",
+          "Cork"
+        ],
+        "selected": [
+          "Bergen"
+        ],
+        "active": "Bergen",
+        "locks": false,
+        "fallback": true,
+        "actions": [],
+        "anchor": {
+          "id": 1,
+          "draw": 19,
+          "n": 7
+        },
+        "popup": {
+          "id": 1,
+          "draw": 21,
+          "n": 4
+        }
+      }
+    },
+    {
+      "label": "Keyboard activation without GL returns focus exactly once",
+      "state": {
+        "hydrated": true,
+        "model": "a",
+        "form": "a",
+        "value": "Athens Centre",
+        "placeholder": false,
+        "slot": "My route",
+        "hidden": true,
+        "expanded": false,
+        "focused": true,
+        "focus": "select-trigger",
+        "rows": [],
+        "selected": [],
+        "actions": [
+          [
+            "city",
+            "a"
+          ]
+        ],
+        "anchor": {
+          "id": 1,
+          "draw": 19,
+          "n": 7
+        },
+        "popup": null
+      }
+    }
+  ],
+  "console": [],
+  "warnings": [],
+  "failures": [
+    "timed out waiting for (()=>{const x=ui.selection();return x.anchor?.id>1&&x.popup?.id===x.anchor?.id&&!x.fallback&&!x.locks&&ui.shown.every(r=>ui.visible(r))})()",
+    "Unexpected number of context losses"
+  ],
+  "ok": false,
+  "failureAt": [
+    "Error: timed out waiting for (()=>{const x=ui.selection();return x.anchor?.id>1&&x.popup?.id===x.anchor?.id&&!x.fallback&&!x.locks&&ui.shown.every(r=>ui.visible(r))})()",
+    "    at waitFor (file:///./perf/lib/cdp.mjs:229:13)",
+    "    at async ready (file:///./perf/out/p10-audit/check-edge.mjs:132:5)",
+    "    at async exercise (file:///./perf/out/p10-audit/check-edge.mjs:220:20)"
+  ],
+  "debug": {
+    "selection": {
+      "hydrated": true,
+      "model": "a",
+      "form": "a",
+      "value": "Athens Centre",
+      "placeholder": false,
+      "slot": "My route",
+      "hidden": true,
+      "expanded": true,
+      "focused": false,
+      "focus": "select-item",
+      "rows": [
+        "Athens Centre",
+        "Bergen",
+        "Cork"
+      ],
+      "selected": [
+        "Athens Centre"
+      ],
+      "active": "Athens Centre",
+      "locks": false,
+      "fallback": true,
+      "actions": [
+        [
+          "city",
+          "a"
+        ]
+      ],
+      "anchor": {
+        "id": 1,
+        "draw": 19,
+        "n": 7
+      },
+      "popup": {
+        "id": 1,
+        "draw": 21,
+        "n": 4
+      }
+    },
+    "counter": {
+      "expected": "1,234.56",
+      "spoken": "1,234.56",
+      "visual": "1,234.56",
+      "unique": true,
+      "active": 0,
+      "good": true,
+      "strips": []
+    },
+    "layout": {
+      "model": 40,
+      "range": "40",
+      "min": "0",
+      "max": "100",
+      "step": "1",
+      "spoken": "40",
+      "value": "40",
+      "width": 306,
+      "height": 33.5,
+      "canvas": [
+        366,
+        112.5
+      ],
+      "px": [
+        732,
+        225
+      ],
+      "start": false
+    },
+    "switches": [
+      {
+        "w": 240,
+        "h": 224,
+        "hash": 3788646647,
+        "count": 6605,
+        "owner": {
+          "id": 2,
+          "draw": 5,
+          "n": 2
+        },
+        "enabled": true,
+        "checked": "false",
+        "model": false,
+        "fallback": false
+      },
+      {
+        "w": 240,
+        "h": 224,
+        "hash": 3788646647,
+        "count": 6605,
+        "owner": {
+          "id": 2,
+          "draw": 6,
+          "n": 2
+        },
+        "enabled": true,
+        "checked": "false",
+        "model": false,
+        "fallback": false
+      }
+    ]
+  },
+  "gl": {
+    "errors": [],
+    "lost": [
+      1
+    ],
+    "contexts": [
+      {
+        "id": 1,
+        "lost": true,
+        "draw": 21
+      },
+      {
+        "id": 2,
+        "lost": false,
+        "draw": 23
+      }
+    ]
+  }
+}

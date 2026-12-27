@@ -1,0 +1,499 @@
+diff --git a/src/components/GlassInput.vue b/src/components/GlassInput.vue
+index 9270ca1..668e0a7 100644
+--- a/src/components/GlassInput.vue
++++ b/src/components/GlassInput.vue
+@@ -63,11 +63,21 @@ watch(() => !!nativeError.value, (active, _, cleanup) => {
+   if (!active) return
+   const input = host.value?.querySelector<HTMLInputElement>('input.glass-input-native')
+   if (!input) return
+-  const refresh = () => validate(input)
++  let checkedValue: string | undefined
++  const refresh = () => {
++    checkedValue = input.value
++    validate(input)
++  }
++  // A native edit also writes v-model. Read validity only once for that
++  // edit, but still handle programmatic changes and parent normalization.
++  const stopModel = watch(model, () => {
++    if (input.value !== checkedValue) validate(input)
++    checkedValue = undefined
++  }, { flush: 'post' })
+   const stop = watch(() => [
+-    model.value, props.error, props.type, props.required, props.disabled, isReadOnly.value,
++    props.error, props.type, props.required, props.disabled, isReadOnly.value,
+     attrs.pattern, attrs.minlength, attrs.maxlength, attrs.multiple, { ...props.errorMessages },
+-  ], refresh, { flush: 'post' })
++  ], () => validate(input), { flush: 'post' })
+   const reset = (event: Event) => {
+     if (event.target === input.form) {
+       queueMicrotask(() => { if (!event.defaultPrevented) nativeError.value = '' })
+@@ -77,6 +87,7 @@ watch(() => !!nativeError.value, (active, _, cleanup) => {
+   input.ownerDocument.addEventListener('reset', reset, true)
+   cleanup(() => {
+     stop()
++    stopModel()
+     input.removeEventListener('input', refresh)
+     input.ownerDocument.removeEventListener('reset', reset, true)
+   })
+@@ -96,9 +107,11 @@ function replace(content?: string) {
+     pills.value = [...pills.value, { key: ++nextPill, content, leaving: false }]
+   }
+ }
++// Queue the visual pill with the Field update rather than triggering
++// another render after its accessible description has been patched.
+ watch([host, message], ([element, text]) => {
+   if (element) replace(text)
+-}, { flush: 'post' })
++})
+ watch(() => !!showing.value, shown => emit('errorShownChange', shown))
+ watch([showing, () => props.errorHideAfter], ([pill, duration], _, cleanup) => {
+   if (!pill || duration === 0) return
+@@ -134,6 +147,9 @@ watch([host, () => props.shake], ([element, shake], _, cleanup) => {
+     play()
+     const before = message.value
+     validate(input)
++    // Mark this transition as handled. A slow Field update must not
++    // restart the same shake when its aria-invalid mutation arrives.
++    if (message.value) was = true
+     // A repeated submit must bring back an already timed-out message.
+     if (message.value === before) replace(message.value)
+   }
+diff --git a/src/components/upstream/input-motion.ts b/src/components/upstream/input-motion.ts
+index 4ab09ea..0f979ff 100644
+--- a/src/components/upstream/input-motion.ts
++++ b/src/components/upstream/input-motion.ts
+@@ -76,6 +76,10 @@ export function springCurve({ bounce, visualDuration }: { bounce: number; visual
+   return { ms: Math.round(seconds * 1000), easing: `linear(${points.join(', ')})` }
+ }
+ 
++// A validation pill always uses the same spring. Keep the first use lazy.
++let errorCurve: ReturnType<typeof springCurve> | undefined
++export const inputErrorCurve = () => errorCurve ??= springCurve(INPUT_ERROR.spring)
++
+ export const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+ 
+ /**
+diff --git a/src/components/upstream/GlassInputErrorPill.vue b/src/components/upstream/GlassInputErrorPill.vue
+index 73f98ed..1fcff3c 100644
+--- a/src/components/upstream/GlassInputErrorPill.vue
++++ b/src/components/upstream/GlassInputErrorPill.vue
+@@ -1,7 +1,7 @@
+ <script setup lang="ts">
+ // Liquid Glass UI, MIT. Original error pill curves from glass-input.tsx.
+ import { onMounted, onUnmounted, shallowRef, watch } from 'vue'
+-import { INPUT_ERROR, now, reduced, springCurve } from './input-motion'
++import { INPUT_ERROR, inputErrorCurve, now, reduced } from './input-motion'
+ 
+ const props = defineProps<{ content: string; leaving: boolean }>()
+ const emit = defineEmits<{ gone: [] }>()
+@@ -10,14 +10,16 @@ let arrival: Animation | undefined
+ onMounted(() => {
+   const node = element.value
+   if (!node) return
+-  const { from, spring } = INPUT_ERROR
+-  const curve = springCurve(spring)
+-  arrival = reduced()
+-    ? node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' })
+-    : now(node.animate([
+-      { opacity: 0, transform: `translateY(${from.y}px) scale(${from.scale})`, filter: `blur(${from.blur}px)` },
+-      { opacity: 1, transform: 'translateY(0px) scale(1)', filter: 'blur(0px)' },
+-    ], { duration: curve.ms, easing: curve.easing }))
++  if (reduced()) {
++    arrival = node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' })
++    return
++  }
++  const { from } = INPUT_ERROR
++  const curve = inputErrorCurve()
++  arrival = now(node.animate([
++    { opacity: 0, transform: `translateY(${from.y}px) scale(${from.scale})`, filter: `blur(${from.blur}px)` },
++    { opacity: 1, transform: 'translateY(0px) scale(1)', filter: 'blur(0px)' },
++  ], { duration: curve.ms, easing: curve.easing }))
+ })
+ onUnmounted(() => arrival?.cancel())
+ 
+diff --git a/src/components/upstream/engine.ts b/src/components/upstream/engine.ts
+index 1041baa..5d67670 100644
+--- a/src/components/upstream/engine.ts
++++ b/src/components/upstream/engine.ts
+@@ -3419,13 +3419,16 @@ function createEngine(): Engine | null {
+    * rounded box is never nearer than the box around it). So only that much of the canvas is asked
+    * of the GPU and copied out: on a canvas much larger than its glass (a thumb that travels along
+    * a track) the rest was worked out pixel by pixel to come out empty.
+-   * Not bounded this way: a halo (light past the edge), a blob or droplets (more than the body),
+-   * glass melted into another.
++   * A field's single clear droplet is included below. A halo, a blob, a
++   * chain of droplets or neighbouring glass still requires the full canvas.
+    */
+   const SHOWN = { pad: 3, most: 0.85 }
+   type Shown = { x: number; y: number; w: number; h: number }
+   const shownOf = (m: GlassLens, dpr: number, devW: number, devH: number, melted: number, halo: boolean): Shown | null => {
+-    if (melted || halo || m.blob || (m.droplet && m.droplet.r > 0) || m.droplets?.length) return null
++    if (melted || halo || m.blob || m.droplets?.length) return null
++    const drop = m.droplet && m.droplet.r > 0 ? m.droplet : null
++    if (drop && (!m.face || (m.face.share ?? 1) < 1 || m.face.squircle || m.frame || m.refraction?.tab ||
++      m.face.shadow.alpha > 0.012 || m.face.shadow.y < 0)) return null
+     const unit = m.unit
+     // (Design units, as the shader has them: uHalf, uShadowSoft, uShadowOffset.)
+     const hx = Math.max(m.hx / unit, 0.5)
+@@ -3451,8 +3454,20 @@ function createEngine(): Engine | null {
+     const k = unit * dpr
+     const cx = (m.cx + m.bodyX) / unit
+     const cy = m.cy / unit
+-    const x0 = Math.max(0, Math.floor((cx - side) * k) - SHOWN.pad)
+-    const x1 = Math.min(devW, Math.ceil((cx + side) * k) + SHOWN.pad)
++    let left = cx - side, right = cx + side
++    if (drop) {
++      // bodyShape uses a smooth union. Its distance can fall below the
++      // smaller of the two distances by at most k*h*(1-h) <= k/4.
++      const bridge = Math.max(drop.k / unit, 1e-3) / 4
++      const center = (m.cx + drop.x) / unit
++      const radius = drop.r / unit + (side - hx)
++      left = Math.min(left, center - radius) - bridge
++      right = Math.max(right, center + radius) + bridge
++      up = Math.max(up, radius) + bridge
++      down = Math.max(down, radius) + bridge
++    }
++    const x0 = Math.max(0, Math.floor(left * k) - SHOWN.pad)
++    const x1 = Math.min(devW, Math.ceil(right * k) + SHOWN.pad)
+     const y0 = Math.max(0, Math.floor((cy - up) * k) - SHOWN.pad)
+     const y1 = Math.min(devH, Math.ceil((cy + down) * k) + SHOWN.pad)
+     if (!(x1 > x0 && y1 > y0)) return null
+diff --git a/src/site/CodeBlock.vue b/src/site/CodeBlock.vue
+index 71832f3..96ce700 100644
+--- a/src/site/CodeBlock.vue
++++ b/src/site/CodeBlock.vue
+@@ -9,15 +9,20 @@ const props = withDefaults(defineProps<{
+   language?: CodeLanguage | 'text'
+   label?: string
+   iconOnly?: boolean
++  highlights?: Record<string, HighlightedToken[]>
+ }>(), { language: 'vue' })
+ const labels = { vue: 'Vue', typescript: 'TypeScript' }
+ const status = ref<'idle' | 'copied' | 'failed'>('idle')
+ const tokens = shallowRef<HighlightedToken[]>()
+ let timer: ReturnType<typeof setTimeout> | undefined
+ 
+-watch([() => props.code, () => props.language], async ([code, language], _, onCleanup) => {
++watch([() => props.code, () => props.language, () => props.highlights], async ([code, language, highlights], _, onCleanup) => {
+   tokens.value = undefined
+   if (import.meta.env.SSR || language === 'text') return
++  if (highlights?.[code]) {
++    tokens.value = highlights[code]
++    return
++  }
+   let current = true
+   onCleanup(() => { current = false })
+   try {
+diff --git a/src/site/ComponentView.vue b/src/site/ComponentView.vue
+index a155803..d25fd0e 100644
+--- a/src/site/ComponentView.vue
++++ b/src/site/ComponentView.vue
+@@ -10,7 +10,8 @@ import Contributors from './Contributors.vue'
+ import CodeBlock from './CodeBlock.vue'
+ import ExamplePanel from './ExamplePanel.vue'
+ import InstallCommand from './InstallCommand.vue'
+-import { packageName } from './install'
++import highlights from 'virtual:component-highlights'
++import { componentImport } from './component-snippets'
+ import { repositoryUrl } from './repository'
+ import { GlassSwitch } from '../components'
+ 
+@@ -100,14 +101,7 @@ const article = ref<HTMLElement>()
+ let frame = 0
+ let resizeObserver: ResizeObserver | undefined
+ 
+-const importCode = computed(() => {
+-  const names = entry.value?.slug === 'sweep' ? 'sweepPage, sweepFrom'
+-    : entry.value?.slug === 'toast' ? 'GlassToaster, toast'
+-    : entry.value?.slug === 'menu' ? 'GlassMenu, GlassMenuTrigger, GlassMenuContent, GlassMenuItem'
+-    : entry.value?.slug === 'radio' ? 'GlassRadioGroup, GlassRadio'
+-    : entry.value?.component
+-  return `import { ${names} } from '${packageName}'\nimport '${packageName}/style.css'`
+-})
++const importCode = computed(() => entry.value ? componentImport(entry.value) : '')
+ 
+ function measureSection() {
+   if (frame) return
+@@ -195,7 +189,7 @@ onBeforeUnmount(() => {
+       <section id="installation" class="docs-section">
+         <h2>{{ t('安装', 'Installation') }}</h2>
+         <p>{{ t('在 Vue 项目中运行以下命令安装 LiquidGlass-Vue。', 'Run this command in your Vue project to install LiquidGlass-Vue.') }}</p>
+-        <InstallCommand />
++        <InstallCommand :highlights="highlights" />
+       </section>
+       <section id="usage" class="docs-section">
+         <h2>{{ t('用途', 'Usage') }}</h2>
+@@ -207,13 +201,14 @@ onBeforeUnmount(() => {
+         <RouterLink v-if="entry.slug === 'sheet' || entry.slug === 'card'" class="text-link" to="/playground">
+           {{ t('在玻璃实验室调节材质', 'Tune the material in the playground') }}
+         </RouterLink>
+-        <CodeBlock :code="importCode" language="typescript" />
++        <CodeBlock :code="importCode" language="typescript" :highlights="highlights" />
+       </section>
+       <section v-if="examples.length" id="examples" class="docs-section">
+         <h2>{{ t('例子', 'Examples') }}</h2>
+         <div v-for="demo in examples" :key="demo.slug" class="docs-example">
+           <h3 v-if="demo.title" class="docs-example-title">{{ demo.title }}</h3>
+-          <ExamplePanel v-bind="componentExamples[demo.slug]" :slug="entry.slug" :label="demo.title ?? t('例子预览', 'Example preview')" />
++          <ExamplePanel v-bind="componentExamples[demo.slug]" :slug="entry.slug" :label="demo.title ?? t('例子预览', 'Example preview')"
++            :defer-preview="demo.slug === 'input-variants'" />
+         </div>
+         <p v-if="entry.slug === 'button'">{{ t('每行对比一个属性。按住一枚开启拉动的按钮，再移向同一行的相邻按钮，可以观察玻璃形变。', 'Each row compares one property. Hold a draggable button and move it toward its neighbor to see the glass deform.') }}</p>
+         <a v-if="entry.slug === 'radio'" class="docs-source" :href="repositoryUrl + '/pull/7'">
+diff --git a/src/site/ExamplePanel.vue b/src/site/ExamplePanel.vue
+index dd87831..d90a872 100644
+--- a/src/site/ExamplePanel.vue
++++ b/src/site/ExamplePanel.vue
+@@ -4,11 +4,13 @@ import { computed, nextTick, ref, useId, watch, type Component } from 'vue'
+ import { GlassTabs, type GlassSurface } from '../components'
+ import { DEMO_SURFACE, formatExample } from './example-code'
+ import CodeBlock from './CodeBlock.vue'
++import { useNearViewport } from './near-viewport'
+ 
+-const props = defineProps<{ view: Component; viewProps?: Record<string, unknown>; loadSource: () => Promise<string>; slug: string; label: string; hasSurface?: boolean }>()
++const props = defineProps<{ view: Component; viewProps?: Record<string, unknown>; loadSource: () => Promise<string>; slug: string; label: string; hasSurface?: boolean; deferPreview?: boolean }>()
+ 
+ // Match the standalone example's prop default in both the preview and copied code.
+ const interactive = !import.meta.env.SSR
++const { target, ready, activate } = useNearViewport(!!props.deferPreview && (!interactive || location.hash !== '#examples'), 320)
+ const initialSurface = props.slug === 'card' ? 'frosted' : DEMO_SURFACE
+ const surface = ref<GlassSurface>(initialSurface)
+ const surfaces = computed(() => [
+@@ -70,7 +72,7 @@ async function tabKeys(event: KeyboardEvent) {
+ </script>
+ 
+ <template>
+-  <div class="example-panel">
++  <div ref="target" class="example-panel" @focusin="activate">
+     <div class="example-toolbar">
+       <div ref="tabList" class="example-tabs" role="tablist" :aria-label="label" @keydown="tabKeys">
+         <button v-for="tab in tabs" :id="id + '-tab-' + tab" :key="tab" type="button" role="tab"
+@@ -85,10 +87,11 @@ async function tabKeys(event: KeyboardEvent) {
+       </div>
+     </div>
+     <div v-show="activeTab === 'preview'" :id="id + '-panel-preview'" class="demo-stage detail-stage"
+-      :data-stage="slug" role="tabpanel" :aria-labelledby="id + '-tab-preview'">
++      :data-stage="slug" :data-glass-share-layout="slug === 'input' ? 'live-styles' : undefined"
++      role="tabpanel" :aria-labelledby="id + '-tab-preview'">
+       <div class="demo-backdrop" aria-hidden="true"></div>
+       <!-- Preserve open answers, active notifications and input validation while translating. -->
+-      <div v-if="interactive" class="demo-content">
++      <div v-if="interactive && ready" class="demo-content">
+         <component :is="view" :key="slug === 'accordion' || slug === 'toast' || slug === 'input' ? slug : locale" v-bind="exampleProps" />
+       </div>
+     </div>
+diff --git a/src/site/examples/input.vue b/src/site/examples/input.vue
+index 473e469..2185881 100644
+--- a/src/site/examples/input.vue
++++ b/src/site/examples/input.vue
+@@ -2,12 +2,16 @@
+ import { t } from '../locale'
+ import { Mail } from 'lucide-vue-next'
+ import { GlassButton, GlassInput, type GlassSurface } from '../../components'
+-import { ref, watch } from 'vue'
++import { computed, ref, watch } from 'vue'
+ 
+ withDefaults(defineProps<{ surface?: GlassSurface }>(), { surface: 'hybrid' })
+ 
+ const email = ref('')
+ const subscribed = ref(false)
++const messages = computed(() => ({
++  valueMissing: t('请输入邮箱', 'Enter your email'),
++  typeMismatch: t('邮箱格式有误', 'Check the email format'),
++}))
+ watch(email, () => { subscribed.value = false })
+ </script>
+ 
+@@ -18,10 +22,7 @@ watch(email, () => { subscribed.value = false })
+         <GlassInput :surface="surface" :clear-label="t('清空', 'Clear')" v-model="email" class="w-full" size="lg"
+           :label="t('电子邮箱', 'Email')" type="email" name="email" placeholder="you@example.com" required
+           autocomplete="email" inputmode="email" :maxlength="254"
+-          :error-messages="{
+-            valueMissing: t('请输入邮箱', 'Enter your email'),
+-            typeMismatch: t('邮箱格式有误', 'Check the email format'),
+-          }"
++          :error-messages="messages"
+           @keydown.esc="!$event.isComposing && (email = '')">
+           <template #start><Mail aria-hidden="true" /></template>
+         </GlassInput>
+diff --git a/src/site/install.ts b/src/site/install.ts
+index 4b7a1f6..0795451 100644
+--- a/src/site/install.ts
++++ b/src/site/install.ts
+@@ -5,12 +5,7 @@ import { name as packageName, version } from '../../package.json'
+ export { packageName }
+ export const archiveName = `${packageName.replace(/^@/, '').replace('/', '-')}-${version}.tgz`
+ 
+-export const installCommands = {
+-  pnpm: `pnpm add ${packageName}`,
+-  npm: `npm install ${packageName}`,
+-  yarn: `yarn add ${packageName}`,
+-  bun: `bun add ${packageName}`,
+-}
++export { installCommands } from './component-snippets'
+ 
+ export const toolbarExample = computed(() => `<script setup lang="ts">
+ import { ref } from 'vue'
+diff --git a/src/site/near-viewport.ts b/src/site/near-viewport.ts
+new file mode 100644
+index 0000000..d80da06
+--- /dev/null
++++ b/src/site/near-viewport.ts
+@@ -0,0 +1,25 @@
++import { onBeforeUnmount, onMounted, ref } from 'vue'
++
++// Reserve the server-rendered layout and mount expensive enhancements once.
++// Keep them mounted on subsequent scrolls so form state and focus survive.
++export function useNearViewport(defer: boolean, margin: number) {
++  const target = ref<HTMLElement>()
++  const ready = ref(!defer)
++  let observer: IntersectionObserver | undefined
++  function activate() {
++    observer?.disconnect()
++    observer = undefined
++    ready.value = true
++  }
++  if (defer) {
++    onMounted(() => {
++      if (ready.value || !target.value || typeof IntersectionObserver === 'undefined') return activate()
++      observer = new IntersectionObserver(entries => {
++        if (entries.some(entry => entry.isIntersecting)) activate()
++      }, { rootMargin: margin + 'px 0px' })
++      observer.observe(target.value)
++    })
++    onBeforeUnmount(() => observer?.disconnect())
++  }
++  return { target, ready, activate }
++}
+diff --git a/src/site/component-snippets.ts b/src/site/component-snippets.ts
+new file mode 100644
+index 0000000..b2343dc
+--- /dev/null
++++ b/src/site/component-snippets.ts
+@@ -0,0 +1,19 @@
++import { name as packageName } from '../../package.json'
++import type { catalog } from './catalog'
++
++// Shared by the build-time highlighter and the live component pages.
++export const installCommands = {
++  pnpm: `pnpm add ${packageName}`,
++  npm: `npm install ${packageName}`,
++  yarn: `yarn add ${packageName}`,
++  bun: `bun add ${packageName}`,
++}
++
++export function componentImport(entry: (typeof catalog)[number]) {
++  const names = entry.slug === 'sweep' ? 'sweepPage, sweepFrom'
++    : entry.slug === 'toast' ? 'GlassToaster, toast'
++    : entry.slug === 'menu' ? 'GlassMenu, GlassMenuTrigger, GlassMenuContent, GlassMenuItem'
++    : entry.slug === 'radio' ? 'GlassRadioGroup, GlassRadio'
++    : entry.component
++  return `import { ${names} } from '${packageName}'\nimport '${packageName}/style.css'`
++}
+diff --git a/src/site/component-pages.d.ts b/src/site/component-pages.d.ts
+index 98a66f0..d4ebd2a 100644
+--- a/src/site/component-pages.d.ts
++++ b/src/site/component-pages.d.ts
+@@ -5,3 +5,8 @@ declare module 'virtual:component-pages' {
+   const pages: Record<string, () => Promise<{ default: Page }>>
+   export default pages
+ }
++
++declare module 'virtual:component-highlights' {
++  const snippets: Record<string, import('./syntax-highlight').HighlightedToken[]>
++  export default snippets
++}
+diff --git a/scripts/component-pages.ts b/scripts/component-pages.ts
+index 1634971..b075dcf 100644
+--- a/scripts/component-pages.ts
++++ b/scripts/component-pages.ts
+@@ -2,10 +2,12 @@ import type { Plugin } from 'vite'
+ import { catalog } from '../src/site/catalog'
+ import { getComponentDocs } from '../src/site/component-docs'
+ import { componentUpdates } from '../src/site/component-updates'
++import { componentImport, installCommands } from '../src/site/component-snippets'
+ 
+ // Generate page modules in memory from the same sources as the Markdown export
+ // and release timeline. No translated copies to keep in sync on disk.
+ const registry = 'virtual:component-pages'
++const snippets = 'virtual:component-highlights'
+ const prefix = 'virtual:docs-'
+ 
+ export function componentPages(): Plugin {
+@@ -26,9 +28,31 @@ export function componentPages(): Plugin {
+   return {
+     name: 'site-component-pages',
+     resolveId(id) {
+-      if (id === registry || id.startsWith(prefix) && pages.has(id.slice(prefix.length))) return '\0' + id
++      if (id === snippets || id === registry || id.startsWith(prefix) && pages.has(id.slice(prefix.length))) return '\0' + id
+     },
+-    load(id) {
++    async load(id, options) {
++      if (id === '\0' + snippets) {
++        if (options?.ssr) return 'export default {}'
++        const { highlightSnippet } = await import('../src/site/syntax-highlight')
++        // The snippets mostly repeat the same import tokens. Share both
++        // their text and theme colors, omitting unused parser offsets.
++        const tokens = new Map<string, number>()
++        const lines: Record<string, number[]> = {}
++        async function add(code: string, language: 'shellscript' | 'typescript') {
++          const parts = await highlightSnippet(code, language)
++          lines[code] = parts.map(({ content, htmlStyle }) => {
++            const key = JSON.stringify({ content, htmlStyle })
++            if (!tokens.has(key)) tokens.set(key, tokens.size)
++            return tokens.get(key)!
++          })
++        }
++        for (const code of Object.values(installCommands)) await add(code, 'shellscript')
++        for (const entry of catalog) await add(componentImport(entry), 'typescript')
++        return `const tokens = [${[...tokens.keys()].join(',')}]
++          const lines = ${JSON.stringify(lines)}
++          for (const key in lines) lines[key] = lines[key].map(i => tokens[i])
++          export default lines`
++      }
+       if (id === '\0' + registry) {
+         const loaders = Array.from(pages.keys(), key =>
+           JSON.stringify(key) + ': () => import(' + JSON.stringify(prefix + key) + ')')
+diff --git a/src/components/upstream/GlassLayer.vue b/src/components/upstream/GlassLayer.vue
+index f9b01b8..006100a 100644
+--- a/src/components/upstream/GlassLayer.vue
++++ b/src/components/upstream/GlassLayer.vue
+@@ -50,7 +50,8 @@ watch(() => [
+     const engine = disabled ? null : getGlassEngine()
+     if (!canvas || !host || !ctx || !engine) return
+ 
+-    const shareLayout = !!host.closest('[data-glass-share-layout]')
++    const group = host.closest('[data-glass-share-layout]')
++    const shareLayout = group?.getAttribute('data-glass-share-layout') === 'live-styles' ? group : !!group
+     const clear = material === 'clear'
+     let followedRect: DOMRect | undefined
+     const tracksViewport = clear && !live && host.hasAttribute('data-glass-viewport')
+diff --git a/src/components/upstream/dom-snapshot.ts b/src/components/upstream/dom-snapshot.ts
+index 4435527..1b235e3 100644
+--- a/src/components/upstream/dom-snapshot.ts
++++ b/src/components/upstream/dom-snapshot.ts
+@@ -963,8 +963,10 @@ export function textBehind(host: Element) {
+ }
+ let probe: HTMLCanvasElement | undefined
+ 
+-// Sheets and opt-in groups paint several regions of the same layout.
+-// Share measurements for this synchronous draw only, never across frames.
++// getComputedStyle returns a live declaration. Opted-in groups can keep
++// that handle, never a snapshot of its individual values. Both the group
++// and each sampled element are weak keys. Geometry expires after each draw.
++const groupStyles = new WeakMap<Element, WeakMap<Element, CSSStyleDeclaration>>()
+ const layoutReads = new WeakMap<object, {
+   boxes: WeakMap<Element, DOMRect>
+   styles: WeakMap<Element, CSSStyleDeclaration>
+@@ -974,7 +976,10 @@ function readLayout(root: Element, shared: boolean | object = false) {
+   const key = typeof shared === 'object' ? shared : root
+   let reads = layoutReads.get(key)
+   if (!reads) {
+-    reads = { boxes: new WeakMap(), styles: new WeakMap() }
++    const group = shared instanceof Element ? shared : null
++    const styles = group && groupStyles.get(group)
++    reads = { boxes: new WeakMap(), styles: styles || new WeakMap() }
++    if (group && !styles) groupStyles.set(group, reads.styles)
+     layoutReads.set(key, reads)
+     queueMicrotask(() => layoutReads.delete(key))
+   }

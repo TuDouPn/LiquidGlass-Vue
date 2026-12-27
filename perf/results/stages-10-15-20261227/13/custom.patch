@@ -1,0 +1,118 @@
+diff --git a/src/components/GlassAccordion.vue b/src/components/GlassAccordion.vue
+index 5c516c5..85ca585 100644
+--- a/src/components/GlassAccordion.vue
++++ b/src/components/GlassAccordion.vue
+@@ -28,7 +28,7 @@ const tiles = computed(() => props.variant === 'tiles')
+ const panel = usePanelDark()
+ const glass = computed(() => ({
+   ...OPTICS, ...props.optics,
+-  dark: { ...DARK, tintColor: panel.value.color, tint: props.tint ?? panel.value.tint,
++  dark: { ...DARK, tintColor: panel.value.color, tint: props.tint,
+     ...(props.optics?.borderColor ? { borderColor: props.optics.borderColor } : null),
+     ...(props.optics?.borderAlpha !== undefined ? { borderAlpha: props.optics.borderAlpha } : null), ...props.optics?.dark },
+ }))
+diff --git a/src/components/GlassDialog.vue b/src/components/GlassDialog.vue
+index 9e17728..1069c1f 100644
+--- a/src/components/GlassDialog.vue
++++ b/src/components/GlassDialog.vue
+@@ -60,7 +60,7 @@ const parts = computed(() => props.alert
+   : { root: Dialog, backdrop: DialogBackdrop, content: DialogContent, title: DialogTitle, description: DialogDescription, close: DialogClose })
+ const panel = usePanelDark()
+ const glass = computed(() => panelOptics(PANE, {
+-  ...PANE_DARK, tintColor: panel.value.color, tint: props.tint ?? panel.value.tint,
++  ...PANE_DARK, tintColor: panel.value.color, tint: props.tint,
+ }, props.optics))
+ const place = computed(() => props.inline ? 'absolute z-50' : 'fixed')
+ const within = computed(() => props.inline ? 'max-h-[calc(100%-2rem)]' : 'max-h-[calc(100dvh-2rem)]')
+diff --git a/src/components/GlassToaster.vue b/src/components/GlassToaster.vue
+index 0a0530d..f971996 100644
+--- a/src/components/GlassToaster.vue
++++ b/src/components/GlassToaster.vue
+@@ -53,7 +53,7 @@ watch(count, (count, _, cleanup) => {
+ 
+ const panel = usePanelDark()
+ const glass = computed(() => panelOptics(OPTICS, {
+-  ...DARK, tintColor: panel.value.color, tint: props.tint ?? panel.value.tint,
++  ...DARK, tintColor: panel.value.color, tint: props.tint,
+ }, props.optics))
+ const lift = computed(() => props.side === 'bottom'
+   ? headed.value
+diff --git a/src/components/upstream/GlassLayer.vue b/src/components/upstream/GlassLayer.vue
+index 83418fa..e0df2f7 100644
+--- a/src/components/upstream/GlassLayer.vue
++++ b/src/components/upstream/GlassLayer.vue
+@@ -2,7 +2,7 @@
+ // Liquid Glass UI, MIT. The drawing, geometry and event handling come from glass-layer.tsx at 476bd84.
+ import { computed, onMounted, shallowRef, watch } from 'vue'
+ import { createAdapting, readLevels } from './glass-adapt'
+-import { FROSTED, faceOf, frameOf, labelsOn, useGlassSurface } from './glass-surface'
++import { FROSTED, PANEL_DARK, faceOf, frameOf, labelsOn, useGlassSurface } from './glass-surface'
+ import { drawAround, drawDom } from './dom-snapshot'
+ import { SnapshotRecord } from './snapshot-record'
+ import { emptyCanvas } from './offscreen'
+@@ -76,6 +76,8 @@ watch(() => [
+     /** Text contrast follows the resolved colour. Panel defaults follow the page. */
+     let darkGlass = false
+     let darkOptics = false
++    /** Only the new panel defaults follow page brightness. Other cards use their tint. */
++    let darkPanel: boolean | undefined
+     let colorT = 1
+     let unpaintable = false
+     let sampled = false
+@@ -385,12 +387,14 @@ watch(() => [
+             const t = custom ? engine.resolveColor(custom) : null
+             const tc: Rgb = t ? [t[0], t[1], t[2]] : luminance > 0.5 ? [1, 1, 1] : [0, 0, 0]
+             // Light or dark glass: lets the host pick a readable text colour (data-[glass-tone=…]:).
+-            const panel = host.hasAttribute('data-glass-panel-gray')
++            darkPanel = host.hasAttribute('data-glass-panel-gray') ? luminance <= 0.5 : undefined
+             const tintLuminance = 0.2126 * tc[0] + 0.7152 * tc[1] + 0.0722 * tc[2]
+-            darkOptics = (panel ? luminance : tintLuminance) <= 0.5
++            // Keep the original dark-colour overrides on light pages. A custom
++            // dark tint there must not switch a frosted face to a clear one.
++            darkOptics = darkPanel === true || tintLuminance <= 0.5
+             // A transparent white tint on a dark panel still needs light ink.
+-            darkGlass = panel && darkOptics
+-              ? lerp(luminance, tintLuminance, clamp(o?.dark?.tint ?? props.tint ?? 0.6)) <= 0.5
++            darkGlass = darkPanel
++              ? lerp(luminance, tintLuminance, clamp(o?.dark?.tint ?? PANEL_DARK.controls.tint)) <= 0.5
+               : tintLuminance <= 0.5
+             const appearance = look.value
+             const c = appearance?.color ? engine.resolveColor(appearance.color) : null
+@@ -483,7 +487,7 @@ watch(() => [
+         // A drop shadow tuned softer or further than the kit's own (GlassOptics) needs more room
+         // below and beside the glass; the kit's own keeps the room it always had.
+         const tuned = props.optics
+-        const surfaceKind = darkOptics ? props.darkSurface ?? kind.value : kind.value
++        const surfaceKind = (darkPanel ?? darkGlass) ? props.darkSurface ?? kind.value : kind.value
+         const face = surfaceKind === 'liquid' ? undefined : faceOf(surfaceKind, w, sh, darkGlass, props.floating, look.value?.amount)
+         if (face && look.value) {
+           face.squircle = true
+@@ -540,7 +544,7 @@ watch(() => [
+         const over = covers.value || face?.kitLight !== undefined ? cover : 0
+         const tint = lerp(baseTint, Math.max(baseTint, OVER_TEXT.tint), over)
+         const blur = lerp(baseBlur, Math.max(baseBlur, OVER_TEXT.blur), over)
+-        const own = clamp(darkOptics ? (o?.dark?.tint ?? tint) : tint)
++        const own = clamp(darkOptics ? (o?.dark?.tint ?? (darkPanel ? PANEL_DARK.controls.tint : tint)) : tint)
+         if (face?.kitLight !== undefined) face.kitLight = own
+         // The engine scales the shadow with the light too; divide it back out, so they tune apart.
+         const strength = Math.max(clamp(o?.light ?? 1, 0, 3), 1e-4)
+diff --git a/src/components/upstream/layer.ts b/src/components/upstream/layer.ts
+index 614d930..0b84aa3 100644
+--- a/src/components/upstream/layer.ts
++++ b/src/components/upstream/layer.ts
+@@ -1,5 +1,5 @@
+ /* Liquid Glass UI, MIT. Adapted to Vue from glass-layer.tsx at 476bd84. */
+-import type { GlassLook, GlassSurface } from './glass-surface'
++import { PANEL_DARK, type GlassLook, type GlassSurface } from './glass-surface'
+ import { onMounted, onScopeDispose, shallowRef, type MaybeRefOrGetter, toValue } from 'vue'
+ import { drawAround, drawDom } from './dom-snapshot'
+ import {
+@@ -123,7 +123,7 @@ export function panelOptics(base: GlassOptics, dark: GlassOptics['dark'], custom
+ export function panelTintStyle(optics: GlassOptics) {
+   return {
+     '--glass-panel-color': optics.tintColor || `var(--glass-tint, ${optics.dark?.tintColor ?? '#000000'})`,
+-    '--glass-panel-tint': clamp(optics.dark?.tint ?? 0.6) * 100 + '%',
++    '--glass-panel-tint': clamp(optics.dark?.tint ?? PANEL_DARK.controls.tint) * 100 + '%',
+   }
+ }
+ 

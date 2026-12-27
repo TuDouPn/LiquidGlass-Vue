@@ -1,0 +1,186 @@
+[
+  {
+    "name": "glass",
+    "cmd": [
+      "perf/kit/check-glass.mjs"
+    ],
+    "start": "2026-12-26T22:14:20.389Z",
+    "seconds": 71,
+    "code": 0
+  },
+  {
+    "name": "controls",
+    "cmd": [
+      "perf/kit/check-controls.mjs"
+    ],
+    "start": "2026-12-26T22:15:31.357Z",
+    "seconds": 7.5,
+    "code": 0
+  },
+  {
+    "name": "tabs",
+    "cmd": [
+      "perf/kit/check-tabs.mjs"
+    ],
+    "start": "2026-12-26T22:15:38.890Z",
+    "seconds": 15.1,
+    "code": 0
+  },
+  {
+    "name": "transitions",
+    "cmd": [
+      "perf/kit/check-transitions.mjs"
+    ],
+    "start": "2026-12-26T22:15:54.035Z",
+    "seconds": 21.6,
+    "code": 0
+  },
+  {
+    "name": "visibility",
+    "cmd": [
+      "perf/kit/check-visibility.mjs",
+      "http://127.0.0.1:5222",
+      "--out",
+      "perf/results/stages-10-15-20261227/15/checks/visibility.json"
+    ],
+    "start": "2026-12-26T22:16:15.617Z",
+    "seconds": 25.5,
+    "code": 0
+  },
+  {
+    "name": "animated",
+    "cmd": [
+      "perf/kit/check-visibility-components.mjs",
+      "perf/results/stages-10-15-20261227/15/checks/animated.json"
+    ],
+    "start": "2026-12-26T22:16:41.131Z",
+    "seconds": 19.9,
+    "code": 0
+  },
+  {
+    "name": "reentry",
+    "cmd": [
+      "perf/kit/check-reentry.mjs",
+      "http://127.0.0.1:5222",
+      "perf/results/stages-10-15-20261227/15/checks/reentry.json"
+    ],
+    "start": "2026-12-26T22:17:01.071Z",
+    "seconds": 27.7,
+    "code": 0
+  },
+  {
+    "name": "textures",
+    "cmd": [
+      "perf/kit/offscreen.mjs",
+      "http://127.0.0.1:5222",
+      "perf/results/stages-10-15-20261227/15/checks/textures.json",
+      "--expect-release"
+    ],
+    "start": "2026-12-26T22:17:28.794Z",
+    "seconds": 44.4,
+    "code": 0
+  },
+  {
+    "name": "routes",
+    "cmd": [
+      "perf/kit/check-site-routes.mjs",
+      "--url",
+      "http://127.0.0.1:5222"
+    ],
+    "start": "2026-12-26T22:18:13.159Z",
+    "seconds": 9.3,
+    "code": 0
+  },
+  {
+    "name": "observers",
+    "cmd": [
+      "perf/kit/check-site-visibility.mjs",
+      "--url",
+      "http://127.0.0.1:5222",
+      "--src",
+      "src",
+      "--out",
+      "perf/results/stages-10-15-20261227/15/checks/observers"
+    ],
+    "start": "2026-12-26T22:18:22.447Z",
+    "seconds": 17.1,
+    "code": 0
+  },
+  {
+    "name": "listeners",
+    "cmd": [
+      "perf/kit/check-engine-lifetime.mjs",
+      "--src",
+      "src",
+      "--out",
+      "perf/results/stages-10-15-20261227/15/checks/listeners"
+    ],
+    "start": "2026-12-26T22:18:39.545Z",
+    "seconds": 4.1,
+    "code": 0
+  },
+  {
+    "name": "light",
+    "cmd": [
+      "perf/kit/check-catalog.mjs",
+      "--theme",
+      "light",
+      "--url",
+      "http://127.0.0.1:5222",
+      "--pages",
+      "all",
+      "--out",
+      "perf/results/stages-10-15-20261227/15/checks/light"
+    ],
+    "start": "2026-12-26T22:18:43.640Z",
+    "seconds": 249.7,
+    "code": 0
+  },
+  {
+    "name": "dark",
+    "cmd": [
+      "perf/kit/check-catalog.mjs",
+      "--theme",
+      "dark",
+      "--url",
+      "http://127.0.0.1:5222",
+      "--pages",
+      "all",
+      "--out",
+      "perf/results/stages-10-15-20261227/15/checks/dark"
+    ],
+    "start": "2026-12-26T22:22:53.353Z",
+    "seconds": 248.3,
+    "code": 0
+  },
+  {
+    "name": "docs",
+    "cmd": [
+      "perf/kit/catalog-docs/check.mjs",
+      "--url",
+      "http://127.0.0.1:5222",
+      "--src",
+      "src",
+      "--out",
+      "perf/results/stages-10-15-20261227/15/checks/docs"
+    ],
+    "start": "2026-12-26T22:27:01.631Z",
+    "seconds": 32.7,
+    "code": 0
+  },
+  {
+    "name": "device",
+    "cmd": [
+      "perf\\results\\stages-10-15-20261227\\tools\\device\\check-desktop.mjs",
+      "--dist",
+      "dist",
+      "--inputs",
+      "touch,mouse",
+      "--out",
+      "perf/results/stages-10-15-20261227/15/checks/device"
+    ],
+    "start": "2026-12-26T22:27:34.347Z",
+    "seconds": 39.4,
+    "code": 0
+  }
+]

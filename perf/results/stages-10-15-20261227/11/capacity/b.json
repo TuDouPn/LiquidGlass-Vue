@@ -1,0 +1,634 @@
+{
+  "requests": [
+    {
+      "at": 11512.9507,
+      "path": "/denied.png",
+      "cors": false,
+      "mode": "css",
+      "returned": 11512.9545
+    },
+    {
+      "at": 11567.4262,
+      "path": "/denied.png",
+      "cors": true,
+      "mode": "deny",
+      "returned": 11567.4276
+    },
+    {
+      "at": 16755.3184,
+      "path": "/denied.png",
+      "cors": true,
+      "mode": "allow",
+      "returned": 16755.3198
+    },
+    {
+      "at": 16879.4274,
+      "path": "/pending.png",
+      "cors": false,
+      "mode": "css",
+      "returned": 16879.4293
+    },
+    {
+      "at": 16879.9993,
+      "path": "/pending.png",
+      "cors": true,
+      "mode": "hold",
+      "returned": 17438.1309
+    }
+  ],
+  "expectedCors": [
+    "Access to image at 'http://127.0.0.1:57675/denied.png' from origin 'http://127.0.0.1:57676' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "errors": [],
+  "capacity": {
+    "deniedFrames": [
+      {
+        "now": 164.39999997615814,
+        "repaints": 0,
+        "tiles": 201,
+        "localCopies": 201,
+        "attempts": [
+          {
+            "path": "/denied.png",
+            "at": 158
+          }
+        ],
+        "pixel": [
+          220,
+          24,
+          52,
+          255
+        ],
+        "normal": 1,
+        "indexed": 1,
+        "available": false
+      },
+      {
+        "now": 481.19999998807907,
+        "repaints": 201,
+        "tiles": 201,
+        "localCopies": 401,
+        "attempts": [
+          {
+            "path": "/denied.png",
+            "at": 158,
+            "event": "error",
+            "done": 223.09999999403954
+          }
+        ],
+        "pixel": [
+          220,
+          24,
+          52,
+          255
+        ],
+        "normal": 201,
+        "indexed": 1,
+        "available": false
+      },
+      {
+        "now": 582.3999999761581,
+        "repaints": 201,
+        "tiles": 201,
+        "localCopies": 401,
+        "attempts": [
+          {
+            "path": "/denied.png",
+            "at": 158,
+            "event": "error",
+            "done": 223.09999999403954
+          }
+        ],
+        "pixel": [
+          220,
+          24,
+          52,
+          255
+        ],
+        "normal": 201,
+        "indexed": 1,
+        "available": false
+      },
+      {
+        "now": 668.7999999821186,
+        "repaints": 201,
+        "tiles": 201,
+        "localCopies": 401,
+        "attempts": [
+          {
+            "path": "/denied.png",
+            "at": 158,
+            "event": "error",
+            "done": 223.09999999403954
+          }
+        ],
+        "pixel": [
+          220,
+          24,
+          52,
+          255
+        ],
+        "normal": 201,
+        "indexed": 1,
+        "available": false
+      },
+      {
+        "now": 761.1999999880791,
+        "repaints": 201,
+        "tiles": 201,
+        "localCopies": 401,
+        "attempts": [
+          {
+            "path": "/denied.png",
+            "at": 158,
+            "event": "error",
+            "done": 223.09999999403954
+          }
+        ],
+        "pixel": [
+          220,
+          24,
+          52,
+          255
+        ],
+        "normal": 201,
+        "indexed": 1,
+        "available": false
+      },
+      {
+        "now": 854.2999999821186,
+        "repaints": 201,
+        "tiles": 201,
+        "localCopies": 401,
+        "attempts": [
+          {
+            "path": "/denied.png",
+            "at": 158,
+            "event": "error",
+            "done": 223.09999999403954
+          }
+        ],
+        "pixel": [
+          220,
+          24,
+          52,
+          255
+        ],
+        "normal": 201,
+        "indexed": 1,
+        "available": false
+      }
+    ],
+    "denied": {
+      "now": 944,
+      "repaints": 201,
+      "tiles": 201,
+      "localCopies": 401,
+      "attempts": [
+        {
+          "path": "/denied.png",
+          "at": 158,
+          "event": "error",
+          "done": 223.09999999403954
+        }
+      ],
+      "pixel": [
+        220,
+        24,
+        52,
+        255
+      ],
+      "normal": 201,
+      "indexed": 1,
+      "available": false
+    },
+    "retry": {
+      "now": 5393.199999988079,
+      "repaints": 201,
+      "tiles": 201,
+      "localCopies": 602,
+      "attempts": [
+        {
+          "path": "/denied.png",
+          "at": 158,
+          "event": "error",
+          "done": 223.09999999403954
+        },
+        {
+          "path": "/denied.png",
+          "at": 5383.5
+        }
+      ],
+      "pixel": [
+        220,
+        24,
+        52,
+        255
+      ],
+      "normal": 1,
+      "indexed": 1,
+      "available": false
+    },
+    "ready": {
+      "now": 5506,
+      "repaints": 202,
+      "tiles": 201,
+      "localCopies": 602,
+      "attempts": [
+        {
+          "path": "/denied.png",
+          "at": 158,
+          "event": "error",
+          "done": 223.09999999403954
+        },
+        {
+          "path": "/denied.png",
+          "at": 5383.5,
+          "event": "load",
+          "done": 5395.699999988079
+        }
+      ],
+      "pixel": [
+        220,
+        24,
+        52,
+        255
+      ],
+      "normal": 2,
+      "indexed": 0,
+      "available": true
+    },
+    "restored": {
+      "now": 5516.5999999940395,
+      "repaints": 202,
+      "tiles": 201,
+      "localCopies": 803,
+      "attempts": [
+        {
+          "path": "/denied.png",
+          "at": 158,
+          "event": "error",
+          "done": 223.09999999403954
+        },
+        {
+          "path": "/denied.png",
+          "at": 5383.5,
+          "event": "load",
+          "done": 5395.699999988079
+        }
+      ],
+      "pixel": [
+        14,
+        218,
+        66,
+        255
+      ],
+      "normal": 2,
+      "indexed": 0,
+      "available": false
+    },
+    "pendingFrames": [
+      {
+        "now": 5528.399999976158,
+        "repaints": 0,
+        "tiles": 201,
+        "localCopies": 1004,
+        "attempts": [
+          {
+            "path": "/pending.png",
+            "at": 5518.5
+          }
+        ],
+        "pixel": [
+          220,
+          24,
+          52,
+          255
+        ],
+        "normal": 3,
+        "indexed": 1,
+        "available": false
+      },
+      {
+        "now": 5623.899999976158,
+        "repaints": 0,
+        "tiles": 201,
+        "localCopies": 1202,
+        "attempts": [
+          {
+            "path": "/pending.png",
+            "at": 5518.5
+          }
+        ],
+        "pixel": [
+          220,
+          24,
+          52,
+          255
+        ],
+        "normal": 201,
+        "indexed": 1,
+        "available": false
+      },
+      {
+        "now": 5714.299999982119,
+        "repaints": 0,
+        "tiles": 201,
+        "localCopies": 1202,
+        "attempts": [
+          {
+            "path": "/pending.png",
+            "at": 5518.5
+          }
+        ],
+        "pixel": [
+          220,
+          24,
+          52,
+          255
+        ],
+        "normal": 201,
+        "indexed": 1,
+        "available": false
+      },
+      {
+        "now": 5803,
+        "repaints": 0,
+        "tiles": 201,
+        "localCopies": 1202,
+        "attempts": [
+          {
+            "path": "/pending.png",
+            "at": 5518.5
+          }
+        ],
+        "pixel": [
+          220,
+          24,
+          52,
+          255
+        ],
+        "normal": 201,
+        "indexed": 1,
+        "available": false
+      },
+      {
+        "now": 5894.699999988079,
+        "repaints": 0,
+        "tiles": 201,
+        "localCopies": 1202,
+        "attempts": [
+          {
+            "path": "/pending.png",
+            "at": 5518.5
+          }
+        ],
+        "pixel": [
+          220,
+          24,
+          52,
+          255
+        ],
+        "normal": 201,
+        "indexed": 1,
+        "available": false
+      },
+      {
+        "now": 5987.699999988079,
+        "repaints": 0,
+        "tiles": 201,
+        "localCopies": 1202,
+        "attempts": [
+          {
+            "path": "/pending.png",
+            "at": 5518.5
+          }
+        ],
+        "pixel": [
+          220,
+          24,
+          52,
+          255
+        ],
+        "normal": 201,
+        "indexed": 1,
+        "available": false
+      }
+    ],
+    "pending": {
+      "now": 6077.199999988079,
+      "repaints": 0,
+      "tiles": 201,
+      "localCopies": 1202,
+      "attempts": [
+        {
+          "path": "/pending.png",
+          "at": 5518.5
+        }
+      ],
+      "pixel": [
+        220,
+        24,
+        52,
+        255
+      ],
+      "normal": 201,
+      "indexed": 1,
+      "available": false
+    },
+    "heldHttp": 1,
+    "released": {
+      "now": 6187.399999976158,
+      "repaints": 1,
+      "tiles": 201,
+      "localCopies": 1202,
+      "attempts": [
+        {
+          "path": "/pending.png",
+          "at": 5518.5,
+          "event": "load",
+          "done": 6078.899999976158
+        }
+      ],
+      "pixel": [
+        220,
+        24,
+        52,
+        255
+      ],
+      "normal": 201,
+      "indexed": 0,
+      "available": true
+    },
+    "final": {
+      "now": 6190.5,
+      "repaints": 1,
+      "tiles": 201,
+      "localCopies": 1205,
+      "attempts": [
+        {
+          "path": "/pending.png",
+          "at": 5518.5,
+          "event": "load",
+          "done": 6078.899999976158
+        }
+      ],
+      "pixel": [
+        14,
+        218,
+        66,
+        255
+      ],
+      "normal": 3,
+      "indexed": 0,
+      "available": false
+    }
+  },
+  "near": {
+    "initial": {
+      "now": 7399.399999976158,
+      "ready": 2,
+      "count": 2,
+      "hostY": 58,
+      "gl": true,
+      "lost": false,
+      "error": 0,
+      "view": [
+        {
+          "id": "second",
+          "connected": true
+        }
+      ],
+      "page": [
+        {
+          "id": "second",
+          "connected": true
+        }
+      ],
+      "visible": true,
+      "w": 288,
+      "h": 230
+    },
+    "hidden": {
+      "now": 7506.799999982119,
+      "ready": 2,
+      "count": 2,
+      "hostY": 1258,
+      "gl": true,
+      "lost": false,
+      "error": 0,
+      "view": [
+        {
+          "id": "second",
+          "connected": true
+        }
+      ],
+      "page": [
+        {
+          "id": "second",
+          "connected": true
+        }
+      ],
+      "visible": false,
+      "w": 288,
+      "h": 230
+    },
+    "released": {
+      "now": 9469,
+      "ready": 2,
+      "count": 2,
+      "hostY": 1258,
+      "gl": true,
+      "lost": false,
+      "error": 0,
+      "view": [],
+      "page": [],
+      "visible": false,
+      "w": 0,
+      "h": 0
+    },
+    "detached": {
+      "now": 9624.399999976158,
+      "ready": 1,
+      "count": 1,
+      "hostY": 1258,
+      "gl": true,
+      "lost": false,
+      "error": 0,
+      "view": [],
+      "page": [],
+      "visible": false,
+      "w": 0,
+      "h": 0
+    },
+    "returned": {
+      "now": 9733.59999999404,
+      "ready": 1,
+      "count": 1,
+      "hostY": 58,
+      "gl": true,
+      "lost": false,
+      "error": 0,
+      "view": [],
+      "page": [],
+      "visible": true,
+      "w": 288,
+      "h": 230
+    },
+    "recoupled": {
+      "now": 9842.5,
+      "ready": 2,
+      "count": 2,
+      "hostY": 58,
+      "gl": true,
+      "lost": false,
+      "error": 0,
+      "view": [
+        {
+          "id": "replacement",
+          "connected": true
+        }
+      ],
+      "page": [
+        {
+          "id": "replacement",
+          "connected": true
+        }
+      ],
+      "visible": true,
+      "w": 288,
+      "h": 230
+    },
+    "lost": {
+      "now": 9845.299999982119,
+      "ready": 0,
+      "count": 2,
+      "hostY": 58,
+      "gl": true,
+      "lost": true,
+      "error": null,
+      "view": [],
+      "page": [],
+      "visible": true,
+      "w": 0,
+      "h": 0
+    },
+    "lossDetached": {
+      "now": 9997.199999988079,
+      "ready": 0,
+      "count": 1,
+      "hostY": 58,
+      "gl": true,
+      "lost": true,
+      "error": null,
+      "view": [],
+      "page": [],
+      "visible": true,
+      "w": 0,
+      "h": 0
+    }
+  },
+  "valid": true,
+  "browser": "Chrome/159.0.8154.113"
+}

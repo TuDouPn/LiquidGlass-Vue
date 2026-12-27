@@ -1,0 +1,506 @@
+diff --git a/src/components/GlassAccordion.vue b/src/components/GlassAccordion.vue
+index c67002a..c9b0d40 100644
+--- a/src/components/GlassAccordion.vue
++++ b/src/components/GlassAccordion.vue
+@@ -1,7 +1,7 @@
+ <script setup lang="ts">
+ // Liquid Glass UI, MIT. Native Vue composition around the upstream pill and tile motion.
+ import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger, createAccordionController } from '@ui-sdk/vue/accordion'
+-import { computed, shallowRef, watch } from 'vue'
++import { computed, nextTick, shallowRef, watch } from 'vue'
+ import GlassButton from './GlassButton.vue'
+ import GlassLayer from './upstream/GlassLayer.vue'
+ import { panelTintStyle, useGlassTempo, type GlassOptics } from './upstream/layer'
+@@ -13,8 +13,15 @@ import {
+   CONTENT, CONTENT_QUICK, CONTROL, bindTiles, bindPills, type Entry,
+ } from './upstream/accordion-motion'
+ 
++export interface GlassAccordionLabels {
++  previous?: string
++  next?: string
++  close?: string
++}
++
+ const props = withDefaults(defineProps<{
+   items: { value: string; title: string; content: string; disabled?: boolean }[]; multiple?: boolean;
++  labels?: GlassAccordionLabels
+   variant?: 'pills' | 'tiles'; bounce?: boolean; tint?: number; blur?: number; optics?: GlassOptics; tempo?: GlassTempo;
+ }>(), { variant: 'pills', bounce: true, blur: BLUR })
+ const model = defineModel<string[]>({ default: () => [] })
+@@ -25,6 +32,10 @@ const tempo = useGlassTempo(() => props.tempo)
+ const quick = computed(() => tempo() === 'quick')
+ const controller = createAccordionController()
+ const tiles = computed(() => props.variant === 'tiles')
++const controls = computed(() => [
++  { label: props.labels?.previous?.trim() || '上一项', icon: '↑', offset: -1 as const },
++  { label: props.labels?.next?.trim() || '下一项', icon: '↓', offset: 1 as const },
++])
+ const panel = usePanelDark()
+ const glass = computed(() => ({
+   ...OPTICS, ...props.optics,
+@@ -59,11 +70,55 @@ function next(offset: -1 | 1) {
+ }
+ function step(offset: -1 | 1) {
+   const entry = next(offset)
+-  if (entry) controller.setValue([entry.value])
++  if (!entry || !controller.setValue([entry.value])) return
++  // At the boundary the button just pressed becomes disabled. Keep keyboard
++  // focus in the accordion instead of letting it fall back to the document.
++  void nextTick(() => {
++    if (!next(offset) && model.value.includes(entry.value)) focusItem(entry.value)
++  })
+ }
+ function close(event?: KeyboardEvent) {
+   if (tiles.value || !model.value.length || event?.defaultPrevented) return
+-  if (controller.closeAll()) event?.preventDefault()
++  const value = model.value[0]
++  if (!controller.closeAll()) return
++  event?.preventDefault()
++  void nextTick(() => {
++    if (!model.value.length && root.value) controller.focus(value)
++  })
++}
++function focusItem(value: string) {
++  const index = props.items.findIndex(item => item.value === value)
++  const host = itemList.value?.children[index]
++  if (!host) return
++  // The open pill's trigger is visually hidden. Its panel takes its place.
++  const selector = !tiles.value && model.value.includes(value)
++    ? '[data-glass-accordion-panel]' : '[data-slot="accordion-trigger"]'
++  host.querySelector<HTMLElement>(selector)?.focus()
++}
++function navigate(event: KeyboardEvent) {
++  const target = event.target
++  if (event.defaultPrevented || !(target instanceof HTMLElement) ||
++    target.closest('[data-accordion-root]') !== event.currentTarget) return
++  if (event.key === 'Escape') return close(event)
++  if (!itemList.value || event.altKey || event.ctrlKey || event.metaKey ||
++    !target.matches('[data-slot="accordion-trigger"],[data-glass-accordion-panel]')) return
++  const direction = event.key === 'ArrowDown' || event.key === 'Home' ? 1
++    : event.key === 'ArrowUp' || event.key === 'End' ? -1 : 0
++  if (!direction) return
++  const host = target.closest('[data-glass-accordion-item]')
++  if (!host) return
++  const index = Array.from(itemList.value.children).indexOf(host)
++  if (index < 0) return
++  const items = props.items
++  let cursor = event.key === 'Home' ? -1 : event.key === 'End' ? items.length : index
++  for (let n = 0; n < items.length; n++) {
++    cursor = (cursor + direction + items.length) % items.length
++    if (!items[cursor].disabled) {
++      event.preventDefault()
++      focusItem(items[cursor].value)
++      return
++    }
++  }
+ }
+ </script>
+ 
+@@ -71,7 +126,7 @@ function close(event?: KeyboardEvent) {
+   <div ref="root" class="w-full min-w-0 max-w-lg [overflow-wrap:anywhere]">
+     <Accordion v-model="model" :controller="controller" :multiple="multiple" data-accordion-root=""
+       :data-glass-accordion="tiles ? undefined : ''" :class="tiles ? 'flex w-full flex-col' : '@container relative isolate w-full'"
+-      @keydown.esc="close">
++      @keydown="navigate">
+       <div ref="itemList" :role="tiles ? undefined : 'list'" :class="tiles ? 'contents' : 'flex flex-col items-start gap-3'">
+         <AccordionItem v-for="item in items" :key="item.value" :value="item.value" :disabled="item.disabled"
+           :data-glass-panel-gray="panel === PANEL_DARK.controls ? '' : undefined"
+@@ -82,7 +137,7 @@ function close(event?: KeyboardEvent) {
+           <span aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[0_1px_2px_rgb(0_0_0/0.05)]" :style="{ zIndex: -2 }" />
+           <div data-glass-accordion-clip="" :class="tiles ? 'contents' : 'relative size-full overflow-hidden rounded-[inherit]'">
+             <AccordionHeader :data-glass-accordion-heading="tiles ? undefined : ''" :class="tiles ? 'flex' : HEADING">
+-              <AccordionTrigger class="glass-native"
++              <AccordionTrigger class="glass-native motion-reduce:transition-none"
+                 :class="tiles ? 'group/trigger flex flex-1 cursor-pointer items-start justify-between gap-4 rounded-lg py-2.5 text-left text-base font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] data-[disabled]:cursor-not-allowed data-[disabled]:no-underline data-[disabled]:opacity-40' : quick ? LABEL_QUICK : LABEL">
+                 <svg v-if="!tiles" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                   class="pointer-events-none size-7 shrink-0"><circle cx="12" cy="12" r="10" /><path d="M8 12h8M12 8v8" /></svg>
+@@ -102,13 +157,13 @@ function close(event?: KeyboardEvent) {
+         </AccordionItem>
+       </div>
+       <div v-if="!tiles" class="absolute top-0 right-0 flex flex-col gap-2">
+-        <span v-for="control in [{ label: '上一项', icon: '↑', offset: -1 as const }, { label: '下一项', icon: '↓', offset: 1 as const }]" :key="control.label"
++        <span v-for="control in controls" :key="control.offset"
+           :data-shown="model.length ? '' : undefined" :class="CONTROL">
+           <GlassButton data-glass-accordion-control="" class="w-9 px-0" size="sm" :aria-label="control.label"
+             :inert="!model.length" :disabled="!next(control.offset)" @click="step(control.offset)">{{ control.icon }}</GlassButton>
+         </span>
+         <span :data-shown="model.length ? '' : undefined" :class="CONTROL">
+-          <GlassButton data-glass-accordion-control="" class="w-9 px-0" size="sm" aria-label="关闭" :inert="!model.length" @click="close()">×</GlassButton>
++          <GlassButton data-glass-accordion-control="" class="w-9 px-0" size="sm" :aria-label="labels?.close?.trim() || '关闭'" :inert="!model.length" @click="close()">×</GlassButton>
+         </span>
+       </div>
+     </Accordion>
+diff --git a/src/components/GlassToaster.vue b/src/components/GlassToaster.vue
+index b6c7dd2..7b7221d 100644
+--- a/src/components/GlassToaster.vue
++++ b/src/components/GlassToaster.vue
+@@ -8,9 +8,17 @@ import { BLUR, DARK, GAP, HEAD, OPTICS, ROW, TINT } from './upstream/toast-motio
+ import { panelOptics, panelTintStyle, type GlassOptics } from './upstream/layer'
+ import { PANEL_DARK, usePanelDark } from './upstream/glass-surface'
+ 
++export interface GlassToastLabels {
++  region?: string
++  close?: string
++  less?: string
++  clear?: string
++}
++
+ const props = withDefaults(defineProps<{
+   gather?: boolean; side?: 'top' | 'bottom'; align?: 'start' | 'center' | 'end'; offset?: number;
+-  title?: string; labels?: { less?: string; clear?: string }; expanded?: boolean;
++  title?: string; labels?: GlassToastLabels; expanded?: boolean;
++  ariaLabel?: string; shortcut?: string | null; pendingAnnouncement?: string
+   tint?: number; blur?: number; optics?: GlassOptics; toaster?: Toaster<ToastContent>; maxVisible?: number;
+ }>(), { gather: true, side: 'top', align: 'end', offset: 16, blur: BLUR })
+ const listed = ref(false)
+@@ -29,6 +37,9 @@ watch(region, (element, _, cleanup) => {
+   if (!element || !list) return
+   const read = () => {
+     const stay = list.querySelectorAll(':scope > :not([data-ending-style])').length
++    // If another notification arrives while a toast has focus, keep that
++    // toast reachable instead of hiding the focused row behind the new one.
++    if (stay > staying.value && stay > 1 && list.contains(element.ownerDocument.activeElement)) listed.value = true
+     count.value = list.children.length
+     staying.value = stay
+     const stack = parseFloat(element.style.getPropertyValue('--toast-stack-height'))
+@@ -80,14 +91,34 @@ function press(event: MouseEvent) {
+ function focus(event: FocusEvent) {
+   if (!open.value && count.value > 1 && (event.target as HTMLElement).matches(':focus-visible')) listed.value = true
+ }
++function expand(event: KeyboardEvent) {
++  if (open.value || count.value < 2 || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
++  if ((event.key === 'Enter' || event.key === ' ') && (event.target as HTMLElement).matches('[data-glass-toast][data-front]')) {
++    event.preventDefault()
++    listed.value = true
++  }
++}
++function leaveHead(clear: boolean) {
++  const host = region.value
++  // The teleported header becomes inert on collapse. Put focus on the newest
++  // toast first so the SDK can return it to the invoker on dismissal.
++  if (host?.contains(host.ownerDocument.activeElement)) {
++    host.querySelector<HTMLElement>('[data-glass-toast][data-front]:not([data-ending-style])')?.focus({ preventScroll: true })
++  }
++  if (clear) (props.toaster ?? toast).dismiss()
++  else listed.value = false
++}
+ </script>
+ 
+ <template>
+   <ToastRegion data-glass-skip="" :data-listed="open ? '' : undefined" :toaster="toaster" :side="side" :align="align"
++    :aria-label="ariaLabel?.trim() || labels?.region?.trim() || title?.trim() || '通知'"
++    :shortcut="shortcut" :pending-announcement="pendingAnnouncement ?? '正在处理'" @keydown="expand"
+     :max-visible="maxVisible" :expanded="open" :style="place" @pointerdown="down = { x: $event.clientX, y: $event.clientY }" @click="press" @focusin="focus"
+     class="group/toaster m-0 h-(--toast-front-height) [contain:layout] [-webkit-tap-highlight-color:transparent] [interpolate-size:numeric-only] w-[min(22.5rem,calc(100vw-2rem))] overflow-visible border-0 bg-transparent p-0 text-inherit data-[listed]:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*var(--glass-toast-gap)+var(--glass-toast-head))]">
+     <template #default="{ toast: data, item }">
+       <GlassToastItem :data="data" :side="side" :gather="gather" :tint="tint ?? TINT" :blur="blur" :optics="glass"
++        :close-label="labels?.close?.trim() || '关闭通知'" :inert="!open && item.index > 0"
+         :style="panel === PANEL_DARK.controls ? panelTintStyle(glass) : undefined"
+         :data-glass-panel-gray="panel === PANEL_DARK.controls ? '' : undefined" @seen="region = $event">
+         <template v-if="$slots.default" #default><slot :toast="data" :item="item" /></template>
+@@ -96,7 +127,7 @@ function focus(event: FocusEvent) {
+   </ToastRegion>
+   <Teleport v-if="region && (count > 1 || kept)" :to="region">
+     <GlassToastHead :shown="headed" :side="side" :lift="lift" :title="title" :blur="blur"
+-      :less="expanded ? undefined : labels?.less ?? '收起'" :clear="labels?.clear ?? '清空'"
+-      @less="listed = false" @clear="(toaster ?? toast).dismiss()" />
++      :less="expanded ? undefined : labels?.less?.trim() || '收起'" :clear="labels?.clear?.trim() || '清空'"
++      @less="leaveHead(false)" @clear="leaveHead(true)" />
+   </Teleport>
+ </template>
+diff --git a/src/components/upstream/GlassToastItem.vue b/src/components/upstream/GlassToastItem.vue
+index b4da03b..1078f27 100644
+--- a/src/components/upstream/GlassToastItem.vue
++++ b/src/components/upstream/GlassToastItem.vue
+@@ -7,7 +7,7 @@ import { followGlass, type GlassOptics } from './layer'
+ import { GATHER, canGather, gatherPage } from './glass-gather'
+ import { ARRIVE, LEAVE, LEAD, HEAD, SLACK, PLACE, FROM_TOP, FROM_BOTTOM, MOTION, FALLBACK, BUTTON, springEasing } from './toast-motion'
+ 
+-const props = defineProps<{ data: ToastData<ToastContent>; side: 'top' | 'bottom'; gather: boolean; tint: number; blur: number; optics: GlassOptics }>()
++const props = defineProps<{ data: ToastData<ToastContent>; closeLabel: string; side: 'top' | 'bottom'; gather: boolean; tint: number; blur: number; optics: GlassOptics }>()
+ const emit = defineEmits<{ seen: [region: HTMLElement] }>()
+ const inner = shallowRef<HTMLDivElement>()
+ const arriving = ref(true)
+@@ -114,7 +114,7 @@ const stroke = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', str
+         <ToastAction data-glass-pick="" class="glass-native bg-current/10 hover:bg-current/15" :class="BUTTON" />
+       </slot>
+     </div>
+-    <ToastClose aria-label="关闭通知"
++    <ToastClose v-if="data.dismissible !== false" :aria-label="closeLabel"
+       class="glass-native absolute -top-1.5 -left-1.5 z-[1] grid size-5.5 cursor-pointer place-items-center rounded-full bg-white text-neutral-600 opacity-0 shadow-[0_0_0_0.5px_rgb(0_0_0/0.12),0_2px_6px_rgb(0_0_0/0.12)] transition-[opacity,scale] duration-150 group-hover/toast:opacity-100 group-focus-visible/toast:opacity-100 group-has-[:focus-visible]/toast:opacity-100 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] active:scale-[0.92] motion-reduce:active:scale-100 group-[:not([data-front])]/toast:[visibility:var(--glass-toast-behind)] group-data-[ending-style]/toast:invisible! group-data-[glass-tone=dark]/toast:bg-neutral-800 group-data-[glass-tone=dark]/toast:text-neutral-300 group-data-[glass-tone=dark]/toast:shadow-[0_0_0_0.5px_rgb(255_255_255/0.2),0_2px_6px_rgb(0_0_0/0.3)] group-data-[glass-tone=dark]/toast:hover:text-white [@media(hover:none)]:opacity-100">
+       <svg v-bind="stroke" stroke-width="2.75" class="pointer-events-none size-2.5"><path d="M6 6l12 12M18 6L6 18" /></svg>
+     </ToastClose>
+diff --git a/src/components/index.ts b/src/components/index.ts
+index 16c0f26..172853b 100644
+--- a/src/components/index.ts
++++ b/src/components/index.ts
+@@ -1,7 +1,7 @@
+ import './upstream-utilities.css'
+ export { GlassSurfaceProvider, useGlassSurface, type GlassSurface, type GlassLook } from './upstream/glass-surface'
+ 
+-export { default as GlassAccordion } from './GlassAccordion.vue'
++export { default as GlassAccordion, type GlassAccordionLabels } from './GlassAccordion.vue'
+ export { default as GlassThinkingOrbs } from './GlassThinkingOrbs.vue'
+ export type { ThinkingOrbState } from './thinking-orbs'
+ export { default as GlassActionButton, type GlassActionSweep } from './GlassActionButton.vue'
+@@ -41,7 +41,7 @@ export { default as GlassSwitch } from './GlassSwitch.vue'
+ export { default as GlassTabBar, type GlassTabBarItem, type GlassTabBarMode, type GlassTabBarProps } from './GlassTabBar.vue'
+ export { default as GlassTabBarPanel, type GlassTabBarPanelProps } from './GlassTabBarPanel.vue'
+ export { default as GlassTabs } from './GlassTabs.vue'
+-export { default as GlassToaster } from './GlassToaster.vue'
++export { default as GlassToaster, type GlassToastLabels } from './GlassToaster.vue'
+ export { createToaster, dismissToast, toast } from './toast'
+ export { sweepPage, sweepFrom, SWEEP, type SweepOptions, type SweepFrom } from './upstream/glass-sweep'
+ 
+diff --git a/src/site/ExamplePanel.vue b/src/site/ExamplePanel.vue
+index ae44fb1..86d30a2 100644
+--- a/src/site/ExamplePanel.vue
++++ b/src/site/ExamplePanel.vue
+@@ -87,7 +87,10 @@ async function tabKeys(event: KeyboardEvent) {
+     <div v-show="activeTab === 'preview'" :id="id + '-panel-preview'" class="demo-stage detail-stage"
+       :data-stage="slug" role="tabpanel" :aria-labelledby="id + '-tab-preview'">
+       <div class="demo-backdrop" aria-hidden="true"></div>
+-      <div v-if="interactive" class="demo-content"><component :is="view" :key="locale" v-bind="exampleProps" /></div>
++      <!-- These demos translate in place so open answers and active notifications survive a locale change. -->
++      <div v-if="interactive" class="demo-content">
++        <component :is="view" :key="slug === 'accordion' || slug === 'toast' ? slug : locale" v-bind="exampleProps" />
++      </div>
+     </div>
+     <div v-show="activeTab === 'code'" :id="id + '-panel-code'" class="example-code"
+       role="tabpanel" :aria-labelledby="id + '-tab-code'">
+diff --git a/src/site/ComponentDemo.vue b/src/site/ComponentDemo.vue
+index 45cc61a..fdfbe0b 100644
+--- a/src/site/ComponentDemo.vue
++++ b/src/site/ComponentDemo.vue
+@@ -145,7 +145,8 @@ function sweep(event: MouseEvent) {
+       <GlassButton @click="dialog = true">{{ t('打开对话框', 'Open dialog') }}</GlassButton>
+       <GlassDialog v-model="dialog" :title="t('保存更改', 'Save changes')" :description="t('你的更改将保存在当前设备。', 'Your changes will be saved on this device.')" :cancel-label="t('取消', 'Cancel')" :confirm-label="t('完成', 'Done')" />
+     </template>
+-    <GlassAccordion v-else-if="slug === 'accordion'" v-model="open" :items="sections" />
++    <GlassAccordion v-else-if="slug === 'accordion'" v-model="open" :items="sections"
++      :labels="{ previous: t('上一项', 'Previous item'), next: t('下一项', 'Next item'), close: t('关闭回答', 'Close answer') }" />
+     <GlassButton v-else-if="slug === 'toast'" @click="toast.success(t('已保存', 'Saved'), { description: t('你的更改已同步。', 'Your changes are synced.') })">{{ t('显示提示', 'Show toast') }}</GlassButton>
+     <GlassDateReel v-else-if="slug === 'date-reel'" v-model="date" mode="date" :locale="t('zh-CN', 'en-US')" :label="t('到访日期', 'Visit date')" :start-year="2020" :end-year="2040" />
+     <div v-else-if="slug === 'sweep'" class="demo-stack">
+diff --git a/src/site/App.vue b/src/site/App.vue
+index d92d111..5f56049 100644
+--- a/src/site/App.vue
++++ b/src/site/App.vue
+@@ -230,6 +230,7 @@ onUnmounted(() => {
+     </div>
+   </dialog>
+   <GlassSurfaceProvider :surface="DEMO_SURFACE">
+-    <GlassToaster side="bottom" :title="t('通知', 'Notifications')" :labels="{ less: t('收起', 'Show less'), clear: t('清空', 'Clear') }" />
++    <GlassToaster side="bottom" :title="t('通知', 'Notifications')" :pending-announcement="t('正在处理', 'Working')"
++      :labels="{ close: t('关闭通知', 'Dismiss notification'), less: t('收起', 'Show less'), clear: t('清空', 'Clear') }" />
+   </GlassSurfaceProvider>
+ </template>
+diff --git a/src/site/examples/accordion.vue b/src/site/examples/accordion.vue
+index 6f31318..e2f9129 100644
+--- a/src/site/examples/accordion.vue
++++ b/src/site/examples/accordion.vue
+@@ -1,21 +1,22 @@
+ <script setup lang="ts">
+ import { t } from '../locale'
+ import { GlassAccordion, GlassSurfaceProvider, type GlassSurface } from '../../components'
+-import { ref } from 'vue'
++import { computed, ref } from 'vue'
+ 
+ withDefaults(defineProps<{ surface?: GlassSurface }>(), { surface: 'hybrid' })
+ 
+ const opened = ref<string[]>([])
+-const items = [
++const items = computed(() => [
+   { value: 'delivery', title: t('配送需要多久？', 'How long does shipping take?'), content: t('标准配送通常需要三到五个工作日。', 'Standard shipping usually takes three to five business days.') },
+   { value: 'return', title: t('可以退换货吗？', 'Can I return or exchange an item?'), content: t('收货后可从订单详情提交退换申请。', 'Request a return or exchange from your order details after delivery.') },
+-]
++])
+ </script>
+ 
+ <template>
+   <div class="w-full max-w-sm [&:lang(zh)]:max-w-xs">
+     <GlassSurfaceProvider :surface="surface">
+-      <GlassAccordion v-model="opened" :items="items" />
++      <GlassAccordion v-model="opened" :items="items"
++        :labels="{ previous: t('上一项', 'Previous item'), next: t('下一项', 'Next item'), close: t('关闭回答', 'Close answer') }" />
+     </GlassSurfaceProvider>
+   </div>
+ </template>
+diff --git a/src/site/examples/accordion-variants.vue b/src/site/examples/accordion-variants.vue
+index 00068ae..87d61f8 100644
+--- a/src/site/examples/accordion-variants.vue
++++ b/src/site/examples/accordion-variants.vue
+@@ -1,15 +1,15 @@
+ <script setup lang="ts">
+ import { t } from '../locale'
+ import { GlassAccordion, GlassSurfaceProvider } from '../../components'
+-import { ref } from 'vue'
++import { computed, ref } from 'vue'
+ 
+ const pills = ref<string[]>([])
+ const tiles = ref<string[]>([])
+-const items = [
++const items = computed(() => [
+   { value: 'delivery', title: t('配送需要多久？', 'How long does shipping take?'), content: t('标准配送通常需要三到五个工作日。', 'Standard shipping usually takes three to five business days.') },
+   { value: 'return', title: t('可以退换货吗？', 'Can I return or exchange an item?'), content: t('收货后可从订单详情提交退换申请。', 'Request a return or exchange from your order details after delivery.') },
+   { value: 'support', title: t('如何联系支持？', 'How do I contact support?'), content: t('通过订单中的帮助入口联系支持团队。', 'Use the help link in your order to contact support.') },
+-]
++])
+ </script>
+ 
+ <template>
+@@ -17,7 +17,8 @@ const items = [
+     <div class="grid w-full max-w-[50rem] grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] justify-items-center gap-5 [&:lang(zh)]:max-w-xl">
+       <div class="grid w-full min-w-0 max-w-lg content-start gap-2">
+         <strong>{{ t('胶囊', 'Pills') }}</strong>
+-        <GlassAccordion v-model="pills" :items="items" />
++        <GlassAccordion v-model="pills" :items="items"
++          :labels="{ previous: t('上一项', 'Previous item'), next: t('下一项', 'Next item'), close: t('关闭回答', 'Close answer') }" />
+       </div>
+       <div class="grid w-full min-w-0 max-w-lg content-start gap-2">
+         <strong>{{ t('卡片', 'Tiles') }}</strong>
+diff --git a/src/site/examples/toast.vue b/src/site/examples/toast.vue
+index 1ed34e4..2eab376 100644
+--- a/src/site/examples/toast.vue
++++ b/src/site/examples/toast.vue
+@@ -9,6 +9,8 @@ const toaster = createToaster()
+ <template>
+   <GlassButton surface="hybrid" @click="toaster.success(t('已归档', 'Archived'), { description: t('消息已移到归档。', 'The message moved to the archive.') })">{{ t('显示通知', 'Show notification') }}</GlassButton>
+   <GlassSurfaceProvider :surface="surface">
+-    <GlassToaster :toaster="toaster" side="bottom" :labels="{ less: t('收起', 'Show less'), clear: t('清空', 'Clear') }" :title="t('通知', 'Notifications')" />
++    <GlassToaster :toaster="toaster" side="bottom" :title="t('通知', 'Notifications')"
++      :aria-label="t('归档通知', 'Archive notifications')" :pending-announcement="t('正在处理', 'Working')"
++      :labels="{ close: t('关闭通知', 'Dismiss notification'), less: t('收起', 'Show less'), clear: t('清空', 'Clear') }" />
+   </GlassSurfaceProvider>
+ </template>
+diff --git a/src/site/examples/toast-variants.vue b/src/site/examples/toast-variants.vue
+index 5f5592f..f4b60e2 100644
+--- a/src/site/examples/toast-variants.vue
++++ b/src/site/examples/toast-variants.vue
+@@ -19,7 +19,9 @@ function save() {
+     <div class="flex flex-wrap justify-center gap-3">
+       <GlassButton @click="notify">{{ t('错误提示', 'Show error') }}</GlassButton>
+       <GlassButton @click="save">{{ t('异步保存', 'Save asynchronously') }}</GlassButton>
+-      <GlassToaster :toaster="toaster" side="bottom" :labels="{ less: t('收起', 'Show less'), clear: t('清空', 'Clear') }" :title="t('通知', 'Notifications')" />
++      <GlassToaster :toaster="toaster" side="bottom" :title="t('通知', 'Notifications')" shortcut="F8"
++        :aria-label="t('同步通知', 'Sync notifications')" :pending-announcement="t('正在处理', 'Working')"
++        :labels="{ close: t('关闭通知', 'Dismiss notification'), less: t('收起', 'Show less'), clear: t('清空', 'Clear') }" />
+     </div>
+   </GlassSurfaceProvider>
+ </template>
+diff --git a/src/site/component-docs.ts b/src/site/component-docs.ts
+index dac7bac..0db4159 100644
+--- a/src/site/component-docs.ts
++++ b/src/site/component-docs.ts
+@@ -427,26 +427,38 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
+   accordion: {
+     use: t('把常见问题或分组说明收进可展开的标题。pills 展开成卡片，tiles 保留卡片排列，multiple 允许同时打开多项。', 'Organize FAQs or grouped notes under expandable headings. pills expand into cards, tiles keep the stacked layout, and multiple allows more than one section to open.'),
+     example: t('胶囊与卡片两种问答列表', 'Pill and tile FAQ layouts'),
+-    accessibility: [t('切换标题会更新展开状态，Enter 或空格可打开。展开卡片可以用 Esc 关闭。', 'Activating a heading toggles its section. Use Enter or Space to open it and Escape to close an expanded card.'), t('各段标题要能单独说明主题。需要自定义正文时，可使用与项 value 同名的插槽。', 'Write headings that make sense on their own. To customize a section body, use a slot named after its value.')],
++    accessibility: [
++      t('在标题上按 Enter 或空格切换展开状态。上下方向键循环移动焦点，Home 和 End 跳到首尾，跳过禁用项。切换焦点不会改变展开项。', 'Press Enter or Space on a heading to toggle it. Up and Down wrap between available items. Home and End jump to the first or last enabled item. Moving focus leaves the selection unchanged.'),
++      t('胶囊展开后焦点进入回答，按 Esc 或使用关闭按钮返回标题。回答内的输入框保留自己的方向键行为。', 'Opening a pill moves focus to the answer. Escape or the close button returns to the heading. Inputs inside the answer keep their arrow keys.'),
++      t('各段标题要能单独说明主题。需要自定义正文时，可使用与项 value 同名的插槽。', 'Write headings that make sense on their own. To customize a section body, use a slot named after its value.'),
++    ],
+     api: [
+       panelProviderRow(t),
+       ['v-model / items', 'string[] / { value, title, content, disabled? }[]', t('展开项和可展开的内容。', 'Expanded values and expandable content.')],
+       ['multiple / variant', 'boolean / pills | tiles', t('允许多项展开及展示形态。', 'Whether multiple sections can open and which layout to use.')],
++      ['labels', 'GlassAccordionLabels', t('用 previous、next、close 设置胶囊侧边按钮的可访问名称。缺省时分别使用“上一项”“下一项”“关闭”。', 'Set previous, next and close to localize the names of the pill controls. The defaults are 上一项, 下一项 and 关闭. The example supplies English labels.')],
+       ['bounce / tint / blur / optics / tempo', 'boolean / number / number / GlassOptics / GlassTempo', t('可调回弹、背景模糊和动画节奏。', 'Adjust bounce, backdrop blur and animation tempo. ') + panelTint(t)],
+       ['[item.value]', 'slot', t('指定条目的正文。', 'Content for a specific entry.')],
+     ],
+   },
+   toast: {
+     use: t('用于保存、归档、复制等无需用户回应的消息。放置一次 GlassToaster，再通过 toast 调用。可以通过 createToaster 创建独立区域。', 'Use for messages that require no response, such as save, archive, or copy confirmations. Mount GlassToaster once and call toast. Use createToaster for an independent area.'),
+-    example: t('错误提示与异步保存', 'Error notifications and async saves'),
+-    accessibility: [t('简短通知应包含可读标题与结果。涉及表单错误的消息也要在字段旁显示。', 'Include a clear title and outcome. For form errors, also show the message beside the relevant field.'), t('通知无需抢占当前焦点。有操作时使用可聚焦按钮，确保能通过键盘到达。', 'Keep current focus when a notification appears. Use keyboard-focusable buttons for any actions.')],
++    example: t('错误提示与异步保存，按 F8 进入此通知区域', 'Errors and async saves. Press F8 to focus this region.'),
++    accessibility: [
++      t('通知出现时不移动焦点。默认按 F6 进入通知区域，再按一次返回。用 Tab 访问操作，Esc 关闭当前可关闭的通知。收起后可在最前面的通知上按 Enter 或空格重新展开。', 'Notifications leave focus in place. F6 focuses the region and returns on a second press. Tab reaches the actions. Escape dismisses the focused toast if allowed. Press Enter or Space on the front toast to reopen a collapsed stack.'),
++      t('通知标题和说明由 SDK 播报。普通通知默认排队播报，错误通知默认优先播报。涉及表单错误时也要在字段旁显示说明。', 'The SDK announces titles and descriptions. Ordinary messages default to polite announcements and errors to assertive announcements. Show form errors beside the relevant field too.'),
++    ],
+     api: [
+       panelProviderRow(t),
+       ['toast.success / error / info', '(title, options?) => id', t('添加成功、失败或普通提示。', 'Show a success, error, or neutral notification.')],
+       ['toast.promise / dismissToast', 'function', t('为 Promise 展示等待和结果，或关闭指定通知。', 'Show pending and result states for a Promise, or dismiss a specific notification.')],
+       ['createToaster / toaster', '() => Toaster / Toaster', t('创建并绑定独立的提示队列。', 'Create and bind an independent notification queue.')],
+       ['side / align / offset / maxVisible', 'top | bottom / start | center | end / number / number', t('通知区域位置与可见条数。', 'Notification placement and number of visible items.')],
+-      ['title / labels / expanded / gather', 'string / { less?, clear? } / boolean / boolean', t('列表标题、动作文字、展开及入场动效。', 'List title, action text, expansion, and entrance animation.')],
++      ['title / expanded / gather', 'string / boolean / boolean', t('展开列表的标题、始终展开及入场动效。', 'List title, always-expanded mode and entrance animation.')],
++      ['labels', 'GlassToastLabels', t('用 region、close、less、clear 分别设置区域名称、关闭单条通知、收起和清空的文字。未设置的按钮名称使用中文。', 'Set region, close, less and clear to name the region, dismiss a notification, collapse the stack and clear the queue. Unspecified button labels use Chinese defaults.')],
++      ['aria-label', 'string', t('通知区域的可访问名称，优先于 labels.region、title 和默认值“通知”。同页多个队列应使用不同名称。', 'Accessible name of the notification region. Takes precedence over labels.region, title and the default 通知. Give each queue a distinct name.')],
++      ['shortcut', 'string | null', t('进入或离开通知区域的快捷键，默认 F6。可传 F8 等其他组合，传 null 关闭。', 'Keyboard shortcut to enter or leave the region. Defaults to F6. Choose a different shortcut such as F8, or pass null to disable it.')],
++      ['pendingAnnouncement', 'string', t('通知中的操作或关闭按钮等待超过一秒时播报，默认“正在处理”。传空字符串可关闭这条提示。', 'Announced when an action or close button is pending for over a second. Defaults to 正在处理. Pass an empty string to silence this message.')],
+       [t('tint / blur / optics / 默认', 'tint / blur / optics / default'), 'number / number / GlassOptics / slot', t('在 GlassToaster 上调节背景模糊和色罩，用默认插槽自定义通知内容。', 'Set backdrop blur and tint on GlassToaster. Use its default slot to customize toast content. ') + panelTint(t)],
+     ],
+   },
+diff --git a/src/site/component-updates.ts b/src/site/component-updates.ts
+index a40d1d5..4360fe1 100644
+--- a/src/site/component-updates.ts
++++ b/src/site/component-updates.ts
+@@ -15,6 +15,26 @@ export function componentUpdateKey(update: ComponentUpdate) {
+ 
+ // One record per component change, shared by the component docs and the site changelog.
+ export const componentUpdates: readonly ComponentUpdate[] = [
++  {
++    component: 'accordion',
++    version: 'unreleased',
++    date: '2026-12-27',
++    title: ['手风琴支持本地化按钮名称和键盘导航', 'Localized accordion controls and keyboard navigation'],
++    description: [
++      '可翻译上一项、下一项和关闭按钮的名称。上下方向键、Home 和 End 会跳过禁用项。关闭胶囊回答后，焦点回到对应标题。',
++      'Localize the previous, next and close controls. Arrow keys, Home and End skip disabled items. Closing a pill returns focus to its heading.',
++    ],
++  },
++  {
++    component: 'toast',
++    version: 'unreleased',
++    date: '2026-12-27',
++    title: ['通知区域支持本地化名称、等待播报和快捷键', 'Localize toast regions and pending announcements'],
++    description: [
++      '可设置通知区域与关闭按钮的名称，为不同队列指定快捷键。收起后隐藏的通知不再参与键盘导航，清空时焦点可回到原处。',
++      'Name the region and dismiss button and set a shortcut per queue. Hidden toasts leave the tab order, and clearing the stack can return focus to the previous control.',
++    ],
++  },
+   {
+     component: 'dialog',
+     version: 'unreleased',
+diff --git a/public/skills/liquidglass-vue/SKILL.md b/public/skills/liquidglass-vue/SKILL.md
+index 1966a66..62e02ba 100644
+--- a/public/skills/liquidglass-vue/SKILL.md
++++ b/public/skills/liquidglass-vue/SKILL.md
+@@ -29,6 +29,7 @@ Read the [documentation index](https://www.liquidglass-vue.cn/llms.txt). Follow
+ - Set `search` on `GlassSelect` to search labels, group names, text in `#option` and optional `keywords` arrays. Use `empty` or `#empty` for no results. Bind `v-model` for a controlled selection or use `defaultValue` without a binding to restore a default on form reset.
+ - Use `GlassTabBar` for bottom navigation. Bind the active destination with `v-model`. Set `inline` and pass a `scrollTarget` inside a scrolling preview. Use `mode="both"`, `mode="icon"`, `mode="text"`, or `:mode="{ expanded: 'both', collapsed: 'text' }"`. Keep a label on every item, including icon-only destinations.
+ - Use `GlassTabs` to switch views and `GlassSelect` to choose a value from known options.
++- Translate `GlassAccordion` controls with `labels.previous`, `labels.next` and `labels.close`. Give each `GlassToaster` an accessible region name, localized `labels.close`, `labels.less`, `labels.clear` and `pendingAnnouncement`. F6 focuses notifications by default. Use distinct shortcuts for separate queues.
+ - Use `GlassInput` for a form field or `GlassSearch` for results grouped by category.
+ - Use `GlassSwipeList` for rows with swipe actions. Keep item IDs stable and remove an item in the parent's `@action` handler to trigger its exit. Set `exit-animation` to `particles` (default), `slide`, `scale`, `fold`, or `liquid`. Keep the list mounted when clearing the last item.
+ - Use `GlassRadioGroup` for a single choice from a short list. Bind a string or `null` with `v-model` and supply `options` or slotted `GlassRadio` items with unique string values. Set `name` for native form submission.
+diff --git a/README.md b/README.md
+index a694cec..6600003 100644
+--- a/README.md
++++ b/README.md
+@@ -97,6 +97,8 @@ const tint = computed(() => 1 - transparency.value / 100)
+ 
+ ### 组合示例
+ 
++- [手风琴](src/site/examples/accordion.vue)用 `labels` 的 `previous`、`next`、`close` 设置胶囊按钮名称。上下方向键、Home 和 End 移动焦点，Esc 关闭回答并返回标题。
++- [通知区域](src/site/examples/toast.vue)用 `aria-label` 命名，通过 `labels.close`、`labels.less` 和 `labels.clear` 翻译按钮。默认按 F6 进入或离开通知区域，独立队列可设置 `shortcut="F8"`。用 `pendingAnnouncement` 翻译异步操作的等待提示。
+ - [异步弹窗](src/site/examples/dialog-variants.vue)通过 `:confirm-action="save"` 等待保存。返回的 Promise 成功后关闭，失败时显示 `errorLabel` 并保留输入。双按钮空间不足时自动纵排。在 `#actions` 中组合 `GlassDialogFooter` 和 `GlassDialogClose` 可添加第三个操作，用 `variant="destructive"` 标记删除等危险操作。
+ - [邮箱输入框](src/site/examples/input.vue)支持 `autocomplete`、`inputmode`、`maxlength`、`aria-*` 等原生属性。用 `@focus`、`@input` 或 `@keydown` 接收原生事件，用 `v-model` 同步值。`class` 作用于玻璃外层，`inputClass` 作用于输入框。
+ - [可拖动的导航栏](src/site/examples/tab-bar.vue)支持图文、纯图标和纯文字。按住标签左右拖动，松手后再切换页面。可用 `v-model` 控制选择，或用 `defaultValue` 设置初始项。在默认插槽中为每项放置同值的 [GlassTabBarPanel](src/site/examples/tab-bar-variants.vue)，默认保留草稿和滚动位置，设置 `:keep-mounted="false"` 可在离开时卸载内容。
+diff --git a/README.en.md b/README.en.md
+index 643e54f..b915669 100644
+--- a/README.en.md
++++ b/README.en.md
+@@ -97,6 +97,8 @@ The [catalog](https://www.liquidglass-vue.cn/components) covers 26 component gro
+ 
+ ### Examples
+ 
++- [Accordion](src/site/examples/accordion.vue) accepts `labels` with `previous`, `next` and `close`. Use Up, Down, Home and End to move focus. Escape closes the open pill and returns to its heading.
++- Name the [toast region](src/site/examples/toast.vue) with `aria-label` and localize `labels.close`, `labels.less`, `labels.clear` and `pendingAnnouncement`. F6 enters or leaves the region by default. Give separate queues distinct shortcuts such as `shortcut="F8"`.
+ - [Async dialogs](src/site/examples/dialog-variants.vue) use `:confirm-action="save"` to close when a Promise resolves. Rejection keeps the input and shows `errorLabel`. Two buttons stack when space runs out. Use `GlassDialogFooter` and `GlassDialogClose` in `#actions` to add a third action and mark destructive choices with `variant="destructive"`.
+ - The [email input](src/site/examples/input.vue) accepts native attributes such as `autocomplete`, `inputmode`, `maxlength` and `aria-*`. Listen for native events with `@focus`, `@input` or `@keydown` and bind the value with `v-model`. Use `class` for the glass and `inputClass` for the input.
+ - [Draggable tab bar](src/site/examples/tab-bar.vue) supports icons, text, or both. Drag to preview and release to switch views. Control selection with `v-model` or set an initial `defaultValue`. Add a matching [GlassTabBarPanel](src/site/examples/tab-bar-variants.vue) for each item in the default slot. Panels retain drafts and scroll positions by default. Use `:keep-mounted="false"` to unmount content on exit.

@@ -1,0 +1,151 @@
+﻿[glass]
+Surface defaults, dynamic inheritance, overrides, dark cards and colored groups OK
+Form submissions, interrupted switch, grouped search and dialog button isolation OK
+Wrapped inline backgrounds and borders OK
+Painted button stretches and settles OK
+First pull reuses only a static texture, including same-task invalidation
+4096×6144 JPEG painted twice from a 3996768 pixel bitmap
+white center wave, rejected work and buffer cleanup OK
+black left wave, rejected work and buffer cleanup OK
+8 options, scroll unlocked after 1141 ms
+40 options, scroll unlocked after 1270 ms
+80 options, scroll unlocked after 1477 ms
+Short mouse and touch swipes, release jitter and direction changes OK
+Swipe action shadow fades past the track edge OK
+Keyboard focus reveals the last action in a narrow swipe list OK
+Five swipe exits, focus, gap closure, reinsertion and reduced motion OK
+Keyboard focus stays visible on ready glass controls and Checkbox OK
+Search divider fades on clearing and returns on retyping OK
+Popup triggers stay centred through dialog entry, parent scaling and zero-scale reveal OK
+Sheet reopens during exit on the first click OK
+Tab Bar outside release, focus, drag and disabled destinations OK
+Date Reel wheel input and interrupted confirmation gestures OK
+Slider pointer, keyboard, readout and form values OK
+Late selection preserves the new search query OK
+Reset ignores late action success and failure, next action runs once OK
+Sheet default close button, hidden button, keyboard resize, Escape and focus return with reduced motion OK
+Tab Bar touch tracking, outside release and gesture cancellation OK
+Sheet footer button samples the frosted surface OK
+Sheet refraction tracks the backdrop during a drag and after snapping OK
+Sheet reopens during exit on the first tap OK
+Sheet handle, independent scrolling at each stop, pinned footer, dismissal and speed OK
+[controls]
+Drag reversal, cancellation, touch, keyboard and disabled controls OK
+Theme, accent, shape, size, DPR, reduced motion and remount pixels OK
+Context loss fallback and restoration OK
+Desktop resize, fractional DPR and full repaint OK
+[tabs]
+Keyboard navigation, fast reversal, cancellation and disabled release OK
+Active lens label and icon texture changes and restoration OK
+Static refresh and live canvas changes without DOM mutations OK
+Dark hybrid, vertical layout, resize, remount, context loss and new engine OK
+Desktop mouse and reduced motion OK with WebGL2
+Desktop mouse and reduced motion OK without WebGL2
+[input]
+SSR invalid label and message OK
+desktop native constraints, external errors, matching, persistence, timing, accessibility, reset, clear, disable and cleanup OK
+touch, reduced motion native constraints, external errors, matching, persistence, timing, accessibility, reset, clear, disable and cleanup OK
+[carousel]
+SSR with default, bent and customized slides OK
+desktop scroll reuse, tuning, async image, fallback, context restore, sharing, resize, offscreen and teardown OK
+touch scroll reuse, tuning, async image, fallback, context restore, sharing, resize, offscreen and teardown OK
+No WebGL2: SVG fallback, reduced motion and navigation OK
+[visibility]
+light clean {
+  probes: 3,
+  painted: 3,
+  sibling: 3,
+  video: 0,
+  output: 31,
+  rejected: 0,
+  readable: true
+}
+light taint {
+  probes: 4,
+  painted: 0,
+  sibling: 4,
+  video: 0,
+  output: 41,
+  rejected: 0,
+  readable: false
+}
+light reset {
+  probes: 3,
+  painted: 3,
+  sibling: 3,
+  video: 0,
+  output: 26,
+  rejected: 0,
+  readable: true
+}
+light upload {
+  probes: 4,
+  painted: 4,
+  sibling: 4,
+  video: 0,
+  output: 42,
+  rejected: 1,
+  readable: true
+}
+light after {
+  probes: 3,
+  painted: 3,
+  sibling: 3,
+  video: 0,
+  output: 26,
+  rejected: 0,
+  readable: true
+}
+dark clean {
+  probes: 3,
+  painted: 3,
+  sibling: 3,
+  video: 0,
+  output: 35,
+  rejected: 0,
+  readable: true
+}
+dark taint {
+  probes: 4,
+  painted: 0,
+  sibling: 4,
+  video: 0,
+  output: 41,
+  rejected: 0,
+  readable: false
+}
+dark reset {
+  probes: 3,
+  painted: 3,
+  sibling: 3,
+  video: 0,
+  output: 27,
+  rejected: 0,
+  readable: true
+}
+dark upload {
+  probes: 4,
+  painted: 4,
+  sibling: 4,
+  video: 0,
+  output: 42,
+  rejected: 1,
+  readable: true
+}
+dark after {
+  probes: 3,
+  painted: 3,
+  sibling: 3,
+  video: 0,
+  output: 27,
+  rejected: 0,
+  readable: true
+}
+Both themes passed http://127.0.0.1:5273
+[final tabs]
+Keyboard navigation, fast reversal, cancellation and disabled release OK
+Active lens label and icon texture changes and restoration OK
+Static refresh and live canvas changes without DOM mutations OK
+Dark hybrid, vertical layout, resize, remount, context loss and new engine OK
+Desktop mouse and reduced motion OK with WebGL2
+Desktop mouse and reduced motion OK without WebGL2

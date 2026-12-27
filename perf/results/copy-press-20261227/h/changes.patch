@@ -1,0 +1,206 @@
+diff --git a/src/components/GlassSlider.vue b/src/components/GlassSlider.vue
+index 2e92388..3d2f3f3 100644
+--- a/src/components/GlassSlider.vue
++++ b/src/components/GlassSlider.vue
+@@ -180,17 +180,18 @@ const onPointerDown = (e: PointerEvent) => {
+   const track = e.currentTarget as HTMLElement
+   track.setPointerCapture(e.pointerId)
+   sim.pressed = true
+-  invalidate()
+   const x = localX(e)
+   const { lens, x: gx } = glassCenter()
+   let start = fraction.value
+   // Clicked the track rather than the glass: jump there, then drag relative to it.
+-  if (Math.abs(x / unit - gx) > lens.hx + 8) {
++  const jump = Math.abs(x / unit - gx) > lens.hx + 8
++  if (jump) {
+     start = x / areaW
+     setFraction(start)
+   }
+   drag = { id: e.pointerId, startX: x, startFraction: start, before, moved: false }
+   e.preventDefault()
++  if (!jump) invalidate(e)
+ }
+ const onPointerMove = (e: PointerEvent) => {
+   const d = drag
+diff --git a/src/components/upstream/controls/glass/runtime.ts b/src/components/upstream/controls/glass/runtime.ts
+index 721660e..5787e7a 100644
+--- a/src/components/upstream/controls/glass/runtime.ts
++++ b/src/components/upstream/controls/glass/runtime.ts
+@@ -36,7 +36,7 @@ export type GlassViewSpec = {
+ export type GlassViewStats = { renders: number; ms: number }
+ 
+ export type GlassViewHandle = {
+-  invalidate: (move?: PointerEvent) => void
++  invalidate: (event?: PointerEvent) => void
+   dispose: () => void
+   stats: () => GlassViewStats
+ }
+@@ -67,6 +67,7 @@ type View = {
+   devH: number
+   dpr: number
+   dirty: boolean
++  pressPainted?: boolean
+   visible: boolean
+   surface: string
+   /** Last lens centre in design units, for aiming the cursor light. */
+@@ -485,11 +486,27 @@ function setVec3(u: Vec3, hex: string) {
+   u[2] = b
+ }
+ 
++function makeSurface() {
++  const options: WebGLContextAttributes = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }
++  if (typeof OffscreenCanvas !== 'undefined' && OffscreenCanvas.prototype.transferToImageBitmap &&
++      typeof ImageBitmap !== 'undefined' && ImageBitmap.prototype.close) {
++    try {
++      const canvas = new OffscreenCanvas(1, 1)
++      const gl = canvas.getContext('webgl2', options)
++      if (gl) return { canvas, gl }
++    } catch {
++      // An engine may support offscreen 2D but not offscreen WebGL.
++    }
++  }
++  const canvas = document.createElement('canvas')
++  const gl = canvas.getContext('webgl2', options)
++  if (!gl) throw new Error('WebGL2 is not available')
++  return { canvas, gl }
++}
++
+ async function createRuntime() {
+-  const glCanvas = document.createElement('canvas')
+-  const context = glCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false })
+-  if (!context) throw new Error('WebGL2 is not available')
+-  const gl = context
++  const { canvas: glCanvas, gl } = makeSurface()
++  let transfer = 'transferToImageBitmap' in glCanvas
+   let glW = 0
+   let glH = 0
+   /** Where each member of the Lens block starts, in floats, and the block as it is sent. */
+@@ -625,6 +642,7 @@ async function createRuntime() {
+   glCanvas.addEventListener('webglcontextrestored', () => {
+     for (const v of views) {
+       v.bgTex = null
++      v.pressPainted = false
+       v.backdrop = v.privateBackdrop = v.previousLens = undefined
+       v.dirty = true
+     }
+@@ -989,7 +1007,7 @@ async function createRuntime() {
+     }
+   }
+ 
+-  function copy(v: View, source: HTMLCanvasElement, offset: number, area?: Rect) {
++  function copy(v: View, source: CanvasImageSource, offset: number, area?: Rect) {
+     const x = area?.left ?? 0
+     const y = area?.top ?? 0
+     const width = (area?.right ?? v.devW) - x
+@@ -1018,7 +1036,21 @@ async function createRuntime() {
+     }
+     gl.drawArrays(gl.TRIANGLES, 0, 6)
+     if (area) gl.disable(gl.SCISSOR_TEST)
+-    copy(v, glCanvas, glH - v.devH, area)
++    // A view needs its own immutable frame before the shared surface is
++    // overwritten. The scissor covers every pixel read from the new buffer.
++    let image: ImageBitmap | undefined
++    if (transfer && 'transferToImageBitmap' in glCanvas) {
++      try {
++        image = glCanvas.transferToImageBitmap()
++      } catch {
++        transfer = false
++      }
++    }
++    try {
++      copy(v, image ?? glCanvas, glH - v.devH, area)
++    } finally {
++      image?.close()
++    }
+   }
+ 
+   function render(v: View, spec: GlassViewSpec, refresh: boolean) {
+@@ -1112,6 +1144,20 @@ async function createRuntime() {
+   }
+ 
+   let last = 0
++  // A stationary thumb press has no pending model update. Use the first
++  // spring sample immediately, then let the regular clock take over.
++  function paintPress(v: View) {
++    if (last || v.dirty || v.pressPainted || pointer.moved || reducedMotion.matches ||
++        v.backdrop?.kind !== 'slider' || !v.canvas.isConnected) return false
++    const spec = v.spec()
++    spec.step?.(1 / 60, false)
++    pointerLight(v, spec, 1 / 60, false)
++    render(v, spec, true)
++    tracks.length = 0
++    v.pressPainted = true
++    return true
++  }
++
+   function tick(now: number) {
+     raf = 0
+     if (linking && views.size) {
+@@ -1134,6 +1180,15 @@ async function createRuntime() {
+     tracks.length = 0
+     const dpr = Math.min(window.devicePixelRatio || 1, 2)
+     for (const v of views) {
++      if (v.pressPainted) {
++        v.pressPainted = false
++        // This frame's first step was already copied by paintPress.
++        // A move, cancellation, resize or theme change must still draw.
++        if (!v.dirty && !relight && v.dpr === dpr && !reducedMotion.matches) {
++          running = true
++          continue
++        }
++      }
+       const spec = v.spec()
+       const moving = spec.step?.(dt, reducedMotion.matches) ?? false
+       if (moving) running = true
+@@ -1200,9 +1255,13 @@ async function createRuntime() {
+       resizeLayers(view, spec())
+       wake()
+       return {
+-        invalidate: (move) => {
+-          if (move && alive && view.visible && view.painted && move.target === canvas.parentElement) {
+-            dragOrigin = { canvas, rect: canvas.getBoundingClientRect() }
++        invalidate: (event) => {
++          if (event && alive && view.visible && view.painted && event.target === canvas.parentElement) {
++            if (event.type === 'pointerdown' && paintPress(view)) {
++              wake()
++              return
++            }
++            if (event.type === 'pointermove') dragOrigin = { canvas, rect: canvas.getBoundingClientRect() }
+           }
+           view.dirty = true
+           wake()
+diff --git a/src/components/upstream/controls/glass/useGlassCanvas.ts b/src/components/upstream/controls/glass/useGlassCanvas.ts
+index 21c6342..a707c55 100644
+--- a/src/components/upstream/controls/glass/useGlassCanvas.ts
++++ b/src/components/upstream/controls/glass/useGlassCanvas.ts
+@@ -38,7 +38,7 @@ export function useGlassCanvas(spec: () => GlassViewSpec) {
+     })
+   }, { flush: 'post' })
+ 
+-  const invalidate = (move?: PointerEvent) => handle?.invalidate(move)
++  const invalidate = (event?: PointerEvent) => handle?.invalidate(event)
+   onUpdated(invalidate)
+   return { canvasRef, ready, invalidate }
+ }
+diff --git a/src/site/component-updates.ts b/src/site/component-updates.ts
+index 26e8759..4855149 100644
+--- a/src/site/component-updates.ts
++++ b/src/site/component-updates.ts
+@@ -15,6 +15,16 @@ export function componentUpdateKey(update: ComponentUpdate) {
+ 
+ // One record per component change, shared by the component docs and the site changelog.
+ export const componentUpdates: readonly ComponentUpdate[] = [
++  {
++    component: 'slider',
++    version: 'unreleased',
++    date: '2026-12-27',
++    title: ['提前显示滑块按压反馈', 'Show slider press feedback sooner'],
++    description: [
++      '玻璃就绪且动画静止时，按住滑块即可绘制第一帧。点击轨道跳转和减少动态效果模式仍按原有方式处理。',
++      'Pressing a stationary glass thumb draws its first response immediately. Track jumps and reduced motion keep their existing behavior.',
++    ],
++  },
+   {
+     component: 'slider',
+     version: 'unreleased',

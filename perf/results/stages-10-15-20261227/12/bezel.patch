@@ -1,0 +1,12 @@
+--- a/src/components/upstream/engine.ts
++++ b/src/components/upstream/engine.ts
+@@ -2675,6 +2675,8 @@
+     const face = m.face
++    // faceOf always supplies at least 0.25 CSS px. Keep smaller custom
++    // values on the shader that tests the uploaded float itself.
+     if (face?.squircle && !v.button && !m.blob && !m.frame && !drops && !r?.tab && !r?.part &&
+-      face.bezel > 0 && (face.share ?? 1) >= 1 && face.kitLight === undefined && (face.follow ?? 0) >= 0) return cardFace
++      face.bezel >= 0.25 && (face.share ?? 1) >= 1 && face.kitLight === undefined && (face.follow ?? 0) >= 0) return cardFace
+     if (m.frame || m.face?.squircle) {
+       // Only a whole, isolated radial frame. Keep the popup's translating
+       // viewport and morphing bridge on their original programs.

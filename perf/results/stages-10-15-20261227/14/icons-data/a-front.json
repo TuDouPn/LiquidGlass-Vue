@@ -1,0 +1,10086 @@
+{
+  "mode": "front",
+  "url": "about:blank",
+  "viewport": [
+    400,
+    300,
+    2
+  ],
+  "total": {
+    "created": 128,
+    "loaded": 128,
+    "failed": 0,
+    "redraw": 128
+  },
+  "settled": {
+    "retries": 0,
+    "pending": 0,
+    "cache": {
+      "entries": 128,
+      "onload": 128
+    },
+    "front": {
+      "opaque": 1600,
+      "centre": [
+        127,
+        155,
+        183,
+        255
+      ],
+      "visible": true,
+      "correct": true
+    }
+  },
+  "stats": [
+    {
+      "round": 1,
+      "frames": 128,
+      "created": 128,
+      "loaded": 128,
+      "failed": 0,
+      "redraw": 128,
+      "pending": 0,
+      "cache": {
+        "entries": 128,
+        "onload": 128
+      },
+      "front": {
+        "images": 0,
+        "correct": 0,
+        "missing": 128,
+        "wrong": 0,
+        "longestGap": 128,
+        "transitions": 0
+      }
+    },
+    {
+      "round": 2,
+      "frames": 128,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "redraw": 0,
+      "pending": 0,
+      "cache": {
+        "entries": 128,
+        "onload": 128
+      },
+      "front": {
+        "images": 128,
+        "correct": 128,
+        "missing": 0,
+        "wrong": 0,
+        "longestGap": 0,
+        "transitions": 0
+      }
+    },
+    {
+      "round": 3,
+      "frames": 128,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "redraw": 0,
+      "pending": 0,
+      "cache": {
+        "entries": 128,
+        "onload": 128
+      },
+      "front": {
+        "images": 128,
+        "correct": 128,
+        "missing": 0,
+        "wrong": 0,
+        "longestGap": 0,
+        "transitions": 0
+      }
+    }
+  ],
+  "rows": [
+    {
+      "round": 1,
+      "i": 0,
+      "expected": [
+        0,
+        50,
+        183
+      ],
+      "drawAt": 187.19999998807907,
+      "readAt": 190.19999998807907,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 1,
+      "expected": [
+        1,
+        73,
+        183
+      ],
+      "drawAt": 190.5,
+      "readAt": 193.09999999403954,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 2,
+      "expected": [
+        2,
+        96,
+        183
+      ],
+      "drawAt": 193.19999998807907,
+      "readAt": 196.2999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 3,
+      "expected": [
+        3,
+        119,
+        183
+      ],
+      "drawAt": 196.40000000596046,
+      "readAt": 199.2999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 4,
+      "expected": [
+        4,
+        142,
+        183
+      ],
+      "drawAt": 199.40000000596046,
+      "readAt": 206.69999998807907,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 5,
+      "expected": [
+        5,
+        165,
+        183
+      ],
+      "drawAt": 206.7999999821186,
+      "readAt": 335.40000000596046,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 6,
+      "expected": [
+        6,
+        188,
+        183
+      ],
+      "drawAt": 335.40000000596046,
+      "readAt": 336.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 7,
+      "expected": [
+        7,
+        211,
+        183
+      ],
+      "drawAt": 336.90000000596046,
+      "readAt": 340,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 8,
+      "expected": [
+        8,
+        234,
+        183
+      ],
+      "drawAt": 340,
+      "readAt": 343.09999999403954,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 9,
+      "expected": [
+        9,
+        1,
+        183
+      ],
+      "drawAt": 343.09999999403954,
+      "readAt": 346.19999998807907,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 10,
+      "expected": [
+        10,
+        24,
+        183
+      ],
+      "drawAt": 346.2999999821186,
+      "readAt": 349.2999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 11,
+      "expected": [
+        11,
+        47,
+        183
+      ],
+      "drawAt": 349.2999999821186,
+      "readAt": 352.40000000596046,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 12,
+      "expected": [
+        12,
+        70,
+        183
+      ],
+      "drawAt": 352.5,
+      "readAt": 355.59999999403954,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 13,
+      "expected": [
+        13,
+        93,
+        183
+      ],
+      "drawAt": 355.59999999403954,
+      "readAt": 358.69999998807907,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 14,
+      "expected": [
+        14,
+        116,
+        183
+      ],
+      "drawAt": 358.69999998807907,
+      "readAt": 361.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 15,
+      "expected": [
+        15,
+        139,
+        183
+      ],
+      "drawAt": 361.7999999821186,
+      "readAt": 364.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 16,
+      "expected": [
+        16,
+        162,
+        183
+      ],
+      "drawAt": 364.90000000596046,
+      "readAt": 368.09999999403954,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 17,
+      "expected": [
+        17,
+        185,
+        183
+      ],
+      "drawAt": 368.09999999403954,
+      "readAt": 371.09999999403954,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 18,
+      "expected": [
+        18,
+        208,
+        183
+      ],
+      "drawAt": 371.19999998807907,
+      "readAt": 374.2999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 19,
+      "expected": [
+        19,
+        231,
+        183
+      ],
+      "drawAt": 374.2999999821186,
+      "readAt": 377.5,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 20,
+      "expected": [
+        20,
+        254,
+        183
+      ],
+      "drawAt": 377.5,
+      "readAt": 380.5,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 21,
+      "expected": [
+        21,
+        21,
+        183
+      ],
+      "drawAt": 380.69999998807907,
+      "readAt": 383.59999999403954,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 22,
+      "expected": [
+        22,
+        44,
+        183
+      ],
+      "drawAt": 383.69999998807907,
+      "readAt": 386.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 23,
+      "expected": [
+        23,
+        67,
+        183
+      ],
+      "drawAt": 386.7999999821186,
+      "readAt": 390,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 24,
+      "expected": [
+        24,
+        90,
+        183
+      ],
+      "drawAt": 390,
+      "readAt": 393,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 25,
+      "expected": [
+        25,
+        113,
+        183
+      ],
+      "drawAt": 393.09999999403954,
+      "readAt": 396.09999999403954,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 26,
+      "expected": [
+        26,
+        136,
+        183
+      ],
+      "drawAt": 396.19999998807907,
+      "readAt": 399.2999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 27,
+      "expected": [
+        27,
+        159,
+        183
+      ],
+      "drawAt": 399.40000000596046,
+      "readAt": 402.40000000596046,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 28,
+      "expected": [
+        28,
+        182,
+        183
+      ],
+      "drawAt": 402.5,
+      "readAt": 405.5,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 29,
+      "expected": [
+        29,
+        205,
+        183
+      ],
+      "drawAt": 405.59999999403954,
+      "readAt": 408.69999998807907,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 30,
+      "expected": [
+        30,
+        228,
+        183
+      ],
+      "drawAt": 408.69999998807907,
+      "readAt": 411.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 31,
+      "expected": [
+        31,
+        251,
+        183
+      ],
+      "drawAt": 411.90000000596046,
+      "readAt": 415,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 32,
+      "expected": [
+        32,
+        18,
+        183
+      ],
+      "drawAt": 415,
+      "readAt": 418.09999999403954,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 33,
+      "expected": [
+        33,
+        41,
+        183
+      ],
+      "drawAt": 418.09999999403954,
+      "readAt": 421.09999999403954,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 34,
+      "expected": [
+        34,
+        64,
+        183
+      ],
+      "drawAt": 421.19999998807907,
+      "readAt": 424.40000000596046,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 35,
+      "expected": [
+        35,
+        87,
+        183
+      ],
+      "drawAt": 424.40000000596046,
+      "readAt": 427.40000000596046,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 36,
+      "expected": [
+        36,
+        110,
+        183
+      ],
+      "drawAt": 427.40000000596046,
+      "readAt": 430.5,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 37,
+      "expected": [
+        37,
+        133,
+        183
+      ],
+      "drawAt": 430.5,
+      "readAt": 433.69999998807907,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 38,
+      "expected": [
+        38,
+        156,
+        183
+      ],
+      "drawAt": 433.7999999821186,
+      "readAt": 436.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 39,
+      "expected": [
+        39,
+        179,
+        183
+      ],
+      "drawAt": 436.90000000596046,
+      "readAt": 439.90000000596046,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 40,
+      "expected": [
+        40,
+        202,
+        183
+      ],
+      "drawAt": 440,
+      "readAt": 443,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 41,
+      "expected": [
+        41,
+        225,
+        183
+      ],
+      "drawAt": 443.09999999403954,
+      "readAt": 446.19999998807907,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 42,
+      "expected": [
+        42,
+        248,
+        183
+      ],
+      "drawAt": 446.19999998807907,
+      "readAt": 449.2999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 43,
+      "expected": [
+        43,
+        15,
+        183
+      ],
+      "drawAt": 449.40000000596046,
+      "readAt": 452.5,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 44,
+      "expected": [
+        44,
+        38,
+        183
+      ],
+      "drawAt": 452.59999999403954,
+      "readAt": 455.59999999403954,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 45,
+      "expected": [
+        45,
+        61,
+        183
+      ],
+      "drawAt": 455.59999999403954,
+      "readAt": 458.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 46,
+      "expected": [
+        46,
+        84,
+        183
+      ],
+      "drawAt": 458.7999999821186,
+      "readAt": 461.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 47,
+      "expected": [
+        47,
+        107,
+        183
+      ],
+      "drawAt": 461.90000000596046,
+      "readAt": 465,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 48,
+      "expected": [
+        48,
+        130,
+        183
+      ],
+      "drawAt": 465.19999998807907,
+      "readAt": 468.09999999403954,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 49,
+      "expected": [
+        49,
+        153,
+        183
+      ],
+      "drawAt": 468.09999999403954,
+      "readAt": 471.19999998807907,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 50,
+      "expected": [
+        50,
+        176,
+        183
+      ],
+      "drawAt": 471.2999999821186,
+      "readAt": 474.2999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 51,
+      "expected": [
+        51,
+        199,
+        183
+      ],
+      "drawAt": 474.2999999821186,
+      "readAt": 477.5,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 52,
+      "expected": [
+        52,
+        222,
+        183
+      ],
+      "drawAt": 477.59999999403954,
+      "readAt": 480.59999999403954,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 53,
+      "expected": [
+        53,
+        245,
+        183
+      ],
+      "drawAt": 480.59999999403954,
+      "readAt": 483.69999998807907,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 54,
+      "expected": [
+        54,
+        12,
+        183
+      ],
+      "drawAt": 483.7999999821186,
+      "readAt": 486.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 55,
+      "expected": [
+        55,
+        35,
+        183
+      ],
+      "drawAt": 486.7999999821186,
+      "readAt": 489.90000000596046,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 56,
+      "expected": [
+        56,
+        58,
+        183
+      ],
+      "drawAt": 490,
+      "readAt": 493.09999999403954,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 57,
+      "expected": [
+        57,
+        81,
+        183
+      ],
+      "drawAt": 493.09999999403954,
+      "readAt": 496.19999998807907,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 58,
+      "expected": [
+        58,
+        104,
+        183
+      ],
+      "drawAt": 496.2999999821186,
+      "readAt": 499.2999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 59,
+      "expected": [
+        59,
+        127,
+        183
+      ],
+      "drawAt": 499.40000000596046,
+      "readAt": 502.40000000596046,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 60,
+      "expected": [
+        60,
+        150,
+        183
+      ],
+      "drawAt": 502.40000000596046,
+      "readAt": 505.59999999403954,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 61,
+      "expected": [
+        61,
+        173,
+        183
+      ],
+      "drawAt": 505.69999998807907,
+      "readAt": 508.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 62,
+      "expected": [
+        62,
+        196,
+        183
+      ],
+      "drawAt": 508.7999999821186,
+      "readAt": 511.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 63,
+      "expected": [
+        63,
+        219,
+        183
+      ],
+      "drawAt": 511.90000000596046,
+      "readAt": 515,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 64,
+      "expected": [
+        64,
+        242,
+        183
+      ],
+      "drawAt": 515.0999999940395,
+      "readAt": 518.0999999940395,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 65,
+      "expected": [
+        65,
+        9,
+        183
+      ],
+      "drawAt": 518.1999999880791,
+      "readAt": 521.1999999880791,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 66,
+      "expected": [
+        66,
+        32,
+        183
+      ],
+      "drawAt": 521.2999999821186,
+      "readAt": 524.4000000059605,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 67,
+      "expected": [
+        67,
+        55,
+        183
+      ],
+      "drawAt": 524.5,
+      "readAt": 527.5999999940395,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 68,
+      "expected": [
+        68,
+        78,
+        183
+      ],
+      "drawAt": 527.5999999940395,
+      "readAt": 530.5,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 69,
+      "expected": [
+        69,
+        101,
+        183
+      ],
+      "drawAt": 530.5999999940395,
+      "readAt": 533.6999999880791,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 70,
+      "expected": [
+        70,
+        124,
+        183
+      ],
+      "drawAt": 533.7999999821186,
+      "readAt": 536.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 71,
+      "expected": [
+        71,
+        147,
+        183
+      ],
+      "drawAt": 536.9000000059605,
+      "readAt": 540,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 72,
+      "expected": [
+        72,
+        170,
+        183
+      ],
+      "drawAt": 540.0999999940395,
+      "readAt": 543.1999999880791,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 73,
+      "expected": [
+        73,
+        193,
+        183
+      ],
+      "drawAt": 543.1999999880791,
+      "readAt": 546.1999999880791,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 74,
+      "expected": [
+        74,
+        216,
+        183
+      ],
+      "drawAt": 546.2999999821186,
+      "readAt": 549.4000000059605,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 75,
+      "expected": [
+        75,
+        239,
+        183
+      ],
+      "drawAt": 549.4000000059605,
+      "readAt": 552.5,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 76,
+      "expected": [
+        76,
+        6,
+        183
+      ],
+      "drawAt": 552.5999999940395,
+      "readAt": 555.5999999940395,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 77,
+      "expected": [
+        77,
+        29,
+        183
+      ],
+      "drawAt": 555.6999999880791,
+      "readAt": 558.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 78,
+      "expected": [
+        78,
+        52,
+        183
+      ],
+      "drawAt": 558.7999999821186,
+      "readAt": 561.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 79,
+      "expected": [
+        79,
+        75,
+        183
+      ],
+      "drawAt": 561.9000000059605,
+      "readAt": 565,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 80,
+      "expected": [
+        80,
+        98,
+        183
+      ],
+      "drawAt": 565,
+      "readAt": 568.0999999940395,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 81,
+      "expected": [
+        81,
+        121,
+        183
+      ],
+      "drawAt": 568.1999999880791,
+      "readAt": 571.2999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 82,
+      "expected": [
+        82,
+        144,
+        183
+      ],
+      "drawAt": 571.4000000059605,
+      "readAt": 574.4000000059605,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 83,
+      "expected": [
+        83,
+        167,
+        183
+      ],
+      "drawAt": 574.4000000059605,
+      "readAt": 577.5,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 84,
+      "expected": [
+        84,
+        190,
+        183
+      ],
+      "drawAt": 577.5,
+      "readAt": 580.5999999940395,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 85,
+      "expected": [
+        85,
+        213,
+        183
+      ],
+      "drawAt": 580.6999999880791,
+      "readAt": 583.6999999880791,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 86,
+      "expected": [
+        86,
+        236,
+        183
+      ],
+      "drawAt": 583.7999999821186,
+      "readAt": 586.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 87,
+      "expected": [
+        87,
+        3,
+        183
+      ],
+      "drawAt": 586.9000000059605,
+      "readAt": 590,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 88,
+      "expected": [
+        88,
+        26,
+        183
+      ],
+      "drawAt": 590.0999999940395,
+      "readAt": 593.0999999940395,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 89,
+      "expected": [
+        89,
+        49,
+        183
+      ],
+      "drawAt": 593.1999999880791,
+      "readAt": 596.1999999880791,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 90,
+      "expected": [
+        90,
+        72,
+        183
+      ],
+      "drawAt": 596.2999999821186,
+      "readAt": 599.4000000059605,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 91,
+      "expected": [
+        91,
+        95,
+        183
+      ],
+      "drawAt": 599.4000000059605,
+      "readAt": 602.4000000059605,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 92,
+      "expected": [
+        92,
+        118,
+        183
+      ],
+      "drawAt": 602.5,
+      "readAt": 605.5,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 93,
+      "expected": [
+        93,
+        141,
+        183
+      ],
+      "drawAt": 605.5999999940395,
+      "readAt": 608.6999999880791,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 94,
+      "expected": [
+        94,
+        164,
+        183
+      ],
+      "drawAt": 608.6999999880791,
+      "readAt": 611.6999999880791,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 95,
+      "expected": [
+        95,
+        187,
+        183
+      ],
+      "drawAt": 611.9000000059605,
+      "readAt": 615,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 96,
+      "expected": [
+        96,
+        210,
+        183
+      ],
+      "drawAt": 615.0999999940395,
+      "readAt": 618.0999999940395,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 97,
+      "expected": [
+        97,
+        233,
+        183
+      ],
+      "drawAt": 618.0999999940395,
+      "readAt": 621.2999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 98,
+      "expected": [
+        98,
+        0,
+        183
+      ],
+      "drawAt": 621.2999999821186,
+      "readAt": 624.2999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 99,
+      "expected": [
+        99,
+        23,
+        183
+      ],
+      "drawAt": 624.4000000059605,
+      "readAt": 627.5,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 100,
+      "expected": [
+        100,
+        46,
+        183
+      ],
+      "drawAt": 627.5,
+      "readAt": 630.5,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 101,
+      "expected": [
+        101,
+        69,
+        183
+      ],
+      "drawAt": 630.5,
+      "readAt": 633.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 102,
+      "expected": [
+        102,
+        92,
+        183
+      ],
+      "drawAt": 633.9000000059605,
+      "readAt": 636.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 103,
+      "expected": [
+        103,
+        115,
+        183
+      ],
+      "drawAt": 636.9000000059605,
+      "readAt": 640.0999999940395,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 104,
+      "expected": [
+        104,
+        138,
+        183
+      ],
+      "drawAt": 640.0999999940395,
+      "readAt": 643.1999999880791,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 105,
+      "expected": [
+        105,
+        161,
+        183
+      ],
+      "drawAt": 643.1999999880791,
+      "readAt": 646.1999999880791,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 106,
+      "expected": [
+        106,
+        184,
+        183
+      ],
+      "drawAt": 646.2999999821186,
+      "readAt": 649.2999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 107,
+      "expected": [
+        107,
+        207,
+        183
+      ],
+      "drawAt": 649.4000000059605,
+      "readAt": 652.5,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 108,
+      "expected": [
+        108,
+        230,
+        183
+      ],
+      "drawAt": 652.5,
+      "readAt": 655.5,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 109,
+      "expected": [
+        109,
+        253,
+        183
+      ],
+      "drawAt": 655.5999999940395,
+      "readAt": 658.6999999880791,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 110,
+      "expected": [
+        110,
+        20,
+        183
+      ],
+      "drawAt": 658.6999999880791,
+      "readAt": 661.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 111,
+      "expected": [
+        111,
+        43,
+        183
+      ],
+      "drawAt": 661.7999999821186,
+      "readAt": 665.0999999940395,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 112,
+      "expected": [
+        112,
+        66,
+        183
+      ],
+      "drawAt": 665.0999999940395,
+      "readAt": 668.0999999940395,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 113,
+      "expected": [
+        113,
+        89,
+        183
+      ],
+      "drawAt": 668.1999999880791,
+      "readAt": 671.2999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 114,
+      "expected": [
+        114,
+        112,
+        183
+      ],
+      "drawAt": 671.2999999821186,
+      "readAt": 674.4000000059605,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 115,
+      "expected": [
+        115,
+        135,
+        183
+      ],
+      "drawAt": 674.4000000059605,
+      "readAt": 677.4000000059605,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 116,
+      "expected": [
+        116,
+        158,
+        183
+      ],
+      "drawAt": 677.5,
+      "readAt": 680.5999999940395,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 117,
+      "expected": [
+        117,
+        181,
+        183
+      ],
+      "drawAt": 680.5999999940395,
+      "readAt": 683.6999999880791,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 118,
+      "expected": [
+        118,
+        204,
+        183
+      ],
+      "drawAt": 683.6999999880791,
+      "readAt": 686.7999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 119,
+      "expected": [
+        119,
+        227,
+        183
+      ],
+      "drawAt": 686.7999999821186,
+      "readAt": 690,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 120,
+      "expected": [
+        120,
+        250,
+        183
+      ],
+      "drawAt": 690,
+      "readAt": 693.0999999940395,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 121,
+      "expected": [
+        121,
+        17,
+        183
+      ],
+      "drawAt": 693.0999999940395,
+      "readAt": 696.1999999880791,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 122,
+      "expected": [
+        122,
+        40,
+        183
+      ],
+      "drawAt": 696.2999999821186,
+      "readAt": 699.2999999821186,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 123,
+      "expected": [
+        123,
+        63,
+        183
+      ],
+      "drawAt": 699.4000000059605,
+      "readAt": 702.4000000059605,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 124,
+      "expected": [
+        124,
+        86,
+        183
+      ],
+      "drawAt": 702.5,
+      "readAt": 705.5,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 125,
+      "expected": [
+        125,
+        109,
+        183
+      ],
+      "drawAt": 705.5999999940395,
+      "readAt": 708.6999999880791,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 126,
+      "expected": [
+        126,
+        132,
+        183
+      ],
+      "drawAt": 708.6999999880791,
+      "readAt": 711.9000000059605,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 1,
+      "i": 127,
+      "expected": [
+        127,
+        155,
+        183
+      ],
+      "drawAt": 712,
+      "readAt": 715.0999999940395,
+      "redrawPending": true,
+      "created": 1,
+      "loaded": 1,
+      "failed": 0,
+      "front": {
+        "opaque": 0,
+        "centre": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "visible": false,
+        "correct": false
+      }
+    },
+    {
+      "round": 2,
+      "i": 0,
+      "expected": [
+        0,
+        50,
+        183
+      ],
+      "drawAt": 715.2999999821186,
+      "readAt": 718.1999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          0,
+          50,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 1,
+      "expected": [
+        1,
+        73,
+        183
+      ],
+      "drawAt": 718.1999999880791,
+      "readAt": 721.1999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          1,
+          73,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 2,
+      "expected": [
+        2,
+        96,
+        183
+      ],
+      "drawAt": 721.1999999880791,
+      "readAt": 724.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          2,
+          96,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 3,
+      "expected": [
+        3,
+        119,
+        183
+      ],
+      "drawAt": 724.5,
+      "readAt": 727.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          3,
+          119,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 4,
+      "expected": [
+        4,
+        142,
+        183
+      ],
+      "drawAt": 727.5999999940395,
+      "readAt": 730.6999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          4,
+          142,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 5,
+      "expected": [
+        5,
+        165,
+        183
+      ],
+      "drawAt": 730.6999999880791,
+      "readAt": 733.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          5,
+          165,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 6,
+      "expected": [
+        6,
+        188,
+        183
+      ],
+      "drawAt": 733.7999999821186,
+      "readAt": 736.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          6,
+          188,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 7,
+      "expected": [
+        7,
+        211,
+        183
+      ],
+      "drawAt": 737,
+      "readAt": 740.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          7,
+          211,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 8,
+      "expected": [
+        8,
+        234,
+        183
+      ],
+      "drawAt": 740.1999999880791,
+      "readAt": 743.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          8,
+          234,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 9,
+      "expected": [
+        9,
+        1,
+        183
+      ],
+      "drawAt": 743.0999999940395,
+      "readAt": 746.1999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          9,
+          1,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 10,
+      "expected": [
+        10,
+        24,
+        183
+      ],
+      "drawAt": 746.2999999821186,
+      "readAt": 749.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          10,
+          24,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 11,
+      "expected": [
+        11,
+        47,
+        183
+      ],
+      "drawAt": 749.4000000059605,
+      "readAt": 752.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          11,
+          47,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 12,
+      "expected": [
+        12,
+        70,
+        183
+      ],
+      "drawAt": 752.5,
+      "readAt": 755.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          12,
+          70,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 13,
+      "expected": [
+        13,
+        93,
+        183
+      ],
+      "drawAt": 755.6999999880791,
+      "readAt": 758.6999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          13,
+          93,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 14,
+      "expected": [
+        14,
+        116,
+        183
+      ],
+      "drawAt": 758.6999999880791,
+      "readAt": 761.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          14,
+          116,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 15,
+      "expected": [
+        15,
+        139,
+        183
+      ],
+      "drawAt": 761.9000000059605,
+      "readAt": 765,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          15,
+          139,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 16,
+      "expected": [
+        16,
+        162,
+        183
+      ],
+      "drawAt": 765,
+      "readAt": 768,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          16,
+          162,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 17,
+      "expected": [
+        17,
+        185,
+        183
+      ],
+      "drawAt": 768.0999999940395,
+      "readAt": 771.1999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          17,
+          185,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 18,
+      "expected": [
+        18,
+        208,
+        183
+      ],
+      "drawAt": 771.2999999821186,
+      "readAt": 774.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          18,
+          208,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 19,
+      "expected": [
+        19,
+        231,
+        183
+      ],
+      "drawAt": 774.4000000059605,
+      "readAt": 777.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          19,
+          231,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 20,
+      "expected": [
+        20,
+        254,
+        183
+      ],
+      "drawAt": 777.5,
+      "readAt": 780.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          20,
+          254,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 21,
+      "expected": [
+        21,
+        21,
+        183
+      ],
+      "drawAt": 780.5999999940395,
+      "readAt": 784.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          21,
+          21,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 22,
+      "expected": [
+        22,
+        44,
+        183
+      ],
+      "drawAt": 784.4000000059605,
+      "readAt": 786.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          22,
+          44,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 23,
+      "expected": [
+        23,
+        67,
+        183
+      ],
+      "drawAt": 786.9000000059605,
+      "readAt": 789.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          23,
+          67,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 24,
+      "expected": [
+        24,
+        90,
+        183
+      ],
+      "drawAt": 789.9000000059605,
+      "readAt": 793.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          24,
+          90,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 25,
+      "expected": [
+        25,
+        113,
+        183
+      ],
+      "drawAt": 793.0999999940395,
+      "readAt": 796.1999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          25,
+          113,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 26,
+      "expected": [
+        26,
+        136,
+        183
+      ],
+      "drawAt": 796.1999999880791,
+      "readAt": 799.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          26,
+          136,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 27,
+      "expected": [
+        27,
+        159,
+        183
+      ],
+      "drawAt": 799.2999999821186,
+      "readAt": 802.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          27,
+          159,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 28,
+      "expected": [
+        28,
+        182,
+        183
+      ],
+      "drawAt": 802.5,
+      "readAt": 805.6999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          28,
+          182,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 29,
+      "expected": [
+        29,
+        205,
+        183
+      ],
+      "drawAt": 805.6999999880791,
+      "readAt": 808.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          29,
+          205,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 30,
+      "expected": [
+        30,
+        228,
+        183
+      ],
+      "drawAt": 809,
+      "readAt": 812.1999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          30,
+          228,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 31,
+      "expected": [
+        31,
+        251,
+        183
+      ],
+      "drawAt": 812.4000000059605,
+      "readAt": 815.6999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          31,
+          251,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 32,
+      "expected": [
+        32,
+        18,
+        183
+      ],
+      "drawAt": 815.6999999880791,
+      "readAt": 818,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          32,
+          18,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 33,
+      "expected": [
+        33,
+        41,
+        183
+      ],
+      "drawAt": 818.0999999940395,
+      "readAt": 821.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          33,
+          41,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 34,
+      "expected": [
+        34,
+        64,
+        183
+      ],
+      "drawAt": 821.2999999821186,
+      "readAt": 824.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          34,
+          64,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 35,
+      "expected": [
+        35,
+        87,
+        183
+      ],
+      "drawAt": 824.4000000059605,
+      "readAt": 828.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          35,
+          87,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 36,
+      "expected": [
+        36,
+        110,
+        183
+      ],
+      "drawAt": 828.2999999821186,
+      "readAt": 830.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          36,
+          110,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 37,
+      "expected": [
+        37,
+        133,
+        183
+      ],
+      "drawAt": 830.5,
+      "readAt": 833.6999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          37,
+          133,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 38,
+      "expected": [
+        38,
+        156,
+        183
+      ],
+      "drawAt": 833.7999999821186,
+      "readAt": 836.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          38,
+          156,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 39,
+      "expected": [
+        39,
+        179,
+        183
+      ],
+      "drawAt": 836.7999999821186,
+      "readAt": 839.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          39,
+          179,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 40,
+      "expected": [
+        40,
+        202,
+        183
+      ],
+      "drawAt": 839.9000000059605,
+      "readAt": 843.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          40,
+          202,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 41,
+      "expected": [
+        41,
+        225,
+        183
+      ],
+      "drawAt": 843.0999999940395,
+      "readAt": 846.1999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          41,
+          225,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 42,
+      "expected": [
+        42,
+        248,
+        183
+      ],
+      "drawAt": 846.2999999821186,
+      "readAt": 849.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          42,
+          248,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 43,
+      "expected": [
+        43,
+        15,
+        183
+      ],
+      "drawAt": 849.5,
+      "readAt": 852.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          43,
+          15,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 44,
+      "expected": [
+        44,
+        38,
+        183
+      ],
+      "drawAt": 852.5,
+      "readAt": 855.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          44,
+          38,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 45,
+      "expected": [
+        45,
+        61,
+        183
+      ],
+      "drawAt": 855.5999999940395,
+      "readAt": 858.6999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          45,
+          61,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 46,
+      "expected": [
+        46,
+        84,
+        183
+      ],
+      "drawAt": 858.6999999880791,
+      "readAt": 861.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          46,
+          84,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 47,
+      "expected": [
+        47,
+        107,
+        183
+      ],
+      "drawAt": 861.7999999821186,
+      "readAt": 864.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          47,
+          107,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 48,
+      "expected": [
+        48,
+        130,
+        183
+      ],
+      "drawAt": 864.9000000059605,
+      "readAt": 868,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          48,
+          130,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 49,
+      "expected": [
+        49,
+        153,
+        183
+      ],
+      "drawAt": 868.0999999940395,
+      "readAt": 871.1999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          49,
+          153,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 50,
+      "expected": [
+        50,
+        176,
+        183
+      ],
+      "drawAt": 871.2999999821186,
+      "readAt": 875.1999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          50,
+          176,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 51,
+      "expected": [
+        51,
+        199,
+        183
+      ],
+      "drawAt": 875.1999999880791,
+      "readAt": 877.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          51,
+          199,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 52,
+      "expected": [
+        52,
+        222,
+        183
+      ],
+      "drawAt": 877.5,
+      "readAt": 880.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          52,
+          222,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 53,
+      "expected": [
+        53,
+        245,
+        183
+      ],
+      "drawAt": 880.5,
+      "readAt": 883.6999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          53,
+          245,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 54,
+      "expected": [
+        54,
+        12,
+        183
+      ],
+      "drawAt": 883.6999999880791,
+      "readAt": 886.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          54,
+          12,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 55,
+      "expected": [
+        55,
+        35,
+        183
+      ],
+      "drawAt": 886.7999999821186,
+      "readAt": 889.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          55,
+          35,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 56,
+      "expected": [
+        56,
+        58,
+        183
+      ],
+      "drawAt": 890,
+      "readAt": 893,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          56,
+          58,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 57,
+      "expected": [
+        57,
+        81,
+        183
+      ],
+      "drawAt": 893.0999999940395,
+      "readAt": 896.1999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          57,
+          81,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 58,
+      "expected": [
+        58,
+        104,
+        183
+      ],
+      "drawAt": 896.1999999880791,
+      "readAt": 899.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          58,
+          104,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 59,
+      "expected": [
+        59,
+        127,
+        183
+      ],
+      "drawAt": 899.2999999821186,
+      "readAt": 902.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          59,
+          127,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 60,
+      "expected": [
+        60,
+        150,
+        183
+      ],
+      "drawAt": 902.4000000059605,
+      "readAt": 905.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          60,
+          150,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 61,
+      "expected": [
+        61,
+        173,
+        183
+      ],
+      "drawAt": 905.6999999880791,
+      "readAt": 908.6999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          61,
+          173,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 62,
+      "expected": [
+        62,
+        196,
+        183
+      ],
+      "drawAt": 908.7999999821186,
+      "readAt": 911.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          62,
+          196,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 63,
+      "expected": [
+        63,
+        219,
+        183
+      ],
+      "drawAt": 911.9000000059605,
+      "readAt": 914.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          63,
+          219,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 64,
+      "expected": [
+        64,
+        242,
+        183
+      ],
+      "drawAt": 915,
+      "readAt": 920,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          64,
+          242,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 65,
+      "expected": [
+        65,
+        9,
+        183
+      ],
+      "drawAt": 920,
+      "readAt": 921.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          65,
+          9,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 66,
+      "expected": [
+        66,
+        32,
+        183
+      ],
+      "drawAt": 921.1999999880791,
+      "readAt": 924.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          66,
+          32,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 67,
+      "expected": [
+        67,
+        55,
+        183
+      ],
+      "drawAt": 924.4000000059605,
+      "readAt": 927.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          67,
+          55,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 68,
+      "expected": [
+        68,
+        78,
+        183
+      ],
+      "drawAt": 927.5999999940395,
+      "readAt": 930.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          68,
+          78,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 69,
+      "expected": [
+        69,
+        101,
+        183
+      ],
+      "drawAt": 930.5999999940395,
+      "readAt": 933.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          69,
+          101,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 70,
+      "expected": [
+        70,
+        124,
+        183
+      ],
+      "drawAt": 933.5999999940395,
+      "readAt": 936.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          70,
+          124,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 71,
+      "expected": [
+        71,
+        147,
+        183
+      ],
+      "drawAt": 936.9000000059605,
+      "readAt": 940.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          71,
+          147,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 72,
+      "expected": [
+        72,
+        170,
+        183
+      ],
+      "drawAt": 940.0999999940395,
+      "readAt": 943,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          72,
+          170,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 73,
+      "expected": [
+        73,
+        193,
+        183
+      ],
+      "drawAt": 943.0999999940395,
+      "readAt": 946.1999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          73,
+          193,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 74,
+      "expected": [
+        74,
+        216,
+        183
+      ],
+      "drawAt": 946.1999999880791,
+      "readAt": 949.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          74,
+          216,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 75,
+      "expected": [
+        75,
+        239,
+        183
+      ],
+      "drawAt": 949.2999999821186,
+      "readAt": 952.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          75,
+          239,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 76,
+      "expected": [
+        76,
+        6,
+        183
+      ],
+      "drawAt": 952.5,
+      "readAt": 956.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          76,
+          6,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 77,
+      "expected": [
+        77,
+        29,
+        183
+      ],
+      "drawAt": 956.2999999821186,
+      "readAt": 958.6999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          77,
+          29,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 78,
+      "expected": [
+        78,
+        52,
+        183
+      ],
+      "drawAt": 958.6999999880791,
+      "readAt": 961.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          78,
+          52,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 79,
+      "expected": [
+        79,
+        75,
+        183
+      ],
+      "drawAt": 961.9000000059605,
+      "readAt": 964.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          79,
+          75,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 80,
+      "expected": [
+        80,
+        98,
+        183
+      ],
+      "drawAt": 964.9000000059605,
+      "readAt": 968.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          80,
+          98,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 81,
+      "expected": [
+        81,
+        121,
+        183
+      ],
+      "drawAt": 968.0999999940395,
+      "readAt": 971.1999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          81,
+          121,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 82,
+      "expected": [
+        82,
+        144,
+        183
+      ],
+      "drawAt": 971.1999999880791,
+      "readAt": 974.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          82,
+          144,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 83,
+      "expected": [
+        83,
+        167,
+        183
+      ],
+      "drawAt": 974.2999999821186,
+      "readAt": 977.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          83,
+          167,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 84,
+      "expected": [
+        84,
+        190,
+        183
+      ],
+      "drawAt": 977.5,
+      "readAt": 980.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          84,
+          190,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 85,
+      "expected": [
+        85,
+        213,
+        183
+      ],
+      "drawAt": 980.5999999940395,
+      "readAt": 983.6999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          85,
+          213,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 86,
+      "expected": [
+        86,
+        236,
+        183
+      ],
+      "drawAt": 983.6999999880791,
+      "readAt": 986.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          86,
+          236,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 87,
+      "expected": [
+        87,
+        3,
+        183
+      ],
+      "drawAt": 986.7999999821186,
+      "readAt": 990,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          87,
+          3,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 88,
+      "expected": [
+        88,
+        26,
+        183
+      ],
+      "drawAt": 990.0999999940395,
+      "readAt": 993.6999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          88,
+          26,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 89,
+      "expected": [
+        89,
+        49,
+        183
+      ],
+      "drawAt": 993.6999999880791,
+      "readAt": 996.1999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          89,
+          49,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 90,
+      "expected": [
+        90,
+        72,
+        183
+      ],
+      "drawAt": 996.1999999880791,
+      "readAt": 999.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          90,
+          72,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 91,
+      "expected": [
+        91,
+        95,
+        183
+      ],
+      "drawAt": 999.2999999821186,
+      "readAt": 1002.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          91,
+          95,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 92,
+      "expected": [
+        92,
+        118,
+        183
+      ],
+      "drawAt": 1002.4000000059605,
+      "readAt": 1005.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          92,
+          118,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 93,
+      "expected": [
+        93,
+        141,
+        183
+      ],
+      "drawAt": 1005.5999999940395,
+      "readAt": 1008.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          93,
+          141,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 94,
+      "expected": [
+        94,
+        164,
+        183
+      ],
+      "drawAt": 1008.7999999821186,
+      "readAt": 1011.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          94,
+          164,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 95,
+      "expected": [
+        95,
+        187,
+        183
+      ],
+      "drawAt": 1011.7999999821186,
+      "readAt": 1015,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          95,
+          187,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 96,
+      "expected": [
+        96,
+        210,
+        183
+      ],
+      "drawAt": 1015,
+      "readAt": 1018.1999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          96,
+          210,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 97,
+      "expected": [
+        97,
+        233,
+        183
+      ],
+      "drawAt": 1018.1999999880791,
+      "readAt": 1021.1999999880791,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          97,
+          233,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 98,
+      "expected": [
+        98,
+        0,
+        183
+      ],
+      "drawAt": 1021.2999999821186,
+      "readAt": 1024.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          98,
+          0,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 99,
+      "expected": [
+        99,
+        23,
+        183
+      ],
+      "drawAt": 1024.4000000059605,
+      "readAt": 1028,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          99,
+          23,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 100,
+      "expected": [
+        100,
+        46,
+        183
+      ],
+      "drawAt": 1028,
+      "readAt": 1030.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          100,
+          46,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 101,
+      "expected": [
+        101,
+        69,
+        183
+      ],
+      "drawAt": 1030.5999999940395,
+      "readAt": 1033.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          101,
+          69,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 102,
+      "expected": [
+        102,
+        92,
+        183
+      ],
+      "drawAt": 1033.699999988079,
+      "readAt": 1036.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          102,
+          92,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 103,
+      "expected": [
+        103,
+        115,
+        183
+      ],
+      "drawAt": 1036.7999999821186,
+      "readAt": 1040,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          103,
+          115,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 104,
+      "expected": [
+        104,
+        138,
+        183
+      ],
+      "drawAt": 1040,
+      "readAt": 1043,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          104,
+          138,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 105,
+      "expected": [
+        105,
+        161,
+        183
+      ],
+      "drawAt": 1043,
+      "readAt": 1046.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          105,
+          161,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 106,
+      "expected": [
+        106,
+        184,
+        183
+      ],
+      "drawAt": 1046.199999988079,
+      "readAt": 1049.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          106,
+          184,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 107,
+      "expected": [
+        107,
+        207,
+        183
+      ],
+      "drawAt": 1049.4000000059605,
+      "readAt": 1052.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          107,
+          207,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 108,
+      "expected": [
+        108,
+        230,
+        183
+      ],
+      "drawAt": 1052.5,
+      "readAt": 1055.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          108,
+          230,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 109,
+      "expected": [
+        109,
+        253,
+        183
+      ],
+      "drawAt": 1055.5999999940395,
+      "readAt": 1058.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          109,
+          253,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 110,
+      "expected": [
+        110,
+        20,
+        183
+      ],
+      "drawAt": 1058.699999988079,
+      "readAt": 1061.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          110,
+          20,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 111,
+      "expected": [
+        111,
+        43,
+        183
+      ],
+      "drawAt": 1062,
+      "readAt": 1065,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          111,
+          43,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 112,
+      "expected": [
+        112,
+        66,
+        183
+      ],
+      "drawAt": 1065,
+      "readAt": 1068.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          112,
+          66,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 113,
+      "expected": [
+        113,
+        89,
+        183
+      ],
+      "drawAt": 1068.0999999940395,
+      "readAt": 1071.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          113,
+          89,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 114,
+      "expected": [
+        114,
+        112,
+        183
+      ],
+      "drawAt": 1071.2999999821186,
+      "readAt": 1074.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          114,
+          112,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 115,
+      "expected": [
+        115,
+        135,
+        183
+      ],
+      "drawAt": 1074.2999999821186,
+      "readAt": 1077.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          115,
+          135,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 116,
+      "expected": [
+        116,
+        158,
+        183
+      ],
+      "drawAt": 1077.5,
+      "readAt": 1080.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          116,
+          158,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 117,
+      "expected": [
+        117,
+        181,
+        183
+      ],
+      "drawAt": 1080.5999999940395,
+      "readAt": 1083.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          117,
+          181,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 118,
+      "expected": [
+        118,
+        204,
+        183
+      ],
+      "drawAt": 1083.699999988079,
+      "readAt": 1086.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          118,
+          204,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 119,
+      "expected": [
+        119,
+        227,
+        183
+      ],
+      "drawAt": 1087,
+      "readAt": 1089.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          119,
+          227,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 120,
+      "expected": [
+        120,
+        250,
+        183
+      ],
+      "drawAt": 1089.9000000059605,
+      "readAt": 1093.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          120,
+          250,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 121,
+      "expected": [
+        121,
+        17,
+        183
+      ],
+      "drawAt": 1093.0999999940395,
+      "readAt": 1096.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          121,
+          17,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 122,
+      "expected": [
+        122,
+        40,
+        183
+      ],
+      "drawAt": 1096.2999999821186,
+      "readAt": 1099.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          122,
+          40,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 123,
+      "expected": [
+        123,
+        63,
+        183
+      ],
+      "drawAt": 1099.4000000059605,
+      "readAt": 1102.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          123,
+          63,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 124,
+      "expected": [
+        124,
+        86,
+        183
+      ],
+      "drawAt": 1102.5,
+      "readAt": 1105.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          124,
+          86,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 125,
+      "expected": [
+        125,
+        109,
+        183
+      ],
+      "drawAt": 1105.699999988079,
+      "readAt": 1108.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          125,
+          109,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 126,
+      "expected": [
+        126,
+        132,
+        183
+      ],
+      "drawAt": 1108.7999999821186,
+      "readAt": 1111.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          126,
+          132,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 2,
+      "i": 127,
+      "expected": [
+        127,
+        155,
+        183
+      ],
+      "drawAt": 1111.9000000059605,
+      "readAt": 1114.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          127,
+          155,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 0,
+      "expected": [
+        0,
+        50,
+        183
+      ],
+      "drawAt": 1115.0999999940395,
+      "readAt": 1118,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          0,
+          50,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 1,
+      "expected": [
+        1,
+        73,
+        183
+      ],
+      "drawAt": 1118.199999988079,
+      "readAt": 1121.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          1,
+          73,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 2,
+      "expected": [
+        2,
+        96,
+        183
+      ],
+      "drawAt": 1121.199999988079,
+      "readAt": 1124.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          2,
+          96,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 3,
+      "expected": [
+        3,
+        119,
+        183
+      ],
+      "drawAt": 1124.2999999821186,
+      "readAt": 1127.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          3,
+          119,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 4,
+      "expected": [
+        4,
+        142,
+        183
+      ],
+      "drawAt": 1127.5,
+      "readAt": 1130.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          4,
+          142,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 5,
+      "expected": [
+        5,
+        165,
+        183
+      ],
+      "drawAt": 1130.5999999940395,
+      "readAt": 1133.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          5,
+          165,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 6,
+      "expected": [
+        6,
+        188,
+        183
+      ],
+      "drawAt": 1133.5999999940395,
+      "readAt": 1136.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          6,
+          188,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 7,
+      "expected": [
+        7,
+        211,
+        183
+      ],
+      "drawAt": 1137,
+      "readAt": 1140,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          7,
+          211,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 8,
+      "expected": [
+        8,
+        234,
+        183
+      ],
+      "drawAt": 1140,
+      "readAt": 1143.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          8,
+          234,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 9,
+      "expected": [
+        9,
+        1,
+        183
+      ],
+      "drawAt": 1143.0999999940395,
+      "readAt": 1146.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          9,
+          1,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 10,
+      "expected": [
+        10,
+        24,
+        183
+      ],
+      "drawAt": 1146.199999988079,
+      "readAt": 1149.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          10,
+          24,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 11,
+      "expected": [
+        11,
+        47,
+        183
+      ],
+      "drawAt": 1149.4000000059605,
+      "readAt": 1152.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          11,
+          47,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 12,
+      "expected": [
+        12,
+        70,
+        183
+      ],
+      "drawAt": 1152.5999999940395,
+      "readAt": 1155.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          12,
+          70,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 13,
+      "expected": [
+        13,
+        93,
+        183
+      ],
+      "drawAt": 1155.699999988079,
+      "readAt": 1158.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          13,
+          93,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 14,
+      "expected": [
+        14,
+        116,
+        183
+      ],
+      "drawAt": 1158.7999999821186,
+      "readAt": 1161.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          14,
+          116,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 15,
+      "expected": [
+        15,
+        139,
+        183
+      ],
+      "drawAt": 1161.7999999821186,
+      "readAt": 1164.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          15,
+          139,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 16,
+      "expected": [
+        16,
+        162,
+        183
+      ],
+      "drawAt": 1165.0999999940395,
+      "readAt": 1168,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          16,
+          162,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 17,
+      "expected": [
+        17,
+        185,
+        183
+      ],
+      "drawAt": 1168,
+      "readAt": 1171.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          17,
+          185,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 18,
+      "expected": [
+        18,
+        208,
+        183
+      ],
+      "drawAt": 1171.199999988079,
+      "readAt": 1174.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          18,
+          208,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 19,
+      "expected": [
+        19,
+        231,
+        183
+      ],
+      "drawAt": 1174.2999999821186,
+      "readAt": 1177.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          19,
+          231,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 20,
+      "expected": [
+        20,
+        254,
+        183
+      ],
+      "drawAt": 1177.5,
+      "readAt": 1180.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          20,
+          254,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 21,
+      "expected": [
+        21,
+        21,
+        183
+      ],
+      "drawAt": 1180.699999988079,
+      "readAt": 1183.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          21,
+          21,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 22,
+      "expected": [
+        22,
+        44,
+        183
+      ],
+      "drawAt": 1183.7999999821186,
+      "readAt": 1186.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          22,
+          44,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 23,
+      "expected": [
+        23,
+        67,
+        183
+      ],
+      "drawAt": 1186.7999999821186,
+      "readAt": 1189.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          23,
+          67,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 24,
+      "expected": [
+        24,
+        90,
+        183
+      ],
+      "drawAt": 1189.9000000059605,
+      "readAt": 1193.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          24,
+          90,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 25,
+      "expected": [
+        25,
+        113,
+        183
+      ],
+      "drawAt": 1193.0999999940395,
+      "readAt": 1197,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          25,
+          113,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 26,
+      "expected": [
+        26,
+        136,
+        183
+      ],
+      "drawAt": 1197,
+      "readAt": 1199.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          26,
+          136,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 27,
+      "expected": [
+        27,
+        159,
+        183
+      ],
+      "drawAt": 1199.2999999821186,
+      "readAt": 1202.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          27,
+          159,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 28,
+      "expected": [
+        28,
+        182,
+        183
+      ],
+      "drawAt": 1202.5,
+      "readAt": 1205.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          28,
+          182,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 29,
+      "expected": [
+        29,
+        205,
+        183
+      ],
+      "drawAt": 1205.5999999940395,
+      "readAt": 1209.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          29,
+          205,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 30,
+      "expected": [
+        30,
+        228,
+        183
+      ],
+      "drawAt": 1209.5999999940395,
+      "readAt": 1211.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          30,
+          228,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 31,
+      "expected": [
+        31,
+        251,
+        183
+      ],
+      "drawAt": 1211.7999999821186,
+      "readAt": 1215,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          31,
+          251,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 32,
+      "expected": [
+        32,
+        18,
+        183
+      ],
+      "drawAt": 1215,
+      "readAt": 1218.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          32,
+          18,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 33,
+      "expected": [
+        33,
+        41,
+        183
+      ],
+      "drawAt": 1218.0999999940395,
+      "readAt": 1221.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          33,
+          41,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 34,
+      "expected": [
+        34,
+        64,
+        183
+      ],
+      "drawAt": 1221.199999988079,
+      "readAt": 1224.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          34,
+          64,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 35,
+      "expected": [
+        35,
+        87,
+        183
+      ],
+      "drawAt": 1224.4000000059605,
+      "readAt": 1227.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          35,
+          87,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 36,
+      "expected": [
+        36,
+        110,
+        183
+      ],
+      "drawAt": 1227.7999999821186,
+      "readAt": 1230.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          36,
+          110,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 37,
+      "expected": [
+        37,
+        133,
+        183
+      ],
+      "drawAt": 1230.5999999940395,
+      "readAt": 1233.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          37,
+          133,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 38,
+      "expected": [
+        38,
+        156,
+        183
+      ],
+      "drawAt": 1233.699999988079,
+      "readAt": 1236.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          38,
+          156,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 39,
+      "expected": [
+        39,
+        179,
+        183
+      ],
+      "drawAt": 1236.7999999821186,
+      "readAt": 1239.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          39,
+          179,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 40,
+      "expected": [
+        40,
+        202,
+        183
+      ],
+      "drawAt": 1240,
+      "readAt": 1243.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          40,
+          202,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 41,
+      "expected": [
+        41,
+        225,
+        183
+      ],
+      "drawAt": 1243.0999999940395,
+      "readAt": 1246.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          41,
+          225,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 42,
+      "expected": [
+        42,
+        248,
+        183
+      ],
+      "drawAt": 1246.199999988079,
+      "readAt": 1249.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          42,
+          248,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 43,
+      "expected": [
+        43,
+        15,
+        183
+      ],
+      "drawAt": 1249.4000000059605,
+      "readAt": 1252.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          43,
+          15,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 44,
+      "expected": [
+        44,
+        38,
+        183
+      ],
+      "drawAt": 1252.5,
+      "readAt": 1255.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          44,
+          38,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 45,
+      "expected": [
+        45,
+        61,
+        183
+      ],
+      "drawAt": 1255.5999999940395,
+      "readAt": 1258.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          45,
+          61,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 46,
+      "expected": [
+        46,
+        84,
+        183
+      ],
+      "drawAt": 1258.699999988079,
+      "readAt": 1261.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          46,
+          84,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 47,
+      "expected": [
+        47,
+        107,
+        183
+      ],
+      "drawAt": 1261.9000000059605,
+      "readAt": 1265,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          47,
+          107,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 48,
+      "expected": [
+        48,
+        130,
+        183
+      ],
+      "drawAt": 1265,
+      "readAt": 1268.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          48,
+          130,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 49,
+      "expected": [
+        49,
+        153,
+        183
+      ],
+      "drawAt": 1268.199999988079,
+      "readAt": 1271.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          49,
+          153,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 50,
+      "expected": [
+        50,
+        176,
+        183
+      ],
+      "drawAt": 1271.2999999821186,
+      "readAt": 1274.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          50,
+          176,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 51,
+      "expected": [
+        51,
+        199,
+        183
+      ],
+      "drawAt": 1274.2999999821186,
+      "readAt": 1277.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          51,
+          199,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 52,
+      "expected": [
+        52,
+        222,
+        183
+      ],
+      "drawAt": 1277.5,
+      "readAt": 1280.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          52,
+          222,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 53,
+      "expected": [
+        53,
+        245,
+        183
+      ],
+      "drawAt": 1280.5999999940395,
+      "readAt": 1283.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          53,
+          245,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 54,
+      "expected": [
+        54,
+        12,
+        183
+      ],
+      "drawAt": 1283.699999988079,
+      "readAt": 1286.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          54,
+          12,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 55,
+      "expected": [
+        55,
+        35,
+        183
+      ],
+      "drawAt": 1286.9000000059605,
+      "readAt": 1290.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          55,
+          35,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 56,
+      "expected": [
+        56,
+        58,
+        183
+      ],
+      "drawAt": 1291,
+      "readAt": 1293.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          56,
+          58,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 57,
+      "expected": [
+        57,
+        81,
+        183
+      ],
+      "drawAt": 1293.0999999940395,
+      "readAt": 1296.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          57,
+          81,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 58,
+      "expected": [
+        58,
+        104,
+        183
+      ],
+      "drawAt": 1296.199999988079,
+      "readAt": 1300.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          58,
+          104,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 59,
+      "expected": [
+        59,
+        127,
+        183
+      ],
+      "drawAt": 1300.0999999940395,
+      "readAt": 1302.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          59,
+          127,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 60,
+      "expected": [
+        60,
+        150,
+        183
+      ],
+      "drawAt": 1302.5,
+      "readAt": 1305.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          60,
+          150,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 61,
+      "expected": [
+        61,
+        173,
+        183
+      ],
+      "drawAt": 1305.5999999940395,
+      "readAt": 1308.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          61,
+          173,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 62,
+      "expected": [
+        62,
+        196,
+        183
+      ],
+      "drawAt": 1308.699999988079,
+      "readAt": 1311.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          62,
+          196,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 63,
+      "expected": [
+        63,
+        219,
+        183
+      ],
+      "drawAt": 1311.9000000059605,
+      "readAt": 1315,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          63,
+          219,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 64,
+      "expected": [
+        64,
+        242,
+        183
+      ],
+      "drawAt": 1315,
+      "readAt": 1318.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          64,
+          242,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 65,
+      "expected": [
+        65,
+        9,
+        183
+      ],
+      "drawAt": 1318.0999999940395,
+      "readAt": 1321.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          65,
+          9,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 66,
+      "expected": [
+        66,
+        32,
+        183
+      ],
+      "drawAt": 1321.199999988079,
+      "readAt": 1325.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          66,
+          32,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 67,
+      "expected": [
+        67,
+        55,
+        183
+      ],
+      "drawAt": 1325.0999999940395,
+      "readAt": 1327.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          67,
+          55,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 68,
+      "expected": [
+        68,
+        78,
+        183
+      ],
+      "drawAt": 1327.4000000059605,
+      "readAt": 1330.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          68,
+          78,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 69,
+      "expected": [
+        69,
+        101,
+        183
+      ],
+      "drawAt": 1330.5999999940395,
+      "readAt": 1333.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          69,
+          101,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 70,
+      "expected": [
+        70,
+        124,
+        183
+      ],
+      "drawAt": 1333.699999988079,
+      "readAt": 1336.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          70,
+          124,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 71,
+      "expected": [
+        71,
+        147,
+        183
+      ],
+      "drawAt": 1336.7999999821186,
+      "readAt": 1339.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          71,
+          147,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 72,
+      "expected": [
+        72,
+        170,
+        183
+      ],
+      "drawAt": 1339.9000000059605,
+      "readAt": 1343.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          72,
+          170,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 73,
+      "expected": [
+        73,
+        193,
+        183
+      ],
+      "drawAt": 1343.0999999940395,
+      "readAt": 1346.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          73,
+          193,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 74,
+      "expected": [
+        74,
+        216,
+        183
+      ],
+      "drawAt": 1346.199999988079,
+      "readAt": 1349.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          74,
+          216,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 75,
+      "expected": [
+        75,
+        239,
+        183
+      ],
+      "drawAt": 1349.2999999821186,
+      "readAt": 1352.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          75,
+          239,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 76,
+      "expected": [
+        76,
+        6,
+        183
+      ],
+      "drawAt": 1352.5,
+      "readAt": 1355.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          76,
+          6,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 77,
+      "expected": [
+        77,
+        29,
+        183
+      ],
+      "drawAt": 1355.5999999940395,
+      "readAt": 1358.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          77,
+          29,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 78,
+      "expected": [
+        78,
+        52,
+        183
+      ],
+      "drawAt": 1358.7999999821186,
+      "readAt": 1361.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          78,
+          52,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 79,
+      "expected": [
+        79,
+        75,
+        183
+      ],
+      "drawAt": 1361.7999999821186,
+      "readAt": 1365,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          79,
+          75,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 80,
+      "expected": [
+        80,
+        98,
+        183
+      ],
+      "drawAt": 1365,
+      "readAt": 1368,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          80,
+          98,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 81,
+      "expected": [
+        81,
+        121,
+        183
+      ],
+      "drawAt": 1368.0999999940395,
+      "readAt": 1371.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          81,
+          121,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 82,
+      "expected": [
+        82,
+        144,
+        183
+      ],
+      "drawAt": 1371.199999988079,
+      "readAt": 1374.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          82,
+          144,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 83,
+      "expected": [
+        83,
+        167,
+        183
+      ],
+      "drawAt": 1374.2999999821186,
+      "readAt": 1377.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          83,
+          167,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 84,
+      "expected": [
+        84,
+        190,
+        183
+      ],
+      "drawAt": 1377.5,
+      "readAt": 1380.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          84,
+          190,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 85,
+      "expected": [
+        85,
+        213,
+        183
+      ],
+      "drawAt": 1380.5999999940395,
+      "readAt": 1383.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          85,
+          213,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 86,
+      "expected": [
+        86,
+        236,
+        183
+      ],
+      "drawAt": 1383.699999988079,
+      "readAt": 1386.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          86,
+          236,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 87,
+      "expected": [
+        87,
+        3,
+        183
+      ],
+      "drawAt": 1386.7999999821186,
+      "readAt": 1389.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          87,
+          3,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 88,
+      "expected": [
+        88,
+        26,
+        183
+      ],
+      "drawAt": 1390,
+      "readAt": 1393,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          88,
+          26,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 89,
+      "expected": [
+        89,
+        49,
+        183
+      ],
+      "drawAt": 1393.0999999940395,
+      "readAt": 1396.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          89,
+          49,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 90,
+      "expected": [
+        90,
+        72,
+        183
+      ],
+      "drawAt": 1396.2999999821186,
+      "readAt": 1399.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          90,
+          72,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 91,
+      "expected": [
+        91,
+        95,
+        183
+      ],
+      "drawAt": 1399.4000000059605,
+      "readAt": 1403.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          91,
+          95,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 92,
+      "expected": [
+        92,
+        118,
+        183
+      ],
+      "drawAt": 1403.5,
+      "readAt": 1405.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          92,
+          118,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 93,
+      "expected": [
+        93,
+        141,
+        183
+      ],
+      "drawAt": 1405.5999999940395,
+      "readAt": 1408.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          93,
+          141,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 94,
+      "expected": [
+        94,
+        164,
+        183
+      ],
+      "drawAt": 1408.699999988079,
+      "readAt": 1411.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          94,
+          164,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 95,
+      "expected": [
+        95,
+        187,
+        183
+      ],
+      "drawAt": 1411.7999999821186,
+      "readAt": 1414.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          95,
+          187,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 96,
+      "expected": [
+        96,
+        210,
+        183
+      ],
+      "drawAt": 1414.9000000059605,
+      "readAt": 1418.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          96,
+          210,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 97,
+      "expected": [
+        97,
+        233,
+        183
+      ],
+      "drawAt": 1418.0999999940395,
+      "readAt": 1421.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          97,
+          233,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 98,
+      "expected": [
+        98,
+        0,
+        183
+      ],
+      "drawAt": 1421.199999988079,
+      "readAt": 1424.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          98,
+          0,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 99,
+      "expected": [
+        99,
+        23,
+        183
+      ],
+      "drawAt": 1424.2999999821186,
+      "readAt": 1427.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          99,
+          23,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 100,
+      "expected": [
+        100,
+        46,
+        183
+      ],
+      "drawAt": 1427.5,
+      "readAt": 1430.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          100,
+          46,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 101,
+      "expected": [
+        101,
+        69,
+        183
+      ],
+      "drawAt": 1430.699999988079,
+      "readAt": 1433.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          101,
+          69,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 102,
+      "expected": [
+        102,
+        92,
+        183
+      ],
+      "drawAt": 1433.699999988079,
+      "readAt": 1437.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          102,
+          92,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 103,
+      "expected": [
+        103,
+        115,
+        183
+      ],
+      "drawAt": 1437.7999999821186,
+      "readAt": 1439.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          103,
+          115,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 104,
+      "expected": [
+        104,
+        138,
+        183
+      ],
+      "drawAt": 1440,
+      "readAt": 1443.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          104,
+          138,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 105,
+      "expected": [
+        105,
+        161,
+        183
+      ],
+      "drawAt": 1443.0999999940395,
+      "readAt": 1446.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          105,
+          161,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 106,
+      "expected": [
+        106,
+        184,
+        183
+      ],
+      "drawAt": 1446.199999988079,
+      "readAt": 1449.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          106,
+          184,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 107,
+      "expected": [
+        107,
+        207,
+        183
+      ],
+      "drawAt": 1449.4000000059605,
+      "readAt": 1452.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          107,
+          207,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 108,
+      "expected": [
+        108,
+        230,
+        183
+      ],
+      "drawAt": 1452.5,
+      "readAt": 1455.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          108,
+          230,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 109,
+      "expected": [
+        109,
+        253,
+        183
+      ],
+      "drawAt": 1455.5999999940395,
+      "readAt": 1458.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          109,
+          253,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 110,
+      "expected": [
+        110,
+        20,
+        183
+      ],
+      "drawAt": 1458.699999988079,
+      "readAt": 1461.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          110,
+          20,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 111,
+      "expected": [
+        111,
+        43,
+        183
+      ],
+      "drawAt": 1461.9000000059605,
+      "readAt": 1464.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          111,
+          43,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 112,
+      "expected": [
+        112,
+        66,
+        183
+      ],
+      "drawAt": 1464.9000000059605,
+      "readAt": 1468.0999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          112,
+          66,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 113,
+      "expected": [
+        113,
+        89,
+        183
+      ],
+      "drawAt": 1468.0999999940395,
+      "readAt": 1471.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          113,
+          89,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 114,
+      "expected": [
+        114,
+        112,
+        183
+      ],
+      "drawAt": 1471.2999999821186,
+      "readAt": 1474.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          114,
+          112,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 115,
+      "expected": [
+        115,
+        135,
+        183
+      ],
+      "drawAt": 1474.4000000059605,
+      "readAt": 1477.5,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          115,
+          135,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 116,
+      "expected": [
+        116,
+        158,
+        183
+      ],
+      "drawAt": 1477.5,
+      "readAt": 1480.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          116,
+          158,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 117,
+      "expected": [
+        117,
+        181,
+        183
+      ],
+      "drawAt": 1480.5999999940395,
+      "readAt": 1483.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          117,
+          181,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 118,
+      "expected": [
+        118,
+        204,
+        183
+      ],
+      "drawAt": 1483.7999999821186,
+      "readAt": 1486.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          118,
+          204,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 119,
+      "expected": [
+        119,
+        227,
+        183
+      ],
+      "drawAt": 1486.9000000059605,
+      "readAt": 1489.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          119,
+          227,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 120,
+      "expected": [
+        120,
+        250,
+        183
+      ],
+      "drawAt": 1489.9000000059605,
+      "readAt": 1493.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          120,
+          250,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 121,
+      "expected": [
+        121,
+        17,
+        183
+      ],
+      "drawAt": 1493.199999988079,
+      "readAt": 1496.199999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          121,
+          17,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 122,
+      "expected": [
+        122,
+        40,
+        183
+      ],
+      "drawAt": 1496.199999988079,
+      "readAt": 1499.2999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          122,
+          40,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 123,
+      "expected": [
+        123,
+        63,
+        183
+      ],
+      "drawAt": 1499.4000000059605,
+      "readAt": 1502.4000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          123,
+          63,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 124,
+      "expected": [
+        124,
+        86,
+        183
+      ],
+      "drawAt": 1502.4000000059605,
+      "readAt": 1505.5999999940395,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          124,
+          86,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 125,
+      "expected": [
+        125,
+        109,
+        183
+      ],
+      "drawAt": 1505.5999999940395,
+      "readAt": 1508.699999988079,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          125,
+          109,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 126,
+      "expected": [
+        126,
+        132,
+        183
+      ],
+      "drawAt": 1508.699999988079,
+      "readAt": 1511.7999999821186,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          126,
+          132,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    },
+    {
+      "round": 3,
+      "i": 127,
+      "expected": [
+        127,
+        155,
+        183
+      ],
+      "drawAt": 1511.7999999821186,
+      "readAt": 1514.9000000059605,
+      "redrawPending": false,
+      "created": 0,
+      "loaded": 0,
+      "failed": 0,
+      "front": {
+        "opaque": 1600,
+        "centre": [
+          127,
+          155,
+          183,
+          255
+        ],
+        "visible": true,
+        "correct": true
+      }
+    }
+  ],
+  "exceptions": []
+}

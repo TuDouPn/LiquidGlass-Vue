@@ -1,0 +1,63 @@
+﻿npm run build
+> vue-tsc --noEmit
+dist/assets/index-CoM8zIbG.js                                                    642.65 kB │ gzip: 239.82 kB
+✓ built in 7.73s
+[verify-static-build] 35 bilingual pages and 117 local assets OK.
+dist-lib/liquidglass-vue.css  100.07 kB │ gzip:  17.11 kB
+dist-lib/liquidglass-vue.js     2.17 kB │ gzip:   0.91 kB
+dist-lib/runtime-BAHJr6PP.js   30.70 kB │ gzip:  10.26 kB
+dist-lib/index-CGLKjCK_.js    720.65 kB │ gzip: 219.59 kB
+✓ built in 3.17s
+
+dynamic
+SSR: omitted, default, controlled null, controlled value and compact OK
+Rich text, group, keywords, disabled, empty, keyboard, label edits, submit and reset OK
+Controlled refusal, external update, reset to null, compact and itemToLabel OK
+
+site
+EN light keyboard subtitle, alias, uncontrolled form, reset and example code OK
+ZH dark touch subtitle, alias, uncontrolled form, reset and example code OK
+Keyboard [
+  [ 'System', null, 52, 52, true ],
+  [ 'Light', null, 52, 52, true ],
+  [ 'Dark', 'true', 52, 52, true ]
+]
+Selection, disabled item, empty state, reopen, clear, focus, localized code OK
+Touch [
+  [ '跟随系统', null, 52, 52, true ],
+  [ '浅色', null, 52, 52, true ],
+  [ '深色', 'true', 52, 52, true ]
+]
+Selection, disabled item, empty state, reopen, clear, focus, localized code OK
+
+glass
+Surface defaults, dynamic inheritance, overrides, dark cards and colored groups OK
+Form submissions, interrupted switch, grouped search and dialog button isolation OK
+Wrapped inline backgrounds and borders OK
+Painted button stretches and settles OK
+First pull reuses only a static texture, including same-task invalidation
+4096×6144 JPEG painted twice from a 3996768 pixel bitmap
+white center wave, rejected work and buffer cleanup OK
+black left wave, rejected work and buffer cleanup OK
+8 options, scroll unlocked after 829 ms
+40 options, scroll unlocked after 860 ms
+80 options, scroll unlocked after 953 ms
+Short mouse and touch swipes, release jitter and direction changes OK
+Swipe action shadow fades past the track edge OK
+Keyboard focus reveals the last action in a narrow swipe list OK
+Five swipe exits, focus, gap closure, reinsertion and reduced motion OK
+Keyboard focus stays visible on ready glass controls and Checkbox OK
+Search divider fades on clearing and returns on retyping OK
+Popup triggers stay centred through dialog entry, parent scaling and zero-scale reveal OK
+Sheet reopens during exit on the first click OK
+Tab Bar outside release, focus, drag and disabled destinations OK
+Date Reel wheel input and interrupted confirmation gestures OK
+Slider pointer, keyboard, readout and form values OK
+Late selection preserves the new search query OK
+Reset ignores late action success and failure, next action runs once OK
+Sheet default close button, hidden button, keyboard resize, Escape and focus return with reduced motion OK
+Tab Bar touch tracking, outside release and gesture cancellation OK
+Sheet footer button samples the frosted surface OK
+Sheet refraction tracks the backdrop during a drag and after snapping OK
+Sheet reopens during exit on the first tap OK
+Sheet handle, independent scrolling at each stop, pinned footer, dismissal and speed OK

@@ -1,0 +1,44 @@
+diff --git a/src/components/upstream/GlassLayer.vue b/src/components/upstream/GlassLayer.vue
+index 0b3b358..83418fa 100644
+--- a/src/components/upstream/GlassLayer.vue
++++ b/src/components/upstream/GlassLayer.vue
+@@ -385,9 +385,13 @@ watch(() => [
+             const t = custom ? engine.resolveColor(custom) : null
+             const tc: Rgb = t ? [t[0], t[1], t[2]] : luminance > 0.5 ? [1, 1, 1] : [0, 0, 0]
+             // Light or dark glass: lets the host pick a readable text colour (data-[glass-tone=…]:).
+-            const tone = 0.2126 * tc[0] + 0.7152 * tc[1] + 0.0722 * tc[2] > 0.5 ? 'light' : 'dark'
+-            darkGlass = tone === 'dark'
+-            darkOptics = host.hasAttribute('data-glass-panel-gray') ? luminance <= 0.5 : darkGlass
++            const panel = host.hasAttribute('data-glass-panel-gray')
++            const tintLuminance = 0.2126 * tc[0] + 0.7152 * tc[1] + 0.0722 * tc[2]
++            darkOptics = (panel ? luminance : tintLuminance) <= 0.5
++            // A transparent white tint on a dark panel still needs light ink.
++            darkGlass = panel && darkOptics
++              ? lerp(luminance, tintLuminance, clamp(o?.dark?.tint ?? props.tint ?? 0.6)) <= 0.5
++              : tintLuminance <= 0.5
+             const appearance = look.value
+             const c = appearance?.color ? engine.resolveColor(appearance.color) : null
+             dyed = c ? { color: [c[0], c[1], c[2]], alpha: c[3] } : undefined
+diff --git a/src/components/upstream-utilities.css b/src/components/upstream-utilities.css
+index d26a46e..4d7dffb 100644
+--- a/src/components/upstream-utilities.css
++++ b/src/components/upstream-utilities.css
+@@ -5,10 +5,17 @@
+ 
+ @layer utilities {
+   [data-glass-host][data-glass-panel-gray]:not([data-glass-ready]):where(.dark, .dark *) {
+-    background-color: color-mix(in srgb, var(--glass-panel-color) var(--glass-panel-tint), transparent);
++    background-color: color-mix(in srgb, #333333 var(--glass-panel-tint), transparent);
+     /* Match the shader by replacing any alpha in the custom colour. */
+     @supports (color: rgb(from red r g b / 50%)) {
+       background-color: rgb(from var(--glass-panel-color) r g b / var(--glass-panel-tint));
++      /* Without WebGL there is no sampled tone. Estimate the visible fill on
++         a dark surface, including the case of a fully transparent tint. */
++      --glass-panel-fill: color-mix(in srgb, rgb(from var(--glass-panel-color) r g b / 1) var(--glass-panel-tint), #111);
++      color: oklch(from var(--glass-panel-fill) clamp(0.205, (0.58 - l) * 1000, 1) 0 0);
++      @supports (color: contrast-color(white)) {
++        color: contrast-color(var(--glass-panel-fill));
++      }
+     }
+   }
+ }

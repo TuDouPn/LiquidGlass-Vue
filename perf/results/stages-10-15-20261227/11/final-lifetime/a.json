@@ -1,0 +1,1132 @@
+{
+  "requests": [
+    {
+      "at": 1651,
+      "path": "/denied.png",
+      "cors": false,
+      "mode": "css",
+      "dest": "image",
+      "responseAt": 1651
+    },
+    {
+      "at": 1653,
+      "path": "/denied.png",
+      "cors": true,
+      "mode": "deny",
+      "dest": "image",
+      "responseAt": 1653
+    },
+    {
+      "at": 13569,
+      "path": "/pending.png",
+      "cors": false,
+      "mode": "css",
+      "dest": "image",
+      "responseAt": 13569
+    },
+    {
+      "at": 13570,
+      "path": "/pending.png",
+      "cors": true,
+      "mode": "hold",
+      "dest": "image",
+      "responseAt": 14769
+    },
+    {
+      "at": 14984,
+      "path": "/large.png",
+      "cors": false,
+      "mode": "css",
+      "dest": "image",
+      "responseAt": 14984
+    },
+    {
+      "at": 14984,
+      "path": "/large.png",
+      "cors": true,
+      "mode": "allow",
+      "dest": "image",
+      "responseAt": 14984
+    },
+    {
+      "at": 14989,
+      "path": "/large.png",
+      "cors": true,
+      "mode": "allow",
+      "dest": "empty",
+      "responseAt": 14989
+    }
+  ],
+  "expectedCors": [
+    "Access to image at 'http://127.0.0.1:62824/denied.png' from origin 'http://127.0.0.1:62825' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "errors": [],
+  "checkpoints": {
+    "initial": {
+      "ms": 827.6999999880791,
+      "source": "",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 0,
+      "retiredWrappersAlive": 0,
+      "draws": 0,
+      "passes": 1,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 0,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": null,
+      "naturalWidth": 0
+    },
+    "denied": {
+      "ms": 2351.2999999821186,
+      "source": "http://127.0.0.1:62824/denied.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 0,
+      "retiredWrappersAlive": 0,
+      "draws": 0,
+      "passes": 2,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 0,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 0
+    },
+    "stillDenied": {
+      "ms": 7073.699999988079,
+      "source": "http://127.0.0.1:62824/denied.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 0,
+      "retiredWrappersAlive": 0,
+      "draws": 0,
+      "passes": 2,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 0,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 0
+    },
+    "restoring": {
+      "ms": 12748.699999988079,
+      "source": "http://127.0.0.1:62824/denied.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 0,
+      "retiredWrappersAlive": 0,
+      "draws": 0,
+      "passes": 2,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 0,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 0
+    },
+    "restored": {
+      "ms": 12749.59999999404,
+      "source": "http://127.0.0.1:62824/denied.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 0,
+      "retiredWrappersAlive": 0,
+      "draws": 0,
+      "passes": 2,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 0,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 0
+    },
+    "pending-one": {
+      "ms": 12839.59999999404,
+      "source": "http://127.0.0.1:62824/pending.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 0,
+      "retiredWrappersAlive": 0,
+      "draws": 0,
+      "passes": 2,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 29,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": false,
+      "naturalWidth": 0
+    },
+    "pending-both-0": {
+      "ms": 12965.199999988079,
+      "source": "http://127.0.0.1:62824/pending.png",
+      "active": 2,
+      "ready": true,
+      "installed": 2,
+      "retired": 0,
+      "retiredWrappersAlive": 0,
+      "draws": 0,
+      "passes": 4,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 43,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": false,
+      "naturalWidth": 0
+    },
+    "pending-removed-0": {
+      "ms": 12967.299999982119,
+      "source": "http://127.0.0.1:62824/pending.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 1,
+      "retiredWrappersAlive": 1,
+      "draws": 0,
+      "passes": 4,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 43,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": false,
+      "naturalWidth": 0
+    },
+    "pending-both-1": {
+      "ms": 13090.09999999404,
+      "source": "http://127.0.0.1:62824/pending.png",
+      "active": 2,
+      "ready": true,
+      "installed": 2,
+      "retired": 1,
+      "retiredWrappersAlive": 1,
+      "draws": 0,
+      "passes": 6,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 57,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": false,
+      "naturalWidth": 0
+    },
+    "pending-removed-1": {
+      "ms": 13091.5,
+      "source": "http://127.0.0.1:62824/pending.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 2,
+      "retiredWrappersAlive": 2,
+      "draws": 0,
+      "passes": 6,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 57,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": false,
+      "naturalWidth": 0
+    },
+    "pending-both-2": {
+      "ms": 13212,
+      "source": "http://127.0.0.1:62824/pending.png",
+      "active": 2,
+      "ready": true,
+      "installed": 2,
+      "retired": 2,
+      "retiredWrappersAlive": 2,
+      "draws": 0,
+      "passes": 8,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 71,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": false,
+      "naturalWidth": 0
+    },
+    "pending-removed-2": {
+      "ms": 13213.40000000596,
+      "source": "http://127.0.0.1:62824/pending.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 3,
+      "retiredWrappersAlive": 3,
+      "draws": 0,
+      "passes": 8,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 71,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": false,
+      "naturalWidth": 0
+    },
+    "pending-both-3": {
+      "ms": 13336.90000000596,
+      "source": "http://127.0.0.1:62824/pending.png",
+      "active": 2,
+      "ready": true,
+      "installed": 2,
+      "retired": 3,
+      "retiredWrappersAlive": 3,
+      "draws": 0,
+      "passes": 10,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 85,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": false,
+      "naturalWidth": 0
+    },
+    "pending-removed-3": {
+      "ms": 13338.5,
+      "source": "http://127.0.0.1:62824/pending.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 4,
+      "retiredWrappersAlive": 4,
+      "draws": 0,
+      "passes": 10,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 85,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": false,
+      "naturalWidth": 0
+    },
+    "pending-both-4": {
+      "ms": 13458.90000000596,
+      "source": "http://127.0.0.1:62824/pending.png",
+      "active": 2,
+      "ready": true,
+      "installed": 2,
+      "retired": 4,
+      "retiredWrappersAlive": 4,
+      "draws": 0,
+      "passes": 12,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 99,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": false,
+      "naturalWidth": 0
+    },
+    "pending-removed-4": {
+      "ms": 13460.199999988079,
+      "source": "http://127.0.0.1:62824/pending.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 5,
+      "retiredWrappersAlive": 5,
+      "draws": 0,
+      "passes": 12,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 99,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": false,
+      "naturalWidth": 0
+    },
+    "pending-both-5": {
+      "ms": 13583.90000000596,
+      "source": "http://127.0.0.1:62824/pending.png",
+      "active": 2,
+      "ready": true,
+      "installed": 2,
+      "retired": 5,
+      "retiredWrappersAlive": 5,
+      "draws": 0,
+      "passes": 14,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 113,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": false,
+      "naturalWidth": 0
+    },
+    "pending-removed-5": {
+      "ms": 13585.5,
+      "source": "http://127.0.0.1:62824/pending.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 6,
+      "retiredWrappersAlive": 6,
+      "draws": 0,
+      "passes": 14,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 113,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": false,
+      "naturalWidth": 0
+    },
+    "pending-empty": {
+      "ms": 13847.199999988079,
+      "source": "http://127.0.0.1:62824/pending.png",
+      "active": 0,
+      "ready": false,
+      "installed": 0,
+      "retired": 7,
+      "retiredWrappersAlive": 7,
+      "draws": 0,
+      "passes": 14,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": null,
+      "bitmapWaiting": 0,
+      "waiting": 113,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": false,
+      "naturalWidth": 0
+    },
+    "pending-before-notify": {
+      "ms": 13951.299999982119,
+      "source": "http://127.0.0.1:62824/pending.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 7,
+      "retiredWrappersAlive": 7,
+      "draws": 0,
+      "passes": 15,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 115,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": false,
+      "naturalWidth": 0
+    },
+    "pending-after-notify": {
+      "ms": 14059.799999982119,
+      "source": "http://127.0.0.1:62824/pending.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 7,
+      "retiredWrappersAlive": 7,
+      "draws": 1,
+      "passes": 16,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        13,
+        197,
+        62,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 0,
+      "decoding": 0,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 16
+    },
+    "large-one": {
+      "ms": 14358.59999999404,
+      "source": "http://127.0.0.1:62824/large.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 8,
+      "retiredWrappersAlive": 8,
+      "draws": 0,
+      "passes": 18,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 1,
+      "waiting": 0,
+      "decoding": 29,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 1024
+    },
+    "large-both-0": {
+      "ms": 14493.299999982119,
+      "source": "http://127.0.0.1:62824/large.png",
+      "active": 2,
+      "ready": true,
+      "installed": 2,
+      "retired": 8,
+      "retiredWrappersAlive": 8,
+      "draws": 0,
+      "passes": 27,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 1,
+      "waiting": 0,
+      "decoding": 44,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 1024
+    },
+    "large-removed-0": {
+      "ms": 14496.299999982119,
+      "source": "http://127.0.0.1:62824/large.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 9,
+      "retiredWrappersAlive": 9,
+      "draws": 0,
+      "passes": 28,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 1,
+      "waiting": 0,
+      "decoding": 44,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 1024
+    },
+    "large-both-1": {
+      "ms": 14630.5,
+      "source": "http://127.0.0.1:62824/large.png",
+      "active": 2,
+      "ready": true,
+      "installed": 2,
+      "retired": 9,
+      "retiredWrappersAlive": 1,
+      "draws": 0,
+      "passes": 73,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 1,
+      "waiting": 0,
+      "decoding": 58,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 1024
+    },
+    "large-removed-1": {
+      "ms": 14633.799999982119,
+      "source": "http://127.0.0.1:62824/large.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 10,
+      "retiredWrappersAlive": 2,
+      "draws": 0,
+      "passes": 74,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 1,
+      "waiting": 0,
+      "decoding": 58,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 1024
+    },
+    "large-both-2": {
+      "ms": 14771.199999988079,
+      "source": "http://127.0.0.1:62824/large.png",
+      "active": 2,
+      "ready": true,
+      "installed": 2,
+      "retired": 10,
+      "retiredWrappersAlive": 2,
+      "draws": 0,
+      "passes": 120,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 1,
+      "waiting": 0,
+      "decoding": 72,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 1024
+    },
+    "large-removed-2": {
+      "ms": 14774.40000000596,
+      "source": "http://127.0.0.1:62824/large.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 11,
+      "retiredWrappersAlive": 3,
+      "draws": 0,
+      "passes": 121,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 1,
+      "waiting": 0,
+      "decoding": 72,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 1024
+    },
+    "large-both-3": {
+      "ms": 14908.699999988079,
+      "source": "http://127.0.0.1:62824/large.png",
+      "active": 2,
+      "ready": true,
+      "installed": 2,
+      "retired": 11,
+      "retiredWrappersAlive": 3,
+      "draws": 0,
+      "passes": 166,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 1,
+      "waiting": 0,
+      "decoding": 86,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 1024
+    },
+    "large-removed-3": {
+      "ms": 14910.59999999404,
+      "source": "http://127.0.0.1:62824/large.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 12,
+      "retiredWrappersAlive": 4,
+      "draws": 0,
+      "passes": 166,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 1,
+      "waiting": 0,
+      "decoding": 86,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 1024
+    },
+    "large-both-4": {
+      "ms": 15033.699999988079,
+      "source": "http://127.0.0.1:62824/large.png",
+      "active": 2,
+      "ready": true,
+      "installed": 2,
+      "retired": 12,
+      "retiredWrappersAlive": 4,
+      "draws": 0,
+      "passes": 208,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 1,
+      "waiting": 0,
+      "decoding": 100,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 1024
+    },
+    "large-removed-4": {
+      "ms": 15037,
+      "source": "http://127.0.0.1:62824/large.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 13,
+      "retiredWrappersAlive": 5,
+      "draws": 0,
+      "passes": 209,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 1,
+      "waiting": 0,
+      "decoding": 100,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 1024
+    },
+    "large-both-5": {
+      "ms": 15171.299999982119,
+      "source": "http://127.0.0.1:62824/large.png",
+      "active": 2,
+      "ready": true,
+      "installed": 2,
+      "retired": 13,
+      "retiredWrappersAlive": 5,
+      "draws": 0,
+      "passes": 223,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 1,
+      "waiting": 0,
+      "decoding": 114,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 1024
+    },
+    "large-removed-5": {
+      "ms": 15173.5,
+      "source": "http://127.0.0.1:62824/large.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 14,
+      "retiredWrappersAlive": 6,
+      "draws": 0,
+      "passes": 223,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 1,
+      "waiting": 0,
+      "decoding": 114,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 1024
+    },
+    "large-empty": {
+      "ms": 15436.5,
+      "source": "http://127.0.0.1:62824/large.png",
+      "active": 0,
+      "ready": false,
+      "installed": 0,
+      "retired": 15,
+      "retiredWrappersAlive": 7,
+      "draws": 0,
+      "passes": 223,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": null,
+      "bitmapWaiting": 1,
+      "waiting": 0,
+      "decoding": 114,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 1024
+    },
+    "large-before-notify": {
+      "ms": 15542.5,
+      "source": "http://127.0.0.1:62824/large.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 15,
+      "retiredWrappersAlive": 7,
+      "draws": 0,
+      "passes": 224,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        199,
+        22,
+        48,
+        255
+      ],
+      "bitmapWaiting": 1,
+      "waiting": 0,
+      "decoding": 116,
+      "bitmap": false,
+      "complete": true,
+      "naturalWidth": 1024
+    },
+    "large-after-notify": {
+      "ms": 15550.40000000596,
+      "source": "http://127.0.0.1:62824/large.png",
+      "active": 1,
+      "ready": true,
+      "installed": 1,
+      "retired": 15,
+      "retiredWrappersAlive": 7,
+      "draws": 1,
+      "passes": 225,
+      "gl": [
+        {
+          "lost": false,
+          "error": 0
+        }
+      ],
+      "pixel": [
+        13,
+        197,
+        62,
+        255
+      ],
+      "bitmapWaiting": 0,
+      "waiting": 0,
+      "decoding": 0,
+      "bitmap": true,
+      "complete": true,
+      "naturalWidth": 1024
+    }
+  },
+  "valid": true,
+  "browser": "Chrome/159.0.8154.113"
+}

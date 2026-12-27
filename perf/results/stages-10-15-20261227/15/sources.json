@@ -1,0 +1,873 @@
+{
+  "commit": "a58f2a88d65053f55ad84aa96d101c45d6d03950",
+  "changes": [
+    {
+      "name": "eight",
+      "sha256": "b54a600ad1e8ffd1d495781225b479950a058c2988cedd6599969fcc0e6b6d73"
+    },
+    {
+      "name": "eight-docs",
+      "sha256": "09b1f2076458a4665b65b8771d84a82e51e67b0f99cadb0c946eea492a2d476f"
+    },
+    {
+      "name": "final",
+      "sha256": "69d19cf49aa40f850889e2ca4866fa136e33c96f6c7913dea6191e36f44f3dba"
+    }
+  ],
+  "checks": {
+    "base": {
+      "files": 205,
+      "bytes": 3698628,
+      "sha256": "eec0cfa705e1aaed1295d077417430d036b3341262af18371e3ab28b7e887885"
+    },
+    "current": {
+      "files": 206,
+      "bytes": 3747831,
+      "sha256": "2c22b2a66319e6aed6c982676a990efa94d6fe53e979e44aca3bcba9422abc53"
+    },
+    "final": {
+      "files": 209,
+      "bytes": 3807114,
+      "sha256": "ff3679bca4ec76444765baae74da785c1f77c01ee4f664d1e83f5096c0bee2b9"
+    }
+  },
+  "inputs": {
+    "LICENSE": [
+      1106,
+      "6ba48e19398ebe418119f119a815845249961e8289e9a39ea829973e55a13f23"
+    ],
+    "LICENSE.upstream": [
+      2411,
+      "f5729a5469c8054bb18b1925c7d06fbc2ed0fab04e7669f2044d8c46bd9dfd59"
+    ],
+    "README.en.md": [
+      12122,
+      "6f5e4f836d74a6b526a2561afb5637c595dfac4292352b72f2e8e8c8bb74a0bd"
+    ],
+    "README.md": [
+      11612,
+      "d102297512d2a4c8033b14c5a3a77df89dbb4875d2184a3becae9e84fa93554a"
+    ],
+    "index.html": [
+      1708,
+      "8deea94616e985c2419c6a17ae1940e5ced75ef020f96509b017ec6d217e01b3"
+    ],
+    "package-lock.json": [
+      100674,
+      "6e6506ce83674e8006c64c748fba6d7c0817c1594ff413ce1717e4d575071b8b"
+    ],
+    "package.json": [
+      2217,
+      "c344483bcba565cc5f8d7d2a55f95bb985610db2845efbdac2e0e75b07ae779e"
+    ],
+    "public/favicon.png": [
+      6467,
+      "8f9b6d73a1df77fee799156871545b4adeeb922ddf5745592303e72da8c7c594"
+    ],
+    "public/hero-glass.webp": [
+      79794,
+      "2873405cfc688efb2f0330354ed58b18c9062dce796de8c49f9f7e75f7994be4"
+    ],
+    "public/skills/liquidglass-vue/SKILL.md": [
+      3791,
+      "e18a716f9bcf364fb82467059cc9859a2a880d8ebed9071c993ecd3c6a8b3779"
+    ],
+    "scripts/agent-docs.ts": [
+      5906,
+      "dda8cf4d32e4cf0061b2e9d0b30725d73ebc7f42ab73a71877f4eb5be8e54005"
+    ],
+    "scripts/prepare-library-types.mjs": [
+      1398,
+      "3be49a0266b5e0035e8f510e32ca26996c23e8e3fd021f0f30cd626f88032a97"
+    ],
+    "scripts/verify-static-build.mjs": [
+      1681,
+      "1f645181fbfefa8d79300232f52d50db9cb1a2761522f951d24544c9dbc32f92"
+    ],
+    "src/components/GlassAccordion.vue": [
+      7757,
+      "481fbc1628e52030b410e2eb8f3f5f4ac3291486582916ccefd1cd6a4c7408f7"
+    ],
+    "src/components/GlassActionButton.vue": [
+      12324,
+      "316644ba67298b6fa72731d2676c4c21d1e39d3d70485055fd71780f773ec6f2"
+    ],
+    "src/components/GlassBadge.vue": [
+      9434,
+      "8ef4221806bf5c8ebc7107705c63f90c374675f41ce17a6855d60c8a9bf62db0"
+    ],
+    "src/components/GlassButton.vue": [
+      2858,
+      "31ee1897ba151f9fd04aa80e73be866583764af0151a41cd5407d8cc86a8a3c6"
+    ],
+    "src/components/GlassButtonGroup.vue": [
+      7459,
+      "f8be62671b1b80f717664d74b64caf5f2d383c6e94355e59834f1d24253c5644"
+    ],
+    "src/components/GlassCard.vue": [
+      4369,
+      "d5a04469336e5b8259d67357e12244d0839613b1e0fb8278f236014f551b9110"
+    ],
+    "src/components/GlassCarousel.vue": [
+      15103,
+      "7eac6c1073bec5d5983d8820b9887a8fe012afd251ffcbfa307aa449ded5e6c0"
+    ],
+    "src/components/GlassCheckbox.vue": [
+      6617,
+      "491eb1d3e9442ce53b5da80badbc2ee5ed49134332e219ad09c2ed49593d36a0"
+    ],
+    "src/components/GlassCounter.vue": [
+      7358,
+      "f27c1e0a5348c07bbbe39e3cfb4f3988ddedc9ca6a4b0dd5bf9ad6b21bdc482b"
+    ],
+    "src/components/GlassDateReel.vue": [
+      5500,
+      "25464b8e232b83b8740bc223d26d06179fec1ea6fa7ec667c5f78913969ef51f"
+    ],
+    "src/components/GlassDialog.vue": [
+      7424,
+      "3308a32576c1ae88b65780947d0bad145de275dae4b5f186364b8178978982ab"
+    ],
+    "src/components/GlassDropdownMenu.vue": [
+      923,
+      "b86aecdf0d472c5499cddde3de2271de8f8cfaac10640c35504d7e16021c32c4"
+    ],
+    "src/components/GlassInput.vue": [
+      8029,
+      "28704b970722d75947835097477413a638215b19647a4fbad6465188b1e5fb45"
+    ],
+    "src/components/GlassMenu.vue": [
+      3861,
+      "15d16b63dd67468fc94d563451a432865fd8fc0201fa72dd26ecc52fe810cef2"
+    ],
+    "src/components/GlassPopover.vue": [
+      2568,
+      "3c8a3329f42148b712ba54aeba582441b87732856c8d674bc72d64e4508c19ce"
+    ],
+    "src/components/GlassRadio.vue": [
+      7670,
+      "dfc8a9dfc711fe809ef09d5cf6901078dfd861241eb4419db95d298ab3ca8690"
+    ],
+    "src/components/GlassRadioGroup.vue": [
+      2848,
+      "ef76e8d2d9ba2d336253c877d74988e6c157f2ae345793b8ed91e78f61b2d5ae"
+    ],
+    "src/components/GlassSearch.vue": [
+      20607,
+      "ed69a64af991ee2506e05de70172ec179dddd9e361b3ad10ab9c061c854751b7"
+    ],
+    "src/components/GlassSelect.vue": [
+      8206,
+      "e19f1eb519c4947c188eabb908190768b7df8ecff1103b713672d9f81e9bbef5"
+    ],
+    "src/components/GlassSheet.vue": [
+      11316,
+      "e074ee9e3d4ad9deee0eaa88f6e5c87ec226320f000f1ff1f1535b62fdee52ee"
+    ],
+    "src/components/GlassSlideToConfirm.vue": [
+      52665,
+      "1f7f7ae8eb6b845c38077659d304272cfbb8fd902cc3d43187a349389bba5d88"
+    ],
+    "src/components/GlassSlider.vue": [
+      11269,
+      "292dc977460da55e05f534753a4bbcba53af81090ed50c342f23d0968af659c6"
+    ],
+    "src/components/GlassSwipeList.vue": [
+      2297,
+      "dc610e03a5d39bd20c7686e395fad768be3b2d6937dad36c5872852a1d55d441"
+    ],
+    "src/components/GlassSwipeListRow.vue": [
+      14190,
+      "f1e480ad58f6f784a6ea02ac154cb778c83c0f166f5c913c44d122bef5345522"
+    ],
+    "src/components/GlassSwitch.vue": [
+      8155,
+      "3be8a1285add85cbf1c08fdf30a8f6e7ed3a57802585fc80b859b70975ab7524"
+    ],
+    "src/components/GlassTabBar.vue": [
+      15903,
+      "3d29ff282203734a1f7af8046bbbba4f3fe646ff7eb9784730f6eb93b45db3d8"
+    ],
+    "src/components/GlassTabs.vue": [
+      4281,
+      "021bac89cb6d81325af18837bd678bb0fa36d46eeccc4231d419533b2bf7115c"
+    ],
+    "src/components/GlassThinkingOrbs.vue": [
+      5223,
+      "1d93e8c77fc4625e579b465bd692736f78016326d5f4c65479afb9c01f0a841d"
+    ],
+    "src/components/GlassToaster.vue": [
+      5791,
+      "da401289a9bcff759d68c82125ee5e677d6b4d6058156967fb98d1c1a224ed78"
+    ],
+    "src/components/index.ts": [
+      4150,
+      "3a0318569eada7f45a61386090d78c95f6143001b170e860f7e8e64f1260e610"
+    ],
+    "src/components/menu-parts.ts": [
+      9659,
+      "d7dc60649f76617f19b6ed3a5504848020f70dff9d896264532a10961b492ff4"
+    ],
+    "src/components/radio-context.ts": [
+      3326,
+      "0e086de53e42dc01edd99c2724c2cd0f34124fa5251e2b94b3e8f90747af9653"
+    ],
+    "src/components/swipe-list-liquid.ts": [
+      6034,
+      "ebeea64235ef8af51194389542f1f5feb976e89a6d458c5b9f6a42c7cda3b088"
+    ],
+    "src/components/swipe-list-motion.ts": [
+      7272,
+      "9c8a54db9f63a1bb491083bdc85c40fc90c504a3ced6419630a8cfe78bab090d"
+    ],
+    "src/components/swipe-list.ts": [
+      914,
+      "123c4f95eda15ef7619b48a7a5f401096f3d34253036a085b554d2b54a7fd7b2"
+    ],
+    "src/components/thinking-orbs.ts": [
+      10197,
+      "57917c37bf9c98ae2862989299eb3d31d86f7ffb91104b94f7feb6776ba8978b"
+    ],
+    "src/components/toast.ts": [
+      207,
+      "0adb307bd5d18d65b8ee42a98933828b8c1bcca56afc1d2ba12b4a4d503b109b"
+    ],
+    "src/components/upstream-utilities.css": [
+      2343,
+      "b5cc8032ed162562c2e13d74677ea402bfa2e85bca20cf9b2be2890b0d37f269"
+    ],
+    "src/components/upstream/GlassCarouselIndicator.vue": [
+      4812,
+      "8fdda0cbd1f605ccd8234afaca3f365dbd5323874c5fe1bcb768f70d2313bafa"
+    ],
+    "src/components/upstream/GlassInputErrorPill.vue": [
+      1958,
+      "7e10f9481fae1c2d268a8cf11400faf59016de8571b54b4b6b7ce3294413a80b"
+    ],
+    "src/components/upstream/GlassLayer.vue": [
+      60834,
+      "934fc19a40afd91b3de4e84d4de47ad18118e3033587c9e939b6c60095fa2cee"
+    ],
+    "src/components/upstream/GlassMenuItem.vue": [
+      2773,
+      "2df359cac5cc90eeac100b9a901fdeffd0f8f1f1c1102b7784dcd8bc292ecc9b"
+    ],
+    "src/components/upstream/GlassPopupAnchor.vue": [
+      629,
+      "d3178f7faa7d5380b0908667ec6c6993a80c362caeded5fc34b3e6335d996398"
+    ],
+    "src/components/upstream/GlassPopupSurface.vue": [
+      858,
+      "600822995da6ad5ee083aae7082817f45ba7814f9e4fc7a3cd2f3be814a4337d"
+    ],
+    "src/components/upstream/GlassPopupText.vue": [
+      427,
+      "5ba72d3a74e2f4c2d3db5629029686387ab4fd6054a0a8d4895c048b91ab7c77"
+    ],
+    "src/components/upstream/GlassReelColumn.vue": [
+      12291,
+      "9b23f2afc7ba0f4a3a826ef5a051147fc712e10e43e6adc0b662032da1ea99d9"
+    ],
+    "src/components/upstream/GlassReelRow.vue": [
+      867,
+      "12675574c76f603c6b7f1200c32e0ec1793ca4cc47595c9581db26d4c4a244f5"
+    ],
+    "src/components/upstream/GlassReveal.vue": [
+      2357,
+      "6b6fad479e4fe946cd38b28c23431ee45fc46c61c811526c48ca31de836e8719"
+    ],
+    "src/components/upstream/GlassSwap.ts": [
+      2901,
+      "06da27c8e63dad44addaed8e421a3b36b9e11ec0a49611a0e9ecc5b7b62f67a4"
+    ],
+    "src/components/upstream/GlassToastFace.vue": [
+      467,
+      "e25378acb1ae0975458a49ac867743e5fa184df743fea6a3ee72b6346b8c75af"
+    ],
+    "src/components/upstream/GlassToastHead.vue": [
+      4072,
+      "6ece00618345535d2c3fdc613a6f7127210aa5c19ae17fc65d82878dba613271"
+    ],
+    "src/components/upstream/GlassToastItem.vue": [
+      9967,
+      "516e1aca115fa0e8b77d4697e32c25a4177ddfd07f323c8213171c92de6b3945"
+    ],
+    "src/components/upstream/GlassTravelLens.vue": [
+      30450,
+      "0af2209b314ce4aaa6709461ed975a65aa746973aa93a19c0be346d87555e8b4"
+    ],
+    "src/components/upstream/accordion-motion.ts": [
+      27566,
+      "e723d7719569e6f9df4652ed65bd3cc5628e4c93fd6f59374cc67ae7b1c46c4d"
+    ],
+    "src/components/upstream/controls/glass/draw.ts": [
+      4020,
+      "6405fd461e291d9acf85a997424f0b293ef6c2edd364a25a835c9d15ebaef366"
+    ],
+    "src/components/upstream/controls/glass/physics.ts": [
+      4636,
+      "e836bce22c11d7a7f70c79ffe0d8a9570dfe991f95eb4485202c65e6f11eba9b"
+    ],
+    "src/components/upstream/controls/glass/refractionMap.ts": [
+      3336,
+      "6142833056a95117a2d6416ef3acdc10c4ca5fba2022899f178043eae5823dd4"
+    ],
+    "src/components/upstream/controls/glass/runtime.ts": [
+      47791,
+      "8314618122ba7481cd879211fb398203077565c14c106f442ea7883b5512b8c5"
+    ],
+    "src/components/upstream/controls/glass/tokens.ts": [
+      1277,
+      "4c8c69c1b0b1ddc8b1addcb9521607a0f537c5e89b0a51b2d97847216d98ae2e"
+    ],
+    "src/components/upstream/controls/glass/useGlassCanvas.ts": [
+      1479,
+      "c71eaea1ce035c4ab99bc38b9f9ee784339a40d2f0acb91747476c7388750303"
+    ],
+    "src/components/upstream/date-reel.ts": [
+      14029,
+      "483e1c7cce525fe18abe55956885235369d086e72184916e6c6643ac83563e48"
+    ],
+    "src/components/upstream/dom-snapshot.ts": [
+      60996,
+      "3869f6846dc18f80605d3ff16c2c4689fc9a6356afdb3aebd63660c83ba53b08"
+    ],
+    "src/components/upstream/engine.ts": [
+      228539,
+      "e8a60b46833bb6216f23c62bccb258ff745c6298a78cb502e31d715677d96260"
+    ],
+    "src/components/upstream/glass-adapt.ts": [
+      8901,
+      "7a4d0ba89b19f81f1a55ba50790649df8661ea4d8cfced275017096ddd1b5ac0"
+    ],
+    "src/components/upstream/glass-gather.ts": [
+      35025,
+      "bdffb18036338171d136fd6435dc67f3563031f450c85b9d2e4032c259f42dc4"
+    ],
+    "src/components/upstream/glass-gpu.ts": [
+      1961,
+      "0413008eb9f94bca2b78f7c7f21554a417541895256211ff78da65c4f640cd1c"
+    ],
+    "src/components/upstream/glass-surface.ts": [
+      9078,
+      "f0744b46ce4713bacd73c5c62e5233d7bfc76d87d451898e84821b1214be49df"
+    ],
+    "src/components/upstream/glass-sweep.ts": [
+      94755,
+      "3f214c3f7583069143365d831ef1c8c7365d4cc97d2e3313436f76594b8886a8"
+    ],
+    "src/components/upstream/glass-tab-bar-motion.ts": [
+      13840,
+      "43e12b88071de662292d1774c1d4f314507a1da1feaa5d8579cbc74a501aecbb"
+    ],
+    "src/components/upstream/glass-wave-model.ts": [
+      25981,
+      "622db5a1d7e286e621a5a5211b90c34f61273555b09c76e9e2a6b52899c6781c"
+    ],
+    "src/components/upstream/glass-wave-renderer.ts": [
+      40070,
+      "2217078217f6d5ef5307845881aedbb24caad9c99019e7a8c793a54f3386c88f"
+    ],
+    "src/components/upstream/input-motion.ts": [
+      4428,
+      "b920a0fc8d4a55f161f5b2918341946301369e02d9fad532afc9da00d562bb0e"
+    ],
+    "src/components/upstream/layer.ts": [
+      20393,
+      "18a205a2ad5b459b4642a61c9b298200fb79e4747c5380dfe1b041a50205f41b"
+    ],
+    "src/components/upstream/menu-context.ts": [
+      635,
+      "4e432fa20ec8895e17eb7d29be5462bb4da18dcdf1d9b4ea69fb31437468a331"
+    ],
+    "src/components/upstream/menu-types.ts": [
+      147,
+      "a2ac7211c22a842672e807c92b98a63ee354f3f1f043728da370a58fa640debf"
+    ],
+    "src/components/upstream/offscreen.ts": [
+      1195,
+      "47151f6d166d6d1a2d83a674f853a056f9c55d9c704d00da93ffa7a00a37759d"
+    ],
+    "src/components/upstream/paint-options.ts": [
+      6650,
+      "e278cc8207d65cc19bff72fe07f77abde2cc932d78c07dd5607566dd775dbf07"
+    ],
+    "src/components/upstream/popup.ts": [
+      99831,
+      "26bd83c3f88ae2ea8b7470deb18e013681a60a488efd792fefdd569e44b129fc"
+    ],
+    "src/components/upstream/search-motion.ts": [
+      5147,
+      "7432009478ec2935febc5127028d3d3ac27ba533b96059a8a87cafbe1cf35feb"
+    ],
+    "src/components/upstream/snapshot-record.ts": [
+      5895,
+      "cf99cf3f2068a7e262d38c97fd49be528731a23984ba7284a02b2a5923291d4f"
+    ],
+    "src/components/upstream/tab-bar.ts": [
+      14787,
+      "57c752643c11c8a6a48a53a1d3a1e85d499a3ea2fc7624bef5961d96814f2d91"
+    ],
+    "src/components/upstream/toast-context.ts": [
+      135,
+      "2553092f84256931d3d1b82a7f45ede448c8d9094c25c6201d8e034b01b25b98"
+    ],
+    "src/components/upstream/toast-motion.ts": [
+      12468,
+      "dc1d70f01db331c14504420926fb9f99c7a3656f81c4b5174a90fb9bfc254b99"
+    ],
+    "src/site/AgentGuideView.vue": [
+      2744,
+      "61ff9488c441ea9664545d4ff5aed497d2023a73c55e0d375fa9bb19c8c57cd9"
+    ],
+    "src/site/App.vue": [
+      11591,
+      "da129314a28224bd7abeabeb1cb73f1d282d2beedb92cededf1aa644fc16d93d"
+    ],
+    "src/site/CatalogDemoPreview.vue": [
+      12326,
+      "964d23a5c544d16ad17e33c14405ab071fb7d4b148068748242158f158dfd883"
+    ],
+    "src/site/ChangelogView.vue": [
+      30023,
+      "eb308d39b30a9544ad14b5caaff6e6eb70dd9d2f87496c535cb2d35b01d4ce9c"
+    ],
+    "src/site/CodeBlock.vue": [
+      2582,
+      "f0a5ea095ca695913fc2d94ca2febd7dc691ed1ce54f13da154debb164790e54"
+    ],
+    "src/site/ComponentDemo.vue": [
+      10634,
+      "fb047f0be8b7621cc568d53b21f0d003800577b9394e9aa10ad3e677deca22b5"
+    ],
+    "src/site/ComponentView.vue": [
+      14412,
+      "6623aeae44ea0a441181af773a27cadd84872221cf71398c464ab8b7eab66da9"
+    ],
+    "src/site/ComponentsView.vue": [
+      8191,
+      "d2633f7e4161a4db8d210aa735fd49b9638dc39f9f82daf52698edfcfdc0522f"
+    ],
+    "src/site/Contributors.vue": [
+      1611,
+      "b0db3d420579b6643b2cba628f6d573ab18b9a00862f0a0785e6d45e9287a0f0"
+    ],
+    "src/site/DocsLayout.vue": [
+      6282,
+      "41aa09cafa9b3fc8180f744c24c31c5431ebd72c7ca10c608c57539f75fdc7b6"
+    ],
+    "src/site/ExamplePanel.vue": [
+      4688,
+      "17b9259ba5389cdf7e69be39b3c483566dfb8488a33991e4dad8285190afe741"
+    ],
+    "src/site/GitHubLink.vue": [
+      2020,
+      "321140a6585921cdabcc9902c27043a5fb56c8232fcf5bbf6abb7dcadf7f2269"
+    ],
+    "src/site/GlassMark.vue": [
+      1337,
+      "28974c99a1b555b83883c3c13444b1abef59493d5675670546ab05df643a7eb0"
+    ],
+    "src/site/GuideView.vue": [
+      3271,
+      "b2e22ec8da496a481e9018cb4f2627db2e3f64054c3672791992202aab83291c"
+    ],
+    "src/site/HeroGlass.vue": [
+      11075,
+      "fdade7b7bf1dc667df6a5916ce4746b595b0be5f221d22fec042f7ad45fabd95"
+    ],
+    "src/site/HeroScene.vue": [
+      11318,
+      "247fdea44f6448f9a5bae64365eac3d12c8bf9462f11759b2dc0e32afe3836b1"
+    ],
+    "src/site/HomeInstall.vue": [
+      1790,
+      "d5320ae7245dae2bdc258adc7a865d44d6ebf9261a70e740fb65226a4001770f"
+    ],
+    "src/site/HomeOrbit.vue": [
+      12862,
+      "41afad97de64e700fcce9f40ebc94cff38ab92ab08e5396240ec2f892c70dec0"
+    ],
+    "src/site/HomeView.vue": [
+      4863,
+      "75a7867747f10deab316b17d8dfb2f51db6d93620d53cb3f08832442994a02b7"
+    ],
+    "src/site/InstallCommand.vue": [
+      825,
+      "7730884fd092a3b95b8bee96d88fd7b10b9aec8d97f7e0405c72a0f399b8c9be"
+    ],
+    "src/site/IntroductionView.vue": [
+      3317,
+      "f3fe57322dd7b17010d0739c527ba9e1fa7861186336c3307dd632fd4d8af582"
+    ],
+    "src/site/PerfView.vue": [
+      19811,
+      "725df16200a7512ff327a23594a0d01df5a9376edec7c1c181fd5f7f95c9f255"
+    ],
+    "src/site/PlaygroundBackdrop.vue": [
+      2352,
+      "5880fa5b0a8e016d15e33db06e7e7871e09e4ccbf7f573b3a132037f4426a0a9"
+    ],
+    "src/site/PlaygroundView.vue": [
+      14075,
+      "ff3e45bc626a6cce73406111f64f22057a86ef9761ca0da4341f588a32724d1a"
+    ],
+    "src/site/ShowcaseCard.vue": [
+      1829,
+      "e219b763b6df65abbd33680edc8587c1334d90df410d0d2890efe338663a2d90"
+    ],
+    "src/site/SiteFooter.vue": [
+      2694,
+      "2890a3bcfdf4285eadf9ae3135196d7a636afb32d5f04a566bcb521a904670b9"
+    ],
+    "src/site/SiteLight.vue": [
+      1728,
+      "0b1be0f2e997e99a4702fe76bcc972f6b1d46df5e68a208fe126d39c2d9d72c9"
+    ],
+    "src/site/brand-intro.ts": [
+      5115,
+      "d16a7a03141a6c301bfb01aea7e7bba4501147e7d2f730c0d1d90ec6d6b89a32"
+    ],
+    "src/site/catalog-demos.ts": [
+      826,
+      "42b9c83d45ba97c7161923bc5e67fa5bf2db33b18e1cc437b3ed809b6c26558e"
+    ],
+    "src/site/catalog.ts": [
+      9302,
+      "83db6215488a4e23c41fd21a0ded9a2241a6bd9adbd20166294e6e19a6856033"
+    ],
+    "src/site/component-docs.ts": [
+      69131,
+      "621fd9adf04cf40ef6cdad5fd167a2a9f7fd35944fc7b9de5050e387a6051b0c"
+    ],
+    "src/site/component-examples.ts": [
+      1023,
+      "fd186379448ddc9c9d798ca25f108520088ef2bd6f68ac4140030773f80214c7"
+    ],
+    "src/site/component-updates.ts": [
+      63743,
+      "58652393038c64a95cb821182e2345d96a55798b1a85aefe08d0871210648caf"
+    ],
+    "src/site/contributors/TuDouPn.jpg": [
+      2900,
+      "bfd99ca36421c07030fd58ea5d2fba01b7bc74ccdf031d0c0786b53ec7a37474"
+    ],
+    "src/site/contributors/zhl2360074342.png": [
+      3284,
+      "1791d2198c89512b15ae073b1aa1e2a7ac48b980f2c0c034384e8478b458f03e"
+    ],
+    "src/site/example-code.ts": [
+      756,
+      "1096f3b9ddc6ec5da5662f21d8a98de25cfadde15116bfd88f150e091986ba67"
+    ],
+    "src/site/examples/accordion-variants.vue": [
+      1597,
+      "5cb64f2670d2cac9738d03bf419cee39666f5ba72cf5e3d88da76a6a2de07fc9"
+    ],
+    "src/site/examples/accordion.vue": [
+      1004,
+      "5e1c9b2dcabf6e19687436a49f4d6d1a95f8cefd5c4de82f7d4c510cca1b2865"
+    ],
+    "src/site/examples/action-button-variants.vue": [
+      648,
+      "5e2eb41c2f2a853729b0926f19d69d1b2bafa5c4dc92b414a6f1a1039fde2ae4"
+    ],
+    "src/site/examples/action-button.vue": [
+      570,
+      "ac0adff8a6bb1916f0811d77bce54e22b0a3fa0650f3ba52b2aee1c02ba7f5db"
+    ],
+    "src/site/examples/badge-variants.vue": [
+      724,
+      "e29d5109ea74e538752102bf589c3c0ec1cbbd01b58c50130526bf2541eb00be"
+    ],
+    "src/site/examples/badge.vue": [
+      672,
+      "31dafdd91b059f843fea05d71dbd08a2aa32fe8ca37f4135d61aab0c29ed057e"
+    ],
+    "src/site/examples/button-group-variants.vue": [
+      1000,
+      "291f86b36ebd648694a2ee0fa4829c02dcd8cad6d8dd714f4721b08ba5ca148e"
+    ],
+    "src/site/examples/button-group.vue": [
+      1334,
+      "9afb80adb592de17d7b48c4fd40a8cd8a868fddc0f8bc9297b9830d31ed6ee93"
+    ],
+    "src/site/examples/button-variants.vue": [
+      2749,
+      "1a19c4b95d7e71d9ecab70fff1c7ec3450993d51aa030bde40b4655a983e82e4"
+    ],
+    "src/site/examples/button.vue": [
+      644,
+      "3c5d34de431c66680f6ad5e683e6d1f0585ec1abd0f596276895c3086235d8b0"
+    ],
+    "src/site/examples/card-variants.vue": [
+      2379,
+      "f9e7f301cf1f8406e3ef1688e881b78b78802ac02f7bd7a5fc664ace125312f5"
+    ],
+    "src/site/examples/card.vue": [
+      9257,
+      "aef1ad76c3b78a8ff33794d1931068a2d5681cd7ff586c32a5343c208a649823"
+    ],
+    "src/site/examples/carousel-variants.vue": [
+      1899,
+      "7ee866378670ff7a58108c9b6ba59810498eb5878b73ca14f73151f36dc279d5"
+    ],
+    "src/site/examples/carousel.vue": [
+      2170,
+      "3dfc2777e83c873dae8db0b7b20890eb9d4c9261f59bc75c8122ce2f5ab52ef9"
+    ],
+    "src/site/examples/checkbox-variants.vue": [
+      533,
+      "1ae93b7b919a57707c9b1a99e6a280ebe3e162a6ec59d4a5b8411b487e71b4e4"
+    ],
+    "src/site/examples/checkbox.vue": [
+      310,
+      "272b784bba427584b7f8eba7fc3d6190e13a3859fe0edd7e89607b6ca3e4e5c3"
+    ],
+    "src/site/examples/date-reel-variants.vue": [
+      962,
+      "3342951e18865a16e235c7f7e093aadb20a127c10663e38243a01eef3fd654c6"
+    ],
+    "src/site/examples/date-reel.vue": [
+      432,
+      "e56bfcb8e53ee9e2d912668e83c07d1f598bf8545a44e670e55665d53f9af79f"
+    ],
+    "src/site/examples/dialog-variants.vue": [
+      1348,
+      "83a01980848998edfa668e2dc822a06b8a1348ac787344e0319f3a7ffc82bd89"
+    ],
+    "src/site/examples/dialog.vue": [
+      537,
+      "3508d31ef88b34eb7cca659b06d1ff97f4cc267fab10c1b350acaf8cc32dc165"
+    ],
+    "src/site/examples/dropdown-menu-variants.vue": [
+      974,
+      "a9a5196e0044a0940bbf623dafb8c8b16761bbbfe636a4c93006cff69a0ed134"
+    ],
+    "src/site/examples/dropdown-menu.vue": [
+      884,
+      "bfde0136ba7621de6a0c46c8caa0065cf6247d764928a862e5babd4124d90a8e"
+    ],
+    "src/site/examples/input.vue": [
+      1166,
+      "7f21a91ca742c6ac5bdd60a527cc36c6c4b0589d6e35e45b901f4bb2b279407a"
+    ],
+    "src/site/examples/menu-sides.vue": [
+      1482,
+      "53d40b570bb35f458ba69793992d5ef30407cd80b32fb2599c52f8827bda820c"
+    ],
+    "src/site/examples/menu-toolbar.vue": [
+      1346,
+      "0a94c5c11fd93d736f03657479f57382c86f461e9a5b7043145913cb1e7db7d8"
+    ],
+    "src/site/examples/menu-variants.vue": [
+      1774,
+      "c904f5f8fa27f0a16c85b5a8ff3a6c3d43db398fdae0c28a2b72ab488bf67c41"
+    ],
+    "src/site/examples/menu.vue": [
+      2489,
+      "94405f9f2bcf3bfa8e59f2667ec620fcba75da245e01f0dc84e14c856b83a6d6"
+    ],
+    "src/site/examples/popover-variants.vue": [
+      882,
+      "a9f601b0888d09d03254cc3c65c0548b5f95a8b234b615a556dfcaa7b3859e74"
+    ],
+    "src/site/examples/popover.vue": [
+      941,
+      "a668149b8ae91d47d051716e2c107d7a4974a2f94ffc3af86ae6ba69420598b5"
+    ],
+    "src/site/examples/radio-variants.vue": [
+      647,
+      "e80cba3c2b4bf1d1114e2efc23b3e20cd5c055e2f71b72f5e2fd9e3f294f8fe8"
+    ],
+    "src/site/examples/radio.vue": [
+      733,
+      "a548cd80daa0ae13c975165d6a346f9232e01f66a691c34130ea7090cb571259"
+    ],
+    "src/site/examples/search-variants.vue": [
+      1287,
+      "7ed08993a7d3b686729b692a1168bbb9c9684c2d98e1ea0f5a0324cafa97bb4e"
+    ],
+    "src/site/examples/search.vue": [
+      1248,
+      "6378c2229929a5e7d963daf8134e322d2b0c8a77cb93d44207f8b29351402725"
+    ],
+    "src/site/examples/select-variants.vue": [
+      1317,
+      "6724809e86cb8979146c098d0ed3a1eb082d0c89e9e4a61c9557aba9b5618bed"
+    ],
+    "src/site/examples/select.vue": [
+      1115,
+      "3a5b5e3a13388e1f57b4566793b38fb36173a1060037d809637a3975a99061b0"
+    ],
+    "src/site/examples/sheet-variants.vue": [
+      7523,
+      "32335441732a4890783d3ac6f4debc7f056446e9e7724b6f2a70e882bed68b88"
+    ],
+    "src/site/examples/sheet.vue": [
+      6734,
+      "61a74fbe1162ca5da8b56f449b36ad133e628b4a59389eb224968ec05dfcf02e"
+    ],
+    "src/site/examples/slide-to-confirm-variants.vue": [
+      813,
+      "d2bb1cfdf8b5fe4024880250d11e725ec697e834c592e59df711b8abab4000d8"
+    ],
+    "src/site/examples/slide-to-confirm.vue": [
+      1208,
+      "8e3ee2c9a6fd7b161f6970ffdf5944deb33a1ecdc9994b3667c629f3fbcae26b"
+    ],
+    "src/site/examples/slider-counter.vue": [
+      911,
+      "4798897fdc63dc8f7be8314cfdffb32f1522de2c6859617d5daf3ba607914e24"
+    ],
+    "src/site/examples/slider-variants.vue": [
+      1849,
+      "9bc4cf477cd85bb27f294fcefbb7f1bd1a96c7f6d5c385b568598e803aa73940"
+    ],
+    "src/site/examples/slider.vue": [
+      319,
+      "2bdce6bedf633a69b5935387dc810efba17537c672458e3d0acdd7afa038ec30"
+    ],
+    "src/site/examples/sweep-variants.vue": [
+      1332,
+      "46106b22a2f2ec70b705e21c4ec3e3a96def01ba28bef4eb899b4ceb39b4334d"
+    ],
+    "src/site/examples/sweep.vue": [
+      763,
+      "c4295ef731006a9169c87304cab4690a08316d5ce036e21ec3fd65137a43952f"
+    ],
+    "src/site/examples/swipe-list-variants.vue": [
+      3436,
+      "6a43aa8b02bdc074b02ba001f220a7828275a8c23056b900d79240705ba79287"
+    ],
+    "src/site/examples/swipe-list.vue": [
+      4635,
+      "16b4342a9962304aaef917ca66daf3d27bc3333418a3e69e2e3ea3674bd1a3d1"
+    ],
+    "src/site/examples/switch-variants.vue": [
+      506,
+      "64d16a8ad5eed8ca818258639f3e4033d93307836daacf549e24ccca4c129d58"
+    ],
+    "src/site/examples/switch.vue": [
+      366,
+      "387bd235cedb835f8569ad077c69a10fbe50b968e2a7bf8f8fc7ab3235e68454"
+    ],
+    "src/site/examples/tab-bar-variants.vue": [
+      1587,
+      "7c360c42aae3f708627a81c953408e92333749f27cb07a4320b64bb88ea3a0b7"
+    ],
+    "src/site/examples/tab-bar.vue": [
+      7872,
+      "1e9ae4483e08c65bcb7ffc60c7dd3c36d76fe37202187734458e7288ac381b5f"
+    ],
+    "src/site/examples/tabs-variants.vue": [
+      1135,
+      "afa9fa7013d1876939b53e1941599a9c154c20b18d1654e28af740111179c185"
+    ],
+    "src/site/examples/tabs.vue": [
+      1199,
+      "115c73e01db84992e145536097b313325cde25f779ffc0bd8d81ff34cc267dbf"
+    ],
+    "src/site/examples/thinking-orbs-variants.vue": [
+      618,
+      "649e5e4303122745a608cf0fc5af2a06315a10f8805aca5f5e4af38cb876b745"
+    ],
+    "src/site/examples/thinking-orbs.vue": [
+      2202,
+      "f0365a571c4815459fb7917d7004e31d4f52f2614dd33fabf6ee50bca45d4f62"
+    ],
+    "src/site/examples/toast-variants.vue": [
+      1086,
+      "7e1532627e7f6bb2075d915e6093a189c925e1d00346b545367d7521200d2a75"
+    ],
+    "src/site/examples/toast.vue": [
+      797,
+      "bc0571f9511383620b4d044bc17c30369803bcd74b587a67eea565208b451dac"
+    ],
+    "src/site/install.ts": [
+      1093,
+      "e16cf3362e624f1ac9cdc892f7616abc091206bc2c1dc5324fa12767ea9eabf4"
+    ],
+    "src/site/locale.ts": [
+      602,
+      "fd21a16835bb36ef208e1b5f6b032453668f2dfd185ef0e820f49498c978aa02"
+    ],
+    "src/site/main.ts": [
+      3714,
+      "364e631ee87cc3e1851a313cf6e95dd2ea985a2209a2658ad9f78aa4306a7500"
+    ],
+    "src/site/perf-report.ts": [
+      12780,
+      "907b6fd02b2772873022a8a9dc6f2ffc8e3c7a37e8442a3ffc399175b629acf7"
+    ],
+    "src/site/perf-types.ts": [
+      1055,
+      "78106129a87a8bb831f784fbcae7ca94e920cbb3ac17ec83ecd4c5c5911d55b5"
+    ],
+    "src/site/playground.ts": [
+      1389,
+      "1fdd4464b501d7a8d54e7feabe2365aae2bdade0fdea748ddf97d14b15e78ab8"
+    ],
+    "src/site/repository.ts": [
+      140,
+      "ad2ff387ddd11ec60bd50e908eeb5b2ce639c97eaeae85089bef1a9ecc79a4a8"
+    ],
+    "src/site/route-preload.ts": [
+      2865,
+      "604886c09b4ab44f02b20c6d7c407eef9e5886eb20e77d4838f54a8519aa7069"
+    ],
+    "src/site/scenes/SOURCES.md": [
+      2046,
+      "54f6389355b38411c81ab660476362b85731af81329c606513e6b7781bd3888f"
+    ],
+    "src/site/scenes/aurora.webp": [
+      169606,
+      "b8908248c6277da50f95b3521270be4563289abfee3886a5c92c1d3756ea49c6"
+    ],
+    "src/site/scenes/coast.webp": [
+      292328,
+      "53dd556518909355958d09e6bee27166b6808b54b4b64a90ee327bd2737d8f24"
+    ],
+    "src/site/scenes/dunes.webp": [
+      132960,
+      "8a103e0e9a14a2b91a65ac82ef89a7c2b45b60f240ab1c61a765ca0c2a4ddb67"
+    ],
+    "src/site/scenes/lake.webp": [
+      784576,
+      "b23a72e3fc1b6dd393b1c188a5a07e38b56346d68d200d42a281e1832947a3e4"
+    ],
+    "src/site/scenes/valley.webp": [
+      430806,
+      "2c68e9284441bce8416060a0c514b77a376895bc4fba8735914795ef79428d72"
+    ],
+    "src/site/site-sweep.ts": [
+      408,
+      "84bfa992894cfec8d8a39068ca28d719f0797cfcb38afb1b39eb8da4fd5bcc29"
+    ],
+    "src/site/site.css": [
+      37659,
+      "099a03e53c3348b2e1dcd9fbe52903e39b8459883fe9a543e19624d6946f43ce"
+    ],
+    "src/site/syntax-highlight.ts": [
+      1264,
+      "0297bbd802a45be00b383555bcfc55f162a1cbb3faada0ff24061ebda0ac0ec8"
+    ],
+    "tsconfig.json": [
+      293,
+      "f53e6efdc7109725b9bd61540254f24b6e1f376b7a5348168882bcb126eed9c1"
+    ],
+    "tsconfig.lib.json": [
+      261,
+      "f598f2f2b0dfdf473d9b83eda973b2620bbf6cc2552b57a5974e32f71f9a4729"
+    ],
+    "vite.config.ts": [
+      964,
+      "424351ecc72c9d11d667d6c254b04790c4912bd0c53a59a8c518f687b487cf6a"
+    ],
+    "vite.lib.config.ts": [
+      381,
+      "88d2052f146d7bb06d3a76b98a7839c2a7b8a45513e9caa00d0bdbd944fda698"
+    ]
+  },
+  "identical": true
+}

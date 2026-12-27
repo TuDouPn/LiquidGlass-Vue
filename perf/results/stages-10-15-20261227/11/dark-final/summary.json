@@ -1,0 +1,372 @@
+{
+  "status": "failed",
+  "sources": {
+    "a": {
+      "directory": "perf/out/p9/current/src",
+      "engine": "4a6ba0fbbb5e5dd84dda0a8479bb0492ca6a01d98bee54de7665a4d87c818392"
+    },
+    "b": {
+      "directory": "src",
+      "engine": "e8a60b46833bb6216f23c62bccb258ff745c6298a78cb502e31d715677d96260"
+    }
+  },
+  "mode": "fixed-visual-and-counts",
+  "size": [
+    393,
+    780,
+    2
+  ],
+  "cpu": 6,
+  "stepMs": 16.666666666666668,
+  "steps": 24,
+  "notes": [
+    "Two isolated production GlassCard fixtures. No URL beyond a temporary loopback origin is needed.",
+    "The frame case uses the full panel optics with explicit 70% dark tint on both sides for a like-for-like shader comparison.",
+    "An additional candidate-only sequence compares explicit and default tint after an intervening zero override.",
+    "Light and dark change the first opaque ancestor. Host tone and active GL uniforms are checked after every sequence.",
+    "A is expected to run SHAPED. B must run CARD_FRAME or CARD_FACE and reuse previous prepasses on dark glass.",
+    "Synthetic mouse events in a touch-capable viewport. Program links are forced, the clock is stepped and Canvas RGBA read back.",
+    "This is a visual and operation-count check. There are no real-time performance claims or whole-page screenshot comparisons."
+  ],
+  "builds": {
+    "a": {
+      "/assets/index-DAyMYaB2.js": [
+        222886,
+        "2f4bf07c95dd73e27eee1c10343482bfdedf8e4fb73ccf193051536e9651d0e9"
+      ],
+      "/assets/index-C4wG7jpv.css": [
+        76253,
+        "46d69f4e26094b4bce51645185fd857f05359b83643570b19e6facff6bb4be75"
+      ],
+      "/index.html": [
+        338,
+        "305070da535777b1e3ac1ce076471d54bbf4908c21236849d54eeaf94a36b767"
+      ]
+    },
+    "b": {
+      "/assets/index-D6vLUgkX.js": [
+        229150,
+        "20625fa0f242dc785d11b39f540bc26e50dc521877a5e34ccbfceceddcf7d08e"
+      ],
+      "/assets/index-Duk9ucJ1.css": [
+        78583,
+        "4a65e2f2d085da8eb4ada036ddf3062023f8469623d60674efb857b7e8073cdf"
+      ],
+      "/index.html": [
+        338,
+        "dfa33ecb2e45fe764fc387d7ef037a872e10ea3d2d57e8ec78e9b41cc3a692ef"
+      ]
+    }
+  },
+  "comparisons": {
+    "frame": {
+      "frames": 168,
+      "diffs": [],
+      "counts": {
+        "light": {
+          "a": {
+            "pre": 23,
+            "composite": 23,
+            "reused": 0,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          },
+          "b": {
+            "pre": 1,
+            "composite": 23,
+            "reused": 22,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 1
+          }
+        },
+        "dark": {
+          "a": {
+            "pre": 23,
+            "composite": 23,
+            "reused": 0,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          },
+          "b": {
+            "pre": 3,
+            "composite": 23,
+            "reused": 20,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          }
+        },
+        "backdrop": {
+          "a": {
+            "pre": 23,
+            "composite": 23,
+            "reused": 0,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          },
+          "b": {
+            "pre": 3,
+            "composite": 23,
+            "reused": 20,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          }
+        },
+        "resize": {
+          "a": {
+            "pre": 23,
+            "composite": 23,
+            "reused": 0,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          },
+          "b": {
+            "pre": 2,
+            "composite": 23,
+            "reused": 21,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 2
+          }
+        },
+        "custom": {
+          "a": {
+            "pre": 23,
+            "composite": 23,
+            "reused": 0,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          },
+          "b": {
+            "pre": 1,
+            "composite": 23,
+            "reused": 22,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 0
+          }
+        },
+        "light-return": {
+          "a": {
+            "pre": 23,
+            "composite": 23,
+            "reused": 0,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          },
+          "b": {
+            "pre": 2,
+            "composite": 23,
+            "reused": 21,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 2
+          }
+        },
+        "dark-return": {
+          "a": {
+            "pre": 23,
+            "composite": 23,
+            "reused": 0,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          },
+          "b": {
+            "pre": 3,
+            "composite": 23,
+            "reused": 20,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          }
+        }
+      },
+      "totals": {
+        "a": {
+          "pre": 161,
+          "composite": 161,
+          "reused": 0,
+          "direct": 0,
+          "copies": 161,
+          "uploads": 21
+        },
+        "b": {
+          "pre": 15,
+          "composite": 161,
+          "reused": 146,
+          "direct": 0,
+          "copies": 161,
+          "uploads": 14
+        }
+      }
+    },
+    "face": {
+      "frames": 168,
+      "diffs": [
+        {
+          "name": "resize",
+          "index": 5
+        }
+      ],
+      "counts": {
+        "light": {
+          "a": {
+            "pre": 24,
+            "composite": 24,
+            "reused": 0,
+            "direct": 0,
+            "copies": 24,
+            "uploads": 4
+          },
+          "b": {
+            "pre": 24,
+            "composite": 24,
+            "reused": 0,
+            "direct": 0,
+            "copies": 24,
+            "uploads": 2
+          }
+        },
+        "dark": {
+          "a": {
+            "pre": 24,
+            "composite": 24,
+            "reused": 0,
+            "direct": 0,
+            "copies": 24,
+            "uploads": 3
+          },
+          "b": {
+            "pre": 14,
+            "composite": 24,
+            "reused": 10,
+            "direct": 0,
+            "copies": 24,
+            "uploads": 3
+          }
+        },
+        "backdrop": {
+          "a": {
+            "pre": 23,
+            "composite": 23,
+            "reused": 0,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          },
+          "b": {
+            "pre": 3,
+            "composite": 23,
+            "reused": 20,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          }
+        },
+        "resize": {
+          "a": {
+            "pre": 23,
+            "composite": 23,
+            "reused": 0,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          },
+          "b": {
+            "pre": 2,
+            "composite": 23,
+            "reused": 21,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 2
+          }
+        },
+        "custom": {
+          "a": {
+            "pre": 23,
+            "composite": 23,
+            "reused": 0,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          },
+          "b": {
+            "pre": 2,
+            "composite": 23,
+            "reused": 21,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 2
+          }
+        },
+        "light-return": {
+          "a": {
+            "pre": 23,
+            "composite": 23,
+            "reused": 0,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 4
+          },
+          "b": {
+            "pre": 3,
+            "composite": 23,
+            "reused": 20,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          }
+        },
+        "dark-return": {
+          "a": {
+            "pre": 23,
+            "composite": 23,
+            "reused": 0,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          },
+          "b": {
+            "pre": 3,
+            "composite": 23,
+            "reused": 20,
+            "direct": 0,
+            "copies": 23,
+            "uploads": 3
+          }
+        }
+      },
+      "totals": {
+        "a": {
+          "pre": 163,
+          "composite": 163,
+          "reused": 0,
+          "direct": 0,
+          "copies": 163,
+          "uploads": 23
+        },
+        "b": {
+          "pre": 51,
+          "composite": 163,
+          "reused": 112,
+          "direct": 0,
+          "copies": 163,
+          "uploads": 18
+        }
+      }
+    }
+  },
+  "errors": [
+    "frame-b: default differs from explicit 70%",
+    "face: 1 frame mismatches"
+  ]
+}

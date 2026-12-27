@@ -1,0 +1,30 @@
+diff --git a/src/site/route-preload.ts b/src/site/route-preload.ts
+index a4fc5fc..cbb7718 100644
+--- a/src/site/route-preload.ts
++++ b/src/site/route-preload.ts
+@@ -27,6 +27,16 @@ export function routePreload(): Plugin {
+             const chunk = outputs.find(item => item.type === 'chunk' && item.facadeModuleId?.endsWith('/site/' + view + '.vue'))
+             if (chunk) visit(chunk.fileName)
+           }
++          // Vite also waits for styles before resolving the home route.
++          // Start their transfer early without applying them out of order.
++          if (views[0] === 'HomeView') {
++            for (const file of Array.from(seen)) {
++              const chunk = bundle[file]
++              if (chunk?.type === 'chunk') {
++                for (const css of chunk.viteMetadata?.importedCss ?? []) seen.add(css)
++              }
++            }
++          }
+           return Array.from(seen).filter(path => path.startsWith(directory)).map(path => {
+             const name = path.slice(directory.length)
+             const index = files.indexOf(name)
+@@ -50,7 +60,7 @@ export function routePreload(): Plugin {
+           const ids=routes[path]||(/^\\/components\\/[^/]+$/.test(path)?routes['/components/*']:[]);
+           for(const id of ids){
+             const link=document.createElement('link');
+-            link.rel='modulepreload';
++            if(files[id].endsWith('.css')){link.rel='preload';link.as='style'}else link.rel='modulepreload';
+             link.crossOrigin='';
+             link.href=new URL(files[id],entry.src).href;
+             document.head.append(link);

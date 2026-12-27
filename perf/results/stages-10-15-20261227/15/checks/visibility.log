@@ -1,0 +1,91 @@
+light clean {
+  probes: 3,
+  painted: 3,
+  sibling: 3,
+  video: 0,
+  output: 91,
+  rejected: 0,
+  readable: true
+}
+light taint {
+  probes: 2,
+  painted: 0,
+  sibling: 2,
+  video: 0,
+  output: 2,
+  rejected: 0,
+  readable: false
+}
+light reset {
+  probes: 4,
+  painted: 4,
+  sibling: 4,
+  video: 0,
+  output: 82,
+  rejected: 0,
+  readable: true
+}
+light upload {
+  probes: 3,
+  painted: 3,
+  sibling: 3,
+  video: 0,
+  output: 50,
+  rejected: 1,
+  readable: true
+}
+light after {
+  probes: 4,
+  painted: 4,
+  sibling: 4,
+  video: 0,
+  output: 80,
+  rejected: 0,
+  readable: true
+}
+dark clean {
+  probes: 3,
+  painted: 3,
+  sibling: 3,
+  video: 0,
+  output: 68,
+  rejected: 0,
+  readable: true
+}
+dark taint {
+  probes: 4,
+  painted: 0,
+  sibling: 4,
+  video: 0,
+  output: 80,
+  rejected: 0,
+  readable: false
+}
+dark reset {
+  probes: 3,
+  painted: 3,
+  sibling: 3,
+  video: 0,
+  output: 51,
+  rejected: 0,
+  readable: true
+}
+dark upload {
+  probes: 4,
+  painted: 4,
+  sibling: 4,
+  video: 0,
+  output: 87,
+  rejected: 1,
+  readable: true
+}
+dark after {
+  probes: 3,
+  painted: 3,
+  sibling: 3,
+  video: 0,
+  output: 45,
+  rejected: 0,
+  readable: true
+}
+Both themes passed http://127.0.0.1:5222

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深色面板对照 · LiquidGlass-Vue</title>
+<style>
+:root{font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:#1c2931;background:#f5f6f4;font-synthesis:none;--accent:#066859}
+*{box-sizing:border-box}body{margin:0}main{width:min(1140px,92vw);margin:auto;padding:30px 0 60px}
+header,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{padding-bottom:20px;border-bottom:1px solid #d2dbd8}
+a{color:var(--accent);text-underline-offset:4px}a:hover{color:#111}header a{text-decoration:none}
+.index{font-family:ui-monospace,monospace;font-size:13px;letter-spacing:.05em;color:var(--accent)}
+h1{font-weight:680;font-size:clamp(25px,4vw,39px);margin:18px 0 0;letter-spacing:-.03em}
+p{font-size:15px;line-height:1.8;color:#46575b;margin:10px 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:clamp(25px,6vw,80px);align-items:start}
+label{display:block;margin:24px 0 8px;font-size:13px;font-weight:680}
+nav{display:flex;flex-wrap:wrap;gap:7px}
+button{background:#fff;font:inherit;font-weight:550;color:#2a4545;font-size:14px;cursor:pointer;padding:8px 13px;border-radius:8px;border:1px solid #d2dbd8}
+[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+button:hover{border-color:var(--accent)}:focus-visible{outline:3px solid #429bff;outline-offset:3px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:25px 0 18px;padding:18px 0;border-bottom:1px solid #cedbd8;border-top:1px solid #cedbd8}
+.duo a{display:flex;gap:14px;align-items:center;text-decoration:none;font-size:13px;color:#485c63}
+i{width:32px;height:32px;display:block;border-radius:50%;border:1px solid #cedbd8;flex:none}
+strong{display:block;margin-top:4px;color:#142a32;font-size:15px;font-variant-numeric:tabular-nums}
+figure{margin:20px auto 0;width:min(100%,37vh);min-width:min(285px,100%)}figcaption{margin-bottom:10px;font-size:13px;color:#40575d}
+.shots{position:relative;aspect-ratio:393/780;overflow:hidden;background:#17181b;border-radius:16px;box-shadow:0 8px 30px #142a321b;border:1px solid #12212529;--pos:50%}
+.shots img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+#after{clip-path:inset(0 0 0 var(--pos))}.shots:after{pointer-events:none;position:absolute;content:"";left:var(--pos);height:100%;width:1px;background:#4ef3d2}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.shots:focus-within{outline:3px solid #429bff;outline-offset:4px}
+.knob{pointer-events:none;position:absolute;top:67%;left:var(--pos);transform:translate(-50%,-50%);background:#ebfff9;color:#04554d;width:33px;height:33px;border-radius:50%;font-size:18px;text-align:center;line-height:32px;box-shadow:0 2px 15px #0002}
+footer{font-size:13px;padding-top:15px;line-height:1.7;color:#506168}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:0}figure{width:min(100%,380px);margin-top:0}label{margin-top:13px}main{padding-top:20px}.duo{margin:18px 0 8px}.duo a{gap:6px}.duo strong{font-size:13px}i{width:22px;height:22px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>LiquidGlass-Vue</b><span class="index">13 / 15 &nbsp; · &nbsp; 深色面板</span><a href="README.md">查看验证记录 ↗</a></header>
+<div class="grid">
+<section>
+<h1>对比面板底色</h1>
+<p>拖动分界线，或用方向键调整两张截图的显示范围。图中左侧为第八阶段，右侧为本次改动。选择色块可打开对应原图。</p>
+<label id="component-label">组件</label><nav id="component" aria-labelledby="component-label"></nav>
+<label id="surface-label">材质与场景</label><nav id="surface" aria-labelledby="surface-label"></nav>
+<label id="path-label">绘制方式</label><nav id="path" aria-labelledby="path-label"></nav>
+<div class="duo">
+<a id="old" target="_blank" rel="noopener"><i></i><span>改动前<strong></strong></span></a>
+<a id="next" target="_blank" rel="noopener"><i></i><span>改动后<strong></strong></span></a>
+</div>
+<p id="difference" role="status"></p>
+<footer>色值取自着色器参数或浏览器计算后的样式。截图还包含折射、模糊、文字与阴影。每组均为原始截图，差异数覆盖整张图。</footer>
+</section>
+<figure>
+<figcaption class="line"><span>← 改动前</span><span id="name"></span><span>改动后 →</span></figcaption>
+<div class="shots"><img id="before" alt="改动前的完整截图"><img id="after" alt="改动后的完整截图"><span class="knob" aria-hidden="true">↔</span><input id="divider" aria-label="左侧截图占比" type="range" min="0" max="100" value="50"></div>
+<footer class="line"><button id="left">只看改动前</button><button id="both">对照</button><button id="right">只看改动后</button></footer>
+</figure>
+</div>
+</main>
+<script>
+const data=/*ROWS*/null
+const $=id=>document.getElementById(id)
+const state={kind:'select',name:'hybrid',mode:'gl'}
+const titles={select:'Select',menu:'Menu','dropdown-menu':'DropdownMenu',popover:'Popover',dialog:'Dialog',accordion:'Accordion',toast:'Toast'}
+function group(id,key,labels){
+  const root=$(id)
+  for(const [v,text] of Object.entries(labels)){
+    const b=document.createElement('button')
+    b.textContent=text
+    b.dataset.value=v
+    b.dataset.key=key
+    b.onclick=()=>{state[key]=v;render()}
+    root.append(b)
+  }
+}
+function show(id,side){
+  const a=$(id)
+  a.href=side.path
+  const rgb=side.color?'#'+side.color.map(x=>Math.round(x).toString(16).padStart(2,'0')).join(''):''
+  a.querySelector('i').style.backgroundColor=rgb
+  a.querySelector('strong').textContent=rgb?rgb+' · '+Math.round(side.amount*100)+'%':'无有效样本'
+}
+function render(){
+  const available=data.rows.filter(r=>r.kind===state.kind&&r.mode===state.mode)
+  const row=available.find(r=>r.name===state.name)??available[0]
+  state.name=row.name
+  for(const b of document.querySelectorAll('nav button')){
+    b.hidden=b.dataset.key==='name'&&!available.some(r=>r.name===b.dataset.value)
+    b.setAttribute('aria-pressed',String(state[b.dataset.key]===b.dataset.value))
+  }
+  $('before').src=row.a.path
+  $('after').src=row.b.path
+  $('name').textContent=titles[row.kind]
+  show('old',row.a);show('next',row.b)
+  const note=row.change?'本场景按计划调整深色面板。':'本场景预期保持原样。'
+  $('difference').textContent=note+(row.pixels?('共有 '+row.pixels.toLocaleString('zh-CN')+' 个像素不同，单通道最大相差 '+row.most+'/255。'):'两张截图逐像素相同。')
+}
+function position(v){
+  $('divider').value=v
+  $('divider').parentNode.style.setProperty('--pos',v+'%')
+}
+group('component','kind',titles)
+group('surface','name',{hybrid:'Hybrid',frosted:'Frosted',liquid:'Liquid',light:'浅色 Hybrid',submenu:'子菜单'})
+group('path','mode',{gl:'WebGL 2',css:'CSS 后备'})
+$('divider').oninput=e=>position(e.target.value)
+$('left').onclick=()=>position(100)
+$('right').onclick=()=>position(0)
+$('both').onclick=()=>position(50)
+if(data)render()
+</script>
+</body>
+</html>

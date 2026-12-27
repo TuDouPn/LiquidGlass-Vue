@@ -1,0 +1,347 @@
+diff --git a/src/components/GlassSelect.vue b/src/components/GlassSelect.vue
+index aa6bce9..e89f09d 100644
+--- a/src/components/GlassSelect.vue
++++ b/src/components/GlassSelect.vue
+@@ -1,4 +1,4 @@
+-<script setup lang="ts" generic="Option extends { value: string; label: string; group?: string; disabled?: boolean }">
++<script setup lang="ts" generic="Option extends { value: string; label: string; group?: string; disabled?: boolean; keywords?: readonly string[] }">
+ import type { GlassSurface } from './upstream/glass-surface'
+ // Liquid Glass UI, MIT. Based on upstream glass-select.tsx at 476bd84.
+ import { computed, ref, type VNode } from 'vue'
+@@ -11,16 +11,20 @@ import { LAST_STAGGERED_PLACE, useGlassPopup } from './upstream/popup'
+ 
+ const props = defineProps<{
+   surface?: GlassSurface
+-  label: string; options: Option[]; search?: string; empty?: string; placeholder?: string;
++  modelValue?: string | null
++  defaultValue?: string | null
++  itemToLabel?: (value: string) => string
++  label: string; options: readonly Option[]; search?: string; empty?: string; placeholder?: string;
+   name?: string; disabled?: boolean; required?: boolean; tempo?: GlassTempo; compact?: boolean;
+ }>()
++const emit = defineEmits<{ 'update:modelValue': [value: string | null] }>()
+ defineSlots<{
+   trigger?(): VNode[]
+   option?(props: { option: Option; index: number; selected: boolean; query: string }): VNode[]
+   empty?(props: { query: string }): VNode[]
+ }>()
+ const runs = computed(() => {
+-  const rows: { group?: string; from: number; items: typeof props.options }[] = []
++  const rows: { group?: string; from: number; items: Option[] }[] = []
+   props.options.forEach((item, index) => {
+     const last = rows.at(-1)
+     if (last && last.group === item.group) last.items.push(item)
+@@ -31,14 +35,32 @@ const runs = computed(() => {
+ // Rows after the stagger limit already rise together. Give them the same
+ // inline value so the browser can share their computed styles on every frame.
+ const revealIndex = (index: number) => Math.min(LAST_STAGGERED_PLACE, index + Number(!!props.search))
+-const groups = computed(() => new Map(props.options.map(item => [item.value, item.group])))
++// Controlled rows already know the selection. Only subscribe to the SDK's
++// per-item state when it owns the value, including form resets.
++const isSelected = (value: string, state: { selected: boolean }) =>
++  props.modelValue === undefined ? state.selected : props.modelValue === value
++// Keep subtitles out of the trigger and pick up label edits while closed.
++const labelFor = (value: string) => props.options.find(item => item.value === value)?.label ?? value
++const compactItems = computed(() => props.compact && !props.search
++  ? props.options.map(({ value, label, disabled }) => ({ value, label, disabled }))
++  : undefined)
+ // A searchable list renders its own grouped rows. Passing items would
+ // make the SDK expect pre-filtered data. Mirror the query for highlights.
+ const query = ref('')
+-function matches(item: { value: string; label?: string }, typed: string) {
+-  return !typed.trim() || matchRanges(item.label ?? item.value, typed, 'contains').length > 0
+-    || matchRanges(groups.value.get(item.value) ?? '', typed, 'contains').length > 0
+-}
++const searchFilter = computed(() => {
++  if (!props.search) return
++  // The SDK caches filtered rows by filter identity. Refresh that identity
++  // when the search fields change, even if the query stays the same.
++  const fields = new Map(props.options.map(option =>
++    [option.value, [option.label, option.group, ...(option.keywords ?? [])]] as const))
++  return (item: { value: string; label?: string }, typed: string) => {
++    if (!typed.trim()) return true
++    const texts = fields.get(item.value)
++    if (texts?.some(text => text && matchRanges(text, typed, 'contains').length)) return true
++    // Without an explicit SelectItem label, the SDK reads its rendered text.
++    return !!item.label && item.label !== texts?.[0] && matchRanges(item.label, typed, 'contains').length > 0
++  }
++})
+ function segments(label: string) {
+   const ranges = matchRanges(label, query.value, 'contains')
+   return ranges.length ? matchSegments(label, ranges) : [{ text: label, match: true }]
+@@ -50,12 +72,6 @@ function deferTouchHover(event: PointerEvent) {
+     event.stopPropagation()
+   }
+ }
+-const model = defineModel<string | null>({ required: true })
+-// Keep an existing selection in sync with labels edited while the popup is closed.
+-const selectedLabel = computed(() => {
+-  const selected = model.value
+-  return selected == null ? undefined : props.options.find(item => item.value === selected)?.label
+-})
+ const popup = useGlassPopup(() => ({
+   surface: props.surface,
+   matchWidth: !props.compact,
+@@ -64,17 +80,16 @@ const popup = useGlassPopup(() => ({
+ </script>
+ 
+ <template>
+-  <Select :filter="search ? matches : undefined" :value="model" :items="compact && !search ? options : undefined" :placeholder="placeholder" :disabled="disabled" :name="name" :required="required"
+-    @query-change="query = $event" @value-change="model = typeof $event === 'string' ? $event : null">
++  <Select :filter="searchFilter" :value="modelValue" :default-value="defaultValue" :item-to-label="itemToLabel ?? labelFor"
++    :items="compactItems" :placeholder="placeholder" :disabled="disabled" :name="name" :required="required"
++    @query-change="query = $event" @update:model-value="emit('update:modelValue', typeof $event === 'string' ? $event : null)">
+     <div @pointerenter.capture="deferTouchHover" class="flex max-w-full flex-col" :class="compact ? 'items-start' : 'w-64 gap-2'">
+       <SelectLabel :class="compact ? 'sr-only' : 'text-sm font-medium text-neutral-900 dark:text-white'">{{ label }}</SelectLabel>
+       <SelectTrigger data-glass-host=""
+         class="glass-native relative flex h-12 cursor-pointer items-center rounded-full border border-black/10 bg-white/60 text-[15px] font-medium text-neutral-900 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
+         :class="compact ? 'justify-center gap-1.5 px-3' : 'w-full justify-between pr-4 pl-5'">
+         <GlassPopupAnchor :popup="popup" />
+-        <SelectValue class="min-w-0 truncate" :class="{ 'sr-only': $slots.trigger }">
+-          <template v-if="!$attrs.itemToLabel && !$attrs['item-to-label'] && selectedLabel != null">{{ selectedLabel }}</template>
+-        </SelectValue>
++        <SelectValue class="min-w-0 truncate" :class="{ 'sr-only': $slots.trigger }" />
+         <slot name="trigger">
+           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 opacity-60"><path d="m6 9 6 6 6-6" /></svg>
+         </slot>
+@@ -100,17 +115,18 @@ const popup = useGlassPopup(() => ({
+             <SelectGroupLabel v-if="run.group" data-glass-reveal
+               :style="{ '--glass-i': revealIndex(run.from), '--glass-base': 0.7 }"
+               class="px-3.5 pt-2 pb-1 text-xs font-semibold opacity-70">{{ run.group }}</SelectGroupLabel>
+-            <SelectItem v-for="(option, index) in run.items" :key="option.value" :value="option.value" :label="option.label" :disabled="option.disabled"
++            <SelectItem v-for="(option, index) in run.items" :key="option.value" :value="option.value" v-slot="{ state }"
++              :label="$slots.option && search ? undefined : option.label" :disabled="option.disabled"
+               :aria-label="$slots.option ? option.label : undefined"
+               :style="{ '--glass-i': revealIndex(run.from + index) }"
+               class="relative flex cursor-pointer items-center justify-between gap-2 rounded-2xl px-3.5 font-medium outline-none select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40 data-[highlighted]:bg-black/8 data-[selected]:font-semibold dark:data-[highlighted]:bg-white/12"
+               :class="$slots.option ? 'min-h-10 py-2' : 'h-10'">
+-              <slot v-if="$slots.option" name="option" :option="option" :index="run.from + index" :selected="model === option.value" :query="query" />
++              <slot v-if="$slots.option" name="option" :option="option" :index="run.from + index" :selected="isSelected(option.value, state)" :query="query" />
+               <span v-else-if="search && query" class="min-w-0 truncate">
+                 <span v-for="(part, i) in segments(option.label)" :key="i" :class="{ 'opacity-60': !part.match }">{{ part.text }}</span>
+               </span>
+               <span v-else class="min-w-0 truncate">{{ option.label }}</span>
+-              <svg v-if="(compact || search) && model === option.value" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
++              <svg v-if="(compact || search) && isSelected(option.value, state)" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0"><path d="m5 12 4 4L19 6" /></svg>
+             </SelectItem>
+           </component>
+diff --git a/src/site/examples/select-variants.vue b/src/site/examples/select-variants.vue
+index 83cbe2a..cb2039a 100644
+--- a/src/site/examples/select-variants.vue
++++ b/src/site/examples/select-variants.vue
+@@ -9,8 +9,8 @@ withDefaults(defineProps<{ surface?: GlassSurface }>(), { surface: 'hybrid' })
+ const theme = ref<string | null>(null)
+ const field = ref<HTMLElement>()
+ const options = [
+-  { value: 'system', label: t('跟随系统', 'System'), icon: Monitor, note: t('根据设备外观自动切换', 'Match this device') },
+-  { value: 'light', label: t('浅色', 'Light'), icon: Sun, note: t('始终使用浅色背景', 'Always use light colors') },
++  { value: 'system', label: t('跟随系统', 'System'), icon: Monitor, note: t('根据设备外观自动切换', 'Match this device'), keywords: ['auto', 'xitong'] },
++  { value: 'light', label: t('浅色', 'Light'), icon: Sun, note: t('始终使用浅色背景', 'Always use light colors'), keywords: ['day', 'qianse'] },
+   { value: 'dark', label: t('深色', 'Dark'), icon: Moon, note: t('暂不可用', 'Unavailable'), disabled: true },
+ ]
+ 
+@@ -24,7 +24,7 @@ function clearSelection() {
+   <div class="flex w-full max-w-xs items-end gap-2">
+     <div ref="field" class="min-w-0 flex-1">
+       <GlassSelect :surface="surface" v-model="theme" :label="t('主题选项', 'Theme options')" :options="options"
+-        :placeholder="t('请选择', 'Select a theme')" :search="t('搜索主题', 'Search themes')">
++        :placeholder="t('请选择', 'Select a theme')" :search="t('试试「设备」或 qianse', 'Try “device” or “day”')">
+         <template #option="{ option, selected }">
+           <span class="flex min-w-0 items-center gap-3">
+             <component :is="option.icon" :size="18" aria-hidden="true" class="shrink-0" :class="{ 'text-blue-500': selected }" />
+diff --git a/src/site/examples/select-uncontrolled.vue b/src/site/examples/select-uncontrolled.vue
+new file mode 100644
+index 0000000..d063ede
+--- /dev/null
++++ b/src/site/examples/select-uncontrolled.vue
+@@ -0,0 +1,20 @@
++<script setup lang="ts">
++import { GlassButton, GlassSelect, type GlassSurface } from '../../components'
++import { t } from '../locale'
++
++withDefaults(defineProps<{ surface?: GlassSurface }>(), { surface: 'hybrid' })
++
++const options = [
++  { value: 'daily', label: t('每天', 'Daily') },
++  { value: 'weekly', label: t('每周', 'Weekly') },
++  { value: 'monthly', label: t('每月', 'Monthly') },
++]
++</script>
++
++<template>
++  <form class="flex max-w-full flex-wrap items-end justify-center gap-3">
++    <GlassSelect :surface="surface" :label="t('摘要频率', 'Digest frequency')" :options="options"
++      name="frequency" default-value="weekly" />
++    <GlassButton :surface="surface" size="lg" type="reset">{{ t('重置', 'Reset') }}</GlassButton>
++  </form>
++</template>
+diff --git a/src/site/ComponentView.vue b/src/site/ComponentView.vue
+index c903362..a155803 100644
+--- a/src/site/ComponentView.vue
++++ b/src/site/ComponentView.vue
+@@ -73,6 +73,10 @@ const examples = computed(() => {
+     variant,
+     { slug: 'slider-counter', title: t('独立数字滚轮', 'Standalone number reel') },
+   ]
++  if (slug === 'select') return [
++    variant,
++    { slug: 'select-uncontrolled', title: t('不绑定 v-model，重置时恢复默认选项', 'Reset to a default option without v-model') },
++  ]
+   return componentExamples[variant.slug] ? [variant] : []
+ })
+ const previous = computed(() => catalog[index.value - 1])
+diff --git a/src/site/component-examples.ts b/src/site/component-examples.ts
+index 2a62d10..3f7ae8c 100644
+--- a/src/site/component-examples.ts
++++ b/src/site/component-examples.ts
+@@ -8,7 +8,7 @@ const surfaceExamples = new Set([
+   'button', 'action-button', 'tab-bar', 'tabs', 'thinking-orbs', 'slide-to-confirm',
+   'swipe-list', 'card', 'carousel', 'select', 'button-group', 'dropdown-menu',
+   'popover', 'menu', 'search', 'input', 'sheet', 'accordion', 'toast',
+-  'select-variants', 'button-group-variants', 'swipe-list-variants', 'tab-bar-variants',
++  'select-variants', 'select-uncontrolled', 'button-group-variants', 'swipe-list-variants', 'tab-bar-variants',
+ ])
+ 
+ export const componentExamples = Object.fromEntries(Object.entries(previews).map(([path, load]) => {
+diff --git a/scripts/agent-docs.ts b/scripts/agent-docs.ts
+index f65ae0d..3f7b751 100644
+--- a/scripts/agent-docs.ts
++++ b/scripts/agent-docs.ts
+@@ -81,6 +81,10 @@ function componentMarkdown(entry: Entry, language: (typeof languages)[number], d
+     source: new URL('slider-counter.vue', exampleDirectory),
+     title: language.translate('独立数字滚轮', 'Standalone number reel'),
+   })
++  if (entry.slug === 'select') examples.push({
++    source: new URL('select-uncontrolled.vue', exampleDirectory),
++    title: language.translate('不绑定 v-model，重置时恢复默认选项', 'Reset to a default option without v-model'),
++  })
+   if (entry.slug === 'menu') examples.push({
+     source: new URL('menu-toolbar.vue', exampleDirectory),
+     title: language.translate('从按钮组展开', 'Open from a button group'),
+diff --git a/src/site/component-docs.ts b/src/site/component-docs.ts
+index 754bf9a..e6ea598 100644
+--- a/src/site/component-docs.ts
++++ b/src/site/component-docs.ts
+@@ -270,7 +270,7 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
+   },
+   select: {
+     use: t('从一组已知选项选出一个值，例如配送方式。空值可配合 placeholder 提示用户，name 用于提交字段。', 'Choose one value from known options, such as a delivery method. Use placeholder when there is no selection and name for form submission.'),
+-    example: t('自定义选项、搜索空状态与禁用项', 'Custom options, empty search results and disabled items'),
++    example: t('搜索选项副标题和关键词', 'Search option subtitles and keywords'),
+     accessibility: [
+       t('聚焦触发按钮后可用 Enter 或空格展开，方向键移动，Enter 确认，Esc 关闭。', 'Focus the trigger and press Enter or Space to open it. Use the arrow keys to move, Enter to select, or Escape to close.'),
+       t('为字段提供 label。禁选项在 options 中设置 disabled。', 'Provide a label for the field and set disabled on unavailable options.'),
+@@ -278,12 +278,14 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
+     ],
+     api: [
+       surfaceRow(t, true),
+-      ['search / empty', 'string / string', t('传入搜索框占位文字可按名称或分组过滤。默认选项会突出显示匹配文字。empty 为无匹配时的提示。', 'Pass a search placeholder to filter by label or group. The default option highlights matching text. Use empty for the no-match message.')],
+-      ['v-model', 'string | null', t('所选项的值。', 'The selected option value.')],
+-      ['options', '{ value: string; label: string; group?: string; disabled?: boolean }[]', t('用唯一的 value 区分同名选项。相邻且同组的选项共用标题。#option 会从 options 推断头像地址等自定义字段的类型。', 'Use a unique value for each option, even when labels match. Adjacent options in a group share a heading. The #option slot infers custom fields such as avatar URLs from options.')],
++      ['v-model', 'string | null', t('可选。绑定后由父组件决定选中值，显式传 null 表示未选。省略时由选择框自行管理。两种模式都可监听 update:modelValue。', 'Optional. Bind to let the parent control selection. An explicit null means no selection. Omit the binding for internal state. Listen to update:modelValue in either mode.')],
++      ['defaultValue', 'string | null', t('未绑定 v-model 时的初始值。表单重置时恢复默认值，未指定时非受控选择框恢复为空。', 'Initial selection without v-model. A form reset restores the default or clears an uncontrolled select when no default was supplied.')],
++      ['search / empty', 'string / string', t('提供搜索占位文字可按名称、分组、关键词和选项插槽中的文字过滤。隐藏的装饰文字不参与匹配。empty 设置无匹配时的提示。', 'Provide a search placeholder to match labels, groups, keywords and text rendered in the option slot. Hidden decorative text is excluded. Use empty for the no-match message.')],
++      ['options', 'readonly { value: string; label: string; group?: string; disabled?: boolean; keywords?: readonly string[] }[]', t('每项的 value 必须唯一。相邻同组选项共用标题。可用 keywords 补充拼音、别名或同义词。#option 会推断自定义字段的类型。', 'Use a unique value per option. Adjacent options in a group share a heading. Add aliases, transliterations or synonyms in keywords. The option slot infers custom fields.')],
+       ['compact', 'boolean', t('收窄触发器并隐藏可见标签，保留辅助技术可读的字段名。', 'Size the trigger to its contents and keep the field label available to assistive technology.')],
+       ['#trigger', 'slot', t('替换触发器内的可见内容。当前选项文字仍可供辅助技术读取。', 'Replace the visible trigger content. The selected label remains available to assistive technology.')],
+-      ['#option', '{ option, index, selected, query }', t('自定义列表行内容，例如头像和副标题。index 是选项在原始 options 中从 0 开始的位置，selected 表示是否已选中，query 是当前搜索文字。搜索和默认触发器仍使用 option.label。', 'Customize the row with an avatar or subtitle. The index is zero-based in the original options array. The selected flag indicates the current choice and query holds the current search text. Search and the default trigger still use option.label.')],
++      ['itemToLabel', '(value: string) => string', t('自定义选中值的显示文字。默认显示 option.label，不附带副标题或关键词。', 'Customize the text of the selected value. The default is option.label without subtitles or keywords.')],
++      ['#option', '{ option, index, selected, query }', t('自定义列表行内容，例如头像和副标题。index 是选项在原始 options 中从 0 开始的位置，selected 表示是否已选中，query 是当前搜索文字。', 'Customize the row with an avatar or subtitle. The index is zero-based in the original options array. The selected flag indicates the current choice and query holds the current search text.')],
+       ['#empty', '{ query }', t('自定义搜索无结果时的提示，query 是当前搜索文字。省略插槽时显示 empty 属性指定的文字，默认显示 No results。', 'Customize the no-results message using the current search text in query. Without this slot, the empty prop supplies the text and defaults to No results.')],
+       ['label / placeholder / name', 'string', t('字段标签、未选择的占位文案及表单字段名。', 'Field label, placeholder for an empty selection, and form field name.')],
+       ['required / disabled / tempo', 'boolean / boolean / GlassTempo', t('表单必填、禁用及玻璃动效节奏。', 'Form-required state, disabled state, and glass animation tempo.')],
+diff --git a/src/site/component-updates.ts b/src/site/component-updates.ts
+index 1df081c..3bb1152 100644
+--- a/src/site/component-updates.ts
++++ b/src/site/component-updates.ts
+@@ -15,6 +15,16 @@ export function componentUpdateKey(update: ComponentUpdate) {
+ 
+ // One record per component change, shared by the component docs and the site changelog.
+ export const componentUpdates: readonly ComponentUpdate[] = [
++  {
++    component: 'select',
++    version: 'unreleased',
++    date: '2026-12-27',
++    title: ['选择框支持默认值和富内容搜索', 'Default selections and rich option search'],
++    description: [
++      '省略 v-model 时，GlassSelect 可自行管理选择，表单重置时恢复 defaultValue。搜索能匹配自定义选项的副标题，也可用 keywords 添加拼音和别名。',
++      'GlassSelect can manage its selection without v-model and restore defaultValue on form reset. Search matches subtitles in custom options and aliases supplied in keywords.',
++    ],
++  },
+   {
+     component: 'input',
+     version: 'unreleased',
+diff --git a/public/skills/liquidglass-vue/SKILL.md b/public/skills/liquidglass-vue/SKILL.md
+index b785e9a..cc706dc 100644
+--- a/public/skills/liquidglass-vue/SKILL.md
++++ b/public/skills/liquidglass-vue/SKILL.md
+@@ -26,7 +26,7 @@ Read the [documentation index](https://www.liquidglass-vue.cn/llms.txt). Follow
+ 
+ - Use `GlassButton` for a direct action, `GlassActionButton` for asynchronous progress, or `GlassSlideToConfirm` for deliberate confirmation.
+ - Choose `liquid`, `frosted` or `hybrid` with the component's `surface` prop or a parent `GlassSurfaceProvider`. A local choice takes precedence over the nearest provider. Without either, the library defaults to `liquid`, including cards and tab bars. The component documentation examples opt into `hybrid`. Hybrid cards switch to liquid on dark backgrounds. Only cards add `surface="clear"`. Their `adaptive` prop controls background contrast for frosted and clear surfaces.
+-- Set `search` to a placeholder on `GlassSelect` to search labels and option `group` names. Use `empty` for the no-results message.
++- Set `search` on `GlassSelect` to search labels, group names, text in `#option` and optional `keywords` arrays. Use `empty` or `#empty` for no results. Bind `v-model` for a controlled selection or use `defaultValue` without a binding to restore a default on form reset.
+ - Use `GlassTabBar` for bottom navigation. Bind the active destination with `v-model`. Set `inline` and pass a `scrollTarget` inside a scrolling preview. Use `mode="both"`, `mode="icon"`, `mode="text"`, or `:mode="{ expanded: 'both', collapsed: 'text' }"`. Keep a label on every item, including icon-only destinations.
+ - Use `GlassTabs` to switch views and `GlassSelect` to choose a value from known options.
+ - Use `GlassInput` for a form field or `GlassSearch` for results grouped by category.
+diff --git a/README.md b/README.md
+index 5d86144..e883bb0 100644
+--- a/README.md
++++ b/README.md
+@@ -102,12 +102,14 @@ const tint = computed(() => 1 - transparency.value / 100)
+ - [底部抽屉](src/site/examples/sheet.vue)用 `v-model:snap` 控制高度，`#footer` 固定底部操作。[通知中心](src/site/examples/sheet-variants.vue)将抽屉与滑动列表组合，支持五种退场动画。
+ - [单选表单](src/site/examples/radio.vue)用 `v-model` 绑定选中值，设为 `null` 即可清空。可传入 `options`，也可在[默认插槽](src/site/examples/radio-variants.vue)中使用 `GlassRadio`。
+ 
+-### 自定义选择框选项（待发布）
++### 默认选项与富内容搜索（待发布）
++
++省略 `v-model` 时，`GlassSelect` 自行管理选中值。用 `default-value="weekly"` 设置初始选项，[表单重置示例](src/site/examples/select-uncontrolled.vue)会恢复此值。绑定 `v-model` 时由父组件决定选择，传入 `null` 表示未选。两种用法都可监听 `@update:model-value`。
+ 
+ [GlassSelect 示例](src/site/examples/select-variants.vue)展示了如何自定义列表和搜索无结果时的提示。`#option` 会从 `options` 推断自定义字段的类型。下面的 `people` 数组中，每项都有 `value`、`label` 和 `role` 字段。
+ 
+ ```vue
+-<GlassSelect v-model="person" label="负责人" :options="people" search="搜索姓名">
++<GlassSelect v-model="person" label="负责人" :options="people" search="搜索姓名或职务">
+   <template #option="{ option, selected }">
+     <span>{{ option.label }} · {{ option.role }} <strong v-if="selected">已选</strong></span>
+   </template>
+@@ -115,7 +117,7 @@ const tint = computed(() => 1 - transparency.value / 100)
+ </GlassSelect>
+ ```
+ 
+-`#option` 还提供原始数组中从 0 开始的 `index` 和当前搜索文字 `query`。搜索、默认触发器和选项的可访问名称仍使用 `option.label`。选择框负责整行交互，请避免嵌套按钮或链接。省略 `#empty` 时，搜索无结果的提示由 `empty` 属性指定。
++`#option` 还提供原始数组中从 0 开始的 `index` 和当前搜索文字 `query`。搜索会匹配名称、分组和插槽内的文字，例如职务。可在选项上设置 `keywords: ['zhangsan', 'zs']` 补充拼音和别名。默认触发器和选项的可访问名称仍使用 `option.label`，表单提交 `value`。选择框负责整行交互，请避免嵌套按钮或链接。省略 `#empty` 时，搜索无结果的提示由 `empty` 属性指定。
+ 
+ ## 渲染与性能
+ 
+diff --git a/README.en.md b/README.en.md
+index 2d926ed..1740225 100644
+--- a/README.en.md
++++ b/README.en.md
+@@ -102,12 +102,14 @@ The [catalog](https://www.liquidglass-vue.cn/components) covers 26 component gro
+ - [Bottom sheet](src/site/examples/sheet.vue) uses `v-model:snap` to control height and `#footer` to pin actions. The [notification center](src/site/examples/sheet-variants.vue) combines a sheet with a swipe list and five exit animations.
+ - [Radio group](src/site/examples/radio.vue) binds the selection with `v-model`. Set it to `null` to clear it. Pass `options` or place `GlassRadio` components in the [default slot](src/site/examples/radio-variants.vue).
+ 
+-### Custom select options (unreleased)
++### Default selections and rich option search (unreleased)
++
++Omit `v-model` to let `GlassSelect` manage its selection. Set `default-value="weekly"` to choose the initial option and restore it on [form reset](src/site/examples/select-uncontrolled.vue). With `v-model`, the parent controls the value and `null` means no selection. Both modes support `@update:model-value`.
+ 
+ The [GlassSelect example](src/site/examples/select-variants.vue) shows how to customize rows and empty search results. The `#option` slot infers custom fields from `options`. Here, each entry in `people` has a `value`, a `label` and a `role`.
+ 
+ ```vue
+-<GlassSelect v-model="person" label="Assignee" :options="people" search="Search names">
++<GlassSelect v-model="person" label="Assignee" :options="people" search="Search names or roles">
+   <template #option="{ option, selected }">
+     <span>{{ option.label }} · {{ option.role }} <strong v-if="selected">Selected</strong></span>
+   </template>
+@@ -115,7 +117,7 @@ The [GlassSelect example](src/site/examples/select-variants.vue) shows how to cu
+ </GlassSelect>
+ ```
+ 
+-`#option` also exposes the zero-based `index` in the original array and the current search text as `query`. Search, the default trigger and the accessible name still use `option.label`. The select handles row interaction, so avoid nesting buttons or links. Omit `#empty` to use the message from the `empty` prop.
++`#option` also exposes the zero-based `index` in the original array and the current search text as `query`. Search matches labels, groups and rendered text such as the role. Add aliases with `keywords: ['zhangsan', 'zs']` on an option. The default trigger and accessible name use `option.label`. Forms submit `value`. The select handles row interaction, so avoid nesting buttons or links. Omit `#empty` to use the message from the `empty` prop.
+ 
+ ## Rendering and performance
+ 

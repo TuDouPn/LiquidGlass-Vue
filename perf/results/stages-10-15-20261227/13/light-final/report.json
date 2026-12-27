@@ -1,0 +1,3942 @@
+{
+  "sources": {
+    "baseline": "D:\\code\\LiquidGlass-Vue\\perf\\out\\p9\\current\\src\\components",
+    "candidate": "D:\\code\\LiquidGlass-Vue\\src\\components"
+  },
+  "kinds": [
+    "dialog",
+    "toast",
+    "accordion",
+    "tiles",
+    "alert"
+  ],
+  "rows": [
+    {
+      "id": "default",
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/default"
+    },
+    {
+      "id": "black",
+      "optics": {
+        "tintColor": "#000000"
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/black"
+    },
+    {
+      "id": "black-light-darkcolor-no-tint",
+      "optics": {
+        "tintColor": "#000000",
+        "dark": {
+          "tintColor": "#ffffff"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/black-light-darkcolor-no-tint"
+    },
+    {
+      "id": "black-dark-tint-0",
+      "optics": {
+        "tintColor": "#000000",
+        "dark": {
+          "tint": 0
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/black-dark-tint-0"
+    },
+    {
+      "id": "black-dark-tint-02",
+      "optics": {
+        "tintColor": "#111111",
+        "dark": {
+          "tint": 0.2,
+          "borderAlpha": 0.8
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/black-dark-tint-02"
+    },
+    {
+      "id": "black-light-line-no-dark-tint",
+      "tint": 0.45,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "#fff"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/black-light-line-no-dark-tint"
+    },
+    {
+      "id": "black-black-line-no-dark-tint",
+      "tint": 0,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "#111"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/black-black-line-no-dark-tint"
+    },
+    {
+      "id": "black-light-line-0",
+      "tint": 0.55,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "white",
+          "tint": 0
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/black-light-line-0"
+    },
+    {
+      "id": "black-black-line-02",
+      "tint": 0.55,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "#111",
+          "tint": 0.2
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/black-black-line-02"
+    },
+    {
+      "id": "border-width-only",
+      "optics": {
+        "tintColor": "#222",
+        "borderWidth": 2
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/border-width-only"
+    },
+    {
+      "id": "white-dark-zero",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#fff",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0,
+          "tintColor": "#000"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/white-dark-zero"
+    },
+    {
+      "id": "white-dark-02",
+      "tint": 0.37,
+      "optics": {
+        "tintColor": "white",
+        "dark": {
+          "tint": 0.2,
+          "tintColor": "#222"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/white-dark-02"
+    },
+    {
+      "id": "dark-optics-only",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0.2,
+          "tintColor": "#213141"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/dark-optics-only"
+    },
+    {
+      "id": "dark-optics-white",
+      "tint": 0.47,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0,
+          "tintColor": "#fff"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/dark-optics-white"
+    },
+    {
+      "id": "var-black",
+      "css": "#111",
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/var-black"
+    },
+    {
+      "id": "var-black-zero",
+      "css": "#111",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/var-black-zero"
+    },
+    {
+      "id": "var-black-02",
+      "css": "#111",
+      "optics": {
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0.2,
+          "tintColor": "#fff"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/var-black-02"
+    },
+    {
+      "id": "var-white-top-black",
+      "css": "#fff",
+      "tint": 0.16,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "white",
+          "tint": 0.2
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/var-white-top-black"
+    },
+    {
+      "id": "var-black-top-white",
+      "css": "#000",
+      "tint": 0,
+      "optics": {
+        "tintColor": "white",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0.2
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/var-black-top-white"
+    },
+    {
+      "id": "alpha-color-no-frame",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "rgba(7, 23, 91, 0.5)",
+        "frame": false,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0.2
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "liquid/light/alpha-color-no-frame"
+    },
+    {
+      "id": "default",
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/default"
+    },
+    {
+      "id": "black",
+      "optics": {
+        "tintColor": "#000000"
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/black"
+    },
+    {
+      "id": "black-light-darkcolor-no-tint",
+      "optics": {
+        "tintColor": "#000000",
+        "dark": {
+          "tintColor": "#ffffff"
+        }
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/black-light-darkcolor-no-tint"
+    },
+    {
+      "id": "black-dark-tint-0",
+      "optics": {
+        "tintColor": "#000000",
+        "dark": {
+          "tint": 0
+        }
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/black-dark-tint-0"
+    },
+    {
+      "id": "black-dark-tint-02",
+      "optics": {
+        "tintColor": "#111111",
+        "dark": {
+          "tint": 0.2,
+          "borderAlpha": 0.8
+        }
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/black-dark-tint-02"
+    },
+    {
+      "id": "black-light-line-no-dark-tint",
+      "tint": 0.45,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "#fff"
+        }
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/black-light-line-no-dark-tint"
+    },
+    {
+      "id": "black-black-line-no-dark-tint",
+      "tint": 0,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "#111"
+        }
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/black-black-line-no-dark-tint"
+    },
+    {
+      "id": "black-light-line-0",
+      "tint": 0.55,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "white",
+          "tint": 0
+        }
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/black-light-line-0"
+    },
+    {
+      "id": "black-black-line-02",
+      "tint": 0.55,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "#111",
+          "tint": 0.2
+        }
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/black-black-line-02"
+    },
+    {
+      "id": "border-width-only",
+      "optics": {
+        "tintColor": "#222",
+        "borderWidth": 2
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/border-width-only"
+    },
+    {
+      "id": "white-dark-zero",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#fff",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0,
+          "tintColor": "#000"
+        }
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/white-dark-zero"
+    },
+    {
+      "id": "white-dark-02",
+      "tint": 0.37,
+      "optics": {
+        "tintColor": "white",
+        "dark": {
+          "tint": 0.2,
+          "tintColor": "#222"
+        }
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/white-dark-02"
+    },
+    {
+      "id": "dark-optics-only",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0.2,
+          "tintColor": "#213141"
+        }
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/dark-optics-only"
+    },
+    {
+      "id": "dark-optics-white",
+      "tint": 0.47,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0,
+          "tintColor": "#fff"
+        }
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/dark-optics-white"
+    },
+    {
+      "id": "var-black",
+      "css": "#111",
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/var-black"
+    },
+    {
+      "id": "var-black-zero",
+      "css": "#111",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0
+        }
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/var-black-zero"
+    },
+    {
+      "id": "var-black-02",
+      "css": "#111",
+      "optics": {
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0.2,
+          "tintColor": "#fff"
+        }
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/var-black-02"
+    },
+    {
+      "id": "var-white-top-black",
+      "css": "#fff",
+      "tint": 0.16,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "white",
+          "tint": 0.2
+        }
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/var-white-top-black"
+    },
+    {
+      "id": "var-black-top-white",
+      "css": "#000",
+      "tint": 0,
+      "optics": {
+        "tintColor": "white",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0.2
+        }
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/var-black-top-white"
+    },
+    {
+      "id": "alpha-color-no-frame",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "rgba(7, 23, 91, 0.5)",
+        "frame": false,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0.2
+        }
+      },
+      "bare": false,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "liquid/dark/alpha-color-no-frame"
+    },
+    {
+      "id": "default",
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/default"
+    },
+    {
+      "id": "black",
+      "optics": {
+        "tintColor": "#000000"
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/black"
+    },
+    {
+      "id": "black-light-darkcolor-no-tint",
+      "optics": {
+        "tintColor": "#000000",
+        "dark": {
+          "tintColor": "#ffffff"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/black-light-darkcolor-no-tint"
+    },
+    {
+      "id": "black-dark-tint-0",
+      "optics": {
+        "tintColor": "#000000",
+        "dark": {
+          "tint": 0
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/black-dark-tint-0"
+    },
+    {
+      "id": "black-dark-tint-02",
+      "optics": {
+        "tintColor": "#111111",
+        "dark": {
+          "tint": 0.2,
+          "borderAlpha": 0.8
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/black-dark-tint-02"
+    },
+    {
+      "id": "black-light-line-no-dark-tint",
+      "tint": 0.45,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "#fff"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/black-light-line-no-dark-tint"
+    },
+    {
+      "id": "black-black-line-no-dark-tint",
+      "tint": 0,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "#111"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/black-black-line-no-dark-tint"
+    },
+    {
+      "id": "black-light-line-0",
+      "tint": 0.55,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "white",
+          "tint": 0
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/black-light-line-0"
+    },
+    {
+      "id": "black-black-line-02",
+      "tint": 0.55,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "#111",
+          "tint": 0.2
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/black-black-line-02"
+    },
+    {
+      "id": "border-width-only",
+      "optics": {
+        "tintColor": "#222",
+        "borderWidth": 2
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/border-width-only"
+    },
+    {
+      "id": "white-dark-zero",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#fff",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0,
+          "tintColor": "#000"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/white-dark-zero"
+    },
+    {
+      "id": "white-dark-02",
+      "tint": 0.37,
+      "optics": {
+        "tintColor": "white",
+        "dark": {
+          "tint": 0.2,
+          "tintColor": "#222"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/white-dark-02"
+    },
+    {
+      "id": "dark-optics-only",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0.2,
+          "tintColor": "#213141"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/dark-optics-only"
+    },
+    {
+      "id": "dark-optics-white",
+      "tint": 0.47,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0,
+          "tintColor": "#fff"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/dark-optics-white"
+    },
+    {
+      "id": "var-black",
+      "css": "#111",
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/var-black"
+    },
+    {
+      "id": "var-black-zero",
+      "css": "#111",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/var-black-zero"
+    },
+    {
+      "id": "var-black-02",
+      "css": "#111",
+      "optics": {
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0.2,
+          "tintColor": "#fff"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/var-black-02"
+    },
+    {
+      "id": "var-white-top-black",
+      "css": "#fff",
+      "tint": 0.16,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "white",
+          "tint": 0.2
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/var-white-top-black"
+    },
+    {
+      "id": "var-black-top-white",
+      "css": "#000",
+      "tint": 0,
+      "optics": {
+        "tintColor": "white",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0.2
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/var-black-top-white"
+    },
+    {
+      "id": "alpha-color-no-frame",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "rgba(7, 23, 91, 0.5)",
+        "frame": false,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0.2
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "hybrid",
+      "key": "hybrid/light/alpha-color-no-frame"
+    },
+    {
+      "id": "default",
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/default"
+    },
+    {
+      "id": "black",
+      "optics": {
+        "tintColor": "#000000"
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/black"
+    },
+    {
+      "id": "black-light-darkcolor-no-tint",
+      "optics": {
+        "tintColor": "#000000",
+        "dark": {
+          "tintColor": "#ffffff"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/black-light-darkcolor-no-tint"
+    },
+    {
+      "id": "black-dark-tint-0",
+      "optics": {
+        "tintColor": "#000000",
+        "dark": {
+          "tint": 0
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/black-dark-tint-0"
+    },
+    {
+      "id": "black-dark-tint-02",
+      "optics": {
+        "tintColor": "#111111",
+        "dark": {
+          "tint": 0.2,
+          "borderAlpha": 0.8
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/black-dark-tint-02"
+    },
+    {
+      "id": "black-light-line-no-dark-tint",
+      "tint": 0.45,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "#fff"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/black-light-line-no-dark-tint"
+    },
+    {
+      "id": "black-black-line-no-dark-tint",
+      "tint": 0,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "#111"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/black-black-line-no-dark-tint"
+    },
+    {
+      "id": "black-light-line-0",
+      "tint": 0.55,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "white",
+          "tint": 0
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/black-light-line-0"
+    },
+    {
+      "id": "black-black-line-02",
+      "tint": 0.55,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "#111",
+          "tint": 0.2
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/black-black-line-02"
+    },
+    {
+      "id": "border-width-only",
+      "optics": {
+        "tintColor": "#222",
+        "borderWidth": 2
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/border-width-only"
+    },
+    {
+      "id": "white-dark-zero",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#fff",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0,
+          "tintColor": "#000"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/white-dark-zero"
+    },
+    {
+      "id": "white-dark-02",
+      "tint": 0.37,
+      "optics": {
+        "tintColor": "white",
+        "dark": {
+          "tint": 0.2,
+          "tintColor": "#222"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/white-dark-02"
+    },
+    {
+      "id": "dark-optics-only",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0.2,
+          "tintColor": "#213141"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/dark-optics-only"
+    },
+    {
+      "id": "dark-optics-white",
+      "tint": 0.47,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0,
+          "tintColor": "#fff"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/dark-optics-white"
+    },
+    {
+      "id": "var-black",
+      "css": "#111",
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/var-black"
+    },
+    {
+      "id": "var-black-zero",
+      "css": "#111",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/var-black-zero"
+    },
+    {
+      "id": "var-black-02",
+      "css": "#111",
+      "optics": {
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0.2,
+          "tintColor": "#fff"
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/var-black-02"
+    },
+    {
+      "id": "var-white-top-black",
+      "css": "#fff",
+      "tint": 0.16,
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#000",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tintColor": "white",
+          "tint": 0.2
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/var-white-top-black"
+    },
+    {
+      "id": "var-black-top-white",
+      "css": "#000",
+      "tint": 0,
+      "optics": {
+        "tintColor": "white",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0.2
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/var-black-top-white"
+    },
+    {
+      "id": "alpha-color-no-frame",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "rgba(7, 23, 91, 0.5)",
+        "frame": false,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0.2
+        }
+      },
+      "bare": false,
+      "theme": "light",
+      "surface": "frosted",
+      "key": "frosted/light/alpha-color-no-frame"
+    },
+    {
+      "id": "default",
+      "bare": true,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "default-provider/light/default"
+    },
+    {
+      "id": "black",
+      "optics": {
+        "tintColor": "#000000"
+      },
+      "bare": true,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "default-provider/light/black"
+    },
+    {
+      "id": "black-dark-tint-02",
+      "optics": {
+        "tintColor": "#111111",
+        "dark": {
+          "tint": 0.2,
+          "borderAlpha": 0.8
+        }
+      },
+      "bare": true,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "default-provider/light/black-dark-tint-02"
+    },
+    {
+      "id": "white-dark-zero",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#fff",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0,
+          "tintColor": "#000"
+        }
+      },
+      "bare": true,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "default-provider/light/white-dark-zero"
+    },
+    {
+      "id": "var-black-zero",
+      "css": "#111",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0
+        }
+      },
+      "bare": true,
+      "theme": "light",
+      "surface": "liquid",
+      "key": "default-provider/light/var-black-zero"
+    },
+    {
+      "id": "default",
+      "bare": true,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "default-provider/dark/default"
+    },
+    {
+      "id": "black",
+      "optics": {
+        "tintColor": "#000000"
+      },
+      "bare": true,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "default-provider/dark/black"
+    },
+    {
+      "id": "black-dark-tint-02",
+      "optics": {
+        "tintColor": "#111111",
+        "dark": {
+          "tint": 0.2,
+          "borderAlpha": 0.8
+        }
+      },
+      "bare": true,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "default-provider/dark/black-dark-tint-02"
+    },
+    {
+      "id": "white-dark-zero",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "tintColor": "#fff",
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0,
+          "tintColor": "#000"
+        }
+      },
+      "bare": true,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "default-provider/dark/white-dark-zero"
+    },
+    {
+      "id": "var-black-zero",
+      "css": "#111",
+      "optics": {
+        "borderColor": "#006699",
+        "borderWidth": 2,
+        "borderAlpha": 0.35,
+        "outlineColor": "#20a884",
+        "outlineAlpha": 0.65,
+        "outlineWidth": 1.4,
+        "dark": {
+          "borderColor": "#ff8800",
+          "borderAlpha": 0.8,
+          "outlineColor": "#bbccee",
+          "outlineAlpha": 0.22,
+          "tint": 0
+        }
+      },
+      "bare": true,
+      "theme": "dark",
+      "surface": "liquid",
+      "key": "default-provider/dark/var-black-zero"
+    }
+  ],
+  "expected": 450,
+  "pulse": true,
+  "started": "2026-12-26T22:40:27.139Z",
+  "compare": "All serialized lens fields, displayed canvas dimensions, data-glass-tone and computed text colour. Painter identities match by presence. No comparison of frame counters.",
+  "runs": {
+    "baseline": {
+      "log": "D:\\code\\LiquidGlass-Vue\\perf\\results\\stages-10-15-20261227\\13\\light-final\\baseline.json",
+      "count": 450,
+      "errors": [],
+      "console": [],
+      "glErrors": [],
+      "valid": true
+    },
+    "candidate": {
+      "log": "D:\\code\\LiquidGlass-Vue\\perf\\results\\stages-10-15-20261227\\13\\light-final\\candidate.json",
+      "count": 450,
+      "errors": [],
+      "console": [],
+      "glErrors": [],
+      "valid": true
+    }
+  },
+  "pairs": [
+    {
+      "id": "dialog/liquid/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/light/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/liquid/dark/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/hybrid/light/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/frosted/light/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/default-provider/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/default-provider/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/default-provider/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/default-provider/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/default-provider/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/default-provider/dark/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/default-provider/dark/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/default-provider/dark/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/default-provider/dark/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "dialog/default-provider/dark/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/light/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/liquid/dark/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/hybrid/light/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/frosted/light/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/default-provider/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/default-provider/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/default-provider/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/default-provider/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/default-provider/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/default-provider/dark/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/default-provider/dark/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/default-provider/dark/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/default-provider/dark/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "toast/default-provider/dark/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/light/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/liquid/dark/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/hybrid/light/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/frosted/light/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/default-provider/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/default-provider/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/default-provider/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/default-provider/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/default-provider/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/default-provider/dark/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/default-provider/dark/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/default-provider/dark/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/default-provider/dark/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "accordion/default-provider/dark/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/light/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/liquid/dark/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/hybrid/light/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/frosted/light/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/default-provider/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/default-provider/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/default-provider/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/default-provider/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/default-provider/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/default-provider/dark/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/default-provider/dark/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/default-provider/dark/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/default-provider/dark/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "tiles/default-provider/dark/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/light/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/liquid/dark/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/hybrid/light/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/black-light-darkcolor-no-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/black-dark-tint-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/black-light-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/black-black-line-no-dark-tint",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/black-light-line-0",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/black-black-line-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/border-width-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/white-dark-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/dark-optics-only",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/dark-optics-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/var-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/var-black-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/var-white-top-black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/var-black-top-white",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/frosted/light/alpha-color-no-frame",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/default-provider/light/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/default-provider/light/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/default-provider/light/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/default-provider/light/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/default-provider/light/var-black-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/default-provider/dark/default",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/default-provider/dark/black",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/default-provider/dark/black-dark-tint-02",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/default-provider/dark/white-dark-zero",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "id": "alert/default-provider/dark/var-black-zero",
+      "ok": true,
+      "diffs": []
+    }
+  ],
+  "errors": [],
+  "valid": true,
+  "profile": {
+    "width": 393,
+    "height": 780,
+    "dpr": 2,
+    "cpu": 6,
+    "userAgent": "Mozilla/5.0 (Linux; Android 13; M2101K6G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+  },
+  "summary": {
+    "total": 450,
+    "matched": 450,
+    "failed": 0,
+    "differencesByField": {},
+    "first": []
+  },
+  "finished": "2026-12-26T22:41:50.100Z"
+}

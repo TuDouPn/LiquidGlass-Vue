@@ -1,0 +1,9066 @@
+{
+  "summary": {
+    "pages": 25,
+    "rounds": 4,
+    "total": 200,
+    "issues": 0,
+    "missing": 0,
+    "warningsAndErrors": 0,
+    "partial": 2,
+    "collected": 0,
+    "verifiedPages": 25,
+    "overA": 10,
+    "overB": 13,
+    "lower": 340,
+    "higher": 268
+  },
+  "issues": [],
+  "missing": [],
+  "incomplete": [
+    {
+      "key": "button@2x",
+      "metric": "input.toDraw",
+      "a": 1916.3,
+      "aMad": 18.3,
+      "b": 38,
+      "bMad": 0,
+      "delta": -1878.3,
+      "bar": 95.815,
+      "down": 3,
+      "up": 0,
+      "n": 3,
+      "verdict": "gain"
+    },
+    {
+      "key": "button@2x",
+      "metric": "input.toFrame",
+      "a": 1888.3,
+      "aMad": 9.4,
+      "b": 41.85,
+      "bMad": 3.55,
+      "delta": -1846.45,
+      "bar": 94.415,
+      "down": 2,
+      "up": 0,
+      "n": 2,
+      "verdict": "gain"
+    }
+  ],
+  "coverage": {
+    "a": {
+      "outcomes": 100,
+      "frames": 63961,
+      "missingInputTimes": [
+        "button@2x-01.json",
+        "button@2x-03.json",
+        "date-reel@2x-00.json",
+        "date-reel@2x-01.json",
+        "date-reel@2x-02.json",
+        "date-reel@2x-03.json"
+      ],
+      "noDraws": [
+        "button@2x-01.json",
+        "button@2x-03.json",
+        "date-reel@2x-00.json",
+        "date-reel@2x-01.json",
+        "date-reel@2x-02.json",
+        "date-reel@2x-03.json"
+      ],
+      "withoutViewport": [],
+      "overflow": [
+        "search@2x-00.json",
+        "search@2x-01.json",
+        "search@2x-02.json",
+        "search@2x-03.json"
+      ]
+    },
+    "b": {
+      "outcomes": 100,
+      "frames": 64692,
+      "missingInputTimes": [
+        "date-reel@2x-00.json",
+        "date-reel@2x-01.json",
+        "date-reel@2x-02.json",
+        "date-reel@2x-03.json"
+      ],
+      "noDraws": [
+        "date-reel@2x-00.json",
+        "date-reel@2x-01.json",
+        "date-reel@2x-02.json",
+        "date-reel@2x-03.json"
+      ],
+      "withoutViewport": [],
+      "overflow": []
+    }
+  },
+  "ledger": [
+    {
+      "name": "home@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 108,
+      "draws": 723,
+      "contexts": 4,
+      "collected": 0,
+      "firstGlass": 2240.9,
+      "toDraw": 160,
+      "toFrame": 97.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "0"
+        },
+        "path": "/",
+        "slug": "home"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 0,
+        "finalY": 0
+      },
+      "ok": true
+    },
+    {
+      "name": "home@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 109,
+      "draws": 726,
+      "contexts": 4,
+      "collected": 0,
+      "firstGlass": 2042.1,
+      "toDraw": 140.2,
+      "toFrame": 43.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "0"
+        },
+        "path": "/",
+        "slug": "home"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 0,
+        "finalY": 0
+      },
+      "ok": true
+    },
+    {
+      "name": "home@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 103,
+      "draws": 691,
+      "contexts": 4,
+      "collected": 0,
+      "firstGlass": 2207.1,
+      "toDraw": 127.4,
+      "toFrame": 44.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "0"
+        },
+        "path": "/",
+        "slug": "home"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 0,
+        "finalY": 0
+      },
+      "ok": true
+    },
+    {
+      "name": "home@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 110,
+      "draws": 733,
+      "contexts": 4,
+      "collected": 0,
+      "firstGlass": 2213.6,
+      "toDraw": 97.7,
+      "toFrame": 41.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "0"
+        },
+        "path": "/",
+        "slug": "home"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 0,
+        "finalY": 0
+      },
+      "ok": true
+    },
+    {
+      "name": "home@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 103,
+      "draws": 695,
+      "contexts": 4,
+      "collected": 0,
+      "firstGlass": 2219.5,
+      "toDraw": 130.7,
+      "toFrame": 62.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "0"
+        },
+        "path": "/",
+        "slug": "home"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 0,
+        "finalY": 0
+      },
+      "ok": true
+    },
+    {
+      "name": "home@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 108,
+      "draws": 717,
+      "contexts": 4,
+      "collected": 0,
+      "firstGlass": 2098.6,
+      "toDraw": 141.4,
+      "toFrame": 40.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "0"
+        },
+        "path": "/",
+        "slug": "home"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 0,
+        "finalY": 0
+      },
+      "ok": true
+    },
+    {
+      "name": "home@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 106,
+      "draws": 706,
+      "contexts": 4,
+      "collected": 0,
+      "firstGlass": 2093.9,
+      "toDraw": 161,
+      "toFrame": 74.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "0"
+        },
+        "path": "/",
+        "slug": "home"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 0,
+        "finalY": 0
+      },
+      "ok": true
+    },
+    {
+      "name": "home@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 100,
+      "draws": 683,
+      "contexts": 4,
+      "collected": 0,
+      "firstGlass": 2164.9,
+      "toDraw": 127.7,
+      "toFrame": 66.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "0"
+        },
+        "path": "/",
+        "slug": "home"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 0,
+        "finalY": 0
+      },
+      "ok": true
+    },
+    {
+      "name": "components@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 480,
+      "draws": 11,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2896.6,
+      "toDraw": 269.3,
+      "toFrame": 282.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "scrollY": 4321
+        },
+        "path": "/components",
+        "slug": "components"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 3736,
+        "finalY": 4321
+      },
+      "ok": true
+    },
+    {
+      "name": "components@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 505,
+      "draws": 11,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2758.5,
+      "toDraw": 294.3,
+      "toFrame": 316.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "scrollY": 4321
+        },
+        "path": "/components",
+        "slug": "components"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 3736,
+        "finalY": 4321
+      },
+      "ok": true
+    },
+    {
+      "name": "components@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 449,
+      "draws": 88,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2801.7,
+      "toDraw": 369.7,
+      "toFrame": 433.1,
+      "verification": {
+        "ok": true,
+        "state": {
+          "scrollY": 4321
+        },
+        "path": "/components",
+        "slug": "components"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 3736,
+        "finalY": 4321
+      },
+      "ok": true
+    },
+    {
+      "name": "components@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 480,
+      "draws": 11,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2917.6,
+      "toDraw": 248.8,
+      "toFrame": 263.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "scrollY": 4321
+        },
+        "path": "/components",
+        "slug": "components"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 3736,
+        "finalY": 4321
+      },
+      "ok": true
+    },
+    {
+      "name": "components@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 490,
+      "draws": 11,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2909.3,
+      "toDraw": 272.8,
+      "toFrame": 289.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "scrollY": 4321
+        },
+        "path": "/components",
+        "slug": "components"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 3736,
+        "finalY": 4321
+      },
+      "ok": true
+    },
+    {
+      "name": "components@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 470,
+      "draws": 88,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2753.1,
+      "toDraw": 349,
+      "toFrame": 415.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "scrollY": 4321
+        },
+        "path": "/components",
+        "slug": "components"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 3736,
+        "finalY": 4321
+      },
+      "ok": true
+    },
+    {
+      "name": "components@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 478,
+      "draws": 84,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2911.5,
+      "toDraw": 376.7,
+      "toFrame": 439.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "scrollY": 4321
+        },
+        "path": "/components",
+        "slug": "components"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 3736,
+        "finalY": 4321
+      },
+      "ok": true
+    },
+    {
+      "name": "components@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 468,
+      "draws": 11,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2846.4,
+      "toDraw": 269.1,
+      "toFrame": 283.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "scrollY": 4321
+        },
+        "path": "/components",
+        "slug": "components"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 3736,
+        "finalY": 4321
+      },
+      "ok": true
+    },
+    {
+      "name": "button@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 555,
+      "draws": 1,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4118.1,
+      "toDraw": 1898,
+      "toFrame": 1878.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "label": "Pause Pause"
+        },
+        "path": "/components/button",
+        "slug": "button"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 540,
+        "finalY": 540
+      },
+      "ok": true
+    },
+    {
+      "name": "button@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 540,
+      "draws": 412,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2825.8,
+      "toDraw": 38,
+      "toFrame": 45.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "label": "Pause Pause"
+        },
+        "path": "/components/button",
+        "slug": "button"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 540,
+        "finalY": 540
+      },
+      "ok": true
+    },
+    {
+      "name": "button@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 550,
+      "draws": 416,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2840.4,
+      "toDraw": 38,
+      "toFrame": 44.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "label": "Pause Pause"
+        },
+        "path": "/components/button",
+        "slug": "button"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 540,
+        "finalY": 540
+      },
+      "ok": true
+    },
+    {
+      "name": "button@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 568,
+      "draws": 0,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4164.1,
+      "toDraw": 1970,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "label": "Pause Pause"
+        },
+        "path": "/components/button",
+        "slug": "button"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 540,
+        "finalY": 540
+      },
+      "ok": true
+    },
+    {
+      "name": "button@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 559,
+      "draws": 1,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4143.7,
+      "toDraw": 1916.3,
+      "toFrame": 1897.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "label": "Pause Pause"
+        },
+        "path": "/components/button",
+        "slug": "button"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 540,
+        "finalY": 540
+      },
+      "ok": true
+    },
+    {
+      "name": "button@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 507,
+      "draws": 358,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2704.5,
+      "toDraw": 31.4,
+      "toFrame": 38.3,
+      "verification": {
+        "ok": true,
+        "state": {
+          "label": "Pause Pause"
+        },
+        "path": "/components/button",
+        "slug": "button"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 540,
+        "finalY": 540
+      },
+      "ok": true
+    },
+    {
+      "name": "button@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 540,
+      "draws": 409,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2679.4,
+      "toDraw": 36,
+      "toFrame": 39.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "label": "Pause Pause"
+        },
+        "path": "/components/button",
+        "slug": "button"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 540,
+        "finalY": 540
+      },
+      "ok": true
+    },
+    {
+      "name": "button@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 563,
+      "draws": 0,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4185.1,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "label": "Pause Pause"
+        },
+        "path": "/components/button",
+        "slug": "button"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 540,
+        "finalY": 540
+      },
+      "ok": true
+    },
+    {
+      "name": "action-button@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 474,
+      "draws": 267,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4083.7,
+      "toDraw": 2023.2,
+      "toFrame": 1995.1,
+      "verification": {
+        "ok": true,
+        "state": {
+          "phase": "idle",
+          "status": ""
+        },
+        "path": "/components/action-button",
+        "slug": "action-button"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "action-button@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 463,
+      "draws": 376,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2531.1,
+      "toDraw": 1114.2,
+      "toFrame": 1085.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "phase": "idle",
+          "status": ""
+        },
+        "path": "/components/action-button",
+        "slug": "action-button"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "action-button@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 483,
+      "draws": 420,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2514.5,
+      "toDraw": 1071.6,
+      "toFrame": 1029.3,
+      "verification": {
+        "ok": true,
+        "state": {
+          "phase": "idle",
+          "status": ""
+        },
+        "path": "/components/action-button",
+        "slug": "action-button"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "action-button@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 466,
+      "draws": 249,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4062,
+      "toDraw": 2077.5,
+      "toFrame": 2043.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "phase": "idle",
+          "status": ""
+        },
+        "path": "/components/action-button",
+        "slug": "action-button"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "action-button@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 468,
+      "draws": 255,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4121.5,
+      "toDraw": 2066.2,
+      "toFrame": 2047.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "phase": "idle",
+          "status": ""
+        },
+        "path": "/components/action-button",
+        "slug": "action-button"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "action-button@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 477,
+      "draws": 392,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2639.4,
+      "toDraw": 1118.7,
+      "toFrame": 1090.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "phase": "idle",
+          "status": ""
+        },
+        "path": "/components/action-button",
+        "slug": "action-button"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "action-button@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 483,
+      "draws": 423,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2686.5,
+      "toDraw": 1052.2,
+      "toFrame": 1010.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "phase": "idle",
+          "status": ""
+        },
+        "path": "/components/action-button",
+        "slug": "action-button"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "action-button@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 466,
+      "draws": 261,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4082.4,
+      "toDraw": 1953.7,
+      "toFrame": 1921.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "phase": "idle",
+          "status": ""
+        },
+        "path": "/components/action-button",
+        "slug": "action-button"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "tabs@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 640,
+      "draws": 691,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4156.1,
+      "toDraw": 89,
+      "toFrame": 88.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "selected": "Day",
+          "counter": "7.4"
+        },
+        "path": "/components/tabs",
+        "slug": "tabs"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "tabs@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 632,
+      "draws": 727,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2807.9,
+      "toDraw": 144.2,
+      "toFrame": 223.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "selected": "Day",
+          "counter": "7.4"
+        },
+        "path": "/components/tabs",
+        "slug": "tabs"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "tabs@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 626,
+      "draws": 676,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2693.7,
+      "toDraw": 131,
+      "toFrame": 191.2,
+      "verification": {
+        "ok": true,
+        "state": {
+          "selected": "Day",
+          "counter": "7.4"
+        },
+        "path": "/components/tabs",
+        "slug": "tabs"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "tabs@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 635,
+      "draws": 703,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4173,
+      "toDraw": 91.6,
+      "toFrame": 91.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "selected": "Day",
+          "counter": "7.4"
+        },
+        "path": "/components/tabs",
+        "slug": "tabs"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "tabs@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 639,
+      "draws": 738,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4024.3,
+      "toDraw": 122,
+      "toFrame": 204.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "selected": "Day",
+          "counter": "7.4"
+        },
+        "path": "/components/tabs",
+        "slug": "tabs"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "tabs@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 626,
+      "draws": 690,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2569.6,
+      "toDraw": 123.7,
+      "toFrame": 206.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "selected": "Day",
+          "counter": "7.4"
+        },
+        "path": "/components/tabs",
+        "slug": "tabs"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "tabs@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 625,
+      "draws": 701,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2668.4,
+      "toDraw": 149.9,
+      "toFrame": 247,
+      "verification": {
+        "ok": true,
+        "state": {
+          "selected": "Day",
+          "counter": "7.4"
+        },
+        "path": "/components/tabs",
+        "slug": "tabs"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "tabs@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 620,
+      "draws": 670,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4207.5,
+      "toDraw": 135.3,
+      "toFrame": 228.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "selected": "Day",
+          "counter": "7.4"
+        },
+        "path": "/components/tabs",
+        "slug": "tabs"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "badge@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 0,
+      "frames": 946,
+      "draws": 947,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 6166.9,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "painted": true
+        },
+        "path": "/components/badge",
+        "slug": "badge"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "badge@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 0,
+      "frames": 929,
+      "draws": 930,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3805.6,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "painted": true
+        },
+        "path": "/components/badge",
+        "slug": "badge"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "badge@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 0,
+      "frames": 940,
+      "draws": 941,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3831.3,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "painted": true
+        },
+        "path": "/components/badge",
+        "slug": "badge"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "badge@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 0,
+      "frames": 919,
+      "draws": 920,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 6141.5,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "painted": true
+        },
+        "path": "/components/badge",
+        "slug": "badge"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "badge@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 0,
+      "frames": 947,
+      "draws": 948,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 6148.7,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "painted": true
+        },
+        "path": "/components/badge",
+        "slug": "badge"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "badge@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 0,
+      "frames": 957,
+      "draws": 958,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3729.8,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "painted": true
+        },
+        "path": "/components/badge",
+        "slug": "badge"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "badge@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 0,
+      "frames": 942,
+      "draws": 943,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3763,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "painted": true
+        },
+        "path": "/components/badge",
+        "slug": "badge"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "badge@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 0,
+      "frames": 938,
+      "draws": 939,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 6183.4,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "painted": true
+        },
+        "path": "/components/badge",
+        "slug": "badge"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "slide-to-confirm@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 409,
+      "draws": 310,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4209.3,
+      "toDraw": 45.2,
+      "toFrame": 55.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "message": "Alarm stopped"
+        },
+        "path": "/components/slide-to-confirm",
+        "slug": "slide-to-confirm"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "slide-to-confirm@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 415,
+      "draws": 315,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2750.1,
+      "toDraw": 49.2,
+      "toFrame": 59.2,
+      "verification": {
+        "ok": true,
+        "state": {
+          "message": "Alarm stopped"
+        },
+        "path": "/components/slide-to-confirm",
+        "slug": "slide-to-confirm"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "slide-to-confirm@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 386,
+      "draws": 414,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2624,
+      "toDraw": 41.2,
+      "toFrame": 51,
+      "verification": {
+        "ok": true,
+        "state": {
+          "message": "Alarm stopped"
+        },
+        "path": "/components/slide-to-confirm",
+        "slug": "slide-to-confirm"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "slide-to-confirm@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 424,
+      "draws": 325,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4138.3,
+      "toDraw": 45.8,
+      "toFrame": 53.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "message": "Alarm stopped"
+        },
+        "path": "/components/slide-to-confirm",
+        "slug": "slide-to-confirm"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "slide-to-confirm@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 426,
+      "draws": 325,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4209.9,
+      "toDraw": 45.9,
+      "toFrame": 57.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "message": "Alarm stopped"
+        },
+        "path": "/components/slide-to-confirm",
+        "slug": "slide-to-confirm"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "slide-to-confirm@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 423,
+      "draws": 322,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2500.9,
+      "toDraw": 46.2,
+      "toFrame": 53.3,
+      "verification": {
+        "ok": true,
+        "state": {
+          "message": "Alarm stopped"
+        },
+        "path": "/components/slide-to-confirm",
+        "slug": "slide-to-confirm"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "slide-to-confirm@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 383,
+      "draws": 420,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2642,
+      "toDraw": 32.3,
+      "toFrame": 38.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "message": "Alarm stopped"
+        },
+        "path": "/components/slide-to-confirm",
+        "slug": "slide-to-confirm"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "slide-to-confirm@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 421,
+      "draws": 323,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4066.9,
+      "toDraw": 50.7,
+      "toFrame": 58.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "message": "Alarm stopped"
+        },
+        "path": "/components/slide-to-confirm",
+        "slug": "slide-to-confirm"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "card@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 0,
+      "frames": 143,
+      "draws": 559,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4191.5,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "cards": [
+            true,
+            true
+          ]
+        },
+        "path": "/components/card",
+        "slug": "card"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "card@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 0,
+      "frames": 133,
+      "draws": 518,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2513.6,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "cards": [
+            true,
+            true
+          ]
+        },
+        "path": "/components/card",
+        "slug": "card"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "card@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 0,
+      "frames": 135,
+      "draws": 526,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2574.1,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "cards": [
+            true,
+            true
+          ]
+        },
+        "path": "/components/card",
+        "slug": "card"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "card@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 0,
+      "frames": 147,
+      "draws": 575,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4086.9,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "cards": [
+            true,
+            true
+          ]
+        },
+        "path": "/components/card",
+        "slug": "card"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "card@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 0,
+      "frames": 150,
+      "draws": 587,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4024.7,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "cards": [
+            true,
+            true
+          ]
+        },
+        "path": "/components/card",
+        "slug": "card"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "card@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 0,
+      "frames": 136,
+      "draws": 530,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2639.1,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "cards": [
+            true,
+            true
+          ]
+        },
+        "path": "/components/card",
+        "slug": "card"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "card@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 0,
+      "frames": 142,
+      "draws": 554,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2624.8,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "cards": [
+            true,
+            true
+          ]
+        },
+        "path": "/components/card",
+        "slug": "card"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "card@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 0,
+      "frames": 144,
+      "draws": 562,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4205,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "cards": [
+            true,
+            true
+          ]
+        },
+        "path": "/components/card",
+        "slug": "card"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "carousel@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 558,
+      "draws": 236,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3954.4,
+      "toDraw": 98,
+      "toFrame": 47.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "selected": "3"
+        },
+        "path": "/components/carousel",
+        "slug": "carousel"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "carousel@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 538,
+      "draws": 743,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2733.7,
+      "toDraw": 65.5,
+      "toFrame": 104.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "selected": "3"
+        },
+        "path": "/components/carousel",
+        "slug": "carousel"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "carousel@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 535,
+      "draws": 802,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2754.6,
+      "toDraw": 67.3,
+      "toFrame": 117.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "selected": "3"
+        },
+        "path": "/components/carousel",
+        "slug": "carousel"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "carousel@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 561,
+      "draws": 307,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4049.5,
+      "toDraw": 102.3,
+      "toFrame": 50,
+      "verification": {
+        "ok": true,
+        "state": {
+          "selected": "3"
+        },
+        "path": "/components/carousel",
+        "slug": "carousel"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "carousel@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 552,
+      "draws": 279,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4086.6,
+      "toDraw": 94.8,
+      "toFrame": 43.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "selected": "3"
+        },
+        "path": "/components/carousel",
+        "slug": "carousel"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "carousel@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 523,
+      "draws": 825,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2634.2,
+      "toDraw": 69.7,
+      "toFrame": 141.2,
+      "verification": {
+        "ok": true,
+        "state": {
+          "selected": "3"
+        },
+        "path": "/components/carousel",
+        "slug": "carousel"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "carousel@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 520,
+      "draws": 811,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2721.1,
+      "toDraw": 68.2,
+      "toFrame": 120.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "selected": "3"
+        },
+        "path": "/components/carousel",
+        "slug": "carousel"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "carousel@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 549,
+      "draws": 278,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4122.4,
+      "toDraw": 112.6,
+      "toFrame": 60.2,
+      "verification": {
+        "ok": true,
+        "state": {
+          "selected": "3"
+        },
+        "path": "/components/carousel",
+        "slug": "carousel"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "slider@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 778,
+      "draws": 428,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 4280.8,
+      "toDraw": 16.4,
+      "toFrame": 15.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "83",
+          "counter": "83"
+        },
+        "path": "/components/slider",
+        "slug": "slider"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "slider@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 780,
+      "draws": 428,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 3149.1,
+      "toDraw": 14.7,
+      "toFrame": 15,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "83",
+          "counter": "83"
+        },
+        "path": "/components/slider",
+        "slug": "slider"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "slider@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 761,
+      "draws": 410,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 3125.5,
+      "toDraw": 19.3,
+      "toFrame": 20.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "83",
+          "counter": "83"
+        },
+        "path": "/components/slider",
+        "slug": "slider"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "slider@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 766,
+      "draws": 411,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 4201.3,
+      "toDraw": 18.3,
+      "toFrame": 19.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "83",
+          "counter": "83"
+        },
+        "path": "/components/slider",
+        "slug": "slider"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "slider@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 779,
+      "draws": 427,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 4146,
+      "toDraw": 18.8,
+      "toFrame": 20.1,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "83",
+          "counter": "83"
+        },
+        "path": "/components/slider",
+        "slug": "slider"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "slider@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 759,
+      "draws": 408,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 3197.4,
+      "toDraw": 21.2,
+      "toFrame": 23.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "83",
+          "counter": "83"
+        },
+        "path": "/components/slider",
+        "slug": "slider"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "slider@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 776,
+      "draws": 425,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 3123.4,
+      "toDraw": 14.5,
+      "toFrame": 15.2,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "83",
+          "counter": "83"
+        },
+        "path": "/components/slider",
+        "slug": "slider"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "slider@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 687,
+      "draws": 335,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 4211.5,
+      "toDraw": 17.9,
+      "toFrame": 18.1,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "83",
+          "counter": "83"
+        },
+        "path": "/components/slider",
+        "slug": "slider"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "switch@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 1012,
+      "draws": 665,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4130.4,
+      "toDraw": 14.5,
+      "toFrame": 14.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/components/switch",
+        "slug": "switch"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "switch@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 997,
+      "draws": 652,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3155.3,
+      "toDraw": 12.4,
+      "toFrame": 12.1,
+      "verification": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/components/switch",
+        "slug": "switch"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "switch@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 1012,
+      "draws": 665,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3152.2,
+      "toDraw": 13.5,
+      "toFrame": 12.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/components/switch",
+        "slug": "switch"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "switch@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 1010,
+      "draws": 666,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4312.1,
+      "toDraw": 13.5,
+      "toFrame": 12.3,
+      "verification": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/components/switch",
+        "slug": "switch"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "switch@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 1006,
+      "draws": 661,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4248.1,
+      "toDraw": 13.6,
+      "toFrame": 13.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/components/switch",
+        "slug": "switch"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "switch@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 996,
+      "draws": 650,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3169.8,
+      "toDraw": 11.7,
+      "toFrame": 12.1,
+      "verification": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/components/switch",
+        "slug": "switch"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "switch@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 1007,
+      "draws": 661,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3221.4,
+      "toDraw": 15.1,
+      "toFrame": 15.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/components/switch",
+        "slug": "switch"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "switch@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 1008,
+      "draws": 661,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4153.4,
+      "toDraw": 13,
+      "toFrame": 12,
+      "verification": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/components/switch",
+        "slug": "switch"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "checkbox@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 994,
+      "draws": 490,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4262.5,
+      "toDraw": 11.2,
+      "toFrame": 11.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/components/checkbox",
+        "slug": "checkbox"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "checkbox@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 998,
+      "draws": 493,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3167.3,
+      "toDraw": 11.6,
+      "toFrame": 11.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/components/checkbox",
+        "slug": "checkbox"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "checkbox@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 985,
+      "draws": 484,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3130.9,
+      "toDraw": 17.3,
+      "toFrame": 17.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/components/checkbox",
+        "slug": "checkbox"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "checkbox@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 1006,
+      "draws": 496,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4155.5,
+      "toDraw": 10,
+      "toFrame": 9.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/components/checkbox",
+        "slug": "checkbox"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "checkbox@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 1000,
+      "draws": 493,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4125.5,
+      "toDraw": 13.2,
+      "toFrame": 13.3,
+      "verification": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/components/checkbox",
+        "slug": "checkbox"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "checkbox@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 1001,
+      "draws": 496,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3160.5,
+      "toDraw": 16.2,
+      "toFrame": 17.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/components/checkbox",
+        "slug": "checkbox"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "checkbox@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 992,
+      "draws": 488,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3151.9,
+      "toDraw": 13.2,
+      "toFrame": 13.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/components/checkbox",
+        "slug": "checkbox"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "checkbox@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 1008,
+      "draws": 499,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4213.8,
+      "toDraw": 11.9,
+      "toFrame": 12.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/components/checkbox",
+        "slug": "checkbox"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "radio@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 940,
+      "draws": 752,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4250.5,
+      "toDraw": 12.9,
+      "toFrame": 12.2,
+      "verification": {
+        "ok": true,
+        "checked": [
+          false,
+          false,
+          true
+        ],
+        "ready": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 500,
+        "finalY": 500
+      },
+      "ok": true
+    },
+    {
+      "name": "radio@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 943,
+      "draws": 766,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3138.5,
+      "toDraw": 15.8,
+      "toFrame": 17.5,
+      "verification": {
+        "ok": true,
+        "checked": [
+          false,
+          false,
+          true
+        ],
+        "ready": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 500,
+        "finalY": 500
+      },
+      "ok": true
+    },
+    {
+      "name": "radio@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 931,
+      "draws": 744,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3226.1,
+      "toDraw": 15.2,
+      "toFrame": 14.3,
+      "verification": {
+        "ok": true,
+        "checked": [
+          false,
+          false,
+          true
+        ],
+        "ready": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 500,
+        "finalY": 500
+      },
+      "ok": true
+    },
+    {
+      "name": "radio@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 945,
+      "draws": 762,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4314.9,
+      "toDraw": 10.9,
+      "toFrame": 12.1,
+      "verification": {
+        "ok": true,
+        "checked": [
+          false,
+          false,
+          true
+        ],
+        "ready": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 500,
+        "finalY": 500
+      },
+      "ok": true
+    },
+    {
+      "name": "radio@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 935,
+      "draws": 747,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4279,
+      "toDraw": 10,
+      "toFrame": 9.8,
+      "verification": {
+        "ok": true,
+        "checked": [
+          false,
+          false,
+          true
+        ],
+        "ready": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 500,
+        "finalY": 500
+      },
+      "ok": true
+    },
+    {
+      "name": "radio@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 927,
+      "draws": 735,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3208.3,
+      "toDraw": 14.9,
+      "toFrame": 16.6,
+      "verification": {
+        "ok": true,
+        "checked": [
+          false,
+          false,
+          true
+        ],
+        "ready": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 500,
+        "finalY": 500
+      },
+      "ok": true
+    },
+    {
+      "name": "radio@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 938,
+      "draws": 748,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3162.7,
+      "toDraw": 13.9,
+      "toFrame": 14.9,
+      "verification": {
+        "ok": true,
+        "checked": [
+          false,
+          false,
+          true
+        ],
+        "ready": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 500,
+        "finalY": 500
+      },
+      "ok": true
+    },
+    {
+      "name": "radio@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 929,
+      "draws": 739,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4256,
+      "toDraw": 11,
+      "toFrame": 13.3,
+      "verification": {
+        "ok": true,
+        "checked": [
+          false,
+          false,
+          true
+        ],
+        "ready": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 500,
+        "finalY": 500
+      },
+      "ok": true
+    },
+    {
+      "name": "select@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 328,
+      "draws": 155,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2477,
+      "toDraw": 37.1,
+      "toFrame": 42.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "express",
+          "label": "Next-day delivery"
+        },
+        "path": "/components/select",
+        "slug": "select"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "select@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 490,
+      "draws": 265,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2044.1,
+      "toDraw": 55.5,
+      "toFrame": 63.2,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "express",
+          "label": "Next-day delivery"
+        },
+        "path": "/components/select",
+        "slug": "select"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "select@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 524,
+      "draws": 287,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2057.3,
+      "toDraw": 55.7,
+      "toFrame": 62.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "express",
+          "label": "Next-day delivery"
+        },
+        "path": "/components/select",
+        "slug": "select"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "select@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 359,
+      "draws": 165,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2455.1,
+      "toDraw": 47.5,
+      "toFrame": 53,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "express",
+          "label": "Next-day delivery"
+        },
+        "path": "/components/select",
+        "slug": "select"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "select@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 352,
+      "draws": 159,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2401,
+      "toDraw": 51.8,
+      "toFrame": 59.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "express",
+          "label": "Next-day delivery"
+        },
+        "path": "/components/select",
+        "slug": "select"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "select@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 546,
+      "draws": 310,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 1887.7,
+      "toDraw": 44,
+      "toFrame": 48.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "express",
+          "label": "Next-day delivery"
+        },
+        "path": "/components/select",
+        "slug": "select"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "select@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 522,
+      "draws": 293,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 1909.7,
+      "toDraw": 52.6,
+      "toFrame": 61.2,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "express",
+          "label": "Next-day delivery"
+        },
+        "path": "/components/select",
+        "slug": "select"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "select@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 358,
+      "draws": 168,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2452.2,
+      "toDraw": 44.4,
+      "toFrame": 49.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "express",
+          "label": "Next-day delivery"
+        },
+        "path": "/components/select",
+        "slug": "select"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "button-group@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 729,
+      "draws": 14,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4181.1,
+      "toDraw": 112.3,
+      "toFrame": 82.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "status": "Selected Report"
+        },
+        "path": "/components/button-group",
+        "slug": "button-group"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "button-group@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 730,
+      "draws": 934,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2522.8,
+      "toDraw": 34.7,
+      "toFrame": 38.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "status": "Selected Report"
+        },
+        "path": "/components/button-group",
+        "slug": "button-group"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "button-group@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 733,
+      "draws": 931,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2379.3,
+      "toDraw": 37.3,
+      "toFrame": 43.1,
+      "verification": {
+        "ok": true,
+        "state": {
+          "status": "Selected Report"
+        },
+        "path": "/components/button-group",
+        "slug": "button-group"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "button-group@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 765,
+      "draws": 12,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4144.5,
+      "toDraw": 87.9,
+      "toFrame": 75.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "status": "Selected Report"
+        },
+        "path": "/components/button-group",
+        "slug": "button-group"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "button-group@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 734,
+      "draws": 14,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4191,
+      "toDraw": 121.4,
+      "toFrame": 109.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "status": "Selected Report"
+        },
+        "path": "/components/button-group",
+        "slug": "button-group"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "button-group@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 761,
+      "draws": 845,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2703.8,
+      "toDraw": 41.7,
+      "toFrame": 47.3,
+      "verification": {
+        "ok": true,
+        "state": {
+          "status": "Selected Report"
+        },
+        "path": "/components/button-group",
+        "slug": "button-group"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "button-group@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 795,
+      "draws": 875,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2580.6,
+      "toDraw": 33.6,
+      "toFrame": 38.2,
+      "verification": {
+        "ok": true,
+        "state": {
+          "status": "Selected Report"
+        },
+        "path": "/components/button-group",
+        "slug": "button-group"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "button-group@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 721,
+      "draws": 16,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4180.8,
+      "toDraw": 112.6,
+      "toFrame": 78.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "status": "Selected Report"
+        },
+        "path": "/components/button-group",
+        "slug": "button-group"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "dropdown-menu@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 244,
+      "draws": 95,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4167.6,
+      "toDraw": 43.7,
+      "toFrame": 50.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "status": "Selected Rename"
+        },
+        "path": "/components/dropdown-menu",
+        "slug": "dropdown-menu"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "dropdown-menu@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 296,
+      "draws": 142,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2776.8,
+      "toDraw": 57.4,
+      "toFrame": 62.1,
+      "verification": {
+        "ok": true,
+        "state": {
+          "status": "Selected Rename"
+        },
+        "path": "/components/dropdown-menu",
+        "slug": "dropdown-menu"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "dropdown-menu@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 297,
+      "draws": 136,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2649.7,
+      "toDraw": 46,
+      "toFrame": 54.2,
+      "verification": {
+        "ok": true,
+        "state": {
+          "status": "Selected Rename"
+        },
+        "path": "/components/dropdown-menu",
+        "slug": "dropdown-menu"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "dropdown-menu@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 244,
+      "draws": 91,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4238.2,
+      "toDraw": 53.5,
+      "toFrame": 56.3,
+      "verification": {
+        "ok": true,
+        "state": {
+          "status": "Selected Rename"
+        },
+        "path": "/components/dropdown-menu",
+        "slug": "dropdown-menu"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "dropdown-menu@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 247,
+      "draws": 95,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4271,
+      "toDraw": 51.2,
+      "toFrame": 59.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "status": "Selected Rename"
+        },
+        "path": "/components/dropdown-menu",
+        "slug": "dropdown-menu"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "dropdown-menu@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 299,
+      "draws": 137,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2778.4,
+      "toDraw": 50,
+      "toFrame": 56.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "status": "Selected Rename"
+        },
+        "path": "/components/dropdown-menu",
+        "slug": "dropdown-menu"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "dropdown-menu@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 289,
+      "draws": 127,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2643.6,
+      "toDraw": 60.3,
+      "toFrame": 64.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "status": "Selected Rename"
+        },
+        "path": "/components/dropdown-menu",
+        "slug": "dropdown-menu"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "dropdown-menu@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 245,
+      "draws": 83,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4222.4,
+      "toDraw": 38.1,
+      "toFrame": 43,
+      "verification": {
+        "ok": true,
+        "state": {
+          "status": "Selected Rename"
+        },
+        "path": "/components/dropdown-menu",
+        "slug": "dropdown-menu"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "popover@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 713,
+      "draws": 9,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4279.4,
+      "toDraw": 43.6,
+      "toFrame": 46.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": "false",
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/popover",
+        "slug": "popover"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "popover@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 726,
+      "draws": 11,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2775.8,
+      "toDraw": 46.5,
+      "toFrame": 52.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": "false",
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/popover",
+        "slug": "popover"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "popover@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 720,
+      "draws": 11,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2641.5,
+      "toDraw": 45.9,
+      "toFrame": 48.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": "false",
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/popover",
+        "slug": "popover"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "popover@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 723,
+      "draws": 9,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4165.4,
+      "toDraw": 44.7,
+      "toFrame": 52.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": "false",
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/popover",
+        "slug": "popover"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "popover@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 731,
+      "draws": 9,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3904.8,
+      "toDraw": 45.6,
+      "toFrame": 51.1,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": "false",
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/popover",
+        "slug": "popover"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "popover@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 722,
+      "draws": 9,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2719,
+      "toDraw": 54.5,
+      "toFrame": 61.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": "false",
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/popover",
+        "slug": "popover"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "popover@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 722,
+      "draws": 9,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2704.2,
+      "toDraw": 54.2,
+      "toFrame": 62.1,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": "false",
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/popover",
+        "slug": "popover"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "popover@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 721,
+      "draws": 9,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4119.1,
+      "toDraw": 48.7,
+      "toFrame": 56.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": "false",
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/popover",
+        "slug": "popover"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "menu@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 835,
+      "draws": 9,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2445.8,
+      "toDraw": 42,
+      "toFrame": 49.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": "false",
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/menu",
+        "slug": "menu"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 544,
+        "finalY": 544
+      },
+      "ok": true
+    },
+    {
+      "name": "menu@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 846,
+      "draws": 11,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 1898.1,
+      "toDraw": 40.2,
+      "toFrame": 46.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": "false",
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/menu",
+        "slug": "menu"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 544,
+        "finalY": 544
+      },
+      "ok": true
+    },
+    {
+      "name": "menu@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 849,
+      "draws": 7,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2019.7,
+      "toDraw": 55.3,
+      "toFrame": 63.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": "false",
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/menu",
+        "slug": "menu"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 544,
+        "finalY": 544
+      },
+      "ok": true
+    },
+    {
+      "name": "menu@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 843,
+      "draws": 9,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2385.3,
+      "toDraw": 36.6,
+      "toFrame": 48.1,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": "false",
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/menu",
+        "slug": "menu"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 544,
+        "finalY": 544
+      },
+      "ok": true
+    },
+    {
+      "name": "menu@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 838,
+      "draws": 7,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2443.9,
+      "toDraw": 50.6,
+      "toFrame": 59.1,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": "false",
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/menu",
+        "slug": "menu"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 544,
+        "finalY": 544
+      },
+      "ok": true
+    },
+    {
+      "name": "menu@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 857,
+      "draws": 9,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 1889.8,
+      "toDraw": 48.2,
+      "toFrame": 57.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": "false",
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/menu",
+        "slug": "menu"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 544,
+        "finalY": 544
+      },
+      "ok": true
+    },
+    {
+      "name": "menu@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 857,
+      "draws": 11,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 1948.8,
+      "toDraw": 37.5,
+      "toFrame": 43.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": "false",
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/menu",
+        "slug": "menu"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 544,
+        "finalY": 544
+      },
+      "ok": true
+    },
+    {
+      "name": "menu@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 828,
+      "draws": 11,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2440.9,
+      "toDraw": 35.6,
+      "toFrame": 43,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": "false",
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/menu",
+        "slug": "menu"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 544,
+        "finalY": 544
+      },
+      "ok": true
+    },
+    {
+      "name": "search@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 3,
+      "frames": 772,
+      "draws": 64,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4084,
+      "toDraw": 120.4,
+      "toFrame": 139.8,
+      "verification": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          416,
+          824
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 416,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "search@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 3,
+      "frames": 781,
+      "draws": 52,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2767,
+      "toDraw": 130.9,
+      "toFrame": 143.2,
+      "verification": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "search@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 3,
+      "frames": 767,
+      "draws": 51,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2684.8,
+      "toDraw": 152,
+      "toFrame": 171.9,
+      "verification": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "search@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 3,
+      "frames": 786,
+      "draws": 60,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4170.4,
+      "toDraw": 101.7,
+      "toFrame": 117.4,
+      "verification": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          416,
+          824
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 416,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "search@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 3,
+      "frames": 786,
+      "draws": 58,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4204.2,
+      "toDraw": 139.7,
+      "toFrame": 157.5,
+      "verification": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          416,
+          824
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 416,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "search@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 3,
+      "frames": 778,
+      "draws": 60,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2849.1,
+      "toDraw": 125.9,
+      "toFrame": 140.8,
+      "verification": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "search@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 3,
+      "frames": 779,
+      "draws": 55,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2788,
+      "toDraw": 132.3,
+      "toFrame": 151.5,
+      "verification": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "search@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 3,
+      "frames": 767,
+      "draws": 52,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4217,
+      "toDraw": 121.3,
+      "toFrame": 138.8,
+      "verification": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          416,
+          824
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 416,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "input@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 4,
+      "frames": 835,
+      "draws": 235,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4228.8,
+      "toDraw": 34.5,
+      "toFrame": 34.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "me@"
+        },
+        "path": "/components/input",
+        "slug": "input"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "input@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 4,
+      "frames": 812,
+      "draws": 218,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2603.6,
+      "toDraw": 45.9,
+      "toFrame": 46.2,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "me@"
+        },
+        "path": "/components/input",
+        "slug": "input"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "input@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 4,
+      "frames": 828,
+      "draws": 251,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2398.5,
+      "toDraw": 33.6,
+      "toFrame": 35.1,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "me@"
+        },
+        "path": "/components/input",
+        "slug": "input"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "input@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 4,
+      "frames": 831,
+      "draws": 256,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4168.5,
+      "toDraw": 31.8,
+      "toFrame": 31.2,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "me@"
+        },
+        "path": "/components/input",
+        "slug": "input"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "input@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 4,
+      "frames": 830,
+      "draws": 243,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4248.2,
+      "toDraw": 38.2,
+      "toFrame": 40.3,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "me@"
+        },
+        "path": "/components/input",
+        "slug": "input"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "input@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 4,
+      "frames": 812,
+      "draws": 213,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2740.3,
+      "toDraw": 48.7,
+      "toFrame": 49.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "me@"
+        },
+        "path": "/components/input",
+        "slug": "input"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "input@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 4,
+      "frames": 783,
+      "draws": 181,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2725.8,
+      "toDraw": 47.2,
+      "toFrame": 49.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "me@"
+        },
+        "path": "/components/input",
+        "slug": "input"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "input@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 4,
+      "frames": 829,
+      "draws": 230,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3954.3,
+      "toDraw": 45.8,
+      "toFrame": 48,
+      "verification": {
+        "ok": true,
+        "state": {
+          "value": "me@"
+        },
+        "path": "/components/input",
+        "slug": "input"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "dialog@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 901,
+      "draws": 316,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 10546.9,
+      "toDraw": 2151.5,
+      "toFrame": 1979.3,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": null,
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/dialog",
+        "slug": "dialog"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "dialog@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 873,
+      "draws": 250,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4426.5,
+      "toDraw": 33.6,
+      "toFrame": 38.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": null,
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/dialog",
+        "slug": "dialog"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "dialog@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 883,
+      "draws": 250,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4429.9,
+      "toDraw": 25.6,
+      "toFrame": 27.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": null,
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/dialog",
+        "slug": "dialog"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "dialog@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 889,
+      "draws": 282,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 10602.7,
+      "toDraw": 2171.2,
+      "toFrame": 2016.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": null,
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/dialog",
+        "slug": "dialog"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "dialog@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 896,
+      "draws": 280,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 10559.2,
+      "toDraw": 2186.7,
+      "toFrame": 2006.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": null,
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/dialog",
+        "slug": "dialog"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "dialog@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 870,
+      "draws": 238,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4413.7,
+      "toDraw": 36.9,
+      "toFrame": 44.4,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": null,
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/dialog",
+        "slug": "dialog"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "dialog@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 880,
+      "draws": 251,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4416.5,
+      "toDraw": 37.9,
+      "toFrame": 44.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": null,
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/dialog",
+        "slug": "dialog"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "dialog@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 887,
+      "draws": 275,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 10587.5,
+      "toDraw": 2275.9,
+      "toFrame": 2109.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": null,
+          "open": false,
+          "focus": true
+        },
+        "path": "/components/dialog",
+        "slug": "dialog"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "accordion@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 520,
+      "draws": 919,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4273.9,
+      "toDraw": 35.9,
+      "toFrame": 29.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": [
+            "false",
+            "true"
+          ]
+        },
+        "path": "/components/accordion",
+        "slug": "accordion"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "accordion@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 539,
+      "draws": 1099,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2423.4,
+      "toDraw": 20,
+      "toFrame": 21.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": [
+            "false",
+            "true"
+          ]
+        },
+        "path": "/components/accordion",
+        "slug": "accordion"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "accordion@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 619,
+      "draws": 1325,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2519.6,
+      "toDraw": 21.5,
+      "toFrame": 25.2,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": [
+            "false",
+            "true"
+          ]
+        },
+        "path": "/components/accordion",
+        "slug": "accordion"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "accordion@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 531,
+      "draws": 953,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3795.5,
+      "toDraw": 27.2,
+      "toFrame": 23.3,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": [
+            "false",
+            "true"
+          ]
+        },
+        "path": "/components/accordion",
+        "slug": "accordion"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "accordion@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 498,
+      "draws": 892,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 3835.8,
+      "toDraw": 31.5,
+      "toFrame": 24.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": [
+            "false",
+            "true"
+          ]
+        },
+        "path": "/components/accordion",
+        "slug": "accordion"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "accordion@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 572,
+      "draws": 1073,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2419.3,
+      "toDraw": 21.9,
+      "toFrame": 23.2,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": [
+            "false",
+            "true"
+          ]
+        },
+        "path": "/components/accordion",
+        "slug": "accordion"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "accordion@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 588,
+      "draws": 1294,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2607.4,
+      "toDraw": 20.4,
+      "toFrame": 20.3,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": [
+            "false",
+            "true"
+          ]
+        },
+        "path": "/components/accordion",
+        "slug": "accordion"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "accordion@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 517,
+      "draws": 904,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 4166.3,
+      "toDraw": 42,
+      "toFrame": 35.2,
+      "verification": {
+        "ok": true,
+        "state": {
+          "expanded": [
+            "false",
+            "true"
+          ]
+        },
+        "path": "/components/accordion",
+        "slug": "accordion"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "toast@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 587,
+      "draws": 817,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 4088.4,
+      "toDraw": 580.4,
+      "toFrame": 275.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "count": 2
+        },
+        "path": "/components/toast",
+        "slug": "toast"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "toast@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 609,
+      "draws": 954,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2565.6,
+      "toDraw": 37.4,
+      "toFrame": 42.8,
+      "verification": {
+        "ok": true,
+        "state": {
+          "count": 2
+        },
+        "path": "/components/toast",
+        "slug": "toast"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "toast@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 584,
+      "draws": 871,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2583.5,
+      "toDraw": 37.2,
+      "toFrame": 41.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "count": 2
+        },
+        "path": "/components/toast",
+        "slug": "toast"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "toast@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 593,
+      "draws": 798,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 4035.9,
+      "toDraw": 596.5,
+      "toFrame": 298.1,
+      "verification": {
+        "ok": true,
+        "state": {
+          "count": 2
+        },
+        "path": "/components/toast",
+        "slug": "toast"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "toast@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 591,
+      "draws": 780,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 4090.6,
+      "toDraw": 486.5,
+      "toFrame": 286,
+      "verification": {
+        "ok": true,
+        "state": {
+          "count": 2
+        },
+        "path": "/components/toast",
+        "slug": "toast"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "toast@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 589,
+      "draws": 871,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2626.6,
+      "toDraw": 43.6,
+      "toFrame": 49.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "count": 2
+        },
+        "path": "/components/toast",
+        "slug": "toast"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "toast@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 593,
+      "draws": 959,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 2667,
+      "toDraw": 43,
+      "toFrame": 47.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "count": 2
+        },
+        "path": "/components/toast",
+        "slug": "toast"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "toast@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 2,
+      "frames": 592,
+      "draws": 731,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 4137.1,
+      "toDraw": 583.4,
+      "toFrame": 270.7,
+      "verification": {
+        "ok": true,
+        "state": {
+          "count": 2
+        },
+        "path": "/components/toast",
+        "slug": "toast"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 511,
+        "finalY": 511
+      },
+      "ok": true
+    },
+    {
+      "name": "date-reel@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 796,
+      "draws": 0,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": null,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "values": [
+            "12",
+            "30",
+            "2026",
+            "7",
+            "25"
+          ]
+        },
+        "path": "/components/date-reel",
+        "slug": "date-reel"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 500,
+        "finalY": 500
+      },
+      "ok": true
+    },
+    {
+      "name": "date-reel@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 794,
+      "draws": 0,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": null,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "values": [
+            "12",
+            "30",
+            "2026",
+            "7",
+            "25"
+          ]
+        },
+        "path": "/components/date-reel",
+        "slug": "date-reel"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 500,
+        "finalY": 500
+      },
+      "ok": true
+    },
+    {
+      "name": "date-reel@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 789,
+      "draws": 0,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": null,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "values": [
+            "12",
+            "30",
+            "2026",
+            "7",
+            "25"
+          ]
+        },
+        "path": "/components/date-reel",
+        "slug": "date-reel"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 500,
+        "finalY": 500
+      },
+      "ok": true
+    },
+    {
+      "name": "date-reel@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 815,
+      "draws": 0,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": null,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "values": [
+            "12",
+            "30",
+            "2026",
+            "7",
+            "25"
+          ]
+        },
+        "path": "/components/date-reel",
+        "slug": "date-reel"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 500,
+        "finalY": 500
+      },
+      "ok": true
+    },
+    {
+      "name": "date-reel@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 795,
+      "draws": 0,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": null,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "values": [
+            "12",
+            "30",
+            "2026",
+            "7",
+            "25"
+          ]
+        },
+        "path": "/components/date-reel",
+        "slug": "date-reel"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 500,
+        "finalY": 500
+      },
+      "ok": true
+    },
+    {
+      "name": "date-reel@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 799,
+      "draws": 0,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": null,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "values": [
+            "12",
+            "30",
+            "2026",
+            "7",
+            "30"
+          ]
+        },
+        "path": "/components/date-reel",
+        "slug": "date-reel"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 500,
+        "finalY": 500
+      },
+      "ok": true
+    },
+    {
+      "name": "date-reel@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 794,
+      "draws": 0,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": null,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "values": [
+            "12",
+            "30",
+            "2026",
+            "7",
+            "30"
+          ]
+        },
+        "path": "/components/date-reel",
+        "slug": "date-reel"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 500,
+        "finalY": 500
+      },
+      "ok": true
+    },
+    {
+      "name": "date-reel@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 788,
+      "draws": 0,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": null,
+      "toDraw": null,
+      "toFrame": null,
+      "verification": {
+        "ok": true,
+        "state": {
+          "values": [
+            "12",
+            "30",
+            "2026",
+            "7",
+            "30"
+          ]
+        },
+        "path": "/components/date-reel",
+        "slug": "date-reel"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 500,
+        "finalY": 500
+      },
+      "ok": true
+    },
+    {
+      "name": "sweep@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 684,
+      "draws": 1763,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 10396.6,
+      "toDraw": 1188,
+      "toFrame": 1169.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "message": "Order confirmed"
+        },
+        "path": "/components/sweep",
+        "slug": "sweep"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "sweep@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 659,
+      "draws": 1500,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 8744,
+      "toDraw": 1207.3,
+      "toFrame": 1191.2,
+      "verification": {
+        "ok": true,
+        "state": {
+          "message": "Order confirmed"
+        },
+        "path": "/components/sweep",
+        "slug": "sweep"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "sweep@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 665,
+      "draws": 1508,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 8628.8,
+      "toDraw": 1177.1,
+      "toFrame": 1163.2,
+      "verification": {
+        "ok": true,
+        "state": {
+          "message": "Order confirmed"
+        },
+        "path": "/components/sweep",
+        "slug": "sweep"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "sweep@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 657,
+      "draws": 1621,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 10268.2,
+      "toDraw": 1249.1,
+      "toFrame": 1231.6,
+      "verification": {
+        "ok": true,
+        "state": {
+          "message": "Order confirmed"
+        },
+        "path": "/components/sweep",
+        "slug": "sweep"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "sweep@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 702,
+      "draws": 1767,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 10355.5,
+      "toDraw": 1191,
+      "toFrame": 1175.1,
+      "verification": {
+        "ok": true,
+        "state": {
+          "message": "Order confirmed"
+        },
+        "path": "/components/sweep",
+        "slug": "sweep"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "sweep@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 689,
+      "draws": 1560,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 8578.8,
+      "toDraw": 1138.4,
+      "toFrame": 1127.9,
+      "verification": {
+        "ok": true,
+        "state": {
+          "message": "Order confirmed"
+        },
+        "path": "/components/sweep",
+        "slug": "sweep"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "sweep@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 663,
+      "draws": 1497,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 8639.1,
+      "toDraw": 1150.3,
+      "toFrame": 1138.5,
+      "verification": {
+        "ok": true,
+        "state": {
+          "message": "Order confirmed"
+        },
+        "path": "/components/sweep",
+        "slug": "sweep"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    },
+    {
+      "name": "sweep@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 1,
+      "frames": 699,
+      "draws": 1769,
+      "contexts": 2,
+      "collected": 0,
+      "firstGlass": 10309.9,
+      "toDraw": 1179,
+      "toFrame": 1158.1,
+      "verification": {
+        "ok": true,
+        "state": {
+          "message": "Order confirmed"
+        },
+        "path": "/components/sweep",
+        "slug": "sweep"
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1,
+        "centeredY": 471,
+        "finalY": 471
+      },
+      "ok": true
+    }
+  ]
+}

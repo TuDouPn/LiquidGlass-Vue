@@ -1,0 +1,728 @@
+{
+  "lean": {
+    "builds": [
+      "eight",
+      "route-d"
+    ],
+    "rounds": 4,
+    "beforeTarget": [
+      3,
+      3
+    ],
+    "records": [
+      {
+        "source": "fcp-lean/a-0.json",
+        "side": "a",
+        "round": 1,
+        "fcp": 304,
+        "ready": 1229.4,
+        "beforeTarget": true
+      },
+      {
+        "source": "fcp-lean/b-0.json",
+        "side": "b",
+        "round": 1,
+        "fcp": 1888,
+        "ready": 1153.3,
+        "beforeTarget": false
+      },
+      {
+        "source": "fcp-lean/b-1.json",
+        "side": "b",
+        "round": 2,
+        "fcp": 388,
+        "ready": 1228.2,
+        "beforeTarget": true
+      },
+      {
+        "source": "fcp-lean/a-1.json",
+        "side": "a",
+        "round": 2,
+        "fcp": 404,
+        "ready": 1332.4,
+        "beforeTarget": true
+      },
+      {
+        "source": "fcp-lean/a-2.json",
+        "side": "a",
+        "round": 3,
+        "fcp": 352,
+        "ready": 1172.7,
+        "beforeTarget": true
+      },
+      {
+        "source": "fcp-lean/b-2.json",
+        "side": "b",
+        "round": 3,
+        "fcp": 352,
+        "ready": 1150.6,
+        "beforeTarget": true
+      },
+      {
+        "source": "fcp-lean/b-3.json",
+        "side": "b",
+        "round": 4,
+        "fcp": 360,
+        "ready": 1159.7,
+        "beforeTarget": true
+      },
+      {
+        "source": "fcp-lean/a-3.json",
+        "side": "a",
+        "round": 4,
+        "fcp": 1944,
+        "ready": 1170.2,
+        "beforeTarget": false
+      }
+    ],
+    "comparison": {
+      "fcp": {
+        "a": 378,
+        "aMad": 50,
+        "b": 374,
+        "bMad": 18,
+        "delta": -4,
+        "bar": 150,
+        "down": 2,
+        "up": 1,
+        "n": 4,
+        "verdict": "same"
+      },
+      "ready": {
+        "a": 1201.05,
+        "aMad": 29.6,
+        "b": 1156.5,
+        "bMad": 4.55,
+        "delta": -44.55,
+        "bar": 88.8,
+        "down": 4,
+        "up": 0,
+        "n": 4,
+        "verdict": "same"
+      }
+    }
+  },
+  "trace": {
+    "builds": [
+      "eight",
+      "route-d"
+    ],
+    "rounds": 2,
+    "beforeTarget": [
+      2,
+      2
+    ],
+    "records": [
+      {
+        "source": "fcp-trace/a-0.json",
+        "side": "a",
+        "round": 1,
+        "fcp": 284,
+        "ready": 1137.1,
+        "beforeTarget": true,
+        "nearest": 280.1,
+        "offset": -3.9,
+        "kind": "flat",
+        "path": "fcp-trace/a-0-f000.png",
+        "contrast": 1924.1,
+        "center": 1924.1,
+        "dense": 2814.5,
+        "curtainGone": 4169.199999988079,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-trace/b-0.json",
+        "side": "b",
+        "round": 1,
+        "fcp": 292,
+        "ready": 1209.9,
+        "beforeTarget": true,
+        "nearest": 288.8,
+        "offset": -3.2,
+        "kind": "flat",
+        "path": "fcp-trace/b-0-f001.png",
+        "contrast": 1995.1,
+        "center": 1995.1,
+        "dense": 2882.6,
+        "curtainGone": 4232.5,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-trace/b-1.json",
+        "side": "b",
+        "round": 2,
+        "fcp": 280,
+        "ready": 1216.6,
+        "beforeTarget": true,
+        "nearest": 277.7,
+        "offset": -2.3,
+        "kind": "flat",
+        "path": "fcp-trace/b-1-f001.png",
+        "contrast": 2006.2,
+        "center": 2006.2,
+        "dense": 2902.7,
+        "curtainGone": 4284.0999999940395,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-trace/a-1.json",
+        "side": "a",
+        "round": 2,
+        "fcp": 336,
+        "ready": 1275.9,
+        "beforeTarget": true,
+        "nearest": 332,
+        "offset": -4,
+        "kind": "flat",
+        "path": "fcp-trace/a-1-f000.png",
+        "contrast": 2041.5,
+        "center": 2041.5,
+        "dense": 2932.2,
+        "curtainGone": 4305.699999988079,
+        "earlyLayers": [
+          "#document"
+        ]
+      }
+    ]
+  },
+  "early-visual": {
+    "builds": [
+      "route-d",
+      "early"
+    ],
+    "rounds": 2,
+    "beforeTarget": [
+      2,
+      2
+    ],
+    "records": [
+      {
+        "source": "fcp-early-visual/a-0.json",
+        "side": "a",
+        "round": 1,
+        "fcp": 264,
+        "ready": 1176.2,
+        "beforeTarget": true,
+        "nearest": 260.8,
+        "offset": -3.2,
+        "kind": "flat",
+        "path": "fcp-early-visual/a-0-f001.png",
+        "contrast": 1923.4,
+        "center": 1923.4,
+        "dense": 2823.4,
+        "curtainGone": 4177.600000023842,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-early-visual/b-0.json",
+        "side": "b",
+        "round": 1,
+        "fcp": 332,
+        "ready": 1304.7,
+        "beforeTarget": true,
+        "nearest": 328.9,
+        "offset": -3.1,
+        "kind": "flat",
+        "path": "fcp-early-visual/b-0-f001.png",
+        "contrast": 2069.6,
+        "center": 2069.6,
+        "dense": 2963.3,
+        "curtainGone": 4319.199999988079,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-early-visual/b-1.json",
+        "side": "b",
+        "round": 2,
+        "fcp": 352,
+        "ready": 1277.6,
+        "beforeTarget": true,
+        "nearest": 346.3,
+        "offset": -5.7,
+        "kind": "flat",
+        "path": "fcp-early-visual/b-1-f001.png",
+        "contrast": 2068.3,
+        "center": 2068.3,
+        "dense": 2961.9,
+        "curtainGone": 4335.200000017881,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-early-visual/a-1.json",
+        "side": "a",
+        "round": 2,
+        "fcp": 312,
+        "ready": 1293.7,
+        "beforeTarget": true,
+        "nearest": 308.6,
+        "offset": -3.4,
+        "kind": "flat",
+        "path": "fcp-early-visual/a-1-f001.png",
+        "contrast": 2043,
+        "center": 2043,
+        "dense": 2936.9,
+        "curtainGone": 4285.899999976158,
+        "earlyLayers": [
+          "#document"
+        ]
+      }
+    ]
+  },
+  "deferred": {
+    "builds": [
+      "route-d",
+      "deferred"
+    ],
+    "rounds": 2,
+    "beforeTarget": [
+      2,
+      2
+    ],
+    "records": [
+      {
+        "source": "fcp-deferred/a-0.json",
+        "side": "a",
+        "round": 1,
+        "fcp": 308,
+        "ready": 1267.6,
+        "beforeTarget": true,
+        "nearest": 301.1,
+        "offset": -6.9,
+        "kind": "flat",
+        "path": "fcp-deferred/a-0-f001.png",
+        "contrast": 2017.2,
+        "center": 2017.2,
+        "dense": 2913.7,
+        "curtainGone": 4297.0999999940395,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-deferred/b-0.json",
+        "side": "b",
+        "round": 1,
+        "fcp": 296,
+        "ready": 1198.4,
+        "beforeTarget": true,
+        "nearest": 292,
+        "offset": -4,
+        "kind": "flat",
+        "path": "fcp-deferred/b-0-f000.png",
+        "contrast": 1973.2,
+        "center": 1973.2,
+        "dense": 2863.9,
+        "curtainGone": 4218.199999988079,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-deferred/b-1.json",
+        "side": "b",
+        "round": 2,
+        "fcp": 296,
+        "ready": 1206.8,
+        "beforeTarget": true,
+        "nearest": 286.5,
+        "offset": -9.5,
+        "kind": "flat",
+        "path": "fcp-deferred/b-1-f000.png",
+        "contrast": 1961.7,
+        "center": 1961.7,
+        "dense": 2855.4,
+        "curtainGone": 4223.200000017881,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-deferred/a-1.json",
+        "side": "a",
+        "round": 2,
+        "fcp": 344,
+        "ready": 1232.2,
+        "beforeTarget": true,
+        "nearest": 342.6,
+        "offset": -1.4,
+        "kind": "flat",
+        "path": "fcp-deferred/a-1-f002.png",
+        "contrast": 1983.4,
+        "center": 1983.4,
+        "dense": 2886.4,
+        "curtainGone": 4238.699999988079,
+        "earlyLayers": [
+          "#document"
+        ]
+      }
+    ]
+  },
+  "none": {
+    "builds": [
+      "route-d",
+      "no-preload"
+    ],
+    "rounds": 2,
+    "beforeTarget": [
+      2,
+      2
+    ],
+    "records": [
+      {
+        "source": "fcp-none/a-0.json",
+        "side": "a",
+        "round": 1,
+        "fcp": 344,
+        "ready": 1254,
+        "beforeTarget": true,
+        "nearest": 340.8,
+        "offset": -3.2,
+        "kind": "flat",
+        "path": "fcp-none/a-0-f001.png",
+        "contrast": 2006.4,
+        "center": 2006.4,
+        "dense": 2887.7,
+        "curtainGone": 4239.300000011921,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-none/b-0.json",
+        "side": "b",
+        "round": 1,
+        "fcp": 304,
+        "ready": 1253.9,
+        "beforeTarget": true,
+        "nearest": 297.6,
+        "offset": -6.4,
+        "kind": "flat",
+        "path": "fcp-none/b-0-f000.png",
+        "contrast": 2022.6,
+        "center": 2022.6,
+        "dense": 2916.4,
+        "curtainGone": 4272.5999999940395,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-none/b-1.json",
+        "side": "b",
+        "round": 2,
+        "fcp": 308,
+        "ready": 1175.4,
+        "beforeTarget": true,
+        "nearest": 301.1,
+        "offset": -6.9,
+        "kind": "flat",
+        "path": "fcp-none/b-1-f000.png",
+        "contrast": 1948,
+        "center": 1948,
+        "dense": 2838.7,
+        "curtainGone": 4202.9000000059605,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-none/a-1.json",
+        "side": "a",
+        "round": 2,
+        "fcp": 316,
+        "ready": 1249.5,
+        "beforeTarget": true,
+        "nearest": 312.8,
+        "offset": -3.2,
+        "kind": "flat",
+        "path": "fcp-none/a-1-f001.png",
+        "contrast": 2028.4,
+        "center": 2028.4,
+        "dense": 2915.9,
+        "curtainGone": 4270,
+        "earlyLayers": [
+          "#document"
+        ]
+      }
+    ]
+  },
+  "css": {
+    "builds": [
+      "early",
+      "early-plus-css"
+    ],
+    "rounds": 2,
+    "beforeTarget": [
+      2,
+      2
+    ],
+    "records": [
+      {
+        "source": "fcp-css/a-0.json",
+        "side": "a",
+        "round": 1,
+        "fcp": 312,
+        "ready": 1203.1,
+        "beforeTarget": true,
+        "nearest": 308.8,
+        "offset": -3.2,
+        "kind": "flat",
+        "path": "fcp-css/a-0-f001.png",
+        "contrast": 2043.2,
+        "center": 2043.2,
+        "dense": 2937,
+        "curtainGone": 4308.4000000059605,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-css/b-0.json",
+        "side": "b",
+        "round": 1,
+        "fcp": 276,
+        "ready": 1207.1,
+        "beforeTarget": true,
+        "nearest": 272.9,
+        "offset": -3.1,
+        "kind": "flat",
+        "path": "fcp-css/b-0-f001.png",
+        "contrast": 1954.4,
+        "center": 1954.4,
+        "dense": 2841.7,
+        "curtainGone": 4218.600000023842,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-css/b-1.json",
+        "side": "b",
+        "round": 2,
+        "fcp": 276,
+        "ready": 1298.9,
+        "beforeTarget": true,
+        "nearest": 274.2,
+        "offset": -1.8,
+        "kind": "flat",
+        "path": "fcp-css/b-1-f001.png",
+        "contrast": 2092.9,
+        "center": 2092.9,
+        "dense": 2980.5,
+        "curtainGone": 4331.4000000059605,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-css/a-1.json",
+        "side": "a",
+        "round": 2,
+        "fcp": 288,
+        "ready": 1103.4,
+        "beforeTarget": true,
+        "nearest": 281.4,
+        "offset": -6.6,
+        "kind": "flat",
+        "path": "fcp-css/a-1-f000.png",
+        "contrast": 1975.2,
+        "center": 1975.2,
+        "dense": 2787.8,
+        "curtainGone": 4190.5999999940395,
+        "earlyLayers": [
+          "#document"
+        ]
+      }
+    ]
+  },
+  "combined": {
+    "builds": [
+      "eight",
+      "candidate05"
+    ],
+    "rounds": 2,
+    "beforeTarget": [
+      2,
+      2
+    ],
+    "records": [
+      {
+        "source": "fcp-combined/a-0.json",
+        "side": "a",
+        "round": 1,
+        "fcp": 312,
+        "ready": 1244.2,
+        "beforeTarget": true,
+        "nearest": 302.4,
+        "offset": -9.6,
+        "kind": "flat",
+        "path": "fcp-combined/a-0-f000.png",
+        "contrast": 1993,
+        "center": 1993,
+        "dense": 2893.1,
+        "curtainGone": 4284.299999982119,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-combined/b-0.json",
+        "side": "b",
+        "round": 1,
+        "fcp": 332,
+        "ready": 1260.1,
+        "beforeTarget": true,
+        "nearest": 329.4,
+        "offset": -2.6,
+        "kind": "flat",
+        "path": "fcp-combined/b-0-f001.png",
+        "contrast": 2026.3,
+        "center": 2026.3,
+        "dense": 2917,
+        "curtainGone": 4283,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-combined/b-1.json",
+        "side": "b",
+        "round": 2,
+        "fcp": 280,
+        "ready": 1184.7,
+        "beforeTarget": true,
+        "nearest": 279.1,
+        "offset": -0.9,
+        "kind": "flat",
+        "path": "fcp-combined/b-1-f001.png",
+        "contrast": 1991.6,
+        "center": 1991.6,
+        "dense": 2869.7,
+        "curtainGone": 4237.699999988079,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-combined/a-1.json",
+        "side": "a",
+        "round": 2,
+        "fcp": 300,
+        "ready": 1237.4,
+        "beforeTarget": true,
+        "nearest": 294.2,
+        "offset": -5.8,
+        "kind": "flat",
+        "path": "fcp-combined/a-1-f000.png",
+        "contrast": 1984.8,
+        "center": 1984.8,
+        "dense": 2878.7,
+        "curtainGone": 4255,
+        "earlyLayers": [
+          "#document"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "builds": [
+      "eight",
+      "final"
+    ],
+    "rounds": 2,
+    "beforeTarget": [
+      2,
+      2
+    ],
+    "records": [
+      {
+        "source": "fcp-final/a-0.json",
+        "side": "a",
+        "round": 1,
+        "fcp": 228,
+        "ready": 1252.7,
+        "beforeTarget": true,
+        "nearest": 242.8,
+        "offset": 14.8,
+        "kind": "flat",
+        "path": "fcp-final/a-0-f001.png",
+        "contrast": 2008.4,
+        "center": 2008.4,
+        "dense": 2892.8,
+        "curtainGone": 4248.5999999940395,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-final/b-0.json",
+        "side": "b",
+        "round": 1,
+        "fcp": 300,
+        "ready": 1208,
+        "beforeTarget": true,
+        "nearest": 298.1,
+        "offset": -1.9,
+        "kind": "flat",
+        "path": "fcp-final/b-0-f001.png",
+        "contrast": 1976.3,
+        "center": 1976.3,
+        "dense": 2860.7,
+        "curtainGone": 4215.700000017881,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-final/b-1.json",
+        "side": "b",
+        "round": 2,
+        "fcp": 320,
+        "ready": 1240.2,
+        "beforeTarget": true,
+        "nearest": 316,
+        "offset": -4,
+        "kind": "flat",
+        "path": "fcp-final/b-1-f001.png",
+        "contrast": 1997.3,
+        "center": 1997.3,
+        "dense": 2878.6,
+        "curtainGone": 4235.399999976158,
+        "earlyLayers": [
+          "#document"
+        ]
+      },
+      {
+        "source": "fcp-final/a-1.json",
+        "side": "a",
+        "round": 2,
+        "fcp": 328,
+        "ready": 1214.2,
+        "beforeTarget": true,
+        "nearest": 318.6,
+        "offset": -9.4,
+        "kind": "flat",
+        "path": "fcp-final/a-1-f000.png",
+        "contrast": 1969.1,
+        "center": 1969.1,
+        "dense": 2856.2,
+        "curtainGone": 4208.800000011921,
+        "earlyLayers": [
+          "#document"
+        ]
+      }
+    ]
+  }
+}

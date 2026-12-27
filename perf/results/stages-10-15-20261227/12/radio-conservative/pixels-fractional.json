@@ -1,0 +1,5737 @@
+{
+  "options": {
+    "inputs": true,
+    "a": "perf/out/p9/current/src",
+    "b": "D:\\code\\LiquidGlass-Vue\\perf\\out\\p12-mip\\diagnose\\src",
+    "id": "fractional"
+  },
+  "coordinates": "Top left, inclusive x0/y0/x1/y1. Channels in RGBA order. Input samples cover radios 0-2 during fill-and-dot and reverse-both. Compare each layer A to B. Texture bytes are premultiplied and Canvas bytes are unpremultiplied.",
+  "summary": {
+    "output": {
+      "samples": 1144,
+      "different": 27,
+      "pixels": 27,
+      "max": 13,
+      "channels": [
+        13,
+        13,
+        13,
+        1
+      ]
+    },
+    "background": {
+      "samples": 129,
+      "different": 0,
+      "pixels": 0,
+      "max": 0,
+      "channels": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "textureL0": {
+      "samples": 129,
+      "different": 0,
+      "pixels": 0,
+      "max": 0,
+      "channels": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "textureL1": {
+      "samples": 129,
+      "different": 0,
+      "pixels": 0,
+      "max": 0,
+      "channels": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "textureL2": {
+      "samples": 129,
+      "different": 0,
+      "pixels": 0,
+      "max": 0,
+      "channels": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "textureL3": {
+      "samples": 129,
+      "different": 0,
+      "pixels": 0,
+      "max": 0,
+      "channels": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "textureL4": {
+      "samples": 129,
+      "different": 0,
+      "pixels": 0,
+      "max": 0,
+      "channels": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "textureL5": {
+      "samples": 129,
+      "different": 0,
+      "pixels": 0,
+      "max": 0,
+      "channels": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "textureL6": {
+      "samples": 129,
+      "different": 0,
+      "pixels": 0,
+      "max": 0,
+      "channels": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "uniforms": {
+      "samples": 129,
+      "different": 0
+    }
+  },
+  "differences": [
+    {
+      "action": "press-css",
+      "i": 0,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "press-css",
+      "i": 1,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "press-css",
+      "i": 2,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "press-css",
+      "i": 3,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "press-css",
+      "i": 4,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "press-css",
+      "i": 5,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "press-css",
+      "i": 6,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "switch-css",
+      "i": 0,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "switch-css",
+      "i": 1,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "switch-css",
+      "i": 2,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "switch-css",
+      "i": 3,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "switch-css",
+      "i": 4,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "switch-css",
+      "i": 5,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "switch-css",
+      "i": 6,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "release-css",
+      "i": 0,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "release-css",
+      "i": 1,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "release-css",
+      "i": 2,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "release-css",
+      "i": 3,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "release-css",
+      "i": 4,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "release-css",
+      "i": 5,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "release-css",
+      "i": 6,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "release-css",
+      "i": 7,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "release-css",
+      "i": 8,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "ad0cb85874c99e5e405ec410948f0fb2241d4115088b3543a5e7bff91c992527",
+            "1a2168df09baf8ca04186d856b31aeaab89e43ecee4f717bdca8cff3b09f8c46"
+          ]
+        }
+      }
+    },
+    {
+      "action": "custom-equals-default",
+      "i": 0,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "c74b33eb456dcaac92815a3a45997e668b97320510644087b1228b0d85595004",
+            "83d708878844484969261420a3601e1a983a881d49ece0c8a48f3a0611e9c05e"
+          ]
+        }
+      }
+    },
+    {
+      "action": "custom-equals-default",
+      "i": 0,
+      "radio": 3,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            13,
+            13,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              164,
+              164,
+              164,
+              14
+            ],
+            "b": [
+              177,
+              177,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                164,
+                164,
+                164,
+                14
+              ],
+              "b": [
+                177,
+                177,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "002b47fe6d66d739f850367c45f24fe889fa4acd9e0bac11bb283c2a98a556dc",
+            "c87dd053fb00d1c20b9fc78686e7b2ab7c723bfaa4e0681498b07ce9bd127edf"
+          ]
+        }
+      }
+    },
+    {
+      "action": "custom-equals-default",
+      "i": 1,
+      "radio": 1,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            3,
+            7,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              36,
+              91,
+              164,
+              14
+            ],
+            "b": [
+              39,
+              98,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                36,
+                91,
+                164,
+                14
+              ],
+              "b": [
+                39,
+                98,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "c74b33eb456dcaac92815a3a45997e668b97320510644087b1228b0d85595004",
+            "83d708878844484969261420a3601e1a983a881d49ece0c8a48f3a0611e9c05e"
+          ]
+        }
+      }
+    },
+    {
+      "action": "custom-equals-default",
+      "i": 1,
+      "radio": 3,
+      "dpr": 1.25,
+      "delta": {
+        "output": {
+          "w": 50,
+          "h": 72,
+          "pixels": 1,
+          "max": 13,
+          "channels": [
+            13,
+            13,
+            13,
+            1
+          ],
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "histogram": {
+            "13": 1
+          },
+          "bounds": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "largest": {
+            "x": 40,
+            "y": 32,
+            "a": [
+              164,
+              164,
+              164,
+              14
+            ],
+            "b": [
+              177,
+              177,
+              177,
+              13
+            ]
+          },
+          "examples": [
+            {
+              "x": 40,
+              "y": 32,
+              "a": [
+                164,
+                164,
+                164,
+                14
+              ],
+              "b": [
+                177,
+                177,
+                177,
+                13
+              ]
+            }
+          ],
+          "truncated": false,
+          "hashes": [
+            "002b47fe6d66d739f850367c45f24fe889fa4acd9e0bac11bb283c2a98a556dc",
+            "c87dd053fb00d1c20b9fc78686e7b2ab7c723bfaa4e0681498b07ce9bd127edf"
+          ]
+        }
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "action": "fill-and-dot",
+      "i": 0,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 0,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 0,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 1,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 1,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 1,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 2,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 2,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 2,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 3,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 3,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 3,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 4,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 4,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 4,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 5,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 5,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 5,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 6,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 6,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 6,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 7,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 7,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 7,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 8,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 8,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 8,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 9,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 9,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 9,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 10,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 10,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 10,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 11,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 11,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 11,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 12,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 12,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 12,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 13,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 13,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 13,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 14,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 14,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 14,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 15,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 15,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 15,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 16,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 16,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 16,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 17,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 17,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 17,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 18,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 18,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 18,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 19,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 19,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "fill-and-dot",
+      "i": 19,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 0,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 0,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 0,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 1,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 1,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 1,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 2,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 2,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 2,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 3,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 3,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 3,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 4,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 4,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 4,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 5,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 5,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 5,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 6,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 6,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 6,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 7,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 7,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 7,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 8,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 8,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 8,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 9,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 9,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 9,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 10,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 10,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 10,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 11,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 11,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 11,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 12,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 12,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 12,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 13,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 13,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 13,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 14,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 14,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 14,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 15,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 15,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 15,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 16,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 16,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 16,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 17,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 17,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 17,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 18,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 18,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 18,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 19,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 19,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 19,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 20,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 20,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 20,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 21,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 21,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 21,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 22,
+      "radio": 0,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 22,
+      "radio": 1,
+      "dpr": 1.25,
+      "a": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "b": {
+        "upload": "retained",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": false
+      },
+      "uniformsEqual": true,
+      "different": []
+    },
+    {
+      "action": "reverse-both",
+      "i": 22,
+      "radio": 2,
+      "dpr": 1.25,
+      "a": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "b": {
+        "upload": "texImage2D",
+        "lastUpdate": [
+          0,
+          0,
+          63,
+          91
+        ],
+        "drawn": true
+      },
+      "uniformsEqual": true,
+      "different": []
+    }
+  ]
+}

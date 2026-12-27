@@ -1,0 +1,250 @@
+{
+  "select": {
+    "a": [
+      {
+        "fcp": 380,
+        "official": 1097,
+        "longest": 1112,
+        "crossing": [
+          371,
+          1112
+        ],
+        "afterFcp": 2159
+      },
+      {
+        "fcp": 340,
+        "official": 868,
+        "longest": 858,
+        "crossing": [
+          324,
+          858
+        ],
+        "afterFcp": 1676
+      },
+      {
+        "fcp": 392,
+        "official": 969,
+        "longest": 915,
+        "crossing": [
+          372,
+          915
+        ],
+        "afterFcp": 1834
+      },
+      {
+        "fcp": 396,
+        "official": 945,
+        "longest": 924,
+        "crossing": [
+          371,
+          924
+        ],
+        "afterFcp": 1819
+      }
+    ],
+    "b": [
+      {
+        "fcp": 384,
+        "official": 1822,
+        "longest": 920,
+        "afterFcp": 1822
+      },
+      {
+        "fcp": 388,
+        "official": 1863,
+        "longest": 914,
+        "afterFcp": 1863
+      },
+      {
+        "fcp": 360,
+        "official": 1737,
+        "longest": 863,
+        "afterFcp": 1737
+      },
+      {
+        "fcp": 404,
+        "official": 1227,
+        "longest": 999,
+        "crossing": [
+          398,
+          999
+        ],
+        "afterFcp": 2176
+      }
+    ],
+    "comparison": {
+      "fcp": {
+        "a": 386,
+        "aMad": 8,
+        "b": 386,
+        "bMad": 10,
+        "delta": 0,
+        "bar": 24,
+        "down": 1,
+        "up": 3,
+        "n": 4,
+        "verdict": "same"
+      },
+      "official": {
+        "a": 957,
+        "aMad": 50.5,
+        "b": 1779.5,
+        "bMad": 63,
+        "delta": 822.5,
+        "bar": 151.5,
+        "down": 0,
+        "up": 4,
+        "n": 4,
+        "verdict": "loss"
+      },
+      "longest": {
+        "a": 919.5,
+        "aMad": 33,
+        "b": 917,
+        "bMad": 28.5,
+        "delta": -2.5,
+        "bar": 99,
+        "down": 2,
+        "up": 2,
+        "n": 4,
+        "verdict": "same"
+      },
+      "afterFcp": {
+        "a": 1826.5,
+        "aMad": 79,
+        "b": 1842.5,
+        "bMad": 63,
+        "delta": 16,
+        "bar": 237,
+        "down": 2,
+        "up": 2,
+        "n": 4,
+        "verdict": "same"
+      }
+    }
+  },
+  "menu": {
+    "a": [
+      {
+        "fcp": 380,
+        "official": 849,
+        "longest": 814,
+        "crossing": [
+          356,
+          814
+        ],
+        "afterFcp": 1613
+      },
+      {
+        "fcp": 344,
+        "official": 1669,
+        "longest": 847,
+        "afterFcp": 1669
+      },
+      {
+        "fcp": 392,
+        "official": 875,
+        "longest": 884,
+        "crossing": [
+          382,
+          884
+        ],
+        "afterFcp": 1709
+      },
+      {
+        "fcp": 400,
+        "official": 1797,
+        "longest": 922,
+        "afterFcp": 1797
+      }
+    ],
+    "b": [
+      {
+        "fcp": 1516,
+        "official": 761,
+        "longest": 830,
+        "crossing": [
+          1453,
+          152
+        ],
+        "afterFcp": 850
+      },
+      {
+        "fcp": 360,
+        "official": 873,
+        "longest": 884,
+        "crossing": [
+          349,
+          884
+        ],
+        "afterFcp": 1707
+      },
+      {
+        "fcp": 404,
+        "official": 1647,
+        "longest": 865,
+        "afterFcp": 1647
+      },
+      {
+        "fcp": 304,
+        "official": 790,
+        "longest": 886,
+        "crossing": [
+          282,
+          886
+        ],
+        "afterFcp": 1626
+      }
+    ],
+    "comparison": {
+      "fcp": {
+        "a": 386,
+        "aMad": 10,
+        "b": 382,
+        "bMad": 50,
+        "delta": -4,
+        "bar": 30,
+        "down": 1,
+        "up": 3,
+        "n": 4,
+        "verdict": "same"
+      },
+      "official": {
+        "a": 1272,
+        "aMad": 410,
+        "b": 831.5,
+        "bMad": 56,
+        "delta": -440.5,
+        "bar": 1230,
+        "down": 3,
+        "up": 1,
+        "n": 4,
+        "verdict": "same"
+      },
+      "longest": {
+        "a": 865.5,
+        "aMad": 35,
+        "b": 874.5,
+        "bMad": 10.5,
+        "delta": 9,
+        "bar": 105,
+        "down": 2,
+        "up": 2,
+        "n": 4,
+        "verdict": "same"
+      },
+      "afterFcp": {
+        "a": 1689,
+        "aMad": 48,
+        "b": 1636.5,
+        "bMad": 40.5,
+        "delta": -52.5,
+        "bar": 144,
+        "down": 3,
+        "up": 1,
+        "n": 4,
+        "verdict": "same"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+node perf/kit/check-transitions.mjs
+gather delay OK
+gather no-khr OK
+gather failure OK
+gather loss OK
+band delay OK
+band no-khr OK
+band failure OK
+band loss OK
+band loss-after-change OK
+wave delay OK
+wave no-khr OK
+wave failure OK
+wave loss OK
+wave loss-after-change OK
+wave timeout OK
+wave no-gl OK
+wave no-vt OK
+wave reduce OK

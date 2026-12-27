@@ -1,0 +1,754 @@
+[
+  {
+    "slug": "components",
+    "side": "a",
+    "viewport": {
+      "screen": [
+        393,
+        780
+      ],
+      "inner": [
+        393,
+        780
+      ],
+      "client": [
+        393,
+        780
+      ],
+      "scrollWidth": 393,
+      "scale": 1
+    },
+    "log": [],
+    "errors": [],
+    "verification": null,
+    "extra": {
+      "scroll": 3736,
+      "canvases": 42,
+      "path": "/components",
+      "outcome": {
+        "ok": true,
+        "state": {
+          "scrollY": 3736
+        },
+        "path": "/components",
+        "slug": "components"
+      }
+    },
+    "before": 3736,
+    "state": [
+      "live",
+      "live"
+    ],
+    "frames": 427,
+    "inputs": [
+      "pointerdown",
+      "pointerup"
+    ],
+    "error": "AssertionError [ERR_ASSERTION]: No scroll",
+    "ok": false
+  },
+  {
+    "slug": "components",
+    "side": "b",
+    "viewport": {
+      "screen": [
+        393,
+        780
+      ],
+      "inner": [
+        393,
+        780
+      ],
+      "client": [
+        393,
+        780
+      ],
+      "scrollWidth": 393,
+      "scale": 1
+    },
+    "log": [],
+    "errors": [],
+    "verification": null,
+    "extra": {
+      "scroll": 3736,
+      "canvases": 42,
+      "path": "/components",
+      "outcome": {
+        "ok": true,
+        "state": {
+          "scrollY": 3736
+        },
+        "path": "/components",
+        "slug": "components"
+      }
+    },
+    "before": 3736,
+    "state": [
+      "live",
+      "live"
+    ],
+    "frames": 397,
+    "inputs": [
+      "pointerdown",
+      "pointerup"
+    ],
+    "error": "AssertionError [ERR_ASSERTION]: No scroll",
+    "ok": false
+  },
+  {
+    "slug": "changelog",
+    "side": "a",
+    "error": "Error: changelog: action verification failed {\"ok\":false,\"releases\":11,\"scrollY\":0,\"canvases\":0}",
+    "ok": false
+  },
+  {
+    "slug": "changelog",
+    "side": "b",
+    "error": "Error: changelog: action verification failed {\"ok\":false,\"releases\":11,\"scrollY\":0,\"canvases\":0}",
+    "ok": false
+  },
+  {
+    "slug": "tab-bar",
+    "side": "a",
+    "viewport": {
+      "screen": [
+        393,
+        780
+      ],
+      "inner": [
+        393,
+        780
+      ],
+      "client": [
+        393,
+        780
+      ],
+      "scrollWidth": 393,
+      "scale": 1
+    },
+    "log": [],
+    "errors": [],
+    "verification": {
+      "ok": true,
+      "selected": "Recent",
+      "songs": 5
+    },
+    "extra": {
+      "scroll": 629,
+      "canvases": 12,
+      "path": "/components/tab-bar",
+      "outcome": null
+    },
+    "before": 629,
+    "state": [
+      "live"
+    ],
+    "frames": 375,
+    "inputs": [
+      "pointerdown",
+      "pointerup"
+    ],
+    "ok": true
+  },
+  {
+    "slug": "tab-bar",
+    "side": "b",
+    "viewport": {
+      "screen": [
+        393,
+        780
+      ],
+      "inner": [
+        393,
+        780
+      ],
+      "client": [
+        393,
+        780
+      ],
+      "scrollWidth": 393,
+      "scale": 1
+    },
+    "log": [],
+    "errors": [],
+    "verification": {
+      "ok": true,
+      "selected": "Recent",
+      "songs": 5
+    },
+    "extra": {
+      "scroll": 629,
+      "canvases": 12,
+      "path": "/components/tab-bar",
+      "outcome": null
+    },
+    "before": 629,
+    "state": [
+      "live"
+    ],
+    "frames": 364,
+    "inputs": [
+      "pointerdown",
+      "pointerup"
+    ],
+    "ok": true
+  },
+  {
+    "slug": "thinking-orbs",
+    "side": "a",
+    "viewport": {
+      "screen": [
+        393,
+        780
+      ],
+      "inner": [
+        393,
+        780
+      ],
+      "client": [
+        393,
+        780
+      ],
+      "scrollWidth": 393,
+      "scale": 1
+    },
+    "log": [],
+    "errors": [],
+    "verification": {
+      "ok": true,
+      "selected": 1
+    },
+    "extra": {
+      "scroll": 557,
+      "canvases": 18,
+      "path": "/components/thinking-orbs",
+      "outcome": null
+    },
+    "before": 557,
+    "state": [
+      "live"
+    ],
+    "frames": 550,
+    "inputs": [
+      "pointerdown",
+      "pointerup"
+    ],
+    "ok": true
+  },
+  {
+    "slug": "thinking-orbs",
+    "side": "b",
+    "viewport": {
+      "screen": [
+        393,
+        780
+      ],
+      "inner": [
+        393,
+        780
+      ],
+      "client": [
+        393,
+        780
+      ],
+      "scrollWidth": 393,
+      "scale": 1
+    },
+    "log": [],
+    "errors": [],
+    "verification": {
+      "ok": true,
+      "selected": 1
+    },
+    "extra": {
+      "scroll": 557,
+      "canvases": 18,
+      "path": "/components/thinking-orbs",
+      "outcome": null
+    },
+    "before": 557,
+    "state": [
+      "live"
+    ],
+    "frames": 549,
+    "inputs": [
+      "pointerdown",
+      "pointerup"
+    ],
+    "ok": true
+  },
+  {
+    "slug": "swipe-list",
+    "side": "a",
+    "viewport": {
+      "screen": [
+        393,
+        780
+      ],
+      "inner": [
+        393,
+        780
+      ],
+      "client": [
+        393,
+        780
+      ],
+      "scrollWidth": 393,
+      "scale": 1
+    },
+    "log": [],
+    "errors": [],
+    "verification": {
+      "ok": true,
+      "open": true,
+      "rows": 2
+    },
+    "extra": {
+      "scroll": 517,
+      "canvases": 13,
+      "path": "/components/swipe-list",
+      "outcome": null
+    },
+    "before": 517,
+    "state": [
+      "live",
+      "live"
+    ],
+    "frames": 470,
+    "inputs": [
+      "pointerdown",
+      "pointerup"
+    ],
+    "ok": true
+  },
+  {
+    "slug": "swipe-list",
+    "side": "b",
+    "viewport": {
+      "screen": [
+        393,
+        780
+      ],
+      "inner": [
+        393,
+        780
+      ],
+      "client": [
+        393,
+        780
+      ],
+      "scrollWidth": 393,
+      "scale": 1
+    },
+    "log": [],
+    "errors": [],
+    "verification": {
+      "ok": true,
+      "open": true,
+      "rows": 2
+    },
+    "extra": {
+      "scroll": 517,
+      "canvases": 13,
+      "path": "/components/swipe-list",
+      "outcome": null
+    },
+    "before": 517,
+    "state": [
+      "live",
+      "live"
+    ],
+    "frames": 489,
+    "inputs": [
+      "pointerdown",
+      "pointerup"
+    ],
+    "ok": true
+  },
+  {
+    "slug": "sheet-open",
+    "side": "a",
+    "viewport": {
+      "screen": [
+        393,
+        780
+      ],
+      "inner": [
+        393,
+        780
+      ],
+      "client": [
+        393,
+        780
+      ],
+      "scrollWidth": 393,
+      "scale": 1
+    },
+    "log": [],
+    "errors": [],
+    "verification": {
+      "ok": true,
+      "open": true,
+      "ready": true,
+      "settled": true,
+      "snap": 0.6,
+      "height": 468.015625
+    },
+    "extra": {
+      "scroll": 540,
+      "canvases": 8,
+      "path": "/components/sheet",
+      "outcome": null
+    },
+    "before": 540,
+    "state": [
+      "live",
+      "live"
+    ],
+    "frames": 549,
+    "inputs": [
+      "pointerdown",
+      "pointerup"
+    ],
+    "ok": true
+  },
+  {
+    "slug": "sheet-open",
+    "side": "b",
+    "viewport": {
+      "screen": [
+        393,
+        780
+      ],
+      "inner": [
+        393,
+        780
+      ],
+      "client": [
+        393,
+        780
+      ],
+      "scrollWidth": 393,
+      "scale": 1
+    },
+    "log": [],
+    "errors": [],
+    "verification": {
+      "ok": true,
+      "open": true,
+      "ready": true,
+      "settled": true,
+      "snap": 0.6,
+      "height": 468.015625
+    },
+    "extra": {
+      "scroll": 540,
+      "canvases": 8,
+      "path": "/components/sheet",
+      "outcome": null
+    },
+    "before": 540,
+    "state": [
+      "live",
+      "live"
+    ],
+    "frames": 556,
+    "inputs": [
+      "pointerdown",
+      "pointerup"
+    ],
+    "ok": true
+  },
+  {
+    "slug": "sheet-drag",
+    "side": "a",
+    "viewport": {
+      "screen": [
+        393,
+        780
+      ],
+      "inner": [
+        393,
+        780
+      ],
+      "client": [
+        393,
+        780
+      ],
+      "scrollWidth": 393,
+      "scale": 1
+    },
+    "log": [],
+    "errors": [],
+    "verification": {
+      "ok": true,
+      "open": true,
+      "ready": true,
+      "settled": true,
+      "snap": 0.9,
+      "height": 702
+    },
+    "extra": {
+      "scroll": 540,
+      "canvases": 8,
+      "path": "/components/sheet",
+      "outcome": null
+    },
+    "before": 540,
+    "state": [
+      "live",
+      "live"
+    ],
+    "frames": 487,
+    "inputs": [
+      "pointerdown",
+      "pointerup"
+    ],
+    "ok": true
+  },
+  {
+    "slug": "sheet-drag",
+    "side": "b",
+    "viewport": {
+      "screen": [
+        393,
+        780
+      ],
+      "inner": [
+        393,
+        780
+      ],
+      "client": [
+        393,
+        780
+      ],
+      "scrollWidth": 393,
+      "scale": 1
+    },
+    "log": [],
+    "errors": [],
+    "verification": {
+      "ok": true,
+      "open": true,
+      "ready": true,
+      "settled": true,
+      "snap": 0.9,
+      "height": 702
+    },
+    "extra": {
+      "scroll": 540,
+      "canvases": 8,
+      "path": "/components/sheet",
+      "outcome": null
+    },
+    "before": 540,
+    "state": [
+      "live",
+      "live"
+    ],
+    "frames": 474,
+    "inputs": [
+      "pointerdown",
+      "pointerup"
+    ],
+    "ok": true
+  },
+  {
+    "slug": "sheet-close",
+    "side": "a",
+    "viewport": {
+      "screen": [
+        393,
+        780
+      ],
+      "inner": [
+        393,
+        780
+      ],
+      "client": [
+        393,
+        780
+      ],
+      "scrollWidth": 393,
+      "scale": 1
+    },
+    "log": [],
+    "errors": [],
+    "verification": {
+      "ok": true,
+      "closed": true
+    },
+    "extra": {
+      "scroll": 540,
+      "canvases": 7,
+      "path": "/components/sheet",
+      "outcome": null
+    },
+    "before": 540,
+    "state": [
+      "live",
+      "live"
+    ],
+    "frames": 357,
+    "inputs": [
+      "pointerdown",
+      "pointerup"
+    ],
+    "ok": true
+  },
+  {
+    "slug": "sheet-close",
+    "side": "b",
+    "viewport": {
+      "screen": [
+        393,
+        780
+      ],
+      "inner": [
+        393,
+        780
+      ],
+      "client": [
+        393,
+        780
+      ],
+      "scrollWidth": 393,
+      "scale": 1
+    },
+    "log": [],
+    "errors": [],
+    "verification": {
+      "ok": true,
+      "closed": true
+    },
+    "extra": {
+      "scroll": 540,
+      "canvases": 7,
+      "path": "/components/sheet",
+      "outcome": null
+    },
+    "before": 540,
+    "state": [
+      "live",
+      "live"
+    ],
+    "frames": 340,
+    "inputs": [
+      "pointerdown",
+      "pointerup"
+    ],
+    "ok": true
+  },
+  {
+    "slug": "home-to-catalog",
+    "side": "a",
+    "viewport": {
+      "screen": [
+        393,
+        780
+      ],
+      "inner": [
+        393,
+        780
+      ],
+      "client": [
+        393,
+        780
+      ],
+      "scrollWidth": 393,
+      "scale": 1
+    },
+    "log": [],
+    "errors": [],
+    "verification": {
+      "ok": true,
+      "catalog": true,
+      "scroll": 469,
+      "times": {
+        "start": 12804.700000017881,
+        "update-start": 12954.600000023842,
+        "updated": 13582.600000023842,
+        "ready": 13583,
+        "release": 13672.90000000596,
+        "fling": 13731.90000000596,
+        "first-scroll": 14207.300000011921
+      }
+    },
+    "extra": {
+      "scroll": 469,
+      "canvases": 11,
+      "path": "/components",
+      "outcome": null
+    },
+    "before": 0,
+    "state": [
+      "live",
+      "live",
+      "live",
+      "live"
+    ],
+    "frames": 343,
+    "inputs": [
+      "pointerdown",
+      "pointerup",
+      "pointerdown"
+    ],
+    "ok": true
+  },
+  {
+    "slug": "home-to-catalog",
+    "side": "b",
+    "viewport": {
+      "screen": [
+        393,
+        780
+      ],
+      "inner": [
+        393,
+        780
+      ],
+      "client": [
+        393,
+        780
+      ],
+      "scrollWidth": 393,
+      "scale": 1
+    },
+    "log": [],
+    "errors": [],
+    "verification": {
+      "ok": true,
+      "catalog": true,
+      "scroll": 469,
+      "times": {
+        "start": 12858.40000000596,
+        "update-start": 13002.300000011921,
+        "updated": 13653.09999999404,
+        "ready": 13653.700000017881,
+        "release": 13751.800000011921,
+        "fling": 13808.5,
+        "first-scroll": 14305.800000011921
+      }
+    },
+    "extra": {
+      "scroll": 469,
+      "canvases": 11,
+      "path": "/components",
+      "outcome": null
+    },
+    "before": 0,
+    "state": [
+      "live",
+      "live",
+      "live",
+      "live"
+    ],
+    "frames": 347,
+    "inputs": [
+      "pointerdown",
+      "pointerup",
+      "pointerdown"
+    ],
+    "ok": true
+  }
+]

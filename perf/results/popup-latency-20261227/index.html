@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<style>body{margin:0;background:#dde6f3;color:#171717}html.dark body{background:#161a25;color:white}form{width:320px;margin:72px auto;display:grid;gap:30px}</style>
+<div id="app"></div>
+<script type="module">
+import {createApp,h,reactive} from 'vue'
+import {GlassSelect,GlassMenu} from '../../../dist-lib/liquidglass-vue.js'
+import '../../../dist-lib/liquidglass-vue.css'
+const entries=Array.from({length:80},(_,i)=>({value:String(i+1),label:i===10?'Zebra':'City '+(i+1),disabled:i===1,destructive:i===3}))
+window.state=reactive({entries,menu:false,selected:'1',events:[],quick:false,controlled:false,dropdown:false})
+createApp({render:()=>h('form',{onSubmit:e=>e.preventDefault()},[
+  state.menu?h(GlassMenu,{items:state.entries,label:'City',mode:state.dropdown?'dropdown':'grow',tempo:state.quick?'quick':'default',
+    onSelect:v=>state.events.push(v)}):
+    h(GlassSelect,{label:'City',name:'city',options:state.entries,defaultValue:'1',required:true,tempo:state.quick?'quick':'default',
+      ...(state.controlled?{modelValue:state.selected}:{}),'onUpdate:modelValue':v=>{state.events.push(v);state.selected=v}}),
+  h('button',{type:'reset'},'Reset')
+])}).mount('#app')
+window.trigger=()=>document.querySelector('form button')
+window.popup=()=>document.querySelector('[data-glass-popup][data-open]')
+window.rows=()=>[...document.querySelectorAll(state.menu?'[role=menuitem]':'[role=option]')]
+window.active=()=>rows().findIndex(el=>el===document.activeElement||el.hasAttribute('data-highlighted'))+1
+window.formValue=()=>new FormData(document.querySelector('form')).get('city')
+</script></html>

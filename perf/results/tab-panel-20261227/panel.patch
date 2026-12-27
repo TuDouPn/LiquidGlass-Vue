@@ -1,0 +1,392 @@
+diff --git a/src/components/GlassTabBar.vue b/src/components/GlassTabBar.vue
+index 2fb18c7..544b453 100644
+--- a/src/components/GlassTabBar.vue
++++ b/src/components/GlassTabBar.vue
+@@ -1,6 +1,7 @@
+ <script setup lang="ts">
+ import { useGlassSurface, type GlassSurface } from './upstream/glass-surface'
+-import { computed, nextTick, onMounted, onUnmounted, ref, watch, type VNode } from 'vue'
++import { computed, nextTick, onMounted, onUnmounted, provide, ref, useId, watch, watchEffect, type FunctionalComponent, type VNode } from 'vue'
++import { tabBarKey } from './tab-bar-context'
+ import type { GlassOptics } from './upstream/layer'
+ import GlassLayer from './upstream/GlassLayer.vue'
+ import { bindTabBar, tabGeometry } from './upstream/tab-bar'
+@@ -16,7 +17,8 @@ export type GlassTabBarMode = 'both' | 'icon' | 'text'
+ export interface GlassTabBarProps {
+   surface?: GlassSurface
+   lens?: 'liquid' | 'frosted'
+-  modelValue: string | null
++  modelValue?: string | null
++  defaultValue?: string
+   items: readonly GlassTabBarItem[]
+   label?: string
+   /** By default, 'both' collapses to 'icon'. Missing icons fall back to labels. */
+@@ -32,29 +34,59 @@ export interface GlassTabBarProps {
+   live?: boolean
+ }
+ 
++defineOptions({ inheritAttrs: false })
+ const props = withDefaults(defineProps<GlassTabBarProps>(), {
+   label: 'Navigation', mode: 'both', collapseOnScroll: true,
+ })
+ const kind = useGlassSurface(() => props.surface)
+ const emit = defineEmits<{ 'update:modelValue': [value: string]; search: [] }>()
+ defineSlots<{
++  default?(): VNode[]
+   icon?(props: { item: GlassTabBarItem; index: number; active: boolean }): VNode[]
+   search?(): VNode[]
+ }>()
++// Render panel VNodes in the parent so lens previews only update the nav.
++// Without panels, keep a single root for scoped styles and transitions.
++const Layout: FunctionalComponent<{ panels?: VNode[] }> = ({ panels }, { slots }) => {
++  const nav = slots.default!()[0]
++  return panels ? [panels, nav] : nav
++}
++const initial = props.defaultValue
++const local = ref<string>()
++const selected = computed(() => props.modelValue === undefined ? local.value ?? null : props.modelValue)
++const indexOf = (value: string | null) => props.items.findIndex(item => item.value === value)
++const current = () => indexOf(selected.value)
++const firstEnabled = () => props.items.findIndex(item => !item.disabled)
++const focused = ref<string | null>(null)
++const tabStop = computed(() => {
++  const index = indexOf(focused.value ?? selected.value)
++  return index >= 0 && !props.items[index].disabled ? index : firstEnabled()
++})
++const id = useId()
++const tabId = (index: number) => id + '-tab-' + index
++const panelId = (index: number) => id + '-panel-' + index
++provide(tabBarKey, { selected, indexOf, tabId, panelId })
++// Explicit null means no selection. A controlled parent can reject a change.
++watchEffect(() => {
++  if (props.modelValue !== undefined) local.value = props.modelValue ?? undefined
++  else if (!props.items.some(item => !item.disabled && item.value === local.value)) {
++    const preferred = local.value === undefined && props.items.find(item => item.value === initial && !item.disabled)
++    local.value = preferred ? preferred.value : props.items[firstEnabled()]?.value
++  }
++})
+ const bar = ref<HTMLElement>()
+ const track = ref<HTMLElement>()
+ const pill = ref<HTMLElement>()
+ const canvas = ref<HTMLCanvasElement>()
+ let motion: ReturnType<typeof bindTabBar>
+ const lensKind = computed(() => props.lens ?? (kind.value === 'liquid' ? 'liquid' : 'frosted'))
+-const current = () => props.items.findIndex(item => item.value === props.modelValue)
+ watch(current, index => motion?.select(index), { flush: 'post' })
+ watch(() => props.items.map(item => [item.value, item.disabled]), () => motion?.resize(), { flush: 'post' })
+ watch([kind, lensKind, () => props.live], () => motion?.invalidate(), { flush: 'post' })
+ onUnmounted(() => motion?.dispose())
+ // Only the lens follows the press. The current page stays put until release.
+ const preview = ref<string | null>(null)
+-const highlighted = computed(() => preview.value ?? props.modelValue)
++const highlighted = computed(() => preview.value ?? selected.value)
+ // The lens skips disabled items, but releasing over one must not choose its neighbour.
+ let overDisabled = false
+ // Measure once before stretching to keep the pull distance independent of the animation.
+@@ -83,7 +115,7 @@ const optics = computed(() => ({ pointerLight: false, ...props.optics }))
+ function refresh() {
+   bar.value?.dispatchEvent(new Event('glass-refresh'))
+ }
+-watch([() => props.modelValue, () => props.searchActive], refresh, { flush: 'post' })
++watch([selected, () => props.searchActive], refresh, { flush: 'post' })
+ 
+ onMounted(() => {
+   // Register after the layer so the lens samples the bar drawn on this frame.
+@@ -132,7 +164,9 @@ onMounted(() => {
+ })
+ 
+ function select(item: GlassTabBarItem) {
+-  if (!item.disabled && item.value !== props.modelValue) emit('update:modelValue', item.value)
++  if (item.disabled || item.value === selected.value) return
++  if (props.modelValue === undefined) local.value = item.value
++  emit('update:modelValue', item.value)
+ }
+ 
+ // Let the track own the click after capture. This prevents the original button from
+@@ -189,7 +223,7 @@ function release(event: PointerEvent) {
+   // Move focus before navigation so a page that sets focus has the last word.
+   const button = destination
+     ? track.value?.querySelectorAll<HTMLButtonElement>('[data-glass-option]')[index]
+-    : track.value?.querySelector<HTMLButtonElement>('[aria-current]:enabled')
++    : track.value?.querySelector<HTMLButtonElement>('[aria-current]:enabled, [aria-selected="true"]:enabled')
+   if (button && (destination || track.value?.contains(document.activeElement))) {
+     button.focus({ preventScroll: true })
+     pointerFocus.value = document.activeElement === button
+@@ -217,35 +251,42 @@ function navigate(event: KeyboardEvent) {
+ </script>
+ 
+ <template>
+-  <nav ref="bar" class="glass-tab-bar" data-glass-host :data-surface="kind" :aria-label="label"
+-    :data-mode="$slots.icon ? displayMode : 'text'"
+-    :style="{ '--bar-tint': tint ?? 0.7, '--bar-blur': Math.max(0, blur ?? 12) + 'px' }"
+-    :data-inline="inline || undefined" :data-compact="compact || undefined" :data-narrow="narrow || undefined"
+-    :data-split="!!searchLabel && !joined || undefined">
+-    <GlassLayer :surface="kind" floating :flash="0.25" :slack="{ x: 40, y: 40, fixedWidth: true }" :swell="false" :pull="false" :optics="optics" :tint="tint" :blur="blur" :live="live"
+-      :droplet="!searchLabel ? 'none' : joined ? 'merged' : 'apart'" />
+-    <div ref="track" class="bar-track" data-glass-tab-track :data-glass-preview="preview ?? undefined"
+-      :data-pointer-focus="pointerFocus || undefined" @focusout="pointerFocus = false"
+-      @keydown="navigate" @pointermove="move" @pointerup="release" @pointercancel="release" @lostpointercapture="release">
+-      <span ref="pill" aria-hidden="true" data-glass-highlight class="bar-pill" />
+-      <canvas ref="canvas" width="0" height="0" aria-hidden="true" class="bar-lens" />
+-      <button v-for="(item, index) in items" :key="item.value" class="bar-item" type="button" data-glass-option
+-        :disabled="item.disabled" :aria-label="item.label" :aria-current="modelValue === item.value ? 'page' : undefined"
+-        :data-active="highlighted === item.value || undefined" @pointerdown="press($event, item, index)" @click="select(item)">
+-        <span v-if="highlighted === item.value" class="bar-highlight" data-glass-highlight aria-hidden="true" />
+-        <span v-if="$slots.icon && displayMode !== 'text'" class="bar-icon" aria-hidden="true"><slot name="icon" :item="item" :index="index" :active="highlighted === item.value" /></span>
+-        <span class="bar-label">{{ item.label }}</span>
++  <Layout :panels="$slots.default?.()">
++    <nav ref="bar" v-bind="$attrs" class="glass-tab-bar" data-glass-host :data-surface="kind" :aria-label="label"
++      :data-mode="$slots.icon ? displayMode : 'text'"
++      :style="{ '--bar-tint': tint ?? 0.7, '--bar-blur': Math.max(0, blur ?? 12) + 'px' }"
++      :data-inline="inline || undefined" :data-compact="compact || undefined" :data-narrow="narrow || undefined"
++      :data-split="!!searchLabel && !joined || undefined">
++      <GlassLayer :surface="kind" floating :flash="0.25" :slack="{ x: 40, y: 40, fixedWidth: true }" :swell="false" :pull="false" :optics="optics" :tint="tint" :blur="blur" :live="live"
++        :droplet="!searchLabel ? 'none' : joined ? 'merged' : 'apart'" />
++      <div ref="track" class="bar-track" data-glass-tab-track :data-glass-preview="preview ?? undefined"
++        :role="$slots.default ? 'tablist' : undefined" :aria-label="$slots.default ? label : undefined"
++        :data-pointer-focus="pointerFocus || undefined" @focusout="pointerFocus = false; focused = null"
++        @keydown="navigate" @pointermove="move" @pointerup="release" @pointercancel="release" @lostpointercapture="release">
++        <span ref="pill" aria-hidden="true" data-glass-highlight class="bar-pill" />
++        <canvas ref="canvas" width="0" height="0" aria-hidden="true" class="bar-lens" />
++        <button v-for="(item, index) in items" :key="item.value" class="bar-item" type="button" data-glass-option
++          :disabled="item.disabled" :aria-label="item.label" :aria-current="!$slots.default && selected === item.value ? 'page' : undefined"
++          :role="$slots.default ? 'tab' : undefined" :id="$slots.default ? tabId(index) : undefined"
++          :aria-controls="$slots.default ? panelId(index) : undefined" :aria-selected="$slots.default ? selected === item.value : undefined"
++          :tabindex="$slots.default ? (tabStop === index ? 0 : -1) : undefined"
++          :data-active="highlighted === item.value || undefined" @focus="focused = item.value"
++          @pointerdown="press($event, item, index)" @click="select(item)">
++          <span v-if="highlighted === item.value" class="bar-highlight" data-glass-highlight aria-hidden="true" />
++          <span v-if="$slots.icon && displayMode !== 'text'" class="bar-icon" aria-hidden="true"><slot name="icon" :item="item" :index="index" :active="highlighted === item.value" /></span>
++          <span class="bar-label">{{ item.label }}</span>
++        </button>
++      </div>
++      <button v-if="searchLabel" class="bar-search" type="button" data-glass-drop
++        :aria-label="searchLabel" :aria-pressed="searchActive" @click="emit('search')">
++        <slot name="search">
++          <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
++            <circle cx="10" cy="10" r="7" /><path d="m15.5 15.5 5.5 5.5" />
++          </svg>
++        </slot>
+       </button>
+-    </div>
+-    <button v-if="searchLabel" class="bar-search" type="button" data-glass-drop
+-      :aria-label="searchLabel" :aria-pressed="searchActive" @click="emit('search')">
+-      <slot name="search">
+-        <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+-          <circle cx="10" cy="10" r="7" /><path d="m15.5 15.5 5.5 5.5" />
+-        </svg>
+-      </slot>
+-    </button>
+-  </nav>
++    </nav>
++  </Layout>
+ </template>
+ 
+ <style scoped>
+diff --git a/src/components/GlassTabBarPanel.vue b/src/components/GlassTabBarPanel.vue
+new file mode 100644
+index 0000000..4d2440b
+--- /dev/null
++++ b/src/components/GlassTabBarPanel.vue
+@@ -0,0 +1,29 @@
++<script setup lang="ts">
++import { computed, inject, type VNode } from 'vue'
++import { tabBarKey } from './tab-bar-context'
++
++export interface GlassTabBarPanelProps {
++  /** Match one unique item in the enclosing GlassTabBar. */
++  value: string
++  /** Preserve the contents and their state while another panel is visible. */
++  keepMounted?: boolean
++}
++
++const props = withDefaults(defineProps<GlassTabBarPanelProps>(), { keepMounted: true })
++defineSlots<{ default?(props: { active: boolean }): VNode[] }>()
++const bar = inject(tabBarKey)
++if (!bar) throw new Error('GlassTabBarPanel requires a parent GlassTabBar')
++const index = computed(() => bar.indexOf(props.value))
++const active = computed(() => index.value >= 0 && props.value === bar.selected.value)
++</script>
++
++<template>
++  <div v-if="index >= 0" :id="bar.panelId(index)" role="tabpanel" :aria-labelledby="bar.tabId(index)"
++    class="glass-tab-bar-panel" :hidden="!active" tabindex="0">
++    <slot v-if="active || keepMounted" :active="active" />
++  </div>
++</template>
++
++<style scoped>
++.glass-tab-bar-panel[hidden] { display: none !important; }
++</style>
+diff --git a/src/components/upstream/tab-bar.ts b/src/components/upstream/tab-bar.ts
+index f4ec53b..0c7b06b 100644
+--- a/src/components/upstream/tab-bar.ts
++++ b/src/components/upstream/tab-bar.ts
+@@ -38,7 +38,7 @@ export function bindTabBar(host: HTMLElement, track: HTMLElement, pill: HTMLElem
+   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+ 
+   const tabs = () => [...track.querySelectorAll<HTMLButtonElement>('[data-glass-option]')]
+-  const chosen = () => tabs().findIndex(el => el.hasAttribute('aria-current'))
++  const chosen = () => tabs().findIndex(el => el.hasAttribute('aria-current') || el.getAttribute('aria-selected') === 'true')
+   const measure = () => tabGeometry(track)
+   let size = measure()
+   const motion = createTabBarMotion(size, Math.max(0, chosen()))
+diff --git a/src/components/tab-bar-context.ts b/src/components/tab-bar-context.ts
+new file mode 100644
+index 0000000..a3fbc03
+--- /dev/null
++++ b/src/components/tab-bar-context.ts
+@@ -0,0 +1,8 @@
++import type { ComputedRef, InjectionKey } from 'vue'
++
++export const tabBarKey: InjectionKey<{
++  selected: ComputedRef<string | null>
++  indexOf: (value: string) => number
++  tabId: (index: number) => string
++  panelId: (index: number) => string
++}> = Symbol('glass-tab-bar')
+diff --git a/src/components/index.ts b/src/components/index.ts
+index 82fff9b..a9b2faa 100644
+--- a/src/components/index.ts
++++ b/src/components/index.ts
+@@ -36,6 +36,7 @@ export { default as GlassSwipeList } from './GlassSwipeList.vue'
+ export type { GlassSwipeListAction, GlassSwipeListExitAnimation, GlassSwipeListId, GlassSwipeListItem, GlassSwipeListProps } from './swipe-list'
+ export { default as GlassSwitch } from './GlassSwitch.vue'
+ export { default as GlassTabBar, type GlassTabBarItem, type GlassTabBarMode, type GlassTabBarProps } from './GlassTabBar.vue'
++export { default as GlassTabBarPanel, type GlassTabBarPanelProps } from './GlassTabBarPanel.vue'
+ export { default as GlassTabs } from './GlassTabs.vue'
+ export { default as GlassToaster } from './GlassToaster.vue'
+ export { createToaster, dismissToast, toast } from './toast'
+diff --git a/src/site/component-docs.ts b/src/site/component-docs.ts
+index 180e4a2..551828d 100644
+--- a/src/site/component-docs.ts
++++ b/src/site/component-docs.ts
+@@ -101,15 +101,19 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
+   },
+   'tab-bar': {
+     use: t('按下时，玻璃透镜立即滑到目标项并浮起。即使手指或鼠标移到导航栏上方或下方，仍可左右拖动预览。在栏外松开也会切换到最后高亮的标签。拖回当前标签再松开可保留原页面。松手位置对应禁用项或手势被系统取消时，页面不会切换。滚动歌曲列表可以观察收起效果。固定使用时，给页面底部留出导航栏的高度。接入 Vue Router 时，把每项的 value 设为路径，绑定 :model-value="route.path" 和 @update:model-value="router.push"。', 'Press a destination to lift the glass lens over it. Drag left or right to preview tabs, even above or below the bar. Release even outside the bar to select the highlighted tab. Drag back to the current tab to stay on the same page. Releasing over a disabled item or a cancelled gesture keeps the current selection. Scroll the songs to see the bar collapse. Reserve bottom padding for a fixed bar. For Vue Router, set each value to a path and bind :model-value="route.path" and @update:model-value="router.push".'),
+-    example: t('四个入口，不带搜索', 'Four destinations without search'),
++    example: t('切换面板时保留或清空草稿', 'Keep or reset drafts when switching panels'),
+     accessibility: [
+-      t('提供简短的导航名称和每项的文字。收起时保留可访问名称，当前项用 aria-current 标识。', 'Give the navigation and each item a short label. Accessible names remain when collapsed. aria-current identifies the active page.'),
++      t('纯导航用 aria-current 标识当前页。使用面板时，每个入口都应对应一个同值面板。标签通过 aria-controls 与面板关联，未选中的面板隐藏并退出键盘焦点顺序。', 'Navigation uses aria-current for the current page. With panels, provide one matching panel per tab. aria-controls links each tab to its panel. Hidden panels are outside the tab order.'),
+       t('Tab 或左右键移动焦点，Home 和 End 跳到首尾，Enter 或空格确认。禁用项会被跳过。', 'Use Tab or the arrow keys to focus a destination, Home or End to jump, and Enter or Space to select. Disabled items are skipped.'),
+     ],
+     api: [
+       surfaceRow(t),
+       ['lens', "'liquid' | 'frosted'", t('液态导航栏默认使用液态透镜，其余材质默认使用磨砂透镜。', 'Defaults to a liquid lens on liquid bars and a frosted lens on other surfaces.')],
+-      ['v-model', 'string | null', t('当前页面的 value，未选中时传 null。', 'Current destination value, or null for no selection.')],
++      ['v-model', 'string | null', t('可选。绑定后由父组件确认切换，传 null 表示不选中。拖动预览时仍显示原面板。', 'Optional. When bound, the parent confirms changes. Pass null for no selection. Drag previews keep the current panel visible.')],
++      ['defaultValue', 'string', t('未绑定 v-model 时的初始值，默认选择首个可用项。选择变化时触发 update:modelValue。', 'Initial value without v-model. Falls back to the first enabled item. Selection emits update:modelValue.')],
++      ['#default', 'GlassTabBarPanel[]', t('在默认插槽中按 items 放置面板，内容显示在导航栏之前。仅用作路由导航时省略。', 'Place a panel per item in the default slot. Panels appear before the bar. Omit this slot for route navigation.')],
++      ['GlassTabBarPanel · value', 'string', t('对应 items 中唯一的 value。面板的默认插槽提供 active，可据此暂停后台任务。', 'Match a unique item value. The panel slot exposes active so you can pause background work.')],
++      ['GlassTabBarPanel · keepMounted', 'boolean', t('默认为 true，所有面板内容都会挂载，切换时保留输入和滚动位置。传 false 只挂载当前内容，离开时销毁其局部状态。', 'Defaults to true. All panel contents mount and retain inputs and scroll positions across switches. Set false to mount content only while active and discard local state on exit.')],
+       ['items', 'readonly GlassTabBarItem[]', t('每项包含唯一的 value、label 和可选的 disabled，建议放 3 到 5 项。', 'Each item has a unique value, a label and optional disabled flag. Use three to five items.')],
+       ['mode', "GlassTabBarMode | { expanded?: GlassTabBarMode; collapsed?: GlassTabBarMode }", t('both 显示图标和文字，icon 仅显示图标，text 仅显示文字。默认展开为 both，收起为 icon。单独传 icon 或 text 时两种状态保持一致。也可传 :mode="{ expanded: \'both\', collapsed: \'text\' }" 分别指定。缺少图标的选项始终显示文字。', 'Use both for icons and labels, icon for icons only, or text for labels only. By default, both collapses to icon. A single icon or text setting applies in both states. Set each state independently with :mode="{ expanded: \'both\', collapsed: \'text\' }". Items without icons always show their labels.')],
+       ['label', 'string', t('导航区域的可访问名称。', 'Accessible name of the navigation landmark.')],
+diff --git a/src/site/component-updates.ts b/src/site/component-updates.ts
+index dd9cccc..c0d970c 100644
+--- a/src/site/component-updates.ts
++++ b/src/site/component-updates.ts
+@@ -15,6 +15,26 @@ export function componentUpdateKey(update: ComponentUpdate) {
+ 
+ // One record per component change, shared by the component docs and the site changelog.
+ export const componentUpdates: readonly ComponentUpdate[] = [
++  {
++    component: 'tab-bar',
++    version: 'unreleased',
++    date: '2026-12-27',
++    title: ['底部导航栏可以自行管理选中项', 'Let the tab bar manage its selection'],
++    description: [
++      '省略 v-model 时，GlassTabBar 从 defaultValue 或首个可用项开始。也可以继续由父组件或路由决定当前页。',
++      'Without v-model, GlassTabBar starts at defaultValue or the first enabled item. A parent component or router can still control the current page.',
++    ],
++  },
++  {
++    component: 'tab-bar',
++    version: 'unreleased',
++    date: '2026-12-27',
++    title: ['GlassTabBarPanel 保留每页的输入和滚动位置', 'GlassTabBarPanel preserves inputs and scroll positions'],
++    description: [
++      '在导航栏中为每项添加同值面板。拖动时原内容保持可见，松手后切换。需要重置内容的面板可将 keepMounted 设为 false。',
++      'Add a panel with a matching value for each item. The current panel stays visible during a drag and switches on release. Set keepMounted to false to reset a panel on exit.',
++    ],
++  },
+   {
+     component: 'button',
+     version: 'unreleased',
+diff --git a/src/site/examples/tab-bar-variants.vue b/src/site/examples/tab-bar-variants.vue
+index 9bf0bc4..c1963c8 100644
+--- a/src/site/examples/tab-bar-variants.vue
++++ b/src/site/examples/tab-bar-variants.vue
+@@ -1,11 +1,10 @@
+ <script setup lang="ts">
+ import { computed, ref } from 'vue'
+ import { Bookmark, Compass, House, UserRound } from 'lucide-vue-next'
+-import { GlassSlider, GlassTabBar, type GlassSurface } from '../../components'
++import { GlassSlider, GlassTabBar, GlassTabBarPanel, type GlassSurface } from '../../components'
+ import { t } from '../locale'
+ 
+ withDefaults(defineProps<{ hideControls?: boolean; surface?: GlassSurface }>(), { surface: 'hybrid' })
+-const page = ref('home')
+ const barTransparency = ref(50)
+ const barTint = computed(() => (100 - barTransparency.value) / 100)
+ const items = [
+@@ -18,8 +17,20 @@ const icons = [House, Compass, Bookmark, UserRound]
+ </script>
+ 
+ <template>
+-  <GlassTabBar v-model="page" :surface="surface" inline :items="items" :label="t('主导航', 'Main navigation')"
++  <GlassTabBar default-value="home" :surface="surface" inline :items="items" :label="t('主导航', 'Main navigation')"
+     :tint="barTint" :blur="7 * barTint" style="--bar-active: light-dark(#0270f5, #8bc6ff)">
++    <template v-if="!hideControls" #default>
++      <GlassTabBarPanel v-for="item in items" :key="item.value" :value="item.value"
++        :keep-mounted="item.value !== 'profile'" class="draft">
++        <label>
++          <strong>{{ item.label }}</strong>
++          <input type="text" :placeholder="t('输入草稿，再切换标签', 'Write a draft, then switch tabs')" />
++        </label>
++        <small>{{ item.value === 'profile'
++          ? t('离开后清空这份草稿。', 'This draft clears when you leave.')
++          : t('切换到其他标签再回来，草稿仍会保留。', 'Switch tabs and come back to find your draft here.') }}</small>
++      </GlassTabBarPanel>
++    </template>
+     <template #icon="{ index }">
+       <component :is="icons[index]" :size="22" :stroke-width="2.2" />
+     </template>
+@@ -29,3 +40,9 @@ const icons = [House, Compass, Bookmark, UserRound]
+     <template #end-icon><span aria-hidden="true" style="width: 5ch; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums">{{ barTransparency }}%</span></template>
+   </GlassSlider>
+ </template>
++
++<style scoped>
++.draft { box-sizing: border-box; width: min(100%, 410px); margin-bottom: 16px; padding: 18px; border-radius: 22px; background: light-dark(#ffffffde, #20222aeb); color: light-dark(#151824, #f4f5fa); }
++.draft input { display: block; box-sizing: border-box; width: 100%; margin: 10px 0; padding: 10px 12px; border: 1px solid #80808060; border-radius: 12px; background: light-dark(#fff, #13151b); color: inherit; font-size: 16px; }
++.draft small { display: block; line-height: 1.5; }
++</style>
+diff --git a/README.md b/README.md
+index 9be0f30..a1dc47e 100644
+--- a/README.md
++++ b/README.md
+@@ -97,7 +97,7 @@ const tint = computed(() => 1 - transparency.value / 100)
+ 
+ ### 组合示例
+ 
+-- [可拖动的导航栏](src/site/examples/tab-bar.vue)支持图文、纯图标和纯文字。按住标签左右拖动，松手后再切换页面。
++- [可拖动的导航栏](src/site/examples/tab-bar.vue)支持图文、纯图标和纯文字。按住标签左右拖动，松手后再切换页面。可用 `v-model` 控制选择，或用 `defaultValue` 设置初始项。在默认插槽中为每项放置同值的 [GlassTabBarPanel](src/site/examples/tab-bar-variants.vue)，默认保留草稿和滚动位置，设置 `:keep-mounted="false"` 可在离开时卸载内容。
+ - [底部抽屉](src/site/examples/sheet.vue)用 `v-model:snap` 控制高度，`#footer` 固定底部操作。[通知中心](src/site/examples/sheet-variants.vue)将抽屉与滑动列表组合，支持五种退场动画。
+ - [单选表单](src/site/examples/radio.vue)用 `v-model` 绑定选中值，设为 `null` 即可清空。可传入 `options`，也可在[默认插槽](src/site/examples/radio-variants.vue)中使用 `GlassRadio`。
+ 
+diff --git a/README.en.md b/README.en.md
+index 6214c94..9df3f9b 100644
+--- a/README.en.md
++++ b/README.en.md
+@@ -97,7 +97,7 @@ The [catalog](https://www.liquidglass-vue.cn/components) covers 26 component gro
+ 
+ ### Examples
+ 
+-- [Draggable tab bar](src/site/examples/tab-bar.vue) supports icons, text, or both. Drag across the tabs to preview a selection and release to switch views.
++- [Draggable tab bar](src/site/examples/tab-bar.vue) supports icons, text, or both. Drag to preview and release to switch views. Control selection with `v-model` or set an initial `defaultValue`. Add a matching [GlassTabBarPanel](src/site/examples/tab-bar-variants.vue) for each item in the default slot. Panels retain drafts and scroll positions by default. Use `:keep-mounted="false"` to unmount content on exit.
+ - [Bottom sheet](src/site/examples/sheet.vue) uses `v-model:snap` to control height and `#footer` to pin actions. The [notification center](src/site/examples/sheet-variants.vue) combines a sheet with a swipe list and five exit animations.
+ - [Radio group](src/site/examples/radio.vue) binds the selection with `v-model`. Set it to `null` to clear it. Pass `options` or place `GlassRadio` components in the [default slot](src/site/examples/radio-variants.vue).
+ 

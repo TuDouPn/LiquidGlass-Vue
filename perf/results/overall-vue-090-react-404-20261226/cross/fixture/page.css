@@ -1,0 +1,14 @@
+@import "tailwindcss" source(none);
+@source "../base/src/components";
+@source "../current/src/components";
+@source "./react/src/components/liquid-glass";
+@custom-variant dark (&:where(.dark, .dark *));
+@layer base { .glass-native {font:inherit;padding:0;margin:0;color:inherit;border:0 solid;background:transparent;} }
+html,body {color-scheme:light;background:#dde6f3;overflow-x:clip;font-family:Arial,sans-serif}
+body{min-height:100vh;display:grid;place-items:center}
+main {display:grid;width:350px;justify-items:center;align-content:center;gap:10px;touch-action:pan-y}
+main.slider {width:320px}
+main.cards {padding:30px 0;gap:20px}
+main.cards > * {width:350px;height:100px;padding:18px}
+main.sweep button,main.gather button{width:160px;height:48px;background:#3366cc;color:white;border-radius:24px}
+body::before{content:'';position:fixed;pointer-events:none}

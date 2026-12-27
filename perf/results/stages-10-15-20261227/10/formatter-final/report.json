@@ -1,0 +1,3422 @@
+{
+  "cases": [
+    {
+      "id": "camel",
+      "kind": "camel",
+      "slot": false,
+      "compact": false,
+      "search": false
+    },
+    {
+      "id": "camel-slot",
+      "kind": "camel",
+      "slot": true,
+      "compact": true,
+      "search": true
+    },
+    {
+      "id": "kebab",
+      "kind": "kebab",
+      "slot": false,
+      "compact": false,
+      "search": false
+    },
+    {
+      "id": "kebab-slot",
+      "kind": "kebab",
+      "slot": true,
+      "compact": true,
+      "search": false
+    },
+    {
+      "id": "plain",
+      "kind": "plain",
+      "slot": false,
+      "compact": false,
+      "search": false
+    },
+    {
+      "id": "plain-slot",
+      "kind": "plain",
+      "slot": true,
+      "compact": true,
+      "search": true
+    }
+  ],
+  "profiles": [
+    "fallback",
+    "webgl"
+  ],
+  "device": {
+    "width": 393,
+    "height": 780,
+    "dpr": 2,
+    "cpu": 6
+  },
+  "jobs": [
+    {
+      "id": "b",
+      "src": "D:\\code\\LiquidGlass-Vue\\src\\components",
+      "patched": false,
+      "file": "D:/code/LiquidGlass-Vue/src/components/GlassSelect.vue",
+      "ssr": [
+        {
+          "id": "camel",
+          "label": "City / south",
+          "want": "City / south",
+          "slot": false,
+          "ok": true
+        },
+        {
+          "id": "camel-slot",
+          "label": "City / south",
+          "want": "City / south",
+          "slot": true,
+          "ok": true
+        },
+        {
+          "id": "kebab",
+          "label": "City / south",
+          "want": "City / south",
+          "slot": false,
+          "ok": true
+        },
+        {
+          "id": "kebab-slot",
+          "label": "City / south",
+          "want": "City / south",
+          "slot": true,
+          "ok": true
+        },
+        {
+          "id": "plain",
+          "label": "Shared",
+          "want": "Shared",
+          "slot": false,
+          "ok": true
+        },
+        {
+          "id": "plain-slot",
+          "label": "Shared",
+          "want": "Shared",
+          "slot": true,
+          "ok": true
+        }
+      ],
+      "runs": [
+        {
+          "id": "camel",
+          "profile": "fallback",
+          "steps": [
+            {
+              "stage": "SSR",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "hydration",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent selection",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent reset",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "keyboard open",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": "select-item",
+                "expanded": true,
+                "ready": false,
+                "selected": [
+                  0
+                ],
+                "disabled": [
+                  2
+                ],
+                "texts": [
+                  "Shared",
+                  "Shared",
+                  "Unavailable"
+                ]
+              }
+            },
+            {
+              "stage": "touch choose and restore focus",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "native form",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "rename while closed",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "formatter removed",
+              "got": {
+                "same": true,
+                "label": "North renamed",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "formatter restored",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent clears",
+              "got": {
+                "same": true,
+                "label": "Choose a city",
+                "choice": null,
+                "sr": false,
+                "custom": null,
+                "placeholder": true,
+                "form": [
+                  ""
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            }
+          ],
+          "issues": [],
+          "logs": [],
+          "gl": [],
+          "ok": true
+        },
+        {
+          "id": "camel-slot",
+          "profile": "fallback",
+          "steps": [
+            {
+              "stage": "SSR",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "hydration",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent selection",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent reset",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "keyboard open",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": "select-input",
+                "expanded": true,
+                "ready": false,
+                "selected": [
+                  0
+                ],
+                "disabled": [
+                  2
+                ],
+                "texts": [
+                  "Shared",
+                  "Shared",
+                  "Unavailable"
+                ]
+              }
+            },
+            {
+              "stage": "touch choose and restore focus",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "native form",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "rename while closed",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "formatter removed",
+              "got": {
+                "same": true,
+                "label": "North renamed",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "formatter restored",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent clears",
+              "got": {
+                "same": true,
+                "label": "Choose a city",
+                "choice": null,
+                "sr": true,
+                "custom": "My city",
+                "placeholder": true,
+                "form": [
+                  ""
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            }
+          ],
+          "issues": [],
+          "logs": [],
+          "gl": [],
+          "ok": true
+        },
+        {
+          "id": "kebab",
+          "profile": "fallback",
+          "steps": [
+            {
+              "stage": "SSR",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "hydration",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent selection",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent reset",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "keyboard open",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": "select-item",
+                "expanded": true,
+                "ready": false,
+                "selected": [
+                  0
+                ],
+                "disabled": [
+                  2
+                ],
+                "texts": [
+                  "Shared",
+                  "Shared",
+                  "Unavailable"
+                ]
+              }
+            },
+            {
+              "stage": "touch choose and restore focus",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "native form",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "rename while closed",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "formatter removed",
+              "got": {
+                "same": true,
+                "label": "North renamed",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "formatter restored",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent clears",
+              "got": {
+                "same": true,
+                "label": "Choose a city",
+                "choice": null,
+                "sr": false,
+                "custom": null,
+                "placeholder": true,
+                "form": [
+                  ""
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            }
+          ],
+          "issues": [],
+          "logs": [],
+          "gl": [],
+          "ok": true
+        },
+        {
+          "id": "kebab-slot",
+          "profile": "fallback",
+          "steps": [
+            {
+              "stage": "SSR",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "hydration",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent selection",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent reset",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "keyboard open",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": "select-item",
+                "expanded": true,
+                "ready": false,
+                "selected": [
+                  0
+                ],
+                "disabled": [
+                  2
+                ],
+                "texts": [
+                  "Shared",
+                  "Shared",
+                  "Unavailable"
+                ]
+              }
+            },
+            {
+              "stage": "touch choose and restore focus",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "native form",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "rename while closed",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "formatter removed",
+              "got": {
+                "same": true,
+                "label": "North renamed",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "formatter restored",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent clears",
+              "got": {
+                "same": true,
+                "label": "Choose a city",
+                "choice": null,
+                "sr": true,
+                "custom": "My city",
+                "placeholder": true,
+                "form": [
+                  ""
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            }
+          ],
+          "issues": [],
+          "logs": [],
+          "gl": [],
+          "ok": true
+        },
+        {
+          "id": "plain",
+          "profile": "fallback",
+          "steps": [
+            {
+              "stage": "SSR",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "hydration",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent selection",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent reset",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "keyboard open",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": "select-item",
+                "expanded": true,
+                "ready": false,
+                "selected": [
+                  0
+                ],
+                "disabled": [
+                  2
+                ],
+                "texts": [
+                  "Shared",
+                  "Shared",
+                  "Unavailable"
+                ]
+              }
+            },
+            {
+              "stage": "touch choose and restore focus",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "native form",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "rename while closed",
+              "got": {
+                "same": true,
+                "label": "North renamed",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent clears",
+              "got": {
+                "same": true,
+                "label": "Choose a city",
+                "choice": null,
+                "sr": false,
+                "custom": null,
+                "placeholder": true,
+                "form": [
+                  ""
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            }
+          ],
+          "issues": [],
+          "logs": [],
+          "gl": [],
+          "ok": true
+        },
+        {
+          "id": "plain-slot",
+          "profile": "fallback",
+          "steps": [
+            {
+              "stage": "SSR",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "hydration",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent selection",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent reset",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "keyboard open",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": "select-input",
+                "expanded": true,
+                "ready": false,
+                "selected": [
+                  0
+                ],
+                "disabled": [
+                  2
+                ],
+                "texts": [
+                  "Shared",
+                  "Shared",
+                  "Unavailable"
+                ]
+              }
+            },
+            {
+              "stage": "touch choose and restore focus",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "native form",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "rename while closed",
+              "got": {
+                "same": true,
+                "label": "North renamed",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent clears",
+              "got": {
+                "same": true,
+                "label": "Choose a city",
+                "choice": null,
+                "sr": true,
+                "custom": "My city",
+                "placeholder": true,
+                "form": [
+                  ""
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            }
+          ],
+          "issues": [],
+          "logs": [],
+          "gl": [],
+          "ok": true
+        },
+        {
+          "id": "camel",
+          "profile": "webgl",
+          "steps": [
+            {
+              "stage": "SSR",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "hydration",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent selection",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent reset",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "keyboard open",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": "select-item",
+                "expanded": true,
+                "ready": true,
+                "selected": [
+                  0
+                ],
+                "disabled": [
+                  2
+                ],
+                "texts": [
+                  "Shared",
+                  "Shared",
+                  "Unavailable"
+                ]
+              }
+            },
+            {
+              "stage": "touch choose and restore focus",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "native form",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "rename while closed",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "formatter removed",
+              "got": {
+                "same": true,
+                "label": "North renamed",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "formatter restored",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent clears",
+              "got": {
+                "same": true,
+                "label": "Choose a city",
+                "choice": null,
+                "sr": false,
+                "custom": null,
+                "placeholder": true,
+                "form": [
+                  ""
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            }
+          ],
+          "issues": [],
+          "logs": [],
+          "gl": [
+            {
+              "lost": false,
+              "error": 0
+            }
+          ],
+          "ok": true
+        },
+        {
+          "id": "camel-slot",
+          "profile": "webgl",
+          "steps": [
+            {
+              "stage": "SSR",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "hydration",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent selection",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent reset",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "keyboard open",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": "select-input",
+                "expanded": true,
+                "ready": true,
+                "selected": [
+                  0
+                ],
+                "disabled": [
+                  2
+                ],
+                "texts": [
+                  "Shared",
+                  "Shared",
+                  "Unavailable"
+                ]
+              }
+            },
+            {
+              "stage": "touch choose and restore focus",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "native form",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "rename while closed",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "formatter removed",
+              "got": {
+                "same": true,
+                "label": "North renamed",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "formatter restored",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent clears",
+              "got": {
+                "same": true,
+                "label": "Choose a city",
+                "choice": null,
+                "sr": true,
+                "custom": "My city",
+                "placeholder": true,
+                "form": [
+                  ""
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            }
+          ],
+          "issues": [],
+          "logs": [],
+          "gl": [
+            {
+              "lost": false,
+              "error": 0
+            }
+          ],
+          "ok": true
+        },
+        {
+          "id": "kebab",
+          "profile": "webgl",
+          "steps": [
+            {
+              "stage": "SSR",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "hydration",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent selection",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent reset",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "keyboard open",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": "select-item",
+                "expanded": true,
+                "ready": true,
+                "selected": [
+                  0
+                ],
+                "disabled": [
+                  2
+                ],
+                "texts": [
+                  "Shared",
+                  "Shared",
+                  "Unavailable"
+                ]
+              }
+            },
+            {
+              "stage": "touch choose and restore focus",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "native form",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "rename while closed",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "formatter removed",
+              "got": {
+                "same": true,
+                "label": "North renamed",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "formatter restored",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent clears",
+              "got": {
+                "same": true,
+                "label": "Choose a city",
+                "choice": null,
+                "sr": false,
+                "custom": null,
+                "placeholder": true,
+                "form": [
+                  ""
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            }
+          ],
+          "issues": [],
+          "logs": [],
+          "gl": [
+            {
+              "lost": false,
+              "error": 0
+            }
+          ],
+          "ok": true
+        },
+        {
+          "id": "kebab-slot",
+          "profile": "webgl",
+          "steps": [
+            {
+              "stage": "SSR",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "hydration",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent selection",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent reset",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "keyboard open",
+              "got": {
+                "same": true,
+                "label": "City / south",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": "select-item",
+                "expanded": true,
+                "ready": true,
+                "selected": [
+                  0
+                ],
+                "disabled": [
+                  2
+                ],
+                "texts": [
+                  "Shared",
+                  "Shared",
+                  "Unavailable"
+                ]
+              }
+            },
+            {
+              "stage": "touch choose and restore focus",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "native form",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "rename while closed",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "formatter removed",
+              "got": {
+                "same": true,
+                "label": "North renamed",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "formatter restored",
+              "got": {
+                "same": true,
+                "label": "City / north",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent clears",
+              "got": {
+                "same": true,
+                "label": "Choose a city",
+                "choice": null,
+                "sr": true,
+                "custom": "My city",
+                "placeholder": true,
+                "form": [
+                  ""
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            }
+          ],
+          "issues": [],
+          "logs": [],
+          "gl": [
+            {
+              "lost": false,
+              "error": 0
+            }
+          ],
+          "ok": true
+        },
+        {
+          "id": "plain",
+          "profile": "webgl",
+          "steps": [
+            {
+              "stage": "SSR",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "hydration",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent selection",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent reset",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "keyboard open",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "south",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": "select-item",
+                "expanded": true,
+                "ready": true,
+                "selected": [
+                  0
+                ],
+                "disabled": [
+                  2
+                ],
+                "texts": [
+                  "Shared",
+                  "Shared",
+                  "Unavailable"
+                ]
+              }
+            },
+            {
+              "stage": "touch choose and restore focus",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "native form",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "rename while closed",
+              "got": {
+                "same": true,
+                "label": "North renamed",
+                "choice": "north",
+                "sr": false,
+                "custom": null,
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent clears",
+              "got": {
+                "same": true,
+                "label": "Choose a city",
+                "choice": null,
+                "sr": false,
+                "custom": null,
+                "placeholder": true,
+                "form": [
+                  ""
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            }
+          ],
+          "issues": [],
+          "logs": [],
+          "gl": [
+            {
+              "lost": false,
+              "error": 0
+            }
+          ],
+          "ok": true
+        },
+        {
+          "id": "plain-slot",
+          "profile": "webgl",
+          "steps": [
+            {
+              "stage": "SSR",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "hydration",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": false,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent selection",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent reset",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": null,
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "keyboard open",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "south",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "south"
+                ],
+                "changes": [],
+                "submitted": [],
+                "focus": "select-input",
+                "expanded": true,
+                "ready": true,
+                "selected": [
+                  0
+                ],
+                "disabled": [
+                  2
+                ],
+                "texts": [
+                  "Shared",
+                  "Shared",
+                  "Unavailable"
+                ]
+              }
+            },
+            {
+              "stage": "touch choose and restore focus",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "native form",
+              "got": {
+                "same": true,
+                "label": "Shared",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "rename while closed",
+              "got": {
+                "same": true,
+                "label": "North renamed",
+                "choice": "north",
+                "sr": true,
+                "custom": "My city",
+                "placeholder": false,
+                "form": [
+                  "north"
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            },
+            {
+              "stage": "parent clears",
+              "got": {
+                "same": true,
+                "label": "Choose a city",
+                "choice": null,
+                "sr": true,
+                "custom": "My city",
+                "placeholder": true,
+                "form": [
+                  ""
+                ],
+                "changes": [
+                  "north"
+                ],
+                "submitted": [
+                  [
+                    "north"
+                  ]
+                ],
+                "focus": "trigger",
+                "expanded": false,
+                "ready": true,
+                "selected": [],
+                "disabled": [],
+                "texts": []
+              }
+            }
+          ],
+          "issues": [],
+          "logs": [],
+          "gl": [
+            {
+              "lost": false,
+              "error": 0
+            }
+          ],
+          "ok": true
+        }
+      ],
+      "valid": true
+    }
+  ],
+  "valid": true
+}

@@ -1,0 +1,508 @@
+{
+  "cycle": 5,
+  "utc": "2026-12-26T19:39:53.885Z",
+  "ms": 156455.4,
+  "page": {
+    "timeOrigin": 1798313837677.3,
+    "time": 156121,
+    "path": "/components/button",
+    "title": "Button · LiquidGlass-Vue",
+    "theme": "light",
+    "lang": "en",
+    "viewport": [
+      393,
+      780,
+      2
+    ],
+    "hidden": false,
+    "scrollY": 540,
+    "historyLength": 32,
+    "mountedElements": 720,
+    "mountedHosts": 20,
+    "visiblePopups": 0,
+    "canvas": {
+      "mounted": 21,
+      "visible": 2,
+      "pixels": 244156,
+      "visiblePixels": 244156,
+      "list": [
+        {
+          "id": 873,
+          "width": 774,
+          "height": 194,
+          "visible": true
+        },
+        {
+          "id": 874,
+          "width": 0,
+          "height": 0,
+          "visible": false
+        },
+        {
+          "id": 868,
+          "width": 376,
+          "height": 250,
+          "visible": true,
+          "role": "button"
+        },
+        {
+          "id": 875,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 876,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 877,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 878,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 879,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 880,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 881,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 882,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 883,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 884,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 885,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 886,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 887,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 888,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 889,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 890,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 891,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        },
+        {
+          "id": 892,
+          "width": 0,
+          "height": 0,
+          "visible": false,
+          "role": "button"
+        }
+      ]
+    },
+    "gl": {
+      "requested": 3,
+      "lost": 0,
+      "restored": 0,
+      "contexts": [
+        {
+          "id": 1,
+          "lost": false,
+          "width": 774,
+          "height": 250
+        },
+        {
+          "id": 2,
+          "lost": false,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "id": 3,
+          "lost": false,
+          "width": 760,
+          "height": 225
+        }
+      ],
+      "errors": [],
+      "resources": {
+        "Texture": {
+          "created": 590,
+          "deleted": 579,
+          "collected": 0,
+          "failed": 0,
+          "unmatchedDeletes": 0,
+          "balance": 11,
+          "liveHandles": 11
+        },
+        "Buffer": {
+          "created": 5,
+          "deleted": 0,
+          "collected": 0,
+          "failed": 0,
+          "unmatchedDeletes": 0,
+          "balance": 5,
+          "liveHandles": 5
+        },
+        "Framebuffer": {
+          "created": 61,
+          "deleted": 60,
+          "collected": 0,
+          "failed": 0,
+          "unmatchedDeletes": 0,
+          "balance": 1,
+          "liveHandles": 1
+        },
+        "Renderbuffer": {
+          "created": 0,
+          "deleted": 0,
+          "collected": 0,
+          "failed": 0,
+          "unmatchedDeletes": 0,
+          "balance": 0,
+          "liveHandles": 0
+        },
+        "Shader": {
+          "created": 15,
+          "deleted": 14,
+          "collected": 0,
+          "failed": 0,
+          "unmatchedDeletes": 0,
+          "balance": 1,
+          "liveHandles": 1
+        },
+        "Program": {
+          "created": 9,
+          "deleted": 0,
+          "collected": 0,
+          "failed": 0,
+          "unmatchedDeletes": 0,
+          "balance": 9,
+          "liveHandles": 9
+        },
+        "VertexArray": {
+          "created": 0,
+          "deleted": 0,
+          "collected": 0,
+          "failed": 0,
+          "unmatchedDeletes": 0,
+          "balance": 0,
+          "liveHandles": 0
+        },
+        "Sampler": {
+          "created": 0,
+          "deleted": 0,
+          "collected": 0,
+          "failed": 0,
+          "unmatchedDeletes": 0,
+          "balance": 0,
+          "liveHandles": 0
+        },
+        "Query": {
+          "created": 0,
+          "deleted": 0,
+          "collected": 0,
+          "failed": 0,
+          "unmatchedDeletes": 0,
+          "balance": 0,
+          "liveHandles": 0
+        },
+        "TransformFeedback": {
+          "created": 0,
+          "deleted": 0,
+          "collected": 0,
+          "failed": 0,
+          "unmatchedDeletes": 0,
+          "balance": 0,
+          "liveHandles": 0
+        },
+        "Sync": {
+          "created": 3,
+          "deleted": 3,
+          "collected": 0,
+          "failed": 0,
+          "unmatchedDeletes": 0,
+          "balance": 0,
+          "liveHandles": 0
+        }
+      },
+      "texturePixels": 204851
+    },
+    "button": {
+      "at": 156122,
+      "visible": true,
+      "ready": true,
+      "id": 868,
+      "width": 376,
+      "height": 250,
+      "paints": 154,
+      "snapshot": {
+        "id": 865,
+        "texture": 866,
+        "width": 94,
+        "height": 63,
+        "collected": false
+      },
+      "deletedTextures": 579,
+      "scrollY": 540
+    },
+    "references": {
+      "checkpoint": 5,
+      "totals": {
+        "active": 50,
+        "detached": 8,
+        "aged": 0,
+        "svgImages": 9,
+        "svgOnload": 0,
+        "collected": 146
+      },
+      "breakdown": {
+        "/components/button:combobox": {
+          "active": 1,
+          "detached": 0,
+          "aged": 0,
+          "oldest": 0
+        },
+        "/components/tabs:panel": {
+          "active": 0,
+          "detached": 1,
+          "aged": 0,
+          "oldest": 0
+        },
+        "/components/tabs:host": {
+          "active": 0,
+          "detached": 2,
+          "aged": 0,
+          "oldest": 0
+        },
+        "/components/tabs:canvas": {
+          "active": 0,
+          "detached": 4,
+          "aged": 0,
+          "oldest": 0
+        },
+        "/components/tabs:stage": {
+          "active": 0,
+          "detached": 1,
+          "aged": 0,
+          "oldest": 0
+        },
+        "/components/tabs:svgImage": {
+          "active": 0,
+          "detached": 9,
+          "aged": 0,
+          "oldest": 0
+        },
+        "/components/button:panel": {
+          "active": 2,
+          "detached": 0,
+          "aged": 0,
+          "oldest": 0
+        },
+        "/components/button:host": {
+          "active": 20,
+          "detached": 0,
+          "aged": 0,
+          "oldest": 0
+        },
+        "/components/button:canvas": {
+          "active": 21,
+          "detached": 0,
+          "aged": 0,
+          "oldest": 0
+        },
+        "/components/button:stage": {
+          "active": 2,
+          "detached": 0,
+          "aged": 0,
+          "oldest": 0
+        },
+        "/components/button:svg": {
+          "active": 4,
+          "detached": 0,
+          "aged": 0,
+          "oldest": 0
+        }
+      }
+    }
+  },
+  "before": {
+    "utc": "2026-12-26T19:39:53.541Z",
+    "ms": 156111.5,
+    "heap": {
+      "usedSize": 19412412,
+      "totalSize": 26677248,
+      "embedderHeapUsedSize": 53201568,
+      "backingStorageSize": 1749460
+    },
+    "dom": {
+      "documents": 28,
+      "nodes": 3495,
+      "jsEventListeners": 1485
+    },
+    "metrics": {
+      "Timestamp": 228982.582658,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 28,
+      "Frames": 28,
+      "JSEventListeners": 1485,
+      "LayoutObjects": 2494,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 3495,
+      "Resources": 29,
+      "ContextLifecycleStateObservers": 344,
+      "V8PerContextDatas": 1,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 28,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 0,
+      "ArrayBufferContents": 50,
+      "LayoutCount": 3881,
+      "RecalcStyleCount": 6714,
+      "LayoutDuration": 4.283884,
+      "RecalcStyleDuration": 9.677915,
+      "DevToolsCommandDuration": 3.656207,
+      "ScriptDuration": 46.467123,
+      "V8CompileDuration": 0.001205,
+      "TaskDuration": 109.123457,
+      "TaskOtherDuration": 45.037123,
+      "ThreadTime": 15.32498,
+      "ProcessTime": 177.898975,
+      "JSHeapUsedSize": 19413252,
+      "JSHeapTotalSize": 26677248,
+      "FirstMeaningfulPaint": 228828.235972,
+      "DomContentLoaded": 228826.945592,
+      "NavigationStart": 228826.715096
+    }
+  },
+  "after": {
+    "utc": "2026-12-26T19:39:53.883Z",
+    "ms": 156453.5,
+    "heap": {
+      "usedSize": 13677064,
+      "totalSize": 14585856,
+      "embedderHeapUsedSize": 6136232,
+      "backingStorageSize": 1652808
+    },
+    "dom": {
+      "documents": 28,
+      "nodes": 1494,
+      "jsEventListeners": 480
+    },
+    "metrics": {
+      "Timestamp": 228982.922542,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 28,
+      "Frames": 28,
+      "JSEventListeners": 480,
+      "LayoutObjects": 815,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 1494,
+      "Resources": 29,
+      "ContextLifecycleStateObservers": 114,
+      "V8PerContextDatas": 1,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 28,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 0,
+      "ArrayBufferContents": 13,
+      "LayoutCount": 3881,
+      "RecalcStyleCount": 6714,
+      "LayoutDuration": 4.283884,
+      "RecalcStyleDuration": 9.677915,
+      "DevToolsCommandDuration": 3.664225,
+      "ScriptDuration": 46.467123,
+      "V8CompileDuration": 0.001205,
+      "TaskDuration": 109.460744,
+      "TaskOtherDuration": 45.366392,
+      "ThreadTime": 15.371527,
+      "ProcessTime": 178.347773,
+      "JSHeapUsedSize": 13677064,
+      "JSHeapTotalSize": 14585856,
+      "FirstMeaningfulPaint": 228828.235972,
+      "DomContentLoaded": 228826.945592,
+      "NavigationStart": 228826.715096
+    }
+  }
+}

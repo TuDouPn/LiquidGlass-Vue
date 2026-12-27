@@ -1,0 +1,2921 @@
+{
+  "input": {
+    "recorded": 144,
+    "earlierFrameStamp": [
+      {
+        "id": "slider-0c",
+        "toDraw": 26.3,
+        "toFrame": 26.2,
+        "difference": -0.1
+      },
+      {
+        "id": "slider-1b",
+        "toDraw": 21.7,
+        "toFrame": 21.1,
+        "difference": -0.6
+      },
+      {
+        "id": "slider-2c",
+        "toDraw": 19.7,
+        "toFrame": 18.9,
+        "difference": -0.8
+      },
+      {
+        "id": "slider-3c",
+        "toDraw": 21.5,
+        "toFrame": 19.9,
+        "difference": -1.6
+      },
+      {
+        "id": "slider-3b",
+        "toDraw": 14,
+        "toFrame": 12.8,
+        "difference": -1.2
+      },
+      {
+        "id": "slider-3a",
+        "toDraw": 12.8,
+        "toFrame": 10.1,
+        "difference": -2.7
+      },
+      {
+        "id": "switch-2a",
+        "toDraw": 13.3,
+        "toFrame": 13.2,
+        "difference": -0.1
+      },
+      {
+        "id": "switch-2c",
+        "toDraw": 19.4,
+        "toFrame": 18.9,
+        "difference": -0.5
+      },
+      {
+        "id": "switch-3b",
+        "toDraw": 11.4,
+        "toFrame": 10.5,
+        "difference": -0.9
+      },
+      {
+        "id": "checkbox-0a",
+        "toDraw": 14.7,
+        "toFrame": 13.2,
+        "difference": -1.5
+      },
+      {
+        "id": "checkbox-0b",
+        "toDraw": 13.7,
+        "toFrame": 12.4,
+        "difference": -1.3
+      },
+      {
+        "id": "checkbox-1a",
+        "toDraw": 17.9,
+        "toFrame": 16.5,
+        "difference": -1.4
+      },
+      {
+        "id": "many-0a",
+        "toDraw": 11.4,
+        "toFrame": 10.5,
+        "difference": -0.9
+      },
+      {
+        "id": "many-0c",
+        "toDraw": 23.6,
+        "toFrame": 23.2,
+        "difference": -0.4
+      },
+      {
+        "id": "gather-0a",
+        "toDraw": 250.4,
+        "toFrame": 250.2,
+        "difference": -0.2
+      }
+    ]
+  },
+  "pairs": {
+    "ab": {
+      "slider": {
+        "copyMsEach": {
+          "a": 0.299,
+          "aMad": 0.002,
+          "b": 0.317,
+          "bMad": 0.009,
+          "delta": 0.018,
+          "bar": 0.015,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "loss"
+        },
+        "gt25le50": {
+          "a": 1,
+          "aMad": 0,
+          "b": 0.5,
+          "bMad": 0.5,
+          "delta": -0.5,
+          "bar": 0.05,
+          "down": 1,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "switch": {
+        "copyMsEach": {
+          "a": 0.259,
+          "aMad": 0.009,
+          "b": 0.258,
+          "bMad": 0.003,
+          "delta": -0.001,
+          "bar": 0.027,
+          "down": 1,
+          "up": 3,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt25le50": {
+          "a": 0.5,
+          "aMad": 0.5,
+          "b": 0,
+          "bMad": 0,
+          "delta": -0.5,
+          "bar": 1.5,
+          "down": 2,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "checkbox": {
+        "copyMsEach": {
+          "a": 0.249,
+          "aMad": 0.007,
+          "b": 0.251,
+          "bMad": 0.004,
+          "delta": 0.002,
+          "bar": 0.022,
+          "down": 1,
+          "up": 3,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt25le50": {
+          "a": 0.5,
+          "aMad": 0.5,
+          "b": 0,
+          "bMad": 0,
+          "delta": -0.5,
+          "bar": 1.5,
+          "down": 1,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "tabs": {
+        "copyMsEach": {
+          "a": 0.223,
+          "aMad": 0.013,
+          "b": 0.275,
+          "bMad": 0.028,
+          "delta": 0.052,
+          "bar": 0.039,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "loss"
+        },
+        "gt25le50": {
+          "a": 0.5,
+          "aMad": 0.5,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0.5,
+          "bar": 1.5,
+          "down": 0,
+          "up": 2,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 1,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.05,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 1,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.05,
+          "down": 1,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "many": {
+        "copyMsEach": {
+          "a": 0.296,
+          "aMad": 0.009,
+          "b": 0.312,
+          "bMad": 0.014,
+          "delta": 0.016,
+          "bar": 0.028,
+          "down": 1,
+          "up": 3,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt25le50": {
+          "a": 2,
+          "aMad": 0,
+          "b": 2,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.1,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "button": {
+        "copyMsEach": {
+          "a": 0.258,
+          "aMad": 0.024,
+          "b": 0.241,
+          "bMad": 0.008,
+          "delta": -0.018,
+          "bar": 0.072,
+          "down": 3,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt25le50": {
+          "a": 0.5,
+          "aMad": 0.5,
+          "b": 0,
+          "bMad": 0,
+          "delta": -0.5,
+          "bar": 1.5,
+          "down": 1,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "cards": {
+        "copyMsEach": {
+          "a": 0.307,
+          "aMad": 0.029,
+          "b": 0.276,
+          "bMad": 0.014,
+          "delta": -0.031,
+          "bar": 0.086,
+          "down": 3,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt25le50": {
+          "a": 7,
+          "aMad": 0.5,
+          "b": 7.5,
+          "bMad": 1,
+          "delta": 0.5,
+          "bar": 1.5,
+          "down": 1,
+          "up": 2,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "gather": {
+        "gt25le50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 1,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.05,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 1,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.05,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "bar": {
+        "copyMsEach": {
+          "a": 0.373,
+          "aMad": 0.019,
+          "b": 0.361,
+          "bMad": 0.037,
+          "delta": -0.011,
+          "bar": 0.058,
+          "down": 2,
+          "up": 2,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt25le50": {
+          "a": 4,
+          "aMad": 0,
+          "b": 3,
+          "bMad": 0,
+          "delta": -1,
+          "bar": 0.2,
+          "down": 2,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 2,
+          "aMad": 0,
+          "b": 2,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.1,
+          "down": 1,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 1,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.05,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "select8": {
+        "copyMsEach": {
+          "a": 0.423,
+          "aMad": 0.025,
+          "b": 0.341,
+          "bMad": 0.001,
+          "delta": -0.082,
+          "bar": 0.076,
+          "down": 3,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt25le50": {
+          "a": 32.5,
+          "aMad": 0.5,
+          "b": 31,
+          "bMad": 1.5,
+          "delta": -1.5,
+          "bar": 1.625,
+          "down": 3,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 2.5,
+          "aMad": 0.5,
+          "b": 3,
+          "bMad": 1,
+          "delta": 0.5,
+          "bar": 1.5,
+          "down": 2,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 2,
+          "aMad": 0,
+          "b": 2,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.1,
+          "down": 1,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "select40": {
+        "copyMsEach": {
+          "a": 0.414,
+          "aMad": 0.009,
+          "b": 0.342,
+          "bMad": 0.011,
+          "delta": -0.073,
+          "bar": 0.028,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt25le50": {
+          "a": 13,
+          "aMad": 1,
+          "b": 27,
+          "bMad": 2,
+          "delta": 14,
+          "bar": 3,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "loss"
+        },
+        "gt50": {
+          "a": 24.5,
+          "aMad": 1.5,
+          "b": 4,
+          "bMad": 1,
+          "delta": -20.5,
+          "bar": 4.5,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt100": {
+          "a": 2,
+          "aMad": 0,
+          "b": 2,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.1,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "select80": {
+        "copyMsEach": {
+          "a": 0.415,
+          "aMad": 0.023,
+          "b": 0.332,
+          "bMad": 0.007,
+          "delta": -0.083,
+          "bar": 0.069,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt25le50": {
+          "a": 2,
+          "aMad": 0,
+          "b": 31,
+          "bMad": 0,
+          "delta": 29,
+          "bar": 0.1,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "loss"
+        },
+        "gt50": {
+          "a": 25.5,
+          "aMad": 0.5,
+          "b": 9,
+          "bMad": 0.5,
+          "delta": -16.5,
+          "bar": 1.5,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt100": {
+          "a": 7,
+          "aMad": 0,
+          "b": 2,
+          "bMad": 0,
+          "delta": -5,
+          "bar": 0.35,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        }
+      },
+      "sweep": {
+        "gt25le50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 2,
+          "aMad": 0,
+          "b": 2,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.1,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 1,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.05,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      }
+    },
+    "cb": {
+      "slider": {
+        "copyMsEach": {
+          "a": 0.237,
+          "aMad": 0.013,
+          "b": 0.317,
+          "bMad": 0.009,
+          "delta": 0.08,
+          "bar": 0.04,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "loss"
+        },
+        "gt25le50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0.5,
+          "bMad": 0.5,
+          "delta": 0.5,
+          "bar": 0,
+          "down": 1,
+          "up": 2,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "switch": {
+        "copyMsEach": {
+          "a": 0.28,
+          "aMad": 0.008,
+          "b": 0.258,
+          "bMad": 0.003,
+          "delta": -0.022,
+          "bar": 0.024,
+          "down": 3,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt25le50": {
+          "a": 1,
+          "aMad": 0.5,
+          "b": 0,
+          "bMad": 0,
+          "delta": -1,
+          "bar": 1.5,
+          "down": 2,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "checkbox": {
+        "copyMsEach": {
+          "a": 0.263,
+          "aMad": 0.005,
+          "b": 0.251,
+          "bMad": 0.004,
+          "delta": -0.012,
+          "bar": 0.016,
+          "down": 3,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt25le50": {
+          "a": 1,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": -1,
+          "bar": 0.05,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "tabs": {
+        "copyMsEach": {
+          "a": 0.382,
+          "aMad": 0.01,
+          "b": 0.275,
+          "bMad": 0.028,
+          "delta": -0.107,
+          "bar": 0.03,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt25le50": {
+          "a": 2,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": -1,
+          "bar": 0.1,
+          "down": 3,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 1,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.05,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 1,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.05,
+          "down": 1,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "many": {
+        "copyMsEach": {
+          "a": 0.125,
+          "aMad": 0.001,
+          "b": 0.312,
+          "bMad": 0.014,
+          "delta": 0.187,
+          "bar": 0.006,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "loss"
+        },
+        "gt25le50": {
+          "a": 1.5,
+          "aMad": 0.5,
+          "b": 2,
+          "bMad": 0,
+          "delta": 0.5,
+          "bar": 1.5,
+          "down": 0,
+          "up": 2,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "button": {
+        "copyMsEach": {
+          "a": 0.437,
+          "aMad": 0.003,
+          "b": 0.241,
+          "bMad": 0.008,
+          "delta": -0.197,
+          "bar": 0.022,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt25le50": {
+          "a": 2,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": -2,
+          "bar": 0.1,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "cards": {
+        "copyMsEach": {
+          "a": 0.436,
+          "aMad": 0.029,
+          "b": 0.276,
+          "bMad": 0.014,
+          "delta": -0.16,
+          "bar": 0.086,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt25le50": {
+          "a": 7,
+          "aMad": 0.5,
+          "b": 7.5,
+          "bMad": 1,
+          "delta": 0.5,
+          "bar": 1.5,
+          "down": 0,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 3,
+          "aMad": 0.5,
+          "b": 0,
+          "bMad": 0,
+          "delta": -3,
+          "bar": 1.5,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "gather": {
+        "gt25le50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 1,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.05,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 1,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.05,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "bar": {
+        "copyMsEach": {
+          "a": 0.429,
+          "aMad": 0.013,
+          "b": 0.361,
+          "bMad": 0.037,
+          "delta": -0.068,
+          "bar": 0.038,
+          "down": 3,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt25le50": {
+          "a": 4,
+          "aMad": 0.5,
+          "b": 3,
+          "bMad": 0,
+          "delta": -1,
+          "bar": 1.5,
+          "down": 2,
+          "up": 2,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 3,
+          "aMad": 0,
+          "b": 2,
+          "bMad": 0,
+          "delta": -1,
+          "bar": 0.15,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt100": {
+          "a": 1,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.05,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "select8": {
+        "copyMsEach": {
+          "a": 0.452,
+          "aMad": 0.007,
+          "b": 0.341,
+          "bMad": 0.001,
+          "delta": -0.111,
+          "bar": 0.023,
+          "down": 3,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt25le50": {
+          "a": 9.5,
+          "aMad": 1,
+          "b": 31,
+          "bMad": 1.5,
+          "delta": 21.5,
+          "bar": 3,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "loss"
+        },
+        "gt50": {
+          "a": 4.5,
+          "aMad": 1,
+          "b": 3,
+          "bMad": 1,
+          "delta": -1.5,
+          "bar": 3,
+          "down": 3,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 2,
+          "aMad": 0,
+          "b": 2,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.1,
+          "down": 1,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "select40": {
+        "copyMsEach": {
+          "a": 0.495,
+          "aMad": 0.011,
+          "b": 0.342,
+          "bMad": 0.011,
+          "delta": -0.153,
+          "bar": 0.032,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt25le50": {
+          "a": 2,
+          "aMad": 1,
+          "b": 27,
+          "bMad": 2,
+          "delta": 25,
+          "bar": 3,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "loss"
+        },
+        "gt50": {
+          "a": 10,
+          "aMad": 0.5,
+          "b": 4,
+          "bMad": 1,
+          "delta": -6,
+          "bar": 1.5,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt100": {
+          "a": 2,
+          "aMad": 0,
+          "b": 2,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.1,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "select80": {
+        "copyMsEach": {
+          "a": 0.501,
+          "aMad": 0.011,
+          "b": 0.332,
+          "bMad": 0.007,
+          "delta": -0.169,
+          "bar": 0.034,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt25le50": {
+          "a": 0.5,
+          "aMad": 0.5,
+          "b": 31,
+          "bMad": 0,
+          "delta": 30.5,
+          "bar": 1.5,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "loss"
+        },
+        "gt50": {
+          "a": 11,
+          "aMad": 0.5,
+          "b": 9,
+          "bMad": 0.5,
+          "delta": -2,
+          "bar": 1.5,
+          "down": 3,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 3.5,
+          "aMad": 0.5,
+          "b": 2,
+          "bMad": 0,
+          "delta": -1.5,
+          "bar": 1.5,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "sweep": {
+        "gt25le50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 2,
+          "aMad": 0,
+          "b": 2,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.1,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 2,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": -1,
+          "bar": 0.1,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        }
+      }
+    },
+    "ca": {
+      "slider": {
+        "copyMsEach": {
+          "a": 0.237,
+          "aMad": 0.013,
+          "b": 0.299,
+          "bMad": 0.002,
+          "delta": 0.062,
+          "bar": 0.04,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "loss"
+        },
+        "gt25le50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 1,
+          "bar": 0,
+          "down": 0,
+          "up": 2,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "switch": {
+        "copyMsEach": {
+          "a": 0.28,
+          "aMad": 0.008,
+          "b": 0.259,
+          "bMad": 0.009,
+          "delta": -0.021,
+          "bar": 0.024,
+          "down": 3,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt25le50": {
+          "a": 1,
+          "aMad": 0.5,
+          "b": 0.5,
+          "bMad": 0.5,
+          "delta": -0.5,
+          "bar": 1.5,
+          "down": 2,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "checkbox": {
+        "copyMsEach": {
+          "a": 0.263,
+          "aMad": 0.005,
+          "b": 0.249,
+          "bMad": 0.007,
+          "delta": -0.014,
+          "bar": 0.016,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt25le50": {
+          "a": 1,
+          "aMad": 0,
+          "b": 0.5,
+          "bMad": 0.5,
+          "delta": -0.5,
+          "bar": 0.05,
+          "down": 3,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "tabs": {
+        "copyMsEach": {
+          "a": 0.382,
+          "aMad": 0.01,
+          "b": 0.223,
+          "bMad": 0.013,
+          "delta": -0.159,
+          "bar": 0.03,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt25le50": {
+          "a": 2,
+          "aMad": 0,
+          "b": 0.5,
+          "bMad": 0.5,
+          "delta": -1.5,
+          "bar": 0.1,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt50": {
+          "a": 1,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.05,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 1,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.05,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "many": {
+        "copyMsEach": {
+          "a": 0.125,
+          "aMad": 0.001,
+          "b": 0.296,
+          "bMad": 0.009,
+          "delta": 0.171,
+          "bar": 0.006,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "loss"
+        },
+        "gt25le50": {
+          "a": 1.5,
+          "aMad": 0.5,
+          "b": 2,
+          "bMad": 0,
+          "delta": 0.5,
+          "bar": 1.5,
+          "down": 0,
+          "up": 2,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 1,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "button": {
+        "copyMsEach": {
+          "a": 0.437,
+          "aMad": 0.003,
+          "b": 0.258,
+          "bMad": 0.024,
+          "delta": -0.179,
+          "bar": 0.022,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt25le50": {
+          "a": 2,
+          "aMad": 0,
+          "b": 0.5,
+          "bMad": 0.5,
+          "delta": -1.5,
+          "bar": 0.1,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "cards": {
+        "copyMsEach": {
+          "a": 0.436,
+          "aMad": 0.029,
+          "b": 0.307,
+          "bMad": 0.029,
+          "delta": -0.129,
+          "bar": 0.086,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt25le50": {
+          "a": 7,
+          "aMad": 0.5,
+          "b": 7,
+          "bMad": 0.5,
+          "delta": 0,
+          "bar": 1.5,
+          "down": 1,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 3,
+          "aMad": 0.5,
+          "b": 0,
+          "bMad": 0,
+          "delta": -3,
+          "bar": 1.5,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt100": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "gather": {
+        "gt25le50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 1,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.05,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 1,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.05,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "bar": {
+        "copyMsEach": {
+          "a": 0.429,
+          "aMad": 0.013,
+          "b": 0.373,
+          "bMad": 0.019,
+          "delta": -0.056,
+          "bar": 0.038,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt25le50": {
+          "a": 4,
+          "aMad": 0.5,
+          "b": 4,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 1.5,
+          "down": 1,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 3,
+          "aMad": 0,
+          "b": 2,
+          "bMad": 0,
+          "delta": -1,
+          "bar": 0.15,
+          "down": 3,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 1,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.05,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "select8": {
+        "copyMsEach": {
+          "a": 0.452,
+          "aMad": 0.007,
+          "b": 0.423,
+          "bMad": 0.025,
+          "delta": -0.029,
+          "bar": 0.023,
+          "down": 3,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt25le50": {
+          "a": 9.5,
+          "aMad": 1,
+          "b": 32.5,
+          "bMad": 0.5,
+          "delta": 23,
+          "bar": 3,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "loss"
+        },
+        "gt50": {
+          "a": 4.5,
+          "aMad": 1,
+          "b": 2.5,
+          "bMad": 0.5,
+          "delta": -2,
+          "bar": 3,
+          "down": 3,
+          "up": 1,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 2,
+          "aMad": 0,
+          "b": 2,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.1,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "select40": {
+        "copyMsEach": {
+          "a": 0.495,
+          "aMad": 0.011,
+          "b": 0.414,
+          "bMad": 0.009,
+          "delta": -0.081,
+          "bar": 0.032,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt25le50": {
+          "a": 2,
+          "aMad": 1,
+          "b": 13,
+          "bMad": 1,
+          "delta": 11,
+          "bar": 3,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "loss"
+        },
+        "gt50": {
+          "a": 10,
+          "aMad": 0.5,
+          "b": 24.5,
+          "bMad": 1.5,
+          "delta": 14.5,
+          "bar": 1.5,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "loss"
+        },
+        "gt100": {
+          "a": 2,
+          "aMad": 0,
+          "b": 2,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.1,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        }
+      },
+      "select80": {
+        "copyMsEach": {
+          "a": 0.501,
+          "aMad": 0.011,
+          "b": 0.415,
+          "bMad": 0.023,
+          "delta": -0.086,
+          "bar": 0.034,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        },
+        "gt25le50": {
+          "a": 0.5,
+          "aMad": 0.5,
+          "b": 2,
+          "bMad": 0,
+          "delta": 1.5,
+          "bar": 1.5,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 11,
+          "aMad": 0.5,
+          "b": 25.5,
+          "bMad": 0.5,
+          "delta": 14.5,
+          "bar": 1.5,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "loss"
+        },
+        "gt100": {
+          "a": 3.5,
+          "aMad": 0.5,
+          "b": 7,
+          "bMad": 0,
+          "delta": 3.5,
+          "bar": 1.5,
+          "down": 0,
+          "up": 4,
+          "n": 4,
+          "verdict": "loss"
+        }
+      },
+      "sweep": {
+        "gt25le50": {
+          "a": 0,
+          "aMad": 0,
+          "b": 0,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt50": {
+          "a": 2,
+          "aMad": 0,
+          "b": 2,
+          "bMad": 0,
+          "delta": 0,
+          "bar": 0.1,
+          "down": 0,
+          "up": 0,
+          "n": 4,
+          "verdict": "same"
+        },
+        "gt100": {
+          "a": 2,
+          "aMad": 0,
+          "b": 1,
+          "bMad": 0,
+          "delta": -1,
+          "bar": 0.1,
+          "down": 4,
+          "up": 0,
+          "n": 4,
+          "verdict": "gain"
+        }
+      }
+    }
+  },
+  "samples": {
+    "slider-0a": {
+      "copyMsEach": 0.29867256637168144,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "slider-0b": {
+      "copyMsEach": 0.3069915254237288,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "slider-0c": {
+      "copyMsEach": 0.218312101910828,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "slider-1c": {
+      "copyMsEach": 0.22555205047318613,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "slider-1b": {
+      "copyMsEach": 0.32538631346578367,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "slider-1a": {
+      "copyMsEach": 0.3018058690744921,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "slider-2a": {
+      "copyMsEach": 0.29931972789115646,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "slider-2b": {
+      "copyMsEach": 0.3091111111111111,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "slider-2c": {
+      "copyMsEach": 0.2520547945205479,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "slider-3c": {
+      "copyMsEach": 0.24806070826306914,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "slider-3b": {
+      "copyMsEach": 0.3378854625550661,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "slider-3a": {
+      "copyMsEach": 0.2625523012552301,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "switch-0a": {
+      "copyMsEach": 0.25291411042944784,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "switch-0b": {
+      "copyMsEach": 0.2550151975683891,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "switch-0c": {
+      "copyMsEach": 0.2745398773006135,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "switch-1c": {
+      "copyMsEach": 0.29023622047244096,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "switch-1b": {
+      "copyMsEach": 0.26102484472049686,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "switch-1a": {
+      "copyMsEach": 0.2929432013769363,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "switch-2a": {
+      "copyMsEach": 0.26566455696202534,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "switch-2b": {
+      "copyMsEach": 0.2818604651162791,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "switch-2c": {
+      "copyMsEach": 0.26955835962145114,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "switch-3c": {
+      "copyMsEach": 0.28643790849673206,
+      "gt25le50": 2,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "switch-3b": {
+      "copyMsEach": 0.25543644716692193,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "switch-3a": {
+      "copyMsEach": 0.24742589703588141,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "checkbox-0a": {
+      "copyMsEach": 0.262144420131291,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "checkbox-0b": {
+      "copyMsEach": 0.24979253112033195,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "checkbox-0c": {
+      "copyMsEach": 0.26825396825396824,
+      "gt25le50": 2,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "checkbox-1c": {
+      "copyMsEach": 0.2682505399568035,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "checkbox-1b": {
+      "copyMsEach": 0.2523809523809524,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "checkbox-1a": {
+      "copyMsEach": 0.24743589743589742,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "checkbox-2a": {
+      "copyMsEach": 0.25117270788912577,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "checkbox-2b": {
+      "copyMsEach": 0.30706401766004415,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "checkbox-2c": {
+      "copyMsEach": 0.25738758029978587,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "checkbox-3c": {
+      "copyMsEach": 0.24527896995708154,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "checkbox-3b": {
+      "copyMsEach": 0.24462474645030424,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "checkbox-3a": {
+      "copyMsEach": 0.22950819672131148,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "tabs-0a": {
+      "copyMsEach": 0.2907975460122699,
+      "gt25le50": 1,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "tabs-0b": {
+      "copyMsEach": 0.2924198250728863,
+      "gt25le50": 1,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "tabs-0c": {
+      "copyMsEach": 0.3908695652173913,
+      "gt25le50": 2,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "tabs-1c": {
+      "copyMsEach": 0.39210526315789473,
+      "gt25le50": 2,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "tabs-1b": {
+      "copyMsEach": 0.3431893687707641,
+      "gt25le50": 1,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "tabs-1a": {
+      "copyMsEach": 0.2022680412371134,
+      "gt25le50": 1,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "tabs-2a": {
+      "copyMsEach": 0.217351598173516,
+      "gt25le50": 0,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "tabs-2b": {
+      "copyMsEach": 0.23621103117505995,
+      "gt25le50": 1,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "tabs-2c": {
+      "copyMsEach": 0.37219917012448134,
+      "gt25le50": 1,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "tabs-3c": {
+      "copyMsEach": 0.365625,
+      "gt25le50": 2,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "tabs-3b": {
+      "copyMsEach": 0.25759803921568625,
+      "gt25le50": 1,
+      "gt50": 1,
+      "gt100": 0
+    },
+    "tabs-3a": {
+      "copyMsEach": 0.22857142857142856,
+      "gt25le50": 0,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "many-0a": {
+      "copyMsEach": 0.28800442233278056,
+      "gt25le50": 2,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "many-0b": {
+      "copyMsEach": 0.3244779018941234,
+      "gt25le50": 2,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "many-0c": {
+      "copyMsEach": 0.12534647366800122,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "many-1c": {
+      "copyMsEach": 0.1362629757785467,
+      "gt25le50": 1,
+      "gt50": 1,
+      "gt100": 0
+    },
+    "many-1b": {
+      "copyMsEach": 0.36299212598425196,
+      "gt25le50": 2,
+      "gt50": 1,
+      "gt100": 0
+    },
+    "many-1a": {
+      "copyMsEach": 0.30308043354249853,
+      "gt25le50": 2,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "many-2a": {
+      "copyMsEach": 0.3104751001717229,
+      "gt25le50": 2,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "many-2b": {
+      "copyMsEach": 0.2974324324324324,
+      "gt25le50": 2,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "many-2c": {
+      "copyMsEach": 0.12397420867526378,
+      "gt25le50": 2,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "many-3c": {
+      "copyMsEach": 0.12396080760095012,
+      "gt25le50": 2,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "many-3b": {
+      "copyMsEach": 0.2991765782250686,
+      "gt25le50": 2,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "many-3a": {
+      "copyMsEach": 0.28456891817682595,
+      "gt25le50": 2,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "button-0a": {
+      "copyMsEach": 0.2386904761904762,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "button-0b": {
+      "copyMsEach": 0.2245762711864407,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "button-0c": {
+      "copyMsEach": 0.4357446808510639,
+      "gt25le50": 2,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "button-1c": {
+      "copyMsEach": 0.4456896551724138,
+      "gt25le50": 2,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "button-1b": {
+      "copyMsEach": 0.3553903345724907,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "button-1a": {
+      "copyMsEach": 0.22742857142857142,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "button-2a": {
+      "copyMsEach": 0.278125,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "button-2b": {
+      "copyMsEach": 0.24096045197740112,
+      "gt25le50": 1,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "button-2c": {
+      "copyMsEach": 0.4391304347826087,
+      "gt25le50": 2,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "button-3c": {
+      "copyMsEach": 0.43232758620689654,
+      "gt25le50": 2,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "button-3b": {
+      "copyMsEach": 0.24050991501416433,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "button-3a": {
+      "copyMsEach": 0.2867069486404834,
+      "gt25le50": 0,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "cards-0a": {
+      "copyMsEach": 0.26666666666666666,
+      "gt25le50": 7,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "cards-0b": {
+      "copyMsEach": 0.30952380952380953,
+      "gt25le50": 10,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "cards-0c": {
+      "copyMsEach": 0.41904761904761906,
+      "gt25le50": 7,
+      "gt50": 3,
+      "gt100": 0
+    },
+    "cards-1c": {
+      "copyMsEach": 0.3952380952380953,
+      "gt25le50": 8,
+      "gt50": 2,
+      "gt100": 0
+    },
+    "cards-1b": {
+      "copyMsEach": 0.2571428571428572,
+      "gt25le50": 8,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "cards-1a": {
+      "copyMsEach": 0.3523809523809524,
+      "gt25le50": 8,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "cards-2a": {
+      "copyMsEach": 0.29047619047619044,
+      "gt25le50": 6,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "cards-2b": {
+      "copyMsEach": 0.2857142857142857,
+      "gt25le50": 7,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "cards-2c": {
+      "copyMsEach": 0.4523809523809524,
+      "gt25le50": 7,
+      "gt50": 3,
+      "gt100": 0
+    },
+    "cards-3c": {
+      "copyMsEach": 0.47619047619047616,
+      "gt25le50": 6,
+      "gt50": 4,
+      "gt100": 0
+    },
+    "cards-3b": {
+      "copyMsEach": 0.26666666666666666,
+      "gt25le50": 6,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "cards-3a": {
+      "copyMsEach": 0.3238095238095238,
+      "gt25le50": 7,
+      "gt50": 0,
+      "gt100": 0
+    },
+    "gather-0a": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "gather-0b": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "gather-0c": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "gather-1c": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "gather-1b": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "gather-1a": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "gather-2a": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "gather-2b": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "gather-2c": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "gather-3c": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "gather-3b": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "gather-3a": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "bar-0a": {
+      "copyMsEach": 0.322189349112426,
+      "gt25le50": 3,
+      "gt50": 2,
+      "gt100": 1
+    },
+    "bar-0b": {
+      "copyMsEach": 0.3144021739130435,
+      "gt25le50": 3,
+      "gt50": 1,
+      "gt100": 1
+    },
+    "bar-0c": {
+      "copyMsEach": 0.41172161172161176,
+      "gt25le50": 2,
+      "gt50": 2,
+      "gt100": 1
+    },
+    "bar-1c": {
+      "copyMsEach": 0.41825095057034223,
+      "gt25le50": 4,
+      "gt50": 3,
+      "gt100": 1
+    },
+    "bar-1b": {
+      "copyMsEach": 0.335,
+      "gt25le50": 3,
+      "gt50": 2,
+      "gt100": 1
+    },
+    "bar-1a": {
+      "copyMsEach": 0.4107806691449814,
+      "gt25le50": 4,
+      "gt50": 2,
+      "gt100": 1
+    },
+    "bar-2a": {
+      "copyMsEach": 0.37357859531772575,
+      "gt25le50": 4,
+      "gt50": 2,
+      "gt100": 1
+    },
+    "bar-2b": {
+      "copyMsEach": 0.4723320158102767,
+      "gt25le50": 5,
+      "gt50": 2,
+      "gt100": 1
+    },
+    "bar-2c": {
+      "copyMsEach": 0.44329501915708813,
+      "gt25le50": 4,
+      "gt50": 3,
+      "gt100": 1
+    },
+    "bar-3c": {
+      "copyMsEach": 0.4397590361445783,
+      "gt25le50": 5,
+      "gt50": 3,
+      "gt100": 1
+    },
+    "bar-3b": {
+      "copyMsEach": 0.3879858657243816,
+      "gt25le50": 3,
+      "gt50": 2,
+      "gt100": 1
+    },
+    "bar-3a": {
+      "copyMsEach": 0.3723905723905724,
+      "gt25le50": 4,
+      "gt50": 2,
+      "gt100": 1
+    },
+    "select8-0a": {
+      "copyMsEach": 0.446875,
+      "gt25le50": 32,
+      "gt50": 8,
+      "gt100": 2
+    },
+    "select8-0b": {
+      "copyMsEach": 0.4531645569620253,
+      "gt25le50": 30,
+      "gt50": 4,
+      "gt100": 2
+    },
+    "select8-0c": {
+      "copyMsEach": 0.4420118343195266,
+      "gt25le50": 9,
+      "gt50": 5,
+      "gt100": 2
+    },
+    "select8-1c": {
+      "copyMsEach": 0.5446153846153846,
+      "gt25le50": 6,
+      "gt50": 8,
+      "gt100": 2
+    },
+    "select8-1b": {
+      "copyMsEach": 0.3403508771929824,
+      "gt25le50": 32,
+      "gt50": 2,
+      "gt100": 2
+    },
+    "select8-1a": {
+      "copyMsEach": 0.45735294117647063,
+      "gt25le50": 34,
+      "gt50": 2,
+      "gt100": 2
+    },
+    "select8-2a": {
+      "copyMsEach": 0.39599999999999996,
+      "gt25le50": 33,
+      "gt50": 2,
+      "gt100": 2
+    },
+    "select8-2b": {
+      "copyMsEach": 0.33963963963963967,
+      "gt25le50": 17,
+      "gt50": 5,
+      "gt100": 2
+    },
+    "select8-2c": {
+      "copyMsEach": 0.4565789473684211,
+      "gt25le50": 11,
+      "gt50": 3,
+      "gt100": 2
+    },
+    "select8-3c": {
+      "copyMsEach": 0.44792899408284026,
+      "gt25le50": 10,
+      "gt50": 4,
+      "gt100": 2
+    },
+    "select8-3b": {
+      "copyMsEach": 0.34181818181818185,
+      "gt25le50": 33,
+      "gt50": 2,
+      "gt100": 1
+    },
+    "select8-3a": {
+      "copyMsEach": 0.3987341772151899,
+      "gt25le50": 32,
+      "gt50": 3,
+      "gt100": 2
+    },
+    "select40-0a": {
+      "copyMsEach": 0.3696428571428571,
+      "gt25le50": 13,
+      "gt50": 24,
+      "gt100": 2
+    },
+    "select40-0b": {
+      "copyMsEach": 0.33181818181818185,
+      "gt25le50": 28,
+      "gt50": 8,
+      "gt100": 2
+    },
+    "select40-0c": {
+      "copyMsEach": 0.4635036496350365,
+      "gt25le50": 1,
+      "gt50": 10,
+      "gt100": 2
+    },
+    "select40-1c": {
+      "copyMsEach": 0.49841269841269836,
+      "gt25le50": 3,
+      "gt50": 10,
+      "gt100": 2
+    },
+    "select40-1b": {
+      "copyMsEach": 0.3514285714285714,
+      "gt25le50": 26,
+      "gt50": 5,
+      "gt100": 2
+    },
+    "select40-1a": {
+      "copyMsEach": 0.4244897959183674,
+      "gt25le50": 11,
+      "gt50": 27,
+      "gt100": 2
+    },
+    "select40-2a": {
+      "copyMsEach": 0.4056603773584906,
+      "gt25le50": 21,
+      "gt50": 19,
+      "gt100": 2
+    },
+    "select40-2b": {
+      "copyMsEach": 0.3542056074766355,
+      "gt25le50": 33,
+      "gt50": 3,
+      "gt100": 2
+    },
+    "select40-2c": {
+      "copyMsEach": 0.5129310344827587,
+      "gt25le50": 1,
+      "gt50": 13,
+      "gt100": 2
+    },
+    "select40-3c": {
+      "copyMsEach": 0.49133858267716535,
+      "gt25le50": 4,
+      "gt50": 9,
+      "gt100": 2
+    },
+    "select40-3b": {
+      "copyMsEach": 0.3157894736842105,
+      "gt25le50": 24,
+      "gt50": 3,
+      "gt100": 2
+    },
+    "select40-3a": {
+      "copyMsEach": 0.42291666666666666,
+      "gt25le50": 13,
+      "gt50": 25,
+      "gt100": 2
+    },
+    "select80-0a": {
+      "copyMsEach": 0.4345454545454545,
+      "gt25le50": 2,
+      "gt50": 26,
+      "gt100": 7
+    },
+    "select80-0b": {
+      "copyMsEach": 0.33529411764705885,
+      "gt25le50": 31,
+      "gt50": 9,
+      "gt100": 2
+    },
+    "select80-0c": {
+      "copyMsEach": 0.4968,
+      "gt25le50": 0,
+      "gt50": 11,
+      "gt100": 3
+    },
+    "select80-1c": {
+      "copyMsEach": 0.550561797752809,
+      "gt25le50": 1,
+      "gt50": 12,
+      "gt100": 6
+    },
+    "select80-1b": {
+      "copyMsEach": 0.3277310924369748,
+      "gt25le50": 31,
+      "gt50": 9,
+      "gt100": 2
+    },
+    "select80-1a": {
+      "copyMsEach": 0.38870967741935486,
+      "gt25le50": 2,
+      "gt50": 25,
+      "gt100": 7
+    },
+    "select80-2a": {
+      "copyMsEach": 0.3949152542372881,
+      "gt25le50": 2,
+      "gt50": 25,
+      "gt100": 7
+    },
+    "select80-2b": {
+      "copyMsEach": 0.3453703703703703,
+      "gt25le50": 31,
+      "gt50": 10,
+      "gt100": 2
+    },
+    "select80-2c": {
+      "copyMsEach": 0.5050420168067227,
+      "gt25le50": 1,
+      "gt50": 10,
+      "gt100": 3
+    },
+    "select80-3c": {
+      "copyMsEach": 0.4826771653543307,
+      "gt25le50": 0,
+      "gt50": 11,
+      "gt100": 4
+    },
+    "select80-3b": {
+      "copyMsEach": 0.3219298245614035,
+      "gt25le50": 35,
+      "gt50": 7,
+      "gt100": 2
+    },
+    "select80-3a": {
+      "copyMsEach": 0.4431372549019608,
+      "gt25le50": 2,
+      "gt50": 27,
+      "gt100": 8
+    },
+    "sweep-0a": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 2,
+      "gt100": 1
+    },
+    "sweep-0b": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 2,
+      "gt100": 1
+    },
+    "sweep-0c": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 2,
+      "gt100": 2
+    },
+    "sweep-1c": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 2,
+      "gt100": 2
+    },
+    "sweep-1b": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 2,
+      "gt100": 1
+    },
+    "sweep-1a": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 2,
+      "gt100": 1
+    },
+    "sweep-2a": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 2,
+      "gt100": 1
+    },
+    "sweep-2b": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 2,
+      "gt100": 1
+    },
+    "sweep-2c": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 2,
+      "gt100": 2
+    },
+    "sweep-3c": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 2,
+      "gt100": 2
+    },
+    "sweep-3b": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 2,
+      "gt100": 1
+    },
+    "sweep-3a": {
+      "copyMsEach": null,
+      "gt25le50": 0,
+      "gt50": 2,
+      "gt100": 1
+    }
+  }
+}

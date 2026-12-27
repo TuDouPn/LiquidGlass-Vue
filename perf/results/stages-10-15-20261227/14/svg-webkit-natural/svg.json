@@ -1,0 +1,55 @@
+{
+  "sources": {
+    "a": {
+      "path": "perf/out/final05/src/components/upstream/dom-snapshot.ts",
+      "sha256": "3869f6846dc18f80605d3ff16c2c4689fc9a6356afdb3aebd63660c83ba53b08"
+    },
+    "b": {
+      "path": "perf/out/p14-svg-natural/src/components/upstream/dom-snapshot.ts",
+      "sha256": "ffd434cc01ff024f0c56467a49697e6018ac70556256bce16d59bbf38a890f74"
+    }
+  },
+  "profiles": [],
+  "errors": [
+    {
+      "dpr": 1,
+      "text": "page.evaluate: ReferenceError: Can't find variable: OffscreenCanvas"
+    },
+    {
+      "dpr": 1.25,
+      "text": "page.evaluate: ReferenceError: Can't find variable: OffscreenCanvas"
+    },
+    {
+      "dpr": 2,
+      "text": "page.evaluate: ReferenceError: Can't find variable: OffscreenCanvas"
+    }
+  ],
+  "notes": [
+    "Isolated drawDom, no page data. Repeated draws use the same SVG unless the case requests remount.",
+    "Counts are SVG image URL assignments and distinct URL strings. They do not measure browser cache residency.",
+    "Raw unpremultiplied RGBA drives equality. Premultiplied differences are reported separately for low-alpha edges.",
+    "Each independent module redraws after its image loads. The two modules share the browser image cache."
+  ],
+  "options": {
+    "cpu": false,
+    "dprs": [
+      1,
+      1.25,
+      2
+    ]
+  },
+  "browser": "Playwright WebKit 27.2 on Windows",
+  "total": {
+    "frames": 0,
+    "changed": 0,
+    "pixels": 0,
+    "max": 0,
+    "blank": 0,
+    "urlsPerProfileSum": {
+      "a": 0,
+      "b": 0
+    }
+  },
+  "valid": false,
+  "equal": false
+}

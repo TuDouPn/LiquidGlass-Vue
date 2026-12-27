@@ -1,0 +1,22 @@
+{
+  "samples": 8,
+  "network": {
+    "offline": false,
+    "latency": 150,
+    "downloadThroughput": 200000,
+    "uploadThroughput": 93750,
+    "connectionType": "cellular4g"
+  },
+  "ttfbMedian": 150.09999999403954,
+  "pages": {
+    "home": {
+      "count": 8,
+      "gains": [
+        "fcp",
+        "ready",
+        "scroll"
+      ],
+      "losses": []
+    }
+  }
+}

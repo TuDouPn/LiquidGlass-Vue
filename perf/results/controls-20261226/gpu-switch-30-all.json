@@ -1,0 +1,906 @@
+{
+  "rows": [
+    {
+      "id": "switch-30-all",
+      "side": "a",
+      "round": 0,
+      "changes": [
+        true
+      ],
+      "checked": 30,
+      "timers": {
+        "frames": {
+          "load": 301,
+          "idle": 150,
+          "motion": 1465,
+          "rest": 3
+        },
+        "ctx": [
+          {
+            "id": 0,
+            "ext": true,
+            "size": "240x224",
+            "left": 0,
+            "disjoint": 0,
+            "sums": {
+              "load texImage2D": 2.0365759999999993,
+              "load generateMipmap": 0.20710400000000004,
+              "load drawArrays": 0.60736,
+              "motion texImage2D": 199.75660799999997,
+              "motion generateMipmap": 32.40892800000006,
+              "motion drawArrays": 27.62604800000009
+            },
+            "counts": {
+              "load texImage2D": 31,
+              "load generateMipmap": 30,
+              "load drawArrays": 30,
+              "motion texImage2D": 966,
+              "motion generateMipmap": 966,
+              "motion drawArrays": 966
+            },
+            "px": {
+              "load texImage2D": 0,
+              "load generateMipmap": 0,
+              "load drawArrays": 1612800,
+              "motion texImage2D": 0,
+              "motion generateMipmap": 0,
+              "motion drawArrays": 51932160
+            }
+          }
+        ]
+      },
+      "visible": true,
+      "viewport": [
+        393,
+        780,
+        2
+      ],
+      "errors": [],
+      "log": [],
+      "metrics": {
+        "uploads": 966,
+        "uploadMP": 51.932,
+        "mips": 966,
+        "draws": 966,
+        "shadedMP": 51.932,
+        "copies": 966,
+        "copyMP": 51.932,
+        "scriptSum": 4517.6,
+        "gapP95": 3.3,
+        "gapMax": 321.9,
+        "copyMs": 1197.2,
+        "uploadMs": 640.7,
+        "uploadMPPerDraw": 0.053759834368530025,
+        "shadedMPPerDraw": 0.053759834368530025,
+        "copyMPPerDraw": 0.053759834368530025,
+        "mipsPerDraw": 1,
+        "toDraw": 32.3,
+        "gpuDrawMs": 27.62604800000009,
+        "gpuMipMs": 32.40892800000006,
+        "gpuUploadMs": 199.75660799999997,
+        "gpuDrawUsEach": 28.598393374741296
+      }
+    },
+    {
+      "id": "switch-30-all",
+      "side": "b",
+      "round": 0,
+      "changes": [
+        true
+      ],
+      "checked": 30,
+      "timers": {
+        "frames": {
+          "load": 300,
+          "idle": 149,
+          "motion": 1249,
+          "rest": 3
+        },
+        "ctx": [
+          {
+            "id": 0,
+            "ext": true,
+            "size": "240x224",
+            "left": 0,
+            "disjoint": 0,
+            "sums": {
+              "load texImage2D": 4.540031999999998,
+              "load generateMipmap": 2.6542080000000006,
+              "load drawArrays": 0.25334399999999996,
+              "motion drawArrays": 5.395679999999973,
+              "motion texSubImage2D": 12.329568000000002,
+              "motion generateMipmap": 168.1513279999998
+            },
+            "counts": {
+              "load texImage2D": 31,
+              "load generateMipmap": 30,
+              "load drawArrays": 30,
+              "motion drawArrays": 996,
+              "motion texSubImage2D": 540,
+              "motion generateMipmap": 540
+            },
+            "px": {
+              "load texImage2D": 0,
+              "load generateMipmap": 0,
+              "load drawArrays": 1612800,
+              "motion drawArrays": 15104302,
+              "motion texSubImage2D": 0,
+              "motion generateMipmap": 0
+            }
+          }
+        ]
+      },
+      "visible": true,
+      "viewport": [
+        393,
+        780,
+        2
+      ],
+      "errors": [],
+      "log": [],
+      "metrics": {
+        "uploads": 540,
+        "uploadMP": 4.559,
+        "mips": 540,
+        "draws": 996,
+        "shadedMP": 15.104,
+        "copies": 996,
+        "copyMP": 15.104,
+        "scriptSum": 5332.5,
+        "gapP95": 3.3,
+        "gapMax": 315.6,
+        "copyMs": 1288.5,
+        "uploadMs": 353.4,
+        "uploadMPPerDraw": 0.004577309236947791,
+        "shadedMPPerDraw": 0.015164658634538152,
+        "copyMPPerDraw": 0.015164658634538152,
+        "mipsPerDraw": 0.5421686746987951,
+        "toDraw": 31.3,
+        "gpuDrawMs": 5.395679999999973,
+        "gpuMipMs": 168.1513279999998,
+        "gpuUploadMs": 12.329568000000002,
+        "gpuDrawUsEach": 5.417349397590335
+      }
+    },
+    {
+      "id": "switch-30-all",
+      "side": "b",
+      "round": 1,
+      "changes": [
+        true
+      ],
+      "checked": 30,
+      "timers": {
+        "frames": {
+          "load": 294,
+          "idle": 149,
+          "motion": 1244,
+          "rest": 3
+        },
+        "ctx": [
+          {
+            "id": 0,
+            "ext": true,
+            "size": "240x224",
+            "left": 0,
+            "disjoint": 0,
+            "sums": {
+              "load texImage2D": 7.0148480000000015,
+              "load generateMipmap": 5.207232000000002,
+              "load drawArrays": 0.25363199999999997,
+              "motion drawArrays": 5.74636799999998,
+              "motion texSubImage2D": 5.395872000000003,
+              "motion generateMipmap": 180.25375999999986
+            },
+            "counts": {
+              "load texImage2D": 31,
+              "load generateMipmap": 30,
+              "load drawArrays": 30,
+              "motion drawArrays": 995,
+              "motion texSubImage2D": 540,
+              "motion generateMipmap": 540
+            },
+            "px": {
+              "load texImage2D": 0,
+              "load generateMipmap": 0,
+              "load drawArrays": 1612800,
+              "motion drawArrays": 15098732,
+              "motion texSubImage2D": 0,
+              "motion generateMipmap": 0
+            }
+          }
+        ]
+      },
+      "visible": true,
+      "viewport": [
+        393,
+        780,
+        2
+      ],
+      "errors": [],
+      "log": [],
+      "metrics": {
+        "uploads": 540,
+        "uploadMP": 4.559,
+        "mips": 540,
+        "draws": 995,
+        "shadedMP": 15.099,
+        "copies": 995,
+        "copyMP": 15.099,
+        "scriptSum": 5375.5,
+        "gapP95": 3.3,
+        "gapMax": 381.3,
+        "copyMs": 1305.9,
+        "uploadMs": 370.7,
+        "uploadMPPerDraw": 0.004581909547738693,
+        "shadedMPPerDraw": 0.015174874371859296,
+        "copyMPPerDraw": 0.015174874371859296,
+        "mipsPerDraw": 0.542713567839196,
+        "toDraw": 32.9,
+        "gpuDrawMs": 5.74636799999998,
+        "gpuMipMs": 180.25375999999986,
+        "gpuUploadMs": 5.395872000000003,
+        "gpuDrawUsEach": 5.775244221105508
+      }
+    },
+    {
+      "id": "switch-30-all",
+      "side": "a",
+      "round": 1,
+      "changes": [
+        true
+      ],
+      "checked": 30,
+      "timers": {
+        "frames": {
+          "load": 293,
+          "idle": 151,
+          "motion": 1451,
+          "rest": 3
+        },
+        "ctx": [
+          {
+            "id": 0,
+            "ext": true,
+            "size": "240x224",
+            "left": 0,
+            "disjoint": 0,
+            "sums": {
+              "load texImage2D": 2.171872,
+              "load generateMipmap": 0.916864,
+              "load drawArrays": 2.7023999999999995,
+              "motion texImage2D": 228.68054400000017,
+              "motion generateMipmap": 29.21427200000007,
+              "motion drawArrays": 13.686112000000016
+            },
+            "counts": {
+              "load texImage2D": 31,
+              "load generateMipmap": 30,
+              "load drawArrays": 30,
+              "motion texImage2D": 965,
+              "motion generateMipmap": 965,
+              "motion drawArrays": 965
+            },
+            "px": {
+              "load texImage2D": 0,
+              "load generateMipmap": 0,
+              "load drawArrays": 1612800,
+              "motion texImage2D": 0,
+              "motion generateMipmap": 0,
+              "motion drawArrays": 51878400
+            }
+          }
+        ]
+      },
+      "visible": true,
+      "viewport": [
+        393,
+        780,
+        2
+      ],
+      "errors": [],
+      "log": [],
+      "metrics": {
+        "uploads": 965,
+        "uploadMP": 51.878,
+        "mips": 965,
+        "draws": 965,
+        "shadedMP": 51.878,
+        "copies": 965,
+        "copyMP": 51.878,
+        "scriptSum": 4553.7,
+        "gapP95": 3.3,
+        "gapMax": 334.3,
+        "copyMs": 1202.4,
+        "uploadMs": 641.2,
+        "uploadMPPerDraw": 0.05375958549222798,
+        "shadedMPPerDraw": 0.05375958549222798,
+        "copyMPPerDraw": 0.05375958549222798,
+        "mipsPerDraw": 1,
+        "toDraw": 39.3,
+        "gpuDrawMs": 13.686112000000016,
+        "gpuMipMs": 29.21427200000007,
+        "gpuUploadMs": 228.68054400000017,
+        "gpuDrawUsEach": 14.182499481865301
+      }
+    },
+    {
+      "id": "switch-30-all",
+      "side": "a",
+      "round": 2,
+      "changes": [
+        true
+      ],
+      "checked": 30,
+      "timers": {
+        "frames": {
+          "load": 299,
+          "idle": 149,
+          "motion": 1397,
+          "rest": 3
+        },
+        "ctx": [
+          {
+            "id": 0,
+            "ext": true,
+            "size": "240x224",
+            "left": 0,
+            "disjoint": 0,
+            "sums": {
+              "load texImage2D": 2.635968,
+              "load generateMipmap": 2.625952,
+              "load drawArrays": 0.26838399999999996,
+              "motion texImage2D": 238.23683199999996,
+              "motion generateMipmap": 39.520160000000025,
+              "motion drawArrays": 18.264416000000093
+            },
+            "counts": {
+              "load texImage2D": 31,
+              "load generateMipmap": 30,
+              "load drawArrays": 30,
+              "motion texImage2D": 1000,
+              "motion generateMipmap": 1000,
+              "motion drawArrays": 1000
+            },
+            "px": {
+              "load texImage2D": 0,
+              "load generateMipmap": 0,
+              "load drawArrays": 1612800,
+              "motion texImage2D": 0,
+              "motion generateMipmap": 0,
+              "motion drawArrays": 53760000
+            }
+          }
+        ]
+      },
+      "visible": true,
+      "viewport": [
+        393,
+        780,
+        2
+      ],
+      "errors": [],
+      "log": [],
+      "metrics": {
+        "uploads": 1000,
+        "uploadMP": 53.76,
+        "mips": 1000,
+        "draws": 1000,
+        "shadedMP": 53.76,
+        "copies": 1000,
+        "copyMP": 53.76,
+        "scriptSum": 4707.8,
+        "gapP95": 3.3,
+        "gapMax": 187.7,
+        "copyMs": 1266.2,
+        "uploadMs": 683.3,
+        "uploadMPPerDraw": 0.053759999999999995,
+        "shadedMPPerDraw": 0.053759999999999995,
+        "copyMPPerDraw": 0.053759999999999995,
+        "mipsPerDraw": 1,
+        "toDraw": 32.9,
+        "gpuDrawMs": 18.264416000000093,
+        "gpuMipMs": 39.520160000000025,
+        "gpuUploadMs": 238.23683199999996,
+        "gpuDrawUsEach": 18.264416000000093
+      }
+    },
+    {
+      "id": "switch-30-all",
+      "side": "b",
+      "round": 2,
+      "changes": [
+        true
+      ],
+      "checked": 30,
+      "timers": {
+        "frames": {
+          "load": 301,
+          "idle": 146,
+          "motion": 1249,
+          "rest": 3
+        },
+        "ctx": [
+          {
+            "id": 0,
+            "ext": true,
+            "size": "240x224",
+            "left": 0,
+            "disjoint": 0,
+            "sums": {
+              "load texImage2D": 2.6261440000000005,
+              "load generateMipmap": 4.394816,
+              "load drawArrays": 2.325568000000001,
+              "motion drawArrays": 5.584511999999983,
+              "motion texSubImage2D": 12.077824000000005,
+              "motion generateMipmap": 101.08931199999994
+            },
+            "counts": {
+              "load texImage2D": 31,
+              "load generateMipmap": 30,
+              "load drawArrays": 30,
+              "motion drawArrays": 996,
+              "motion texSubImage2D": 510,
+              "motion generateMipmap": 510
+            },
+            "px": {
+              "load texImage2D": 0,
+              "load generateMipmap": 0,
+              "load drawArrays": 1612800,
+              "motion drawArrays": 14976138,
+              "motion texSubImage2D": 0,
+              "motion generateMipmap": 0
+            }
+          }
+        ]
+      },
+      "visible": true,
+      "viewport": [
+        393,
+        780,
+        2
+      ],
+      "errors": [],
+      "log": [],
+      "metrics": {
+        "uploads": 510,
+        "uploadMP": 4.305,
+        "mips": 510,
+        "draws": 996,
+        "shadedMP": 14.976,
+        "copies": 996,
+        "copyMP": 14.976,
+        "scriptSum": 5165.2,
+        "gapP95": 3.3,
+        "gapMax": 353.3,
+        "copyMs": 1255,
+        "uploadMs": 327.7,
+        "uploadMPPerDraw": 0.004322289156626506,
+        "shadedMPPerDraw": 0.015036144578313254,
+        "copyMPPerDraw": 0.015036144578313254,
+        "mipsPerDraw": 0.5120481927710844,
+        "toDraw": 32.3,
+        "gpuDrawMs": 5.584511999999983,
+        "gpuMipMs": 101.08931199999994,
+        "gpuUploadMs": 12.077824000000005,
+        "gpuDrawUsEach": 5.606939759036128
+      }
+    },
+    {
+      "id": "switch-30-all",
+      "side": "b",
+      "round": 3,
+      "changes": [
+        true
+      ],
+      "checked": 30,
+      "timers": {
+        "frames": {
+          "load": 295,
+          "idle": 149,
+          "motion": 1513,
+          "rest": 3
+        },
+        "ctx": [
+          {
+            "id": 0,
+            "ext": true,
+            "size": "240x224",
+            "left": 0,
+            "disjoint": 0,
+            "sums": {
+              "load texImage2D": 5.007327999999999,
+              "load generateMipmap": 3.1864000000000003,
+              "load drawArrays": 0.269184,
+              "motion drawArrays": 13.940288000000008,
+              "motion texSubImage2D": 18.883103999999992,
+              "motion generateMipmap": 187.933248
+            },
+            "counts": {
+              "load texImage2D": 31,
+              "load generateMipmap": 30,
+              "load drawArrays": 30,
+              "motion drawArrays": 995,
+              "motion texSubImage2D": 510,
+              "motion generateMipmap": 510
+            },
+            "px": {
+              "load texImage2D": 0,
+              "load generateMipmap": 0,
+              "load drawArrays": 1612800,
+              "motion drawArrays": 14935468,
+              "motion texSubImage2D": 0,
+              "motion generateMipmap": 0
+            }
+          }
+        ]
+      },
+      "visible": true,
+      "viewport": [
+        393,
+        780,
+        2
+      ],
+      "errors": [],
+      "log": [],
+      "metrics": {
+        "uploads": 510,
+        "uploadMP": 4.305,
+        "mips": 510,
+        "draws": 995,
+        "shadedMP": 14.935,
+        "copies": 995,
+        "copyMP": 14.935,
+        "scriptSum": 4434.3,
+        "gapP95": 3.3,
+        "gapMax": 368.8,
+        "copyMs": 1032.7,
+        "uploadMs": 266.4,
+        "uploadMPPerDraw": 0.004326633165829145,
+        "shadedMPPerDraw": 0.015010050251256282,
+        "copyMPPerDraw": 0.015010050251256282,
+        "mipsPerDraw": 0.5125628140703518,
+        "toDraw": 37.8,
+        "gpuDrawMs": 13.940288000000008,
+        "gpuMipMs": 187.933248,
+        "gpuUploadMs": 18.883103999999992,
+        "gpuDrawUsEach": 14.01033969849247
+      }
+    },
+    {
+      "id": "switch-30-all",
+      "side": "a",
+      "round": 3,
+      "changes": [
+        true
+      ],
+      "checked": 30,
+      "timers": {
+        "frames": {
+          "load": 300,
+          "idle": 147,
+          "motion": 1741,
+          "rest": 3
+        },
+        "ctx": [
+          {
+            "id": 0,
+            "ext": true,
+            "size": "240x224",
+            "left": 0,
+            "disjoint": 0,
+            "sums": {
+              "load texImage2D": 6.103744000000001,
+              "load generateMipmap": 3.041343999999998,
+              "load drawArrays": 3.0494399999999993,
+              "motion texImage2D": 224.37071999999975,
+              "motion generateMipmap": 25.666208000000104,
+              "motion drawArrays": 12.41222399999999
+            },
+            "counts": {
+              "load texImage2D": 31,
+              "load generateMipmap": 30,
+              "load drawArrays": 30,
+              "motion texImage2D": 997,
+              "motion generateMipmap": 997,
+              "motion drawArrays": 997
+            },
+            "px": {
+              "load texImage2D": 0,
+              "load generateMipmap": 0,
+              "load drawArrays": 1612800,
+              "motion texImage2D": 0,
+              "motion generateMipmap": 0,
+              "motion drawArrays": 53598720
+            }
+          }
+        ]
+      },
+      "visible": true,
+      "viewport": [
+        393,
+        780,
+        2
+      ],
+      "errors": [],
+      "log": [],
+      "metrics": {
+        "uploads": 997,
+        "uploadMP": 53.599,
+        "mips": 997,
+        "draws": 997,
+        "shadedMP": 53.599,
+        "copies": 997,
+        "copyMP": 53.599,
+        "scriptSum": 3761,
+        "gapP95": 3.3,
+        "gapMax": 234.5,
+        "copyMs": 953.8,
+        "uploadMs": 514.3,
+        "uploadMPPerDraw": 0.053760280842527576,
+        "shadedMPPerDraw": 0.053760280842527576,
+        "copyMPPerDraw": 0.053760280842527576,
+        "mipsPerDraw": 1,
+        "toDraw": 24.7,
+        "gpuDrawMs": 12.41222399999999,
+        "gpuMipMs": 25.666208000000104,
+        "gpuUploadMs": 224.37071999999975,
+        "gpuDrawUsEach": 12.449572718154453
+      }
+    }
+  ],
+  "comparison": {
+    "uploads": {
+      "a": 981.5,
+      "aMad": 16,
+      "b": 525,
+      "bMad": 15,
+      "delta": -456.5,
+      "bar": 49.075,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "uploadMP": {
+      "a": 52.766,
+      "aMad": 0.861,
+      "b": 4.432,
+      "bMad": 0.127,
+      "delta": -48.334,
+      "bar": 2.638,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "mips": {
+      "a": 981.5,
+      "aMad": 16,
+      "b": 525,
+      "bMad": 15,
+      "delta": -456.5,
+      "bar": 49.075,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "draws": {
+      "a": 981.5,
+      "aMad": 16,
+      "b": 995.5,
+      "bMad": 0.5,
+      "delta": 14,
+      "bar": 49.075,
+      "down": 2,
+      "up": 2,
+      "n": 4,
+      "verdict": "same"
+    },
+    "shadedMP": {
+      "a": 52.766,
+      "aMad": 0.861,
+      "b": 15.038,
+      "bMad": 0.064,
+      "delta": -37.728,
+      "bar": 2.638,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "copies": {
+      "a": 981.5,
+      "aMad": 16,
+      "b": 995.5,
+      "bMad": 0.5,
+      "delta": 14,
+      "bar": 49.075,
+      "down": 2,
+      "up": 2,
+      "n": 4,
+      "verdict": "same"
+    },
+    "copyMP": {
+      "a": 52.766,
+      "aMad": 0.861,
+      "b": 15.038,
+      "bMad": 0.064,
+      "delta": -37.728,
+      "bar": 2.638,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "scriptSum": {
+      "a": 4535.65,
+      "aMad": 95.1,
+      "b": 5248.85,
+      "bMad": 105.15,
+      "delta": 713.2,
+      "bar": 285.3,
+      "down": 0,
+      "up": 4,
+      "n": 4,
+      "verdict": "loss"
+    },
+    "gapP95": {
+      "a": 3.3,
+      "aMad": 0,
+      "b": 3.3,
+      "bMad": 0,
+      "delta": 0,
+      "bar": 0.165,
+      "down": 0,
+      "up": 0,
+      "n": 4,
+      "verdict": "same"
+    },
+    "gapMax": {
+      "a": 278.2,
+      "aMad": 49.9,
+      "b": 361.05,
+      "bMad": 14,
+      "delta": 82.85,
+      "bar": 149.7,
+      "down": 1,
+      "up": 3,
+      "n": 4,
+      "verdict": "same"
+    },
+    "copyMs": {
+      "a": 1199.8,
+      "aMad": 34.5,
+      "b": 1271.75,
+      "bMad": 25.45,
+      "delta": 71.95,
+      "bar": 103.5,
+      "down": 1,
+      "up": 3,
+      "n": 4,
+      "verdict": "same"
+    },
+    "uploadMs": {
+      "a": 640.95,
+      "aMad": 21.3,
+      "b": 340.55,
+      "bMad": 21.5,
+      "delta": -300.4,
+      "bar": 63.9,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "uploadMPPerDraw": {
+      "a": 0.054,
+      "aMad": 0,
+      "b": 0.004,
+      "bMad": 0,
+      "delta": -0.049,
+      "bar": 0.003,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "shadedMPPerDraw": {
+      "a": 0.054,
+      "aMad": 0,
+      "b": 0.015,
+      "bMad": 0,
+      "delta": -0.039,
+      "bar": 0.003,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "copyMPPerDraw": {
+      "a": 0.054,
+      "aMad": 0,
+      "b": 0.015,
+      "bMad": 0,
+      "delta": -0.039,
+      "bar": 0.003,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "mipsPerDraw": {
+      "a": 1,
+      "aMad": 0,
+      "b": 0.527,
+      "bMad": 0.015,
+      "delta": -0.473,
+      "bar": 0.05,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "toDraw": {
+      "a": 32.6,
+      "aMad": 3.5,
+      "b": 32.6,
+      "bMad": 0.8,
+      "delta": 0,
+      "bar": 10.5,
+      "down": 3,
+      "up": 1,
+      "n": 4,
+      "verdict": "same"
+    },
+    "gpuDrawMs": {
+      "a": 15.975,
+      "aMad": 2.926,
+      "b": 5.665,
+      "bMad": 0.175,
+      "delta": -10.31,
+      "bar": 8.778,
+      "down": 3,
+      "up": 1,
+      "n": 4,
+      "verdict": "same"
+    },
+    "gpuMipMs": {
+      "a": 30.812,
+      "aMad": 3.371,
+      "b": 174.203,
+      "bMad": 9.891,
+      "delta": 143.391,
+      "bar": 10.114,
+      "down": 0,
+      "up": 4,
+      "n": 4,
+      "verdict": "loss"
+    },
+    "gpuUploadMs": {
+      "a": 226.526,
+      "aMad": 6.933,
+      "b": 12.204,
+      "bMad": 3.403,
+      "delta": -214.322,
+      "bar": 20.799,
+      "down": 4,
+      "up": 0,
+      "n": 4,
+      "verdict": "gain"
+    },
+    "gpuDrawUsEach": {
+      "a": 16.223,
+      "aMad": 2.907,
+      "b": 5.691,
+      "bMad": 0.179,
+      "delta": -10.532,
+      "bar": 8.722,
+      "down": 3,
+      "up": 1,
+      "n": 4,
+      "verdict": "same"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+node perf/kit/pixels.mjs perf\out\p9\vis\main\a perf\out\p9\vis\main\b --also perf\out\p9\vis\main\a2 --empty-placeholders --json perf\results\overall-vue-090-react-404-20261226\visual\main-dual.json
+reference: perf\out\p9\vis\main\a
+and:       perf\out\p9\vis\main\a2
+other:     perf\out\p9\vis\main\b
+
+page                     at rest      in motion
+button@2x                0 of 3       0 of 112
+checkbox@2x              0 of 3       0 of 170
+radio@2x                 0 of 3       0 of 170
+select@2x                0 of 3       0 of 188
+slider@2x                0 of 3       0 of 134
+switch@2x                0 of 3       0 of 170
+tabs@2x                  0 of 3       0 of 170
+
+7 page(s), 1135 frames: all the same; noise px (where the references disagree with each other) 0
+Frames with only empty canvas size changes in their canvas list: 616

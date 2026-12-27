@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LiquidGlass-Vue · 性能验收</title>
+<style>
+:root{color-scheme:light;--page:#f6f7f5;--ink:#162731;--muted:#50656d;--br:#d5deda;--green:#07695b;--rust:#b53f29;--accent:#16786a;--a:#9fabbe}
+*{box-sizing:border-box}body{background:var(--page);color:var(--ink);margin:0;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(1250px,92vw);margin:auto;padding:26px 0 60px}header,.flex,.metrics,nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+nav{gap:22px}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}header{padding-bottom:18px;border-bottom:1px solid var(--br)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700}.logo svg{width:34px;height:34px}
+.intro{padding:26px 0 22px}.intro small{color:var(--green);font-size:13px;letter-spacing:.1em}
+h1{margin:4px 0 8px;font-size:clamp(30px,3.2vw,46px);line-height:1.3;letter-spacing:-.04em;font-weight:650}h2,h3,p{margin:0}h2{font-weight:650;font-size:22px}h3{font-weight:650;font-size:16px}p{color:var(--muted)}
+label{font-size:13px;font-weight:650;display:grid;gap:5px}select,button{font:inherit;color:inherit;font-size:15px;background:white;border:1px solid #c2cfca;border-radius:8px;padding:8px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid #2c91f9;outline-offset:3px}
+.metrics{border-top:1px solid var(--br);padding:20px 0;align-items:end;gap:15px}.metrics label{min-width:185px;flex:1}
+#judge{max-width:180px}#count{display:flex;flex-wrap:wrap;gap:7px;font-weight:650;font-size:13px}
+#count span{padding:5px 10px;border-radius:5px;background:#edf0f1}
+.gain,#count .gain{color:var(--green)}.loss,#count .loss{color:var(--rust)}#count .gain{background:#e1efe9}#count .loss{background:#f9e8e1}
+.grid{display:grid;grid-template-columns:minmax(450px,1fr) minmax(305px,345px);gap:24px;align-items:start}
+section,aside{border:1px solid var(--br);border-radius:15px;background:white;min-width:0}
+.section{padding:20px 22px}.section p{font-size:13px;padding-top:7px}
+.keys{display:flex;gap:14px;font-size:12px;color:var(--muted);padding-top:13px}.keys span:before{content:"";display:inline-block;width:15px;height:7px;border-radius:3px;margin-right:6px;background:var(--a)}
+.keys span+span:before{background:var(--accent)}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}th{font-weight:550;color:var(--muted);background:#f4f7f5}
+td,th{padding:9px 10px;border-top:1px solid #e8edeb;white-space:nowrap}
+td:first-child,th:first-child{text-align:left;padding-left:20px}td:last-child,th:last-child{padding-right:20px}td:last-child{font-weight:650}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f1f8f7}tbody tr.active{background:#ecf6f3;box-shadow:inset 3px 0 var(--accent)}
+td button{padding:1px 0;background:transparent;border:0;border-radius:0;font-size:14px;font-weight:600}td button:hover{color:var(--green)}
+.axis{width:29%}.axis i{display:block;height:5px;border-radius:1px;background:var(--a);margin:4px 0}.axis i+i{background:var(--accent)}
+aside{position:sticky;top:16px;padding:19px}aside p{font-size:13px;margin-top:6px}aside table{margin-top:17px}aside td:first-child,aside th:first-child{padding-left:5px}
+aside td:last-child,aside th:last-child{padding-right:5px}
+#number{font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1.3;margin-top:12px}#claim{font-weight:650}
+#stats{margin-top:15px;padding:11px 13px;background:#f4f7f5;border-radius:7px}
+.rowfoot{padding:16px 20px;border-top:1px solid var(--br);font-size:13px}
+details{font-size:14px;color:var(--muted);margin:18px 0}summary{cursor:pointer;font-weight:650;color:var(--ink)}footer{font-size:13px;color:var(--muted);padding-top:20px}
+@media(max-width:990px){.grid{grid-template-columns:1fr}.axis{width:24%}aside{position:static}#info{scroll-margin:20px}#count{flex-basis:100%}}
+@media(max-width:680px){body{font-size:14px}nav{gap:13px}.axis{display:none}td,th{font-size:12px;padding:8px 4px}td button{font-size:12px;white-space:normal;text-align:left;overflow-wrap:anywhere}
+td:first-child,th:first-child{padding-left:9px;white-space:normal}td:last-child,th:last-child{padding-right:9px}td:first-child{max-width:90px}.grid{gap:14px}.metrics{gap:9px}.metrics label{min-width:142px}
+#judge{max-width:none}.section{padding:15px}.status{display:none}select{font-size:13px;max-width:100%;min-width:0;padding:9px 5px}h2{font-size:20px}.intro{padding:18px 0}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="11" fill="#095549"/><path d="M10 29V20h4v9zm8 0V10h4v19zm8 0V15h4v14z" fill="#a1e3cd"/></svg>LiquidGlass-Vue</div><nav><a href="report.html">总报告</a><a href="report.html#phase9">三方对照</a><a href="13/compare.html">面板截图 ↗</a></nav></header>
+<div class="intro">
+<small>第九至十五阶段 &nbsp; / &nbsp; 生产构建</small>
+<h1>性能验收</h1>
+<p id="intro"></p>
+</div>
+<div class="metrics">
+<label>比较基线<select id="series"></select></label>
+<label>查看指标<select id="metric"></select></label>
+<label>筛选结果<select id="judge"><option value="all">全部场景</option><option value="gain">下降</option><option value="loss">上升</option><option value="same">未过门槛</option></select></label>
+<div id="count" aria-live="polite"></div>
+</div>
+<div class="grid">
+<section>
+<div class="section"><h2 id="heading"></h2><p id="hint"></p><div class="keys"><span id="legend"></span><span>最终候选</span></div></div>
+<table>
+<thead><tr><th>场景</th><th class="axis">相对数值</th><th>基线</th><th>候选</th><th>变化</th><th class="status">判定</th></tr></thead>
+<tbody id="list"></tbody>
+</table>
+<div class="rowfoot flex"><a id="csv" href="#">逐轮 CSV ↗</a><a id="all" href="#">完整判定 ↗</a><a id="budget" href="#">性能预算 ↗</a></div>
+</section>
+<aside id="info" aria-live="polite"></aside>
+</div>
+<details><summary>怎样判读这些数据</summary>
+<p>同一台 Windows 电脑，Chrome 无头模式，RTX 5060 Ti，D3D11。模拟手机触屏视口为 393 × 780，DPR 2，CPU 六倍降速，GPU 全速。每个场景按 AB、BA、AB、BA 执行。数值越低表明该项耗时或工作量越少，不能由单项断言整页更快。</p>
+<p>只有四对齐全，四轮同向且中位数之差超过基线中位数的 5% 和三倍中位绝对偏差，才标为下降或上升。耗时降低通常更好，绘制和复制次数需结合实际输出帧数判断。初始版本和第八阶段分别与最终候选交替测试，因此两组的候选值也可能不同。没有可用配对的项目不展示。</p>
+</details>
+<footer>本页数据已内嵌。点击场景名可看逐轮结果。测试结果只反映所列环境。真机条件与视觉回归详见总报告。</footer>
+</main>
+<script>
+const data=/*DATA*/null
+const $=k=>document.getElementById(k)
+const n=v=>Number.isFinite(v)?v.toLocaleString('zh-CN',{maximumFractionDigits:3}):'—'
+const words={gain:'下降',loss:'上升',same:'未过门槛',partial:'缺少配对'}
+const verdict=x=>x.n===4?x.verdict:'partial'
+const signed=v=>(v>0?'+':'')+n(v)
+const pct=v=>v.a?signed(+(100*v.delta/v.a).toFixed(1))+'%':v.delta===0?'0%':'—'
+let current='select'
+function render(){
+ const s=data.series[+$('series').value],m=$('metric').value,judge=$('judge').value
+ const [,label,unit,hint]=data.fields.find(f=>f[0]===m)
+ const items=s.rows.filter(t=>t.metrics[m]).map(t=>({page:t.page,...t.metrics[m]}))
+ const view=items.filter(t=>judge==='all'||verdict(t)===judge).sort((x,y)=>Math.abs(y.delta)-Math.abs(x.delta))
+ const max=Math.max(...items.map(t=>Math.max(t.a,t.b)),1e-9)
+ $('heading').textContent=label+' · '+unit
+ $('hint').textContent=hint
+ $('legend').textContent=s.name
+ $('intro').textContent=s.summary.pages+' 个官网场景，四轮交替。两组共 '+data.series.reduce((v,t)=>v+t.summary.total,0)+' 份正式样本。'
+ $('count').innerHTML=Object.keys(words).map(k=>{const count=items.filter(v=>verdict(v)===k).length;return count?'<span class="'+k+'">'+words[k]+' '+count+'</span>':''}).join('')
+ $('all').href=s.dir+'/ab.json'
+ $('csv').href=s.dir+'/rounds.csv'
+ $('budget').href=s.dir+'/budget.json'
+ $('list').replaceChildren()
+ function detail(t){
+   const info=$('info')
+   current=t.page
+   for(const row of $('list').rows){
+     row.classList.toggle('active',row.dataset.page===current)
+     row.querySelector('button').setAttribute('aria-pressed',String(row.dataset.page===current))
+   }
+   const k=verdict(t)
+   const ratio=t.a?'（'+pct(t)+'）':''
+   info.innerHTML='<h3>'+t.page+' · '+label+'</h3><div id="number">'+n(t.a)+' → '+n(t.b)+'</div><p id="claim" class="'+k+'">'+words[k]+' &nbsp; '+signed(t.delta)+' '+unit+' '+ratio+'</p>'+
+     '<table><thead><tr><th>轮次</th><th>基线</th><th>候选</th><th>差值</th></tr></thead><tbody>'+
+     t.samples[0].map((a,i)=>{const b=t.samples[1][i];return '<tr><td>'+(i+1)+' · '+(i%2?'BA':'AB')+'</td><td>'+n(a)+'</td><td>'+n(b)+'</td><td>'+(a==null||b==null?'—':signed(b-a))+'</td></tr>'}).join('')+'</tbody></table>'+
+     '<p id="stats">变化门槛 '+n(t.bar)+' '+unit+'<br>候选更低 '+t.down+' 轮，更高 '+t.up+' 轮<br>基线中位绝对偏差 '+n(t.aMad)+' '+unit+'</p>'+
+     '<p>本组预算有 '+s.exceeded.length+' 项超限。详细影响及复测记录见 <a href="report.html#phase15">验收说明</a>。</p>'
+ }
+ for(const item of view){
+   const tr=document.createElement('tr')
+   const k=verdict(item)
+   tr.dataset.page=item.page
+   tr.innerHTML='<td><button>'+item.page+'</button></td><td class="axis"><i style="width:'+item.a*100/max+'%"></i><i style="width:'+item.b*100/max+'%"></i></td><td>'+n(item.a)+'</td><td>'+n(item.b)+'</td><td class="'+k+'">'+pct(item)+'</td><td class="status '+k+'">'+words[k]+'</td>'
+   tr.onclick=()=>{detail(item);if(innerWidth<990)$('info').scrollIntoView({block:'nearest'})}
+   $('list').append(tr)
+ }
+ if(view.length)detail(view.find(v=>v.page===current)??view[0])
+ else $('info').textContent='没有符合筛选的场景。'
+}
+if(data){
+ data.series.forEach(({name},i)=>$('series').add(new Option(name,i)))
+ data.fields.forEach(([key,name])=>$('metric').add(new Option(name,key)))
+ for(const id of ['series','metric','judge'])$(id).onchange=render
+ render()
+}
+</script>
+</body>
+</html>

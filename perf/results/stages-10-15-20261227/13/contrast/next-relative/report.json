@@ -1,0 +1,2326 @@
+{
+  "src": "./perf/out/candidate03/src/components",
+  "relative": true,
+  "tmp": "./perf/out/p13-review/runs/next-relative/case-FxeRgN",
+  "profile": {
+    "width": 393,
+    "height": 780,
+    "dpr": 2,
+    "cpu": 6,
+    "userAgent": "Mozilla/5.0 (Linux; Android 13; M2101K6G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+  },
+  "panels": [
+    {
+      "stage": "ssr",
+      "id": "default",
+      "expected": [
+        51,
+        51,
+        51,
+        0.7
+      ],
+      "actual": {
+        "background": "color(srgb 0.2 0.2 0.2 / 0.7)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          51,
+          51,
+          51,
+          179
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 14.209100436668239,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "ssr",
+      "id": "opaque-top-white",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "ssr",
+      "id": "opaque-dark-white",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "ssr",
+      "id": "opaque-var-white",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "#fff",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "ssr",
+      "id": "top-beats-var",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "#000",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "ssr",
+      "id": "var-beats-dark",
+      "expected": [
+        255,
+        255,
+        255,
+        0.7
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0.7)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          179
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "white",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 9.231559614008226,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "ssr",
+      "id": "top-dark-beats-var",
+      "expected": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 0 0 0)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "#fff",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 21,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "ssr",
+      "id": "opaque-from-translucent",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "ssr",
+      "id": "translucent-var",
+      "expected": [
+        255,
+        255,
+        255,
+        0.7
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0.7)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          179
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "rgb(255 255 255 / 0.2)",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 9.231559614008226,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "ssr",
+      "id": "half-white",
+      "expected": [
+        255,
+        255,
+        255,
+        0.5
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0.5)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          128
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 5.303548174112216,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "ssr",
+      "id": "transparent-white",
+      "expected": [
+        255,
+        255,
+        255,
+        0
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.875131764816555,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "ssr",
+      "id": "transparent-var",
+      "expected": [
+        255,
+        255,
+        255,
+        0
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "#fff",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.875131764816555,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "ssr",
+      "id": "transparent-dark",
+      "expected": [
+        255,
+        255,
+        255,
+        0
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.875131764816555,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "ssr",
+      "id": "frosted-white",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "ssr",
+      "id": "frosted-tiles",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "white",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 270
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "hydrated",
+      "id": "default",
+      "expected": [
+        51,
+        51,
+        51,
+        0.7
+      ],
+      "actual": {
+        "background": "color(srgb 0.2 0.2 0.2 / 0.7)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          51,
+          51,
+          51,
+          179
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 14.209100436668239,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "hydrated",
+      "id": "opaque-top-white",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "hydrated",
+      "id": "opaque-dark-white",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "hydrated",
+      "id": "opaque-var-white",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "#fff",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "hydrated",
+      "id": "top-beats-var",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "#000",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "hydrated",
+      "id": "var-beats-dark",
+      "expected": [
+        255,
+        255,
+        255,
+        0.7
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0.7)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          179
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "white",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 9.231559614008226,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "hydrated",
+      "id": "top-dark-beats-var",
+      "expected": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 0 0 0)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "#fff",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 21,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "hydrated",
+      "id": "opaque-from-translucent",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "hydrated",
+      "id": "translucent-var",
+      "expected": [
+        255,
+        255,
+        255,
+        0.7
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0.7)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          179
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "rgb(255 255 255 / 0.2)",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 9.231559614008226,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "hydrated",
+      "id": "half-white",
+      "expected": [
+        255,
+        255,
+        255,
+        0.5
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0.5)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          128
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 5.303548174112216,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "hydrated",
+      "id": "transparent-white",
+      "expected": [
+        255,
+        255,
+        255,
+        0
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.875131764816555,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "hydrated",
+      "id": "transparent-var",
+      "expected": [
+        255,
+        255,
+        255,
+        0
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "#fff",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.875131764816555,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "hydrated",
+      "id": "transparent-dark",
+      "expected": [
+        255,
+        255,
+        255,
+        0
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.875131764816555,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "hydrated",
+      "id": "frosted-white",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 137.59375
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "hydrated",
+      "id": "frosted-tiles",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "white",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "BUTTON",
+        "width": 270
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "dialog",
+      "id": "default",
+      "expected": [
+        51,
+        51,
+        51,
+        0.7
+      ],
+      "actual": {
+        "background": "color(srgb 0.2 0.2 0.2 / 0.7)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          51,
+          51,
+          51,
+          179
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "H2",
+        "width": 315
+      },
+      "ok": true,
+      "ratio": 14.209100436668239,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "dialog",
+      "id": "opaque-top-white",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "H2",
+        "width": 315
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "dialog",
+      "id": "opaque-dark-white",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "H2",
+        "width": 315
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "dialog",
+      "id": "opaque-var-white",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "#fff",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "H2",
+        "width": 315
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "dialog",
+      "id": "top-beats-var",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "#000",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "H2",
+        "width": 315
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "dialog",
+      "id": "var-beats-dark",
+      "expected": [
+        255,
+        255,
+        255,
+        0.7
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0.7)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          179
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "white",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "H2",
+        "width": 315
+      },
+      "ok": true,
+      "ratio": 9.231559614008226,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "dialog",
+      "id": "top-dark-beats-var",
+      "expected": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 0 0 0)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "#fff",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "H2",
+        "width": 315
+      },
+      "ok": true,
+      "ratio": 21,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "dialog",
+      "id": "opaque-from-translucent",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "H2",
+        "width": 315
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "dialog",
+      "id": "translucent-var",
+      "expected": [
+        255,
+        255,
+        255,
+        0.7
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0.7)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          179
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "rgb(255 255 255 / 0.2)",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "H2",
+        "width": 315
+      },
+      "ok": true,
+      "ratio": 9.231559614008226,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "dialog",
+      "id": "half-white",
+      "expected": [
+        255,
+        255,
+        255,
+        0.5
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0.5)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          128
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "H2",
+        "width": 315
+      },
+      "ok": true,
+      "ratio": 5.303548174112216,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "dialog",
+      "id": "transparent-white",
+      "expected": [
+        255,
+        255,
+        255,
+        0
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "H2",
+        "width": 315
+      },
+      "ok": true,
+      "ratio": 17.875131764816555,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "dialog",
+      "id": "transparent-var",
+      "expected": [
+        255,
+        255,
+        255,
+        0
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "#fff",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "H2",
+        "width": 315
+      },
+      "ok": true,
+      "ratio": 17.875131764816555,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "dialog",
+      "id": "transparent-dark",
+      "expected": [
+        255,
+        255,
+        255,
+        0
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "H2",
+        "width": 315
+      },
+      "ok": true,
+      "ratio": 17.875131764816555,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "dialog",
+      "id": "frosted-white",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "H2",
+        "width": 315
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "dialog",
+      "id": "frosted-tiles",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "white",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "H2",
+        "width": 315
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "toast",
+      "id": "default",
+      "expected": [
+        51,
+        51,
+        51,
+        0.7
+      ],
+      "actual": {
+        "background": "color(srgb 0.2 0.2 0.2 / 0.7)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          51,
+          51,
+          51,
+          179
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "DIV",
+        "width": 298
+      },
+      "ok": true,
+      "ratio": 14.209100436668239,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "toast",
+      "id": "opaque-top-white",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "DIV",
+        "width": 298
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "toast",
+      "id": "opaque-dark-white",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "DIV",
+        "width": 298
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "toast",
+      "id": "opaque-var-white",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "#fff",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "DIV",
+        "width": 298
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "toast",
+      "id": "top-beats-var",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "#000",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "DIV",
+        "width": 298
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "toast",
+      "id": "var-beats-dark",
+      "expected": [
+        255,
+        255,
+        255,
+        0.7
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0.7)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          179
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "white",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "DIV",
+        "width": 298
+      },
+      "ok": true,
+      "ratio": 9.231559614008226,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "toast",
+      "id": "top-dark-beats-var",
+      "expected": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 0 0 0)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "#fff",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "DIV",
+        "width": 298
+      },
+      "ok": true,
+      "ratio": 21,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "toast",
+      "id": "opaque-from-translucent",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "DIV",
+        "width": 298
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "toast",
+      "id": "translucent-var",
+      "expected": [
+        255,
+        255,
+        255,
+        0.7
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0.7)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          179
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "rgb(255 255 255 / 0.2)",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "DIV",
+        "width": 298
+      },
+      "ok": true,
+      "ratio": 9.231559614008226,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "toast",
+      "id": "half-white",
+      "expected": [
+        255,
+        255,
+        255,
+        0.5
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0.5)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          128
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "DIV",
+        "width": 298
+      },
+      "ok": true,
+      "ratio": 5.303548174112216,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "toast",
+      "id": "transparent-white",
+      "expected": [
+        255,
+        255,
+        255,
+        0
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "DIV",
+        "width": 298
+      },
+      "ok": true,
+      "ratio": 17.875131764816555,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "toast",
+      "id": "transparent-var",
+      "expected": [
+        255,
+        255,
+        255,
+        0
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "#fff",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "DIV",
+        "width": 298
+      },
+      "ok": true,
+      "ratio": 17.875131764816555,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "toast",
+      "id": "transparent-dark",
+      "expected": [
+        255,
+        255,
+        255,
+        0
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1 / 0)",
+        "color": "oklch(1 0 0)",
+        "root": "oklch(1 0 0)",
+        "bg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "DIV",
+        "width": 298
+      },
+      "ok": true,
+      "ratio": 17.875131764816555,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "toast",
+      "id": "frosted-white",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "DIV",
+        "width": 298
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    },
+    {
+      "stage": "toast",
+      "id": "frosted-tiles",
+      "expected": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "actual": {
+        "background": "color(srgb 1 1 1)",
+        "color": "oklch(0.205 0 0)",
+        "root": "oklch(0.205 0 0)",
+        "bg": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "fg": [
+          23,
+          23,
+          23,
+          255
+        ],
+        "css": "white",
+        "gray": true,
+        "ready": false,
+        "tone": null,
+        "title": "DIV",
+        "width": 298
+      },
+      "ok": true,
+      "ratio": 17.9278402530276,
+      "paint": true,
+      "legible": true
+    }
+  ],
+  "selections": [
+    {
+      "name": "pre-hydration placeholder and slot",
+      "x": {
+        "value": "Choose a city",
+        "slot": "Custom trigger",
+        "placeholder": true,
+        "hidden": true,
+        "model": null,
+        "submitted": "",
+        "events": [],
+        "focused": false,
+        "anchor": true,
+        "heading": true
+      },
+      "mismatches": [],
+      "ok": true
+    },
+    {
+      "name": "hydrated placeholder and slot",
+      "x": {
+        "value": "Choose a city",
+        "slot": "Custom trigger",
+        "placeholder": true,
+        "hidden": true,
+        "model": null,
+        "submitted": "",
+        "events": [],
+        "focused": false,
+        "anchor": true,
+        "heading": true
+      },
+      "mismatches": [],
+      "ok": true
+    },
+    {
+      "name": "same label, first key",
+      "x": {
+        "value": "Shared",
+        "slot": "Custom trigger",
+        "placeholder": false,
+        "hidden": true,
+        "model": "south",
+        "submitted": "south",
+        "events": [],
+        "focused": false,
+        "anchor": true,
+        "heading": true
+      },
+      "mismatches": [],
+      "ok": true
+    }
+  ],
+  "log": [],
+  "errors": [
+    {
+      "stage": "select",
+      "error": "Error: timed out waiting for ui.rows.length===1&&ui.rows[0].textContent.trim()===\"Shared\"&&ui.rows[0].checkVisibility({opacityProperty:true,visibilityProperty:true})",
+      "x": {
+        "state": {
+          "value": "Shared",
+          "slot": "Custom trigger",
+          "placeholder": false,
+          "hidden": true,
+          "model": "south",
+          "submitted": "south",
+          "events": [],
+          "focused": false,
+          "anchor": true,
+          "heading": true
+        },
+        "rows": [
+          "Shared",
+          "Shared"
+        ],
+        "active": "<input aria-label=\"Find city\" placeholder=\"Find city\" autocomplete=\"off\" autocorrect=\"off\" spellcheck=\"false\" class=\"glass-native h-10 min-w-0 flex-1 text-base outline-none! placeholder:text-current/60\" data-slot=\"select-input\" role=\"combobox\" id=\"ui-sdk-v-0-input\" type=\"text\" autocapitalize=\"none\" "
+      }
+    }
+  ],
+  "valid": false,
+  "ssr": {
+    "size": 90768,
+    "placeholder": true,
+    "slot": true,
+    "count": 15
+  },
+  "contrastFunctions": 2,
+  "css": {
+    "contrast": true,
+    "relative": true,
+    "disabled": true
+  }
+}

@@ -1,0 +1,57 @@
+diff --git a/src/components/upstream/engine.ts b/src/components/upstream/engine.ts
+index 12f1c88..2a20bd8 100644
+--- a/src/components/upstream/engine.ts
++++ b/src/components/upstream/engine.ts
+@@ -2327,7 +2327,7 @@ function createEngine(): Engine | null {
+     return tex
+   }
+   /** A picture on the GPU, and the size its storage was made for (0 = none yet). */
+-  type Picture = { tex: WebGLTexture | null; w: number; h: number; mipmapped?: boolean }
++  type Picture = { tex: WebGLTexture | null; w: number; h: number; mipmapped?: boolean; blocked?: boolean }
+   /** A part of a picture, in its px, the top row first. */
+   type Part = { x: number; y: number; w: number; h: number }
+   /** The part to upload, copied out of its canvas pixel for pixel (see `upload`). */
+@@ -2361,7 +2361,7 @@ function createEngine(): Engine | null {
+   const upload = (to: Picture, from: HTMLCanvasElement, mipmapped: boolean, part?: Part | null): Part | null => {
+     const w = from.width
+     const h = from.height
+-    if (room(to, w, h, mipmapped)) part = null
++    if (room(to, w, h, mipmapped) || to.blocked) part = null
+     if (part && strip.ctx) {
+       // The canvas it is copied into only grows (a canvas given a new size is made anew): a part
+       // smaller than it is widened to its size, more of the picture and never less.
+@@ -2381,6 +2381,7 @@ function createEngine(): Engine | null {
+       // Flipped, the part's bottom row lands as many rows up as there are beneath it.
+       const source = part ? strip.canvas : from
+       gl.texSubImage2D(gl.TEXTURE_2D, 0, part?.x ?? 0, part ? h - part.y - part.h : 0, gl.RGBA, gl.UNSIGNED_BYTE, source)
++      to.blocked = false
+     } catch (error) {
+       if (!(error instanceof DOMException && error.name === 'SecurityError')) throw error
+       // A custom painter can bypass the DOM probe. Reset the shared staging
+@@ -2389,6 +2390,9 @@ function createEngine(): Engine | null {
+       if (part) strip.canvas.width = strip.canvas.width
+       from.width = w
+       part = null
++      // The transparent fallback cannot stand in for the painter's pixels.
++      // Retry a full upload on the next draw without reallocating storage.
++      to.blocked = true
+       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, from)
+     }
+     if (mipmapped) gl.generateMipmap(gl.TEXTURE_2D)
+@@ -3421,6 +3425,7 @@ function createEngine(): Engine | null {
+       if (!p) painted.set(v, (p = { back: { tex: null, w: 0, h: 0 }, front: { tex: null, w: 0, h: 0 }, w: 0, h: 0, skip: 0, at: 0, held: null, near: -Infinity }))
+       const now = performance.now()
+       const sized = p.w === devW && p.h === devH && p.skip === skip && p.back.mipmapped === mipmapped
++        && !p.back.blocked && (!fronted || !p.front.blocked)
+       // (A texture that holds only a part of the picture is painted again once the glass reads past it.)
+       const held = holds(p.held, part)
+       if (pointer.active && Math.abs(pointer.x - m.screenX) <= m.width / 2 + POINTER_NEAR.reach && Math.abs(pointer.y - m.screenY) <= m.height / 2 + POINTER_NEAR.reach) p.near = now
+@@ -3429,7 +3434,7 @@ function createEngine(): Engine | null {
+       if (viewport) {
+         const bw = Math.ceil(viewport.width * density)
+         const bh = Math.ceil(viewport.height * density)
+-        fresh = !viewport.stale && p.back.w === bw && p.back.h === bh
++        fresh = !viewport.stale && !p.back.blocked && p.back.w === bw && p.back.h === bh
+         if (!fresh) {
+           layers = layersFor(bw, bh, 0, 0)
+           const ctx = layers.back.ctx!

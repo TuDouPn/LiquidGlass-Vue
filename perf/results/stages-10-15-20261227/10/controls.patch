@@ -1,0 +1,254 @@
+diff --git a/src/components/GlassSwitch.vue b/src/components/GlassSwitch.vue
+index 40ab72c..a5ef80f 100644
+--- a/src/components/GlassSwitch.vue
++++ b/src/components/GlassSwitch.vue
+@@ -34,7 +34,11 @@ let drag: { id: number; startX: number; startPos: number; moved: boolean; trail:
+ let pointerToggled = false
+ 
+ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
+-  const { unit } = dimensions.value
++  const { unit, w, h } = dimensions.value
++  const { lensScale, refraction, knobBounce } = props
++  const held = { w: KNOB.w * lensScale, h: KNOB.h * lensScale }
++  const optics = { ...scaleOptics(sliderOptics, held.h / 120), refraction, cornerRadius: 999 }
++  const damping = 1 - knobBounce
+   return {
+     width: (TRACK.w + MARGIN.x * 2) * unit,
+     height: (TRACK.h + MARGIN.top + MARGIN.bottom) * unit,
+@@ -50,13 +54,11 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
+       }
+       // The knob swells into the clear lens while it crosses the track, then settles.
+       const travelling = s.dragPos === null && Math.abs(s.pos.x - target) > 0.08
+-      const a = s.dragPos !== null ? stepSpring(s.pos, target, 40, 1, dt) : stepSpring(s.pos, target, 15, 1 - props.knobBounce, dt)
++      const a = s.dragPos !== null ? stepSpring(s.pos, target, 40, 1, dt) : stepSpring(s.pos, target, 15, damping, dt)
+       const b = stepSpring(s.press, s.pressed || travelling ? 1 : 0, PRESS.omega, PRESS.zeta, dt)
+       return a || b
+     },
+     draw(bg, tokens) {
+-      const { lensScale, refraction, color } = props
+-      const { unit, w, h } = dimensions.value
+       const s = sim
+       drawTrack(bg, {
+         x: MARGIN.x * unit,
+@@ -65,12 +67,10 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
+         height: h,
+         fillEnd: (MARGIN.x + TRACK.w) * unit,
+         track: tokens.track,
+-        accent: color ?? tokens.accent,
++        accent: props.color ?? tokens.accent,
+         fillOpacity: saturate(s.pos.x),
+       })
+-      const k = (KNOB.h * lensScale) / 120
+-      const o = { ...scaleOptics(sliderOptics, k), refraction, cornerRadius: 999 }
+-      const lens = pressedLens(s.press.x, KNOB, { w: KNOB.w * lensScale, h: KNOB.h * lensScale }, 1, o)
++      const lens = pressedLens(s.press.x, KNOB, held, 1, optics)
+       return {
+         ...lens,
+         x: MARGIN.x + PAD + KNOB.w / 2 + s.pos.x * travel,
+@@ -91,15 +91,17 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
+     if (props.disabled || e.button !== 0 || drag) return
+     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+     sim.pressed = true
+-    drag = { id: e.pointerId, startX: localX(e), startPos: on.value ? 1 : 0, moved: false, trail: [{ x: localX(e), t: e.timeStamp }] }
++    const x = localX(e)
++    drag = { id: e.pointerId, startX: x, startPos: on.value ? 1 : 0, moved: false, trail: [{ x, t: e.timeStamp }] }
+     invalidate()
+   }
+   const onPointerMove = (e: PointerEvent) => {
+     const d = drag
+     if (!d || e.pointerId !== d.id) return
+-    d.trail.push({ x: localX(e), t: e.timeStamp })
++    const x = localX(e)
++    d.trail.push({ x, t: e.timeStamp })
+     while (d.trail.length > 2 && e.timeStamp - d.trail[0].t > FLICK.window) d.trail.shift()
+-    const dx = localX(e) - d.startX
++    const dx = x - d.startX
+     if (!d.moved && Math.abs(dx) < 3) return
+     d.moved = true
+     sim.dragPos = saturate(d.startPos + dx / (travel * dimensions.value.unit))
+diff --git a/src/components/upstream/controls/glass/physics.ts b/src/components/upstream/controls/glass/physics.ts
+index 457c18b..8532235 100644
+--- a/src/components/upstream/controls/glass/physics.ts
++++ b/src/components/upstream/controls/glass/physics.ts
+@@ -4,6 +4,9 @@ export type Spring = { x: number; v: number }
+ 
+ /** Damped spring toward `target` (omega = speed, zeta = damping ratio; 1 = critical). */
+ export function stepSpring(s: Spring, target: number, omega: number, zeta: number, dt: number) {
++  // A moving view also steps every other control. An exactly settled
++  // spring stays put regardless of the frame duration or damping.
++  if (s.x === target && s.v === 0) return false
+   const d = s.x - target
+   if (zeta > 0.9995) {
+     const b = s.v + omega * d
+diff --git a/src/components/upstream/controls/glass/runtime.ts b/src/components/upstream/controls/glass/runtime.ts
+index 7c91186..02d459f 100644
+--- a/src/components/upstream/controls/glass/runtime.ts
++++ b/src/components/upstream/controls/glass/runtime.ts
+@@ -76,7 +76,7 @@ type View = {
+ }
+ 
+ type Vec2 = [number, number]
+-type Vec3 = [number, number, number]
++type Vec3 = [number, number, number] & { hex?: string }
+ type Vec4 = [number, number, number, number]
+ 
+ // Half-open device pixels, measured from the top left of this view.
+@@ -428,6 +428,10 @@ function themeOf(el: HTMLElement): GlassThemeName {
+ }
+ 
+ function setVec3(u: Vec3, hex: string) {
++  // The source is tracked on this one uniform, so changing a theme or
++  // optical override invalidates it without accumulating a color cache.
++  if (u.hex === hex) return
++  u.hex = hex
+   const [r, g, b] = hexToRgb(hex)
+   u[0] = r
+   u[1] = g
+@@ -441,6 +445,9 @@ async function createRuntime() {
+   const gl = context
+   let glW = 0
+   let glH = 0
++  let viewportW = 0
++  let viewportH = 0
++  let bound: WebGLTexture | null = null
+   /** Where each member of the Lens block starts, in floats, and the block as it is sent. */
+   let at: Record<(typeof UNIFORMS)[number], number>
+   let block = new Float32Array(0)
+@@ -499,6 +506,8 @@ async function createRuntime() {
+     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4))
+     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+     gl.activeTexture(gl.TEXTURE0)
++    bound = null
++    viewportW = viewportH = 0
+     // The glass is opaque where it draws and the canvas is see-through elsewhere: nothing blends.
+     gl.disable(gl.BLEND)
+     gl.disable(gl.DEPTH_TEST)
+@@ -510,16 +519,24 @@ async function createRuntime() {
+   }
+   let linking: ReturnType<typeof setUp> | null = setUp()
+ 
++  // Only this runtime uses the context. Unit 1 keeps the transparent
++  // foreground, and unit 0 stays active for both upload and presentation.
++  function bindBackdrop(tex: WebGLTexture | null) {
++    if (bound === tex) return
++    gl.bindTexture(gl.TEXTURE_2D, tex)
++    bound = tex
++  }
++
+   /** Uploads a layer into its texture (made on first use), the backdrop with its mipmaps for the blur. */
+   function upload(tex: WebGLTexture | null, layer: HTMLCanvasElement, change?: Rect) {
+     if (!tex) {
+       tex = gl.createTexture()
+-      gl.bindTexture(gl.TEXTURE_2D, tex)
++      bindBackdrop(tex)
+       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
+-    } else gl.bindTexture(gl.TEXTURE_2D, tex)
++    } else bindBackdrop(tex)
+     if (change) {
+       const { left, top, right, bottom } = change
+       gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, left)
+@@ -578,6 +595,7 @@ async function createRuntime() {
+   // Keep the last presented frame, pointer state and springs. Only this view's
+   // private backdrop needs rebuilding. The drawing buffer and foreground are shared.
+   function releaseBackdrop(v: View) {
++    if (bound === v.bgTex) bound = null
+     if (alive && v.bgTex) gl.deleteTexture(v.bgTex)
+     v.bgTex = null
+     if (v.bgCanvas) v.bgCanvas.width = 0
+@@ -630,8 +648,7 @@ async function createRuntime() {
+   }
+   watchDpr()
+ 
+-  function resizeLayers(v: View, spec: GlassViewSpec) {
+-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
++  function resizeLayers(v: View, spec: GlassViewSpec, dpr = Math.min(window.devicePixelRatio || 1, 2)) {
+     const devW = Math.max(2, Math.round(spec.width * dpr))
+     const devH = Math.max(2, Math.round(spec.height * dpr))
+     if (devW === v.devW && devH === v.devH && dpr === v.dpr) return
+@@ -738,7 +755,7 @@ async function createRuntime() {
+   )
+ 
+   /** Works out and advances a view's pointer light. `changed`: it must be drawn again; `moving`: it still changes. */
+-  function pointerLight(v: View, spec: GlassViewSpec, dt: number, still: boolean) {
++  function pointerLight(v: View, spec: GlassViewSpec, dt: number, still: boolean, theme?: GlassThemeName) {
+     const l = v.light
+     const u = v.u.light
+     if (!LIGHT.on && l.glow.x === 0 && u[3] === 0) return { changed: false, moving: false }
+@@ -768,11 +785,11 @@ async function createRuntime() {
+     if (still) {
+       l.glow.x = target
+       l.glow.v = 0
+-    } else {
++    } else if (l.glow.x !== target || l.glow.v !== 0) {
+       moving = stepSpring(l.glow, target, held ? { omega: (2 * Math.PI) / Math.max(LIGHT.rise, 0.01), zeta: Math.min(1, Math.max(0.05, 1 - LIGHT.riseBounce)) } : { omega: (2 * Math.PI) / Math.max(LIGHT.fade, 0.01), zeta: 1 }, dt)
+     }
+     const shine = Math.min(1, Math.max(0, l.glow.x))
+-    const strength = themeOf(v.canvas) === 'dark' ? LIGHT.strengthDark : LIGHT.strength
++    const strength = (theme ?? themeOf(v.canvas)) === 'dark' ? LIGHT.strengthDark : LIGHT.strength
+     const span = Math.min(Math.max(LIGHT.sizeMin, LIGHT.sizeMax), Math.max(LIGHT.sizeMin, LIGHT.size * 2 * Math.max(v.lensHx, v.lensHy) * spec.unit))
+     const next = shine > 0 ? [l.x / spec.unit, l.y / spec.unit, span / spec.unit, shine * Math.min(1, Math.max(0, strength))] : [0, 0, 1, 0]
+     const changed = next[0] !== u[0] || next[1] !== u[1] || next[2] !== u[2] || next[3] !== u[3]
+@@ -809,9 +826,12 @@ async function createRuntime() {
+       if (glW < v.devW) glW = glCanvas.width = v.devW
+       if (glH < v.devH) glH = glCanvas.height = v.devH
+     }
+-    gl.viewport(0, 0, v.devW, v.devH)
+-    gl.activeTexture(gl.TEXTURE0)
+-    gl.bindTexture(gl.TEXTURE_2D, v.bgTex)
++    if (viewportW !== v.devW || viewportH !== v.devH) {
++      viewportW = v.devW
++      viewportH = v.devH
++      gl.viewport(0, 0, viewportW, viewportH)
++    }
++    bindBackdrop(v.bgTex)
+     const u = v.u
+     block.set(u.size, at.uSize)
+     block[at.uUnit] = u.unit
+@@ -862,11 +882,10 @@ async function createRuntime() {
+     v.ctx.drawImage(glCanvas, x, glH - v.devH + y, width, height, x, y, width, height)
+   }
+ 
+-  function render(v: View, spec: GlassViewSpec, refresh: boolean) {
++  function render(v: View, spec: GlassViewSpec, refresh: boolean, theme: GlassThemeName, dpr: number) {
+     const t0 = performance.now()
+-    resizeLayers(v, spec)
++    resizeLayers(v, spec, dpr)
+     const layer = v.bgCanvas ??= makeLayer(v.devW, v.devH)
+-    const theme = themeOf(v.canvas)
+     const tokens = glassTokens[theme]
+ 
+     let change: Rect | null | undefined
+@@ -946,7 +965,8 @@ async function createRuntime() {
+     last = now
+     const mixTarget = pointer.active ? 1 : 0
+     const mixBefore = pointer.mix
+-    pointer.mix = reducedMotion.matches ? mixTarget : pointer.mix + (mixTarget - pointer.mix) * Math.min(1, dt * 6)
++    const still = reducedMotion.matches
++    pointer.mix = still ? mixTarget : pointer.mix + (mixTarget - pointer.mix) * Math.min(1, dt * 6)
+     if (Math.abs(pointer.mix - mixTarget) < 0.002) pointer.mix = mixTarget
+     const relight = pointer.moved || pointer.mix !== mixBefore
+     pointer.moved = false
+@@ -954,15 +974,16 @@ async function createRuntime() {
+     const dpr = Math.min(window.devicePixelRatio || 1, 2)
+     for (const v of views) {
+       const spec = v.spec()
+-      const moving = spec.step?.(dt, reducedMotion.matches) ?? false
++      const moving = spec.step?.(dt, still) ?? false
+       if (moving) running = true
+       if (!v.visible) continue
+-      const lit = pointerLight(v, spec, dt, reducedMotion.matches)
++      const theme = moving || v.dirty || spec.alwaysRender || v.dpr !== dpr ? themeOf(v.canvas) : undefined
++      const lit = pointerLight(v, spec, dt, still, theme)
+       if (lit.moving) running = true
+-      if (moving || v.dirty || spec.alwaysRender || v.dpr !== dpr) {
++      if (theme) {
+         const refresh = v.dirty
+         v.dirty = false
+-        render(v, spec, refresh)
++        render(v, spec, refresh, theme, dpr)
+         // A naive view asks for another frame always.
+         if (spec.alwaysRender) running = true
+       } else if (relight && v.devW > 0) {

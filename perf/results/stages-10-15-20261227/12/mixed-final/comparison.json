@@ -1,0 +1,29 @@
+{
+  "a": "perf/out/p9/current/src",
+  "b": "src",
+  "profiles": {
+    "touch": {
+      "passed": true,
+      "stages": 16,
+      "hashes": 128,
+      "bases": 42,
+      "draws": {
+        "a": 8,
+        "b": 5
+      },
+      "differences": []
+    },
+    "fractional": {
+      "passed": true,
+      "stages": 16,
+      "hashes": 128,
+      "bases": 42,
+      "draws": {
+        "a": 8,
+        "b": 5
+      },
+      "differences": []
+    }
+  },
+  "passed": true
+}

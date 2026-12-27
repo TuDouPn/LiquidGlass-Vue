@@ -1,0 +1,365 @@
+{
+  "summary": {
+    "pages": 1,
+    "rounds": 4,
+    "total": 8,
+    "issues": 0,
+    "missing": 0,
+    "warningsAndErrors": 0,
+    "partial": 0,
+    "collected": 0,
+    "verifiedPages": 1,
+    "overA": 0,
+    "overB": 0,
+    "gains": 1,
+    "losses": 1
+  },
+  "issues": [],
+  "missing": [],
+  "incomplete": [],
+  "coverage": {
+    "a": {
+      "outcomes": 4,
+      "frames": 3034,
+      "missingInputTimes": [],
+      "noDraws": [],
+      "withoutViewport": [],
+      "overflow": [
+        "search@2x-00.json",
+        "search@2x-01.json",
+        "search@2x-02.json",
+        "search@2x-03.json"
+      ]
+    },
+    "b": {
+      "outcomes": 4,
+      "frames": 3063,
+      "missingInputTimes": [],
+      "noDraws": [],
+      "withoutViewport": [],
+      "overflow": []
+    }
+  },
+  "ledger": [
+    {
+      "name": "search@2x-00.json",
+      "side": "a",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 3,
+      "frames": 759,
+      "draws": 50,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2683.1,
+      "toDraw": 142.2,
+      "toFrame": 159,
+      "verification": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          416,
+          824
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 416,
+        "scale": 1
+      },
+      "ok": true
+    },
+    {
+      "name": "search@2x-00.json",
+      "side": "b",
+      "i": 0,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 3,
+      "frames": 770,
+      "draws": 56,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2816.3,
+      "toDraw": 163.7,
+      "toFrame": 183,
+      "verification": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1
+      },
+      "ok": true
+    },
+    {
+      "name": "search@2x-01.json",
+      "side": "b",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 3,
+      "frames": 758,
+      "draws": 47,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2602.5,
+      "toDraw": 139.4,
+      "toFrame": 153.1,
+      "verification": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1
+      },
+      "ok": true
+    },
+    {
+      "name": "search@2x-01.json",
+      "side": "a",
+      "i": 1,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 3,
+      "frames": 763,
+      "draws": 51,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2765.2,
+      "toDraw": 152.5,
+      "toFrame": 170.6,
+      "verification": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          416,
+          824
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 416,
+        "scale": 1
+      },
+      "ok": true
+    },
+    {
+      "name": "search@2x-02.json",
+      "side": "a",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 3,
+      "frames": 738,
+      "draws": 49,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2736.9,
+      "toDraw": 159.1,
+      "toFrame": 179.8,
+      "verification": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          416,
+          824
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 416,
+        "scale": 1
+      },
+      "ok": true
+    },
+    {
+      "name": "search@2x-02.json",
+      "side": "b",
+      "i": 2,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 3,
+      "frames": 765,
+      "draws": 53,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2717.7,
+      "toDraw": 146.4,
+      "toFrame": 166.4,
+      "verification": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1
+      },
+      "ok": true
+    },
+    {
+      "name": "search@2x-03.json",
+      "side": "b",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 3,
+      "frames": 770,
+      "draws": 58,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2788.8,
+      "toDraw": 163,
+      "toFrame": 184.1,
+      "verification": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          393,
+          780
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 393,
+        "scale": 1
+      },
+      "ok": true
+    },
+    {
+      "name": "search@2x-03.json",
+      "side": "a",
+      "i": 3,
+      "cpu": 6,
+      "dpr": 2,
+      "inputs": 3,
+      "frames": 774,
+      "draws": 56,
+      "contexts": 1,
+      "collected": 0,
+      "firstGlass": 2717.6,
+      "toDraw": 120,
+      "toFrame": 139.9,
+      "verification": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "logs": 0,
+      "errors": 0,
+      "viewport": {
+        "screen": [
+          393,
+          780
+        ],
+        "inner": [
+          416,
+          824
+        ],
+        "client": [
+          393,
+          780
+        ],
+        "scrollWidth": 416,
+        "scale": 1
+      },
+      "ok": true
+    }
+  ]
+}

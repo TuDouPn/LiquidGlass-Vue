@@ -1,0 +1,544 @@
+{
+  "errors": [],
+  "tasks": [
+    [
+      150.40000000596046,
+      106,
+      "longtask",
+      "self"
+    ],
+    [
+      308,
+      0,
+      "paint",
+      "first-paint"
+    ],
+    [
+      308,
+      0,
+      "paint",
+      "first-contentful-paint"
+    ],
+    [
+      336.2999999821186,
+      832,
+      "longtask",
+      "self"
+    ],
+    [
+      1269,
+      282,
+      "longtask",
+      "self"
+    ],
+    [
+      1568.5999999940395,
+      66,
+      "longtask",
+      "self"
+    ],
+    [
+      1635.199999988079,
+      68,
+      "longtask",
+      "self"
+    ],
+    [
+      1488,
+      0,
+      "largest-contentful-paint",
+      ""
+    ],
+    [
+      1737.9000000059605,
+      327,
+      "longtask",
+      "self"
+    ],
+    [
+      2074.0999999940395,
+      174,
+      "longtask",
+      "self"
+    ]
+  ],
+  "frames": [
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 118.5,
+      "duration": 178.69999998807907,
+      "navigationId": 3453,
+      "paintTime": 297.19999998807907,
+      "presentationTime": 308,
+      "renderStart": 262.7999999821186,
+      "styleAndLayoutStart": 263,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 90.9,
+      "styleDuration": 0.6,
+      "layoutDuration": 32.9,
+      "scripts": [
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 334.5,
+      "duration": 847.1999999880791,
+      "navigationId": 3453,
+      "paintTime": 1181.699999988079,
+      "presentationTime": 1488,
+      "renderStart": 1173.4000000059605,
+      "styleAndLayoutStart": 1177.0999999940395,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 790.9,
+      "styleDuration": 0,
+      "layoutDuration": 0,
+      "scripts": [
+        {},
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 1269,
+      "duration": 290.59999999403954,
+      "navigationId": 3453,
+      "paintTime": 1559.5999999940395,
+      "presentationTime": 1572,
+      "renderStart": 1551.9000000059605,
+      "styleAndLayoutStart": 1551.9000000059605,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 239.8,
+      "styleDuration": 1.5,
+      "layoutDuration": 2.5,
+      "scripts": [
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 1568.4000000059605,
+      "duration": 149.39999997615814,
+      "navigationId": 3453,
+      "paintTime": 1717.7999999821186,
+      "presentationTime": 1724,
+      "renderStart": 1704.5999999940395,
+      "styleAndLayoutStart": 1714.7999999821186,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 47.8,
+      "styleDuration": 0,
+      "layoutDuration": 0,
+      "scripts": [
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 1737.9000000059605,
+      "duration": 331.69999998807907,
+      "navigationId": 3453,
+      "paintTime": 2069.5999999940395,
+      "presentationTime": 2076,
+      "renderStart": 2065.9000000059605,
+      "styleAndLayoutStart": 2066,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 281.3,
+      "styleDuration": 1,
+      "layoutDuration": 1.5,
+      "scripts": [
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 2074.0999999940395,
+      "duration": 177.90000000596046,
+      "navigationId": 3453,
+      "paintTime": 2252,
+      "presentationTime": 2256,
+      "renderStart": 2249.199999988079,
+      "styleAndLayoutStart": 2249.2999999821186,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 127,
+      "styleDuration": 0.8,
+      "layoutDuration": 1,
+      "scripts": [
+        {}
+      ]
+    }
+  ],
+  "calls": [
+    [
+      1174.4000000059605,
+      "getBoundingClientRect",
+      1.7999999821186066
+    ],
+    [
+      1704.7999999821186,
+      "getBoundingClientRect",
+      1.600000023841858
+    ],
+    [
+      7890.0999999940395,
+      "getBoundingClientRect",
+      4.300000011920929
+    ],
+    [
+      7986.699999988079,
+      "getBoundingClientRect",
+      2.2000000178813934
+    ],
+    [
+      8026.299999982119,
+      "getBoundingClientRect",
+      5.5
+    ],
+    [
+      8068.5999999940395,
+      "getBoundingClientRect",
+      2.5999999940395355
+    ],
+    [
+      8128.5,
+      "getBoundingClientRect",
+      2.5999999940395355
+    ],
+    [
+      8180.799999982119,
+      "getBoundingClientRect",
+      2.600000023841858
+    ],
+    [
+      8228.299999982119,
+      "getBoundingClientRect",
+      2
+    ],
+    [
+      8275.799999982119,
+      "getBoundingClientRect",
+      2.7000000178813934
+    ],
+    [
+      8317.199999988079,
+      "getBoundingClientRect",
+      2
+    ],
+    [
+      8360.59999999404,
+      "getBoundingClientRect",
+      2
+    ],
+    [
+      8403.799999982119,
+      "getBoundingClientRect",
+      1.7000000178813934
+    ],
+    [
+      8435.199999988079,
+      "getBoundingClientRect",
+      2.300000011920929
+    ],
+    [
+      8488.799999982119,
+      "getBoundingClientRect",
+      2.5
+    ],
+    [
+      8598.799999982119,
+      "getBoundingClientRect",
+      2.800000011920929
+    ],
+    [
+      8635.59999999404,
+      "getBoundingClientRect",
+      2.300000011920929
+    ],
+    [
+      8688.199999988079,
+      "getBoundingClientRect",
+      2
+    ],
+    [
+      8731,
+      "getBoundingClientRect",
+      2.2999999821186066
+    ],
+    [
+      8778.299999982119,
+      "getBoundingClientRect",
+      2.100000023841858
+    ],
+    [
+      8870.5,
+      "getBoundingClientRect",
+      2.0999999940395355
+    ]
+  ],
+  "markers": [
+    [
+      1626,
+      "webgl2",
+      5.399999976158142
+    ],
+    [
+      1698.5,
+      ".docs-primary [data-slot=slider-track]",
+      null
+    ],
+    [
+      2265.5999999940395,
+      "webgl2",
+      5.800000011920929
+    ]
+  ],
+  "events": [
+    {
+      "kind": "pointerdown",
+      "stamp": 7828.5,
+      "capture": 7837.0999999940395,
+      "bubble": 7841.5,
+      "after": 7841.5999999940395,
+      "raf": 7844,
+      "copy": 7847.699999988079
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 7856.199999988079,
+      "capture": 7865.5999999940395,
+      "bubble": 7884.799999982119,
+      "after": 7884.799999982119,
+      "copy": 7895.4000000059605,
+      "raf": 7895.799999982119
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 7901.799999982119,
+      "capture": 7918.5999999940395,
+      "bubble": 7931.799999982119,
+      "after": 7931.799999982119,
+      "copy": 7946.4000000059605,
+      "raf": 7947.199999988079
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 7948.4000000059605,
+      "capture": 7969.699999988079,
+      "bubble": 7981.5,
+      "after": 7981.5999999940395,
+      "copy": 7990.9000000059605,
+      "raf": 7991.5
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 7994.0999999940395,
+      "capture": 8012.5,
+      "bubble": 8022.5,
+      "after": 8022.699999988079,
+      "copy": 8033,
+      "raf": 8034.299999982119
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8039.5,
+      "capture": 8053.5999999940395,
+      "bubble": 8064.199999988079,
+      "after": 8064.4000000059605,
+      "copy": 8071.799999982119,
+      "raf": 8072.5999999940395
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8085.799999982119,
+      "capture": 8112.4000000059605,
+      "bubble": 8124,
+      "after": 8124.199999988079,
+      "copy": 8131.9000000059605,
+      "raf": 8132.299999982119
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8147.299999982119,
+      "capture": 8166.0999999940395,
+      "bubble": 8177.5999999940395,
+      "after": 8177.5999999940395,
+      "copy": 8184.199999988079,
+      "raf": 8185.5
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8192.59999999404,
+      "capture": 8216.5,
+      "bubble": 8225.09999999404,
+      "after": 8225.40000000596,
+      "copy": 8231.199999988079,
+      "raf": 8231.799999982119
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8238.699999988079,
+      "capture": 8258.299999982119,
+      "bubble": 8271.199999988079,
+      "after": 8271.199999988079,
+      "copy": 8279.699999988079,
+      "raf": 8280.5
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8284.199999988079,
+      "capture": 8307.199999988079,
+      "bubble": 8313.799999982119,
+      "after": 8313.799999982119,
+      "copy": 8320.09999999404,
+      "raf": 8321
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8330.59999999404,
+      "capture": 8349.40000000596,
+      "bubble": 8357.40000000596,
+      "after": 8357.40000000596,
+      "copy": 8363,
+      "raf": 8363.5
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8376.90000000596,
+      "capture": 8393.799999982119,
+      "bubble": 8401.09999999404,
+      "after": 8401.09999999404,
+      "copy": 8406.09999999404,
+      "raf": 8406.40000000596
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8409,
+      "capture": 8421.699999988079,
+      "bubble": 8431.199999988079,
+      "after": 8431.199999988079,
+      "copy": 8438.199999988079,
+      "raf": 8439
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8455.5,
+      "capture": 8476,
+      "bubble": 8485.699999988079,
+      "after": 8485.699999988079,
+      "copy": 8491.799999982119,
+      "raf": 8492.299999982119
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8502.5,
+      "capture": 8526,
+      "bubble": 8537.09999999404,
+      "after": 8537.299999982119,
+      "copy": 8542.699999988079,
+      "raf": 8543
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8550.299999982119,
+      "capture": 8586.699999988079,
+      "bubble": 8594.59999999404,
+      "after": 8594.59999999404,
+      "copy": 8602.799999982119,
+      "raf": 8603.5
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8597.5,
+      "capture": 8623.90000000596,
+      "bubble": 8632.59999999404,
+      "after": 8632.59999999404,
+      "copy": 8638.699999988079,
+      "raf": 8639.09999999404
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8659.09999999404,
+      "capture": 8676.09999999404,
+      "bubble": 8684.09999999404,
+      "after": 8684.09999999404,
+      "copy": 8690.90000000596,
+      "raf": 8691.299999982119
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8706.5,
+      "capture": 8718,
+      "bubble": 8727.699999988079,
+      "after": 8727.699999988079,
+      "copy": 8734.199999988079,
+      "raf": 8734.699999988079
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8753,
+      "capture": 8767.299999982119,
+      "bubble": 8775.699999988079,
+      "after": 8775.699999988079,
+      "copy": 8781.09999999404,
+      "raf": 8781.799999982119
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8799.299999982119,
+      "capture": 8813,
+      "bubble": 8814.09999999404,
+      "after": 8814.199999988079,
+      "copy": 8816.90000000596,
+      "raf": 8817.5
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8846.199999988079,
+      "capture": 8861.40000000596,
+      "bubble": 8868.09999999404,
+      "after": 8868.09999999404,
+      "copy": 8873.09999999404,
+      "raf": 8873.59999999404
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8892.40000000596,
+      "capture": 8913.59999999404,
+      "bubble": 8914.299999982119,
+      "after": 8914.5,
+      "copy": 8917.699999988079,
+      "raf": 8918.09999999404
+    },
+    {
+      "kind": "pointermove",
+      "stamp": 8938.5,
+      "capture": 8956,
+      "bubble": 8956.59999999404,
+      "after": 8956.59999999404,
+      "copy": 8958.90000000596,
+      "raf": 8959
+    },
+    {
+      "kind": "pointerup",
+      "stamp": 8984.199999988079,
+      "capture": 9000.59999999404,
+      "bubble": 9002.59999999404,
+      "after": 9002.59999999404,
+      "copy": 9007.299999982119,
+      "raf": 9007.5
+    }
+  ],
+  "gl": [
+    0,
+    0
+  ],
+  "controls": 0,
+  "value": "83"
+}

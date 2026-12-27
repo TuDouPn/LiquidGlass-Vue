@@ -1,0 +1,38 @@
+node perf/kit/check-visibility.mjs http://127.0.0.1:5221 --baseline --out perf/results/overall-vue-090-react-404-20261226/visual/visibility-a.json
+light clean {
+  probes: 1,
+  painted: 4,
+  sibling: 4,
+  video: 0,
+  output: 80,
+  rejected: 0,
+  readable: true
+}
+light taint {
+  probes: 0,
+  painted: 3,
+  sibling: 3,
+  video: 0,
+  output: 48,
+  rejected: 2,
+  readable: false
+}
+dark clean {
+  probes: 1,
+  painted: 4,
+  sibling: 4,
+  video: 0,
+  output: 82,
+  rejected: 0,
+  readable: true
+}
+dark taint {
+  probes: 0,
+  painted: 3,
+  sibling: 3,
+  video: 0,
+  output: 47,
+  rejected: 3,
+  readable: false
+}
+Both themes passed http://127.0.0.1:5221

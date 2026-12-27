@@ -1,0 +1,277 @@
+diff --git a/src/components/GlassInput.vue b/src/components/GlassInput.vue
+index 9270ca1..6ff7fe2 100644
+--- a/src/components/GlassInput.vue
++++ b/src/components/GlassInput.vue
+@@ -63,11 +63,21 @@ watch(() => !!nativeError.value, (active, _, cleanup) => {
+   if (!active) return
+   const input = host.value?.querySelector<HTMLInputElement>('input.glass-input-native')
+   if (!input) return
+-  const refresh = () => validate(input)
++  let checkedValue: string | undefined
++  const refresh = () => {
++    checkedValue = input.value
++    validate(input)
++  }
++  // A native edit also writes v-model. Read validity only once for that
++  // edit, but still handle programmatic changes and parent normalization.
++  const stopModel = watch(model, () => {
++    if (input.value !== checkedValue) validate(input)
++    checkedValue = undefined
++  }, { flush: 'post' })
+   const stop = watch(() => [
+-    model.value, props.error, props.type, props.required, props.disabled, isReadOnly.value,
++    props.error, props.type, props.required, props.disabled, isReadOnly.value,
+     attrs.pattern, attrs.minlength, attrs.maxlength, attrs.multiple, { ...props.errorMessages },
+-  ], refresh, { flush: 'post' })
++  ], () => validate(input), { flush: 'post' })
+   const reset = (event: Event) => {
+     if (event.target === input.form) {
+       queueMicrotask(() => { if (!event.defaultPrevented) nativeError.value = '' })
+@@ -77,6 +87,7 @@ watch(() => !!nativeError.value, (active, _, cleanup) => {
+   input.ownerDocument.addEventListener('reset', reset, true)
+   cleanup(() => {
+     stop()
++    stopModel()
+     input.removeEventListener('input', refresh)
+     input.ownerDocument.removeEventListener('reset', reset, true)
+   })
+@@ -134,6 +145,9 @@ watch([host, () => props.shake], ([element, shake], _, cleanup) => {
+     play()
+     const before = message.value
+     validate(input)
++    // Mark this transition as handled. A slow Field update must not
++    // restart the same shake when its aria-invalid mutation arrives.
++    if (message.value) was = true
+     // A repeated submit must bring back an already timed-out message.
+     if (message.value === before) replace(message.value)
+   }
+diff --git a/src/components/upstream/input-motion.ts b/src/components/upstream/input-motion.ts
+index 4ab09ea..0f979ff 100644
+--- a/src/components/upstream/input-motion.ts
++++ b/src/components/upstream/input-motion.ts
+@@ -76,6 +76,10 @@ export function springCurve({ bounce, visualDuration }: { bounce: number; visual
+   return { ms: Math.round(seconds * 1000), easing: `linear(${points.join(', ')})` }
+ }
+ 
++// A validation pill always uses the same spring. Keep the first use lazy.
++let errorCurve: ReturnType<typeof springCurve> | undefined
++export const inputErrorCurve = () => errorCurve ??= springCurve(INPUT_ERROR.spring)
++
+ export const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+ 
+ /**
+diff --git a/src/components/upstream/GlassInputErrorPill.vue b/src/components/upstream/GlassInputErrorPill.vue
+index 73f98ed..1fcff3c 100644
+--- a/src/components/upstream/GlassInputErrorPill.vue
++++ b/src/components/upstream/GlassInputErrorPill.vue
+@@ -1,7 +1,7 @@
+ <script setup lang="ts">
+ // Liquid Glass UI, MIT. Original error pill curves from glass-input.tsx.
+ import { onMounted, onUnmounted, shallowRef, watch } from 'vue'
+-import { INPUT_ERROR, now, reduced, springCurve } from './input-motion'
++import { INPUT_ERROR, inputErrorCurve, now, reduced } from './input-motion'
+ 
+ const props = defineProps<{ content: string; leaving: boolean }>()
+ const emit = defineEmits<{ gone: [] }>()
+@@ -10,14 +10,16 @@ let arrival: Animation | undefined
+ onMounted(() => {
+   const node = element.value
+   if (!node) return
+-  const { from, spring } = INPUT_ERROR
+-  const curve = springCurve(spring)
+-  arrival = reduced()
+-    ? node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' })
+-    : now(node.animate([
+-      { opacity: 0, transform: `translateY(${from.y}px) scale(${from.scale})`, filter: `blur(${from.blur}px)` },
+-      { opacity: 1, transform: 'translateY(0px) scale(1)', filter: 'blur(0px)' },
+-    ], { duration: curve.ms, easing: curve.easing }))
++  if (reduced()) {
++    arrival = node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' })
++    return
++  }
++  const { from } = INPUT_ERROR
++  const curve = inputErrorCurve()
++  arrival = now(node.animate([
++    { opacity: 0, transform: `translateY(${from.y}px) scale(${from.scale})`, filter: `blur(${from.blur}px)` },
++    { opacity: 1, transform: 'translateY(0px) scale(1)', filter: 'blur(0px)' },
++  ], { duration: curve.ms, easing: curve.easing }))
+ })
+ onUnmounted(() => arrival?.cancel())
+ 
+diff --git a/src/site/CodeBlock.vue b/src/site/CodeBlock.vue
+index 71832f3..5cf60a2 100644
+--- a/src/site/CodeBlock.vue
++++ b/src/site/CodeBlock.vue
+@@ -3,21 +3,24 @@ import { t } from './locale'
+ import { onUnmounted, ref, shallowRef, watch } from 'vue'
+ import { Check, Copy } from 'lucide-vue-next'
+ import type { CodeLanguage, HighlightedToken } from './syntax-highlight'
++import { useNearViewport } from './near-viewport'
+ 
+ const props = withDefaults(defineProps<{
+   code: string
+   language?: CodeLanguage | 'text'
+   label?: string
+   iconOnly?: boolean
++  deferHighlight?: boolean
+ }>(), { language: 'vue' })
+ const labels = { vue: 'Vue', typescript: 'TypeScript' }
+ const status = ref<'idle' | 'copied' | 'failed'>('idle')
+ const tokens = shallowRef<HighlightedToken[]>()
++const { target, ready, activate } = useNearViewport(!!props.deferHighlight, 80)
+ let timer: ReturnType<typeof setTimeout> | undefined
+ 
+-watch([() => props.code, () => props.language], async ([code, language], _, onCleanup) => {
++watch([() => props.code, () => props.language, ready], async ([code, language, near], _, onCleanup) => {
+   tokens.value = undefined
+-  if (import.meta.env.SSR || language === 'text') return
++  if (import.meta.env.SSR || !near || language === 'text') return
+   let current = true
+   onCleanup(() => { current = false })
+   try {
+@@ -46,7 +49,7 @@ onUnmounted(() => clearTimeout(timer))
+ </script>
+ 
+ <template>
+-  <div class="code-block">
++  <div ref="target" class="code-block" @focusin="activate">
+     <div class="code-head">
+       <slot name="heading"><span>{{ label ?? (language === 'text' ? t('纯文本', 'Plain text') : language === 'shellscript' ? t('终端', 'Terminal') : labels[language]) }}</span></slot>
+       <button type="button" :aria-label="t('复制代码', 'Copy code')" :title="iconOnly ? t('复制代码', 'Copy code') : undefined" @click="copy">
+diff --git a/src/site/ComponentView.vue b/src/site/ComponentView.vue
+index a155803..1557d43 100644
+--- a/src/site/ComponentView.vue
++++ b/src/site/ComponentView.vue
+@@ -195,7 +195,7 @@ onBeforeUnmount(() => {
+       <section id="installation" class="docs-section">
+         <h2>{{ t('安装', 'Installation') }}</h2>
+         <p>{{ t('在 Vue 项目中运行以下命令安装 LiquidGlass-Vue。', 'Run this command in your Vue project to install LiquidGlass-Vue.') }}</p>
+-        <InstallCommand />
++        <InstallCommand defer-highlight />
+       </section>
+       <section id="usage" class="docs-section">
+         <h2>{{ t('用途', 'Usage') }}</h2>
+@@ -207,13 +207,14 @@ onBeforeUnmount(() => {
+         <RouterLink v-if="entry.slug === 'sheet' || entry.slug === 'card'" class="text-link" to="/playground">
+           {{ t('在玻璃实验室调节材质', 'Tune the material in the playground') }}
+         </RouterLink>
+-        <CodeBlock :code="importCode" language="typescript" />
++        <CodeBlock :code="importCode" language="typescript" defer-highlight />
+       </section>
+       <section v-if="examples.length" id="examples" class="docs-section">
+         <h2>{{ t('例子', 'Examples') }}</h2>
+         <div v-for="demo in examples" :key="demo.slug" class="docs-example">
+           <h3 v-if="demo.title" class="docs-example-title">{{ demo.title }}</h3>
+-          <ExamplePanel v-bind="componentExamples[demo.slug]" :slug="entry.slug" :label="demo.title ?? t('例子预览', 'Example preview')" />
++          <ExamplePanel v-bind="componentExamples[demo.slug]" :slug="entry.slug" :label="demo.title ?? t('例子预览', 'Example preview')"
++            :defer-preview="demo.slug === 'input-variants'" />
+         </div>
+         <p v-if="entry.slug === 'button'">{{ t('每行对比一个属性。按住一枚开启拉动的按钮，再移向同一行的相邻按钮，可以观察玻璃形变。', 'Each row compares one property. Hold a draggable button and move it toward its neighbor to see the glass deform.') }}</p>
+         <a v-if="entry.slug === 'radio'" class="docs-source" :href="repositoryUrl + '/pull/7'">
+diff --git a/src/site/ExamplePanel.vue b/src/site/ExamplePanel.vue
+index dd87831..25194d2 100644
+--- a/src/site/ExamplePanel.vue
++++ b/src/site/ExamplePanel.vue
+@@ -4,11 +4,13 @@ import { computed, nextTick, ref, useId, watch, type Component } from 'vue'
+ import { GlassTabs, type GlassSurface } from '../components'
+ import { DEMO_SURFACE, formatExample } from './example-code'
+ import CodeBlock from './CodeBlock.vue'
++import { useNearViewport } from './near-viewport'
+ 
+-const props = defineProps<{ view: Component; viewProps?: Record<string, unknown>; loadSource: () => Promise<string>; slug: string; label: string; hasSurface?: boolean }>()
++const props = defineProps<{ view: Component; viewProps?: Record<string, unknown>; loadSource: () => Promise<string>; slug: string; label: string; hasSurface?: boolean; deferPreview?: boolean }>()
+ 
+ // Match the standalone example's prop default in both the preview and copied code.
+ const interactive = !import.meta.env.SSR
++const { target, ready, activate } = useNearViewport(!!props.deferPreview && (!interactive || location.hash !== '#examples'), 320)
+ const initialSurface = props.slug === 'card' ? 'frosted' : DEMO_SURFACE
+ const surface = ref<GlassSurface>(initialSurface)
+ const surfaces = computed(() => [
+@@ -70,7 +72,7 @@ async function tabKeys(event: KeyboardEvent) {
+ </script>
+ 
+ <template>
+-  <div class="example-panel">
++  <div ref="target" class="example-panel" @focusin="activate">
+     <div class="example-toolbar">
+       <div ref="tabList" class="example-tabs" role="tablist" :aria-label="label" @keydown="tabKeys">
+         <button v-for="tab in tabs" :id="id + '-tab-' + tab" :key="tab" type="button" role="tab"
+@@ -85,10 +87,11 @@ async function tabKeys(event: KeyboardEvent) {
+       </div>
+     </div>
+     <div v-show="activeTab === 'preview'" :id="id + '-panel-preview'" class="demo-stage detail-stage"
+-      :data-stage="slug" role="tabpanel" :aria-labelledby="id + '-tab-preview'">
++      :data-stage="slug" :data-glass-snapshot-root="slug === 'input' ? 'stage' : undefined"
++      role="tabpanel" :aria-labelledby="id + '-tab-preview'">
+       <div class="demo-backdrop" aria-hidden="true"></div>
+       <!-- Preserve open answers, active notifications and input validation while translating. -->
+-      <div v-if="interactive" class="demo-content">
++      <div v-if="interactive && ready" class="demo-content">
+         <component :is="view" :key="slug === 'accordion' || slug === 'toast' || slug === 'input' ? slug : locale" v-bind="exampleProps" />
+       </div>
+     </div>
+diff --git a/src/site/examples/input.vue b/src/site/examples/input.vue
+index 473e469..2185881 100644
+--- a/src/site/examples/input.vue
++++ b/src/site/examples/input.vue
+@@ -2,12 +2,16 @@
+ import { t } from '../locale'
+ import { Mail } from 'lucide-vue-next'
+ import { GlassButton, GlassInput, type GlassSurface } from '../../components'
+-import { ref, watch } from 'vue'
++import { computed, ref, watch } from 'vue'
+ 
+ withDefaults(defineProps<{ surface?: GlassSurface }>(), { surface: 'hybrid' })
+ 
+ const email = ref('')
+ const subscribed = ref(false)
++const messages = computed(() => ({
++  valueMissing: t('请输入邮箱', 'Enter your email'),
++  typeMismatch: t('邮箱格式有误', 'Check the email format'),
++}))
+ watch(email, () => { subscribed.value = false })
+ </script>
+ 
+@@ -18,10 +22,7 @@ watch(email, () => { subscribed.value = false })
+         <GlassInput :surface="surface" :clear-label="t('清空', 'Clear')" v-model="email" class="w-full" size="lg"
+           :label="t('电子邮箱', 'Email')" type="email" name="email" placeholder="you@example.com" required
+           autocomplete="email" inputmode="email" :maxlength="254"
+-          :error-messages="{
+-            valueMissing: t('请输入邮箱', 'Enter your email'),
+-            typeMismatch: t('邮箱格式有误', 'Check the email format'),
+-          }"
++          :error-messages="messages"
+           @keydown.esc="!$event.isComposing && (email = '')">
+           <template #start><Mail aria-hidden="true" /></template>
+         </GlassInput>
+diff --git a/src/site/near-viewport.ts b/src/site/near-viewport.ts
+new file mode 100644
+index 0000000..d80da06
+--- /dev/null
++++ b/src/site/near-viewport.ts
+@@ -0,0 +1,25 @@
++import { onBeforeUnmount, onMounted, ref } from 'vue'
++
++// Reserve the server-rendered layout and mount expensive enhancements once.
++// Keep them mounted on subsequent scrolls so form state and focus survive.
++export function useNearViewport(defer: boolean, margin: number) {
++  const target = ref<HTMLElement>()
++  const ready = ref(!defer)
++  let observer: IntersectionObserver | undefined
++  function activate() {
++    observer?.disconnect()
++    observer = undefined
++    ready.value = true
++  }
++  if (defer) {
++    onMounted(() => {
++      if (ready.value || !target.value || typeof IntersectionObserver === 'undefined') return activate()
++      observer = new IntersectionObserver(entries => {
++        if (entries.some(entry => entry.isIntersecting)) activate()
++      }, { rootMargin: margin + 'px 0px' })
++      observer.observe(target.value)
++    })
++    onBeforeUnmount(() => observer?.disconnect())
++  }
++  return { target, ready, activate }
++}

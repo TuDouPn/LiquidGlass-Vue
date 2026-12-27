@@ -1,0 +1,1356 @@
+{
+  "name": "touch-forced-css",
+  "forced": true,
+  "profile": {
+    "width": 393,
+    "height": 780,
+    "dpr": 2,
+    "touch": true,
+    "lang": "en",
+    "dark": true
+  },
+  "cases": [
+    {
+      "test": "catalog",
+      "path": "/components",
+      "profile": {
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "touch": true,
+        "lang": "en",
+        "dark": true
+      },
+      "requireGL": false,
+      "states": [
+        {
+          "path": "/components",
+          "title": "Components · LiquidGlass-Vue",
+          "lang": "en",
+          "dark": true,
+          "dpr": 2,
+          "width": 393,
+          "height": 780,
+          "touchPoints": 0,
+          "viewport": {
+            "width": 393,
+            "height": 780,
+            "scale": 1,
+            "rootWidth": 393,
+            "rootHeight": 780
+          },
+          "pointers": {},
+          "events": [],
+          "glAttempts": {
+            "webgl2": 1
+          },
+          "contexts": 0,
+          "gl2Contexts": 0,
+          "drawCount": 0,
+          "copyCount": 0,
+          "glErrors": [],
+          "contextLost": false,
+          "glassReady": 0,
+          "canvases": 33
+        },
+        {
+          "path": "/components/select",
+          "title": "选择器 · LiquidGlass-Vue",
+          "lang": "zh-CN",
+          "dark": false,
+          "dpr": 2,
+          "width": 393,
+          "height": 780,
+          "touchPoints": 0,
+          "viewport": {
+            "width": 393,
+            "height": 780,
+            "scale": 1,
+            "rootWidth": 393,
+            "rootHeight": 780
+          },
+          "pointers": {
+            "touch": 4
+          },
+          "events": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 480,
+              "x": 221,
+              "y": 28,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 481,
+              "x": 221,
+              "y": 28,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 481,
+              "x": 221,
+              "y": 28,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 481,
+              "x": 221,
+              "y": 28,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 572,
+              "x": 277,
+              "y": 85,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 573,
+              "x": 277,
+              "y": 85,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 573,
+              "x": 277,
+              "y": 85,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 573,
+              "x": 277,
+              "y": 85,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 808,
+              "x": 287,
+              "y": 28,
+              "role": null,
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 809,
+              "x": 287,
+              "y": 28,
+              "role": null,
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 809,
+              "x": 287,
+              "y": 28,
+              "role": null,
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 809,
+              "x": 287,
+              "y": 28,
+              "role": null,
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1146,
+              "x": 179,
+              "y": 419,
+              "role": null,
+              "tag": "A"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1146,
+              "x": 179,
+              "y": 419,
+              "role": null,
+              "tag": "A"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1147,
+              "x": 179,
+              "y": 419,
+              "role": null,
+              "tag": "A"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1147,
+              "x": 179,
+              "y": 419,
+              "role": null,
+              "tag": "A"
+            }
+          ],
+          "glAttempts": {
+            "webgl2": 2
+          },
+          "contexts": 0,
+          "gl2Contexts": 0,
+          "drawCount": 0,
+          "copyCount": 0,
+          "glErrors": [],
+          "contextLost": false,
+          "glassReady": 0,
+          "canvases": 7
+        },
+        {
+          "path": "/components",
+          "title": "组件 · LiquidGlass-Vue",
+          "lang": "zh-CN",
+          "dark": false,
+          "dpr": 2,
+          "width": 393,
+          "height": 780,
+          "touchPoints": 0,
+          "viewport": {
+            "width": 393,
+            "height": 780,
+            "scale": 1,
+            "rootWidth": 393,
+            "rootHeight": 780
+          },
+          "pointers": {
+            "touch": 4
+          },
+          "events": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 480,
+              "x": 221,
+              "y": 28,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 481,
+              "x": 221,
+              "y": 28,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 481,
+              "x": 221,
+              "y": 28,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 481,
+              "x": 221,
+              "y": 28,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 572,
+              "x": 277,
+              "y": 85,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 573,
+              "x": 277,
+              "y": 85,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 573,
+              "x": 277,
+              "y": 85,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 573,
+              "x": 277,
+              "y": 85,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 808,
+              "x": 287,
+              "y": 28,
+              "role": null,
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 809,
+              "x": 287,
+              "y": 28,
+              "role": null,
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 809,
+              "x": 287,
+              "y": 28,
+              "role": null,
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 809,
+              "x": 287,
+              "y": 28,
+              "role": null,
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1146,
+              "x": 179,
+              "y": 419,
+              "role": null,
+              "tag": "A"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1146,
+              "x": 179,
+              "y": 419,
+              "role": null,
+              "tag": "A"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1147,
+              "x": 179,
+              "y": 419,
+              "role": null,
+              "tag": "A"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1147,
+              "x": 179,
+              "y": 419,
+              "role": null,
+              "tag": "A"
+            }
+          ],
+          "glAttempts": {
+            "webgl2": 2
+          },
+          "contexts": 0,
+          "gl2Contexts": 0,
+          "drawCount": 0,
+          "copyCount": 0,
+          "glErrors": [],
+          "contextLost": false,
+          "glassReady": 0,
+          "canvases": 42
+        }
+      ],
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "screenshots": [
+        "touch-forced-css-catalog.png",
+        "touch-forced-css-switched.png"
+      ],
+      "imageSizes": [
+        {
+          "file": "touch-forced-css-catalog.png",
+          "width": 786,
+          "height": 1560
+        },
+        {
+          "file": "touch-forced-css-switched.png",
+          "width": 786,
+          "height": 1560
+        }
+      ],
+      "reportedTouchCapacity": false,
+      "cards": 27,
+      "inputs": {
+        "input": "touch",
+        "pairs": 4,
+        "pointerCancels": 0,
+        "touchStarts": 4,
+        "touchEnds": 4,
+        "touchCancels": 0
+      },
+      "actionsPassed": true,
+      "ok": true
+    },
+    {
+      "test": "select",
+      "path": "/#/components/select",
+      "profile": {
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "touch": true,
+        "lang": "en",
+        "dark": true
+      },
+      "requireGL": false,
+      "states": [
+        {
+          "path": "/components/select",
+          "title": "选择器 · LiquidGlass-Vue",
+          "lang": "zh-CN",
+          "dark": false,
+          "dpr": 2,
+          "width": 393,
+          "height": 780,
+          "touchPoints": 0,
+          "viewport": {
+            "width": 393,
+            "height": 780,
+            "scale": 1,
+            "rootWidth": 393,
+            "rootHeight": 780
+          },
+          "pointers": {
+            "touch": 5
+          },
+          "events": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 552,
+              "x": 196,
+              "y": 419,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 552,
+              "x": 196,
+              "y": 419,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 553,
+              "x": 196,
+              "y": 419,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 553,
+              "x": 196,
+              "y": 419,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 769,
+              "x": 198,
+              "y": 558,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 769,
+              "x": 198,
+              "y": 558,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 769,
+              "x": 198,
+              "y": 558,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 769,
+              "x": 198,
+              "y": 558,
+              "slot": "select-item",
+              "role": "option",
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1046,
+              "x": 196,
+              "y": 419,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1046,
+              "x": 196,
+              "y": 419,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1046,
+              "x": 196,
+              "y": 419,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1046,
+              "x": 196,
+              "y": 419,
+              "slot": "select-trigger",
+              "role": "combobox",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1274,
+              "x": 91,
+              "y": 200,
+              "role": "tab",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1275,
+              "x": 91,
+              "y": 200,
+              "role": "tab",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1275,
+              "x": 91,
+              "y": 200,
+              "role": "tab",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1275,
+              "x": 91,
+              "y": 200,
+              "role": "tab",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1768,
+              "x": 47,
+              "y": 200,
+              "role": "tab",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1768,
+              "x": 47,
+              "y": 200,
+              "role": "tab",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1768,
+              "x": 47,
+              "y": 200,
+              "role": "tab",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1768,
+              "x": 47,
+              "y": 200,
+              "role": "tab",
+              "tag": "BUTTON"
+            }
+          ],
+          "glAttempts": {
+            "webgl2": 2
+          },
+          "contexts": 0,
+          "gl2Contexts": 0,
+          "drawCount": 0,
+          "copyCount": 0,
+          "glErrors": [],
+          "contextLost": false,
+          "glassReady": 0,
+          "canvases": 8
+        }
+      ],
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "screenshots": [
+        "touch-forced-css-select-open.png",
+        "touch-forced-css-select-closed.png"
+      ],
+      "imageSizes": [
+        {
+          "file": "touch-forced-css-select-open.png",
+          "width": 786,
+          "height": 1560
+        },
+        {
+          "file": "touch-forced-css-select-closed.png",
+          "width": 786,
+          "height": 1560
+        }
+      ],
+      "renderer": {
+        "mode": "css",
+        "css": true,
+        "nonblank": false,
+        "filled": 0,
+        "size": [
+          0,
+          0
+        ],
+        "onScreen": true
+      },
+      "popup": {
+        "fallback": true,
+        "options": 3,
+        "background": "rgba(255, 255, 255, 0.86)",
+        "filled": 0,
+        "size": [
+          0,
+          0
+        ]
+      },
+      "choice": "门店自取",
+      "focusRestored": true,
+      "inputs": {
+        "input": "touch",
+        "pairs": 5,
+        "pointerCancels": 0,
+        "touchStarts": 5,
+        "touchEnds": 5,
+        "touchCancels": 0
+      },
+      "actionsPassed": true,
+      "ok": true
+    },
+    {
+      "test": "slider",
+      "path": "/components/slider",
+      "profile": {
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "touch": true,
+        "lang": "en",
+        "dark": true
+      },
+      "requireGL": false,
+      "states": [
+        {
+          "path": "/components/slider",
+          "title": "范围滑杆 · LiquidGlass-Vue",
+          "lang": "zh-CN",
+          "dark": false,
+          "dpr": 2,
+          "width": 393,
+          "height": 780,
+          "touchPoints": 0,
+          "viewport": {
+            "width": 393,
+            "height": 780,
+            "scale": 1,
+            "rootWidth": 393,
+            "rootHeight": 780
+          },
+          "pointers": {
+            "touch": 2
+          },
+          "events": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 644,
+              "x": 305,
+              "y": 418,
+              "slot": "slider-track",
+              "role": null,
+              "tag": "DIV"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 646,
+              "x": 305,
+              "y": 418,
+              "slot": "slider-track",
+              "role": null,
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 648,
+              "x": 305,
+              "y": 418,
+              "slot": "slider-track",
+              "role": null,
+              "tag": "DIV"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 648,
+              "x": 305,
+              "y": 418,
+              "slot": "slider-track",
+              "role": null,
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 907,
+              "x": 97,
+              "y": 418,
+              "slot": "slider-track",
+              "role": null,
+              "tag": "DIV"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 909,
+              "x": 97,
+              "y": 418,
+              "slot": "slider-track",
+              "role": null,
+              "tag": "DIV"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 910,
+              "x": 97,
+              "y": 418,
+              "slot": "slider-track",
+              "role": null,
+              "tag": "DIV"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 910,
+              "x": 97,
+              "y": 418,
+              "slot": "slider-track",
+              "role": null,
+              "tag": "DIV"
+            }
+          ],
+          "glAttempts": {
+            "webgl2": 2
+          },
+          "contexts": 0,
+          "gl2Contexts": 0,
+          "drawCount": 0,
+          "copyCount": 0,
+          "glErrors": [],
+          "contextLost": false,
+          "glassReady": 0,
+          "canvases": 11
+        }
+      ],
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "screenshots": [
+        "touch-forced-css-slider.png"
+      ],
+      "imageSizes": [
+        {
+          "file": "touch-forced-css-slider.png",
+          "width": 786,
+          "height": 1560
+        }
+      ],
+      "renderer": {
+        "mode": "css",
+        "css": true,
+        "nonblank": false,
+        "filled": 0,
+        "size": [
+          0,
+          0
+        ],
+        "onScreen": true
+      },
+      "input": "touch taps",
+      "values": [
+        40,
+        84,
+        19,
+        20
+      ],
+      "inputs": {
+        "input": "touch",
+        "pairs": 2,
+        "pointerCancels": 0,
+        "touchStarts": 2,
+        "touchEnds": 2,
+        "touchCancels": 0
+      },
+      "actionsPassed": true,
+      "ok": true
+    },
+    {
+      "test": "switch",
+      "path": "/components/switch",
+      "profile": {
+        "width": 393,
+        "height": 780,
+        "dpr": 2,
+        "touch": true,
+        "lang": "en",
+        "dark": true
+      },
+      "requireGL": false,
+      "states": [
+        {
+          "path": "/components/switch",
+          "title": "玻璃开关 · LiquidGlass-Vue",
+          "lang": "zh-CN",
+          "dark": false,
+          "dpr": 2,
+          "width": 393,
+          "height": 780,
+          "touchPoints": 0,
+          "viewport": {
+            "width": 393,
+            "height": 780,
+            "scale": 1,
+            "rootWidth": 393,
+            "rootHeight": 780
+          },
+          "pointers": {
+            "touch": 2
+          },
+          "events": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 603,
+              "x": 136,
+              "y": 419,
+              "slot": "switch",
+              "role": "switch",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 603,
+              "x": 136,
+              "y": 419,
+              "slot": "switch",
+              "role": "switch",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 603,
+              "x": 136,
+              "y": 419,
+              "slot": "switch",
+              "role": "switch",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 604,
+              "x": 136,
+              "y": 419,
+              "slot": "switch",
+              "role": "switch",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1141,
+              "x": 136,
+              "y": 419,
+              "slot": "switch",
+              "role": "switch",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1142,
+              "x": 136,
+              "y": 419,
+              "slot": "switch",
+              "role": "switch",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1142,
+              "x": 136,
+              "y": 419,
+              "slot": "switch",
+              "role": "switch",
+              "tag": "BUTTON"
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "input": "touch",
+              "id": 0,
+              "at": 1142,
+              "x": 136,
+              "y": 419,
+              "slot": "switch",
+              "role": "switch",
+              "tag": "BUTTON"
+            }
+          ],
+          "glAttempts": {
+            "webgl2": 1
+          },
+          "contexts": 0,
+          "gl2Contexts": 0,
+          "drawCount": 0,
+          "copyCount": 0,
+          "glErrors": [],
+          "contextLost": false,
+          "glassReady": 0,
+          "canvases": 3
+        }
+      ],
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "screenshots": [
+        "touch-forced-css-switch-off.png",
+        "touch-forced-css-switch-on.png"
+      ],
+      "imageSizes": [
+        {
+          "file": "touch-forced-css-switch-off.png",
+          "width": 786,
+          "height": 1560
+        },
+        {
+          "file": "touch-forced-css-switch-on.png",
+          "width": 786,
+          "height": 1560
+        }
+      ],
+      "renderer": {
+        "mode": "css",
+        "css": true,
+        "nonblank": false,
+        "filled": 0,
+        "size": [
+          0,
+          0
+        ],
+        "onScreen": true
+      },
+      "values": [
+        "true",
+        "false",
+        "true"
+      ],
+      "inputs": {
+        "input": "touch",
+        "pairs": 2,
+        "pointerCancels": 0,
+        "touchStarts": 2,
+        "touchEnds": 2,
+        "touchCancels": 0
+      },
+      "actionsPassed": true,
+      "ok": true
+    }
+  ],
+  "externalRequests": [
+    "api.github.com",
+    "api.github.com",
+    "api.github.com",
+    "api.github.com",
+    "api.github.com"
+  ],
+  "ok": true,
+  "engineCapabilities": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "platform": "Win32",
+    "touchPoints": 0,
+    "touchEventAPI": true,
+    "touchStartAPI": true,
+    "coarsePointer": true,
+    "visualViewport": true,
+    "webgl2": {
+      "available": true,
+      "error": 0,
+      "pixel": [
+        0,
+        255,
+        0,
+        255
+      ],
+      "canDraw": true,
+      "version": "WebGL 2.0",
+      "renderer": "WebKit WebGL",
+      "vendor": "WebKit",
+      "debugRendererInfo": true,
+      "unmaskedRenderer": "Apple GPU",
+      "unmaskedVendor": "Apple Inc.",
+      "backend": "unverified",
+      "maxTextureSize": 16384,
+      "parallelShaderCompile": true
+    },
+    "webgl": {
+      "available": true,
+      "error": 0,
+      "pixel": [
+        0,
+        255,
+        0,
+        255
+      ],
+      "canDraw": true,
+      "version": "WebGL 1.0",
+      "renderer": "WebKit WebGL",
+      "vendor": "WebKit",
+      "debugRendererInfo": true,
+      "unmaskedRenderer": "Apple GPU",
+      "unmaskedVendor": "Apple Inc.",
+      "backend": "unverified",
+      "maxTextureSize": 16384,
+      "parallelShaderCompile": true
+    },
+    "canvas2D": true
+  },
+  "inputProbe": {
+    "events": [
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "input": "touch",
+        "id": 0,
+        "at": 31,
+        "x": 59.84733009338379,
+        "y": 59.84733009338379,
+        "role": null,
+        "tag": "BODY"
+      },
+      {
+        "type": "touchstart",
+        "trusted": true,
+        "input": "touch",
+        "id": 0,
+        "at": 32,
+        "x": 59.847328186035156,
+        "y": 59.847328186035156,
+        "role": null,
+        "tag": "BODY"
+      },
+      {
+        "type": "pointerup",
+        "trusted": true,
+        "input": "touch",
+        "id": 0,
+        "at": 32,
+        "x": 59.84733009338379,
+        "y": 59.84733009338379,
+        "role": null,
+        "tag": "BODY"
+      },
+      {
+        "type": "touchend",
+        "trusted": true,
+        "input": "touch",
+        "id": 0,
+        "at": 32,
+        "x": 59.847328186035156,
+        "y": 59.847328186035156,
+        "role": null,
+        "tag": "BODY"
+      }
+    ],
+    "input": "touch",
+    "pairs": 1,
+    "pointerCancels": 0,
+    "touchStarts": 1,
+    "touchEnds": 1,
+    "touchCancels": 0,
+    "trustedTouchEventPair": true
+  },
+  "requireGL": false,
+  "renderMode": "forced-css",
+  "touch": {
+    "method": "Playwright tap with touch emulation",
+    "physicalDevice": false,
+    "reportedCapacity": false,
+    "trustedTouchPointerPair": true,
+    "trustedTouchEventPair": true
+  }
+}

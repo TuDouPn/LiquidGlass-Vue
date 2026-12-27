@@ -1,0 +1,324 @@
+diff --git a/src/components/GlassSlider.vue b/src/components/GlassSlider.vue
+index f2e091c..6826ab9 100644
+--- a/src/components/GlassSlider.vue
++++ b/src/components/GlassSlider.vue
+@@ -151,11 +151,11 @@ watch(canvasRef, (canvas, _, cleanup) => {
+   cleanup(() => observer.disconnect())
+ }, { flush: 'post' })
+ 
+-const setFraction = (f: number) => {
++const setFraction = (f: number, move?: PointerEvent) => {
+   const { min, max, step } = props
+   const raw = min + saturate(f) * (max - min)
++  invalidate(move)
+   current.value = scrubTo(raw, { min, max, step }).value
+-  invalidate()
+ }
+ const localX = (e: PointerEvent) => e.clientX - (e.currentTarget as HTMLElement).getBoundingClientRect().left
+ 
+@@ -185,7 +185,7 @@ const onPointerMove = (e: PointerEvent) => {
+   const { areaW } = layout.value
+   const dx = localX(e) - d.startX
+   if (Math.abs(dx) > 3) d.moved = true
+-  setFraction(d.startFraction + dx / areaW)
++  setFraction(d.startFraction + dx / areaW, e)
+ }
+ const onPointerUp = (e: PointerEvent) => {
+   const d = drag
+@@ -216,7 +216,10 @@ watch(() => props.disabled, disabled => {
+     <Slider :value="current" :min="min" :max="max" :step="step" :large-step="(max - min) / 10" :name="name" :disabled="disabled"
+       class="flex items-center gap-4 text-neutral-600 dark:text-neutral-400" @value-change="current = Number($event)">
+       <slot name="start-icon" />
+-      <SliderTrack @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp"
++      <!-- Only the CSS fallback needs a new track vnode on every value.
++           The SDK thumb still observes its own keyboard and form state. -->
++      <SliderTrack v-memo="[layout, ready, !ready && fraction, theme, color]"
++        @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp"
+         class="relative flex-1 cursor-grab touch-pan-y [-webkit-tap-highlight-color:transparent] rounded-full select-none active:cursor-grabbing has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#3291FF]"
+         :style="{ height: layout.areaH + 'px' }">
+         <span v-if="!ready" aria-hidden="true" class="pointer-events-none absolute inset-0">
+diff --git a/src/components/upstream/controls/glass/runtime.ts b/src/components/upstream/controls/glass/runtime.ts
+index f411da3..c70594c 100644
+--- a/src/components/upstream/controls/glass/runtime.ts
++++ b/src/components/upstream/controls/glass/runtime.ts
+@@ -34,7 +34,7 @@ export type GlassViewSpec = {
+ export type GlassViewStats = { renders: number; ms: number }
+ 
+ export type GlassViewHandle = {
+-  invalidate: () => void
++  invalidate: (move?: PointerEvent) => void
+   dispose: () => void
+   stats: () => GlassViewStats
+ }
+@@ -118,38 +118,44 @@ function sameLens(a: Float32Array, b: Float32Array, direction: number) {
+ 
+ const solid = /^#[\da-f]{6}$/i
+ 
+-function bounds(v: View, left: number, top: number, right: number, bottom: number): Rect {
++function bounds(v: View, left: number, top: number, right: number, bottom: number, pad = 3): Rect {
+   // Include antialiasing and the linear sampler's footprint.
+   return {
+-    left: Math.max(0, Math.floor(left) - 3), top: Math.max(0, Math.floor(top) - 3),
+-    right: Math.min(v.devW, Math.ceil(right) + 3), bottom: Math.min(v.devH, Math.ceil(bottom) + 3),
++    left: Math.max(0, Math.floor(left) - pad), top: Math.max(0, Math.floor(top) - pad),
++    right: Math.min(v.devW, Math.ceil(right) + pad), bottom: Math.min(v.devH, Math.ceil(bottom) + pad),
+   }
+ }
+ 
+ // Only the lens mask and the two drop shadows can change outside the track.
+ // The far shadow in FRAGMENT reaches 1.5 times the softness at 1.6 times
+ // the offset. Keep the original viewport so UVs and derivatives stay intact.
+-function redrawArea(v: View, change: Rect | null | undefined): Rect | undefined {
++function redrawArea(v: View, change: Rect | null | undefined, lightOnly: boolean): Rect | undefined {
+   if (!v.backdrop) return
+   const u = v.u
+-  const checkbox = v.backdrop.kind === 'checkbox'
+-  if (checkbox && (u.shSoft < 0 || u.shOff < 0 || !Number.isFinite(u.shSoft + u.shOff + u.half[1]))) {
++  const slider = v.backdrop.kind === 'slider'
++  const downward = v.backdrop.kind === 'checkbox' || slider
++  if (downward && (u.shSoft < 0 || u.shOff < 0 || !Number.isFinite(u.shSoft + u.shOff + u.half[1]))) {
+     v.previousLens = undefined
+     return
+   }
+   const x = u.center[0] * u.unit
+   const y = u.center[1] * u.unit
+-  const shadow = u.shOp > 0 ? u.shSoft * 1.5 : 0
+-  const w = (u.half[0] + shadow) * u.stretch[0] * u.unit
+-  const h = (u.half[1] + shadow) * u.stretch[1] * u.unit
+-  const down = u.shOp > 0 ? u.shOff * 1.6 * u.stretch[1] * u.unit : 0
+-  // The checkbox has two downward shadows. Cover the top of the lens,
+-  // the near shadow and the far shadow before adding the pixel guard.
+-  const above = checkbox && u.shOp > 0
+-    ? (u.half[1] + Math.max(0, u.shSoft - u.shOff, shadow - u.shOff * 1.6)) * u.stretch[1] * u.unit
+-    : h
++  const sx = u.stretch[0] * u.unit, sy = u.stretch[1] * u.unit
++  const hx = u.half[0] * sx, hy = u.half[1] * sy
+   const prev = v.previousLens
+-  const next = v.previousLens = bounds(v, x - w, y - above, x + w, y + h + down)
++  // Lighting is mixed inside the mask only. Keep the previous shadow
++  // bounds for the next frame that actually moves the thumb.
++  if (slider && lightOnly && prev) return bounds(v, x - hx, y - hy, x + hx, y + hy)
++  const shadow = u.shOp > 0 ? u.shSoft * 1.5 : 0
++  const down = u.shOp > 0 ? u.shOff * 1.6 : 0
++  const above = downward && u.shOp > 0 ? Math.max(0, u.shSoft - u.shOff, shadow - down) : shadow
++  // The slider mask needs its three-pixel AA guard. The analytic
++  // shadows already end at their smoothstep cutoffs, so union those
++  // extents with the guard rather than padding the shadows again.
++  const guard = slider ? 3 : 0
++  const w = hx + Math.max(guard, shadow * sx)
++  const next = v.previousLens = bounds(v, x - w, y - hy - Math.max(guard, above * sy),
++    x + w, y + hy + Math.max(guard, (shadow + down) * sy), 3 - guard)
+   if (!prev || change === undefined) return
+   const left = Math.min(prev.left, next.left, change?.left ?? v.devW)
+   const top = Math.min(prev.top, next.top, change?.top ?? v.devH)
+@@ -558,7 +564,7 @@ async function createRuntime() {
+   let linking: ReturnType<typeof setUp> | null = setUp()
+ 
+   /** A null change keeps level zero, a rect patches it, undefined replaces it. */
+-  function updateBackdrop(tex: WebGLTexture | null, layer: HTMLCanvasElement, change: Rect | null | undefined, maxLevel?: number) {
++  function updateBackdrop(tex: WebGLTexture | null, layer: HTMLCanvasElement, change: Rect | null | undefined, limit: number, previousLimit: number) {
+     if (!tex) {
+       change = undefined
+       tex = gl.createTexture()
+@@ -568,7 +574,7 @@ async function createRuntime() {
+       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
+     } else gl.bindTexture(gl.TEXTURE_2D, tex)
+-    if (maxLevel !== undefined) gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL, maxLevel)
++    if (limit !== previousLimit) gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL, limit)
+     if (change) {
+       const { left, top, right, bottom } = change
+       gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, left)
+@@ -580,7 +586,7 @@ async function createRuntime() {
+     } else if (change === undefined) {
+       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, layer)
+     }
+-    gl.generateMipmap(gl.TEXTURE_2D)
++    if (limit > 0) gl.generateMipmap(gl.TEXTURE_2D)
+     return tex
+   }
+ 
+@@ -606,6 +612,7 @@ async function createRuntime() {
+   }
+   glCanvas.addEventListener('webglcontextlost', (e) => {
+     e.preventDefault()
++    dragOrigin = undefined
+     linking = null
+     alive = false
+     clearTimeout(goneTimer)
+@@ -666,6 +673,7 @@ async function createRuntime() {
+   // controls too, without polling the DPR on every animation frame.
+   let resolution = window.devicePixelRatio
+   const resolutionChanged = () => {
++    dragOrigin = undefined
+     if (resolution === window.devicePixelRatio) return
+     resolution = window.devicePixelRatio
+     themeChanged()
+@@ -684,6 +692,7 @@ async function createRuntime() {
+     const devW = Math.max(2, Math.round(spec.width * dpr))
+     const devH = Math.max(2, Math.round(spec.height * dpr))
+     if (devW === v.devW && devH === v.devH && dpr === v.dpr) return
++    if (dragOrigin?.canvas === v.canvas) dragOrigin = undefined
+     v.devW = devW
+     v.backdrop = v.previousLens = v.pendingTrack = undefined
+     v.devH = devH
+@@ -699,6 +708,11 @@ async function createRuntime() {
+   // Cursor light, shared by every view. `mix` fades in on the first move and out when the
+   // pointer leaves the window, so touch-only or idle pages keep the original fixed lighting.
+   const pointer = { x: 0, y: 0, active: false, moved: false, mix: 0 }
++  // A captured drag already measures the track before updating the model.
++  // Sample the light in the same coordinate space, before thumb and label
++  // updates invalidate layout. Never reuse the sample on a later tick.
++  let dragOrigin: { canvas: HTMLCanvasElement; rect: DOMRect } | undefined
++  const lightRect = (v: View) => dragOrigin?.canvas === v.canvas ? dragOrigin.rect : v.canvas.getBoundingClientRect()
+   window.addEventListener(
+     'pointermove',
+     (e) => {
+@@ -714,12 +728,14 @@ async function createRuntime() {
+   window.addEventListener(
+     'scroll',
+     () => {
++      dragOrigin = undefined
+       pointer.moved = true
+       wake()
+     },
+     { passive: true, capture: true },
+   )
+   document.documentElement.addEventListener('pointerleave', () => {
++    dragOrigin = undefined
+     pointer.active = false
+     pointer.moved = true
+     wake()
+@@ -737,6 +753,7 @@ async function createRuntime() {
+   window.addEventListener(
+     'pointermove',
+     (e) => {
++      dragOrigin = undefined
+       if (!LIGHT.on || e.pointerId !== beam.id) return
+       beam.x = e.clientX
+       beam.y = e.clientY
+@@ -756,6 +773,7 @@ async function createRuntime() {
+     { passive: true, capture: true },
+   )
+   const lift = (e: PointerEvent) => {
++    dragOrigin = undefined
+     if (e.pointerId !== beam.id) return
+     beam.id = -1
+     beam.over = null
+@@ -796,7 +814,7 @@ async function createRuntime() {
+     // the pointer can only light a lens whose host contains the target.
+     const host = LIGHT.on && v.lensHx > 0 && beam.id !== -1 && !l.press ? v.canvas.parentElement : null
+     if (host && beam.over instanceof Node && host.contains(beam.over)) {
+-      const rect = v.canvas.getBoundingClientRect()
++      const rect = lightRect(v)
+       const cx = rect.left + v.lensX * spec.unit
+       const cy = rect.top + v.lensY * spec.unit
+       const over =
+@@ -836,7 +854,7 @@ async function createRuntime() {
+     // Fixed lighting is independent of the cursor direction. In particular,
+     // toggling a group by keyboard or tap should not measure every canvas.
+     if (mix === 0 && v.u.lightMix === 0) return false
+-    const rect = v.canvas.getBoundingClientRect()
++    const rect = lightRect(v)
+     const dx = pointer.x - (rect.left + v.lensX * spec.unit)
+     const dy = pointer.y - (rect.top + v.lensY * spec.unit)
+     const d = Math.hypot(dx, dy)
+@@ -888,7 +906,7 @@ async function createRuntime() {
+     block.set(u.light, at.uLight)
+     block[at.uFgHide] = 0
+     const oldLens = v.previousLens
+-    const area = redrawArea(v, change)
++    const area = redrawArea(v, change, change === null && !theme)
+     const track = v.backdrop
+     if (views.size > 1 && v.painted && theme && oldLens && old && change !== undefined && track &&
+       u.lightMix === 0 && !v.light.press && !v.light.key && u.light[3] === 0 &&
+@@ -955,20 +973,22 @@ async function createRuntime() {
+     const track = v.backdrop
+     const u = v.u
+     // The base texture is read 1:1. The three blurred taps interpolate
+-    // between blurC and blurE plus blurShift. Keep one level for the
+-    // implicit derivatives and include the slider's resting blur (4).
++    // between blurC and blurE plus blurShift. A held slider samples
++    // less blur than a resting one. When both endpoints clamp to zero
++    // (e.g. a small thumb at DPR 1), just update the base texture.
+     const previousLimit = v.bgTex ? v.mipLimit ?? 1000 : 1000
+     let limit = 1000
+     if (track?.kind === 'slider') {
+-      const lod = Math.max(4, u.blurC, u.blurE) + u.blurShift
+-      if (Number.isFinite(lod)) limit = Math.min(1000, Math.max(1, Math.ceil(lod + 0.001)))
+-      if (v.bgTex) limit = Math.max(previousLimit, limit)
++      const lod = Math.max(u.blurC, u.blurE) + u.blurShift
++      if (Number.isFinite(lod)) limit = Math.min(1000, Math.max(0, Math.ceil(lod + 0.001)))
++      // Already generated levels stay valid until the next track update.
++      if (v.bgTex && change === null && !v.pendingTrack) limit = Math.max(previousLimit, limit)
+     }
+     // A stronger blur can require deeper levels even if the track
+     // pixels are unchanged. Regenerate those from the current base.
+     if (change !== null || v.pendingTrack || limit !== previousLimit) {
+-      const dirty = change ? pendingArea(v.pendingTrack, change) : change === null ? v.pendingTrack : undefined
+-      v.bgTex = updateBackdrop(v.bgTex, v.bgCanvas, dirty, limit === previousLimit ? undefined : limit)
++      const dirty = change ? pendingArea(v.pendingTrack, change) : change === null ? v.pendingTrack ?? null : undefined
++      v.bgTex = updateBackdrop(v.bgTex, v.bgCanvas, dirty, limit, previousLimit)
+       v.mipLimit = limit
+       v.pendingTrack = undefined
+     }
+@@ -1104,6 +1124,7 @@ async function createRuntime() {
+         present(v, null)
+       }
+     }
++    dragOrigin = undefined
+     if (batches.length) flushBatches()
+     if (running) raf = requestAnimationFrame(tick)
+     else last = 0
+@@ -1141,12 +1162,16 @@ async function createRuntime() {
+       resizeLayers(view, spec())
+       wake()
+       return {
+-        invalidate: () => {
++        invalidate: (move) => {
++          if (move && alive && view.visible && view.painted && move.target === canvas.parentElement) {
++            dragOrigin = { canvas, rect: canvas.getBoundingClientRect() }
++          }
+           view.dirty = true
+           wake()
+         },
+         stats: () => ({ renders: view.renders, ms: view.renderMs }),
+         dispose: () => {
++          if (dragOrigin?.canvas === canvas) dragOrigin = undefined
+           views.delete(view)
+           io.unobserve(canvas)
+           offscreen.cancel(view)
+diff --git a/src/components/upstream/controls/glass/useGlassCanvas.ts b/src/components/upstream/controls/glass/useGlassCanvas.ts
+index e6bdc75..650078a 100644
+--- a/src/components/upstream/controls/glass/useGlassCanvas.ts
++++ b/src/components/upstream/controls/glass/useGlassCanvas.ts
+@@ -36,7 +36,7 @@ export function useGlassCanvas(spec: () => GlassViewSpec) {
+     })
+   }, { flush: 'post' })
+ 
+-  const invalidate = () => handle?.invalidate()
++  const invalidate = (move?: PointerEvent) => handle?.invalidate(move)
+   onUpdated(invalidate)
+   return { canvasRef, ready, invalidate }
+ }
+diff --git a/src/site/component-updates.ts b/src/site/component-updates.ts
+index 5080ec5..79d5593 100644
+--- a/src/site/component-updates.ts
++++ b/src/site/component-updates.ts
+@@ -15,6 +15,16 @@ export function componentUpdateKey(update: ComponentUpdate) {
+ 
+ // One record per component change, shared by the component docs and the site changelog.
+ export const componentUpdates: readonly ComponentUpdate[] = [
++  {
++    component: 'slider',
++    version: 'unreleased',
++    date: '2026-12-27',
++    title: ['减少拖动滑块时的布局和绘制开销', 'Reduce layout and drawing work during slider drags'],
++    description: [
++      '拖动时提前读取指针光照位置，根据滑块的实际模糊程度生成轨道纹理，并缩小画布复制区域。保留键盘、触屏和自定义光学参数。',
++      'Dragging samples the pointer light before the value update. The slider builds texture levels for the current blur and copies a smaller canvas region, preserving keyboard, touch and custom optics.',
++    ],
++  },
+   {
+     component: 'select',
+     version: 'unreleased',

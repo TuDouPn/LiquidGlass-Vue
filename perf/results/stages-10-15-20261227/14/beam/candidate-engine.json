@@ -1,0 +1,511 @@
+{
+  "side": "candidate",
+  "mode": "engine",
+  "errors": [],
+  "samples": [
+    {
+      "kind": "none",
+      "end": null,
+      "events": [],
+      "after": [
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        }
+      ],
+      "replaced": [
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        }
+      ]
+    },
+    {
+      "kind": "synthetic",
+      "end": "pointerup",
+      "events": [
+        {
+          "type": "pointerdown",
+          "id": 43,
+          "trusted": false,
+          "on": "park"
+        },
+        {
+          "type": "pointermove",
+          "id": 43,
+          "trusted": false,
+          "on": "leaf"
+        },
+        {
+          "type": "pointerup",
+          "id": 43,
+          "trusted": false,
+          "on": "park"
+        }
+      ],
+      "after": [
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        }
+      ],
+      "replaced": [
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        }
+      ]
+    },
+    {
+      "kind": "trusted",
+      "end": "pointerup",
+      "events": [
+        {
+          "type": "pointermove",
+          "id": 1,
+          "trusted": true,
+          "on": "leaf"
+        },
+        {
+          "type": "pointerdown",
+          "id": 1,
+          "trusted": true,
+          "on": "leaf"
+        },
+        {
+          "type": "pointerup",
+          "id": 1,
+          "trusted": true,
+          "on": "leaf"
+        },
+        {
+          "type": "pointermove",
+          "id": 1,
+          "trusted": true,
+          "on": "park"
+        }
+      ],
+      "after": [
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        }
+      ],
+      "replaced": [
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        }
+      ]
+    },
+    {
+      "kind": "synthetic",
+      "end": "pointercancel",
+      "events": [
+        {
+          "type": "pointerdown",
+          "id": 43,
+          "trusted": false,
+          "on": "leaf"
+        },
+        {
+          "type": "pointercancel",
+          "id": 43,
+          "trusted": false,
+          "on": "park"
+        }
+      ],
+      "after": [
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        }
+      ],
+      "replaced": [
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        }
+      ]
+    },
+    {
+      "kind": "trusted",
+      "end": "pointercancel",
+      "events": [
+        {
+          "type": "pointerdown",
+          "id": 2,
+          "trusted": true,
+          "on": "leaf"
+        },
+        {
+          "type": "pointercancel",
+          "id": 2,
+          "trusted": true,
+          "on": "leaf"
+        },
+        {
+          "type": "pointermove",
+          "id": 1,
+          "trusted": true,
+          "on": "park"
+        }
+      ],
+      "after": [
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        }
+      ],
+      "replaced": [
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        }
+      ]
+    },
+    {
+      "kind": "other-id",
+      "end": "pointerup",
+      "held": [
+        {
+          "leaf": true,
+          "tree": true,
+          "sibling": true,
+          "connected": false,
+          "descendants": 32
+        },
+        {
+          "leaf": true,
+          "tree": true,
+          "sibling": true,
+          "connected": false,
+          "descendants": 32
+        },
+        {
+          "leaf": true,
+          "tree": true,
+          "sibling": true,
+          "connected": false,
+          "descendants": 32
+        }
+      ],
+      "events": [
+        {
+          "type": "pointerdown",
+          "id": 43,
+          "trusted": false,
+          "on": "leaf"
+        },
+        {
+          "type": "pointerup",
+          "id": 98,
+          "trusted": false,
+          "on": "park"
+        },
+        {
+          "type": "pointerup",
+          "id": 43,
+          "trusted": false,
+          "on": "park"
+        }
+      ],
+      "after": [
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        }
+      ],
+      "replaced": [
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        }
+      ]
+    },
+    {
+      "kind": "retire",
+      "end": "pointercancel",
+      "held": [
+        {
+          "leaf": true,
+          "tree": true,
+          "sibling": true,
+          "connected": false,
+          "descendants": 32
+        },
+        {
+          "leaf": true,
+          "tree": true,
+          "sibling": true,
+          "connected": false,
+          "descendants": 32
+        },
+        {
+          "leaf": true,
+          "tree": true,
+          "sibling": true,
+          "connected": false,
+          "descendants": 32
+        }
+      ],
+      "events": [
+        {
+          "type": "pointerdown",
+          "id": 43,
+          "trusted": false,
+          "on": "leaf"
+        },
+        {
+          "type": "pointerup",
+          "id": 98,
+          "trusted": false,
+          "on": "park"
+        },
+        {
+          "type": "pointercancel",
+          "id": 43,
+          "trusted": false,
+          "on": "park"
+        }
+      ],
+      "after": [
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        },
+        {
+          "leaf": false,
+          "tree": false,
+          "sibling": false,
+          "connected": false,
+          "descendants": 0
+        }
+      ]
+    }
+  ],
+  "contexts": 1,
+  "light": {
+    "start": "ed448450b7e0e93b76c7e506f16049c17ae6cc540c4185da04ede5f076f33f94",
+    "press": "314368993d607380f72f5f0538a3a885666c51b15975690f6e0d7ec38c08da49",
+    "held": "314368993d607380f72f5f0538a3a885666c51b15975690f6e0d7ec38c08da49",
+    "end": "ed448450b7e0e93b76c7e506f16049c17ae6cc540c4185da04ede5f076f33f94"
+  },
+  "glErrors": [
+    0
+  ]
+}

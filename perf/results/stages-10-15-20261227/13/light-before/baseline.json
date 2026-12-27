@@ -1,0 +1,4181 @@
+{
+  "source": "D:\\code\\LiquidGlass-Vue\\perf\\out\\p9\\current\\src\\components",
+  "samples": {
+    "dialog/liquid/light/default": {
+      "revision": 1,
+      "lens": {
+        "left": -27,
+        "top": -27,
+        "width": 413,
+        "height": 203,
+        "unit": 1.2583333333333333,
+        "cx": 206.5,
+        "cy": 101.5,
+        "hx": 180.5,
+        "hy": 75.5,
+        "radius": 38,
+        "bodyX": 0,
+        "bevel": 36.23841059602649,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 1,
+        "borderWidth": 0.95,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.198,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 151,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 196.5,
+        "screenY": 390,
+        "scale": 1
+      },
+      "draw": 2,
+      "ready": true,
+      "width": 826,
+      "height": 406,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "dialog/liquid/light/black": {
+      "revision": 2,
+      "lens": {
+        "left": -27,
+        "top": -27,
+        "width": 413,
+        "height": 203,
+        "unit": 1.2583333333333333,
+        "cx": 206.5,
+        "cy": 101.5,
+        "hx": 180.5,
+        "hy": 75.5,
+        "radius": 38,
+        "bodyX": 0,
+        "bevel": 36.23841059602649,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "borderAlpha": 1,
+        "borderWidth": 0.95,
+        "outline": {
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.17,
+          "width": 0.1
+        },
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 151,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 196.5,
+        "screenY": 390,
+        "scale": 1
+      },
+      "draw": 3,
+      "ready": true,
+      "width": 826,
+      "height": 406,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "dialog/liquid/light/black-dark-tint-02": {
+      "revision": 3,
+      "lens": {
+        "left": -27,
+        "top": -27,
+        "width": 413,
+        "height": 203,
+        "unit": 1.2583333333333333,
+        "cx": 206.5,
+        "cy": 101.5,
+        "hx": 180.5,
+        "hy": 75.5,
+        "radius": 38,
+        "bodyX": 0,
+        "bevel": 36.23841059602649,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0.06666666666666667,
+          0.06666666666666667,
+          0.06666666666666667
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.8,
+        "borderWidth": 0.95,
+        "outline": {
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.17,
+          "width": 0.1
+        },
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 151,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.2,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 196.5,
+        "screenY": 390,
+        "scale": 1
+      },
+      "draw": 4,
+      "ready": true,
+      "width": 826,
+      "height": 406,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "dialog/liquid/light/white-dark-zero": {
+      "revision": 4,
+      "lens": {
+        "left": -27,
+        "top": -27,
+        "width": 413,
+        "height": 203,
+        "unit": 1.2583333333333333,
+        "cx": 206.5,
+        "cy": 101.5,
+        "hx": 180.5,
+        "hy": 75.5,
+        "radius": 38,
+        "bodyX": 0,
+        "bevel": 36.23841059602649,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "border": [
+          0,
+          0.4,
+          0.6
+        ],
+        "borderAlpha": 0.35,
+        "borderWidth": 2,
+        "outline": {
+          "color": [
+            0.12549019607843137,
+            0.6588235294117647,
+            0.5176470588235295
+          ],
+          "alpha": 0.65,
+          "width": 1.4
+        },
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.198,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 151,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 196.5,
+        "screenY": 390,
+        "scale": 1
+      },
+      "draw": 5,
+      "ready": true,
+      "width": 826,
+      "height": 406,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "dialog/liquid/dark/default": {
+      "revision": 5,
+      "lens": {
+        "left": -27,
+        "top": -27,
+        "width": 413,
+        "height": 203,
+        "unit": 1.2583333333333333,
+        "cx": 206.5,
+        "cy": 101.5,
+        "hx": 180.5,
+        "hy": 75.5,
+        "radius": 38,
+        "bodyX": 0,
+        "bevel": 36.23841059602649,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "borderAlpha": 1,
+        "borderWidth": 0.95,
+        "outline": {
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.17,
+          "width": 0.1
+        },
+        "surface": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.10588235294117647
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 151,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 196.5,
+        "screenY": 390,
+        "scale": 1
+      },
+      "draw": 6,
+      "ready": true,
+      "width": 826,
+      "height": 406,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "dialog/liquid/dark/black": {
+      "revision": 6,
+      "lens": {
+        "left": -27,
+        "top": -27,
+        "width": 413,
+        "height": 203,
+        "unit": 1.2583333333333333,
+        "cx": 206.5,
+        "cy": 101.5,
+        "hx": 180.5,
+        "hy": 75.5,
+        "radius": 38,
+        "bodyX": 0,
+        "bevel": 36.23841059602649,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "borderAlpha": 1,
+        "borderWidth": 0.95,
+        "outline": {
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.17,
+          "width": 0.1
+        },
+        "surface": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.10588235294117647
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 151,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 196.5,
+        "screenY": 390,
+        "scale": 1
+      },
+      "draw": 7,
+      "ready": true,
+      "width": 826,
+      "height": 406,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "dialog/liquid/dark/black-dark-tint-02": {
+      "revision": 7,
+      "lens": {
+        "left": -27,
+        "top": -27,
+        "width": 413,
+        "height": 203,
+        "unit": 1.2583333333333333,
+        "cx": 206.5,
+        "cy": 101.5,
+        "hx": 180.5,
+        "hy": 75.5,
+        "radius": 38,
+        "bodyX": 0,
+        "bevel": 36.23841059602649,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0.06666666666666667,
+          0.06666666666666667,
+          0.06666666666666667
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.8,
+        "borderWidth": 0.95,
+        "outline": {
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.17,
+          "width": 0.1
+        },
+        "surface": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.10588235294117647
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 151,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.2,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 196.5,
+        "screenY": 390,
+        "scale": 1
+      },
+      "draw": 8,
+      "ready": true,
+      "width": 826,
+      "height": 406,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "dialog/liquid/dark/white-dark-zero": {
+      "revision": 8,
+      "lens": {
+        "left": -27,
+        "top": -27,
+        "width": 413,
+        "height": 203,
+        "unit": 1.2583333333333333,
+        "cx": 206.5,
+        "cy": 101.5,
+        "hx": 180.5,
+        "hy": 75.5,
+        "radius": 38,
+        "bodyX": 0,
+        "bevel": 36.23841059602649,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "border": [
+          0,
+          0.4,
+          0.6
+        ],
+        "borderAlpha": 0.35,
+        "borderWidth": 2,
+        "outline": {
+          "color": [
+            0.12549019607843137,
+            0.6588235294117647,
+            0.5176470588235295
+          ],
+          "alpha": 0.65,
+          "width": 1.4
+        },
+        "surface": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.10588235294117647
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.198,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 151,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 196.5,
+        "screenY": 390,
+        "scale": 1
+      },
+      "draw": 9,
+      "ready": true,
+      "width": 826,
+      "height": 406,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "dialog/hybrid/light/default": {
+      "revision": 9,
+      "lens": {
+        "left": -27,
+        "top": -27,
+        "width": 413,
+        "height": 203,
+        "unit": 1.2583333333333333,
+        "cx": 206.5,
+        "cy": 101.5,
+        "hx": 180.5,
+        "hy": 75.5,
+        "radius": 38,
+        "bodyX": 0,
+        "bevel": 36.23841059602649,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 1,
+        "borderWidth": 0.95,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.198,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 151,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 196.5,
+        "screenY": 390,
+        "scale": 1
+      },
+      "draw": 10,
+      "ready": true,
+      "width": 826,
+      "height": 406,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "dialog/hybrid/light/black": {
+      "revision": 10,
+      "lens": {
+        "left": -27,
+        "top": -27,
+        "width": 413,
+        "height": 203,
+        "unit": 1.2583333333333333,
+        "cx": 206.5,
+        "cy": 101.5,
+        "hx": 180.5,
+        "hy": 75.5,
+        "radius": 38,
+        "bodyX": 0,
+        "bevel": 36.23841059602649,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "borderAlpha": 1,
+        "borderWidth": 0.95,
+        "outline": {
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.17,
+          "width": 0.1
+        },
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 151,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 196.5,
+        "screenY": 390,
+        "scale": 1
+      },
+      "draw": 11,
+      "ready": true,
+      "width": 826,
+      "height": 406,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "dialog/hybrid/light/black-dark-tint-02": {
+      "revision": 11,
+      "lens": {
+        "left": -27,
+        "top": -27,
+        "width": 413,
+        "height": 203,
+        "unit": 1.2583333333333333,
+        "cx": 206.5,
+        "cy": 101.5,
+        "hx": 180.5,
+        "hy": 75.5,
+        "radius": 38,
+        "bodyX": 0,
+        "bevel": 36.23841059602649,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0.06666666666666667,
+          0.06666666666666667,
+          0.06666666666666667
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.8,
+        "borderWidth": 0.95,
+        "outline": {
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.17,
+          "width": 0.1
+        },
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 151,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.2,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 196.5,
+        "screenY": 390,
+        "scale": 1
+      },
+      "draw": 12,
+      "ready": true,
+      "width": 826,
+      "height": 406,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "dialog/hybrid/light/white-dark-zero": {
+      "revision": 12,
+      "lens": {
+        "left": -27,
+        "top": -27,
+        "width": 413,
+        "height": 203,
+        "unit": 1.2583333333333333,
+        "cx": 206.5,
+        "cy": 101.5,
+        "hx": 180.5,
+        "hy": 75.5,
+        "radius": 38,
+        "bodyX": 0,
+        "bevel": 36.23841059602649,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "border": [
+          0,
+          0.4,
+          0.6
+        ],
+        "borderAlpha": 0.35,
+        "borderWidth": 2,
+        "outline": {
+          "color": [
+            0.12549019607843137,
+            0.6588235294117647,
+            0.5176470588235295
+          ],
+          "alpha": 0.65,
+          "width": 1.4
+        },
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.198,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 151,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 196.5,
+        "screenY": 390,
+        "scale": 1
+      },
+      "draw": 13,
+      "ready": true,
+      "width": 826,
+      "height": 406,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "dialog/frosted/light/default": {
+      "revision": 13,
+      "lens": {
+        "left": -27,
+        "top": -27,
+        "width": 413,
+        "height": 203,
+        "unit": 1.2583333333333333,
+        "cx": 206.5,
+        "cy": 101.5,
+        "hx": 180.5,
+        "hy": 75.5,
+        "radius": 38,
+        "bodyX": 0,
+        "bevel": 36.23841059602649,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 1,
+        "borderWidth": 0.95,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.198,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 151,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 196.5,
+        "screenY": 390,
+        "scale": 1
+      },
+      "draw": 14,
+      "ready": true,
+      "width": 826,
+      "height": 406,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "dialog/frosted/light/black": {
+      "revision": 14,
+      "lens": {
+        "left": -27,
+        "top": -27,
+        "width": 413,
+        "height": 203,
+        "unit": 1.2583333333333333,
+        "cx": 206.5,
+        "cy": 101.5,
+        "hx": 180.5,
+        "hy": 75.5,
+        "radius": 38,
+        "bodyX": 0,
+        "bevel": 36.23841059602649,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "borderAlpha": 1,
+        "borderWidth": 0.95,
+        "outline": {
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.17,
+          "width": 0.1
+        },
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 151,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 196.5,
+        "screenY": 390,
+        "scale": 1
+      },
+      "draw": 15,
+      "ready": true,
+      "width": 826,
+      "height": 406,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "dialog/frosted/light/black-dark-tint-02": {
+      "revision": 15,
+      "lens": {
+        "left": -27,
+        "top": -27,
+        "width": 413,
+        "height": 203,
+        "unit": 1.2583333333333333,
+        "cx": 206.5,
+        "cy": 101.5,
+        "hx": 180.5,
+        "hy": 75.5,
+        "radius": 38,
+        "bodyX": 0,
+        "bevel": 36.23841059602649,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0.06666666666666667,
+          0.06666666666666667,
+          0.06666666666666667
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.8,
+        "borderWidth": 0.95,
+        "outline": {
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.17,
+          "width": 0.1
+        },
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 151,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.2,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 196.5,
+        "screenY": 390,
+        "scale": 1
+      },
+      "draw": 16,
+      "ready": true,
+      "width": 826,
+      "height": 406,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "dialog/frosted/light/white-dark-zero": {
+      "revision": 16,
+      "lens": {
+        "left": -27,
+        "top": -27,
+        "width": 413,
+        "height": 203,
+        "unit": 1.2583333333333333,
+        "cx": 206.5,
+        "cy": 101.5,
+        "hx": 180.5,
+        "hy": 75.5,
+        "radius": 38,
+        "bodyX": 0,
+        "bevel": 36.23841059602649,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "border": [
+          0,
+          0.4,
+          0.6
+        ],
+        "borderAlpha": 0.35,
+        "borderWidth": 2,
+        "outline": {
+          "color": [
+            0.12549019607843137,
+            0.6588235294117647,
+            0.5176470588235295
+          ],
+          "alpha": 0.65,
+          "width": 1.4
+        },
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.198,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 151,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 196.5,
+        "screenY": 390,
+        "scale": 1
+      },
+      "draw": 17,
+      "ready": true,
+      "width": 826,
+      "height": 406,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "accordion/liquid/light/default": {
+      "revision": 1,
+      "lens": {
+        "left": -8,
+        "top": -30,
+        "width": 256,
+        "height": 96,
+        "unit": 0.4666666666666667,
+        "cx": 77,
+        "cy": 58,
+        "hx": 69,
+        "hy": 28,
+        "radius": 999,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "border": [
+          0,
+          0,
+          0
+        ],
+        "borderAlpha": 0.08,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "pointerLight": true,
+        "reflection": {
+          "height": 56,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 95.296875,
+        "screenY": 351,
+        "scale": 0.9970561594202898
+      },
+      "draw": 2,
+      "ready": true,
+      "width": 512,
+      "height": 192,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "accordion/liquid/light/black": {
+      "revision": 2,
+      "lens": {
+        "left": -8,
+        "top": -30,
+        "width": 256,
+        "height": 96,
+        "unit": 0.4666666666666667,
+        "cx": 77,
+        "cy": 58,
+        "hx": 69,
+        "hy": 28,
+        "radius": 999,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.79,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "pointerLight": true,
+        "reflection": {
+          "height": 56,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 95.296875,
+        "screenY": 351,
+        "scale": 0.9970561594202898
+      },
+      "draw": 3,
+      "ready": true,
+      "width": 512,
+      "height": 192,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "accordion/liquid/light/black-dark-tint-02": {
+      "revision": 3,
+      "lens": {
+        "left": -8,
+        "top": -30,
+        "width": 256,
+        "height": 96,
+        "unit": 0.4666666666666667,
+        "cx": 77,
+        "cy": 58,
+        "hx": 69,
+        "hy": 28,
+        "radius": 999,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0.06666666666666667,
+          0.06666666666666667,
+          0.06666666666666667
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.8,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "pointerLight": true,
+        "reflection": {
+          "height": 56,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.2,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 95.296875,
+        "screenY": 351,
+        "scale": 0.9970561594202898
+      },
+      "draw": 4,
+      "ready": true,
+      "width": 512,
+      "height": 192,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "accordion/liquid/light/white-dark-zero": {
+      "revision": 4,
+      "lens": {
+        "left": -8,
+        "top": -30,
+        "width": 256,
+        "height": 96,
+        "unit": 0.4666666666666667,
+        "cx": 77,
+        "cy": 58,
+        "hx": 69,
+        "hy": 28,
+        "radius": 999,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "border": [
+          0,
+          0.4,
+          0.6
+        ],
+        "borderAlpha": 0.35,
+        "borderWidth": 2,
+        "outline": {
+          "color": [
+            0.12549019607843137,
+            0.6588235294117647,
+            0.5176470588235295
+          ],
+          "alpha": 0.65,
+          "width": 1.4
+        },
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "pointerLight": true,
+        "reflection": {
+          "height": 56,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 95.296875,
+        "screenY": 351,
+        "scale": 0.9970561594202898
+      },
+      "draw": 5,
+      "ready": true,
+      "width": 512,
+      "height": 192,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "accordion/liquid/dark/default": {
+      "revision": 5,
+      "lens": {
+        "left": -8,
+        "top": -30,
+        "width": 256,
+        "height": 96,
+        "unit": 0.4666666666666667,
+        "cx": 77,
+        "cy": 58,
+        "hx": 69,
+        "hy": 28,
+        "radius": 999,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.79,
+        "borderWidth": 0.3,
+        "surface": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.10588235294117647
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "pointerLight": true,
+        "reflection": {
+          "height": 56,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 95.296875,
+        "screenY": 351,
+        "scale": 0.9970561594202898
+      },
+      "draw": 6,
+      "ready": true,
+      "width": 512,
+      "height": 192,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "accordion/liquid/dark/black": {
+      "revision": 6,
+      "lens": {
+        "left": -8,
+        "top": -30,
+        "width": 256,
+        "height": 96,
+        "unit": 0.4666666666666667,
+        "cx": 77,
+        "cy": 58,
+        "hx": 69,
+        "hy": 28,
+        "radius": 999,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.79,
+        "borderWidth": 0.3,
+        "surface": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.10588235294117647
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "pointerLight": true,
+        "reflection": {
+          "height": 56,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 95.296875,
+        "screenY": 351,
+        "scale": 0.9970561594202898
+      },
+      "draw": 7,
+      "ready": true,
+      "width": 512,
+      "height": 192,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "accordion/liquid/dark/black-dark-tint-02": {
+      "revision": 7,
+      "lens": {
+        "left": -8,
+        "top": -30,
+        "width": 256,
+        "height": 96,
+        "unit": 0.4666666666666667,
+        "cx": 77,
+        "cy": 58,
+        "hx": 69,
+        "hy": 28,
+        "radius": 999,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0.06666666666666667,
+          0.06666666666666667,
+          0.06666666666666667
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.8,
+        "borderWidth": 0.3,
+        "surface": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.10588235294117647
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "pointerLight": true,
+        "reflection": {
+          "height": 56,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.2,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 95.296875,
+        "screenY": 351,
+        "scale": 0.9970561594202898
+      },
+      "draw": 8,
+      "ready": true,
+      "width": 512,
+      "height": 192,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "accordion/liquid/dark/white-dark-zero": {
+      "revision": 8,
+      "lens": {
+        "left": -8,
+        "top": -30,
+        "width": 256,
+        "height": 96,
+        "unit": 0.4666666666666667,
+        "cx": 77,
+        "cy": 58,
+        "hx": 69,
+        "hy": 28,
+        "radius": 999,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "border": [
+          0,
+          0.4,
+          0.6
+        ],
+        "borderAlpha": 0.35,
+        "borderWidth": 2,
+        "outline": {
+          "color": [
+            0.12549019607843137,
+            0.6588235294117647,
+            0.5176470588235295
+          ],
+          "alpha": 0.65,
+          "width": 1.4
+        },
+        "surface": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.10588235294117647
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "pointerLight": true,
+        "reflection": {
+          "height": 56,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 95.296875,
+        "screenY": 351,
+        "scale": 0.9970561594202898
+      },
+      "draw": 9,
+      "ready": true,
+      "width": 512,
+      "height": 192,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "accordion/hybrid/light/default": {
+      "revision": 9,
+      "lens": {
+        "left": -27,
+        "top": -30,
+        "width": 256,
+        "height": 120,
+        "unit": 0.4666666666666667,
+        "cx": 96,
+        "cy": 58,
+        "hx": 69,
+        "hy": 28,
+        "radius": 999,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "border": [
+          0,
+          0,
+          0
+        ],
+        "borderAlpha": 0.08,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "face": {
+          "gamma": 1.4,
+          "lift": 0.5019607843137255,
+          "gain": 0.55,
+          "curve": 0.06,
+          "saturation": 1.2,
+          "shine": 0.29700000000000004,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "dark": false,
+          "follow": 1,
+          "bezel": 14,
+          "pull": 1,
+          "shadow": {
+            "y": 7,
+            "sigma": 2.2,
+            "alpha": 0.012
+          }
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 56,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0,
+          "blur": 10,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 95.296875,
+        "screenY": 351,
+        "scale": 0.9970561594202898
+      },
+      "draw": 10,
+      "ready": true,
+      "width": 512,
+      "height": 240,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "accordion/hybrid/light/black": {
+      "revision": 10,
+      "lens": {
+        "left": -27,
+        "top": -30,
+        "width": 256,
+        "height": 120,
+        "unit": 0.4666666666666667,
+        "cx": 96,
+        "cy": 58,
+        "hx": 69,
+        "hy": 28,
+        "radius": 999,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.79,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "face": {
+          "gamma": 0.8,
+          "lift": 0.11764705882352941,
+          "gain": 0.62,
+          "curve": 0.34,
+          "saturation": 1.3,
+          "shine": 0.41250000000000003,
+          "sheen": 0.0825,
+          "hairline": 0,
+          "hairlineCap": 0,
+          "dark": true,
+          "kitLight": 0.6,
+          "bezel": 14,
+          "pull": 1,
+          "shadow": {
+            "y": 7,
+            "sigma": 2.2,
+            "alpha": 0.012
+          }
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 56,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0,
+          "blur": 10,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 95.296875,
+        "screenY": 351,
+        "scale": 0.9970561594202898
+      },
+      "draw": 11,
+      "ready": true,
+      "width": 512,
+      "height": 240,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "accordion/hybrid/light/black-dark-tint-02": {
+      "revision": 11,
+      "lens": {
+        "left": -27,
+        "top": -30,
+        "width": 256,
+        "height": 120,
+        "unit": 0.4666666666666667,
+        "cx": 96,
+        "cy": 58,
+        "hx": 69,
+        "hy": 28,
+        "radius": 999,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0.06666666666666667,
+          0.06666666666666667,
+          0.06666666666666667
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.8,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "face": {
+          "gamma": 0.8,
+          "lift": 0.11764705882352941,
+          "gain": 0.62,
+          "curve": 0.34,
+          "saturation": 1.3,
+          "shine": 0.41250000000000003,
+          "sheen": 0.0825,
+          "hairline": 0,
+          "hairlineCap": 0,
+          "dark": true,
+          "kitLight": 0.2,
+          "bezel": 14,
+          "pull": 1,
+          "shadow": {
+            "y": 7,
+            "sigma": 2.2,
+            "alpha": 0.012
+          }
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 56,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0,
+          "blur": 10,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 95.296875,
+        "screenY": 351,
+        "scale": 0.9970561594202898
+      },
+      "draw": 12,
+      "ready": true,
+      "width": 512,
+      "height": 240,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "accordion/hybrid/light/white-dark-zero": {
+      "revision": 12,
+      "lens": {
+        "left": -27,
+        "top": -30,
+        "width": 256,
+        "height": 120,
+        "unit": 0.4666666666666667,
+        "cx": 96,
+        "cy": 58,
+        "hx": 69,
+        "hy": 28,
+        "radius": 999,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "border": [
+          0,
+          0.4,
+          0.6
+        ],
+        "borderAlpha": 0.35,
+        "borderWidth": 2,
+        "outline": {
+          "color": [
+            0.12549019607843137,
+            0.6588235294117647,
+            0.5176470588235295
+          ],
+          "alpha": 0.65,
+          "width": 1.4
+        },
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "face": {
+          "gamma": 1.4,
+          "lift": 0.5019607843137255,
+          "gain": 0.55,
+          "curve": 0.06,
+          "saturation": 1.2,
+          "shine": 0.29700000000000004,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "dark": false,
+          "follow": 1,
+          "bezel": 14,
+          "pull": 1,
+          "shadow": {
+            "y": 7,
+            "sigma": 2.2,
+            "alpha": 0.012
+          }
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 56,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0,
+          "blur": 10,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 95.296875,
+        "screenY": 351,
+        "scale": 0.9970561594202898
+      },
+      "draw": 13,
+      "ready": true,
+      "width": 512,
+      "height": 240,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "accordion/frosted/light/default": {
+      "revision": 13,
+      "lens": {
+        "left": -27,
+        "top": -30,
+        "width": 256,
+        "height": 120,
+        "unit": 0.4666666666666667,
+        "cx": 96,
+        "cy": 58,
+        "hx": 69,
+        "hy": 28,
+        "radius": 999,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "border": [
+          0,
+          0,
+          0
+        ],
+        "borderAlpha": 0.08,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "face": {
+          "gamma": 1.4,
+          "lift": 0.5019607843137255,
+          "gain": 0.55,
+          "curve": 0.06,
+          "saturation": 1.2,
+          "shine": 0.198,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "dark": false,
+          "bezel": 14,
+          "pull": 1,
+          "shadow": {
+            "y": 7,
+            "sigma": 2.2,
+            "alpha": 0.012
+          }
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 56,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0,
+          "blur": 10,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 95.296875,
+        "screenY": 351,
+        "scale": 0.9970561594202898
+      },
+      "draw": 14,
+      "ready": true,
+      "width": 512,
+      "height": 240,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "accordion/frosted/light/black": {
+      "revision": 14,
+      "lens": {
+        "left": -27,
+        "top": -30,
+        "width": 256,
+        "height": 120,
+        "unit": 0.4666666666666667,
+        "cx": 96,
+        "cy": 58,
+        "hx": 69,
+        "hy": 28,
+        "radius": 999,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.79,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "face": {
+          "gamma": 0.8,
+          "lift": 0.11764705882352941,
+          "gain": 0.83,
+          "curve": 0.405,
+          "saturation": 1.3,
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "dark": true,
+          "bezel": 14,
+          "pull": 1,
+          "shadow": {
+            "y": 7,
+            "sigma": 2.2,
+            "alpha": 0.012
+          }
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 56,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0,
+          "blur": 10,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 95.296875,
+        "screenY": 351,
+        "scale": 0.9970561594202898
+      },
+      "draw": 15,
+      "ready": true,
+      "width": 512,
+      "height": 240,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "accordion/frosted/light/black-dark-tint-02": {
+      "revision": 15,
+      "lens": {
+        "left": -27,
+        "top": -30,
+        "width": 256,
+        "height": 120,
+        "unit": 0.4666666666666667,
+        "cx": 96,
+        "cy": 58,
+        "hx": 69,
+        "hy": 28,
+        "radius": 999,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0.06666666666666667,
+          0.06666666666666667,
+          0.06666666666666667
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.8,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "face": {
+          "gamma": 0.8,
+          "lift": 0.11764705882352941,
+          "gain": 0.83,
+          "curve": 0.405,
+          "saturation": 1.3,
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "dark": true,
+          "bezel": 14,
+          "pull": 1,
+          "shadow": {
+            "y": 7,
+            "sigma": 2.2,
+            "alpha": 0.012
+          }
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 56,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0,
+          "blur": 10,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 95.296875,
+        "screenY": 351,
+        "scale": 0.9970561594202898
+      },
+      "draw": 16,
+      "ready": true,
+      "width": 512,
+      "height": 240,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "accordion/frosted/light/white-dark-zero": {
+      "revision": 16,
+      "lens": {
+        "left": -27,
+        "top": -30,
+        "width": 256,
+        "height": 120,
+        "unit": 0.4666666666666667,
+        "cx": 96,
+        "cy": 58,
+        "hx": 69,
+        "hy": 28,
+        "radius": 999,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "border": [
+          0,
+          0.4,
+          0.6
+        ],
+        "borderAlpha": 0.35,
+        "borderWidth": 2,
+        "outline": {
+          "color": [
+            0.12549019607843137,
+            0.6588235294117647,
+            0.5176470588235295
+          ],
+          "alpha": 0.65,
+          "width": 1.4
+        },
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "face": {
+          "gamma": 1.4,
+          "lift": 0.5019607843137255,
+          "gain": 0.55,
+          "curve": 0.06,
+          "saturation": 1.2,
+          "shine": 0.198,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "dark": false,
+          "bezel": 14,
+          "pull": 1,
+          "shadow": {
+            "y": 7,
+            "sigma": 2.2,
+            "alpha": 0.012
+          }
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 56,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0,
+          "blur": 10,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 95.296875,
+        "screenY": 351,
+        "scale": 0.9970561594202898
+      },
+      "draw": 17,
+      "ready": true,
+      "width": 512,
+      "height": 240,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "toast/liquid/light/default": {
+      "revision": 1,
+      "lens": {
+        "left": -15,
+        "top": -34,
+        "width": 388,
+        "height": 96,
+        "unit": 0.4083333333333333,
+        "cx": 194,
+        "cy": 57.5,
+        "hx": 180,
+        "hy": 24.5,
+        "radius": 22,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 1,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.198,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 49,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 197,
+        "screenY": 40.625,
+        "scale": 1
+      },
+      "draw": 2,
+      "ready": true,
+      "width": 776,
+      "height": 192,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "toast/liquid/light/black": {
+      "revision": 2,
+      "lens": {
+        "left": -15,
+        "top": -34,
+        "width": 388,
+        "height": 96,
+        "unit": 0.4083333333333333,
+        "cx": 194,
+        "cy": 57.5,
+        "hx": 180,
+        "hy": 24.5,
+        "radius": 22,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "borderAlpha": 1,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 49,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 197,
+        "screenY": 40.625,
+        "scale": 1
+      },
+      "draw": 3,
+      "ready": true,
+      "width": 776,
+      "height": 192,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "toast/liquid/light/black-dark-tint-02": {
+      "revision": 3,
+      "lens": {
+        "left": -15,
+        "top": -34,
+        "width": 388,
+        "height": 96,
+        "unit": 0.4083333333333333,
+        "cx": 194,
+        "cy": 57.5,
+        "hx": 180,
+        "hy": 24.5,
+        "radius": 22,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0.06666666666666667,
+          0.06666666666666667,
+          0.06666666666666667
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.8,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 49,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.2,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 197,
+        "screenY": 40.625,
+        "scale": 1
+      },
+      "draw": 4,
+      "ready": true,
+      "width": 776,
+      "height": 192,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "toast/liquid/light/white-dark-zero": {
+      "revision": 4,
+      "lens": {
+        "left": -15,
+        "top": -34,
+        "width": 388,
+        "height": 96,
+        "unit": 0.4083333333333333,
+        "cx": 194,
+        "cy": 57.5,
+        "hx": 180,
+        "hy": 24.5,
+        "radius": 22,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "border": [
+          0,
+          0.4,
+          0.6
+        ],
+        "borderAlpha": 0.35,
+        "borderWidth": 2,
+        "outline": {
+          "color": [
+            0.12549019607843137,
+            0.6588235294117647,
+            0.5176470588235295
+          ],
+          "alpha": 0.65,
+          "width": 1.4
+        },
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.198,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 49,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 197,
+        "screenY": 40.625,
+        "scale": 1
+      },
+      "draw": 5,
+      "ready": true,
+      "width": 776,
+      "height": 192,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "toast/liquid/dark/default": {
+      "revision": 5,
+      "lens": {
+        "left": -15,
+        "top": -34,
+        "width": 388,
+        "height": 96,
+        "unit": 0.4083333333333333,
+        "cx": 194,
+        "cy": 57.5,
+        "hx": 180,
+        "hy": 24.5,
+        "radius": 22,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "borderAlpha": 1,
+        "borderWidth": 0.3,
+        "surface": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.10588235294117647
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 49,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 197,
+        "screenY": 40.625,
+        "scale": 1
+      },
+      "draw": 6,
+      "ready": true,
+      "width": 776,
+      "height": 192,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "toast/liquid/dark/black": {
+      "revision": 6,
+      "lens": {
+        "left": -15,
+        "top": -34,
+        "width": 388,
+        "height": 96,
+        "unit": 0.4083333333333333,
+        "cx": 194,
+        "cy": 57.5,
+        "hx": 180,
+        "hy": 24.5,
+        "radius": 22,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "borderAlpha": 1,
+        "borderWidth": 0.3,
+        "surface": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.10588235294117647
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 49,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 197,
+        "screenY": 40.625,
+        "scale": 1
+      },
+      "draw": 7,
+      "ready": true,
+      "width": 776,
+      "height": 192,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "toast/liquid/dark/black-dark-tint-02": {
+      "revision": 7,
+      "lens": {
+        "left": -15,
+        "top": -34,
+        "width": 388,
+        "height": 96,
+        "unit": 0.4083333333333333,
+        "cx": 194,
+        "cy": 57.5,
+        "hx": 180,
+        "hy": 24.5,
+        "radius": 22,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0.06666666666666667,
+          0.06666666666666667,
+          0.06666666666666667
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.8,
+        "borderWidth": 0.3,
+        "surface": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.10588235294117647
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 49,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.2,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 197,
+        "screenY": 40.625,
+        "scale": 1
+      },
+      "draw": 8,
+      "ready": true,
+      "width": 776,
+      "height": 192,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "toast/liquid/dark/white-dark-zero": {
+      "revision": 8,
+      "lens": {
+        "left": -15,
+        "top": -34,
+        "width": 388,
+        "height": 96,
+        "unit": 0.4083333333333333,
+        "cx": 194,
+        "cy": 57.5,
+        "hx": 180,
+        "hy": 24.5,
+        "radius": 22,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "border": [
+          0,
+          0.4,
+          0.6
+        ],
+        "borderAlpha": 0.35,
+        "borderWidth": 2,
+        "outline": {
+          "color": [
+            0.12549019607843137,
+            0.6588235294117647,
+            0.5176470588235295
+          ],
+          "alpha": 0.65,
+          "width": 1.4
+        },
+        "surface": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.10588235294117647
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "frame": {
+          "shine": 0.198,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "body": 1
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 49,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0.6,
+          "blur": 10.25,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 197,
+        "screenY": 40.625,
+        "scale": 1
+      },
+      "draw": 9,
+      "ready": true,
+      "width": 776,
+      "height": 192,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "toast/hybrid/light/default": {
+      "revision": 9,
+      "lens": {
+        "left": -28,
+        "top": -38,
+        "width": 414,
+        "height": 120,
+        "unit": 0.4083333333333333,
+        "cx": 207,
+        "cy": 61.5,
+        "hx": 180,
+        "hy": 24.5,
+        "radius": 22,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 1,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "face": {
+          "gamma": 1.4,
+          "lift": 0.5019607843137255,
+          "gain": 0.55,
+          "curve": 0.06,
+          "saturation": 1.2,
+          "shine": 0.29700000000000004,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "dark": false,
+          "follow": 1,
+          "bezel": 12.25,
+          "pull": 1,
+          "shadow": {
+            "y": 7,
+            "sigma": 2.2,
+            "alpha": 0.012
+          }
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 49,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0,
+          "blur": 10,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 197,
+        "screenY": 40.625,
+        "scale": 1
+      },
+      "draw": 10,
+      "ready": true,
+      "width": 828,
+      "height": 240,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "toast/hybrid/light/black": {
+      "revision": 10,
+      "lens": {
+        "left": -28,
+        "top": -38,
+        "width": 414,
+        "height": 120,
+        "unit": 0.4083333333333333,
+        "cx": 207,
+        "cy": 61.5,
+        "hx": 180,
+        "hy": 24.5,
+        "radius": 22,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "borderAlpha": 1,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "face": {
+          "gamma": 0.8,
+          "lift": 0.11764705882352941,
+          "gain": 0.62,
+          "curve": 0.34,
+          "saturation": 1.3,
+          "shine": 0.41250000000000003,
+          "sheen": 0.0825,
+          "hairline": 0,
+          "hairlineCap": 0,
+          "dark": true,
+          "kitLight": 0.6,
+          "bezel": 12.25,
+          "pull": 1,
+          "shadow": {
+            "y": 7,
+            "sigma": 2.2,
+            "alpha": 0.012
+          }
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 49,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0,
+          "blur": 10,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 197,
+        "screenY": 40.625,
+        "scale": 1
+      },
+      "draw": 11,
+      "ready": true,
+      "width": 828,
+      "height": 240,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "toast/hybrid/light/black-dark-tint-02": {
+      "revision": 11,
+      "lens": {
+        "left": -28,
+        "top": -38,
+        "width": 414,
+        "height": 120,
+        "unit": 0.4083333333333333,
+        "cx": 207,
+        "cy": 61.5,
+        "hx": 180,
+        "hy": 24.5,
+        "radius": 22,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0.06666666666666667,
+          0.06666666666666667,
+          0.06666666666666667
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.8,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "face": {
+          "gamma": 0.8,
+          "lift": 0.11764705882352941,
+          "gain": 0.62,
+          "curve": 0.34,
+          "saturation": 1.3,
+          "shine": 0.41250000000000003,
+          "sheen": 0.0825,
+          "hairline": 0,
+          "hairlineCap": 0,
+          "dark": true,
+          "kitLight": 0.2,
+          "bezel": 12.25,
+          "pull": 1,
+          "shadow": {
+            "y": 7,
+            "sigma": 2.2,
+            "alpha": 0.012
+          }
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 49,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0,
+          "blur": 10,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 197,
+        "screenY": 40.625,
+        "scale": 1
+      },
+      "draw": 12,
+      "ready": true,
+      "width": 828,
+      "height": 240,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "toast/hybrid/light/white-dark-zero": {
+      "revision": 12,
+      "lens": {
+        "left": -28,
+        "top": -38,
+        "width": 414,
+        "height": 120,
+        "unit": 0.4083333333333333,
+        "cx": 207,
+        "cy": 61.5,
+        "hx": 180,
+        "hy": 24.5,
+        "radius": 22,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "border": [
+          0,
+          0.4,
+          0.6
+        ],
+        "borderAlpha": 0.35,
+        "borderWidth": 2,
+        "outline": {
+          "color": [
+            0.12549019607843137,
+            0.6588235294117647,
+            0.5176470588235295
+          ],
+          "alpha": 0.65,
+          "width": 1.4
+        },
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "face": {
+          "gamma": 1.4,
+          "lift": 0.5019607843137255,
+          "gain": 0.55,
+          "curve": 0.06,
+          "saturation": 1.2,
+          "shine": 0.29700000000000004,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "dark": false,
+          "follow": 1,
+          "bezel": 12.25,
+          "pull": 1,
+          "shadow": {
+            "y": 7,
+            "sigma": 2.2,
+            "alpha": 0.012
+          }
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 49,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0,
+          "blur": 10,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 197,
+        "screenY": 40.625,
+        "scale": 1
+      },
+      "draw": 13,
+      "ready": true,
+      "width": 828,
+      "height": 240,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "toast/frosted/light/default": {
+      "revision": 13,
+      "lens": {
+        "left": -28,
+        "top": -38,
+        "width": 414,
+        "height": 120,
+        "unit": 0.4083333333333333,
+        "cx": 207,
+        "cy": 61.5,
+        "hx": 180,
+        "hy": 24.5,
+        "radius": 22,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 1,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "face": {
+          "gamma": 1.4,
+          "lift": 0.5019607843137255,
+          "gain": 0.55,
+          "curve": 0.06,
+          "saturation": 1.2,
+          "shine": 0.198,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "dark": false,
+          "bezel": 12.25,
+          "pull": 1,
+          "shadow": {
+            "y": 7,
+            "sigma": 2.2,
+            "alpha": 0.012
+          }
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 49,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0,
+          "blur": 10,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 197,
+        "screenY": 40.625,
+        "scale": 1
+      },
+      "draw": 14,
+      "ready": true,
+      "width": 828,
+      "height": 240,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    },
+    "toast/frosted/light/black": {
+      "revision": 14,
+      "lens": {
+        "left": -28,
+        "top": -38,
+        "width": 414,
+        "height": 120,
+        "unit": 0.4083333333333333,
+        "cx": 207,
+        "cy": 61.5,
+        "hx": 180,
+        "hy": 24.5,
+        "radius": 22,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "borderAlpha": 1,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "face": {
+          "gamma": 0.8,
+          "lift": 0.11764705882352941,
+          "gain": 0.83,
+          "curve": 0.405,
+          "saturation": 1.3,
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "dark": true,
+          "bezel": 12.25,
+          "pull": 1,
+          "shadow": {
+            "y": 7,
+            "sigma": 2.2,
+            "alpha": 0.012
+          }
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 49,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0,
+          "blur": 10,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 197,
+        "screenY": 40.625,
+        "scale": 1
+      },
+      "draw": 15,
+      "ready": true,
+      "width": 828,
+      "height": 240,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "toast/frosted/light/black-dark-tint-02": {
+      "revision": 15,
+      "lens": {
+        "left": -28,
+        "top": -38,
+        "width": 414,
+        "height": 120,
+        "unit": 0.4083333333333333,
+        "cx": 207,
+        "cy": 61.5,
+        "hx": 180,
+        "hy": 24.5,
+        "radius": 22,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          0.06666666666666667,
+          0.06666666666666667,
+          0.06666666666666667
+        ],
+        "border": [
+          1,
+          1,
+          1
+        ],
+        "borderAlpha": 0.8,
+        "borderWidth": 0.3,
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "face": {
+          "gamma": 0.8,
+          "lift": 0.11764705882352941,
+          "gain": 0.83,
+          "curve": 0.405,
+          "saturation": 1.3,
+          "shine": 0.275,
+          "sheen": 0.0825,
+          "hairline": 0.46,
+          "hairlineCap": 0,
+          "dark": true,
+          "bezel": 12.25,
+          "pull": 1,
+          "shadow": {
+            "y": 7,
+            "sigma": 2.2,
+            "alpha": 0.012
+          }
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 49,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0,
+          "blur": 10,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 197,
+        "screenY": 40.625,
+        "scale": 1
+      },
+      "draw": 16,
+      "ready": true,
+      "width": 828,
+      "height": 240,
+      "color": "rgb(255, 255, 255)",
+      "tone": "dark",
+      "css": ""
+    },
+    "toast/frosted/light/white-dark-zero": {
+      "revision": 16,
+      "lens": {
+        "left": -28,
+        "top": -38,
+        "width": 414,
+        "height": 120,
+        "unit": 0.4083333333333333,
+        "cx": 207,
+        "cy": 61.5,
+        "hx": 180,
+        "hy": 24.5,
+        "radius": 22,
+        "bodyX": 0,
+        "bevel": 50.4,
+        "band": 12.347999999999997,
+        "shadow": 0,
+        "shadowSoftness": 20.4,
+        "shadowOffset": 11,
+        "strength": 0.0001,
+        "tune": {
+          "bendCurve": 12,
+          "bendDepth": 0.7,
+          "saturation": 1.5,
+          "frostEdge": 1.15
+        },
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "border": [
+          0,
+          0.4,
+          0.6
+        ],
+        "borderAlpha": 0.35,
+        "borderWidth": 2,
+        "outline": {
+          "color": [
+            0.12549019607843137,
+            0.6588235294117647,
+            0.5176470588235295
+          ],
+          "alpha": 0.65,
+          "width": 1.4
+        },
+        "surface": [
+          1,
+          1,
+          1
+        ],
+        "edgeClear": 0.2,
+        "cursorLight": false,
+        "face": {
+          "gamma": 1.4,
+          "lift": 0.5019607843137255,
+          "gain": 0.55,
+          "curve": 0.06,
+          "saturation": 1.2,
+          "shine": 0.198,
+          "sheen": 0.099,
+          "hairline": 0.38,
+          "hairlineCap": 0.3,
+          "dark": false,
+          "bezel": 12.25,
+          "pull": 1,
+          "shadow": {
+            "y": 7,
+            "sigma": 2.2,
+            "alpha": 0.012
+          }
+        },
+        "pointerLight": true,
+        "reflection": {
+          "height": 49,
+          "live": false,
+          "paint": "[function]"
+        },
+        "refraction": {
+          "paint": "[function]",
+          "refract": 44,
+          "magnify": 0,
+          "dispersion": 0,
+          "blurCenter": 0.35,
+          "blurEdge": 2.2,
+          "frost": 0,
+          "blur": 10,
+          "blurMix": 0.89,
+          "radial": 0.065
+        },
+        "screenX": 197,
+        "screenY": 40.625,
+        "scale": 1
+      },
+      "draw": 17,
+      "ready": true,
+      "width": 828,
+      "height": 240,
+      "color": "oklch(0.205 0 none)",
+      "tone": "light",
+      "css": ""
+    }
+  },
+  "errors": [],
+  "console": [],
+  "glErrors": []
+}

@@ -1,0 +1,344 @@
+diff --git a/src/components/GlassInput.vue b/src/components/GlassInput.vue
+index c96bc08..9270ca1 100644
+--- a/src/components/GlassInput.vue
++++ b/src/components/GlassInput.vue
+@@ -1,7 +1,7 @@
+ <script setup lang="ts">
+ import type { GlassSurface } from './upstream/glass-surface'
+ // Liquid Glass UI, MIT. Original field glass, clear droplet and shake from glass-input.tsx.
+-import { Field, FieldError, FieldLabel } from '@ui-sdk/vue/field'
++import { Field, FieldError, FieldLabel, type ValidityKey } from '@ui-sdk/vue/field'
+ import { Input, InputGroup, createInputController } from '@ui-sdk/vue/input'
+ import { computed, shallowRef, useAttrs, watch, type InputHTMLAttributes } from 'vue'
+ import GlassLayer from './upstream/GlassLayer.vue'
+@@ -10,6 +10,7 @@ import type { GlassMaterial, GlassOptics } from './upstream/layer'
+ import { APART, INPUT_ERROR, INPUT_SHAKE, OPTICS, ease, fallback, now, reduced, sizes, type GlassInputSize } from './upstream/input-motion'
+ 
+ defineOptions({ inheritAttrs: false })
++export type GlassInputErrorMessages = Partial<Record<ValidityKey, string>>
+ // Type native attributes and listeners without declaring them as runtime props.
+ // They need to stay in $attrs so Vue can forward additions and removals.
+ // Avoid expanding Vue's large autocomplete union in defineProps.
+@@ -23,8 +24,12 @@ interface Props extends /* @vue-ignore */ NativeAttrs {
+   disabled?: boolean; required?: boolean; readOnly?: boolean; readonly?: boolean; size?: GlassInputSize;
+   clearable?: boolean; clearLabel?: string; shake?: boolean; material?: GlassMaterial; tint?: number; blur?: number; optics?: GlassOptics;
+   inputClass?: string;
++  errorMessages?: GlassInputErrorMessages
++  errorHideAfter?: number
++  errorClass?: string
+ }
+ const props = withDefaults(defineProps<Props>(), { type: 'text', size: 'md', clearable: true, clearLabel: '清空', shake: true, material: 'clear' })
++const emit = defineEmits<{ errorShownChange: [shown: boolean] }>()
+ const model = defineModel<string>({ required: true })
+ const attrs = useAttrs()
+ function nativeAttrs() {
+@@ -39,22 +44,66 @@ const glass = computed(() => ({ ...OPTICS, ...props.optics, dark: { ...OPTICS.da
+ const out = computed(() => props.clearable && model.value !== '' && !props.disabled && !isReadOnly.value)
+ const host = shallowRef<HTMLElement>()
+ const field = createInputController()
++// Native validation stays quiet until the first failed check. Keep the
++// accessible message independent of the animated pill and its timeout.
++const nativeError = shallowRef('')
++const message = computed(() => props.error || nativeError.value)
++function validate(input: HTMLInputElement) {
++  if (props.error || !input.willValidate || input.validity.valid) {
++    nativeError.value = ''
++    return
++  }
++  const messages = props.errorMessages
++  const match = messages && (Object.keys(messages) as ValidityKey[]).find(key => messages[key] && input.validity[key] === true)
++  nativeError.value = (match && messages[match]) || input.validationMessage
++}
++// Only track corrections and resets while a native error is outstanding.
++// A model write or a constraint change need not fire a DOM input event.
++watch(() => !!nativeError.value, (active, _, cleanup) => {
++  if (!active) return
++  const input = host.value?.querySelector<HTMLInputElement>('input.glass-input-native')
++  if (!input) return
++  const refresh = () => validate(input)
++  const stop = watch(() => [
++    model.value, props.error, props.type, props.required, props.disabled, isReadOnly.value,
++    attrs.pattern, attrs.minlength, attrs.maxlength, attrs.multiple, { ...props.errorMessages },
++  ], refresh, { flush: 'post' })
++  const reset = (event: Event) => {
++    if (event.target === input.form) {
++      queueMicrotask(() => { if (!event.defaultPrevented) nativeError.value = '' })
++    }
++  }
++  input.addEventListener('input', refresh)
++  input.ownerDocument.addEventListener('reset', reset, true)
++  cleanup(() => {
++    stop()
++    input.removeEventListener('input', refresh)
++    input.ownerDocument.removeEventListener('reset', reset, true)
++  })
++})
+ const pills = shallowRef<{ key: number; content: string; leaving: boolean }[]>([])
+-let born = -Infinity
++const showing = computed(() => pills.value.find(pill => !pill.leaving))
+ let nextPill = 0
+ 
+ function replace(content?: string) {
+-  if (content) born = performance.now()
+-  pills.value = [...pills.value.map(pill => pill.leaving ? pill : { ...pill, leaving: true }),
+-    ...(content ? [{ key: ++nextPill, content, leaving: false }] : [])]
++  const active = showing.value
++  if (active) {
++    // Browser messages can change on every keystroke. Keep the same DOM
++    // node and restart only its timeout, not the blur and spring animations.
++    const next = content ? { ...active, content } : { ...active, leaving: true }
++    pills.value = pills.value.map(pill => pill === active ? next : pill)
++  } else if (content) {
++    pills.value = [...pills.value, { key: ++nextPill, content, leaving: false }]
++  }
+ }
+-watch(() => props.error, (error) => {
+-  if (!error || performance.now() - born > 150) replace(error)
++watch([host, message], ([element, text]) => {
++  if (element) replace(text)
+ }, { flush: 'post' })
+-const showing = computed(() => pills.value.find(pill => !pill.leaving)?.key)
+-watch(showing, (key, _, cleanup) => {
+-  if (!key) return
+-  const id = setTimeout(() => { pills.value = pills.value.map(pill => pill.key === key ? { ...pill, leaving: true } : pill) }, INPUT_ERROR.hideAfter)
++watch(() => !!showing.value, shown => emit('errorShownChange', shown))
++watch([showing, () => props.errorHideAfter], ([pill, duration], _, cleanup) => {
++  if (!pill || duration === 0) return
++  const delay = duration != null && Number.isFinite(duration) && duration > 0 ? duration : INPUT_ERROR.hideAfter
++  const id = setTimeout(() => replace(), delay)
+   cleanup(() => clearTimeout(id))
+ })
+ function closePill(key: number) { pills.value = pills.value.filter(pill => pill.key !== key) }
+@@ -65,7 +114,7 @@ function clear(event: MouseEvent) {
+ }
+ 
+ watch([host, () => props.shake], ([element, shake], _, cleanup) => {
+-  const input = element?.querySelector('input')
++  const input = element?.querySelector<HTMLInputElement>('input.glass-input-native')
+   if (!element || !input) return
+   let running: Animation | undefined
+   const play = () => {
+@@ -83,7 +132,10 @@ watch([host, () => props.shake], ([element, shake], _, cleanup) => {
+   observer.observe(input, { attributes: true, attributeFilter: ['aria-invalid'] })
+   const failed = () => {
+     play()
+-    if (performance.now() - born > 100) replace(props.error || input.validationMessage)
++    const before = message.value
++    validate(input)
++    // A repeated submit must bring back an already timed-out message.
++    if (message.value === before) replace(message.value)
+   }
+   input.addEventListener('invalid', failed)
+   cleanup(() => {
+@@ -96,7 +148,7 @@ watch([host, () => props.shake], ([element, shake], _, cleanup) => {
+ 
+ <template>
+   <div ref="host" class="max-w-full">
+-    <Field :invalid="Boolean(error)" class="glass-input-field grid max-w-full grid-cols-1 gap-2">
++    <Field :invalid="message ? true : undefined" class="glass-input-field grid max-w-full grid-cols-1 gap-2">
+       <FieldLabel v-if="label" class="glass-input-label text-sm font-medium text-neutral-900 dark:text-white">
+         <!-- The SDK only discovers a custom control ID after mount. Link it during SSR too. -->
+         <template v-if="attrs.id" #render="{ props: labelProps }">
+@@ -127,10 +179,10 @@ watch([host, () => props.shake], ([element, shake], _, cleanup) => {
+           </button>
+         </template>
+       </InputGroup>
+-      <FieldError class="sr-only">{{ error }}</FieldError>
++      <FieldError class="sr-only">{{ message }}</FieldError>
+       <div class="relative h-0">
+         <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-1 z-10 grid justify-items-center">
+-          <ErrorPill v-for="pill in pills" :key="pill.key" :content="pill.content" :leaving="pill.leaving" @gone="closePill(pill.key)" />
++          <ErrorPill v-for="pill in pills" :key="pill.key" :class="errorClass" :content="pill.content" :leaving="pill.leaving" @gone="closePill(pill.key)" />
+         </div>
+       </div>
+     </Field>
+diff --git a/src/components/index.ts b/src/components/index.ts
+index ca0f845..59d2c51 100644
+--- a/src/components/index.ts
++++ b/src/components/index.ts
+@@ -22,7 +22,7 @@ export { default as GlassDialogFooter } from './GlassDialogFooter.vue'
+ export { default as GlassDialogClose } from './GlassDialogClose.vue'
+ export type { GlassDialogAction, GlassDialogVariant } from './dialog-context'
+ export { default as GlassDropdownMenu } from './GlassDropdownMenu.vue'
+-export { default as GlassInput } from './GlassInput.vue'
++export { default as GlassInput, type GlassInputErrorMessages } from './GlassInput.vue'
+ export {
+   GlassMenu, GlassMenuTrigger, GlassMenuContent, GlassMenuItem, GlassMenuCheckboxItem, GlassMenuRadioGroup,
+   GlassMenuRadioItem, GlassMenuGroup, GlassMenuLabel, GlassMenuShortcut, GlassMenuSeparator,
+diff --git a/src/components/upstream/GlassInputErrorPill.vue b/src/components/upstream/GlassInputErrorPill.vue
+index d411a02..73f98ed 100644
+--- a/src/components/upstream/GlassInputErrorPill.vue
++++ b/src/components/upstream/GlassInputErrorPill.vue
+@@ -36,5 +36,5 @@ watch(() => props.leaving, (leaving, _, cleanup) => {
+ }, { flush: 'post' })
+ </script>
+ <template>
+-  <span ref="element" class="[grid-area:1/1] rounded-full bg-[#CE2C3C1F] px-3.5 py-1.5 text-sm leading-5 tracking-[0.02em] whitespace-nowrap text-[#A12D39] backdrop-blur-[3px] dark:bg-[#FF5C6C29] dark:text-[#FFA3AC]">{{ content }}</span>
++  <span ref="element" class="[grid-area:1/1] min-w-0 max-w-full rounded-2xl bg-[#CE2C3C1F] px-3.5 py-1.5 text-center text-sm leading-5 tracking-[0.02em] [overflow-wrap:anywhere] text-[#A12D39] backdrop-blur-[3px] dark:bg-[#FF5C6C29] dark:text-[#FFA3AC]">{{ content }}</span>
+ </template>
+diff --git a/README.md b/README.md
+index e99f8c0..48b3eaa 100644
+--- a/README.md
++++ b/README.md
+@@ -102,6 +102,7 @@ const tint = computed(() => 1 - transparency.value / 100)
+ - [通知区域](src/site/examples/toast.vue)用 `aria-label` 命名，通过 `labels.close`、`labels.less` 和 `labels.clear` 翻译按钮。默认按 F6 进入或离开通知区域，独立队列可设置 `shortcut="F8"`。用 `pendingAnnouncement` 翻译异步操作的等待提示。
+ - [异步弹窗](src/site/examples/dialog-variants.vue)通过 `:confirm-action="save"` 等待保存。返回的 Promise 成功后关闭，失败时显示 `errorLabel` 并保留输入。双按钮空间不足时自动纵排。在 `#actions` 中组合 `GlassDialogFooter` 和 `GlassDialogClose` 可添加第三个操作，用 `variant="destructive"` 标记删除等危险操作。
+ - [邮箱输入框](src/site/examples/input.vue)支持 `autocomplete`、`inputmode`、`maxlength`、`aria-*` 等原生属性。用 `@focus`、`@input` 或 `@keydown` 接收原生事件，用 `v-model` 同步值。`class` 作用于玻璃外层，`inputClass` 作用于输入框。
++- [输入错误提示](src/site/examples/input-variants.vue)用 `errorMessages` 匹配原生校验类型，外部 `error` 优先。提示默认 2 秒后隐藏，设置 `:error-hide-after="0"` 可保持显示。用 `errorClass` 设置样式，监听 `@error-shown-change` 为提示留出空间。
+ - [可拖动的导航栏](src/site/examples/tab-bar.vue)支持图文、纯图标和纯文字。按住标签左右拖动，松手后再切换页面。可用 `v-model` 控制选择，或用 `defaultValue` 设置初始项。在默认插槽中为每项放置同值的 [GlassTabBarPanel](src/site/examples/tab-bar-variants.vue)，默认保留草稿和滚动位置，设置 `:keep-mounted="false"` 可在离开时卸载内容。
+ - [底部抽屉](src/site/examples/sheet.vue)用 `v-model:snap` 控制高度，`#footer` 固定底部操作。[通知中心](src/site/examples/sheet-variants.vue)将抽屉与滑动列表组合，支持五种退场动画。
+ - [单选表单](src/site/examples/radio.vue)用 `v-model` 绑定选中值，设为 `null` 即可清空。可传入 `options`，也可在[默认插槽](src/site/examples/radio-variants.vue)中使用 `GlassRadio`。
+diff --git a/README.en.md b/README.en.md
+index 2a055ee..a675fbd 100644
+--- a/README.en.md
++++ b/README.en.md
+@@ -102,6 +102,7 @@ The [catalog](https://www.liquidglass-vue.cn/components) covers 26 component gro
+ - Name the [toast region](src/site/examples/toast.vue) with `aria-label` and localize `labels.close`, `labels.less`, `labels.clear` and `pendingAnnouncement`. F6 enters or leaves the region by default. Give separate queues distinct shortcuts such as `shortcut="F8"`.
+ - [Async dialogs](src/site/examples/dialog-variants.vue) use `:confirm-action="save"` to close when a Promise resolves. Rejection keeps the input and shows `errorLabel`. Two buttons stack when space runs out. Use `GlassDialogFooter` and `GlassDialogClose` in `#actions` to add a third action and mark destructive choices with `variant="destructive"`.
+ - The [email input](src/site/examples/input.vue) accepts native attributes such as `autocomplete`, `inputmode`, `maxlength` and `aria-*`. Listen for native events with `@focus`, `@input` or `@keydown` and bind the value with `v-model`. Use `class` for the glass and `inputClass` for the input.
++- [Input errors](src/site/examples/input-variants.vue) use `errorMessages` to match native validity flags. An external `error` takes priority. The pill hides after two seconds by default. Set `:error-hide-after="0"` to keep it visible, style it with `errorClass`, and listen for `@error-shown-change` to make room for it.
+ - [Draggable tab bar](src/site/examples/tab-bar.vue) supports icons, text, or both. Drag to preview and release to switch views. Control selection with `v-model` or set an initial `defaultValue`. Add a matching [GlassTabBarPanel](src/site/examples/tab-bar-variants.vue) for each item in the default slot. Panels retain drafts and scroll positions by default. Use `:keep-mounted="false"` to unmount content on exit.
+ - [Bottom sheet](src/site/examples/sheet.vue) uses `v-model:snap` to control height and `#footer` to pin actions. The [notification center](src/site/examples/sheet-variants.vue) combines a sheet with a swipe list and five exit animations.
+ - [Radio group](src/site/examples/radio.vue) binds the selection with `v-model`. Set it to `null` to clear it. Pass `options` or place `GlassRadio` components in the [default slot](src/site/examples/radio-variants.vue).
+diff --git a/public/skills/liquidglass-vue/SKILL.md b/public/skills/liquidglass-vue/SKILL.md
+index 9c0deb1..ef73876 100644
+--- a/public/skills/liquidglass-vue/SKILL.md
++++ b/public/skills/liquidglass-vue/SKILL.md
+@@ -32,6 +32,7 @@ Read the [documentation index](https://www.liquidglass-vue.cn/llms.txt). Follow
+ - Use `GlassCarousel` with `bend` for WebGL2 edge refraction of static slides. Set `bend.split` to 0 to remove color separation. The `fade` option takes `edge` and `blur`. Leave bend off for a lightweight fade-only carousel.
+ - Translate `GlassAccordion` controls with `labels.previous`, `labels.next` and `labels.close`. Give each `GlassToaster` an accessible region name, localized `labels.close`, `labels.less`, `labels.clear` and `pendingAnnouncement`. F6 focuses notifications by default. Use distinct shortcuts for separate queues.
+ - Use `GlassInput` for a form field or `GlassSearch` for results grouped by category.
++- Use `GlassInput` with `errorMessages` to localize native validity flags such as `valueMissing` and `typeMismatch`. Clear external `error` messages in your app. Use `:error-hide-after="0"` to keep the error visible and `@error-shown-change` to make room below the field.
+ - Use `GlassSwipeList` for rows with swipe actions. Keep item IDs stable and remove an item in the parent's `@action` handler to trigger its exit. Set `exit-animation` to `particles` (default), `slide`, `scale`, `fold`, or `liquid`. Keep the list mounted when clearing the last item.
+ - Use `GlassRadioGroup` for a single choice from a short list. Bind a string or `null` with `v-model` and supply `options` or slotted `GlassRadio` items with unique string values. Set `name` for native form submission.
+ - Use `GlassSheet` for a bottom sheet with independently scrollable content and optional pinned actions in `#footer`. Provide a `title`, bind visibility with `v-model`, and optionally bind `v-model:snap` to a height fraction from `snapPoints` (for example, `0.6`). The handle controls height. Use `tempo="quick"` for 2× speed or set `speed` to a multiplier from 0.5 to 3. Set `:show-close="false"` to hide the default close button. If `dismissible` is also false, provide a keyboard-accessible close action.
+diff --git a/src/site/component-updates.ts b/src/site/component-updates.ts
+index 817075a..744509d 100644
+--- a/src/site/component-updates.ts
++++ b/src/site/component-updates.ts
+@@ -15,6 +15,16 @@ export function componentUpdateKey(update: ComponentUpdate) {
+ 
+ // One record per component change, shared by the component docs and the site changelog.
+ export const componentUpdates: readonly ComponentUpdate[] = [
++  {
++    component: 'input',
++    version: 'unreleased',
++    date: '2026-12-27',
++    title: ['输入框可按校验类型显示错误并设置停留时间', 'Match input errors and set how long they stay visible'],
++    description: [
++      '可为必填、邮箱格式等错误分别设置文案，设为常驻或定时隐藏，并监听提示显隐。提示隐藏后，读屏软件仍能读取当前错误。',
++      'Set separate messages for missing values and invalid formats, keep the pill visible or set a timeout, and listen for visibility changes. Screen readers retain the current error after the pill disappears.',
++    ],
++  },
+   {
+     component: 'carousel',
+     version: 'unreleased',
+diff --git a/src/site/component-docs.ts b/src/site/component-docs.ts
+index 0f5ab9c..e4716cf 100644
+--- a/src/site/component-docs.ts
++++ b/src/site/component-docs.ts
+@@ -372,6 +372,7 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
+     ],
+   },
+   input: {
++    example: t('常驻错误提示与用户名检查', 'Persistent errors and username availability'),
+     use: t('用于邮箱、用户名等短文本。直接传入原生输入属性并监听事件。示例用 autocomplete 和 inputmode 提示邮箱输入，按 Esc 清空，输入法组字期间保留内容。用 error 传入校验结果，start 和 end 可补充单位或图标。', 'Use for short fields such as email addresses or usernames. Pass native attributes and event listeners directly. The example sets autocomplete and inputmode for email and clears on Escape unless an IME composition is in progress. Use error for validation and start or end for units or icons.'),
+     accessibility: [t('用 label 命名输入框，与错误文字一起告知如何修改。placeholder 用来举例。', 'Use label to name the field and error text to explain how to fix it. Use placeholder for an example.'), t('清空按钮应有可读名称。需要必填或只读时使用相应属性。', 'Give the clear button a readable name. Use the corresponding props for required or read-only fields.')],
+     api: [
+@@ -380,7 +381,10 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
+       ['type', 'text | email | password | search | tel | url', t('原生文本输入类型，默认 text。', 'Native text input type. Defaults to text.')],
+       ['id / autocomplete / inputmode / maxlength / pattern', 'InputHTMLAttributes', t('原生属性直接传给 input，包括 aria-*、data-* 和 style。class 仍作用于玻璃外层，inputClass 设置输入框样式。值由 v-model 管理。', 'Native attributes go to the input, including aria-*, data-* and style. class styles the glass and inputClass styles the input. Bind the value with v-model.')],
+       ['@input / @change / @focus / @blur / @keydown', 'DOM events', t('监听器绑定到原生 input，接收浏览器事件。要跟踪清空按钮等引起的值变化，请监听 update:modelValue。', 'Listeners receive browser events from the input. Use update:modelValue for value changes including the clear button.')],
+-      ['error / shake', 'string / boolean', t('错误信息与抖动反馈。', 'Error message and shake feedback.')],
++      ['error / shake', 'string / boolean', t('error 立即显示外部错误，优先于原生提示。由调用方清除，不改变原生表单的有效性。shake 默认开启，减少动态效果时不抖动。', 'An external error appears immediately and takes priority. Clear it in your app. It leaves native form validity unchanged. Shake is on by default and respects reduced motion.')],
++      ['errorMessages', 'GlassInputErrorMessages', t('按原生校验标志提供文案，如 valueMissing、typeMismatch、patternMismatch 和 customError。校验失败后按对象键顺序取首条匹配文案，未命中时使用浏览器提示。', 'Provide messages for native validity flags such as valueMissing, typeMismatch, patternMismatch and customError. After validation fails, the first match in key order wins. Otherwise the browser supplies the message.')],
++      ['errorHideAfter / errorClass', 'number / string', t('提示默认停留 2000 毫秒。设为 0 可保留到错误解除。自动隐藏后辅助技术仍能读取错误，再次提交会重新显示。errorClass 设置提示样式。', 'The pill stays for 2000 ms by default. Use 0 to keep it until the error clears. The accessible message survives the timeout. A failed resubmission brings the pill back. Use errorClass to style it.')],
++      ['@error-shown-change', '(shown: boolean) => void', t('提示进入时收到 true，开始退出时收到 false。替换文案不会重复通知。提示不占布局高度，可据此给下方内容留出空间。', 'Emits true on entry and false when dismissal begins. Replacing the text keeps the current visibility. The pill floats below the field, so you can use this event to make room for it.')],
+       ['disabled / required / readOnly', 'boolean', t('禁用、必填和只读。也支持原生 readonly 写法。', 'Disabled, required, and read-only states. The native readonly spelling also works.')],
+       ['clearable / clearLabel', 'boolean / string', t('清空按钮及其语义标签。', 'Clear button visibility and accessible label.')],
+       ['size / material / tint / blur / optics / inputClass', 'size / GlassMaterial / number / number / GlassOptics / string', t('控制尺寸、外观及原生输入框样式。', 'Size, appearance, and styles for the native input.')],
+diff --git a/src/site/component-examples.ts b/src/site/component-examples.ts
+index 3f7ae8c..ea56600 100644
+--- a/src/site/component-examples.ts
++++ b/src/site/component-examples.ts
+@@ -8,7 +8,7 @@ const surfaceExamples = new Set([
+   'button', 'action-button', 'tab-bar', 'tabs', 'thinking-orbs', 'slide-to-confirm',
+   'swipe-list', 'card', 'carousel', 'select', 'button-group', 'dropdown-menu',
+   'popover', 'menu', 'search', 'input', 'sheet', 'accordion', 'toast',
+-  'select-variants', 'select-uncontrolled', 'button-group-variants', 'swipe-list-variants', 'tab-bar-variants',
++  'select-variants', 'select-uncontrolled', 'input-variants', 'button-group-variants', 'swipe-list-variants', 'tab-bar-variants',
+ ])
+ 
+ export const componentExamples = Object.fromEntries(Object.entries(previews).map(([path, load]) => {
+diff --git a/src/site/ExamplePanel.vue b/src/site/ExamplePanel.vue
+index 86d30a2..dd87831 100644
+--- a/src/site/ExamplePanel.vue
++++ b/src/site/ExamplePanel.vue
+@@ -87,9 +87,9 @@ async function tabKeys(event: KeyboardEvent) {
+     <div v-show="activeTab === 'preview'" :id="id + '-panel-preview'" class="demo-stage detail-stage"
+       :data-stage="slug" role="tabpanel" :aria-labelledby="id + '-tab-preview'">
+       <div class="demo-backdrop" aria-hidden="true"></div>
+-      <!-- These demos translate in place so open answers and active notifications survive a locale change. -->
++      <!-- Preserve open answers, active notifications and input validation while translating. -->
+       <div v-if="interactive" class="demo-content">
+-        <component :is="view" :key="slug === 'accordion' || slug === 'toast' ? slug : locale" v-bind="exampleProps" />
++        <component :is="view" :key="slug === 'accordion' || slug === 'toast' || slug === 'input' ? slug : locale" v-bind="exampleProps" />
+       </div>
+     </div>
+     <div v-show="activeTab === 'code'" :id="id + '-panel-code'" class="example-code"
+diff --git a/src/site/examples/input.vue b/src/site/examples/input.vue
+index 5ae00e7..473e469 100644
+--- a/src/site/examples/input.vue
++++ b/src/site/examples/input.vue
+@@ -18,6 +18,10 @@ watch(email, () => { subscribed.value = false })
+         <GlassInput :surface="surface" :clear-label="t('清空', 'Clear')" v-model="email" class="w-full" size="lg"
+           :label="t('电子邮箱', 'Email')" type="email" name="email" placeholder="you@example.com" required
+           autocomplete="email" inputmode="email" :maxlength="254"
++          :error-messages="{
++            valueMissing: t('请输入邮箱', 'Enter your email'),
++            typeMismatch: t('邮箱格式有误', 'Check the email format'),
++          }"
+           @keydown.esc="!$event.isComposing && (email = '')">
+           <template #start><Mail aria-hidden="true" /></template>
+         </GlassInput>
+diff --git a/src/site/examples/input-variants.vue b/src/site/examples/input-variants.vue
+new file mode 100644
+index 0000000..9bde89d
+--- /dev/null
++++ b/src/site/examples/input-variants.vue
+@@ -0,0 +1,35 @@
++<script setup lang="ts">
++import { ref, watch } from 'vue'
++import { GlassButton, GlassInput, type GlassSurface } from '../../components'
++import { t } from '../locale'
++
++withDefaults(defineProps<{ surface?: GlassSurface }>(), { surface: 'hybrid' })
++
++const username = ref('')
++const result = ref<'taken' | 'available'>()
++const shown = ref(false)
++watch(username, () => { result.value = undefined })
++
++function checkName() {
++  result.value = username.value.toLowerCase() === 'alex' ? 'taken' : 'available'
++}
++</script>
++
++<template>
++  <form class="grid w-full max-w-xs gap-3" @submit.prevent="checkName">
++    <GlassInput v-model="username" :surface="surface" class="w-full"
++      name="username" autocomplete="username" placeholder="alex" required pattern="[A-Za-z0-9_]{3,16}"
++      :label="t('用户名', 'Username')" :clear-label="t('清空', 'Clear')"
++      :error-messages="{
++        valueMissing: t('请输入用户名', 'Enter a username'),
++        patternMismatch: t('请输入 3 至 16 位字母、数字或下划线', 'Use 3–16 letters, digits or underscores'),
++      }"
++      :error="result === 'taken' ? t('该用户名已被占用', 'That username is taken') : undefined"
++      :error-hide-after="0" @error-shown-change="shown = $event" />
++    <div class="min-h-14 text-center text-sm">
++      <p v-if="result === 'available'" role="status">{{ t('该用户名可用', 'That username is available') }}</p>
++      <p v-else-if="!shown">{{ t('试试 alex，查看用户名被占用时的提示。', 'Try alex to see the message for a taken username.') }}</p>
++    </div>
++    <GlassButton type="submit" :surface="surface" class="justify-self-center">{{ t('检查用户名', 'Check username') }}</GlassButton>
++  </form>
++</template>

@@ -1,0 +1,54 @@
+diff --git a/src/components/upstream/controls/glass/runtime.ts b/src/components/upstream/controls/glass/runtime.ts
+index 13df4fb..3aa6bb7 100644
+--- a/src/components/upstream/controls/glass/runtime.ts
++++ b/src/components/upstream/controls/glass/runtime.ts
+@@ -52,6 +52,7 @@ type View = {
+   painted: boolean
+   bgCanvas?: HTMLCanvasElement
+   bgTex: WebGLTexture | null
++  mipLimit?: number
+   /** A shared switch pass updated this view's 2D backdrop but not its own texture. */
+   pendingTrack?: Rect
+   backdrop?: Backdrop
+@@ -543,7 +544,7 @@ async function createRuntime() {
+   let linking: ReturnType<typeof setUp> | null = setUp()
+ 
+   /** Uploads a layer into its texture (made on first use), the backdrop with its mipmaps for the blur. */
+-  function upload(tex: WebGLTexture | null, layer: HTMLCanvasElement, change?: Rect) {
++  function upload(tex: WebGLTexture | null, layer: HTMLCanvasElement, change?: Rect, maxLevel?: number) {
+     if (!tex) {
+       tex = gl.createTexture()
+       gl.bindTexture(gl.TEXTURE_2D, tex)
+@@ -552,6 +553,7 @@ async function createRuntime() {
+       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
+     } else gl.bindTexture(gl.TEXTURE_2D, tex)
++    if (maxLevel !== undefined) gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL, maxLevel)
+     if (change) {
+       const { left, top, right, bottom } = change
+       gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, left)
+@@ -900,8 +902,22 @@ async function createRuntime() {
+       if (change) v.pendingTrack = change
+     } else {
+       lastSwitch = undefined
+-      if (change !== null || v.pendingTrack) {
+-        v.bgTex = upload(v.bgTex, v.bgCanvas, change === null ? v.pendingTrack : change)
++      // The base texture is read 1:1. The three blurred taps interpolate
++      // between blurC and blurE plus blurShift. Keep one level for the
++      // implicit derivatives and include the slider's resting blur (4).
++      const previousLimit = v.bgTex ? v.mipLimit ?? 1000 : 1000
++      let limit = 1000
++      if (track?.kind === 'slider') {
++        const lod = Math.max(4, u.blurC, u.blurE) + u.blurShift
++        if (Number.isFinite(lod)) limit = Math.min(1000, Math.max(1, Math.ceil(lod + 0.001)))
++        if (v.bgTex) limit = Math.max(previousLimit, limit)
++      }
++      // Grow the chain when custom optics or the resolution require it,
++      // even if the track pixels themselves are unchanged.
++      if (change !== null || v.pendingTrack || limit !== previousLimit) {
++        v.bgTex = upload(v.bgTex, v.bgCanvas, change === null ? v.pendingTrack : change,
++          limit === previousLimit ? undefined : limit)
++        v.mipLimit = limit
+         v.pendingTrack = undefined
+       }
+       if (!v.bgTex) return

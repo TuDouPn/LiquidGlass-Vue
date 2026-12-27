@@ -1,0 +1,1387 @@
+{
+  "errors": [],
+  "tasks": [
+    [
+      200.59999999403954,
+      96,
+      "longtask",
+      "self"
+    ],
+    [
+      316,
+      0,
+      "paint",
+      "first-paint"
+    ],
+    [
+      348,
+      0,
+      "paint",
+      "first-contentful-paint"
+    ],
+    [
+      353.09999999403954,
+      971,
+      "longtask",
+      "self"
+    ],
+    [
+      1333.4000000059605,
+      54,
+      "longtask",
+      "self"
+    ],
+    [
+      1437.800000011921,
+      483,
+      "longtask",
+      "self"
+    ],
+    [
+      1892,
+      0,
+      "largest-contentful-paint",
+      ""
+    ],
+    [
+      2010.0999999940395,
+      53,
+      "longtask",
+      "self"
+    ],
+    [
+      2449.7000000178814,
+      853,
+      "longtask",
+      "self"
+    ],
+    [
+      3466.5,
+      381,
+      "longtask",
+      "self"
+    ],
+    [
+      3895.300000011921,
+      77,
+      "longtask",
+      "self"
+    ],
+    [
+      4011,
+      57,
+      "longtask",
+      "self"
+    ],
+    [
+      4076,
+      0,
+      "largest-contentful-paint",
+      ""
+    ],
+    [
+      6241.200000017881,
+      116,
+      "longtask",
+      "self"
+    ],
+    [
+      7193.700000017881,
+      56,
+      "longtask",
+      "self"
+    ],
+    [
+      7265.800000011921,
+      55,
+      "longtask",
+      "self"
+    ],
+    [
+      7420.5999999940395,
+      257,
+      "longtask",
+      "self"
+    ],
+    [
+      8402.09999999404,
+      51,
+      "longtask",
+      "self"
+    ],
+    [
+      9054.09999999404,
+      228,
+      "longtask",
+      "self"
+    ],
+    [
+      9319.40000000596,
+      143,
+      "longtask",
+      "self"
+    ],
+    [
+      9523.200000017881,
+      124,
+      "longtask",
+      "self"
+    ],
+    [
+      9784.40000000596,
+      85,
+      "longtask",
+      "self"
+    ],
+    [
+      10188.700000017881,
+      58,
+      "longtask",
+      "self"
+    ]
+  ],
+  "frames": [
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 130.5,
+      "duration": 54.900000005960464,
+      "navigationId": 3519,
+      "paintTime": 185.40000000596046,
+      "presentationTime": 316,
+      "renderStart": 177.5,
+      "styleAndLayoutStart": 177.80000001192093,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 0,
+      "styleDuration": 5.7,
+      "layoutDuration": 0.8,
+      "scripts": [
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 189.5,
+      "duration": 148.2000000178814,
+      "navigationId": 3519,
+      "paintTime": 337.7000000178814,
+      "presentationTime": 348,
+      "renderStart": 307.40000000596046,
+      "styleAndLayoutStart": 307.59999999403954,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 76.7,
+      "styleDuration": 1,
+      "layoutDuration": 28.7,
+      "scripts": [
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 353.09999999403954,
+      "duration": 1015.4000000059605,
+      "navigationId": 3519,
+      "paintTime": 1368.5,
+      "presentationTime": 1892,
+      "renderStart": 1333.5999999940395,
+      "styleAndLayoutStart": 1349.5,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 956.1,
+      "styleDuration": 5.7,
+      "layoutDuration": 1.9,
+      "scripts": [
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 1428.0999999940395,
+      "duration": 536.3000000119209,
+      "navigationId": 3519,
+      "paintTime": 1964.4000000059605,
+      "presentationTime": 1976,
+      "renderStart": 1922.300000011921,
+      "styleAndLayoutStart": 1962.4000000059605,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 475.8,
+      "styleDuration": 0,
+      "layoutDuration": 0,
+      "scripts": [
+        {},
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 2007.4000000059605,
+      "duration": 50.099999994039536,
+      "navigationId": 3519,
+      "paintTime": 2057.5,
+      "presentationTime": 2072,
+      "renderStart": 2010.0999999940395,
+      "styleAndLayoutStart": 2053.4000000059605,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 0,
+      "styleDuration": 0.8,
+      "layoutDuration": 1.6,
+      "scripts": [
+        {},
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 2449.5,
+      "duration": 847.5,
+      "navigationId": 3519,
+      "paintTime": 3297,
+      "presentationTime": 3308,
+      "renderStart": 2449.7000000178814,
+      "styleAndLayoutStart": 3295.4000000059605,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 797.3,
+      "styleDuration": 0,
+      "layoutDuration": 0,
+      "scripts": [
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 3348.4000000059605,
+      "duration": 489,
+      "navigationId": 3519,
+      "paintTime": 3837.4000000059605,
+      "presentationTime": 3884,
+      "renderStart": 3466.5,
+      "styleAndLayoutStart": 3832.0999999940395,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 321.2,
+      "styleDuration": 2,
+      "layoutDuration": 0,
+      "scripts": [
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 3894.300000011921,
+      "duration": 75.09999999403954,
+      "navigationId": 3519,
+      "paintTime": 3969.4000000059605,
+      "presentationTime": 3980,
+      "renderStart": 3895.5,
+      "styleAndLayoutStart": 3968.2000000178814,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 24.3,
+      "styleDuration": 0,
+      "layoutDuration": 0,
+      "scripts": [
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 4010.5999999940395,
+      "duration": 51.60000002384186,
+      "navigationId": 3519,
+      "paintTime": 4062.2000000178814,
+      "presentationTime": 4076,
+      "renderStart": 4011.2000000178814,
+      "styleAndLayoutStart": 4059.2000000178814,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 1.2,
+      "styleDuration": 0,
+      "layoutDuration": 0,
+      "scripts": [
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 6240.5999999940395,
+      "duration": 161.40000000596046,
+      "navigationId": 3519,
+      "paintTime": 6402,
+      "presentationTime": 6408,
+      "renderStart": 6359.300000011921,
+      "styleAndLayoutStart": 6400.4000000059605,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 109.6,
+      "styleDuration": 0,
+      "layoutDuration": 0,
+      "scripts": [
+        {},
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 7193.0999999940395,
+      "duration": 54.70000001788139,
+      "navigationId": 3519,
+      "paintTime": 7247.800000011921,
+      "presentationTime": 7256,
+      "renderStart": 7193.700000017881,
+      "styleAndLayoutStart": 7246.200000017881,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 4.2,
+      "styleDuration": 0,
+      "layoutDuration": 0,
+      "scripts": [
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 7250.5,
+      "duration": 65.90000000596046,
+      "navigationId": 3519,
+      "paintTime": 7316.4000000059605,
+      "presentationTime": 7332,
+      "renderStart": 7266,
+      "styleAndLayoutStart": 7314.4000000059605,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 14.7,
+      "styleDuration": 0,
+      "layoutDuration": 0,
+      "scripts": [
+        {},
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 7407.0999999940395,
+      "duration": 266.10000002384186,
+      "navigationId": 3519,
+      "paintTime": 7673.200000017881,
+      "presentationTime": 7684,
+      "renderStart": 7420.700000017881,
+      "styleAndLayoutStart": 7671.5999999940395,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 203,
+      "styleDuration": 0,
+      "layoutDuration": 0,
+      "scripts": [
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 8386.90000000596,
+      "duration": 65.5,
+      "navigationId": 3519,
+      "paintTime": 8452.40000000596,
+      "presentationTime": 8464,
+      "renderStart": 8402.40000000596,
+      "styleAndLayoutStart": 8451.09999999404,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 14.9,
+      "styleDuration": 0,
+      "layoutDuration": 0,
+      "scripts": [
+        {},
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 9054.09999999404,
+      "duration": 250.7000000178814,
+      "navigationId": 3519,
+      "paintTime": 9304.800000011921,
+      "presentationTime": 9380,
+      "renderStart": 9284,
+      "styleAndLayoutStart": 9292.09999999404,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 199.3,
+      "styleDuration": 2.4,
+      "layoutDuration": 1.9,
+      "scripts": [
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 9314.09999999404,
+      "duration": 142,
+      "navigationId": 3519,
+      "paintTime": 9456.09999999404,
+      "presentationTime": 9616,
+      "renderStart": 9319.40000000596,
+      "styleAndLayoutStart": 9454.200000017881,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 89.9,
+      "styleDuration": 0,
+      "layoutDuration": 0,
+      "scripts": [
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 9463.90000000596,
+      "duration": 177.09999999403954,
+      "navigationId": 3519,
+      "paintTime": 9641,
+      "presentationTime": 9656,
+      "renderStart": 9523.40000000596,
+      "styleAndLayoutStart": 9636,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 69.9,
+      "styleDuration": 1.2,
+      "layoutDuration": 1.9,
+      "scripts": [
+        {},
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 9784,
+      "duration": 83.80000001192093,
+      "navigationId": 3519,
+      "paintTime": 9867.800000011921,
+      "presentationTime": 9876,
+      "renderStart": 9784.40000000596,
+      "styleAndLayoutStart": 9866.200000017881,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 33.4,
+      "styleDuration": 0,
+      "layoutDuration": 0,
+      "scripts": [
+        {}
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 10188.40000000596,
+      "duration": 56.5,
+      "navigationId": 3519,
+      "paintTime": 10244.90000000596,
+      "presentationTime": 10252,
+      "renderStart": 10188.800000011921,
+      "styleAndLayoutStart": 10243.200000017881,
+      "firstUIEventTimestamp": 0,
+      "blockingDuration": 6.2,
+      "styleDuration": 0,
+      "layoutDuration": 0,
+      "scripts": [
+        {}
+      ]
+    }
+  ],
+  "calls": [
+    [
+      1260.800000011921,
+      "getBoundingClientRect",
+      4.4000000059604645
+    ],
+    [
+      1950,
+      "getBoundingClientRect",
+      2.7000000178813934
+    ],
+    [
+      2504.5,
+      "getImageData",
+      332.30000001192093,
+      {
+        "tag": "CANVAS",
+        "source": [
+          1,
+          1
+        ],
+        "dest": [
+          1,
+          1
+        ],
+        "origin": {
+          "node": "IMG",
+          "width": 1920,
+          "height": 1144,
+          "owner": "landscape loaded"
+        },
+        "args": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "Error\n    at proto.<computed> [as getImageData] (<anonymous>:58:38)\n    at La (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:44468)\n    at S (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:62882)\n    at L (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:60402)\n    at le (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:59663)\n    at S (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:63260)\n    at L (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:60402)\n    at le (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:59663)\n    at S (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:63260)\n    at L (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:60402)"
+    ],
+    [
+      2867.800000011921,
+      "drawImage",
+      278.19999998807907,
+      {
+        "tag": "CANVAS",
+        "source": [
+          178,
+          51
+        ],
+        "dest": [
+          178,
+          57
+        ],
+        "args": [
+          3,
+          0,
+          172,
+          51,
+          3,
+          3,
+          172,
+          51
+        ]
+      },
+      "Error\n    at proto.<computed> [as drawImage] (<anonymous>:58:38)\n    at x5 (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:54141)\n    at S (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:62092)\n    at L (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:60402)\n    at le (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:59663)\n    at S (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:63260)\n    at L (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:60402)\n    at le (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:59663)\n    at S (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:63260)\n    at L (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:60402)"
+    ],
+    [
+      3190.0999999940395,
+      "drawImage",
+      12.800000011920929,
+      {
+        "tag": "CANVAS",
+        "source": [
+          178,
+          51
+        ],
+        "dest": [
+          178,
+          51
+        ],
+        "args": [
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      3227.5,
+      "drawImage",
+      1.5,
+      {
+        "tag": "CANVAS",
+        "source": [
+          684,
+          150
+        ],
+        "dest": [
+          1,
+          1
+        ],
+        "owner": "relative flex-1 cursor-grab touch-pan-y [-webkit-tap-highlight-color:transparent",
+        "args": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      3229,
+      "getImageData",
+      5.9000000059604645,
+      {
+        "tag": "CANVAS",
+        "source": [
+          1,
+          1
+        ],
+        "dest": [
+          1,
+          1
+        ],
+        "origin": {
+          "node": "CANVAS",
+          "width": 684,
+          "height": 150,
+          "owner": "pointer-events-none absolute"
+        },
+        "args": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      3246.5999999940395,
+      "texSubImage2D",
+      13.100000023841858
+    ],
+    [
+      3490.300000011921,
+      "drawImage",
+      2.4000000059604645,
+      {
+        "tag": "IMG",
+        "source": [
+          17,
+          17
+        ],
+        "dest": [
+          1,
+          1
+        ],
+        "name": "200s%201%20normal%20none%20running%20none%3B%22%2F%3E%3C%2Fsvg%3E",
+        "args": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      3498.800000011921,
+      "drawImage",
+      1.9000000059604645,
+      {
+        "tag": "IMG",
+        "source": [
+          17,
+          17
+        ],
+        "dest": [
+          1,
+          1
+        ],
+        "name": "200s%201%20normal%20none%20running%20none%3B%22%2F%3E%3C%2Fsvg%3E",
+        "args": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      3537.300000011921,
+      "drawImage",
+      282.09999999403954,
+      {
+        "tag": "CANVAS",
+        "source": [
+          770,
+          288
+        ],
+        "dest": [
+          770,
+          288
+        ],
+        "args": [
+          0,
+          0
+        ]
+      },
+      "Error\n    at proto.<computed> [as drawImage] (<anonymous>:58:38)\n    at Object.paint (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1240:18049)\n    at la (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:16213)\n    at Bo (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:28675)"
+    ],
+    [
+      3925.2000000178814,
+      "getImageData",
+      29.69999998807907,
+      {
+        "tag": "CANVAS",
+        "source": [
+          66,
+          34
+        ],
+        "dest": [
+          66,
+          34
+        ],
+        "args": [
+          0,
+          0,
+          66,
+          34
+        ]
+      },
+      "Error\n    at proto.<computed> [as getImageData] (<anonymous>:58:38)\n    at ne (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1210:3902)\n    at la (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:18091)\n    at Bo (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:28675)"
+    ],
+    [
+      3992.0999999940395,
+      "texSubImage2D",
+      5.600000023841858
+    ],
+    [
+      4038.4000000059605,
+      "getImageData",
+      1.5999999940395355,
+      {
+        "tag": "CANVAS",
+        "source": [
+          1,
+          1
+        ],
+        "dest": [
+          1,
+          1
+        ],
+        "origin": {
+          "node": "CANVAS",
+          "width": 720,
+          "height": 400,
+          "owner": ""
+        },
+        "args": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      4173.700000017881,
+      "getBoundingClientRect",
+      5.199999988079071
+    ],
+    [
+      4321.5,
+      "getImageData",
+      5.5999999940395355,
+      {
+        "tag": "CANVAS",
+        "source": [
+          66,
+          34
+        ],
+        "dest": [
+          66,
+          34
+        ],
+        "args": [
+          0,
+          0,
+          66,
+          34
+        ]
+      }
+    ],
+    [
+      5344.800000011921,
+      "getBoundingClientRect",
+      1.699999988079071
+    ],
+    [
+      5532.800000011921,
+      "getImageData",
+      1.5,
+      {
+        "tag": "CANVAS",
+        "source": [
+          66,
+          34
+        ],
+        "dest": [
+          66,
+          34
+        ],
+        "args": [
+          0,
+          0,
+          66,
+          34
+        ]
+      }
+    ],
+    [
+      5638.0999999940395,
+      "getBoundingClientRect",
+      1.5
+    ],
+    [
+      5770.300000011921,
+      "getBoundingClientRect",
+      1.5
+    ],
+    [
+      5961.9000000059605,
+      "getImageData",
+      1.5,
+      {
+        "tag": "CANVAS",
+        "source": [
+          66,
+          34
+        ],
+        "dest": [
+          66,
+          34
+        ],
+        "args": [
+          0,
+          0,
+          66,
+          34
+        ]
+      }
+    ],
+    [
+      5980.700000017881,
+      "getBoundingClientRect",
+      1.699999988079071
+    ],
+    [
+      5996.800000011921,
+      "getImageData",
+      1.699999988079071,
+      {
+        "tag": "CANVAS",
+        "source": [
+          1,
+          1
+        ],
+        "dest": [
+          1,
+          1
+        ],
+        "origin": {
+          "node": "CANVAS",
+          "width": 720,
+          "height": 400,
+          "owner": ""
+        },
+        "args": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      6310.5999999940395,
+      "texSubImage2D",
+      33.70000001788139
+    ],
+    [
+      7229,
+      "getImageData",
+      1.800000011920929,
+      {
+        "tag": "CANVAS",
+        "source": [
+          66,
+          34
+        ],
+        "dest": [
+          66,
+          34
+        ],
+        "args": [
+          0,
+          0,
+          66,
+          34
+        ]
+      }
+    ],
+    [
+      7272.800000011921,
+      "getBoundingClientRect",
+      4.299999982118607
+    ],
+    [
+      7331.200000017881,
+      "getBoundingClientRect",
+      2.399999976158142
+    ],
+    [
+      7370.300000011921,
+      "getBoundingClientRect",
+      1.7999999821186066
+    ],
+    [
+      7422.800000011921,
+      "getBoundingClientRect",
+      2
+    ],
+    [
+      7430,
+      "getImageData",
+      97.40000000596046,
+      {
+        "tag": "CANVAS",
+        "source": [
+          1,
+          1
+        ],
+        "dest": [
+          1,
+          1
+        ],
+        "origin": {
+          "node": "IMG",
+          "width": 1672,
+          "height": 941,
+          "owner": "landscape loaded"
+        },
+        "args": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "Error\n    at proto.<computed> [as getImageData] (<anonymous>:58:38)\n    at La (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:44468)\n    at S (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:62882)\n    at L (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:60402)\n    at le (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:59663)\n    at S (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:63260)\n    at L (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:60402)\n    at le (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:59663)\n    at S (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:63260)\n    at L (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:60402)"
+    ],
+    [
+      7530.5999999940395,
+      "drawImage",
+      72.10000002384186,
+      {
+        "tag": "CANVAS",
+        "source": [
+          720,
+          400
+        ],
+        "dest": [
+          720,
+          400
+        ],
+        "args": [
+          0,
+          0
+        ]
+      },
+      "Error\n    at proto.<computed> [as drawImage] (<anonymous>:58:38)\n    at Object.paint (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1240:18049)\n    at la (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:16213)\n    at Bo (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:28675)"
+    ],
+    [
+      7628.800000011921,
+      "getImageData",
+      29.400000005960464,
+      {
+        "tag": "CANVAS",
+        "source": [
+          66,
+          34
+        ],
+        "dest": [
+          66,
+          34
+        ],
+        "args": [
+          0,
+          0,
+          66,
+          34
+        ]
+      },
+      "Error\n    at proto.<computed> [as getImageData] (<anonymous>:58:38)\n    at ne (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1210:3902)\n    at la (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:18091)\n    at Bo (http://127.0.0.1:5221/assets/index-V-1c_SHC.js:1213:28675)"
+    ],
+    [
+      7680.5999999940395,
+      "getBoundingClientRect",
+      1.600000023841858
+    ],
+    [
+      7712.0999999940395,
+      "getBoundingClientRect",
+      1.800000011920929
+    ],
+    [
+      7744.0999999940395,
+      "getBoundingClientRect",
+      2.2000000178813934
+    ],
+    [
+      7778.200000017881,
+      "getBoundingClientRect",
+      1.699999988079071
+    ],
+    [
+      7806.0999999940395,
+      "getBoundingClientRect",
+      1.800000011920929
+    ],
+    [
+      7834.800000011921,
+      "getBoundingClientRect",
+      2.0999999940395355
+    ],
+    [
+      7895,
+      "getBoundingClientRect",
+      2.5999999940395355
+    ],
+    [
+      7927.5999999940395,
+      "getBoundingClientRect",
+      2.600000023841858
+    ],
+    [
+      7963.9000000059605,
+      "getBoundingClientRect",
+      1.5999999940395355
+    ],
+    [
+      8016.300000011921,
+      "getBoundingClientRect",
+      1.5999999940395355
+    ],
+    [
+      8054.0999999940395,
+      "getBoundingClientRect",
+      1.800000011920929
+    ],
+    [
+      8088,
+      "getBoundingClientRect",
+      1.5
+    ],
+    [
+      8112.9000000059605,
+      "getBoundingClientRect",
+      1.5999999940395355
+    ],
+    [
+      8135.5,
+      "getBoundingClientRect",
+      2.4000000059604645
+    ],
+    [
+      8403.09999999404,
+      "getBoundingClientRect",
+      8.100000023841858
+    ],
+    [
+      9207.300000011921,
+      "getBoundingClientRect",
+      46.5
+    ],
+    [
+      9352.5,
+      "texSubImage2D",
+      10.900000005960464
+    ],
+    [
+      9386.800000011921,
+      "drawImage",
+      3,
+      {
+        "tag": "CANVAS",
+        "source": [
+          102,
+          67
+        ],
+        "dest": [
+          102,
+          67
+        ],
+        "args": [
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      9405.09999999404,
+      "drawImage",
+      6.700000017881393,
+      {
+        "tag": "CANVAS",
+        "source": [
+          186,
+          152
+        ],
+        "dest": [
+          97,
+          46
+        ],
+        "args": [
+          62,
+          142,
+          61,
+          10,
+          18,
+          18,
+          61,
+          10
+        ]
+      }
+    ],
+    [
+      9419.40000000596,
+      "drawImage",
+      2.5999999940395355,
+      {
+        "tag": "CANVAS",
+        "source": [
+          186,
+          152
+        ],
+        "dest": [
+          65,
+          46
+        ],
+        "args": [
+          157,
+          142,
+          29,
+          10,
+          18,
+          18,
+          29,
+          10
+        ]
+      }
+    ],
+    [
+      9427.09999999404,
+      "texSubImage2D",
+      1.9000000059604645
+    ],
+    [
+      9650.90000000596,
+      "getBoundingClientRect",
+      1.800000011920929
+    ],
+    [
+      9731.800000011921,
+      "getBoundingClientRect",
+      1.5
+    ],
+    [
+      9757.700000017881,
+      "getBoundingClientRect",
+      1.5999999940395355
+    ],
+    [
+      9811.700000017881,
+      "getImageData",
+      1.5,
+      {
+        "tag": "CANVAS",
+        "source": [
+          1,
+          1
+        ],
+        "dest": [
+          1,
+          1
+        ],
+        "origin": {
+          "node": "CANVAS",
+          "width": 79,
+          "height": 114,
+          "owner": "pointer-events-none absolute"
+        },
+        "args": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      9824.300000011921,
+      "getImageData",
+      1.5,
+      {
+        "tag": "CANVAS",
+        "source": [
+          1,
+          1
+        ],
+        "dest": [
+          1,
+          1
+        ],
+        "origin": {
+          "node": "CANVAS",
+          "width": 412,
+          "height": 225,
+          "owner": "pointer-events-none absolute"
+        },
+        "args": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      9847.09999999404,
+      "drawImage",
+      1.600000023841858,
+      {
+        "tag": "CANVAS",
+        "source": [
+          186,
+          152
+        ],
+        "dest": [
+          65,
+          46
+        ],
+        "args": [
+          157,
+          142,
+          29,
+          10,
+          18,
+          18,
+          29,
+          10
+        ]
+      }
+    ],
+    [
+      9856.800000011921,
+      "drawImage",
+      1.5999999940395355,
+      {
+        "tag": "CANVAS",
+        "source": [
+          186,
+          152
+        ],
+        "dest": [
+          66,
+          38
+        ],
+        "args": [
+          0,
+          0,
+          186,
+          152,
+          0,
+          0,
+          47,
+          38
+        ]
+      }
+    ],
+    [
+      9858.40000000596,
+      "getImageData",
+      1.800000011920929,
+      {
+        "tag": "CANVAS",
+        "source": [
+          66,
+          38
+        ],
+        "dest": [
+          66,
+          38
+        ],
+        "args": [
+          0,
+          0,
+          47,
+          38
+        ]
+      }
+    ],
+    [
+      9872.59999999404,
+      "getBoundingClientRect",
+      2.100000023841858
+    ],
+    [
+      10118.200000017881,
+      "getBoundingClientRect",
+      1.5
+    ],
+    [
+      10235.300000011921,
+      "getImageData",
+      1.7999999821186066,
+      {
+        "tag": "CANVAS",
+        "source": [
+          66,
+          38
+        ],
+        "dest": [
+          66,
+          38
+        ],
+        "args": [
+          0,
+          0,
+          47,
+          38
+        ]
+      }
+    ],
+    [
+      10399.40000000596,
+      "getBoundingClientRect",
+      1.5
+    ]
+  ],
+  "markers": [
+    [
+      1179.800000011921,
+      ".hero-entrance [role=slider]",
+      null
+    ],
+    [
+      1218.2000000178814,
+      "webgl2",
+      5.9000000059604645
+    ],
+    [
+      1914,
+      "webgl2",
+      474.40000000596046
+    ],
+    [
+      4058.2000000178814,
+      ".scene-controls[data-glass-ready]",
+      null
+    ],
+    [
+      6253.4000000059605,
+      "webgl2",
+      6.4000000059604645
+    ],
+    [
+      8394.5,
+      "webgl2",
+      5.300000011920929
+    ]
+  ],
+  "events": [],
+  "gl": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "controls": 2
+}

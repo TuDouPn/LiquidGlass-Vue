@@ -1,0 +1,538 @@
+{
+  "id": "guard-1-b",
+  "side": "b",
+  "round": 1,
+  "scenario": {
+    "name": "guard",
+    "mode": "guard",
+    "n": 80
+  },
+  "snapshots": {
+    "removed": {
+      "ui": {
+        "t": 3702.0999999940395,
+        "hidden": false,
+        "dom": 16,
+        "options": 0,
+        "owners": {},
+        "triggers": [],
+        "visible": [],
+        "panels": [],
+        "focus": "BODY",
+        "selected": [],
+        "form": {},
+        "actions": [],
+        "submits": [],
+        "pulse": 0
+      },
+      "memory": {
+        "documents": 4,
+        "nodes": 82,
+        "jsEventListeners": 133
+      },
+      "perf": {
+        "Timestamp": 231810.519925,
+        "AudioHandlers": 0,
+        "AudioWorkletProcessors": 0,
+        "Documents": 4,
+        "Frames": 4,
+        "JSEventListeners": 133,
+        "LayoutObjects": 32,
+        "MediaKeySessions": 0,
+        "MediaKeys": 0,
+        "Nodes": 82,
+        "Resources": 2,
+        "ContextLifecycleStateObservers": 29,
+        "V8PerContextDatas": 2,
+        "WorkerGlobalScopes": 0,
+        "UACSSResources": 0,
+        "RTCPeerConnections": 0,
+        "ResourceFetchers": 4,
+        "AdSubframes": 0,
+        "DetachedScriptStates": 1,
+        "ArrayBufferContents": 4,
+        "LayoutCount": 12,
+        "RecalcStyleCount": 18,
+        "LayoutDuration": 0.055782,
+        "RecalcStyleDuration": 0.026824,
+        "DevToolsCommandDuration": 0.159204,
+        "ScriptDuration": 0.527025,
+        "V8CompileDuration": 0,
+        "TaskDuration": 1.333228,
+        "TaskOtherDuration": 0.564393,
+        "ThreadTime": 0.195553,
+        "ProcessTime": 3.99581,
+        "JSHeapUsedSize": 4475280,
+        "JSHeapTotalSize": 7602176,
+        "FirstMeaningfulPaint": 231807.280485,
+        "DomContentLoaded": 231807.16666,
+        "NavigationStart": 231806.81333
+      }
+    }
+  },
+  "console": [],
+  "failures": [],
+  "glErrors": [],
+  "valid": true,
+  "guard": [
+    {
+      "label": "ready",
+      "expected": 1,
+      "pending": 1,
+      "count": 1,
+      "hidden": false,
+      "n": 80,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "synthetic-hidden",
+      "expected": 0,
+      "pending": 0,
+      "count": 1,
+      "hidden": true,
+      "n": 80,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "synthetic-visible",
+      "expected": 1,
+      "pending": 1,
+      "count": 2,
+      "hidden": false,
+      "n": 80,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "disable",
+      "expected": 0,
+      "pending": 0,
+      "count": 2,
+      "hidden": false,
+      "n": 80,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "enable",
+      "expected": 1,
+      "pending": 1,
+      "count": 3,
+      "hidden": false,
+      "n": 80,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "shrink",
+      "expected": 0,
+      "pending": 0,
+      "count": 3,
+      "hidden": false,
+      "n": 18,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "grow",
+      "expected": 1,
+      "pending": 1,
+      "count": 4,
+      "hidden": false,
+      "n": 80,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "compact",
+      "expected": 0,
+      "pending": 0,
+      "count": 4,
+      "hidden": false,
+      "n": 80,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "clear-compact",
+      "expected": 1,
+      "pending": 1,
+      "count": 5,
+      "hidden": false,
+      "n": 80,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "search",
+      "expected": 0,
+      "pending": 0,
+      "count": 5,
+      "hidden": false,
+      "n": 80,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "clear-search",
+      "expected": 1,
+      "pending": 1,
+      "count": 6,
+      "hidden": false,
+      "n": 80,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "count:39",
+      "expected": 0,
+      "pending": 0,
+      "count": 6,
+      "hidden": false,
+      "n": 39,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "count:40",
+      "expected": 1,
+      "pending": 1,
+      "count": 7,
+      "hidden": false,
+      "n": 40,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "count:96",
+      "expected": 1,
+      "pending": 1,
+      "count": 7,
+      "hidden": false,
+      "n": 96,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "count:97",
+      "expected": 0,
+      "pending": 0,
+      "count": 7,
+      "hidden": false,
+      "n": 97,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "grow",
+      "expected": 1,
+      "pending": 1,
+      "count": 8,
+      "hidden": false,
+      "n": 80,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "group",
+      "expected": 0,
+      "pending": 0,
+      "count": 8,
+      "hidden": false,
+      "n": 80,
+      "group": true,
+      "options": 0
+    },
+    {
+      "label": "ungroup",
+      "expected": 1,
+      "pending": 1,
+      "count": 9,
+      "hidden": false,
+      "n": 80,
+      "group": false,
+      "options": 0
+    },
+    {
+      "label": "unmounted",
+      "expected": 0,
+      "pending": 0,
+      "count": 9,
+      "hidden": false,
+      "n": 80,
+      "group": false,
+      "options": 0
+    }
+  ],
+  "trace": {
+    "mode": "guard",
+    "origin": 1798316817775.4,
+    "marks": [
+      {
+        "name": "app-start",
+        "t": 153.90000000596046
+      },
+      {
+        "name": "mounted",
+        "t": 350.09999999403954,
+        "dom": 24,
+        "ready": false
+      },
+      {
+        "name": "trigger-ready",
+        "t": 1045,
+        "field": "field-0"
+      },
+      {
+        "name": "visibility",
+        "t": 1423.199999988079,
+        "hidden": true,
+        "trusted": false,
+        "pending": 1
+      },
+      {
+        "name": "visibility",
+        "t": 1528.9000000059605,
+        "hidden": false,
+        "trusted": false,
+        "pending": 0
+      },
+      {
+        "name": "trigger-lost",
+        "t": 2115.5,
+        "field": "field-0"
+      },
+      {
+        "name": "trigger-ready",
+        "t": 2136.699999988079,
+        "field": "field-0"
+      },
+      {
+        "name": "trigger-lost",
+        "t": 2251.4000000059605,
+        "field": "field-0"
+      },
+      {
+        "name": "trigger-ready",
+        "t": 2271.699999988079,
+        "field": "field-0"
+      },
+      {
+        "name": "trigger-lost",
+        "t": 3352.7999999821186
+      },
+      {
+        "name": "done",
+        "t": 3813
+      }
+    ],
+    "long": [
+      {
+        "t": 129,
+        "d": 295,
+        "name": "self"
+      },
+      {
+        "t": 973.5999999940395,
+        "d": 74,
+        "name": "self"
+      }
+    ],
+    "loaf": [
+      {
+        "t": 108.40000000596046,
+        "d": 332.09999999403954,
+        "blocking": 260.9,
+        "render": 424.69999998807907,
+        "scripts": [
+          {
+            "name": "http://127.0.0.1:5270/assets/index-DpFpkYGN.js",
+            "fn": "",
+            "t": 129,
+            "d": 224.09999999403954,
+            "layout": 0
+          },
+          {
+            "name": "FrameRequestCallback",
+            "fn": "pn",
+            "t": 426.5,
+            "d": 11,
+            "layout": 0
+          }
+        ]
+      },
+      {
+        "t": 973.5999999940395,
+        "d": 73.40000000596046,
+        "blocking": 23.4,
+        "render": 973.5999999940395,
+        "scripts": [
+          {
+            "name": "FrameRequestCallback",
+            "fn": "pn",
+            "t": 973.7999999821186,
+            "d": 71.90000000596046,
+            "layout": 0.8
+          }
+        ]
+      }
+    ],
+    "idle": [
+      {
+        "requested": 1045.699999988079,
+        "hiddenAtRequest": false,
+        "held": true,
+        "id": 5000001,
+        "canceled": 1423.5
+      },
+      {
+        "requested": 1528.9000000059605,
+        "hiddenAtRequest": false,
+        "held": true,
+        "id": 5000002,
+        "canceled": 1649.699999988079
+      },
+      {
+        "requested": 1776.699999988079,
+        "hiddenAtRequest": false,
+        "held": true,
+        "id": 5000003,
+        "canceled": 1889.2999999821186
+      },
+      {
+        "requested": 1999.5999999940395,
+        "hiddenAtRequest": false,
+        "held": true,
+        "id": 5000004,
+        "canceled": 2113.2999999821186
+      },
+      {
+        "requested": 2271.699999988079,
+        "hiddenAtRequest": false,
+        "held": true,
+        "id": 5000005,
+        "canceled": 2371.2999999821186
+      },
+      {
+        "requested": 2483.5999999940395,
+        "hiddenAtRequest": false,
+        "held": true,
+        "id": 5000006,
+        "canceled": 2587.0999999940395
+      },
+      {
+        "requested": 2699.5999999940395,
+        "hiddenAtRequest": false,
+        "held": true,
+        "id": 5000007,
+        "canceled": 2915
+      },
+      {
+        "requested": 3026.5,
+        "hiddenAtRequest": false,
+        "held": true,
+        "id": 5000008,
+        "canceled": 3131.0999999940395
+      },
+      {
+        "requested": 3240.7999999821186,
+        "hiddenAtRequest": false,
+        "held": true,
+        "id": 5000009,
+        "canceled": 3347.0999999940395
+      }
+    ],
+    "events": [],
+    "frames": [
+      {
+        "t": 426.40000000596046,
+        "d": 29.5
+      },
+      {
+        "t": 467.59999999403954,
+        "d": 41.69999998807907
+      },
+      {
+        "t": 973.5999999940395,
+        "d": 77
+      }
+    ],
+    "timing": [],
+    "pending": 0,
+    "nativeIdle": true,
+    "supported": [
+      "element",
+      "event",
+      "first-input",
+      "interaction-contentful-paint",
+      "largest-contentful-paint",
+      "layout-shift",
+      "long-animation-frame",
+      "longtask",
+      "mark",
+      "measure",
+      "navigation",
+      "paint",
+      "resource",
+      "soft-navigation",
+      "visibility-state"
+    ],
+    "paint": [
+      {
+        "name": "first-paint",
+        "t": 468
+      },
+      {
+        "name": "first-contentful-paint",
+        "t": 468
+      }
+    ]
+  },
+  "evidence": {
+    "idleTasks": [],
+    "pulseDuringIdle": null,
+    "fastBeforeReady": null,
+    "trusted": true
+  },
+  "metrics": {
+    "load.mounted": 350.1,
+    "load.firstReady": 1045,
+    "load.firstContentfulPaint": 468,
+    "load.longCount": 2,
+    "load.longMax": 270.1,
+    "load.longTotal": 344.1,
+    "load.blocking": 244.1,
+    "load.rafGapOver25": 77,
+    "load.loafBlocking": 284.3,
+    "beforeReady.longCount": 2,
+    "beforeReady.longMax": 270.1,
+    "beforeReady.longTotal": 341.5,
+    "beforeReady.blocking": 241.5,
+    "beforeReady.rafGapOver25": 71.4,
+    "beforeReady.loafBlocking": 284.3,
+    "afterReady.longCount": 1,
+    "afterReady.longMax": 2.6,
+    "afterReady.longTotal": 2.6,
+    "afterReady.blocking": 0,
+    "afterReady.rafGapOver25": 5.6,
+    "afterReady.loafBlocking": 23.4,
+    "idle.calls": 0,
+    "idle.callbackMax": 0,
+    "idle.microtaskMax": 0,
+    "idle.nextTaskMax": 0,
+    "idle.longMax": 0,
+    "idle.longTotal": 0,
+    "idle.longCount": 0,
+    "idle.blocking": 0,
+    "removed.dom": 16,
+    "removed.options": 0,
+    "removed.panelCanvases": 0,
+    "removed.nodes": 82,
+    "removed.listeners": 133,
+    "removed.heapMiB": 4.27,
+    "removed.scriptMs": 527.03,
+    "removed.layoutMs": 55.78
+  }
+}
