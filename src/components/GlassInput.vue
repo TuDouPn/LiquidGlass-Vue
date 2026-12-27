@@ -1,45 +1,122 @@
 <script setup lang="ts">
 import type { GlassSurface } from './upstream/glass-surface'
 // Liquid Glass UI, MIT. Original field glass, clear droplet and shake from glass-input.tsx.
-import { Field, FieldError, FieldLabel } from '@ui-sdk/vue/field'
+import { Field, FieldError, FieldLabel, type ValidityKey } from '@ui-sdk/vue/field'
 import { Input, InputGroup, createInputController } from '@ui-sdk/vue/input'
-import { computed, shallowRef, useAttrs, watch } from 'vue'
+import { computed, shallowRef, useAttrs, watch, type InputHTMLAttributes } from 'vue'
 import GlassLayer from './upstream/GlassLayer.vue'
 import ErrorPill from './upstream/GlassInputErrorPill.vue'
 import type { GlassMaterial, GlassOptics } from './upstream/layer'
 import { APART, INPUT_ERROR, INPUT_SHAKE, OPTICS, ease, fallback, now, reduced, sizes, type GlassInputSize } from './upstream/input-motion'
 
 defineOptions({ inheritAttrs: false })
-const props = withDefaults(defineProps<{
+export type GlassInputErrorMessages = Partial<Record<ValidityKey, string>>
+// Type native attributes and listeners without declaring them as runtime props.
+// They need to stay in $attrs so Vue can forward additions and removals.
+// Avoid expanding Vue's large autocomplete union in defineProps.
+type NativeAttrs = Omit<InputHTMLAttributes, 'size' | 'value' | 'autocomplete'> & {
+  autocomplete?: string
+  [attribute: `data-${string}`]: unknown
+}
+interface Props extends /* @vue-ignore */ NativeAttrs {
   surface?: GlassSurface
-  label?: string; placeholder?: string; error?: string; name?: string; type?: 'text' | 'email' | 'password' | 'search';
-  disabled?: boolean; required?: boolean; readOnly?: boolean; size?: GlassInputSize;
+  label?: string; placeholder?: string; error?: string; name?: string; type?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url';
+  disabled?: boolean; required?: boolean; readOnly?: boolean; readonly?: boolean; size?: GlassInputSize;
   clearable?: boolean; clearLabel?: string; shake?: boolean; material?: GlassMaterial; tint?: number; blur?: number; optics?: GlassOptics;
   inputClass?: string;
-}>(), { type: 'text', size: 'md', clearable: true, clearLabel: '清空', shake: true, material: 'clear' })
+  errorMessages?: GlassInputErrorMessages
+  errorHideAfter?: number
+  errorClass?: string
+}
+const props = withDefaults(defineProps<Props>(), { type: 'text', size: 'md', clearable: true, clearLabel: '清空', shake: true, material: 'clear' })
+const emit = defineEmits<{ errorShownChange: [shown: boolean] }>()
 const model = defineModel<string>({ required: true })
 const attrs = useAttrs()
+function nativeAttrs() {
+  // The class sizes the glass. The SDK prioritizes value over modelValue,
+  // so keep value ownership and the clear button's controller local.
+  const { class: _class, value, defaultValue, 'default-value': _defaultValue, controller, ...native } = attrs
+  return native
+}
+const isReadOnly = computed(() => props.readOnly || props.readonly)
 const layout = computed(() => sizes[props.size])
 const glass = computed(() => ({ ...OPTICS, ...props.optics, dark: { ...OPTICS.dark, ...props.optics?.dark } }))
-const out = computed(() => props.clearable && model.value !== '' && !props.disabled && !props.readOnly)
+const out = computed(() => props.clearable && model.value !== '' && !props.disabled && !isReadOnly.value)
 const host = shallowRef<HTMLElement>()
 const field = createInputController()
+// Native validation stays quiet until the first failed check. Keep the
+// accessible message independent of the animated pill and its timeout.
+const nativeError = shallowRef('')
+const message = computed(() => props.error || nativeError.value)
+function validate(input: HTMLInputElement) {
+  if (props.error || !input.willValidate || input.validity.valid) {
+    nativeError.value = ''
+    return
+  }
+  const messages = props.errorMessages
+  const match = messages && (Object.keys(messages) as ValidityKey[]).find(key => messages[key] && input.validity[key] === true)
+  nativeError.value = (match && messages[match]) || input.validationMessage
+}
+// Only track corrections and resets while a native error is outstanding.
+// A model write or a constraint change need not fire a DOM input event.
+watch(() => !!nativeError.value, (active, _, cleanup) => {
+  if (!active) return
+  const input = host.value?.querySelector<HTMLInputElement>('input.glass-input-native')
+  if (!input) return
+  let checkedValue: string | undefined
+  const refresh = () => {
+    checkedValue = input.value
+    validate(input)
+  }
+  // A native edit also writes v-model. Read validity only once for that
+  // edit, but still handle programmatic changes and parent normalization.
+  const stopModel = watch(model, () => {
+    if (input.value !== checkedValue) validate(input)
+    checkedValue = undefined
+  }, { flush: 'post' })
+  const stop = watch(() => [
+    props.error, props.type, props.required, props.disabled, isReadOnly.value,
+    attrs.pattern, attrs.minlength, attrs.maxlength, attrs.multiple, { ...props.errorMessages },
+  ], () => validate(input), { flush: 'post' })
+  const reset = (event: Event) => {
+    if (event.target === input.form) {
+      queueMicrotask(() => { if (!event.defaultPrevented) nativeError.value = '' })
+    }
+  }
+  input.addEventListener('input', refresh)
+  input.ownerDocument.addEventListener('reset', reset, true)
+  cleanup(() => {
+    stop()
+    stopModel()
+    input.removeEventListener('input', refresh)
+    input.ownerDocument.removeEventListener('reset', reset, true)
+  })
+})
 const pills = shallowRef<{ key: number; content: string; leaving: boolean }[]>([])
-let born = -Infinity
+const showing = computed(() => pills.value.find(pill => !pill.leaving))
 let nextPill = 0
 
 function replace(content?: string) {
-  if (content) born = performance.now()
-  pills.value = [...pills.value.map(pill => pill.leaving ? pill : { ...pill, leaving: true }),
-    ...(content ? [{ key: ++nextPill, content, leaving: false }] : [])]
+  const active = showing.value
+  if (active) {
+    // Browser messages can change on every keystroke. Keep the same DOM
+    // node and restart only its timeout, not the blur and spring animations.
+    const next = content ? { ...active, content } : { ...active, leaving: true }
+    pills.value = pills.value.map(pill => pill === active ? next : pill)
+  } else if (content) {
+    pills.value = [...pills.value, { key: ++nextPill, content, leaving: false }]
+  }
 }
-watch(() => props.error, (error) => {
-  if (!error || performance.now() - born > 150) replace(error)
-}, { flush: 'post' })
-const showing = computed(() => pills.value.find(pill => !pill.leaving)?.key)
-watch(showing, (key, _, cleanup) => {
-  if (!key) return
-  const id = setTimeout(() => { pills.value = pills.value.map(pill => pill.key === key ? { ...pill, leaving: true } : pill) }, INPUT_ERROR.hideAfter)
+// Queue the visual pill with the Field update rather than triggering
+// another render after its accessible description has been patched.
+watch([host, message], ([element, text]) => {
+  if (element) replace(text)
+})
+watch(() => !!showing.value, shown => emit('errorShownChange', shown))
+watch([showing, () => props.errorHideAfter], ([pill, duration], _, cleanup) => {
+  if (!pill || duration === 0) return
+  const delay = duration != null && Number.isFinite(duration) && duration > 0 ? duration : INPUT_ERROR.hideAfter
+  const id = setTimeout(() => replace(), delay)
   cleanup(() => clearTimeout(id))
 })
 function closePill(key: number) { pills.value = pills.value.filter(pill => pill.key !== key) }
@@ -50,7 +127,7 @@ function clear(event: MouseEvent) {
 }
 
 watch([host, () => props.shake], ([element, shake], _, cleanup) => {
-  const input = element?.querySelector('input')
+  const input = element?.querySelector<HTMLInputElement>('input.glass-input-native')
   if (!element || !input) return
   let running: Animation | undefined
   const play = () => {
@@ -68,7 +145,13 @@ watch([host, () => props.shake], ([element, shake], _, cleanup) => {
   observer.observe(input, { attributes: true, attributeFilter: ['aria-invalid'] })
   const failed = () => {
     play()
-    if (performance.now() - born > 100) replace(props.error || input.validationMessage)
+    const before = message.value
+    validate(input)
+    // Mark this transition as handled. A slow Field update must not
+    // restart the same shake when its aria-invalid mutation arrives.
+    if (message.value) was = true
+    // A repeated submit must bring back an already timed-out message.
+    if (message.value === before) replace(message.value)
   }
   input.addEventListener('invalid', failed)
   cleanup(() => {
@@ -81,16 +164,22 @@ watch([host, () => props.shake], ([element, shake], _, cleanup) => {
 
 <template>
   <div ref="host" class="max-w-full">
-    <Field :invalid="Boolean(error)" class="glass-input-field grid max-w-full grid-cols-1 gap-2">
-      <FieldLabel v-if="label" class="glass-input-label text-sm font-medium text-neutral-900 dark:text-white">{{ label }}</FieldLabel>
+    <Field :invalid="message ? true : undefined" class="glass-input-field grid max-w-full grid-cols-1 gap-2">
+      <FieldLabel v-if="label" class="glass-input-label text-sm font-medium text-neutral-900 dark:text-white">
+        <!-- The SDK only discovers a custom control ID after mount. Link it during SSR too. -->
+        <template v-if="attrs.id" #render="{ props: labelProps }">
+          <label v-bind="labelProps" :for="String(attrs.id)">{{ label }}</label>
+        </template>
+        {{ label }}
+      </FieldLabel>
       <InputGroup data-glass-host="" :style="{ height: layout.h + 'px', paddingInline: layout.pad + 'px' }"
         class="group/glass relative inline-flex shrink-0 cursor-text items-center gap-2 rounded-full has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-40"
         :class="[layout.text, layout.icon, /(^|\s)!?(w-|max-w-full)/.test(String(attrs.class ?? '')) ? '' : 'w-72 max-w-full', fallback[material], attrs.class]">
         <GlassLayer :surface="surface" :material="material" :tint="tint ?? 0.74" :blur="blur ?? 3.5" :swell="false"
           :droplet="clearable ? (out ? 'apart' : 'merged') : 'none'" :optics="glass" />
         <span v-if="$slots.start" class="flex shrink-0 items-center whitespace-nowrap opacity-60 select-none"><slot name="start" /></span>
-        <Input :controller="field" v-model="model" :placeholder="placeholder" :name="name" :required="required"
-          :type="type" :disabled="disabled" :read-only="readOnly"
+        <Input v-bind="nativeAttrs()" :controller="field" v-model="model" :placeholder="placeholder" :name="name" :required="required"
+          :type="type" :disabled="disabled" :read-only="isReadOnly"
           class="glass-native glass-input-native h-full min-w-0 flex-1 bg-transparent font-medium placeholder:font-normal placeholder:text-current/50 disabled:cursor-not-allowed" :class="inputClass" />
         <span v-if="$slots.end" class="flex shrink-0 items-center whitespace-nowrap opacity-60 select-none"><slot name="end" /></span>
         <template v-if="clearable">
@@ -106,10 +195,10 @@ watch([host, () => props.shake], ([element, shake], _, cleanup) => {
           </button>
         </template>
       </InputGroup>
-      <FieldError class="sr-only">{{ error }}</FieldError>
+      <FieldError class="sr-only">{{ message }}</FieldError>
       <div class="relative h-0">
         <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-1 z-10 grid justify-items-center">
-          <ErrorPill v-for="pill in pills" :key="pill.key" :content="pill.content" :leaving="pill.leaving" @gone="closePill(pill.key)" />
+          <ErrorPill v-for="pill in pills" :key="pill.key" :class="errorClass" :content="pill.content" :leaving="pill.leaving" @gone="closePill(pill.key)" />
         </div>
       </div>
     </Field>

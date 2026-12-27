@@ -66,10 +66,18 @@ const tint = computed(() => 1 - transparency.value / 100)
 | `frosted` | 柔化背景，突出文字和图标 | 菜单、分段选择器 |
 | `hybrid` | 在磨砂基础上增强边缘高光 | 按钮、可拖动的控件 |
 
-用 `<GlassSurfaceProvider surface="hybrid">` 包裹一组组件即可统一材质。组件上显式设置的 `surface` 优先于最近的 Provider。官网组件示例默认展示混合材质。[GlassCard](https://www.liquidglass-vue.cn/components/card#api) 还支持 `clear` 透明材质。
+用 `<GlassSurfaceProvider surface="hybrid">` 包裹一组组件即可统一材质。组件上显式设置的 `surface` 优先于最近的 Provider。官网首页和常规组件示例默认展示混合材质，[GlassCard](https://www.liquidglass-vue.cn/components/card#api) 示例默认展示磨砂材质。卡片还支持 `clear` 透明材质。
 
 - **调透明度**时，液态卡片用 `tint` 控制底色、`blur` 控制模糊。磨砂卡片用 `tintAmount` 调整磨砂强度。可在[玻璃实验室](https://www.liquidglass-vue.cn/playground)选择本地图片对比效果。
 - **背景持续变化**时，给需要跟随背景的每层玻璃分别开启 `live`。从 [v0.9.0](https://github.com/TuDouPn/LiquidGlass-Vue/releases/tag/v0.9.0) 起，卡片里的磨砂或混合 [GlassTabs](https://www.liquidglass-vue.cn/components/tabs#api) 也支持实时采样。静态背景保持默认关闭即可。
+
+### 深色面板（待发布）
+
+在深色背景上，`hybrid` 和 `frosted` 面板的默认色罩为 `#333333`，强度为 70%。组件库的默认材质仍为 `liquid`，深色面板沿用黑色底色。浅色面板保持原样。
+
+- `GlassMenu`、`GlassDropdownMenu`、`GlassPopover` 和 `GlassSelect` 可单独设置 `surface`，子菜单跟随主菜单。在混合材质的页面里给 [GlassSelect](src/site/examples/select.vue) 设置 `surface="liquid"`，可保留该选择框的黑色面板。
+- `GlassDialog`、`GlassToaster` 和 `GlassAccordion` 读取最近的 `GlassSurfaceProvider`。用 `tint` 调节强度。在深色背景上，`hybrid` 和 `frosted` 面板优先使用 `optics.dark.tint`，设为 `0` 可取消色罩。`liquid` 仍按色罩颜色的明暗选择光学参数。[轻提示示例](src/site/examples/toast.vue)
+- 用 `optics.dark.tintColor` 指定深色底色。显式设置的 `optics.tintColor` 和宿主元素继承的 `--glass-tint` 优先。如果 WebGL2 不可用，且浏览器不支持相对颜色语法，深灰面板保留自定义强度并使用默认灰色。
 
 ## 组件一览
 
@@ -89,9 +97,32 @@ const tint = computed(() => 1 - transparency.value / 100)
 
 ### 组合示例
 
-- [可拖动的导航栏](src/site/examples/tab-bar.vue)支持图文、纯图标和纯文字。按住标签左右拖动，松手后再切换页面。
+- [轮播边缘折射](src/site/examples/carousel-variants.vue)支持横向和纵向。传入 `bend` 开启 WebGL2，或用 `:bend="{ push: 2, split: 0.8 }"` 调整推移和色散。`:fade="{ edge: '16%', blur: 2 }"` 设置淡出宽度和模糊。默认只淡出。视频、动态画布、超过 16 张卡片或 WebGL2 不可用时使用固定 SVG 折射。
+- [手风琴](src/site/examples/accordion.vue)用 `labels` 的 `previous`、`next`、`close` 设置胶囊按钮名称。上下方向键、Home 和 End 移动焦点，Esc 关闭回答并返回标题。
+- [通知区域](src/site/examples/toast.vue)用 `aria-label` 命名，通过 `labels.close`、`labels.less` 和 `labels.clear` 翻译按钮。默认按 F6 进入或离开通知区域，独立队列可设置 `shortcut="F8"`。用 `pendingAnnouncement` 翻译异步操作的等待提示。
+- [异步弹窗](src/site/examples/dialog-variants.vue)通过 `:confirm-action="save"` 等待保存。返回的 Promise 成功后关闭，失败时显示 `errorLabel` 并保留输入。双按钮空间不足时自动纵排。在 `#actions` 中组合 `GlassDialogFooter` 和 `GlassDialogClose` 可添加第三个操作，用 `variant="destructive"` 标记删除等危险操作。
+- [邮箱输入框](src/site/examples/input.vue)支持 `autocomplete`、`inputmode`、`maxlength`、`aria-*` 等原生属性。用 `@focus`、`@input` 或 `@keydown` 接收原生事件，用 `v-model` 同步值。`class` 作用于玻璃外层，`inputClass` 作用于输入框。
+- [输入错误提示](src/site/examples/input-variants.vue)用 `errorMessages` 匹配原生校验类型，外部 `error` 优先。提示默认 2 秒后隐藏，设置 `:error-hide-after="0"` 可保持显示。用 `errorClass` 设置样式，监听 `@error-shown-change` 为提示留出空间。
+- [可拖动的导航栏](src/site/examples/tab-bar.vue)支持图文、纯图标和纯文字。按住标签左右拖动，松手后再切换页面。可用 `v-model` 控制选择，或用 `defaultValue` 设置初始项。在默认插槽中为每项放置同值的 [GlassTabBarPanel](src/site/examples/tab-bar-variants.vue)，默认保留草稿和滚动位置，设置 `:keep-mounted="false"` 可在离开时卸载内容。
 - [底部抽屉](src/site/examples/sheet.vue)用 `v-model:snap` 控制高度，`#footer` 固定底部操作。[通知中心](src/site/examples/sheet-variants.vue)将抽屉与滑动列表组合，支持五种退场动画。
 - [单选表单](src/site/examples/radio.vue)用 `v-model` 绑定选中值，设为 `null` 即可清空。可传入 `options`，也可在[默认插槽](src/site/examples/radio-variants.vue)中使用 `GlassRadio`。
+
+### 默认选项与富内容搜索（待发布）
+
+省略 `v-model` 时，`GlassSelect` 自行管理选中值。用 `default-value="weekly"` 设置初始选项，[表单重置示例](src/site/examples/select-uncontrolled.vue)会恢复此值。绑定 `v-model` 时由父组件决定选择，传入 `null` 表示未选。两种用法都可监听 `@update:model-value`。
+
+[GlassSelect 示例](src/site/examples/select-variants.vue)展示了如何自定义列表和搜索无结果时的提示。`#option` 会从 `options` 推断自定义字段的类型。下面的 `people` 数组中，每项都有 `value`、`label` 和 `role` 字段。
+
+```vue
+<GlassSelect v-model="person" label="负责人" :options="people" search="搜索姓名或职务">
+  <template #option="{ option, selected }">
+    <span>{{ option.label }} · {{ option.role }} <strong v-if="selected">已选</strong></span>
+  </template>
+  <template #empty="{ query }">没有找到“{{ query }}”，请换个名字试试。</template>
+</GlassSelect>
+```
+
+`#option` 还提供原始数组中从 0 开始的 `index` 和当前搜索文字 `query`。搜索会匹配名称、分组和插槽内的文字，例如职务。可在选项上设置 `keywords: ['zhangsan', 'zs']` 补充拼音和别名。默认触发器和选项的可访问名称仍使用 `option.label`，表单提交 `value`。选择框负责整行交互，请避免嵌套按钮或链接。省略 `#empty` 时，搜索无结果的提示由 `empty` 属性指定。
 
 ## 渲染与性能
 
@@ -99,12 +130,24 @@ const tint = computed(() => 1 - transparency.value / 100)
 
 v0.9.0 优化了着色器加载和滚动时的背景采样。可在[交互测试页](https://www.liquidglass-vue.cn/perf)查看测试场景，或查阅[冷启动对照](perf/results/cold-start-20261225/README.md)和[运行时对照](perf/results/runtime-20261225/README.md)。报告列出了设备、浏览器、各轮数据和测量限制。
 
+### 背景采样与离屏回收（待发布）
+
+内置背景快照会跳过浏览器禁止读取的图片、视频和画布，继续绘制其他来源。动态画布和视频恢复可读后，下次采样会重新纳入画面。需要采样跨域媒体时，请让资源服务器允许跨域读取，并在设置媒体地址前配置对应的 `crossorigin` 属性。[跨域与恢复测试](perf/results/visibility-20261226/README.md)
+
+玻璃视图短暂离屏时仍可复用缓存。已绘制的视图持续离屏约两秒后可释放中间纹理，返回时保留最后一帧直到新画面就绪。[离屏与返屏测试](perf/results/offscreen-20261226/README.md)
+
 <details>
 <summary>自定义动画玻璃体（实验性 API）</summary>
 
 在 `onMounted` 中调用 `getGlassEngine()`，通过 `engine.add(view)` 注册 `GlassView`，在 `onUnmounted` 中调用 `engine.remove(view)`。服务端或 WebGL2 不可用时，引擎返回 `null`。请保留静态样式，并在 `view.lost()` 中恢复它。
 
+可见性变化时更新 `view.visible` 并调用 `engine.wake()`。同一视图一次收到多条可见性通知时，采用最后一条。可选的 `view.releaseOffscreen()` 用于清理私有快照，下次绘制时按需重建。
+
 连续动画在 `step(dt, reducedMotion)` 中更新，离屏或用户要求减少动态效果时返回 `false`。使用外部时钟时，设置 `view.repaint = true` 后调用 `engine.wake()`。[查看自定义玻璃体示例](src/site/HeroGlass.vue)
+
+引擎在视图间共享临时画布。自定义 `refraction.paint(back, front, reuse?)` 需要在首次绘制、尺寸变化或纹理回收后完整绘制所需图层。仅有背景时，可用 `paint(back, _front = back, reuse = false)` 保持单层模式。
+
+当 `reuse === true` 且所有图层都没变化时，可以直接返回 `false` 跳过合成和上传。双层透镜可返回 `'back'` 或 `'front'` 指明唯一变化的图层。默认上传两层。
 
 </details>
 

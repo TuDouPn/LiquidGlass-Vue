@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-vue-next'
 import { version } from '../../package.json'
 import { catalog } from './catalog'
 import { locale, t } from './locale'
-import { componentUpdates } from './component-updates'
+import { componentUpdateKey, componentUpdates } from './component-updates'
 
 const releases = new Map<string, Array<(typeof componentUpdates)[number]>>()
 for (const update of componentUpdates) {
@@ -19,6 +19,7 @@ const previewCount = 3
 function releaseGroups(changes: typeof componentUpdates) {
   const rows = changes.map(change => ({ ...change, entry: components.get(change.component)! }))
   // Keep the highlights visible. Short releases need no disclosure.
+  if (import.meta.env.SSR) return [rows.slice(0, previewCount)]
   return rows.length > previewCount + 1 ? [rows.slice(0, previewCount), rows.slice(previewCount)] : [rows]
 }
 
@@ -37,7 +38,10 @@ const updates = [
       : release === '0.6.1' ? ['v0.6.1 手风琴布局修复', 'v0.6.1 Accordion layout fix']
       : [`v${release} 组件交互修复`, `v${release} Component interaction fixes`],
     groups: releaseGroups(changes),
-    links: release === '0.9.0' ? [
+    links: release === 'unreleased' ? [
+      { path: '/components/select#api', label: ['查看面板材质', 'View panel surfaces'] },
+      { path: '/components/dialog#api', label: ['自定义对话框底色', 'Customize dialog tints'] },
+    ] : release === '0.9.0' ? [
       { path: '/components/tabs#api', label: ['查看 GlassTabs 参数', 'View the GlassTabs API'] },
     ] : release === '0.8.0' ? [
       { path: '/playground', label: ['对比四种玻璃', 'Compare four surfaces'] },
@@ -49,6 +53,60 @@ const updates = [
       { path: '/components/accordion#examples', label: ['查看手风琴示例', 'View Accordion examples'] },
     ] : [],
   })),
+  {
+    date: '2026-12-27',
+    title: ['待发布 · 官网首屏预渲染', 'Upcoming · Prerendered website pages'],
+    description: [
+      '直接打开组件文档或指南时，浏览器可以先显示标题、正文和导航链接，随后加载交互预览。页面沿用已保存的语言和主题。',
+      'When you open a component page or guide directly, headings, text and navigation links can appear before interactive previews load. The site keeps your language and theme preferences.',
+    ],
+    link: { path: '/guide', label: ['查看安装指南', 'Read the installation guide'] },
+  },
+  {
+    date: '2026-12-27',
+    title: ['待发布 · 官网默认材质调整', 'Upcoming · New default surfaces on the website'],
+    description: [
+      '首页和常规组件示例默认展示混合玻璃，卡片示例默认展示磨砂玻璃。切换材质后，复制的示例代码会使用当前选择。组件库仍默认使用液态玻璃。',
+      'The homepage and most demos start with hybrid glass. The card demo starts with frosted glass. Copied examples reflect the selected surface. The library still defaults to liquid glass.',
+    ],
+    links: [
+      { path: '/', label: ['切换首页材质', 'Try the homepage surfaces'] },
+      { path: '/components/card', label: ['查看卡片示例', 'View the card demo'] },
+    ],
+  },
+  {
+    date: '2026-12-27',
+    title: ['待发布 · 文档页面与示例代码按需加载', 'Upcoming · Load documentation and example code on demand'],
+    description: [
+      '直接访问首页、目录或组件详情时，浏览器会预加载当前页面需要的模块。按下或聚焦首页滑动入口可提前加载目录。组件详情只加载当前组件所选语言的文档和更新记录。打开「代码」时才请求示例源码。加载失败时可点击「重新加载」刷新整页。',
+      'Direct visits preload modules for the requested page. Pressing or focusing the homepage slider starts loading the catalog. Component pages load documentation and updates only for the current component and language. Opening Code requests the example source. If loading fails, choose Reload to refresh the page.',
+    ],
+    links: [
+      { path: '/components', label: ['浏览组件目录', 'Browse the catalog'] },
+      { path: '/components/button#examples', label: ['查看按钮示例', 'View button examples'] },
+    ],
+  },
+  {
+    date: '2026-12-27',
+    title: ['待发布 · 支持严格的 TypeScript 模块解析', 'Upcoming · Support strict TypeScript resolution'],
+    description: [
+      '安装包为独立的样式入口提供了类型声明。使用 Bundler 或 NodeNext 的项目可以开启副作用导入检查，并继续按原来的路径引入组件和样式。',
+      'The package includes a declaration for the stylesheet entry. Projects using Bundler or NodeNext can check side-effect imports while keeping the same component and stylesheet paths.',
+    ],
+    links: [{ path: '/guide', label: ['查看安装与引入方式', 'See installation and imports'] }],
+  },
+  {
+    date: '2026-12-27',
+    title: ['待发布 · 玻璃背景采样与离屏回收', 'Upcoming · Glass backdrop sampling and offscreen cleanup'],
+    description: [
+      '玻璃按同批通知中最后的可见状态绘制。背景快照跳过浏览器禁止读取的媒体，后续采样会重新检查动态画布和视频。已绘制的玻璃持续离屏约两秒后可释放中间纹理，返回视口时保留上一帧，直到新画面就绪。',
+      'Glass uses the last visibility notification in each batch. Snapshots skip media the browser cannot read and recheck canvases and videos on later samples. After about two seconds offscreen, a rendered view can release intermediate textures. The last frame stays visible until the next draw.',
+    ],
+    links: [
+      { path: '/components/card#api', label: ['查看卡片背景采样选项', 'View card sampling options'] },
+      { path: '/components/tabs#examples', label: ['查看分段控件示例', 'View Tabs examples'] },
+    ],
+  },
   {
     date: '2026-12-25',
     title: ['首页新增沙丘和极光，五张风景自动轮播', 'Five rotating landscapes, including dunes and aurora'],
@@ -261,6 +319,7 @@ const updates = [
 const updatesByDate = new Map<string, Array<(typeof updates)[number]>>()
 for (const update of [...updates].sort((a, b) => b.date.localeCompare(a.date))) {
   const day = updatesByDate.get(update.date)
+  if (import.meta.env.SSR && !day && updatesByDate.size >= 3) break
   if (day) day.push(update)
   else updatesByDate.set(update.date, [update])
 }
@@ -302,7 +361,7 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
                   <span class="show-less">{{ t('收起其余更新', 'Show fewer updates') }}</span>
                 </summary>
                 <ul role="list">
-                  <li v-for="change in group" :key="change.component">
+                  <li v-for="change in group" :key="componentUpdateKey(change)">
                     <RouterLink :to="`/components/${change.component}`" class="component-link">
                       {{ t(change.entry.name, change.entry.englishName) }}
                       <ArrowUpRight :size="14" aria-hidden="true" />

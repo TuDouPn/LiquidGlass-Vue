@@ -1,7 +1,8 @@
 /* Liquid Glass UI, MIT. DOM rendering and motion from glass-popup.tsx at 476bd84. */
-import { DEFAULT_SURFACE, useGlassSurface, faceOf, frameOf, FROSTED, type GlassSurface } from './glass-surface'
+import { DEFAULT_SURFACE, useGlassSurface, faceOf, frameOf, FROSTED, PANEL_DARK, panelDarkOf, type GlassPanelDark, type GlassSurface } from './glass-surface'
 import { computed, watchEffect } from 'vue'
-import { drawAround, drawDom } from './dom-snapshot'
+import { cancelSnapshots, drawAround, drawDom } from './dom-snapshot'
+import { SnapshotRecord } from './snapshot-record'
 import { GLOW, GLOW_SMALL, GOOEY, HANDED_ON, MENU, MORPH, MORPH_GLOW, MORPH_GLOW_SMALL, QUICK, SPRINGS, TEMPO_CSS, clamp, getGlassEngine, lerp, mixRgb, rgbCss, smooth, stepSpring, surfaceColorOf, tempoOf, type GlassEngine, type GlassTempo, type GlassLens, type GlassView, type Rgb, type Spring } from './engine'
 import { installGlassStyles, whenSettled, type GlassOptics } from './layer'
 
@@ -11,19 +12,20 @@ const TINT = 0.6
 /**
  * The surface wears the glass of everything that opens over the page (a dialog's pane has the same
  * values, glass-dialog.tsx), from the moment it leaves the control. It is tuned over a page of
- * text: a 60% tint, white on a light page and black on a dark one, a 10.25 px frost that lets
+ * text: a 60% white tint on a light page, PANEL_DARK on a dark one, a 10.25 px frost that lets
  * 11% of the sharp page through and is a little heavier at the rim, what shows through 1.5 times
  * as vivid, and a bend that stays close to the edge.
  */
-const CARD = { tint: 0.6, darkTint: 0.6, dark: [0, 0, 0] as Rgb, blur: 10.25, frostMix: 0.89, frostEdge: 1.15, saturation: 1.5, bendCurve: 12, bendDepth: 0.7 }
+const CARD = { tint: 0.6, blur: 10.25, frostMix: 0.89, frostEdge: 1.15, saturation: 1.5, bendCurve: 12, bendDepth: 0.7 }
 /** Under a control painted in its own colour, the surface's tint covers this much. */
 const FILLED = 0.92
 /**
  * The same glass as a GlassCard's props, for a card that belongs to a surface and lies beside it
- * (a menu's submenu): `<GlassCard {...SURFACE_CARD} />`.
+ * (a menu's submenu). Retain the card's own fallback on liquid.
  */
-export const SURFACE_CARD: { surface: GlassSurface; tint: number; blur: number; optics: GlassOptics } = {
+export const surfaceCard = (dark: GlassPanelDark = PANEL_DARK.liquid): { surface: GlassSurface; tint: number; blur: number; optics: GlassOptics; class?: string } => ({
   surface: 'liquid',
+  class: dark === PANEL_DARK.controls ? 'dark:[&:not([data-glass-ready])]:bg-[#333333]/70' : undefined,
   tint: CARD.tint,
   blur: CARD.blur,
   optics: {
@@ -34,9 +36,9 @@ export const SURFACE_CARD: { surface: GlassSurface; tint: number; blur: number; 
     saturation: CARD.saturation,
     bendDepth: CARD.bendDepth,
     bendCurve: CARD.bendCurve,
-    dark: { tintColor: '#000000', borderAlpha: 0 },
+    dark: { tintColor: dark.color, tint: dark.tint, borderAlpha: 0 },
   },
-}
+})
 /** Room around the trigger's own canvas, and around the popup's. */
 const TRIGGER_PAD = 16
 /** How far (px) the control's canvas reaches past the seam, under the popup's, so no line shows where they meet. */
@@ -47,7 +49,7 @@ const TUNE = GOOEY
 // Non-interactive [data-glass-reveal] labels follow a row without adding a delay or a press target.
 const ITEMS = ':is([role=option],[role=menuitem],[data-glass-item])'
 /** After the eighth option starts to rise, the rest rise with it. */
-const LAST_STAGGERED_PLACE = 7
+export const LAST_STAGGERED_PLACE = 7
 const itemRevealEnd = (place: number) => Math.min(place, LAST_STAGGERED_PLACE) * TUNE.itemsGap + Math.max(TUNE.itemsFade, 0.01)
 /** What lights the surface where it is pressed: the items, and anything marked `data-glass-pick` (a popover's Close). */
 const PICKS = ':is([role=option],[role=menuitem],[data-glass-item],[data-glass-pick])'
@@ -116,14 +118,23 @@ function fitIn(g: { hx: number; hy: number; r: number }, ox: number, oy: number,
 
 // A searchable Select moves its whole content together. Only the outer list
 // fades, while the inner listbox still locks scrolling during arrival.
-const movingList = ':is([role=listbox]:not(:where([data-glass-list] > *)),[role=menu],[data-glass-list])'
+// A portalled submenu may still be a DOM descendant of the list. Its
+// own card handles entry and exit, independently of the main list fade.
+const movingList = ':is([role=listbox]:not(:where([data-glass-list] > *)),[role=menu]:not(:where([data-glass-list] *)),[data-glass-list])'
 const CSS = `
 ${TEMPO_CSS}
-${[...RIDE, '--glass-list-lit'].map((name) => `@property ${name}{syntax:'*';inherits:false}`).join('\n')}
+${[...RIDE, '--glass-list-lit', '--glass-list-opacity'].map((name) => `@property ${name}{syntax:'*';inherits:false}`).join('\n')}
 [data-glass-popup]{isolation:isolate;overflow:visible!important;background:transparent;border:0}
+/* The SDK's available height is non-inherited. Limit the scrolling list,
+   never the outer canvas or its shadow. The rows keep their touch height. */
+:where([data-glass-popup][role=menu]){--glass-menu-room:var(--available-height,100dvh)}
+:where([data-glass-popup][role=menu]>[data-glass-list]){max-height:max(40px,calc(var(--glass-menu-room) - .75rem));overflow-y:auto;overscroll-behavior:contain}
+:where([data-glass-popup][role=menu]:not([data-glass-off])>[data-glass-list][data-glass-fits]){overflow-y:visible}
+:where([data-glass-popup][role=menu]>[data-glass-list]>*){flex-shrink:0}
 [data-glass-popup][data-glass-off]{background:rgb(255 255 255 / .86);border:1px solid rgb(0 0 0 / .1);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 :is(.dark,[data-theme=dark]) [data-glass-popup][data-glass-off]{background:rgb(23 23 23 / .86);border-color:rgb(255 255 255 / .14);color:white}
-[data-glass-popup]:not([data-glass-off]) ${movingList}{opacity:var(--glass-out,0)}
+:is(.dark,[data-theme=dark]) [data-glass-popup][data-glass-off][data-glass-panel-gray]{background:rgb(51 51 51 / .7)}
+[data-glass-popup]:not([data-glass-off]) ${movingList}{opacity:var(--glass-list-opacity,var(--glass-out,0))}
 [data-glass-popup]:not([data-glass-off]) :is([role=option],[role=menuitem],[data-glass-item],[data-glass-reveal]){--glass-in:clamp(0,calc((var(--glass-items,0) - min(var(--glass-i,0),${LAST_STAGGERED_PLACE}) * var(--glass-gap)) / var(--glass-fade)),1);opacity:calc(var(--glass-base,1) * var(--glass-in));translate:0 calc((1 - var(--glass-in)) * 6px)}
 [data-glass-popup] :is([role=option],[role=menuitem],[data-glass-item])[data-disabled]{--glass-base:.4}
 [data-glass-popup][data-glass-arriving] :is([role=listbox],[role=menu],[data-glass-list]){overflow:hidden}
@@ -153,8 +164,8 @@ ${[...RIDE, '--glass-list-lit'].map((name) => `@property ${name}{syntax:'*';inhe
 
 type Box = { L: number; T: number; W: number; H: number }
 type Page = {
-  canvas: HTMLCanvasElement
   ctx: CanvasRenderingContext2D | null
+  record: SnapshotRecord | undefined
   key: string
   at: number
   stale: boolean
@@ -171,9 +182,20 @@ type Page = {
   /** A scroll of the page asked for the frame being drawn, and the timer of the picture taken once it has ended. */
   scrolled: boolean
   timer: number
+  invalidate?: () => void
 }
 
-const newPage = (): Page => ({ canvas: document.createElement('canvas'), ctx: null, key: '', at: 0, stale: true, fill: '', size: '', left: 0, top: 0, sx: 0, sy: 0, pinned: [], rigid: false, scrolled: false, timer: 0 })
+const newPage = (): Page => ({ ctx: null, record: undefined, key: '', at: 0, stale: true, fill: '', size: '', left: 0, top: 0, sx: 0, sy: 0, pinned: [], rigid: false, scrolled: false, timer: 0 })
+const SNAPSHOT_AGE = 120
+
+// Each half of the popup owns its own snapshot. Leave the last output frame
+// intact, including when only the trigger or only the panel leaves the screen.
+function releasePage(page: Page) {
+  cancelSnapshots(page.invalidate)
+  clearTimeout(page.timer)
+  if (page.ctx) page.ctx.canvas.width = page.ctx.canvas.height = 0
+  Object.assign(page, newPage())
+}
 
 /** The shared physics and shape of one popup: the anchor's canvas and the surface's both draw it. */
 function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: GlassPopupFrom, kind: GlassSurface) {
@@ -281,6 +303,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
   let rewind: number | null = null
   let panelDrawn = false
   let ready = false
+  let recovering = false
   let dir = 1
   let surface: Rgb = [1, 1, 1]
   let tint: Rgb = [1, 1, 1]
@@ -297,6 +320,34 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
   const isOpen = () => !!content && content.hasAttribute('data-open') && !content.hasAttribute('data-ending-style')
   // The closing popup leaves the moment the glass is back inside the trigger.
   const release = () => holdEl?.getAnimations().forEach((a) => a.finish())
+  const fallback = () => {
+    recovering = true
+    panelDrawn = false
+    if (content) {
+      content.dataset.glassOff = ''
+      delete content.dataset.glassArriving
+    }
+    release()
+  }
+  // Only the trigger advances the springs and reveals the rows. A new panel
+  // must take the trigger with it when the shared engine retires. Retry only
+  // on attachment or a later opening, never from a loss callback or a frame.
+  const attachEngine = () => {
+    const next = getGlassEngine()
+    if (!next || next === engine) return next
+    const previous = engine
+    engine = next
+    if (previous) {
+      for (const view of [triggerView, panelView]) {
+        if (!view) continue
+        previous.remove(view)
+        view.pulled = undefined
+        view.dirty = true
+        next.add(view)
+      }
+    }
+    return next
+  }
   // The list comes in once the panel is open, one option after another (`reveal` = seconds since
   // the first one started); closing fades them out together.
   let reveal = 0
@@ -340,22 +391,49 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
     const put = (name: string, value: string) => {
       if (st.getPropertyValue(name) !== value) st.setProperty(name, value)
     }
+    // A growing or morphing menu fades as one unit. Keep its changing
+    // opacity on the list, not on every row and icon in the popup.
+    if (grows || (morphs && content.getAttribute('role') === 'menu')) {
+      const list = listOf()
+      if (list?.hasAttribute('data-glass-list')) {
+        put('--glass-items', '1')
+        put('--glass-gap', '0')
+        put('--glass-fade', '1')
+        const opacity = out.toFixed(3)
+        if (list.style.getPropertyValue('--glass-list-opacity') !== opacity) list.style.setProperty('--glass-list-opacity', opacity)
+        return false
+      }
+    }
     const items = itemsOf()!
     const count = items.length
     // The last place in the queue (--glass-i), read once per opening: past it the list is all
     // in, and the value stops changing. Every change of it restyles the whole list.
     if (reveal === 0) lastPlace = -1
     else if (lastPlace < 0 || count !== placed) {
-      lastPlace = 0
+      // The reveal end is capped at the last staggered place. Once the row
+      // count alone reaches it, no inline or computed index can extend it.
+      lastPlace = count >= LAST_STAGGERED_PLACE ? LAST_STAGGERED_PLACE : 0
       placed = count
-      for (const el of items) lastPlace = Math.max(lastPlace, parseFloat(el.style.getPropertyValue('--glass-i') || getComputedStyle(el).getPropertyValue('--glass-i')) || 0)
+      if (count < LAST_STAGGERED_PLACE) {
+        for (const el of items) lastPlace = Math.max(lastPlace, parseFloat(el.style.getPropertyValue('--glass-i') || getComputedStyle(el).getPropertyValue('--glass-i')) || 0)
+      }
     }
     const fade = Math.max(TUNE.itemsFade, 0.01)
     const revealEnd = itemRevealEnd(Math.max(lastPlace, count))
-    put('--glass-items', (lastPlace < 0 ? reveal : Math.min(reveal, revealEnd)).toFixed(3))
-    put('--glass-out', out.toFixed(3))
-    put('--glass-gap', String(TUNE.itemsGap))
-    put('--glass-fade', String(fade))
+    const progress = (lastPlace < 0 ? reveal : Math.min(reveal, revealEnd)).toFixed(3)
+    const opacity = out.toFixed(3)
+    const paintItems = () => {
+      put('--glass-items', progress)
+      put('--glass-out', opacity)
+      put('--glass-gap', String(TUNE.itemsGap))
+      put('--glass-fade', String(fade))
+    }
+    // These inherited properties affect only opacity and translation. Let
+    // both lenses finish their geometry reads before restyling every option,
+    // within the same frame. Keep the overflow lock below synchronous.
+    if (host?.dataset.slot === 'select-trigger' && !still && st.getPropertyValue('--glass-items') !== progress) {
+      queueMicrotask(paintItems)
+    } else paintItems()
     const arriving = !morphs && !grows && (!!goal || fixed !== undefined) && reveal < revealEnd
     // Options rise into place: until they have, their offset must not count as scrollable overflow.
     if (arriving !== 'glassArriving' in content.dataset) {
@@ -452,7 +530,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
     return glowHold > 0 || a || (b && glow.x > 0.004)
   }
 
-  const maxScale = () => 1 + (2 * MAX_GROW_PX) / Math.max(host?.offsetWidth ?? 1, 1)
+  const maxScale = (width = host?.offsetWidth ?? 1) => 1 + (2 * MAX_GROW_PX) / Math.max(width, 1)
   /** Hover swells the control and press grows it, as GlassLayer does; an open popup holds it still. */
   const stepSwell = (dt: number, still: boolean) => {
     if (!host) return false
@@ -530,7 +608,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       : r
     if (a.width < 2 || a.height < 2) return null
     glowSmall = smallness(a.width, a.height)
-    const sk = lerp(1, Math.min(PRESS_SCALE, maxScale()), clamp(swPress.x, -0.12, 1.15))
+    const sk = lerp(1, Math.min(PRESS_SCALE, maxScale(width)), clamp(swPress.x, -0.12, 1.15))
     const grow = a.height * HOVER_GROW
     const c = panelRect()
     const b = clamp(bridge.x, 0, 1.1)
@@ -720,17 +798,24 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
     // label is still there to lie on the glass. Once the label has gone and the glass is the card's,
     // the surface's canvas draws it whole and the control's rests.
     const whole = !!grown && card >= 0.999 && t >= MENU.labelTo
-    return { a, c, sc, stretch, seam, body, blob, t, card, out, sway, ride, lit, edge, morph, grow: grown, onPanel, parted: grows ? whole : morphs ? !!blob && card >= 0.999 : card > 0 && !joined }
+    return { a, c, sc, stretch, seam, body, blob, t, card, out, sway, ride, lit, edge, morph, grow: grown, onPanel, sx: scrollX, sy: scrollY, parted: grows ? whole : morphs ? !!blob && card >= 0.999 : card > 0 && !joined }
   }
   // One measurement per frame. Both canvases draw the same shape, and each writes styles as
   // it draws: a second measurement after those writes would lay the page out again.
   let measured: ReturnType<typeof measure> = null
   let fresh = false
-  const shape = () => {
+  let coloursRead = false
+  const shape = (refresh: boolean) => {
+    // The two views share colours too. Reading them again after the first
+    // view wrote its transform would force style resolution mid-frame.
+    if (refresh && !coloursRead) {
+      readColours()
+      coloursRead = true
+    }
     if (!fresh) {
       fresh = true
       measured = measure()
-      queueMicrotask(() => (fresh = false))
+      queueMicrotask(() => { fresh = coloursRead = false })
     }
     return measured
   }
@@ -826,6 +911,11 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
 
   /** `card`: 0 draws the control's glass (the surface melted into it wears its own), 1 the surface alone. */
   const lensFor = (box: Box, s: NonNullable<ReturnType<typeof shape>>, page: Page, repaint: () => void, card = 0): Omit<GlassLens, 'left' | 'top'> => {
+    if (page.record?.waiting) {
+      // A previous capture did not make it to the output canvas.
+      page.record = undefined
+      page.stale = true
+    }
     // A swollen control's bevel and shadow swell with it, on both canvases alike.
     const unit = (s.a.height * s.sc) / DESIGN_HEIGHT
     const face = kind !== 'liquid' && cover < 1 && card < 1 ? faceOf(kind, s.a.width, s.a.height, !lightTone) : undefined
@@ -863,25 +953,32 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       // The light may spill past the surface's edge, never past the control's.
       glow: s.lit && (s.blob && !s.parted && s.lit.blob ? { ...s.lit, halo: { around: 'blob' as const, amount: s.out * s.lit.spill } } : s.lit),
       refraction: {
-        paint: (back) => {
+        // Only the unchanged, stationary sampling region can bypass paint.
+        // Let the full path handle scroll bookkeeping and pending timers.
+        reuseBack: (width, height, now) => !!page.ctx && !page.stale && !page.scrolled && !page.timer &&
+          (moving || now - page.at <= SNAPSHOT_AGE) && page.left === box.L && page.top === box.T &&
+          page.ctx.canvas.width === width && page.ctx.canvas.height === height &&
+          Math.round(page.sx) === Math.round(s.sx) && Math.round(page.sy) === Math.round(s.sy) &&
+          page.fill === rgbCss(surface),
+        // Keep arity one: this painter has no foreground layer.
+        paint: (back, _front = back, reuse = false) => {
           const fill = rgbCss(surface)
           const recoloured = fill !== page.fill
           page.fill = fill
-          back.fillStyle = fill
-          back.fillRect(0, 0, box.W, box.H)
           const target = back.canvas
-          const key = `${target.width}:${target.height}:${box.L}:${box.T}:${Math.round(scrollX)}:${Math.round(scrollY)}`
+          const { sx, sy } = s
+          const key = `${target.width}:${target.height}:${box.L}:${box.T}:${Math.round(sx)}:${Math.round(sy)}`
           const now = performance.now()
-          if (!page.ctx) page.ctx = page.canvas.getContext('2d')
           const region = { left: box.L, top: box.T, right: box.L + box.W, bottom: box.T + box.H }
           // Scrolling with the page, the glass keeps the same page behind it (as in GlassLayer): the
           // picture it has is still right. Not when something in it moves by itself, or is pinned to
           // the viewport (a sticky header) and touches the glass, now or when it was painted.
           const rides =
+            (key !== page.key || page.scrolled) &&
             page.rigid &&
             page.size === `${target.width}:${target.height}` &&
-            Math.abs(box.L - page.left + scrollX - page.sx) < 0.05 &&
-            Math.abs(box.T - page.top + scrollY - page.sy) < 0.05 &&
+            Math.abs(box.L - page.left + sx - page.sx) < 0.05 &&
+            Math.abs(box.T - page.top + sy - page.sy) < 0.05 &&
             !page.pinned.some((el) => {
               const b = el.getBoundingClientRect()
               return b.width > 0 && b.height > 0 && b.right > region.left && b.left < region.right && b.bottom > region.top && b.top < region.bottom
@@ -889,10 +986,10 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
           // Never re-read the page mid-flight: that would drop frames. Nor for its age while the
           // page scrolls and the glass rides along (as in GlassLayer): nothing behind it changes
           // then, and it takes one picture once the scroll has ended, in its turn.
-          const aged = now - page.at > 120
+          const aged = now - page.at > SNAPSHOT_AGE
           const carried = rides && page.scrolled
           page.scrolled = false
-          const again = !!page.ctx && (page.stale || (key !== page.key && !rides) || (!moving && aged && !carried))
+          const again = page.stale || (key !== page.key && !rides) || (!moving && aged && !carried)
           clearTimeout(page.timer)
           page.timer = 0
           if (carried && aged && !again && !moving) {
@@ -908,28 +1005,53 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
               },
             )
           }
-          if (page.ctx && again) {
+          // An unchanged image already on this view's GPU texture needs no
+          // fill or copy into the shared staging canvas. After eviction the
+          // engine requests a full copy even if the CPU snapshot survived.
+          if (reuse && !again && !recoloured) return false
+          if (!page.ctx) {
+            const canvas = document.createElement('canvas')
+            canvas.width = target.width
+            canvas.height = target.height
+            page.ctx = canvas.getContext('2d')
+            if (!page.ctx) {
+              back.fillStyle = fill
+              back.fillRect(0, 0, box.W, box.H)
+              return true
+            }
+          }
+          const { canvas } = page.ctx
+          if (again) {
+            // Skip recording first paints and geometry changes. On repeated
+            // captures compare the actual CSS operations, never node identity.
+            const compare = !moving && reuse && !recoloured && key === page.key
+            if (!compare) page.record = undefined
+            const record = compare ? (page.record ??= new SnapshotRecord(page.ctx)).start() : undefined
             page.stale = false
             page.key = key
             page.at = now
             page.size = `${target.width}:${target.height}`
             page.left = box.L
             page.top = box.T
-            page.sx = scrollX
-            page.sy = scrollY
-            if (page.canvas.width !== target.width || page.canvas.height !== target.height) {
-              page.canvas.width = target.width
-              page.canvas.height = target.height
+            page.sx = sx
+            page.sy = sy
+            if (canvas.width !== target.width || canvas.height !== target.height) {
+              canvas.width = target.width
+              canvas.height = target.height
             }
             page.ctx.setTransform(1, 0, 0, 1, 0, 0)
             page.ctx.clearRect(0, 0, target.width, target.height)
-            page.ctx.setTransform(back.getTransform())
+            const at = back.getTransform()
+            page.ctx.setTransform(at)
+            record?.command(at.a, at.b, at.c, at.d, at.e, at.f, box.W, box.H, document.documentElement.className)
             const found = { pinned: [] as Element[], touched: false, loose: false }
-            drawDom(page.ctx, document.body, {
+            drawDom(record?.context ?? page.ctx, document.body, {
+              // Each lens gets a new box. Its rim samples the same DOM below.
+              shareLayout: page !== panelPage || (s.grow && !s.parted) ? box : false,
               origin: { left: box.L, top: box.T },
               region,
               skip: (el) => el === host || el === content || el.hasAttribute('data-glass-skip'),
-              onStale: () => {
+              onStale: page.invalidate ??= () => {
                 page.stale = true
                 repaint()
               },
@@ -937,10 +1059,13 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
             })
             page.pinned = found.pinned
             page.rigid = !found.loose && !found.touched
-          }
+            if (record?.finish(back, key, fill, reuse && !recoloured)) return false
+          } else page.record = undefined
+          back.fillStyle = fill
+          back.fillRect(0, 0, box.W, box.H)
           back.save()
           back.setTransform(1, 0, 0, 1, 0, 0)
-          back.drawImage(page.canvas, 0, 0)
+          back.drawImage(canvas, 0, 0)
           back.restore()
           // The same picture of the page as last time: the engine keeps its texture, so an
           // opening uploads the page once and not on every frame.
@@ -965,6 +1090,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
     height,
     paint: (around, reach) => {
       drawAround(around, document.body, { left: box.L, top: box.T, width: box.W, height: box.H }, reach, {
+        shareLayout: box,
         skip: (el) => el === host || el === content || el.hasAttribute('data-glass-skip'),
         onStale: dirty,
       })
@@ -995,8 +1121,9 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
     let light = 0.2126 * s[0] + 0.7152 * s[1] + 0.0722 * s[2] > 0.5
     tint = light ? [1, 1, 1] : [0, 0, 0]
     cover = TINT
-    cardCover = light ? CARD.tint : CARD.darkTint
-    cardTint = light ? [1, 1, 1] : CARD.dark
+    const dark = panelDarkOf(kind)
+    cardCover = light ? CARD.tint : dark.tint
+    cardTint = light ? [1, 1, 1] : dark.rgb
     if ('glassFill' in host.dataset) {
       // A control painted in its own CSS background (`data-glass-fill`, as a tinted
       // GlassButtonGroup is): the glass takes that colour whole, and the surface follows it.
@@ -1025,14 +1152,16 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
     }
   }
 
-  const setTrigger = (canvas: HTMLCanvasElement | null) => {
+  const setTrigger = (canvas: HTMLCanvasElement | null, menuRows = 0) => {
     const el = canvas?.parentElement
     const ctx = canvas?.getContext('2d')
-    engine = getGlassEngine()
-    if (!canvas || !el || !ctx || !engine) return () => {}
-    const e = engine
+    if (!canvas || !el || !ctx) return () => {}
+    const e = attachEngine()
+    if (!e) return () => {}
     host = el
-    if (content) delete content.dataset.glassOff
+    const selectTrigger = el.dataset.slot === 'select-trigger'
+    const menuTrigger = el.getAttribute('aria-haspopup') === 'menu'
+    if (content && !recovering) delete content.dataset.glassOff
     el.dataset.glassAnchor = ''
     if (tempo) el.dataset.glassTempo = tempo
     const page = newPage()
@@ -1252,25 +1381,38 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       canvas,
       ctx,
       dirty: true,
+      reuseWhileLinking: selectTrigger || menuTrigger,
+      // Early linking competes with the first tap on short lists. Only
+      // speculate for a data menu likely to fill the viewport, based on
+      // the default 40px rows. Actual scrolling follows the SDK's layout.
+      preparePopup: menuTrigger && grows && menuRows > 0 && menuRows * 40 > window.innerHeight,
       visible: false,
+      releaseOffscreen: () => releasePage(page),
       // The light around a choice is the engine's on a growing surface; the others bring their own (see `light`).
       choices: grows,
       // Shut, the control is a button, pulled after the pointer that holds it (see stepSwell).
       pull: true,
       grow: 1,
       // The one place the springs advance; the popup's view reports the same answer.
-      step: (dt, still) => {
+      step: (dt, still, elapsed) => {
         // Turned by a key: this one frame takes the still path, which puts everything where it ends.
         const now = isOpen()
-        const snap = still || (now !== wasOpen && byKey)
+        // A restored panel replaces a visible CSS list. Do not hide its rows
+        // again while the replacement program links.
+        const snap = still || (recovering && (now || wasOpen)) || (now !== wasOpen && byKey)
+        // Select locks scrolling until the rows settle. Growing menus
+        // fade in as their spring opens. Advance the spring and reveal
+        // together on slow frames, up to four 60 Hz frames. Keep the
+        // first frame, resumed tabs and quick mode on the engine clock.
+        const catchUp = (selectTrigger || grows) && now && wasOpen && elapsed !== undefined &&
+          elapsed > dt && elapsed < 0.25 && !quick()
         wasOpen = now
         // The popup first: the control's swell reads where it has got to.
-        const morphing = advance(dt, snap)
+        const morphing = advance(catchUp ? Math.min(elapsed, 1 / 15) : dt, snap)
         return stepSwell(dt, snap) || morphing
       },
       lens: (refresh) => {
-        if (refresh) readColours()
-        const s = shape()
+        const s = shape(refresh)
         if (!s) return null
         carry(s)
         if (s.onPanel || (s.grow && s.parted && panelDrawn)) return null
@@ -1316,6 +1458,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
         }
       },
       drawn: () => {
+        page.record?.drawn()
         if (ready) return
         ready = true
         el.dataset.glassReady = ''
@@ -1325,8 +1468,9 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
         delete el.dataset.glassReady
         view.grow = 1
         delete el.dataset.glassMorphing
-        if (content) content.dataset.glassOff = ''
-        release()
+        for (const name of ['--glass-sway-y', '--glass-sway-sx', '--glass-sway-sy', '--glass-lit']) el.style.removeProperty(name)
+        setLabel('')
+        fallback()
       },
     }
     triggerView = view
@@ -1420,8 +1564,8 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
     el.addEventListener('pointercancel', onUp)
     el.addEventListener('pointerenter', onEnter)
     el.addEventListener('pointerleave', onLeave)
-    const io = new IntersectionObserver(([entry]) => {
-      view.visible = entry.isIntersecting
+    const io = new IntersectionObserver((entries) => {
+      view.visible = entries[entries.length - 1].isIntersecting
       dirty()
     })
     io.observe(el)
@@ -1433,7 +1577,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       if (!(ev.target instanceof Element)) for (const p of [...pages, panelPage]) if (p) p.scrolled = true
       if (triggerView) triggerView.repaint = true
       if (panelView) panelView.repaint = true
-      e.wake()
+      engine?.wake()
     }
     addEventListener('scroll', onScroll, { passive: true, capture: true })
     e.add(view)
@@ -1453,11 +1597,12 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       delete el.dataset.glassMorphing
       setLabel('')
       pressed = hovered = false
-      e.remove(view)
+      engine?.remove(view)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       io.disconnect()
       ro.disconnect()
       removeEventListener('scroll', onScroll, { capture: true })
+      cancelSnapshots(page.invalidate, panelView ? undefined : dirty)
       for (const p of pages) clearTimeout(p.timer)
       delete el.dataset.glassReady
       delete el.dataset.glassTone
@@ -1475,16 +1620,20 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
     const el = canvas?.parentElement
     const ctx = canvas?.getContext('2d')
     if (!canvas || !el || !ctx) return () => {}
-    const e = getGlassEngine()
+    content = el
+    el.toggleAttribute('data-glass-panel-gray', kind !== 'liquid')
+    const e = attachEngine()
     if (!e) {
       el.dataset.glassOff = ''
-      return () => { delete el.dataset.glassOff }
+      return () => {
+        delete el.dataset.glassOff
+        delete el.dataset.glassPanelGray
+        content = null
+      }
     }
-    engine = e
-    content = el
     frameRect = undefined
     revealItems = undefined
-    el.toggleAttribute('data-glass-off', !host)
+    el.toggleAttribute('data-glass-off', !host || recovering)
     holdEl = hold
     const page = (panelPage = newPage())
     const view: GlassView = {
@@ -1493,13 +1642,21 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       dirty: true,
       // An open surface is drawn from its first frame: the observer below answers a frame late,
       // and a morphing surface is the only canvas its control has by then.
-      visible: el.hasAttribute('data-open'),
+      visible: !el.hidden && el.hasAttribute('data-open'),
+      releaseOffscreen: () => {
+        releasePage(page)
+        // A closed, mounted panel cannot be revealed by scrolling. Retain
+        // the trigger's frame and let it bridge the next opening as usual.
+        if (el.hidden) {
+          panelDrawn = false
+          canvas.width = canvas.height = 0
+        }
+      },
       // The light around a choice is the engine's on a growing surface; the others bring their own (see `light`).
       choices: grows,
       step: () => moving,
       lens: (refresh) => {
-        if (refresh) readColours()
-        const s = shape()
+        const s = shape(refresh)
         if (!s?.c || (s.t < 0.004 && !isOpen())) {
           panelDrawn = false
           return null
@@ -1558,18 +1715,24 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
         return { ...lensFor(box, s, page, dirty, s.parted ? 1 : s.morph ? s.card : 0), ...alone, lightOf, left: L - c.left - s.edge.left, top: T - c.top - s.edge.top }
       },
       drawn: () => {
+        page.record?.drawn()
+        if (recovering && host && isOpen()) {
+          recovering = false
+          delete el.dataset.glassOff
+        }
         if (panelDrawn) return
         panelDrawn = true
         if (triggerView) triggerView.dirty = true
       },
-      lost: () => {
-        el.dataset.glassOff = ''
-      },
+      lost: fallback,
     }
     panelView = view
     const rows = new MutationObserver(() => {
       revealItems = undefined
       lastPlace = -1
+      // A list already at its height limit can gain rows without a resize.
+      // Restore scrolling immediately, then let the resize check opt out.
+      listEl?.removeAttribute('data-glass-fits')
     })
     rows.observe(el, { childList: true, subtree: true })
     // A choice in the list lights the surface where it lands, around the choice alone.
@@ -1600,25 +1763,46 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
         if (records.some((r) => (r.oldValue ?? '').replace(own, '') !== now)) {
           if (triggerView) triggerView.repaint = true
           view.repaint = true
-          e.wake()
+          engine?.wake()
         }
         return
       }
-      if (isOpen()) view.visible = true
+      // The SDK sets hidden only after the exit animation. data-closed alone
+      // still needs the surface to draw all the way back into its trigger.
+      if (recovering && isOpen() && records.some(r => r.attributeName === 'data-open' && r.oldValue === null)) attachEngine()
+      if (el.hidden) view.visible = false
+      else if (!view.visible && isOpen() && records.some((r) => r.attributeName === 'data-open' || r.attributeName === 'hidden')) {
+        view.visible = true
+        // Ask for a fresh result even if the kept panel reopened offscreen.
+        // Its intersection would otherwise remain false without a notification.
+        io.unobserve(el)
+        io.observe(el)
+      }
       dirty()
     })
-    mo.observe(el, { attributes: true, attributeOldValue: true, attributeFilter: ['data-open', 'data-closed', 'data-ending-style', 'data-side', 'style'] })
-    const ro = new ResizeObserver(dirty)
+    mo.observe(el, { attributes: true, attributeOldValue: true, attributeFilter: ['hidden', 'data-open', 'data-closed', 'data-ending-style', 'data-side', 'style'] })
+    const ro = new ResizeObserver(() => {
+      // A scrolling layer changes text rasterization while the menu
+      // zooms. Keep the original layer when there is room to spare.
+      if (!el.hidden && el.getAttribute('role') === 'menu') {
+        const list = listOf()
+        if (list?.hasAttribute('data-glass-list')) {
+          const limit = parseFloat(getComputedStyle(list).maxHeight)
+          list.toggleAttribute('data-glass-fits', list.scrollHeight + 1 < limit)
+        }
+      }
+      dirty()
+    })
     ro.observe(el)
-    const io = new IntersectionObserver(([entry]) => {
-      view.visible = entry.isIntersecting
+    const io = new IntersectionObserver((entries) => {
+      view.visible = !el.hidden && entries[entries.length - 1].isIntersecting
       dirty()
     })
     io.observe(el)
     e.add(view)
     dirty()
     return () => {
-      e.remove(view)
+      engine?.remove(view)
       el.removeEventListener('pointerdown', onPick)
       el.removeEventListener('keydown', onKey)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
@@ -1627,11 +1811,14 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       io.disconnect()
       delete el.dataset.glassTone
       delete el.dataset.glassOff
+      delete el.dataset.glassPanelGray
       rows.disconnect()
       revealItems = undefined
       frameRect = undefined
+      listEl?.removeAttribute('data-glass-fits')
       listEl = null
       panelView = null
+      cancelSnapshots(page.invalidate, triggerView ? undefined : dirty)
       clearTimeout(page.timer)
       panelPage = null
       panelDrawn = false
@@ -1651,6 +1838,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
   const setSurface = (next: GlassSurface) => {
     if (next === kind) return
     kind = next
+    content?.toggleAttribute('data-glass-panel-gray', kind !== 'liquid')
     dirty()
   }
   return { setTrigger, setPanel, setTempo, setSurface }

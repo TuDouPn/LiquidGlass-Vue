@@ -1,6 +1,7 @@
 // Liquid Glass UI, MIT. Vue binding for glass-tab-bar.tsx at 38ed8b9.
 // The nav owns the background and search button. The track holds only the tabs.
-import { drawAround, drawDom } from './dom-snapshot'
+import { cancelSnapshots, drawAround, drawDom } from './dom-snapshot'
+import { emptyCanvas } from './offscreen'
 import { getGlassEngine, rgbCss, surfaceColorOf, type GlassView, type Rgb } from './engine'
 import { stretchGlass } from './layer'
 import { invalidateIcon, paintOptions } from './paint-options'
@@ -37,7 +38,7 @@ export function bindTabBar(host: HTMLElement, track: HTMLElement, pill: HTMLElem
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
 
   const tabs = () => [...track.querySelectorAll<HTMLButtonElement>('[data-glass-option]')]
-  const chosen = () => tabs().findIndex(el => el.hasAttribute('aria-current'))
+  const chosen = () => tabs().findIndex(el => el.hasAttribute('aria-current') || el.getAttribute('aria-selected') === 'true')
   const measure = () => tabGeometry(track)
   let size = measure()
   const motion = createTabBarMotion(size, Math.max(0, chosen()))
@@ -47,11 +48,12 @@ export function bindTabBar(host: HTMLElement, track: HTMLElement, pill: HTMLElem
   let disposed = false
 
   // What the lens shows: the page behind the bar and the tabs, each pictured once a press.
-  const page = { canvas: document.createElement('canvas'), stale: true }
-  const labels = { canvas: document.createElement('canvas'), stale: true }
+  const page = { canvas: emptyCanvas(), stale: true }
+  const labels = { canvas: emptyCanvas(), stale: true }
   let surface: Rgb = [1, 1, 1]
   let pillColor = ''
   const dprNow = () => Math.min(window.devicePixelRatio || 1, 2)
+  let paintedDpr = 0
   const fit = (c: HTMLCanvasElement, w: number, h: number) => {
     const dpr = dprNow()
     const width = Math.max(1, Math.round(w * dpr))
@@ -68,6 +70,7 @@ export function bindTabBar(host: HTMLElement, track: HTMLElement, pill: HTMLElem
     const r = track.getBoundingClientRect()
     return { left: r.left + r.width / 2 - (now?.bar.x ?? 0) - size.w / 2, top: r.top + r.height / 2 - (now?.bar.y ?? 0) - size.h / 2 }
   }
+  const invalidatePage = () => { page.stale = true; again() }
   const takePage = () => {
     page.stale = false
     const s = engine.resolveColor(surfaceColorOf(host.parentElement))
@@ -82,10 +85,7 @@ export function bindTabBar(host: HTMLElement, track: HTMLElement, pill: HTMLElem
       origin: { left: at.left - x, top: at.top - y },
       region: { left: at.left - x, top: at.top - y, right: at.left + size.w + x, bottom: at.top + size.h + y },
       skip: (el) => el === host || el.hasAttribute('data-glass-skip'),
-      onStale: () => {
-        page.stale = true
-        again()
-      },
+      onStale: invalidatePage,
     })
   }
   const takeLabels = () => {
@@ -172,6 +172,12 @@ export function bindTabBar(host: HTMLElement, track: HTMLElement, pill: HTMLElem
     ctx,
     dirty: false,
     visible: false,
+    releaseOffscreen: () => {
+      cancelSnapshots(invalidatePage, again)
+      page.stale = labels.stale = true
+      page.canvas.width = page.canvas.height = 0
+      labels.canvas.width = labels.canvas.height = 0
+    },
     step: (_, still) => {
       if (still && now) {
         motion.release(false)
@@ -216,6 +222,12 @@ export function bindTabBar(host: HTMLElement, track: HTMLElement, pill: HTMLElem
         edgeClear: 0,
         refraction: {
           paint: (back, front) => {
+            const dpr = dprNow()
+            if (dpr !== paintedDpr) {
+              paintedDpr = dpr
+              page.stale = labels.stale = true
+            }
+            const repaintLabels = labels.stale
             if (page.stale || options.live()) takePage()
             if (labels.stale) takeLabels()
             back.translate(PAD.x, PAD.top)
@@ -240,6 +252,8 @@ export function bindTabBar(host: HTMLElement, track: HTMLElement, pill: HTMLElem
             // The labels are bent by themselves: the lens magnifies them, and not the bar.
             front.translate(PAD.x, PAD.top)
             front.drawImage(labels.canvas, 0, 0, w, tall)
+            // Bar motion changes the backdrop transform, not the label pixels.
+            if (!repaintLabels) return 'back'
           },
           refract: 0,
           magnify: 0,
@@ -308,7 +322,10 @@ export function bindTabBar(host: HTMLElement, track: HTMLElement, pill: HTMLElem
     page.stale = true
     again()
   }
-  const io = new IntersectionObserver(([entry]) => { view.visible = entry.isIntersecting })
+  const io = new IntersectionObserver((entries) => {
+    view.visible = entries[entries.length - 1].isIntersecting
+    engine.wake()
+  })
   io.observe(track)
   const ro = new ResizeObserver(resize)
   ro.observe(track)
@@ -317,14 +334,15 @@ export function bindTabBar(host: HTMLElement, track: HTMLElement, pill: HTMLElem
   const mo = new MutationObserver(records => {
     for (const record of records) {
       if (record.target === canvas || record.target === pill) continue
+      if (record.type === 'attributes' && track.contains(record.target) && !(record.target instanceof SVGElement)
+        && !['class', 'style', 'src'].includes(record.attributeName ?? '')) continue
       if (record.target === document.documentElement) page.stale = true
       invalidateIcon(record.target)
       labels.stale = true
     }
     if (now && labels.stale) again()
   })
-  mo.observe(track, { subtree: true, childList: true, characterData: true, attributes: true,
-    attributeFilter: ['class', 'style', 'd', 'fill', 'stroke', 'src'] })
+  mo.observe(track, { subtree: true, childList: true, characterData: true, attributes: true })
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'lang'] })
   mo.observe(host, { attributes: true, attributeFilter: ['class', 'data-glass-tone', 'data-mode', 'data-surface'] })
   host.addEventListener('glass-refresh', invalidate)
@@ -356,6 +374,7 @@ export function bindTabBar(host: HTMLElement, track: HTMLElement, pill: HTMLElem
       run()
     },
     dispose() {
+      cancelSnapshots(invalidatePage, again)
       disposed = true
       stop()
       engine.remove(view)

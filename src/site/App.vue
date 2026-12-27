@@ -9,7 +9,7 @@ import { catalog, matchesComponent } from './catalog'
 import GitHubLink from './GitHubLink.vue'
 import { locale, t } from './locale'
 import SiteFooter from './SiteFooter.vue'
-import GlassMark from './GlassMark.vue'
+import SiteBrand from './SiteBrand.vue'
 import SiteLight from './SiteLight.vue'
 import { heroLive, heroVisible, playBrandIntro } from './brand-intro'
 import { siteSweep } from './site-sweep'
@@ -157,15 +157,11 @@ onUnmounted(() => {
       <div ref="curtain" class="brand-curtain" data-glass-skip aria-hidden="true" />
       <RouterLink class="wordmark" to="/" :aria-label="t('LiquidGlass-Vue 首页', 'LiquidGlass-Vue home')">
         <span ref="brand" class="brand">
-          <GlassMark />
-          <span class="brand-name">
-            <span>LiquidGlass-Vue</span>
-            <svg aria-hidden="true"><text y="50%" dy=".35em">LiquidGlass-Vue</text></svg>
-          </span>
+          <SiteBrand />
         </span>
       </RouterLink>
       <GlassTabBar v-if="!compactNav" class="site-nav" inline mode="text" :collapse-on-scroll="false"
-        surface="frosted" :live="heroLive" :items="navItems" :model-value="currentTab" :label="t('主导航', 'Main navigation')"
+        :surface="DEMO_SURFACE" :live="heroLive" :items="navItems" :model-value="currentTab" :label="t('主导航', 'Main navigation')"
         @update:model-value="router.push($event)" @click="openSectionIndex" />
       <nav v-else class="mobile-nav" :aria-label="t('主导航', 'Main navigation')" :data-open="mobileOpen">
         <RouterLink v-for="item in navItems" :key="item.section" :to="item.value" custom v-slot="{ href, navigate, isExactActive }">
@@ -234,6 +230,7 @@ onUnmounted(() => {
     </div>
   </dialog>
   <GlassSurfaceProvider :surface="DEMO_SURFACE">
-    <GlassToaster side="bottom" :title="t('通知', 'Notifications')" :labels="{ less: t('收起', 'Show less'), clear: t('清空', 'Clear') }" />
+    <GlassToaster side="bottom" :title="t('通知', 'Notifications')" :pending-announcement="t('正在处理', 'Working')"
+      :labels="{ close: t('关闭通知', 'Dismiss notification'), less: t('收起', 'Show less'), clear: t('清空', 'Clear') }" />
   </GlassSurfaceProvider>
 </template>

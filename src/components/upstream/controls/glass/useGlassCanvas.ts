@@ -2,6 +2,11 @@
 import { computed, onUpdated, shallowRef, watch } from 'vue'
 import type { GlassViewHandle, GlassViewSpec } from './runtime'
 
+// Controls mounting together share the lazy module load and initialization.
+// Keep it behind the canvas ref so SSR never starts the renderer.
+const load = () => import('./runtime').then(({ getGlassRuntime }) => getGlassRuntime())
+let runtime: ReturnType<typeof load> | undefined
+
 export function useGlassCanvas(spec: () => GlassViewSpec) {
   const canvasRef = shallowRef<HTMLCanvasElement>()
   const ready = shallowRef(false)
@@ -13,21 +18,18 @@ export function useGlassCanvas(spec: () => GlassViewSpec) {
   watch(canvasRef, (canvas, _, cleanup) => {
     if (!canvas) return
     let disposed = false
-    import('./runtime')
-      .then(({ getGlassRuntime }) => getGlassRuntime())
-      .then(runtime => runtime.createView(canvas, () => viewSpec.value, gone => {
+    runtime ??= load().catch(error => {
+      runtime = undefined
+      throw error
+    })
+    runtime.then(renderer => {
+      if (disposed) return
+      handle = renderer.createView(canvas, () => viewSpec.value, gone => {
         if (disposed) return
         canvas.style.visibility = gone ? 'hidden' : ''
         ready.value = !gone
-      }))
-      .then(view => {
-        if (disposed) view.dispose()
-        else {
-          handle = view
-          view.invalidate()
-        }
       })
-      .catch(() => { if (!disposed) ready.value = false })
+    }).catch(() => { if (!disposed) ready.value = false })
     cleanup(() => {
       disposed = true
       handle?.dispose()
@@ -36,7 +38,7 @@ export function useGlassCanvas(spec: () => GlassViewSpec) {
     })
   }, { flush: 'post' })
 
-  const invalidate = () => handle?.invalidate()
+  const invalidate = (event?: PointerEvent) => handle?.invalidate(event)
   onUpdated(invalidate)
   return { canvasRef, ready, invalidate }
 }

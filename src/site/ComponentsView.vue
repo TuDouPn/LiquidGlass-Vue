@@ -6,7 +6,7 @@ import { GlassSearch, GlassTabs } from '../components'
 import { catalog, categories, categoryLabel } from './catalog'
 import ShowcaseCard from './ShowcaseCard.vue'
 
-const enteringWithSweep = document.documentElement.hasAttribute('data-sweep')
+const enteringWithSweep = import.meta.env.SSR || document.documentElement.hasAttribute('data-sweep')
 const catalogElement = ref<HTMLElement>()
 const toolsReady = ref(!enteringWithSweep)
 const showAllPreviews = ref(false)

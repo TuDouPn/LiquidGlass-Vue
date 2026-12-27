@@ -162,7 +162,7 @@ function onCheckedChange(next: boolean, details: { cancel: () => void }) {
             width: KNOB.w * dimensions.unit + 'px', height: KNOB.h * dimensions.unit + 'px',
             transform: `translateX(${on ? travel * dimensions.unit : 0}px)` }" />
       </span>
-      <canvas ref="canvasRef" aria-hidden="true" class="pointer-events-none absolute"
+      <canvas ref="canvasRef" width="0" height="0" aria-hidden="true" class="pointer-events-none absolute"
         :style="{ left: -MARGIN.x * dimensions.unit + 'px', top: -MARGIN.top * dimensions.unit + 'px',
           width: (TRACK.w + MARGIN.x * 2) * dimensions.unit + 'px',
           height: (TRACK.h + MARGIN.top + MARGIN.bottom) * dimensions.unit + 'px' }" />

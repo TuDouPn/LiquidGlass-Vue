@@ -48,6 +48,14 @@ code, kbd, pre { font-family: var(--mono); }
 #main:focus { outline: none; }
 
 .site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: var(--page); }
+#app[data-prerender] { min-height: 100vh; }
+html[data-skip-preview] #app[data-prerender],
+html[lang="en"] #app[data-prerender]:not([lang="en"]) { visibility: hidden; }
+#app[data-prerender] .contributors a::before { content: ""; width: 36px; height: 36px; }
+#app[data-prerender] :is(button, input) { pointer-events: none; }
+#app[data-prerender] .landscape { opacity: 1; }
+.static-nav { display: flex; gap: 28px; font-size: 15px; }
+@media (max-width: 900px) { .static-nav { display: none; } }
 .site-header.home-header { height: var(--header-height); margin-bottom: calc(-1 * var(--header-height)); }
 .home-header.over-hero { background: transparent; border-color: transparent; }
 .home-header.over-hero::before {
@@ -272,6 +280,10 @@ html[lang="en"] .site-header .site-nav.glass-tab-bar { width: 456px; }
     repeating-linear-gradient(0deg, transparent 0, transparent calc(var(--grid-size) - 1px), var(--grid-ink) calc(var(--grid-size) - 1px), var(--grid-ink) var(--grid-size));
 }
 .demo-stage[data-stage="slide-to-confirm"] { overflow-x: clip; }
+/* Search and Accordion reserve canvas space outside the visible glass. Clip
+   at the viewport so that these margins cannot zoom out mobile examples. */
+#app:has(.detail-stage) { overflow-x: clip; }
+.detail-stage[data-stage="search"] > .demo-content > div { grid-template-columns: minmax(0, 1fr); }
 .demo-stage[data-stage="card"] > .demo-backdrop {
   background:
     linear-gradient(115deg, #438de5 0 26%, #e79a62 26% 47%, #6fbeaf 47% 70%, #9d83dd 70%) center 39% / 100% 25px no-repeat,
@@ -449,6 +461,7 @@ button.sidebar-title { cursor: pointer; }
 .code-token { color: color-mix(in srgb, var(--shiki-light, var(--ink)) 86%, var(--ink)); }
 :root.dark .code-token { color: var(--shiki-dark, inherit); }
 .example-code .code-block { border: 0; border-radius: 0 0 15px 15px; }
+.example-loading { display: grid; min-height: 280px; place-items: center; color: var(--quiet); }
 .api-table { overflow-x: auto; }
 .api-table table { width: 100%; border-collapse: collapse; text-align: left; color: var(--quiet); font-size: 15px; }
 .api-table th, .api-table td { border-bottom: 1px solid var(--line); padding: 11px 10px; vertical-align: top; }

@@ -5,12 +5,7 @@ import { name as packageName, version } from '../../package.json'
 export { packageName }
 export const archiveName = `${packageName.replace(/^@/, '').replace('/', '-')}-${version}.tgz`
 
-export const installCommands = {
-  pnpm: `pnpm add ${packageName}`,
-  npm: `npm install ${packageName}`,
-  yarn: `yarn add ${packageName}`,
-  bun: `bun add ${packageName}`,
-}
+export { installCommands } from './component-snippets'
 
 export const toolbarExample = computed(() => `<script setup lang="ts">
 import { ref } from 'vue'

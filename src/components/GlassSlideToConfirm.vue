@@ -2,7 +2,7 @@
 import { faceOf, FROSTED, useGlassSurface, type GlassSurface } from './upstream/glass-surface'
 // Liquid Glass UI, MIT. Original motion and optics from glass-slide-to-confirm.tsx at 476bd84.
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch, type CSSProperties } from 'vue'
-import { drawAround, drawDom } from './upstream/dom-snapshot'
+import { cancelSnapshots, drawAround, drawDom } from './upstream/dom-snapshot'
 import { SPRINGS, clamp, getGlassEngine, lerp, mixRgb, smooth, stepSpring, surfaceColorOf, type GlassView, type Rgb, type Spring } from './upstream/engine'
 import { installGlassStyles } from './upstream/layer'
 
@@ -707,11 +707,22 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
       else if (!raf) raf = requestAnimationFrame(loop)
     }
 
+    const invalidatePage = () => {
+      view.dirty = true
+      engine?.wake()
+    }
     const view: GlassView = {
       canvas,
       ctx,
       dirty: false,
       visible: false,
+      releaseOffscreen: () => {
+        cancelSnapshots(invalidatePage)
+        if (scratch) scratch.width = 0
+        if (litPicture) litPicture.width = 0
+        scratch = litPicture = null
+        forgetLit()
+      },
       step: tick,
       lens: (refresh) => {
         if (!lensOn || !engine) return null
@@ -746,7 +757,6 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
         const box = (!refresh && earlyBox) || root.getBoundingClientRect()
         earlyBox = null
         const cx = pad + shown + d / 2
-        const gl = engine
         return {
           left: -padX,
           top: -padTop,
@@ -775,10 +785,7 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
               drawDom(back, root, {
                 origin: box,
                 skip: (el) => el === range || el === canvas || el === thumb || (el as HTMLElement).dataset.glassSlide === 'band',
-                onStale: () => {
-                  view.dirty = true
-                  gl.wake()
-                },
+                onStale: invalidatePage,
               })
               paintBand(back, box)
             },
@@ -801,10 +808,7 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
                 paint: (around, reach) => {
                   drawAround(around, document.body, { left: box.left - padX, top: box.top - padTop, width: W + 2 * padX, height: h + padTop + padBottom }, reach, {
                     skip: (el) => el === canvas || el === thumb || el.hasAttribute('data-glass-skip'),
-                    onStale: () => {
-                      view.dirty = true
-                      gl.wake()
-                    },
+                    onStale: invalidatePage,
                   })
                 },
               }
@@ -955,14 +959,14 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
     root.addEventListener('keydown', onKeyDown)
     root.addEventListener('keyup', onKeyUp)
     range.addEventListener('blur', letGo)
-    const io = new IntersectionObserver(([entry]) => {
-      view.visible = entry.isIntersecting
+    const io = new IntersectionObserver((entries) => {
+      view.visible = entries[entries.length - 1].isIntersecting
       // The thumb is glass at rest, then white and the fill's colour once confirmed.
       if (view.visible) {
         startLens()
         view.dirty = true
-        wake()
       }
+      if (engine || view.visible) wake()
       syncShimmer()
     })
     io.observe(root)
@@ -983,10 +987,12 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
     }, HINT_EVERY)
     measure()
     write()
+    // The partial track upload uses the ordinary face shader. Only tab
+    // lenses need the extra program started by engine.prepare().
     engine?.add(view)
-    if (kind.value !== 'liquid') engine?.prepare()
 
     onCleanup(() => {
+      cancelSnapshots(invalidatePage)
       delete root.dataset.glassTone
       engine?.remove(view)
       cancelAnimationFrame(raf)
@@ -1023,7 +1029,7 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
     <input type="range" role="slider" min="0" max="100" step="1" value="0" aria-valuenow="0"
       :aria-label="label" :aria-valuetext="statusText || undefined" :disabled="disabled"
       :aria-disabled="state !== 'idle' || undefined" class="pointer-events-none absolute inset-0 m-0 h-full w-full opacity-0" />
-    <canvas ref="canvasRef" aria-hidden="true" style="position:absolute;z-index:30;max-width:none;pointer-events:none;width:0;height:0" />
+    <canvas ref="canvasRef" width="0" height="0" aria-hidden="true" style="position:absolute;z-index:30;max-width:none;pointer-events:none;width:0;height:0" />
     <span aria-hidden="true" data-glass-slide="track" class="absolute inset-y-0 right-0 left-0">
       <span data-glass-slide="bed" class="absolute inset-x-0 -inset-y-2 rounded-full bg-black/[0.06] dark:bg-white/[0.1]" :style="{ clipPath: REST }" />
       <span data-glass-slide="done" class="absolute inset-0 rounded-full opacity-0" :class="fillClassName" />

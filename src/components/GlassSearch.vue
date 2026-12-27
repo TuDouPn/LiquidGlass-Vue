@@ -270,9 +270,14 @@ const chipClass =
             <component v-if="chosen.icon" :is="chosen.icon" />{{ chosen.label }}
           </button>
           <div ref="room2" class="relative h-full min-w-0 flex-1">
-            <CommandInput :aria-label="label" :aria-expanded="open" :placeholder="placeholder" autocomplete="off" autocorrect="off"
+            <CommandInput :aria-label="label" :placeholder="placeholder" autocomplete="off" autocorrect="off"
               :spellcheck="false" enterkeyhint="search" @keydown="onKeyDown"
-              class="glass-native search-input relative h-full w-full bg-transparent font-medium placeholder:text-transparent" />
+              class="glass-native search-input relative h-full w-full bg-transparent font-medium placeholder:text-transparent">
+              <!-- Command assumes an always-open list. Only the live results are interactive. -->
+              <template #render="{ props: inputProps }">
+                <input v-bind="inputProps" :aria-expanded="open" />
+              </template>
+            </CommandInput>
             <span v-if="placeholder" aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-pre text-current/50"
               :style="flow && !query ? FLOW_MASK : undefined">
               <span ref="sizer" class="invisible absolute">{{ placeholder }}</span>

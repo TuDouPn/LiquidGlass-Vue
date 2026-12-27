@@ -1,7 +1,7 @@
 import type { ComponentSlug } from './catalog'
 
 type ApiRow = readonly [name: string, type: string, description: string]
-interface ComponentDoc {
+export interface ComponentDoc {
   use: string
   example?: string
   accessibility: readonly string[]
@@ -10,8 +10,8 @@ interface ComponentDoc {
 
 function surfaceRow(t: (chinese: string, english: string) => string, trigger = false): ApiRow {
   if (trigger) return ['surface', 'GlassSurface', t(
-    '触发器可选 liquid、frosted 或 hybrid。默认继承 GlassSurfaceProvider，未设置时使用 liquid。官网示例选中 hybrid。展开的面板使用独立的玻璃参数。',
-    'The trigger supports liquid, frosted and hybrid. It inherits GlassSurfaceProvider and defaults to liquid. The preview starts on hybrid. The open panel uses its own optics.',
+    '可选 liquid、frosted 或 hybrid。组件上的 surface 优先于最近的 GlassSurfaceProvider，默认 liquid，官网示例使用 hybrid。深色背景下，frosted 和 hybrid 的展开面板使用 70% 的 #333333 色罩，liquid 保留原来的黑色底色。浅色面板不变。',
+    'Choose liquid, frosted or hybrid. The component setting overrides the nearest GlassSurfaceProvider. The default is liquid and the preview uses hybrid. On dark backgrounds, frosted and hybrid panels use a 70% #333333 tint. Liquid keeps its black tint. Light panels are unchanged.',
   )]
   return ['surface', 'GlassSurface', t(
     '可选 liquid、frosted 或 hybrid。省略时继承最近的 GlassSurfaceProvider，没有提供时默认为 liquid。官网示例初始选中 hybrid。',
@@ -24,6 +24,20 @@ function providerRow(t: (chinese: string, english: string) => string, zh: string
     `${zh}默认使用液态玻璃。用 GlassSurfaceProvider 包裹组件，设置 surface="hybrid" 可复现官网示例，也可选择 frosted。`,
     `${en} use liquid glass by default. Wrap the component in GlassSurfaceProvider with surface="hybrid" to match the preview, or choose frosted.`,
   )]
+}
+
+function panelProviderRow(t: (chinese: string, english: string) => string): ApiRow {
+  return ['GlassSurfaceProvider', t('父组件', 'Parent component'), t(
+    '在最近的 GlassSurfaceProvider 上指定 surface。深色背景下，hybrid 和 frosted 面板默认使用 70% 的 #333333 色罩。默认材质 liquid 保留原来的黑色底色。浅色面板不变。',
+    'Set surface on the nearest GlassSurfaceProvider. On dark backgrounds, hybrid and frosted panels default to a 70% #333333 tint. The default liquid surface keeps its black tint. Light panels are unchanged.',
+  )]
+}
+
+function panelTint(t: (chinese: string, english: string) => string) {
+  return t(
+    'tint 调节色罩强度。深色背景上的 hybrid 和 frosted 面板优先使用 optics.dark.tint，设为 0 可取消色罩。用 optics.dark.tintColor 设置深色底色，optics.tintColor 或 CSS 变量 --glass-tint 可覆盖它。liquid 仍按色罩颜色的明暗选择光学参数。',
+    'Set the tint strength with tint. On dark backgrounds, hybrid and frosted panels prefer optics.dark.tint, including zero. Set the dark color with optics.dark.tintColor. An explicit optics.tintColor or the --glass-tint CSS variable overrides it. Liquid still selects optical settings by the brightness of the tint color.',
+  )
 }
 
 export const getComponentDocs = (t: (chinese: string, english: string) => string) => ({
@@ -87,15 +101,19 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
   },
   'tab-bar': {
     use: t('按下时，玻璃透镜立即滑到目标项并浮起。即使手指或鼠标移到导航栏上方或下方，仍可左右拖动预览。在栏外松开也会切换到最后高亮的标签。拖回当前标签再松开可保留原页面。松手位置对应禁用项或手势被系统取消时，页面不会切换。滚动歌曲列表可以观察收起效果。固定使用时，给页面底部留出导航栏的高度。接入 Vue Router 时，把每项的 value 设为路径，绑定 :model-value="route.path" 和 @update:model-value="router.push"。', 'Press a destination to lift the glass lens over it. Drag left or right to preview tabs, even above or below the bar. Release even outside the bar to select the highlighted tab. Drag back to the current tab to stay on the same page. Releasing over a disabled item or a cancelled gesture keeps the current selection. Scroll the songs to see the bar collapse. Reserve bottom padding for a fixed bar. For Vue Router, set each value to a path and bind :model-value="route.path" and @update:model-value="router.push".'),
-    example: t('四个入口，不带搜索', 'Four destinations without search'),
+    example: t('切换面板时保留或清空草稿', 'Keep or reset drafts when switching panels'),
     accessibility: [
-      t('提供简短的导航名称和每项的文字。收起时保留可访问名称，当前项用 aria-current 标识。', 'Give the navigation and each item a short label. Accessible names remain when collapsed. aria-current identifies the active page.'),
+      t('纯导航用 aria-current 标识当前页。使用面板时，每个入口都应对应一个同值面板。标签通过 aria-controls 与面板关联，未选中的面板隐藏并退出键盘焦点顺序。', 'Navigation uses aria-current for the current page. With panels, provide one matching panel per tab. aria-controls links each tab to its panel. Hidden panels are outside the tab order.'),
       t('Tab 或左右键移动焦点，Home 和 End 跳到首尾，Enter 或空格确认。禁用项会被跳过。', 'Use Tab or the arrow keys to focus a destination, Home or End to jump, and Enter or Space to select. Disabled items are skipped.'),
     ],
     api: [
       surfaceRow(t),
       ['lens', "'liquid' | 'frosted'", t('液态导航栏默认使用液态透镜，其余材质默认使用磨砂透镜。', 'Defaults to a liquid lens on liquid bars and a frosted lens on other surfaces.')],
-      ['v-model', 'string | null', t('当前页面的 value，未选中时传 null。', 'Current destination value, or null for no selection.')],
+      ['v-model', 'string | null', t('可选。绑定后由父组件确认切换，传 null 表示不选中。拖动预览时仍显示原面板。', 'Optional. When bound, the parent confirms changes. Pass null for no selection. Drag previews keep the current panel visible.')],
+      ['defaultValue', 'string', t('未绑定 v-model 时的初始值，默认选择首个可用项。选择变化时触发 update:modelValue。', 'Initial value without v-model. Falls back to the first enabled item. Selection emits update:modelValue.')],
+      ['#default', 'GlassTabBarPanel[]', t('在默认插槽中按 items 放置面板，内容显示在导航栏之前。仅用作路由导航时省略。', 'Place a panel per item in the default slot. Panels appear before the bar. Omit this slot for route navigation.')],
+      ['GlassTabBarPanel · value', 'string', t('对应 items 中唯一的 value。面板的默认插槽提供 active，可据此暂停后台任务。', 'Match a unique item value. The panel slot exposes active so you can pause background work.')],
+      ['GlassTabBarPanel · keepMounted', 'boolean', t('默认为 true，所有面板内容都会挂载，切换时保留输入和滚动位置。传 false 只挂载当前内容，离开时销毁其局部状态。', 'Defaults to true. All panel contents mount and retain inputs and scroll positions across switches. Set false to mount content only while active and discard local state on exit.')],
       ['items', 'readonly GlassTabBarItem[]', t('每项包含唯一的 value、label 和可选的 disabled，建议放 3 到 5 项。', 'Each item has a unique value, a label and optional disabled flag. Use three to five items.')],
       ['mode', "GlassTabBarMode | { expanded?: GlassTabBarMode; collapsed?: GlassTabBarMode }", t('both 显示图标和文字，icon 仅显示图标，text 仅显示文字。默认展开为 both，收起为 icon。单独传 icon 或 text 时两种状态保持一致。也可传 :mode="{ expanded: \'both\', collapsed: \'text\' }" 分别指定。缺少图标的选项始终显示文字。', 'Use both for icons and labels, icon for icons only, or text for labels only. By default, both collapses to icon. A single icon or text setting applies in both states. Set each state independently with :mode="{ expanded: \'both\', collapsed: \'text\' }". Items without icons always show their labels.')],
       ['label', 'string', t('导航区域的可访问名称。', 'Accessible name of the navigation landmark.')],
@@ -167,7 +185,7 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
     example: t('清透与磨砂', 'Clear and frosted glass'),
     accessibility: [t('玻璃表面本身是装饰。内容使用正常的标题、列表、链接或按钮。', 'The glass is decorative. Use standard headings, lists, links, or buttons for the content.'), t('检查实际背景上的文字对比度。可调整 tint 和 blur，保持文字可读。示例背景会遵循减少动态效果偏好。', 'Check text contrast against the real backdrop. Adjust tint and blur for readability. The demo backdrop respects reduced-motion preferences.')],
     api: [
-      ['surface', "GlassSurface | 'clear'", t('默认 liquid，可继承 GlassSurfaceProvider。官网示例初始选中 hybrid。混合卡片在深色背景上使用液态玻璃，clear 为卡片专用。', 'Inherits GlassSurfaceProvider and defaults to liquid. The website preview starts on hybrid. Hybrid cards use liquid glass on dark backgrounds. Only cards support clear.')],
+      ['surface', "GlassSurface | 'clear'", t('默认 liquid，可继承 GlassSurfaceProvider。官网卡片示例初始选中 frosted。混合卡片在深色背景上使用液态玻璃，clear 为卡片专用。', 'Inherits GlassSurfaceProvider and defaults to liquid. The card preview starts on frosted. Hybrid cards use liquid glass on dark backgrounds. Only cards support clear.')],
       ['tintAmount / tintColor', "(number | 'clear' | 'default' | 'tinted') / string", t('磨砂强度为 0 到 1。clear、default、tinted 分别对应 0、0.5、1。磨砂和透明卡片可用 CSS 颜色着色。', 'Frost ranges from 0 to 1. The presets clear, default and tinted map to 0, 0.5 and 1. Use a CSS color to tint frosted and clear cards.')],
       ['adaptive', 'boolean', t('磨砂和透明材质默认根据背景调整对比度。设为 false 可关闭。', 'Frosted and clear surfaces adapt contrast by default. Set false to disable.')],
       ['material', "'clear' | 'tinted'", t('默认 clear。', 'Defaults to clear.')],
@@ -179,15 +197,19 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
     ],
   },
   carousel: {
-    use: t('用于浏览一组图片或卡片。用默认插槽渲染每张卡片，用 v-model 绑定当前页。开启 bend 后，经过两端的内容会被玻璃折射。', 'Use it to browse a set of images or cards. Render each slide in the default slot and bind the current page with v-model. Enable bend to refract slides as they pass the ends.'),
-    example: t('纵向轮播', 'Vertical carousel'),
+    use: t('用默认插槽渲染图片或卡片，用 v-model 绑定当前页。开启 bend 后，WebGL2 只在两端折射卡片，中央内容仍可直接操作。轮播会缓存卡片快照，文字、图片或尺寸变化后刷新。', 'Render slides in the default slot and bind the current page with v-model. Enable bend to refract the ends in WebGL2. The center stays interactive. Text, image and size changes refresh cached slide snapshots.'),
+    example: t('纵向轮播，调节边缘折射与色散', 'Vertical carousel with adjustable refraction and color separation'),
     accessibility: [t('用 label 为轮播命名。Tab 聚焦滚动区后，使用对应方向键切换，也可以使用前后按钮或页码。', 'Name the carousel with label. Focus the viewport with Tab and use the arrow keys for its orientation, or use the controls or page indicators.'), t('自动轮播可暂停。键盘焦点进入时停止播放，开启减少动态效果时不会自动开始。', 'Rotation can be paused. It stops when keyboard focus enters and does not start automatically when reduced motion is preferred.')],
     api: [
       providerRow(t, '箭头和分页控件', 'Arrows and pagination controls'),
       ['items / #default', '{ id: string | number; label?: string }[] / { item, index }', t('为每项提供唯一 id。插槽可读取完整数据和从 0 开始的索引。', 'Give each item a unique id. The slot receives the full item and a zero-based index.')],
       ['v-model / defaultPage', 'number / number', t('页码从 1 开始。未绑定时可用 defaultPage 设置初始页。', 'Page numbering starts at 1. Set defaultPage to choose the initial page when uncontrolled.')],
       ['orientation / height / slideSize', "'horizontal' | 'vertical' / number | string / number | string", t('默认横向。height 用于纵向视口，默认 20rem。slideSize 设置滑动方向上的卡片大小。数值以 px 计。', 'Defaults to horizontal. height sets the vertical viewport (20rem by default). slideSize sizes cards along the scroll axis. Numbers are pixels.')],
-      ['loop / fade / bend', 'boolean', t('循环、两端淡出、两端折射。默认只有淡出开启。', 'Looping, edge fades, and edge refraction. Only fades are enabled by default.')],
+      ['loop', 'boolean', t('循环浏览，默认关闭。', 'Loop through slides. Off by default.')],
+      ['fade', 'boolean | GlassCarouselFade', t('默认开启淡出。edge 设置每端宽度，可传像素数或 CSS 长度，blur 是边缘模糊半径，默认 0，最大 32px。传 false 只关闭淡出。', 'Fades are on by default. Set edge to a pixel number or CSS length. blur is the edge blur radius in pixels, from 0 (default) to 32. Set false to disable the fade independently of bend.')],
+      ['bend', 'boolean | GlassCarouselBend', t('默认关闭。传 true 使用推荐参数，也可以传对象。WebGL2 不可用、上下文丢失、卡片超过 16 张、快照超过预算或包含视频、画布等动态内容时保留 SVG 折射。', 'Off by default. Pass true for the preset or supply an object. SVG displacement remains available without WebGL2, during context loss, above 16 slides, beyond the snapshot budget or with video, canvas or other live content.')],
+      ['bend.push / reach / depth / bow', 'number', t('控制推移强度、衰减距离、作用深度和中线弯曲程度，默认分别为 2、2、3.15、0.31。折射区域不会超过居中卡片每侧的空隙。', 'Set displacement, falloff length, depth and curvature along the middle line. Defaults are 2, 2, 3.15 and 0.31. The refracted area is limited to the room beside a centered slide.')],
+      ['bend.swell / swellReach / split', 'number', t('控制边缘放大、放大衰减距离与色散，默认分别为 0.095、0.89、1.255。split 设为 0 可关闭色散。SVG 降级时使用固定折射。', 'Control edge magnification, its falloff length and color separation. Defaults are 0.095, 0.89 and 1.255. Set split to 0 to remove color separation. The SVG fallback uses fixed displacement.')],
       ['interval / autoplay', 'number / boolean', t('设置播放间隔（毫秒）会显示播放开关。autoplay 开启后默认播放，间隔默认 5000 毫秒。', 'Set an interval in milliseconds to show the play toggle. autoplay starts rotation automatically with a default interval of 5000 ms.')],
       ['label / labels', 'string / { previous?, next?, pages?, page?, play?, pause? }', t('轮播的可访问名称与可本地化的按钮标签。', 'Accessible carousel name and localizable control labels.')],
     ],
@@ -252,13 +274,23 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
   },
   select: {
     use: t('从一组已知选项选出一个值，例如配送方式。空值可配合 placeholder 提示用户，name 用于提交字段。', 'Choose one value from known options, such as a delivery method. Use placeholder when there is no selection and name for form submission.'),
-    example: t('占位提示与不可选项', 'Placeholder and unavailable options'),
-    accessibility: [t('聚焦触发按钮后可用 Enter 或空格展开，方向键移动，Enter 确认，Esc 关闭。', 'Focus the trigger and press Enter or Space to open it. Use the arrow keys to move, Enter to select, or Escape to close.'), t('为字段提供 label。禁选项在 options 中设置 disabled。', 'Provide a label for the field and set disabled on unavailable options.')],
+    example: t('搜索选项副标题和关键词', 'Search option subtitles and keywords'),
+    accessibility: [
+      t('聚焦触发按钮后可用 Enter 或空格展开，方向键移动，Enter 确认，Esc 关闭。', 'Focus the trigger and press Enter or Space to open it. Use the arrow keys to move, Enter to select, or Escape to close.'),
+      t('为字段提供 label。禁选项在 options 中设置 disabled。', 'Provide a label for the field and set disabled on unavailable options.'),
+      t('自定义选项时，用 option.label 提供完整的可访问名称。选择框负责整行的交互，避免在选项内放置按钮或链接。', 'Give each custom option a complete accessible name in option.label. The select handles interaction for the row, so keep buttons and links out of it.'),
+    ],
     api: [
       surfaceRow(t, true),
-      ['search / empty', 'string / string', t('传入搜索框占位文字可按名称或分组过滤，匹配的文字会突出显示。empty 为无匹配时的提示。', 'Pass a search placeholder to filter by label or group and highlight matching text. Use empty for the no-match message.')],
-      ['v-model', 'string | null', t('所选项的值。', 'The selected option value.')],
-      ['options', '{ value: string; label: string; group?: string; disabled?: boolean }[]', t('相邻且同组的选项共用标题。', 'Adjacent options with the same group share a heading.')],
+      ['v-model', 'string | null', t('可选。绑定后由父组件决定选中值，显式传 null 表示未选。省略时由选择框自行管理。两种模式都可监听 update:modelValue。', 'Optional. Bind to let the parent control selection. An explicit null means no selection. Omit the binding for internal state. Listen to update:modelValue in either mode.')],
+      ['defaultValue', 'string | null', t('未绑定 v-model 时的初始值。表单重置时恢复默认值，未指定时非受控选择框恢复为空。', 'Initial selection without v-model. A form reset restores the default or clears an uncontrolled select when no default was supplied.')],
+      ['search / empty', 'string / string', t('提供搜索占位文字可按名称、分组、关键词和选项插槽中的文字过滤。隐藏的装饰文字不参与匹配。empty 设置无匹配时的提示。', 'Provide a search placeholder to match labels, groups, keywords and text rendered in the option slot. Hidden decorative text is excluded. Use empty for the no-match message.')],
+      ['options', 'readonly { value: string; label: string; group?: string; disabled?: boolean; keywords?: readonly string[] }[]', t('每项的 value 必须唯一。相邻同组选项共用标题。可用 keywords 补充拼音、别名或同义词。#option 会推断自定义字段的类型。', 'Use a unique value per option. Adjacent options in a group share a heading. Add aliases, transliterations or synonyms in keywords. The option slot infers custom fields.')],
+      ['compact', 'boolean', t('收窄触发器并隐藏可见标签，保留辅助技术可读的字段名。', 'Size the trigger to its contents and keep the field label available to assistive technology.')],
+      ['#trigger', 'slot', t('替换触发器内的可见内容。当前选项文字仍可供辅助技术读取。', 'Replace the visible trigger content. The selected label remains available to assistive technology.')],
+      ['itemToLabel', '(value: string) => string', t('自定义选中值的显示文字。默认显示 option.label，不附带副标题或关键词。', 'Customize the text of the selected value. The default is option.label without subtitles or keywords.')],
+      ['#option', '{ option, index, selected, query }', t('自定义列表行内容，例如头像和副标题。index 是选项在原始 options 中从 0 开始的位置，selected 表示是否已选中，query 是当前搜索文字。', 'Customize the row with an avatar or subtitle. The index is zero-based in the original options array. The selected flag indicates the current choice and query holds the current search text.')],
+      ['#empty', '{ query }', t('自定义搜索无结果时的提示，query 是当前搜索文字。省略插槽时显示 empty 属性指定的文字，默认显示 No results。', 'Customize the no-results message using the current search text in query. Without this slot, the empty prop supplies the text and defaults to No results.')],
       ['label / placeholder / name', 'string', t('字段标签、未选择的占位文案及表单字段名。', 'Field label, placeholder for an empty selection, and form field name.')],
       ['required / disabled / tempo', 'boolean / boolean / GlassTempo', t('表单必填、禁用及玻璃动效节奏。', 'Form-required state, disabled state, and glass animation tempo.')],
     ],
@@ -320,7 +352,7 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
       ['GlassMenuCheckboxItem · value / checked / defaultChecked / @checked-change', 'string / boolean / boolean / event', t('复选项默认保持菜单打开。支持 v-model:checked。', 'Checkbox items keep the menu open by default. Supports v-model:checked.')],
       ['GlassMenuRadioGroup · value / defaultValue / @value-change', 'string / string / event', t('组内的 GlassMenuRadioItem 各有一个 value。选中后默认保持菜单打开，支持 v-model:value。', 'Each GlassMenuRadioItem has a value. Picking one keeps the menu open by default. Supports v-model:value.')],
       ['GlassMenuGroup / GlassMenuLabel / GlassMenuSeparator', 'components', t('对菜单项分组、命名或添加分隔线。', 'Group and label menu items, or add a separator.')],
-      ['GlassMenuSub / GlassMenuSubTrigger / GlassMenuSubContent', 'components', t('子菜单支持悬停、点击以及键盘进入。', 'A submenu can open on hover, press, or keyboard input.')],
+      ['GlassMenuSub / GlassMenuSubTrigger / GlassMenuSubContent', 'components', t('子菜单支持悬停、点击以及键盘进入。深色底色跟随主菜单，包括 GlassMenu 上单独指定的 surface。', 'A submenu can open on hover, press, or keyboard input. Its dark tint follows the parent menu, including a local surface override on GlassMenu.')],
       ['GlassMenu · label / items / @select', 'string / GlassMenuEntry[] / event', t('继续支持按数据构建菜单，子项可嵌套。', 'The data-driven API remains available and supports nested entries.')],
     ],
   },
@@ -340,14 +372,20 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
     ],
   },
   input: {
-    use: t('用于表单中的短文本，例如邮箱、用户名或兑换码。用 error 传入校验结果，start 和 end 可补充单位或图标。', 'Use for short form fields such as an email address, username, or redemption code. Pass validation feedback through error, and use start and end for units or icons.'),
+    example: t('常驻错误提示与用户名检查', 'Persistent errors and username availability'),
+    use: t('用于邮箱、用户名等短文本。直接传入原生输入属性并监听事件。示例用 autocomplete 和 inputmode 提示邮箱输入，按 Esc 清空，输入法组字期间保留内容。用 error 传入校验结果，start 和 end 可补充单位或图标。', 'Use for short fields such as email addresses or usernames. Pass native attributes and event listeners directly. The example sets autocomplete and inputmode for email and clears on Escape unless an IME composition is in progress. Use error for validation and start or end for units or icons.'),
     accessibility: [t('用 label 命名输入框，与错误文字一起告知如何修改。placeholder 用来举例。', 'Use label to name the field and error text to explain how to fix it. Use placeholder for an example.'), t('清空按钮应有可读名称。需要必填或只读时使用相应属性。', 'Give the clear button a readable name. Use the corresponding props for required or read-only fields.')],
     api: [
       surfaceRow(t),
       ['v-model / label / placeholder / name', 'string', t('输入值、标签、占位文案和表单字段名。', 'Input value, label, placeholder, and form field name.')],
-      ['type', 'text | email | password | search', t('原生输入类型，默认 text。', 'Native input type. Defaults to text.')],
-      ['error / shake', 'string / boolean', t('错误信息与抖动反馈。', 'Error message and shake feedback.')],
-      ['disabled / required / readOnly', 'boolean', t('禁用、必填和只读。', 'Disabled, required, and read-only states.')],
+      ['type', 'text | email | password | search | tel | url', t('原生文本输入类型，默认 text。', 'Native text input type. Defaults to text.')],
+      ['id / autocomplete / inputmode / maxlength / pattern', 'InputHTMLAttributes', t('原生属性直接传给 input，包括 aria-*、data-* 和 style。class 仍作用于玻璃外层，inputClass 设置输入框样式。值由 v-model 管理。', 'Native attributes go to the input, including aria-*, data-* and style. class styles the glass and inputClass styles the input. Bind the value with v-model.')],
+      ['@input / @change / @focus / @blur / @keydown', 'DOM events', t('监听器绑定到原生 input，接收浏览器事件。要跟踪清空按钮等引起的值变化，请监听 update:modelValue。', 'Listeners receive browser events from the input. Use update:modelValue for value changes including the clear button.')],
+      ['error / shake', 'string / boolean', t('error 立即显示外部错误，优先于原生提示。由调用方清除，不改变原生表单的有效性。shake 默认开启，减少动态效果时不抖动。', 'An external error appears immediately and takes priority. Clear it in your app. It leaves native form validity unchanged. Shake is on by default and respects reduced motion.')],
+      ['errorMessages', 'GlassInputErrorMessages', t('按原生校验标志提供文案，如 valueMissing、typeMismatch、patternMismatch 和 customError。校验失败后按对象键顺序取首条匹配文案，未命中时使用浏览器提示。', 'Provide messages for native validity flags such as valueMissing, typeMismatch, patternMismatch and customError. After validation fails, the first match in key order wins. Otherwise the browser supplies the message.')],
+      ['errorHideAfter / errorClass', 'number / string', t('提示默认停留 2000 毫秒。设为 0 可保留到错误解除。自动隐藏后辅助技术仍能读取错误，再次提交会重新显示。errorClass 设置提示样式。', 'The pill stays for 2000 ms by default. Use 0 to keep it until the error clears. The accessible message survives the timeout. A failed resubmission brings the pill back. Use errorClass to style it.')],
+      ['@error-shown-change', '(shown: boolean) => void', t('提示进入时收到 true，开始退出时收到 false。替换文案不会重复通知。提示不占布局高度，可据此给下方内容留出空间。', 'Emits true on entry and false when dismissal begins. Replacing the text keeps the current visibility. The pill floats below the field, so you can use this event to make room for it.')],
+      ['disabled / required / readOnly', 'boolean', t('禁用、必填和只读。也支持原生 readonly 写法。', 'Disabled, required, and read-only states. The native readonly spelling also works.')],
       ['clearable / clearLabel', 'boolean / string', t('清空按钮及其语义标签。', 'Clear button visibility and accessible label.')],
       ['size / material / tint / blur / optics / inputClass', 'size / GlassMaterial / number / number / GlassOptics / string', t('控制尺寸、外观及原生输入框样式。', 'Size, appearance, and styles for the native input.')],
       ['start / end', 'slots', t('输入文字两侧的内容。', 'Content before and after the input text.')],
@@ -355,15 +393,22 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
   },
   dialog: {
     use: t('用于需要用户暂时聚焦的短任务，例如填写发布说明或确认后果。通过 v-model 控制弹窗，alert 用于需要回应的警告。', 'Use for a short task that needs the user\'s attention, such as entering release notes or confirming a consequence. Control the dialog with v-model and use alert for a warning that requires a response.'),
-    example: t('表单对话框与警告弹窗', 'Form dialog and alert dialog'),
+    example: t('异步保存、失败重试和三按钮警告弹窗', 'Async save, retry and a three-action alert'),
     accessibility: [t('提供 title，必要时加 description。模态模式把焦点留在对话框内，关闭后还给原触发位置。', 'Provide a title and add a description when needed. Modal dialogs keep focus inside and return it to the original trigger when closed.'), t('提供清楚的关闭路径。可用 Esc 关闭，macOS 也可以使用 Command + .。', 'Provide a clear way to dismiss the dialog. Escape closes it, and Command + . also works on macOS.')],
     api: [
+      panelProviderRow(t),
       ['v-model', 'boolean', t('弹窗开合状态。', 'Whether the dialog is open.')],
       ['title / description', 'string', t('对话框的名称和说明。', 'Dialog name and description.')],
       ['confirmLabel / cancelLabel', 'string', t('确定和取消动作的文案。', 'Text for the confirm and cancel actions.')],
+      ['confirmAction / @confirm', 'GlassDialogAction', t('默认确认按钮的回调，两种写法任选其一。返回 Promise 时等待成功后关闭，抛错或拒绝时保留弹窗。普通返回值会立即关闭。', 'Use either form for the default confirm handler. Return a Promise to close on success. Throw or reject to stay open. A synchronous return closes immediately.')],
+      ['pendingLabel / errorLabel', 'string', t('等待时替换确认文字并阻止重复操作、Esc 和点击遮罩关闭。失败时显示错误提示，再次操作时清除。', 'Replace the confirm text while pending. Repeated actions, Escape and outside presses are blocked. The error message clears on retry.')],
+      ['@action-error / #error', '(error: unknown) => void / { error }', t('操作失败时触发事件。可用插槽替换 errorLabel，建议显示用户能采取的下一步。', 'The event reports failures. Override errorLabel with the slot to explain how to recover.')],
+      ['confirmVariant', 'quiet | solid | destructive', t('默认确认按钮使用 solid。删除等操作可用 destructive。', 'Defaults to solid. Use destructive for actions such as deletion.')],
+      ['stack / GlassDialogFooter · stack', 'boolean', t('默认双按钮等宽，放不下或有三个按钮时纵排，主操作在上。传 true 强制纵排，false 强制单行。自定义底栏时在 GlassDialogFooter 上设置。', 'Two buttons share a row unless they need more room. Three stack automatically with the primary action above. Set true to stack or false for one row. In a custom footer, set this on GlassDialogFooter.')],
+      ['GlassDialogClose', 'action / pendingLabel / variant / value', t('在 #actions 内配合 GlassDialogFooter 使用，按取消、次要、主要的顺序放置。action 与 @action 都支持异步操作。默认样式 quiet，插槽提供 pending 与 error。', 'Place inside GlassDialogFooter in #actions, ordered cancel, secondary, primary. Both action and @action support promises. Defaults to quiet. The slot receives pending and error.')],
       ['modal / alert / inline', 'boolean', t('是否模态、是否作为警告和是否限制于当前容器。', 'Modal, alert, and container-scoping options.')],
-      ['dim / tint / blur / optics', 'number / number / number / GlassOptics', t('遮罩浓度和玻璃参数。', 'Overlay opacity and glass options.')],
-      [t('默认 / actions', 'default / actions'), 'slots', t('正文与自定义底部操作。', 'Body content and custom footer actions.')],
+      ['dim / tint / blur / optics', 'number / number / number / GlassOptics', t('dim 调节遮罩浓度，blur 调节背景模糊。', 'Use dim for overlay opacity and blur for backdrop blur. ') + panelTint(t)],
+      [t('默认 / actions', 'default / actions'), '{ pending: boolean }', t('正文与自定义底部操作。可用 pending 将正在保存的表单设为只读。自定义底栏会替换内置按钮。', 'Body and custom actions. Use pending to make form fields read-only during a save. Custom actions replace the built-in buttons.')],
     ],
   },
   'swipe-list': {
@@ -390,27 +435,39 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
   accordion: {
     use: t('把常见问题或分组说明收进可展开的标题。pills 展开成卡片，tiles 保留卡片排列，multiple 允许同时打开多项。', 'Organize FAQs or grouped notes under expandable headings. pills expand into cards, tiles keep the stacked layout, and multiple allows more than one section to open.'),
     example: t('胶囊与卡片两种问答列表', 'Pill and tile FAQ layouts'),
-    accessibility: [t('切换标题会更新展开状态，Enter 或空格可打开。展开卡片可以用 Esc 关闭。', 'Activating a heading toggles its section. Use Enter or Space to open it and Escape to close an expanded card.'), t('各段标题要能单独说明主题。需要自定义正文时，可使用与项 value 同名的插槽。', 'Write headings that make sense on their own. To customize a section body, use a slot named after its value.')],
+    accessibility: [
+      t('在标题上按 Enter 或空格切换展开状态。上下方向键循环移动焦点，Home 和 End 跳到首尾，跳过禁用项。切换焦点不会改变展开项。', 'Press Enter or Space on a heading to toggle it. Up and Down wrap between available items. Home and End jump to the first or last enabled item. Moving focus leaves the selection unchanged.'),
+      t('胶囊展开后焦点进入回答，按 Esc 或使用关闭按钮返回标题。回答内的输入框保留自己的方向键行为。', 'Opening a pill moves focus to the answer. Escape or the close button returns to the heading. Inputs inside the answer keep their arrow keys.'),
+      t('各段标题要能单独说明主题。需要自定义正文时，可使用与项 value 同名的插槽。', 'Write headings that make sense on their own. To customize a section body, use a slot named after its value.'),
+    ],
     api: [
-      providerRow(t, '手风琴面板', 'Accordion panels'),
+      panelProviderRow(t),
       ['v-model / items', 'string[] / { value, title, content, disabled? }[]', t('展开项和可展开的内容。', 'Expanded values and expandable content.')],
       ['multiple / variant', 'boolean / pills | tiles', t('允许多项展开及展示形态。', 'Whether multiple sections can open and which layout to use.')],
-      ['bounce / tint / blur / optics / tempo', 'boolean / number / number / GlassOptics / GlassTempo', t('回弹与玻璃参数。', 'Spring and glass options.')],
+      ['labels', 'GlassAccordionLabels', t('用 previous、next、close 设置胶囊侧边按钮的可访问名称。缺省时分别使用“上一项”“下一项”“关闭”。', 'Set previous, next and close to localize the names of the pill controls. The defaults are 上一项, 下一项 and 关闭. The example supplies English labels.')],
+      ['bounce / tint / blur / optics / tempo', 'boolean / number / number / GlassOptics / GlassTempo', t('可调回弹、背景模糊和动画节奏。', 'Adjust bounce, backdrop blur and animation tempo. ') + panelTint(t)],
       ['[item.value]', 'slot', t('指定条目的正文。', 'Content for a specific entry.')],
     ],
   },
   toast: {
     use: t('用于保存、归档、复制等无需用户回应的消息。放置一次 GlassToaster，再通过 toast 调用。可以通过 createToaster 创建独立区域。', 'Use for messages that require no response, such as save, archive, or copy confirmations. Mount GlassToaster once and call toast. Use createToaster for an independent area.'),
-    example: t('错误提示与异步保存', 'Error notifications and async saves'),
-    accessibility: [t('简短通知应包含可读标题与结果。涉及表单错误的消息也要在字段旁显示。', 'Include a clear title and outcome. For form errors, also show the message beside the relevant field.'), t('通知无需抢占当前焦点。有操作时使用可聚焦按钮，确保能通过键盘到达。', 'Keep current focus when a notification appears. Use keyboard-focusable buttons for any actions.')],
+    example: t('错误提示与异步保存，按 F8 进入此通知区域', 'Errors and async saves. Press F8 to focus this region.'),
+    accessibility: [
+      t('通知出现时不移动焦点。默认按 F6 进入通知区域，再按一次返回。用 Tab 访问操作，Esc 关闭当前可关闭的通知。收起后可在最前面的通知上按 Enter 或空格重新展开。', 'Notifications leave focus in place. F6 focuses the region and returns on a second press. Tab reaches the actions. Escape dismisses the focused toast if allowed. Press Enter or Space on the front toast to reopen a collapsed stack.'),
+      t('通知标题和说明由 SDK 播报。普通通知默认排队播报，错误通知默认优先播报。涉及表单错误时也要在字段旁显示说明。', 'The SDK announces titles and descriptions. Ordinary messages default to polite announcements and errors to assertive announcements. Show form errors beside the relevant field too.'),
+    ],
     api: [
-      providerRow(t, '通知卡片', 'Toast cards'),
+      panelProviderRow(t),
       ['toast.success / error / info', '(title, options?) => id', t('添加成功、失败或普通提示。', 'Show a success, error, or neutral notification.')],
       ['toast.promise / dismissToast', 'function', t('为 Promise 展示等待和结果，或关闭指定通知。', 'Show pending and result states for a Promise, or dismiss a specific notification.')],
       ['createToaster / toaster', '() => Toaster / Toaster', t('创建并绑定独立的提示队列。', 'Create and bind an independent notification queue.')],
       ['side / align / offset / maxVisible', 'top | bottom / start | center | end / number / number', t('通知区域位置与可见条数。', 'Notification placement and number of visible items.')],
-      ['title / labels / expanded / gather', 'string / { less?, clear? } / boolean / boolean', t('列表标题、动作文字、展开及入场动效。', 'List title, action text, expansion, and entrance animation.')],
-      [t('tint / blur / optics / 默认', 'tint / blur / optics / default'), 'number / number / GlassOptics / slot', t('调节液态玻璃的色罩、模糊和光学参数。默认插槽可自定义通知内容。', 'Adjust liquid tint, blur and optics. Use the default slot to customize toast content.')],
+      ['title / expanded / gather', 'string / boolean / boolean', t('展开列表的标题、始终展开及入场动效。', 'List title, always-expanded mode and entrance animation.')],
+      ['labels', 'GlassToastLabels', t('用 region、close、less、clear 分别设置区域名称、关闭单条通知、收起和清空的文字。未设置的按钮名称使用中文。', 'Set region, close, less and clear to name the region, dismiss a notification, collapse the stack and clear the queue. Unspecified button labels use Chinese defaults.')],
+      ['aria-label', 'string', t('通知区域的可访问名称，优先于 labels.region、title 和默认值“通知”。同页多个队列应使用不同名称。', 'Accessible name of the notification region. Takes precedence over labels.region, title and the default 通知. Give each queue a distinct name.')],
+      ['shortcut', 'string | null', t('进入或离开通知区域的快捷键，默认 F6。可传 F8 等其他组合，传 null 关闭。', 'Keyboard shortcut to enter or leave the region. Defaults to F6. Choose a different shortcut such as F8, or pass null to disable it.')],
+      ['pendingAnnouncement', 'string', t('通知中的操作或关闭按钮等待超过一秒时播报，默认“正在处理”。传空字符串可关闭这条提示。', 'Announced when an action or close button is pending for over a second. Defaults to 正在处理. Pass an empty string to silence this message.')],
+      [t('tint / blur / optics / 默认', 'tint / blur / optics / default'), 'number / number / GlassOptics / slot', t('在 GlassToaster 上调节背景模糊和色罩，用默认插槽自定义通知内容。', 'Set backdrop blur and tint on GlassToaster. Use its default slot to customize toast content. ') + panelTint(t)],
     ],
   },
   'date-reel': {

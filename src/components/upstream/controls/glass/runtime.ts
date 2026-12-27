@@ -9,19 +9,23 @@
 // three made of that graph, statement for statement, with its variables given names.
 import { HANDED_ON, LIGHT, stepSpring, type Spring } from '../../engine'
 import { linkWhenReady } from '../../glass-gpu'
+import { offscreenQueue } from '../../offscreen'
 import type { LensState } from './physics'
+import type { Backdrop, BeginLayer } from './draw'
 import { glassTokens, hexToRgb, type GlassThemeName, type GlassTokens } from './tokens'
 
 export type GlassViewSpec = {
   /** Canvas size in CSS px. */
   width: number
   height: number
+  /** Match the CSS width to a measured track without patching its Vue subtree. */
+  fitWidth?: boolean
   /** CSS px per design unit. */
   unit: number
   /** Advance animation; return true while anything still moves. */
   step?: (dt: number, reducedMotion: boolean) => boolean
-  /** Paint the backdrop (cleared and scaled to CSS px) and return the lens. */
-  draw: (bg: CanvasRenderingContext2D, tokens: GlassTokens, theme: GlassThemeName) => LensState
+  /** Request the backdrop once, then return the lens even if the backdrop is unchanged. */
+  draw: (begin: BeginLayer, tokens: GlassTokens, theme: GlassThemeName) => LensState
   /** Rim highlight leans toward the cursor. Off = fixed studio lighting. */
   cursorLight?: boolean
   /** Redraw every frame even while nothing moves (the naive loop the site's demo compares against). */
@@ -32,7 +36,7 @@ export type GlassViewSpec = {
 export type GlassViewStats = { renders: number; ms: number }
 
 export type GlassViewHandle = {
-  invalidate: () => void
+  invalidate: (event?: PointerEvent) => void
   dispose: () => void
   stats: () => GlassViewStats
 }
@@ -48,13 +52,22 @@ type View = {
   spec: () => GlassViewSpec
   onGone: (gone: boolean) => void
   painted: boolean
-  bgCanvas: HTMLCanvasElement
+  bgCanvas?: HTMLCanvasElement
   bgTex: WebGLTexture | null
+  mipLimit?: number
+  /** Deepest level used by another slider since this view last drew. */
+  sharedMipLimit?: number
+  /** Last pixels in our private layer and texture. A borrowed frame only
+   * advances backdrop, so an independent draw can patch from this fill. */
+  privateBackdrop?: Backdrop
+  backdrop?: Backdrop
+  previousLens?: Rect
   u: ReturnType<typeof createUniforms>
   devW: number
   devH: number
   dpr: number
   dirty: boolean
+  pressPainted?: boolean
   visible: boolean
   surface: string
   /** Last lens centre in design units, for aiming the cursor light. */
@@ -74,6 +87,100 @@ type View = {
 type Vec2 = [number, number]
 type Vec3 = [number, number, number]
 type Vec4 = [number, number, number, number]
+
+// Half-open device pixels, measured from the top left of this view.
+type Rect = { left: number; top: number; right: number; bottom: number; coversContent?: boolean }
+
+type FrameTrack = { view: View; track: Backdrop; output: HTMLCanvasElement; uniforms: Float32Array }
+
+function sameTrack(a: Backdrop, b: Backdrop) {
+  return a.kind === b.kind && a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height &&
+    a.radius === b.radius && a.end === b.end && a.base === b.base && a.accent === b.accent
+}
+
+// Fixed lighting ignores direction. With cursor light even the direction
+// must match before the final pixels can be copied from another view.
+function sameLens(a: Float32Array, b: Float32Array, direction?: number) {
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i] && (direction === undefined || (i !== direction && i !== direction + 1))) return false
+  }
+  return true
+}
+
+const solid = /^#[\da-f]{6}$/i
+
+function bounds(v: View, left: number, top: number, right: number, bottom: number, pad = 3): Rect {
+  // Include antialiasing and the linear sampler's footprint.
+  return {
+    left: Math.max(0, Math.floor(left) - pad), top: Math.max(0, Math.floor(top) - pad),
+    right: Math.min(v.devW, Math.ceil(right) + pad), bottom: Math.min(v.devH, Math.ceil(bottom) + pad),
+  }
+}
+
+// Only the lens mask and the two drop shadows can change outside the track.
+// The far shadow in FRAGMENT reaches 1.5 times the softness at 1.6 times
+// the offset. Keep the original viewport so UVs and derivatives stay intact.
+function redrawArea(v: View, change: Rect | null | undefined, fixedShadow: boolean): Rect | undefined {
+  if (!v.backdrop) return
+  const u = v.u
+  const slider = v.backdrop.kind === 'slider'
+  if (u.shSoft < 0 || u.shOff < 0 || !Number.isFinite(u.shSoft + u.shOff + u.half[1])) {
+    v.previousLens = undefined
+    return
+  }
+  const x = u.center[0] * u.unit
+  const y = u.center[1] * u.unit
+  const sx = u.stretch[0] * u.unit, sy = u.stretch[1] * u.unit
+  const hx = u.half[0] * sx, hy = u.half[1] * sy
+  const prev = v.previousLens
+  // A moving light only changes the lens. An unpressed checkbox can
+  // also change its fill and check mark without changing its shadow.
+  // Keep previousLens for the next frame that moves the glass.
+  if (fixedShadow && prev && change !== undefined) {
+    const area = bounds(v, x - hx, y - hy, x + hx, y + hy)
+    if (change) {
+      area.left = Math.min(area.left, change.left)
+      area.top = Math.min(area.top, change.top)
+      area.right = Math.max(area.right, change.right)
+      area.bottom = Math.max(area.bottom, change.bottom)
+    }
+    return area
+  }
+  const shadow = u.shOp > 0 ? u.shSoft * 1.5 : 0
+  const down = u.shOp > 0 ? u.shOff * 1.6 : 0
+  const above = u.shOp > 0 ? Math.max(0, u.shSoft - u.shOff, shadow - down) : 0
+  // The lens mask needs its three-pixel AA guard. The analytic
+  // shadows already end at their smoothstep cutoffs, so union those
+  // extents with the guard rather than padding the shadows again.
+  const guard = 3
+  const w = hx + Math.max(guard, shadow * sx)
+  const next = v.previousLens = bounds(v, x - w, y - hy - Math.max(guard, above * sy),
+    x + w, y + hy + Math.max(guard, (shadow + down) * sy), 0)
+  if (!prev || change === undefined) return
+  const left = Math.min(prev.left, next.left, change?.left ?? v.devW)
+  const top = Math.min(prev.top, next.top, change?.top ?? v.devH)
+  const right = Math.max(prev.right, next.right, change?.right ?? 0)
+  const bottom = Math.max(prev.bottom, next.bottom, change?.bottom ?? 0)
+  if ((right - left) * (bottom - top) >= v.devW * v.devH * 0.9) return
+  const track = v.backdrop
+  const coversContent = !slider && left <= track.x * v.dpr - 3 && top <= track.y * v.dpr - 3 &&
+    right >= (track.x + track.width) * v.dpr + 3 && bottom >= (track.y + track.height) * v.dpr + 3
+  return { left, top, right, bottom, coversContent }
+}
+
+// undefined requests a full repaint, null reuses the existing texture.
+function backdropChange(v: View, old: Backdrop | undefined, next?: Backdrop): Rect | null | undefined {
+  if (!next || !old || !sameTrack(old, next)) return
+  if (old.fill === next.fill) return null
+  let left = next.x
+  let right = left + next.width
+  if (next.kind === 'slider') {
+    // The moving end is round. Include the entire cap on both sides of a reversal.
+    left = Math.max(left, Math.min(old.fill, next.fill) - next.height)
+    right = Math.max(old.fill, next.fill)
+  }
+  return bounds(v, left * v.dpr, next.y * v.dpr, right * v.dpr, (next.y + next.height) * v.dpr)
+}
 
 /** What a view last asked the shader for. Lengths are in design units unless they say otherwise. */
 function createUniforms() {
@@ -358,10 +465,10 @@ void main() {
 /** The members of the shader's Lens block, as createUniforms() names them. */
 const UNIFORMS = ['uSize', 'uUnit', 'uCenter', 'uStretch', 'uHalf', 'uRadius', 'uBevel', 'uRefract', 'uShift', 'uMag', 'uDisp', 'uBlurC', 'uBlurE', 'uBlurShift', 'uSurface', 'uTopRefl', 'uFrostCenter', 'uFrostEdge', 'uFrost', 'uInner', 'uLightDir', 'uLightMix', 'uDevicePx', 'uRim', 'uCaustic', 'uLight', 'uLensOn', 'uFgHide', 'uShSoft', 'uShOff', 'uShOp'] as const
 
-function makeLayer() {
+function makeLayer(width: number, height: number) {
   const canvas = document.createElement('canvas')
-  canvas.width = 2
-  canvas.height = 2
+  canvas.width = width
+  canvas.height = height
   return canvas
 }
 
@@ -379,16 +486,46 @@ function setVec3(u: Vec3, hex: string) {
   u[2] = b
 }
 
+function makeSurface() {
+  const options: WebGLContextAttributes = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }
+  if (typeof OffscreenCanvas !== 'undefined' && typeof OffscreenCanvas.prototype.transferToImageBitmap === 'function' &&
+      typeof ImageBitmap !== 'undefined' && typeof ImageBitmap.prototype.close === 'function') {
+    try {
+      const canvas = new OffscreenCanvas(1, 1)
+      const gl = canvas.getContext('webgl2', options)
+      if (gl) return { canvas, gl }
+    } catch {
+      // An engine may support offscreen 2D but not offscreen WebGL.
+    }
+  }
+  const canvas = document.createElement('canvas')
+  const gl = canvas.getContext('webgl2', options)
+  if (!gl) throw new Error('WebGL2 is not available')
+  return { canvas, gl }
+}
+
 async function createRuntime() {
-  const glCanvas = document.createElement('canvas')
-  const context = glCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false })
-  if (!context) throw new Error('WebGL2 is not available')
-  const gl = context
+  const { canvas: glCanvas, gl } = makeSurface()
+  let transfer = 'transferToImageBitmap' in glCanvas
+  // A transfer swaps the entire backing store, even for a tiny dirty
+  // rectangle. Budget for a pressed and a neutral output, up to 2 MiB
+  // of RGBA8 pixels per frame. Additional draws copy their patch directly.
+  const pixelBudget = 512 * 1024
+  let remaining = pixelBudget
+  const maxTransfers = 2
+  let draws = 0
+  let busy = false
   let glW = 0
   let glH = 0
   /** Where each member of the Lens block starts, in floats, and the block as it is sent. */
   let at: Record<(typeof UNIFORMS)[number], number>
   let block = new Float32Array(0)
+  // A bounded set of completed draws, available for this frame only.
+  // Each owner paints immediately, so even the first frame can be shared.
+  const tracks: FrameTrack[] = []
+  const revealed: View[] = []
+  const highlights: View[] = []
+  const buffers: Float32Array[] = []
   /** False between a lost context and its return: nothing is drawn. */
   let alive = false
 
@@ -455,9 +592,10 @@ async function createRuntime() {
   }
   let linking: ReturnType<typeof setUp> | null = setUp()
 
-  /** Uploads a layer into its texture (made on first use), the backdrop with its mipmaps for the blur. */
-  function upload(tex: WebGLTexture | null, layer: HTMLCanvasElement) {
+  /** A null change keeps level zero, a rect patches it, undefined replaces it. */
+  function updateBackdrop(tex: WebGLTexture | null, layer: HTMLCanvasElement, change: Rect | null | undefined, limit: number, previousLimit: number) {
     if (!tex) {
+      change = undefined
       tex = gl.createTexture()
       gl.bindTexture(gl.TEXTURE_2D, tex)
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
@@ -465,8 +603,19 @@ async function createRuntime() {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
     } else gl.bindTexture(gl.TEXTURE_2D, tex)
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, layer)
-    gl.generateMipmap(gl.TEXTURE_2D)
+    if (limit !== previousLimit) gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL, limit)
+    if (change) {
+      const { left, top, right, bottom } = change
+      gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, left)
+      // With UNPACK_FLIP_Y_WEBGL both offsets count from the bottom.
+      gl.pixelStorei(gl.UNPACK_SKIP_ROWS, layer.height - bottom)
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, left, layer.height - bottom, right - left, bottom - top, gl.RGBA, gl.UNSIGNED_BYTE, layer)
+      gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, 0)
+      gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0)
+    } else if (change === undefined) {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, layer)
+    }
+    if (limit > 0) gl.generateMipmap(gl.TEXTURE_2D)
     return tex
   }
 
@@ -492,6 +641,7 @@ async function createRuntime() {
   }
   glCanvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault()
+    dragOrigin = undefined
     linking = null
     alive = false
     clearTimeout(goneTimer)
@@ -500,6 +650,8 @@ async function createRuntime() {
   glCanvas.addEventListener('webglcontextrestored', () => {
     for (const v of views) {
       v.bgTex = null
+      v.pressPainted = false
+      v.backdrop = v.privateBackdrop = v.previousLens = undefined
       v.dirty = true
     }
     glW = glCanvas.width
@@ -509,12 +661,27 @@ async function createRuntime() {
     wake()
   })
 
+  // Keep the last presented frame, pointer state and springs. Only this view's
+  // private backdrop needs rebuilding. The drawing buffer and foreground are shared.
+  function releaseBackdrop(v: View) {
+    if (alive && v.bgTex) gl.deleteTexture(v.bgTex)
+    v.bgTex = null
+    if (v.bgCanvas) v.bgCanvas.width = 0
+    v.bgCanvas = undefined
+    v.backdrop = v.privateBackdrop = v.previousLens = undefined
+  }
+
+  const offscreen = offscreenQueue<View>(releaseBackdrop)
+
   const io = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       for (const v of views) {
         if (v.canvas === entry.target) {
           v.visible = entry.isIntersecting
-          if (v.visible) v.dirty = true
+          if (v.visible) {
+            offscreen.cancel(v)
+            v.dirty = true
+          } else if (v.bgCanvas) offscreen.defer(v)
         }
       }
     }
@@ -532,24 +699,51 @@ async function createRuntime() {
   })
   // class="dark" is only watched on <html> (a subtree class watch would fire on every re-render).
   new MutationObserver(themeChanged).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  // A change in physical pixels need not resize the CSS layout. Wake idle
+  // controls too, without polling the DPR on every animation frame.
+  let resolution = window.devicePixelRatio
+  const resolutionChanged = () => {
+    dragOrigin = undefined
+    if (resolution === window.devicePixelRatio) return
+    resolution = window.devicePixelRatio
+    themeChanged()
+  }
+  window.addEventListener('resize', resolutionChanged)
+  function watchDpr() {
+    matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener('change', () => {
+      watchDpr()
+      resolutionChanged()
+    }, { once: true })
+  }
+  watchDpr()
 
   function resizeLayers(v: View, spec: GlassViewSpec) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    if (spec.fitWidth && v.canvas.style.width !== spec.width + 'px') v.canvas.style.width = spec.width + 'px'
     const devW = Math.max(2, Math.round(spec.width * dpr))
     const devH = Math.max(2, Math.round(spec.height * dpr))
     if (devW === v.devW && devH === v.devH && dpr === v.dpr) return
+    if (dragOrigin?.canvas === v.canvas) dragOrigin = undefined
     v.devW = devW
+    v.backdrop = v.privateBackdrop = v.previousLens = undefined
     v.devH = devH
     v.dpr = dpr
     v.canvas.width = devW
     v.canvas.height = devH
-    v.bgCanvas.width = devW
-    v.bgCanvas.height = devH
+    if (v.bgCanvas) {
+      v.bgCanvas.width = devW
+      v.bgCanvas.height = devH
+    }
   }
 
   // Cursor light, shared by every view. `mix` fades in on the first move and out when the
   // pointer leaves the window, so touch-only or idle pages keep the original fixed lighting.
   const pointer = { x: 0, y: 0, active: false, moved: false, mix: 0 }
+  // A captured drag already measures the track before updating the model.
+  // Sample the light in the same coordinate space, before thumb and label
+  // updates invalidate layout. Never reuse the sample on a later tick.
+  let dragOrigin: { canvas: HTMLCanvasElement; rect: DOMRect } | undefined
+  const lightRect = (v: View) => dragOrigin?.canvas === v.canvas ? dragOrigin.rect : v.canvas.getBoundingClientRect()
   window.addEventListener(
     'pointermove',
     (e) => {
@@ -565,12 +759,14 @@ async function createRuntime() {
   window.addEventListener(
     'scroll',
     () => {
+      dragOrigin = undefined
       pointer.moved = true
       wake()
     },
     { passive: true, capture: true },
   )
   document.documentElement.addEventListener('pointerleave', () => {
+    dragOrigin = undefined
     pointer.active = false
     pointer.moved = true
     wake()
@@ -588,6 +784,7 @@ async function createRuntime() {
   window.addEventListener(
     'pointermove',
     (e) => {
+      dragOrigin = undefined
       if (!LIGHT.on || e.pointerId !== beam.id) return
       beam.x = e.clientX
       beam.y = e.clientY
@@ -607,8 +804,10 @@ async function createRuntime() {
     { passive: true, capture: true },
   )
   const lift = (e: PointerEvent) => {
+    dragOrigin = undefined
     if (e.pointerId !== beam.id) return
     beam.id = -1
+    beam.over = null
     for (const v of views) v.light.press = false
   }
   window.addEventListener('pointerup', lift, { passive: true, capture: true })
@@ -642,18 +841,16 @@ async function createRuntime() {
     const l = v.light
     const u = v.u.light
     if (!LIGHT.on && l.glow.x === 0 && u[3] === 0) return { changed: false, moving: false }
-    // (Only a held pointer that has not lit this glass yet can light it: no other frame measures it.)
-    if (LIGHT.on && v.lensHx > 0 && beam.id !== -1 && !l.press) {
-      const rect = v.canvas.getBoundingClientRect()
+    // Reject other controls before reading layout. During a captured drag
+    // the pointer can only light a lens whose host contains the target.
+    const host = LIGHT.on && v.lensHx > 0 && beam.id !== -1 && !l.press ? v.canvas.parentElement : null
+    if (host && beam.over instanceof Node && host.contains(beam.over)) {
+      const rect = lightRect(v)
       const cx = rect.left + v.lensX * spec.unit
       const cy = rect.top + v.lensY * spec.unit
-      const host = v.canvas.parentElement
       const over =
         Math.abs(beam.x - cx) <= v.lensHx * spec.unit &&
         Math.abs(beam.y - cy) <= v.lensHy * spec.unit &&
-        !!host &&
-        beam.over instanceof Node &&
-        host.contains(beam.over) &&
         !host.matches(':disabled, [data-disabled], [aria-disabled="true"]')
       if (over) {
         l.press = true
@@ -663,6 +860,9 @@ async function createRuntime() {
     }
     const held = l.press || l.key
     const target = LIGHT.on && held ? LIGHT.press : 0
+    if (!held && l.glow.x === 0 && l.glow.v === 0 && u[0] === 0 && u[1] === 0 && u[2] === 1 && u[3] === 0) {
+      return { changed: false, moving: false }
+    }
     let moving = false
     if (still) {
       l.glow.x = target
@@ -681,15 +881,18 @@ async function createRuntime() {
 
   /** Aims the cursor light. False when it lands where it already was: nothing to draw again. */
   function aimLight(v: View, spec: GlassViewSpec) {
-    const rect = v.canvas.getBoundingClientRect()
+    const mix = spec.cursorLight ? pointer.mix : 0
+    // Fixed lighting is independent of the cursor direction. In particular,
+    // toggling a group by keyboard or tap should not measure every canvas.
+    if (mix === 0 && v.u.lightMix === 0) return false
+    const rect = lightRect(v)
     const dx = pointer.x - (rect.left + v.lensX * spec.unit)
     const dy = pointer.y - (rect.top + v.lensY * spec.unit)
     const d = Math.hypot(dx, dy)
     // The light turns in half-degree steps (one step is less than a level of rim light on an
     // 8-bit screen): a cursor moving far from a control leaves it as it is.
     const aim = d > 0.5 ? Math.round(Math.atan2(dy, dx) * (360 / Math.PI)) : v.aim
-    const mix = spec.cursorLight ? pointer.mix : 0
-    const same = mix === v.u.lightMix && (mix === 0 || aim === v.aim)
+    const same = mix === v.u.lightMix && aim === v.aim
     if (aim !== v.aim) {
       v.aim = aim
       v.u.lightDir[0] = Math.cos((aim * Math.PI) / 360)
@@ -699,18 +902,34 @@ async function createRuntime() {
     return !same
   }
 
-  function present(v: View) {
-    if (!alive || !v.bgTex) return
-    // The shared GL canvas only grows, and each view is drawn into its top-left corner. Sizing
-    // it to every view in turn gave it a new drawing buffer for each control on each frame: the
-    // costliest call of a page with several controls.
-    if (glW < v.devW || glH < v.devH) {
-      if (glW < v.devW) glW = glCanvas.width = v.devW
-      if (glH < v.devH) glH = glCanvas.height = v.devH
+  // undefined: not eligible. null: the first view of this track.
+  function matches(v: View, first: View, track: Backdrop, other: Backdrop) {
+    return first.dpr === v.dpr && first.devW === v.devW && first.devH === v.devH &&
+      other.fill === track.fill && sameTrack(other, track)
+  }
+
+  function findTrack(v: View, track: Backdrop | undefined, theme?: GlassThemeName): FrameTrack | View | null | undefined {
+    if (views.size < 2 || !track || !solid.test(track.accent) ||
+        (track.kind === 'checkbox' ? track.base !== glassTokens[theme ?? themeOf(v.canvas)].well : !solid.test(track.base))) return
+    for (const entry of tracks) {
+      if (matches(v, entry.view, track, entry.track)) return entry
     }
-    gl.viewport(0, glH - v.devH, v.devW, v.devH)
-    gl.activeTexture(gl.TEXTURE0)
-    gl.bindTexture(gl.TEXTURE_2D, v.bgTex)
+    // A press can light one control while the original owner is idle.
+    // Only borrow the exact texture for this draw, never its old output.
+    if (v.backdrop !== v.privateBackdrop && v.backdrop && v.backdrop.fill === track.fill && sameTrack(v.backdrop, track)) {
+      let checked = 0
+      for (const first of views) {
+        if (++checked > 8) break
+        if (first !== v && first.visible && first.bgTex && first.privateBackdrop &&
+            matches(v, first, track, first.privateBackdrop)) return first
+      }
+    }
+    return null
+  }
+
+  function present(v: View, change: Rect | null | undefined, upload: Rect | null | undefined,
+    entry?: FrameTrack | View | null, fixedShadow = false) {
+    if (!alive) return
     const u = v.u
     block.set(u.size, at.uSize)
     block[at.uUnit] = u.unit
@@ -743,27 +962,140 @@ async function createRuntime() {
     block[at.uLightMix] = u.lightMix
     block.set(u.light, at.uLight)
     block[at.uFgHide] = 0
-    gl.bufferSubData(gl.UNIFORM_BUFFER, 0, block)
-    gl.drawArrays(gl.TRIANGLES, 0, 6)
-    v.ctx.clearRect(0, 0, v.devW, v.devH)
-    v.ctx.drawImage(glCanvas, 0, 0, v.devW, v.devH, 0, 0, v.devW, v.devH)
+    const area = redrawArea(v, change, fixedShadow)
+    const track = v.backdrop
+    let limit = 1000
+    if (track?.kind === 'slider') {
+      const lod = Math.max(u.blurC, u.blurE) + u.blurShift
+      if (Number.isFinite(lod)) limit = Math.min(1000, Math.max(0, Math.ceil(lod + 0.001)))
+    }
+    const sharedLimit = v.sharedMipLimit
+    v.sharedMipLimit = undefined
+    if (entry) {
+      const first = 'view' in entry ? entry.view : entry
+      if (!first.bgTex || !first.bgCanvas) return
+      if (track?.kind === 'slider') first.sharedMipLimit = Math.max(first.sharedMipLimit ?? 0, limit)
+      if ((first.mipLimit ?? 1000) < limit) {
+        // A resting slider can need a deeper blur than the pressed owner.
+        updateBackdrop(first.bgTex, first.bgCanvas, null, limit, first.mipLimit ?? 1000)
+        first.mipLimit = limit
+      }
+      if ('view' in entry && sameLens(entry.uniforms, block, u.lightMix === 0 ? at.uLightDir : undefined)) {
+        // The source canvas is complete, even after a partial update.
+        copy(v, entry.output, 0, area)
+      } else {
+        draw(v, first.bgTex, area)
+        // If the first control is pressed, the other controls can still
+        // share their unlit output. The texture owner does not change.
+        if ('view' in entry && u.lightMix === 0 && u.light[3] === 0) {
+          entry.output = v.canvas
+          entry.uniforms.set(block)
+        }
+      }
+      return
+    }
+    if (!v.bgCanvas) return
+    const previousLimit = v.bgTex ? v.mipLimit ?? 1000 : 1000
+    // During a linked drag the pressed owner needs less blur than its
+    // peers. Build their levels in the same pass on the next update.
+    // An unexpected higher request is still handled above immediately.
+    if (v.bgTex && sharedLimit !== undefined && entry === null) limit = Math.max(limit, sharedLimit)
+    if (v.bgTex && upload === null) limit = Math.max(previousLimit, limit)
+    if (!v.bgTex || upload !== null || limit !== previousLimit) {
+      v.bgTex = updateBackdrop(v.bgTex, v.bgCanvas, upload, limit, previousLimit)
+      v.mipLimit = limit
+    }
+    if (!v.bgTex) return
+    draw(v, v.bgTex, area)
+    if (entry === null && track && tracks.length < 8) {
+      const i = tracks.length
+      if (buffers[i]?.length !== block.length) buffers[i] = new Float32Array(block.length)
+      buffers[i].set(block)
+      tracks.push({ view: v, track, output: v.canvas, uniforms: buffers[i] })
+    }
   }
 
-  function render(v: View, refresh: boolean) {
+  function copy(v: View, source: CanvasImageSource, offset: number, area?: Rect) {
+    const x = area?.left ?? 0
+    const y = area?.top ?? 0
+    const width = (area?.right ?? v.devW) - x
+    const height = (area?.bottom ?? v.devH) - y
+    // Discard the old image only when the patch covers all its content.
+    if (area?.coversContent) v.ctx.clearRect(0, 0, v.devW, v.devH)
+    else v.ctx.clearRect(x, y, width, height)
+    v.ctx.drawImage(source, x, offset + y, width, height, x, y, width, height)
+  }
+
+  function draw(v: View, texture: WebGLTexture, area?: Rect) {
+    // The shared buffer only grows. Keep the GL origin fixed when another
+    // control grows it by an odd number of rows: moving the viewport by one
+    // row changes the fragment pairs used for fwidth at the glass edge.
+    if (glW < v.devW || glH < v.devH) {
+      if (glW < v.devW) glW = glCanvas.width = v.devW
+      if (glH < v.devH) glH = glCanvas.height = v.devH
+    }
+    gl.viewport(0, 0, v.devW, v.devH)
+    gl.activeTexture(gl.TEXTURE0)
+    gl.bindTexture(gl.TEXTURE_2D, texture)
+    gl.bufferSubData(gl.UNIFORM_BUFFER, 0, block)
+    if (area) {
+      gl.enable(gl.SCISSOR_TEST)
+      gl.scissor(area.left, v.devH - area.bottom, area.right - area.left, area.bottom - area.top)
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, 6)
+    if (area) gl.disable(gl.SCISSOR_TEST)
+    // A view needs its own immutable frame before the shared surface is
+    // overwritten. The scissor covers every pixel read from the new buffer.
+    let image: ImageBitmap | undefined
+    draws++
+    if (transfer && !busy && draws <= maxTransfers && glW * glH <= remaining && 'transferToImageBitmap' in glCanvas) {
+      try {
+        image = glCanvas.transferToImageBitmap()
+        remaining -= glW * glH
+      } catch {
+        transfer = false
+      }
+    }
+    try {
+      copy(v, image ?? glCanvas, glH - v.devH, area)
+    } finally {
+      image?.close()
+    }
+  }
+
+  function render(v: View, spec: GlassViewSpec, refresh: boolean) {
     const t0 = performance.now()
-    const spec = v.spec()
     resizeLayers(v, spec)
     const theme = themeOf(v.canvas)
     const tokens = glassTokens[theme]
 
-    const bg = v.bgCanvas.getContext('2d')!
-    bg.setTransform(1, 0, 0, 1, 0, 0)
-    bg.clearRect(0, 0, v.devW, v.devH)
-    bg.setTransform(v.dpr, 0, 0, v.dpr, 0, 0)
-    const lens = spec.draw(bg, tokens, theme)
-    if (alive) v.bgTex = upload(v.bgTex, v.bgCanvas)
-
+    let change: Rect | null | undefined
+    let upload: Rect | null | undefined
+    let entry: FrameTrack | View | null | undefined
+    const lens = spec.draw(next => {
+      entry = findTrack(v, next, theme)
+      change = backdropChange(v, v.backdrop, next)
+      const previous = v.backdrop
+      v.backdrop = next
+      if (entry) return null
+      upload = previous === v.privateBackdrop ? change : backdropChange(v, v.privateBackdrop, next)
+      v.privateBackdrop = next
+      if (upload === null) return null
+      const layer = v.bgCanvas ??= makeLayer(v.devW, v.devH)
+      const bg = layer.getContext('2d')!
+      bg.setTransform(1, 0, 0, 1, 0, 0)
+      bg.clearRect(0, 0, v.devW, v.devH)
+      bg.setTransform(v.dpr, 0, 0, v.dpr, 0, 0)
+      return bg
+    }, tokens, theme)
     const u = v.u
+    const radius = Math.max(0, Math.min(lens.radius, Math.min(lens.hx, lens.hy) - 0.5))
+    const fixedShadow = v.backdrop?.kind === 'checkbox' && u.unit === spec.unit * v.dpr &&
+      u.center[0] === lens.x && u.center[1] === lens.y && u.radius === radius &&
+      u.half[0] === lens.hx && u.half[1] === lens.hy &&
+      u.stretch[0] === lens.stretchX && u.stretch[1] === lens.stretchY &&
+      u.shOp === lens.shadowOpacity && u.shSoft === lens.shadowSoftness &&
+      u.shOff === lens.shadowOffset && u.lensOn === (lens.visible === false ? 0 : 1)
     u.size[0] = v.devW
     u.size[1] = v.devH
     u.unit = spec.unit * v.dpr
@@ -773,7 +1105,7 @@ async function createRuntime() {
     u.center[1] = lens.y
     u.half[0] = Math.max(lens.hx, 0.5)
     u.half[1] = Math.max(lens.hy, 0.5)
-    u.radius = Math.max(0, Math.min(lens.radius, Math.min(lens.hx, lens.hy) - 0.5))
+    u.radius = radius
     u.bevel = Math.max(lens.bevel, 1)
     u.refract = lens.refract
     u.mag = lens.mag
@@ -803,16 +1135,41 @@ async function createRuntime() {
     v.lensHx = lens.visible === false ? 0 : lens.hx * lens.stretchX
     v.lensHy = lens.visible === false ? 0 : lens.hy * lens.stretchY
     aimLight(v, spec)
-    present(v)
+    present(v, change, upload, entry, fixedShadow)
     if (!v.painted) {
       v.painted = true
-      v.onGone(false)
+      revealed.push(v)
     }
     v.renders++
     v.renderMs += performance.now() - t0
   }
 
+  function relightView(v: View, spec: GlassViewSpec) {
+    // The thumb can settle before the pointer light. Register a
+    // stationary owner's texture too, or every follower will allocate
+    // its own copy as it enters the light-only path.
+    const entry = findTrack(v, v.backdrop)
+    if (!entry && v.backdrop !== v.privateBackdrop) render(v, spec, false)
+    else present(v, null, null, entry, true)
+  }
+
   let last = 0
+  // A stationary thumb press has no pending model update. Use the first
+  // spring sample immediately, then let the regular clock take over.
+  function paintPress(v: View) {
+    // Multiple controls share textures in tick. Do not interrupt their
+    // batching or extend event dispatch to perform a separate GL pass.
+    if (views.size > 1 || last || v.dirty || v.pressPainted || pointer.moved || reducedMotion.matches ||
+        v.backdrop?.kind !== 'slider' || !v.canvas.isConnected) return false
+    const spec = v.spec()
+    spec.step?.(1 / 60, false)
+    pointerLight(v, spec, 1 / 60, false)
+    render(v, spec, true)
+    tracks.length = 0
+    v.pressPainted = true
+    return true
+  }
+
   function tick(now: number) {
     raf = 0
     if (linking && views.size) {
@@ -832,41 +1189,66 @@ async function createRuntime() {
     const relight = pointer.moved || pointer.mix !== mixBefore
     pointer.moved = false
     let running = pointer.mix !== mixTarget
+    tracks.length = 0
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
     for (const v of views) {
+      if (v.pressPainted) {
+        v.pressPainted = false
+        // This frame's first step was already copied by paintPress.
+        // A move, cancellation, resize or theme change must still draw.
+        if (!v.dirty && !relight && v.dpr === dpr && !reducedMotion.matches) {
+          running = true
+          continue
+        }
+      }
       const spec = v.spec()
       const moving = spec.step?.(dt, reducedMotion.matches) ?? false
       if (moving) running = true
       if (!v.visible) continue
       const lit = pointerLight(v, spec, dt, reducedMotion.matches)
       if (lit.moving) running = true
-      if (moving || v.dirty || spec.alwaysRender) {
+      if (moving || v.dirty || spec.alwaysRender || v.dpr !== dpr) {
         const refresh = v.dirty
         v.dirty = false
-        render(v, refresh)
+        render(v, spec, refresh)
         // A naive view asks for another frame always.
         if (spec.alwaysRender) running = true
-      } else if (relight && v.devW > 0) {
-        // Only the light moved: re-shade with the existing layers, no redraw or upload.
-        const spec = v.spec()
-        if ((spec.cursorLight && aimLight(v, spec)) || lit.changed) present(v)
-      } else if (lit.changed && v.devW > 0) {
-        present(v)
+      } else if (v.devW > 0) {
+        // A captured drag already has its measured position. Submit
+        // moving views before measuring static neighbours for the cursor
+        // highlight. All highlights still land in this animation frame.
+        if (dragOrigin && relight && spec.cursorLight && !lit.changed) highlights.push(v)
+        else if ((relight && spec.cursorLight && aimLight(v, spec)) || lit.changed) relightView(v, spec)
       }
     }
+    for (const v of highlights) {
+      const spec = v.spec()
+      if (aimLight(v, spec)) relightView(v, spec)
+    }
+    highlights.length = 0
+    dragOrigin = undefined
+    tracks.length = 0
+    // Finish all computed-style reads before revealing the first canvases.
+    for (const v of revealed) v.onGone(false)
+    revealed.length = 0
+    remaining = pixelBudget
+    // Repeated backing-store replacement is expensive when many lenses
+    // need distinct draws. Use direct copies until the group settles.
+    busy = running && draws > maxTransfers
+    draws = 0
     if (running) raf = requestAnimationFrame(tick)
     else last = 0
   }
   wake()
 
   return {
-    async createView(canvas: HTMLCanvasElement, spec: () => GlassViewSpec, onGone: (gone: boolean) => void): Promise<GlassViewHandle> {
+    createView(canvas: HTMLCanvasElement, spec: () => GlassViewSpec, onGone: (gone: boolean) => void): GlassViewHandle {
       const view: View = {
         canvas,
         ctx: canvas.getContext('2d', { willReadFrequently: false })!,
         spec,
         onGone,
         painted: false,
-        bgCanvas: makeLayer(),
         bgTex: null,
         u: createUniforms(),
         devW: 0,
@@ -890,15 +1272,24 @@ async function createRuntime() {
       resizeLayers(view, spec())
       wake()
       return {
-        invalidate: () => {
+        invalidate: (event) => {
+          if (event && alive && view.visible && view.painted && event.target === canvas.parentElement) {
+            if (event.type === 'pointerdown' && paintPress(view)) {
+              wake()
+              return
+            }
+            if (event.type === 'pointermove') dragOrigin = { canvas, rect: canvas.getBoundingClientRect() }
+          }
           view.dirty = true
           wake()
         },
         stats: () => ({ renders: view.renders, ms: view.renderMs }),
         dispose: () => {
+          if (dragOrigin?.canvas === canvas) dragOrigin = undefined
           views.delete(view)
           io.unobserve(canvas)
-          gl.deleteTexture(view.bgTex)
+          offscreen.cancel(view)
+          releaseBackdrop(view)
         },
       }
     },

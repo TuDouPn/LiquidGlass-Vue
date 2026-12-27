@@ -1,15 +1,7 @@
 import { createApp, nextTick, watch } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
+import { routes, pageTitle } from './routes'
 import App from './App.vue'
-import HomeView from './HomeView.vue'
-import ComponentsView from './ComponentsView.vue'
-import ComponentView from './ComponentView.vue'
-import GuideView from './GuideView.vue'
-import IntroductionView from './IntroductionView.vue'
-import AgentGuideView from './AgentGuideView.vue'
-import ChangelogView from './ChangelogView.vue'
-import PerfView from './PerfView.vue'
-import DocsLayout from './DocsLayout.vue'
 import { catalog } from './catalog'
 import { locale, t } from './locale'
 import '../components/upstream-utilities.css'
@@ -29,27 +21,19 @@ if (['/', '/index.html'].includes(location.pathname) && location.hash.startsWith
 
 const router = createRouter({
   history: createWebHistory('/'),
-  routes: [
-    { path: '/', component: HomeView },
-    { path: '/playground', component: () => import('./PlaygroundView.vue'), meta: { title: '玻璃实验室', titleEn: 'Glass Playground', section: 'playground' } },
-    { path: '/components/agent-orb', redirect: '/components/thinking-orbs' },
-    { path: '/components', component: ComponentsView, meta: { title: '组件', titleEn: 'Components', section: 'components' } },
-    { path: '/perf', component: PerfView, meta: { title: '测试', titleEn: 'Tests', section: 'perf' } },
-    {
-      path: '/guide',
-      component: DocsLayout,
-      children: [
-        { path: '', component: GuideView, meta: { title: '安装与引入', titleEn: 'Installation', section: 'guide' } },
-        { path: 'introduction', component: IntroductionView, meta: { title: '简介', titleEn: 'Introduction', section: 'guide' } },
-        { path: 'ai', component: AgentGuideView, meta: { title: 'AI 接入', titleEn: 'For AI', section: 'guide' } },
-        { path: 'changelog', component: ChangelogView, meta: { title: '更新日志', titleEn: 'Changelog', section: 'guide' } },
-        { path: '/components/:slug', component: ComponentView, meta: { section: 'components' } },
-      ],
-    },
-    { path: '/:pathMatch(.*)*', redirect: '/components' },
-  ],
+  routes,
   async scrollBehavior(to, from, saved) {
+    // Section positions and the optional changelog depend on localized content.
+    if (to.params.slug && (saved || to.hash)) {
+      const entry = catalog.find(item => item.slug === to.params.slug)
+      if (entry) {
+        const { loadPageDocs } = await import('./page-docs')
+        await loadPageDocs(entry.slug).catch(() => undefined)
+        if (router.currentRoute.value !== to) return false
+      }
+    }
     await nextTick()
+    if (to.params.slug && to.hash === '#changelog' && !document.getElementById('changelog')) return { top: 0 }
     if (saved) return saved
     if (to.hash) return { el: to.hash, top: 86 }
     if (to.path !== from.path || from.hash) return { top: 0 }
@@ -57,12 +41,29 @@ const router = createRouter({
 })
 
 watch([router.currentRoute, locale], ([route]) => {
-  const entry = catalog.find(item => item.slug === route.params.slug)
-  const title = entry ? t(entry.name, entry.englishName) : locale.value === 'en' ? route.meta.titleEn : route.meta.title
-  document.title = title ? title + ' · LiquidGlass-Vue' : t(
-    'LiquidGlass-Vue · Vue 3 液态玻璃组件库',
-    'LiquidGlass-Vue · Liquid glass components for Vue 3',
-  )
-}, { immediate: true })
+  document.title = pageTitle(route)
+})
 
-createApp(App).use(router).mount('#app')
+// Mount with the resolved route so the intro can measure the hero and deep
+// links never render the home navigation while their chunks are loading.
+const app = createApp(App).use(router)
+const root = document.getElementById('app')!
+function clearPreview() {
+  if (root.dataset.prerender === '/') window.dispatchEvent(new Event('site-mount'))
+  root.removeAttribute('data-prerender')
+  root.removeAttribute('lang')
+  document.documentElement.removeAttribute('data-skip-preview')
+}
+router.isReady().then(() => {
+  // Keep the static document readable until this route can mount in one turn.
+  clearPreview()
+  app.mount(root)
+  delete document.documentElement.dataset.brandTime
+}, () => {
+  clearPreview()
+  const retry = document.createElement('button')
+  retry.className = 'site-button button-primary'
+  retry.textContent = t('页面加载失败，重新加载', 'Page failed to load. Reload')
+  retry.onclick = () => location.reload()
+  root.replaceChildren(retry)
+})

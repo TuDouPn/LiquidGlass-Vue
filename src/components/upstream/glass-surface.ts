@@ -70,6 +70,23 @@ export function useGlassSurface(own?: MaybeRefOrGetter<GlassSurface | undefined>
   return computed(() => toValue(own) ?? inherited?.value ?? toValue(otherwise))
 }
 
+// The flat tint of panels over dark pages, from upstream 4.0.5. Controls
+// themselves keep their own face and the library default stays liquid.
+export const PANEL_DARK = {
+  liquid: { color: '#000000', rgb: [0, 0, 0] as Rgb, tint: 0.6 },
+  controls: { color: '#333333', rgb: [0.2, 0.2, 0.2] as Rgb, tint: 0.7 },
+}
+export type GlassPanelDark = typeof PANEL_DARK.controls
+
+export function panelDarkOf(surface: GlassSurface): GlassPanelDark {
+  return surface === 'liquid' ? PANEL_DARK.liquid : PANEL_DARK.controls
+}
+
+export function usePanelDark(own?: MaybeRefOrGetter<GlassSurface | undefined>) {
+  const surface = useGlassSurface(own)
+  return computed(() => panelDarkOf(surface.value))
+}
+
 /** Lengths in CSS px, the rest shares. `lift`, `gain` and `curve` are the face's tone. */
 export const FROSTED = {
   frost: 10,

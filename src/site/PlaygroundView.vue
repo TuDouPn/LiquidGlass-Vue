@@ -7,6 +7,7 @@ import PlaygroundBackdrop from './PlaygroundBackdrop.vue'
 import { DEMO_SURFACE } from './example-code'
 import { controls, materials, opticsOf } from './playground'
 
+const interactive = !import.meta.env.SSR
 const surfaces = [
   ['liquid', '液态', 'Liquid'], ['frosted', '磨砂', 'Frosted'],
   ['hybrid', '混合', 'Hybrid'], ['clear', '透明', 'Clear'],
@@ -112,7 +113,8 @@ function nudge(event: KeyboardEvent) {
 <template>
   <section class="page-wrap playground">
     <h1>{{ t('玻璃实验室', 'Glass Playground') }}</h1>
-    <div class="lab-layout">
+    <p v-if="!interactive">{{ t('调节玻璃材质、透明度和背景，观察折射效果。', 'Adjust the glass surface, transparency, and background to explore refraction.') }}</p>
+    <div v-else class="lab-layout">
       <div class="preview">
         <div ref="scene" class="scene" :data-background="background" data-glass-snapshot-root>
           <PlaygroundBackdrop v-if="background === 0" />

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 // Liquid Glass UI, MIT. Original track, lens and physics from RangeSlider.tsx at 476bd84.
 import { Field, FieldLabel } from '@ui-sdk/vue/field'
-import { Slider, SliderThumb, SliderTrack } from '@ui-sdk/vue/slider'
+import { Slider, SliderThumb } from '@ui-sdk/vue/slider'
 import { scrubTo } from '@ui-sdk/core/number'
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, type FunctionalComponent } from 'vue'
 import GlassCounter from './GlassCounter.vue'
 import { drawTrack, scaleOptics } from './upstream/controls/glass/draw'
 import { PRESS, pressedLens, sliderOptics, stepSpring, saturate, type Spring } from './upstream/controls/glass/physics'
@@ -34,71 +34,87 @@ const props = withDefaults(defineProps<{
 })
 const current = defineModel<number>({ required: true })
 const displayValue = computed(() => current.value === 0 ? 0 : current.value)
-const width = ref(0)
+// Dragging changes the spring target, not the track geometry or lens optics.
+// Keep it outside layout so useGlassCanvas can retain the view callbacks.
+const fraction = computed(() => {
+  const { min, max } = props
+  return max > min ? saturate((current.value - min) / (max - min)) : 0
+})
+const width = ref<number>()
+const trackUnit = computed(() => trackHeights[props.size] / TRACK)
+const areaH = computed(() => REST.h * trackUnit.value + 8)
+// ResizeObserver normally supplies the first size before the renderer
+// loads. A cached renderer or an early press can need it sooner.
+function measuredWidth(): number {
+  return width.value ?? canvasRef.value?.parentElement?.offsetWidth ?? 0
+}
 const layout = computed(() => {
-  const { size, min, max, lensScale, refraction, dispersion, rimIntensity, magnification } = props
-  const areaW = width.value
-  const unit = trackHeights[size] / TRACK
+  const { lensScale, refraction, dispersion, rimIntensity, magnification } = props
+  const areaW = measuredWidth()
+  const unit = trackUnit.value
   const length = Math.max(areaW / unit, 1)
-  const areaH = REST.h * unit + 8
-  const fraction = max > min ? saturate((current.value - min) / (max - min)) : 0
   const scale = Math.min(1, Math.max(MIN_LENS, lensScale)) || 1
   const full = { ...sliderOptics, refraction, dispersion, rimIntensity, magnification }
   const optics = scale === 1 ? full : scaleOptics(full, scale)
   const held = scale === 1 ? LENS : { w: LENS.w * scale, h: LENS.h * scale }
-  return { areaW, unit, areaH, length, fraction, scale, optics, held }
+  return { areaW, unit, length, scale, optics, held }
 })
 const fallbackThumb = computed(() => {
-  const { unit, fraction } = layout.value
+  const unit = trackUnit.value
   const width = REST.w * unit
   return {
     width: width + 'px',
     height: REST.h * unit + 'px',
-    left: `clamp(min(50%, ${width / 2}px), ${fraction * 100}%, calc(100% - ${width / 2}px))`,
+    left: `clamp(min(50%, ${width / 2}px), ${fraction.value * 100}%, calc(100% - ${width / 2}px))`,
   }
 })
-const sim = { value: { x: layout.value.fraction, v: 0 } as Spring, press: { x: 0, v: 0 } as Spring, stretch: 0, pressed: false }
+const sim = { value: { x: fraction.value, v: 0 } as Spring, press: { x: 0, v: 0 } as Spring, stretch: 0, pressed: false }
 let drag: { id: number; startX: number; startFraction: number; before: number; moved: boolean } | null = null
 
 function glassCenter() {
-  const { length, scale, optics, held, fraction } = layout.value
+  const { length, scale, optics, held } = layout.value
   const lens = pressedLens(sim.press.x, REST, held, props.restFrost, optics)
   // Without a running renderer the springs do not advance. Hit-test the visible thumb.
-  if (!ready.value) return { lens, x: Math.min(length - REST.w / 2, Math.max(REST.w / 2, fraction * length)) }
+  if (!ready.value) return { lens, x: Math.min(length - REST.w / 2, Math.max(REST.w / 2, fraction.value * length)) }
   const pc = saturate(sim.press.x)
   const inset = lens.hx * (1 - 0.44 * pc)
   return { lens, x: Math.min(length - inset, Math.max(inset, sim.value.x * length - PRESS_LEAD * scale * pc)) }
 }
 
 const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
-  const { areaW, unit } = layout.value
+  const { areaW, unit, length } = layout.value
+  const { motionSmoothing, motionStretch, pressBounce, pressSpeed } = props
+  const smoothing = Math.max(motionSmoothing, 0.01)
+  const speed = Math.max(pressSpeed, 0.01)
+  const zeta = Math.min(1, Math.max(0.05, 1 - pressBounce))
   return {
     width: areaW + MARGIN.x * 2 * unit,
+    fitWidth: true,
     height: (MARGIN.top + MARGIN.bottom) * unit,
     unit,
     cursorLight: true,
     step(dt, reduced) {
-      const { length, fraction } = layout.value
-      const { motionSmoothing, motionStretch, pressBounce, pressSpeed } = props
+      const target = fraction.value
       const s = sim
       const pressTarget = s.pressed ? 1 : 0
+      // Other controls share the frame loop. Only skip exact rest, including
+      // velocity and the stretch tail, so quick reversals behave identically.
+      if (s.value.x === target && s.value.v === 0 && s.press.x === pressTarget && s.press.v === 0 && s.stretch === 0) return false
       if (reduced) {
-        s.value = { x: fraction, v: 0 }
+        s.value = { x: target, v: 0 }
         s.press = { x: pressTarget, v: 0 }
         s.stretch = 0
         return false
       }
-      const moving = stepSpring(s.value, fraction, Math.max(motionSmoothing, 0.01), 1, dt)
+      const moving = stepSpring(s.value, target, smoothing, 1, dt)
       // Velocity-driven squash & stretch
-      const speed = s.value.v * length
-      const stretch = Math.max(-0.04, Math.min(0.04, speed * 3e-5 * motionStretch))
+      const velocity = s.value.v * length
+      const stretch = Math.max(-0.04, Math.min(0.04, velocity * 3e-5 * motionStretch))
       s.stretch += (stretch - s.stretch) * Math.min(1, dt * 18)
-      const zeta = Math.min(1, Math.max(0.05, 1 - pressBounce))
-      const pressing = stepSpring(s.press, pressTarget, Math.max(pressSpeed, 0.01), zeta, dt)
+      const pressing = stepSpring(s.press, pressTarget, speed, zeta, dt)
       return moving || pressing || Math.abs(s.stretch) > 1e-4
     },
     draw(bg, tokens) {
-      const { unit, length, areaW } = layout.value
       const { color } = props
       const s = sim
       drawTrack(bg, {
@@ -126,43 +142,56 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
   }
 })
 
+// Revealing the canvas only removes this slot. It does not require
+// patching the whole slider and its form bindings a second time.
+const Fallback: FunctionalComponent = (_, { slots }) => ready.value ? null : slots.default?.()
+
 watch(canvasRef, (canvas, _, cleanup) => {
   const track = canvas?.parentElement
   if (!track) return
-  const measure = () => { width.value = track.offsetWidth }
-  measure()
-  const observer = new ResizeObserver(measure)
+  // Width belongs to the canvas, not the SDK field. Measuring it must
+  // not schedule another component render for every mounted slider.
+  const observer = new ResizeObserver(() => {
+    const next = track.offsetWidth
+    if (next === width.value) return
+    width.value = next
+    invalidate()
+  })
   observer.observe(track)
-  cleanup(() => observer.disconnect())
+  cleanup(() => {
+    observer.disconnect()
+    width.value = undefined
+  })
 }, { flush: 'post' })
 
-const setFraction = (f: number) => {
+const setFraction = (f: number, move?: PointerEvent) => {
   const { min, max, step } = props
   const raw = min + saturate(f) * (max - min)
+  invalidate(move)
   current.value = scrubTo(raw, { min, max, step }).value
-  invalidate()
 }
 const localX = (e: PointerEvent) => e.clientX - (e.currentTarget as HTMLElement).getBoundingClientRect().left
 
 const onPointerDown = (e: PointerEvent) => {
   if (props.disabled || e.button !== 0 || drag) return
-  const { areaW, fraction, unit } = layout.value
+  const { areaW, unit } = layout.value
   if (!areaW) return
   const before = current.value
   const track = e.currentTarget as HTMLElement
   track.setPointerCapture(e.pointerId)
   sim.pressed = true
-  invalidate()
   const x = localX(e)
   const { lens, x: gx } = glassCenter()
-  let start = fraction
+  let start = fraction.value
   // Clicked the track rather than the glass: jump there, then drag relative to it.
-  if (Math.abs(x / unit - gx) > lens.hx + 8) {
+  const jump = Math.abs(x / unit - gx) > lens.hx + 8
+  if (jump) {
     start = x / areaW
     setFraction(start)
   }
   drag = { id: e.pointerId, startX: x, startFraction: start, before, moved: false }
   e.preventDefault()
+  if (!jump) invalidate(e)
 }
 const onPointerMove = (e: PointerEvent) => {
   const d = drag
@@ -170,7 +199,7 @@ const onPointerMove = (e: PointerEvent) => {
   const { areaW } = layout.value
   const dx = localX(e) - d.startX
   if (Math.abs(dx) > 3) d.moved = true
-  setFraction(d.startFraction + dx / areaW)
+  setFraction(d.startFraction + dx / areaW, e)
 }
 const onPointerUp = (e: PointerEvent) => {
   const d = drag
@@ -192,32 +221,39 @@ watch(() => props.disabled, disabled => {
 
 <template>
   <Field :data-theme="theme" class="flex w-full max-w-md flex-col gap-2">
-    <div v-if="label || showValue" class="flex items-center justify-between px-1 text-[13px] font-medium">
-      <FieldLabel class="text-neutral-900 dark:text-white">{{ label }}</FieldLabel>
+    <div v-if="label || showValue" class="flex items-center px-1 text-[13px] font-medium" :class="label ? 'justify-between' : 'justify-end'">
+      <FieldLabel v-if="label" class="text-neutral-900 dark:text-white">{{ label }}</FieldLabel>
       <GlassCounter v-if="showValue && rollValue" :value="displayValue" follow
         :format="valueFormat" class="text-neutral-600 dark:text-neutral-400" />
       <span v-else-if="showValue" class="text-neutral-600 dark:text-neutral-400 tabular-nums">{{ displayValue }}</span>
     </div>
-    <Slider :value="current" :min="min" :max="max" :step="step" :large-step="(max - min) / 10" :name="name" :disabled="disabled"
+    <Slider v-slot="{ state }" :value="current" :min="min" :max="max" :step="step" :large-step="(max - min) / 10" :name="name" :disabled="disabled"
       class="flex items-center gap-4 text-neutral-600 dark:text-neutral-400" @value-change="current = Number($event)">
       <slot name="start-icon" />
-      <SliderTrack @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp"
+      <!-- Pointer input belongs to our track. Keep the native range,
+           keyboard handling and form binding on the SDK thumb. -->
+      <div data-slot="slider-track" :data-orientation="state.orientation"
+        :data-disabled="state.disabled ? '' : undefined" :data-dragging="state.dragging ? '' : undefined"
+        v-memo="[trackUnit, state.disabled, state.dragging, state.orientation]"
+        @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp"
         class="relative flex-1 cursor-grab touch-pan-y [-webkit-tap-highlight-color:transparent] rounded-full select-none active:cursor-grabbing has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#3291FF]"
-        :style="{ height: layout.areaH + 'px' }">
-        <span v-if="!ready" aria-hidden="true" class="pointer-events-none absolute inset-0">
-          <span class="absolute inset-x-0 top-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-[#c6c5c9] dark:bg-[#34353b]"
-            :style="{ height: TRACK * layout.unit + 'px', backgroundColor: theme && glassTokens[theme].track }">
-            <span class="absolute inset-y-0 left-0 rounded-full"
-              :style="{ width: layout.fraction * 100 + '%', backgroundColor: color ?? glassTokens.light.accent }" />
+        :style="{ height: areaH + 'px' }">
+        <Fallback>
+          <span aria-hidden="true" class="pointer-events-none absolute inset-0">
+            <span class="absolute inset-x-0 top-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-[#c6c5c9] dark:bg-[#34353b]"
+              :style="{ height: TRACK * trackUnit + 'px', backgroundColor: theme && glassTokens[theme].track }">
+              <span class="absolute inset-y-0 left-0 rounded-full"
+                :style="{ width: fraction * 100 + '%', backgroundColor: color ?? glassTokens.light.accent }" />
+            </span>
+            <span class="absolute top-1/2 box-border max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full border border-black/10 bg-white shadow-sm"
+              :style="fallbackThumb" />
           </span>
-          <span class="absolute top-1/2 box-border max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full border border-black/10 bg-white shadow-sm"
-            :style="fallbackThumb" />
-        </span>
-        <canvas ref="canvasRef" aria-hidden="true" class="pointer-events-none absolute"
-          :style="{ left: -MARGIN.x * layout.unit + 'px', top: layout.areaH / 2 - MARGIN.top * layout.unit + 'px',
-            width: layout.areaW + MARGIN.x * 2 * layout.unit + 'px', height: (MARGIN.top + MARGIN.bottom) * layout.unit + 'px' }" />
+        </Fallback>
+        <canvas ref="canvasRef" width="0" height="0" aria-hidden="true" class="pointer-events-none absolute"
+          :style="{ left: -MARGIN.x * trackUnit + 'px', top: areaH / 2 - MARGIN.top * trackUnit + 'px',
+            height: (MARGIN.top + MARGIN.bottom) * trackUnit + 'px' }" />
         <SliderThumb class="pointer-events-none size-px" />
-      </SliderTrack>
+      </div>
       <slot name="end-icon" />
     </Slider>
   </Field>

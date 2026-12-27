@@ -13,8 +13,8 @@ import GlassCard from './GlassCard.vue'
 import GlassMenuRoot from './GlassMenu.vue'
 import GlassPopupAnchor from './upstream/GlassPopupAnchor.vue'
 import GlassPopupSurface from './upstream/GlassPopupSurface.vue'
-import { groupPopupKey, menuPopupKey } from './upstream/menu-context'
-import { installPopupStyles, SURFACE_CARD } from './upstream/popup'
+import { groupPopupKey, menuCardKey, menuPopupKey } from './upstream/menu-context'
+import { installPopupStyles, surfaceCard } from './upstream/popup'
 
 const row = 'relative flex h-10 cursor-pointer items-center gap-2.5 rounded-2xl px-3.5 font-medium whitespace-nowrap outline-none select-none data-[disabled]:cursor-not-allowed data-[highlighted]:bg-current/10 [&_svg]:size-4 [&_svg]:shrink-0'
 const surface = 'min-w-44 rounded-3xl p-1.5 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900'
@@ -128,14 +128,16 @@ export const GlassMenuSub = MenuSub
 export const GlassMenuSubTrigger = styledPart<GlassMenuSubTriggerProps>(MenuSubTrigger, row + ' data-[open]:bg-current/10',
   () => lineIcon('M9 6l6 6-6 6', 'ml-auto opacity-50 rtl:-scale-x-100'), true)
 
-export const GlassMenuSubContent: FunctionalComponent<GlassMenuSubContentProps, {}, MenuSlots> = (_, { attrs, slots }) =>
-  h(MenuSubContent, mergeProps({
+export const GlassMenuSubContent: FunctionalComponent<GlassMenuSubContentProps, {}, MenuSlots> = (_, { attrs, slots }) => {
+  const subCard = inject(menuCardKey, null)
+  return h(MenuSubContent, mergeProps({
     sideOffset: 14, alignOffset: -6, 'data-glass-skip': '', class: [surface, submenuMotion],
   }, attrs), {
     render: ({ props, children }: { props: Record<string, unknown>; children: Component }) =>
-      h(GlassCard, mergeProps(SURFACE_CARD, props), { default: () => [h(children)] }),
+      h(GlassCard, mergeProps(subCard?.value ?? surfaceCard(), props), { default: () => [h(children)] }),
     default: (scope: PartState) => h('div', { class: 'flex flex-col' }, [slots.default?.(scope)]),
   })
+}
 GlassMenuSubContent.inheritAttrs = false
 
 export const GlassButtonGroupItem: FunctionalComponent<PartProps<typeof ToolbarButton>, {}, MenuSlots> = (_, { attrs, slots }) => {

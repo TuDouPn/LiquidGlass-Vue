@@ -70,8 +70,8 @@ onMounted(() => {
   motion.addEventListener('change', refresh)
   document.addEventListener('visibilitychange', refresh)
   if (typeof IntersectionObserver !== 'undefined') {
-    observer = new IntersectionObserver(([entry]) => {
-      visible.value = entry.isIntersecting
+    observer = new IntersectionObserver((entries) => {
+      visible.value = entries[entries.length - 1].isIntersecting
       refresh()
     })
     observer.observe(canvas.value!)

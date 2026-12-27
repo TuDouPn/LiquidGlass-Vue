@@ -39,6 +39,7 @@
      and the colour is laid straight over it. */
 
 import { COVER_ZONE, LUMPS, oklab, type Front, type WaveStyle } from './glass-wave-model'
+import { linkTransition } from './glass-gpu'
 
 const VERT = `#version 300 es
 in vec2 aPos;
@@ -437,29 +438,29 @@ void main() {
 }`
 
 function compile(gl: WebGL2RenderingContext, type: number, src: string) {
-  const sh = gl.createShader(type)!
+  const sh = gl.createShader(type)
+  if (!sh) throw new Error('Cannot create wave shader')
   gl.shaderSource(sh, src)
   gl.compileShader(sh)
-  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-    throw new Error(`${type === gl.VERTEX_SHADER ? 'vertex' : 'fragment'} shader: ${gl.isContextLost() ? 'context lost' : gl.getShaderInfoLog(sh)}`)
-  }
   return sh
 }
 
 function program(gl: WebGL2RenderingContext, vs: string, fs: string) {
-  const p = gl.createProgram()!
-  gl.attachShader(p, compile(gl, gl.VERTEX_SHADER, vs))
-  gl.attachShader(p, compile(gl, gl.FRAGMENT_SHADER, fs))
+  const p = gl.createProgram()
+  if (!p) throw new Error('Cannot create wave program')
+  for (const shader of [compile(gl, gl.VERTEX_SHADER, vs), compile(gl, gl.FRAGMENT_SHADER, fs)]) {
+    gl.attachShader(p, shader)
+    gl.deleteShader(shader)
+  }
   gl.bindAttribLocation(p, 0, 'aPos')
   gl.bindAttribLocation(p, 0, 'aDot')
-  gl.linkProgram(p)
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'link')
+  const link = linkTransition(gl, p)
   const cache = new Map<string, WebGLUniformLocation | null>()
   const loc = (name: string) => {
     if (!cache.has(name)) cache.set(name, gl.getUniformLocation(p, name))
     return cache.get(name)!
   }
-  return { p, loc }
+  return { p, loc, link }
 }
 
 interface Target {
@@ -588,6 +589,18 @@ export class WaveRenderer {
       on the canvas when `webglcontextrestored` fires. */
   get lost(): boolean {
     return !this.ok || this.gl.isContextLost()
+  }
+
+  /** All four links are in flight before we check any of them. */
+  poll(): boolean | null {
+    if (this.lost) return false
+    let ready = true
+    for (const { link } of [this.main, this.blur, this.copy, this.dot]) {
+      const status = link.poll()
+      if (status === false) return false
+      if (status === null) ready = false
+    }
+    return ready ? true : null
   }
 
   /** The largest picture a screen can hold, per side, in pixels. */
@@ -970,7 +983,10 @@ export class WaveRenderer {
     this.releaseScreens()
     if (this.blank) gl.deleteTexture(this.blank)
     this.blank = null
-    for (const p of [this.main, this.blur, this.copy, this.dot]) gl.deleteProgram(p.p)
+    for (const { p, link } of [this.main, this.blur, this.copy, this.dot]) {
+      link.cancel()
+      gl.deleteProgram(p)
+    }
     gl.deleteBuffer(this.quad)
     gl.deleteBuffer(this.dots)
   }

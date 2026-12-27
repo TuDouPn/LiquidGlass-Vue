@@ -89,34 +89,84 @@ function placeOf(position: string, freeX: number, freeY: number): [number, numbe
 
 // ── Sources: loading, and keeping the canvas readable ────────────────────────
 
-const verdicts = new WeakMap<Drawable, { key: string; ok: boolean }>()
+const verdicts = new WeakMap<HTMLImageElement, { key: string; cors: string | null; ok: boolean }>()
+let liveProbe: CanvasRenderingContext2D | null | undefined
+const sampled = new WeakSet<Drawable>()
+// A renderer can reuse its own private, origin-clean source when another
+// lens samples its output. Never trust the contents of a public canvas.
+export const snapshotStrips = new WeakMap<HTMLCanvasElement, { source: HTMLCanvasElement; x: number; y: number }>()
+
+function makeProbe() {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 1
+  return canvas.getContext('2d', { willReadFrequently: true })
+}
 
 /**
  * Is this source safe to draw? One image without CORS (or an SVG, in some browsers)
- * taints the whole canvas and WebGL can then no longer read it, so each source is
- * tried once on a 1×1 canvas first. `key` is whatever makes it a different picture.
+ * taints the whole canvas and WebGL can then no longer read it. A canvas can be
+ * tainted or reset in place, and video frames can change without a URL change.
+ * Only cache image verdicts, until the next load or a change of source/CORS mode.
  */
 function isClean(source: Drawable, key = '') {
-  const known = verdicts.get(source)
-  if (known && known.key === key) return known.ok
+  const image = source instanceof HTMLImageElement ? source : null
+  const known = image && verdicts.get(image)
+  if (known && known.key === key && known.cors === image.crossOrigin) return known.ok
+  // Keep the original isolated first sample. For subsequent live frames
+  // check the origin flag on a separate probe without waiting for GPU pixels.
+  const recheck = !image && sampled.has(source)
+  const ctx = recheck ? (liveProbe ??= makeProbe()) : makeProbe()
+  if (!ctx) return false
   let ok = false
   try {
-    const probe = document.createElement('canvas')
-    probe.width = probe.height = 1
-    const ctx = probe.getContext('2d', { willReadFrequently: true })
-    if (ctx) {
-      ctx.drawImage(source, 0, 0, 1, 1)
-      ctx.getImageData(0, 0, 1, 1)
-      ok = true
-    }
+    ctx.drawImage(source, 0, 0, 1, 1)
+    // Padding is transparent but requires the same origin-clean flag.
+    const offset = recheck ? 1 : 0
+    ctx.getImageData(offset, offset, 1, 1)
+    if (!image && !recheck) sampled.add(source)
+    ok = true
   } catch {
-    // SecurityError: another origin without CORS. InvalidStateError: a broken image.
+    // clearRect cannot restore origin cleanliness. Reset only our own probe.
+    if (recheck) ctx.canvas.width = 1
   }
-  verdicts.set(source, { key, ok })
+  if (image) {
+    if (!known) image.addEventListener('load', () => verdicts.delete(image), { once: true })
+    verdicts.set(image, { key, cors: image.crossOrigin, ok })
+  }
   return ok
 }
 
-const waiting = new WeakMap<HTMLImageElement, Set<() => void>>()
+type Repaint = () => void
+type Subscribers = Set<Repaint>
+const waiting = new WeakMap<HTMLImageElement, Subscribers>()
+// A stalled image or bitmap decode can outlive the view that requested it.
+// Keep one registration per view callback and source. A view can withdraw
+// from a pending request without cancelling it for the other subscribers.
+const subscriptions = new WeakMap<Repaint, Set<Subscribers>>()
+
+function subscribe(group: Subscribers, notify: Repaint) {
+  if (group.has(notify)) return
+  group.add(notify)
+  let groups = subscriptions.get(notify)
+  if (!groups) subscriptions.set(notify, (groups = new Set()))
+  groups.add(group)
+}
+
+function complete(group: Subscribers, repaint: boolean) {
+  for (const notify of group) subscriptions.get(notify)?.delete(group)
+  if (repaint) group.forEach(notify => notify())
+  group.clear()
+}
+
+export function cancelSnapshots(...callbacks: (Repaint | undefined)[]) {
+  for (const notify of callbacks) {
+    if (!notify) continue
+    const groups = subscriptions.get(notify)
+    if (!groups) continue
+    for (const group of groups) group.delete(notify)
+    subscriptions.delete(notify)
+  }
+}
 
 /** True once the image can be drawn. Until then `onStale` is called when it arrives. */
 function isLoaded(image: HTMLImageElement, onStale?: () => void) {
@@ -126,16 +176,18 @@ function isLoaded(image: HTMLImageElement, onStale?: () => void) {
   if (!callbacks) {
     const pending = (callbacks = new Set())
     waiting.set(image, pending)
-    image.addEventListener(
-      'load',
-      () => {
-        waiting.delete(image)
-        pending.forEach((notify) => notify())
-      },
-      { once: true },
-    )
+    // A CORS retry can fail. The URL cache keeps the image alive, so detach
+    // both listeners and release the pending views on either outcome.
+    const finish = (event: Event) => {
+      image.removeEventListener('load', finish)
+      image.removeEventListener('error', finish)
+      waiting.delete(image)
+      complete(pending, event.type === 'load')
+    }
+    image.addEventListener('load', finish)
+    image.addEventListener('error', finish)
   }
-  callbacks.add(onStale)
+  subscribe(callbacks, onStale)
   return false
 }
 
@@ -149,14 +201,48 @@ const isSameOrigin = (src: string) => {
 }
 
 const copies = new Map<string, HTMLImageElement>()
+const retryAfter = new WeakMap<HTMLImageElement, number>()
+// Keep pending and denied anonymous copies across a sweep of the URL cache.
+// Bound these separately so ordinary images never displace a recent failure.
+const unresolved = new Map<string, HTMLImageElement>()
+function trackAnonymous(src: string, image: HTMLImageElement) {
+  unresolved.delete(src)
+  unresolved.set(src, image)
+  if (unresolved.size > 200) unresolved.delete(unresolved.keys().next().value!)
+  const finish = (event: Event) => {
+    image.removeEventListener('load', finish)
+    image.removeEventListener('error', finish)
+    if (event.type === 'error') {
+      retryAfter.set(image, performance.now() + 5000)
+    } else if (unresolved.get(src) === image) {
+      unresolved.delete(src)
+      // The ordinary cache may have been cleared while the request was
+      // pending. Let the repaint triggered by this load find its pixels.
+      if (!copies.has(src)) {
+        if (copies.size > 200) copies.delete(copies.keys().next().value!)
+        copies.set(src, image)
+      }
+    }
+  }
+  image.addEventListener('load', finish)
+  image.addEventListener('error', finish)
+}
 
 /** Our own copy of an image by URL: a CSS background, or an <img> the page loaded without CORS. */
 function imageCopy(src: string) {
-  let image = copies.get(src)
+  let image = copies.get(src) ?? unresolved.get(src)
+  // Only retry an anonymous copy on demand. A permanently denied URL
+  // must neither start a timer nor issue a request on every live frame.
+  if (image && image.complete && !image.naturalWidth && performance.now() >= (retryAfter.get(image) ?? Infinity)) {
+    image = undefined
+  }
   if (!image) {
     if (copies.size > 200) copies.clear()
     image = new Image()
-    if (!isSameOrigin(src)) image.crossOrigin = 'anonymous'
+    if (!isSameOrigin(src)) {
+      image.crossOrigin = 'anonymous'
+      trackAnonymous(src, image)
+    }
     image.decoding = 'async'
     image.src = src
     copies.set(src, image)
@@ -188,11 +274,12 @@ function backgroundSource(image: HTMLImageElement, onStale?: () => void) {
     }
     const waiting = decoding.get(image)
     if (onStale && waiting) {
-      waiting.add(onStale)
+      subscribe(waiting, onStale)
       return null
     }
     if (onStale && pending < 2 && typeof fetch === 'function' && performance.now() >= (evicted.get(image) ?? 0)) {
-      const callbacks = new Set([onStale])
+      const callbacks: Subscribers = new Set()
+      subscribe(callbacks, onStale)
       decoding.set(image, callbacks)
       pending++
       const scale = Math.min(1, Math.sqrt(PHOTO_PIXELS / (w * h)))
@@ -226,7 +313,7 @@ function backgroundSource(image: HTMLImageElement, onStale?: () => void) {
         .finally(() => {
           pending--
           decoding.delete(image)
-          callbacks.forEach(notify => notify())
+          complete(callbacks, true)
         })
       return null
     }
@@ -779,8 +866,8 @@ function layerOf(style: CSSStyleDeclaration, inFlexOrGrid: boolean): [layer: num
 }
 
 export type DomSnapshotOptions = {
-  /** Opt in only for layouts that remain fixed during one synchronous batch of paints. */
-  shareLayout?: boolean
+  /** True shares by root. An object scopes reads to a single synchronous batch within that root. */
+  shareLayout?: boolean | object
   /**
    * The viewport point that lands on the context's origin, in CSS px.
    * Pass a `getBoundingClientRect()` result; only `left` and `top` are read.
@@ -876,19 +963,25 @@ export function textBehind(host: Element) {
 }
 let probe: HTMLCanvasElement | undefined
 
-// Sheets and opt-in groups paint several regions of the same layout.
-// Share measurements for this synchronous draw only, never across frames.
-const layoutReads = new WeakMap<Element, {
+// getComputedStyle returns a live declaration. Opted-in groups can keep
+// that handle, never a snapshot of its individual values. Both the group
+// and each sampled element are weak keys. Geometry expires after each draw.
+const groupStyles = new WeakMap<Element, WeakMap<Element, CSSStyleDeclaration>>()
+const layoutReads = new WeakMap<object, {
   boxes: WeakMap<Element, DOMRect>
   styles: WeakMap<Element, CSSStyleDeclaration>
 }>()
-function readLayout(root: Element, shared = false) {
+function readLayout(root: Element, shared: boolean | object = false) {
   if (!shared && root.getAttribute('data-glass-snapshot-root') !== 'isolated') return
-  let reads = layoutReads.get(root)
+  const key = typeof shared === 'object' ? shared : root
+  let reads = layoutReads.get(key)
   if (!reads) {
-    reads = { boxes: new WeakMap(), styles: new WeakMap() }
-    layoutReads.set(root, reads)
-    queueMicrotask(() => layoutReads.delete(root))
+    const group = shared instanceof Element ? shared : null
+    const styles = group && groupStyles.get(group)
+    reads = { boxes: new WeakMap(), styles: styles || new WeakMap() }
+    if (group && !styles) groupStyles.set(group, reads.styles)
+    layoutReads.set(key, reads)
+    queueMicrotask(() => layoutReads.delete(key))
   }
   return reads
 }
@@ -1130,7 +1223,10 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
       return
     }
     if (element instanceof HTMLCanvasElement) {
-      if (element.width && element.height && isClean(element)) ctx.drawImage(element, box.x, box.y, box.w, box.h)
+      if (!element.width || !element.height) return
+      const strip = snapshotStrips.get(element)
+      if (strip) ctx.drawImage(strip.source, strip.x, strip.y, element.width, element.height, box.x, box.y, box.w, box.h)
+      else if (isClean(element)) ctx.drawImage(element, box.x, box.y, box.w, box.h)
       return
     }
     if (element instanceof HTMLImageElement) {
@@ -1143,7 +1239,7 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
     }
     if (element instanceof HTMLVideoElement) {
       // The current frame; `live` glass follows the playback.
-      if (element.readyState >= 2 && element.videoWidth && isClean(element, element.currentSrc)) drawFitted(ctx, element, element.videoWidth, element.videoHeight, box, rounded(), style)
+      if (element.readyState >= 2 && element.videoWidth && isClean(element)) drawFitted(ctx, element, element.videoWidth, element.videoHeight, box, rounded(), style)
       return
     }
     const clips = element !== root && style.overflow !== 'visible' && element !== document.body && element !== document.documentElement

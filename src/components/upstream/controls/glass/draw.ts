@@ -13,9 +13,28 @@ export function fontFamily() {
   return cachedFont || 'system-ui, sans-serif'
 }
 
+// Exact Canvas2D inputs in CSS pixels. The slider changes a fill endpoint,
+// the switch changes an opacity, and the checkbox also draws a moving mark.
+export type Backdrop = {
+  kind: 'slider' | 'switch' | 'checkbox'
+  x: number
+  y: number
+  width: number
+  height: number
+  radius: number
+  base: string
+  accent: string
+  fill: number
+  /** Switch opacity and the endpoint of its fill are independent. */
+  end?: number
+}
+
+/** A null result means the view already has the requested pixels. */
+export type BeginLayer = (state?: Backdrop) => CanvasRenderingContext2D | null
+
 /** Slider-style track: flat inactive pill plus a flat accent fill ending at `fillEnd`. */
 export function drawTrack(
-  ctx: CanvasRenderingContext2D,
+  begin: BeginLayer,
   o: {
     x: number
     y: number
@@ -28,11 +47,18 @@ export function drawTrack(
   },
 ) {
   const { x, y, length, height, fillEnd } = o
+  const end = Math.max(x + height, fillEnd)
+  const ctx = begin({
+    kind: o.fillOpacity === undefined ? 'slider' : 'switch',
+    x, y: y - height / 2, width: length, height, radius: height / 2,
+    base: o.track, accent: o.accent, fill: o.fillOpacity ?? (fillEnd <= x ? x : end),
+    end: o.fillOpacity === undefined ? undefined : fillEnd,
+  })
+  if (!ctx) return
   roundRect(ctx, x, y - height / 2, length, height, height / 2)
   ctx.fillStyle = o.track
   ctx.fill()
 
-  const end = Math.max(x + height, fillEnd)
   if (fillEnd <= x || (o.fillOpacity ?? 1) <= 0) return
   ctx.save()
   ctx.globalAlpha = o.fillOpacity ?? 1

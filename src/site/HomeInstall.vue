@@ -10,8 +10,8 @@ const section = ref<HTMLElement>()
 const highlight = ref(false)
 let observer: IntersectionObserver | undefined
 onMounted(() => {
-  observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return
+  observer = new IntersectionObserver(entries => {
+    if (!entries[entries.length - 1].isIntersecting) return
     highlight.value = true
     observer?.disconnect()
   }, { rootMargin: '600px' })

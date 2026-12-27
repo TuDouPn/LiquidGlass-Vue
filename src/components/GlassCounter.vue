@@ -162,8 +162,8 @@ onMounted(() => {
   motion = matchMedia('(prefers-reduced-motion: reduce)')
   motion.addEventListener('change', stop)
   if (reel.value && typeof IntersectionObserver !== 'undefined') {
-    observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
+    observer = new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting
       if (!visible) stop()
     })
     observer.observe(reel.value)

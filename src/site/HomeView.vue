@@ -12,6 +12,7 @@ import HomeOrbit from './HomeOrbit.vue'
 import { siteSweep } from './site-sweep'
 import HomeInstall from './HomeInstall.vue'
 
+const interactive = !import.meta.env.SSR
 const router = useRouter()
 const entrance = ref<HTMLElement>()
 const sweepOrigin = 'center'
@@ -33,7 +34,10 @@ onMounted(() => {
 onUnmounted(() => stopPull?.())
 
 function preloadCatalogDemos() {
-  return Promise.allSettled(Object.values(catalogDemos).map(demo => demo.preload()))
+  return Promise.allSettled([
+    import('./ComponentsView.vue'),
+    ...Object.values(catalogDemos).map(demo => demo.preload()),
+  ])
 }
 
 function explore() {
@@ -56,7 +60,8 @@ function explore() {
       <h1 id="hero-title"><span>LiquidGlass</span> <span>Vue</span></h1>
       <p>{{ t('为 Vue 3 打造的液态玻璃组件库。', 'Liquid glass components for Vue 3.') }}</p>
       <div ref="entrance" class="hero-entrance" @pointerdown.once.passive="preloadCatalogDemos" @focusin.once="preloadCatalogDemos">
-        <div data-sweep-keep>
+        <RouterLink v-if="!interactive" class="hero-guide" to="/components">{{ t('浏览组件', 'Explore components') }}</RouterLink>
+        <div v-else data-sweep-keep>
           <GlassSlideToConfirm
             :label="t('滑动浏览组件', 'Slide to explore')"
             :pending-label="t('正在打开', 'Opening')"
@@ -73,7 +78,7 @@ function explore() {
     </div>
   </HeroScene>
 
-  <HomeOrbit />
+  <HomeOrbit v-if="interactive" />
 
   <section class="home-section" aria-labelledby="home-index-title">
     <div class="page-wrap home-index">

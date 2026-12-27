@@ -2,9 +2,10 @@
 // Liquid Glass UI, MIT. Lens math, DOM painting and pointer handling from glass-lens.tsx at 476bd84.
 import { onMounted, shallowRef, watch } from 'vue'
 import { faceOf, useGlassSurface, type GlassSurface } from './glass-surface'
-import { paintOptions } from './paint-options'
-import { drawAround, drawDom, textBehind } from './dom-snapshot'
-import { installGlassStyles, layerRedraws } from './layer'
+import { changedLayers, invalidateIcon, paintOptions, type OptionPaint } from './paint-options'
+import { cancelSnapshots, drawAround, drawDom, textBehind } from './dom-snapshot'
+import { emptyCanvas } from './offscreen'
+import { installGlassStyles, layerRedraws, trackedLayers } from './layer'
 import { SPRINGS, clamp, getGlassEngine, lerp, rgbCss, stepSpring, surfaceColorOf, type GlassView, type Rgb, type Spring } from './engine'
 
 /** One option is designed 80 units tall; the optics are scaled to the slider's 120-unit lens. */
@@ -56,20 +57,24 @@ watch(() => [canvasRef.value, props.disabled, props.orientation, glass.value] as
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     const overGlass = glass.value !== 'liquid'
     const backdrop = overGlass ? root.querySelector<HTMLCanvasElement>(':scope > canvas') : null
-    const page = { canvas: document.createElement('canvas'), key: '', stale: true }
+    const page = { canvas: emptyCanvas(), key: '', stale: true }
+    let previous: OptionPaint | undefined
+    let revision = 0
     const again = () => {
       view.dirty = true
       engine.wake()
     }
+    const invalidatePage = () => { page.stale = true; again() }
     // A moving lens reads the page, then the track's glass and the fading selection.
     const paintTrack = (back: CanvasRenderingContext2D, box: DOMRect, padX: number, padTop: number,
-      padBottom: number, pill: Path2D, clearing: number) => {
+      padBottom: number, pill: Path2D, clearing: number, inputs: OptionPaint['back']) => {
       const w = root.offsetWidth + 2 * padX
       const h = root.offsetHeight + padTop + padBottom
       const dpr = back.getTransform().a
       const at = { left: box.left - padX, top: box.top - padTop }
       const key = `${Math.round(at.left)}:${Math.round(at.top)}:${w}:${h}:${dpr}`
       if (page.stale || page.key !== key) {
+        revision++
         page.stale = false
         page.key = key
         page.canvas.width = Math.round(w * dpr)
@@ -81,16 +86,22 @@ watch(() => [canvasRef.value, props.disabled, props.orientation, glass.value] as
         drawDom(pc, document.body, {
           origin: at, region: { ...at, right: at.left + w, bottom: at.top + h },
           skip: el => el === root || el.hasAttribute('data-glass-skip'),
-          onStale: () => { page.stale = true; again() },
+          onStale: invalidatePage,
         })
       }
       back.drawImage(page.canvas, -padX, -padTop, w, h)
+      inputs.push('page', revision)
       if (backdrop && backdrop !== canvas && backdrop.width > 1) {
         const rect = backdrop.getBoundingClientRect()
+        // Only GlassLayer reports changes to its pixels through layerRedraws.
+        inputs.push('glass', trackedLayers.get(root)?.canvas === backdrop ? revision : NaN,
+          rect.left - box.left, rect.top - box.top, rect.width, rect.height, backdrop.width, backdrop.height)
         back.drawImage(backdrop, rect.left - box.left, rect.top - box.top, rect.width, rect.height)
       }
       const highlight = clearing < 1 && root.querySelector('[data-glass-highlight]')
       if (highlight) {
+        // The moving shape and its opacity are changing during the crossfade.
+        inputs.push(NaN)
         back.globalAlpha = 1 - clearing
         back.fillStyle = getComputedStyle(highlight).backgroundColor
         back.fill(pill)
@@ -226,6 +237,11 @@ watch(() => [canvasRef.value, props.disabled, props.orientation, glass.value] as
       ctx,
       dirty: false,
       visible: false,
+      releaseOffscreen: () => {
+        cancelSnapshots(invalidatePage, again)
+        page.stale = true
+        page.canvas.width = page.canvas.height = 0
+      },
       step: (dt, still) => {
         if (!active || !target) return false
         if (still) {
@@ -326,12 +342,19 @@ watch(() => [canvasRef.value, props.disabled, props.orientation, glass.value] as
             paint: (back, front) => {
               back.translate(padX, padTop)
               front.translate(padX, padTop)
+              const inputs: OptionPaint = {
+                back: [padX, padTop, back.getTransform().a],
+                front: [padX, padTop, front.getTransform().a],
+              }
               if (overGlass) {
                 const shape = new Path2D()
                 shape.roundRect(mx.x - hx, my.x - hy, 2 * hx, 2 * hy, radius)
-                paintTrack(back, box, padX, padTop, padBottom, shape, pc)
+                paintTrack(back, box, padX, padTop, padBottom, shape, pc, inputs.back)
               }
-              paintOptions(back, front, root, selectedColor, through, again, frosted)
+              paintOptions(back, front, root, selectedColor, through, again, frosted, inputs)
+              const changed = changedLayers(previous, inputs)
+              previous = inputs
+              return changed
             },
             tab: frosted ? {
               lift: Math.max(pc, 1e-4), size: Math.max(0, p), zoom: 1 + 0.16 * Math.max(0, p),
@@ -352,10 +375,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation, glass.value] as
             paint: (around, reach) => {
               drawAround(around, document.body, { left: box.left - padX, top: box.top - padTop, width: root.offsetWidth + 2 * padX, height: root.offsetHeight + padTop + padBottom }, reach, {
                 skip: (el) => el === canvas || el.hasAttribute('data-glass-skip') || el.hasAttribute('data-glass-lens-skip'),
-                onStale: () => {
-                  view.dirty = true
-                  engine.wake()
-                },
+                onStale: again,
               })
             },
           },
@@ -563,8 +583,29 @@ watch(() => [canvasRef.value, props.disabled, props.orientation, glass.value] as
     root.addEventListener('dragstart', onDragStart)
     const touchAction = root.style.touchAction
     syncOrientation()
-    const mo = new MutationObserver(() => syncOrientation())
-    mo.observe(root, { attributes: true, attributeFilter: ['aria-orientation', 'data-orientation'] })
+    const refresh = () => {
+      previous = undefined
+      page.stale = true
+      if (active) {
+        view.repaint = true
+        engine.wake()
+      }
+    }
+    const mo = new MutationObserver(records => {
+      let content = false
+      for (const record of records) {
+        if (record.target === root && ['aria-orientation', 'data-orientation'].includes(record.attributeName ?? '')) syncOrientation()
+        if (record.target instanceof SVGElement || record.type !== 'attributes') {
+          invalidateIcon(record.target)
+          content = true
+        }
+      }
+      if (content) refresh()
+    })
+    mo.observe(root, { attributes: true, subtree: true, characterData: true, childList: true })
+    document.fonts?.addEventListener('loadingdone', refresh)
+    document.fonts?.addEventListener('loadingerror', refresh)
+    root.addEventListener('glass-refresh', refresh)
     // Text behind the track gets in the way of the options' own: the container says so (`data-glass-over-text`), and its owner's CSS covers more there.
     let looked = ''
     let looking = 0
@@ -583,8 +624,9 @@ watch(() => [canvasRef.value, props.disabled, props.orientation, glass.value] as
       looking = window.setTimeout(look, 120)
     }
     if (!overGlass) addEventListener('scroll', onScroll, { passive: true, capture: true })
-    const io = new IntersectionObserver(([entry]) => {
-      view.visible = entry.isIntersecting
+    const io = new IntersectionObserver((entries) => {
+      view.visible = entries[entries.length - 1].isIntersecting
+      engine.wake()
       look()
     })
     io.observe(root)
@@ -598,12 +640,14 @@ watch(() => [canvasRef.value, props.disabled, props.orientation, glass.value] as
     engine.add(view)
     if (glass.value === 'frosted') engine.prepare()
     if (backdrop && backdrop !== canvas) layerRedraws.set(backdrop, () => {
+      revision++
       if (!active) return
       view.repaint = true
       engine.wake()
     })
 
     onCleanup(() => {
+      cancelSnapshots(invalidatePage, again)
       if (backdrop && backdrop !== canvas) layerRedraws.delete(backdrop)
       engine.remove(view)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
@@ -614,6 +658,9 @@ watch(() => [canvasRef.value, props.disabled, props.orientation, glass.value] as
       root.removeAttribute('data-glass-over-text')
       ro.disconnect()
       mo.disconnect()
+      document.fonts?.removeEventListener('loadingdone', refresh)
+      document.fonts?.removeEventListener('loadingerror', refresh)
+      root.removeEventListener('glass-refresh', refresh)
       root.removeEventListener('pointerdown', onDown)
       root.removeEventListener('keydown', onKey, { capture: true })
       root.removeEventListener('dragstart', onDragStart)
@@ -632,6 +679,6 @@ watch(() => [canvasRef.value, props.disabled, props.orientation, glass.value] as
 </script>
 
 <template>
-  <canvas ref="canvasRef" aria-hidden="true"
+  <canvas ref="canvasRef" width="0" height="0" aria-hidden="true"
     style="position: absolute; z-index: 30; max-width: none; pointer-events: none; width: 0; height: 0" />
 </template>

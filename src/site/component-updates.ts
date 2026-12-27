@@ -8,8 +8,1033 @@ interface ComponentUpdate {
   description: [chinese: string, english: string]
 }
 
-// One record per affected component, shared by the component docs and the site changelog.
+// A component may have several changes on the same day in one release.
+export function componentUpdateKey(update: ComponentUpdate) {
+  return [update.component, update.version, update.date, update.title[0]].join('/')
+}
+
+// One record per component change, shared by the component docs and the site changelog.
 export const componentUpdates: readonly ComponentUpdate[] = [
+  {
+    component: 'slider',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['提前显示滑块按压反馈', 'Show slider press feedback sooner'],
+    description: [
+      '共享渲染器中只有一个控件且玻璃已静止时，按住滑块即可绘制第一帧。多控件、轨道跳转和减少动态效果模式仍按原有方式处理。',
+      'A stationary thumb draws its first response immediately when it is the only control in the shared renderer. Groups, track jumps and reduced motion retain their existing behavior.',
+    ],
+  },
+  {
+    component: 'switch',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['优化开关动画的画布复制', 'Optimize canvas copies during switch animations'],
+    description: [
+      '在支持的浏览器中，开关可以从独立的离屏位图复制当前画面，其他开关可继续复用相同的绘制结果。',
+      'On supported browsers, switches can copy the current frame from an offscreen bitmap and share matching results with other switches.',
+    ],
+  },
+  {
+    component: 'checkbox',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['优化勾选动画的画面传递', 'Optimize frame transfers during checkbox animations'],
+    description: [
+      '在支持的浏览器中，复选框通过离屏位图传递动画画面，保留每一帧的填充和勾选动画。',
+      'Where supported, checkboxes can transfer frames through offscreen bitmaps while preserving each step of the fill and check animations.',
+    ],
+  },
+  {
+    component: 'radio',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['单选框适配离屏位图', 'Support offscreen bitmaps for radio buttons'],
+    description: [
+      '单选框可从独立位图更新画面，不支持离屏绘制时继续使用普通画布。',
+      'Radio buttons can update from individual bitmaps and continue to use regular canvases when offscreen rendering is unavailable.',
+    ],
+  },
+  {
+    component: 'slider',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['减少批量挂载滑块时的布局工作', 'Reduce layout work when mounting sliders together'],
+    description: [
+      '轨道宽度由画布独立跟踪，显示玻璃时只移除占位内容。保留键盘调节、触摸拖动和表单提交。',
+      'The canvas tracks the measured rail width independently. Showing the glass removes only the placeholder, preserving keyboard, touch and form behavior.',
+    ],
+  },
+  {
+    component: 'switch',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['缩小开关动画的画布复制范围', 'Copy a smaller region during switch animations'],
+    description: [
+      '开关按圆钮和阴影的实际边界更新画布。仅光照改变时，保留已经绘制的阴影。',
+      'Switches update the canvas within the thumb and shadow bounds. Light-only changes keep the existing shadow.',
+    ],
+  },
+  {
+    component: 'checkbox',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['复选框填充动画复用静止阴影', 'Keep stationary shadows during checkbox fills'],
+    description: [
+      '填充和勾选标记变化时，形状未变的玻璃透镜无需重复复制外围阴影。按压和缩放仍更新完整阴影范围。',
+      'When only the fill and check mark change, the canvas retains the outer shadow. Presses and size changes still update its full extent.',
+    ],
+  },
+  {
+    component: 'slider',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['联动滑块共用轨道纹理', 'Share track textures across linked sliders'],
+    description: [
+      '多个滑块同时更新时，相同轨道共用本帧的纹理。每个滑块仍按各自的按压和光照绘制，单独拖动时独立更新。',
+      'Linked sliders reuse matching track textures within a frame. Each thumb retains its own lighting and press response, and can move independently.',
+    ],
+  },
+  {
+    component: 'switch',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['多个开关复用首次绘制结果', 'Reuse the first render of matching switches'],
+    description: [
+      '同一帧内外观相同的开关可共用首次绘制结果。切换状态、尺寸或颜色后，各开关按自己的参数更新。',
+      'Switches that look identical in the same frame can share their initial render. Each switch responds to its own state, size and color changes.',
+    ],
+  },
+  {
+    component: 'checkbox',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['减少成组复选框的重复绘制', 'Reduce repeated drawing in checkbox groups'],
+    description: [
+      '同时挂载或联动更新时，相同的底色、填充和勾选标记只需绘制一次。焦点和按压反馈仍然独立。',
+      'When checkboxes mount or change together, matching backgrounds, fills and check marks can be drawn once. Each checkbox keeps its own focus and press feedback.',
+    ],
+  },
+  {
+    component: 'slider',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['减少拖动滑块时的布局和绘制开销', 'Reduce layout and drawing work during slider drags'],
+    description: [
+      '拖动时提前读取指针光照位置，根据滑块的实际模糊程度生成轨道纹理，并缩小画布复制区域。保留键盘、触屏和自定义光学参数。',
+      'Dragging samples the pointer light before the value update. The slider builds texture levels for the current blur and copies a smaller canvas region, preserving keyboard, touch and custom optics.',
+    ],
+  },
+  {
+    component: 'select',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['减少下拉列表展开后的滚动等待', 'Scroll sooner after opening a list'],
+    description: [
+      '纯文本选项减少了挂载工作。低帧率下，默认模式的展开和选项淡入会跟随实际经过的时间，最后一项淡入后即可滚动。',
+      'Plain text options take less work to mount. At low frame rates the default opening motion and option fade advance together so scrolling can start as the last row settles.',
+    ],
+  },
+  {
+    component: 'menu',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['长菜单适应可用高度，保留每项的点击区域', 'Keep long menus within the available space'],
+    description: [
+      '主菜单根据展开方向和可用空间限制列表高度，超出时可在菜单内滚动。默认展开方式下，预计超过一屏的数据菜单会提前准备面板玻璃。',
+      'The main menu scrolls within the available space without shrinking rows. In grow mode, data menus expected to exceed the viewport height prepare the panel shader early.',
+    ],
+  },
+  {
+    component: 'input',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['输入框可按校验类型显示错误并设置停留时间', 'Match input errors and set how long they stay visible'],
+    description: [
+      '可为必填、邮箱格式等错误分别设置文案，设为常驻或定时隐藏，并监听提示显隐。提示隐藏后，读屏软件仍能读取当前错误。',
+      'Set separate messages for missing values and invalid formats, keep the pill visible or set a timeout, and listen for visibility changes. Screen readers retain the current error after the pill disappears.',
+    ],
+  },
+  {
+    component: 'carousel',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['轮播两端支持可调的玻璃折射与色散', 'Adjust refraction and color separation at carousel edges'],
+    description: [
+      '横向和纵向轮播开启 bend 后可以调节边缘推移、放大和色散。fade 可独立设置淡出宽度和模糊。无法使用 WebGL2 时保留 SVG 效果。',
+      'Use bend to tune displacement, magnification and color separation on horizontal or vertical carousels. Set fade width and blur separately. SVG remains the fallback without WebGL2.',
+    ],
+  },
+  {
+    component: 'accordion',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['手风琴支持本地化按钮名称和键盘导航', 'Localized accordion controls and keyboard navigation'],
+    description: [
+      '可翻译上一项、下一项和关闭按钮的名称。上下方向键、Home 和 End 会跳过禁用项。关闭胶囊回答后，焦点回到对应标题。',
+      'Localize the previous, next and close controls. Arrow keys, Home and End skip disabled items. Closing a pill returns focus to its heading.',
+    ],
+  },
+  {
+    component: 'toast',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['通知区域支持本地化名称、等待播报和快捷键', 'Localize toast regions and pending announcements'],
+    description: [
+      '可设置通知区域与关闭按钮的名称，为不同队列指定快捷键。收起后隐藏的通知不再参与键盘导航，清空时焦点可回到原处。',
+      'Name the region and dismiss button and set a shortcut per queue. Hidden toasts leave the tab order, and clearing the stack can return focus to the previous control.',
+    ],
+  },
+  {
+    component: 'dialog',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['弹窗可等待异步操作，失败后原地重试', 'Wait for dialog actions and retry on failure'],
+    description: [
+      'GlassDialog 的确认操作可以返回 Promise。等待时阻止重复提交，失败时保留已填内容并显示自定义提示。长按钮放不下时自动纵排。',
+      'Return a Promise from the confirm action to prevent duplicate submissions. On failure, keep the form and show a custom message. Long actions stack when space is tight.',
+    ],
+  },
+  {
+    component: 'dialog',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['GlassDialogFooter 支持自适应多按钮布局', 'Adaptive action layouts with GlassDialogFooter'],
+    description: [
+      '在 actions 插槽中组合按钮。两个短按钮等宽并排，三个按钮自动纵排，也可以手动指定布局。',
+      'Compose buttons in the actions slot. Two short labels share a row, three actions stack, and stack can override the layout.',
+    ],
+  },
+  {
+    component: 'dialog',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['GlassDialogClose 支持独立操作和危险操作样式', 'Custom and destructive actions with GlassDialogClose'],
+    description: [
+      '为普通弹窗和警告弹窗中的按钮分别设置动作、等待文案和样式，区分取消、丢弃和保留。',
+      'Set a handler, pending label and appearance on each button in a dialog or alert to distinguish cancel, discard and keep.',
+    ],
+  },
+  {
+    component: 'select',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['选择框支持默认值和富内容搜索', 'Default selections and rich option search'],
+    description: [
+      '省略 v-model 时，GlassSelect 可自行管理选择，表单重置时恢复 defaultValue。搜索能匹配自定义选项的副标题，也可用 keywords 添加拼音和别名。',
+      'GlassSelect can manage its selection without v-model and restore defaultValue on form reset. Search matches subtitles in custom options and aliases supplied in keywords.',
+    ],
+  },
+  {
+    component: 'input',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['输入框支持原生属性和事件', 'Native attributes and events for GlassInput'],
+    description: [
+      '可直接设置自动填充、输入键盘、长度限制和无障碍名称，并监听输入、聚焦和键盘事件。玻璃外层仍用 class 设置样式。',
+      'Set autocomplete, input mode, length limits and accessible names directly on GlassInput. Input, focus and keyboard listeners now receive native events. The class attribute still styles the glass.',
+    ],
+  },
+  {
+    component: 'tab-bar',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['底部导航栏可以自行管理选中项', 'Let the tab bar manage its selection'],
+    description: [
+      '省略 v-model 时，GlassTabBar 从 defaultValue 或首个可用项开始。也可以继续由父组件或路由决定当前页。',
+      'Without v-model, GlassTabBar starts at defaultValue or the first enabled item. A parent component or router can still control the current page.',
+    ],
+  },
+  {
+    component: 'tab-bar',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['GlassTabBarPanel 保留每页的输入和滚动位置', 'GlassTabBarPanel preserves inputs and scroll positions'],
+    description: [
+      '在导航栏中为每项添加同值面板。拖动时原内容保持可见，松手后切换。需要重置内容的面板可将 keepMounted 设为 false。',
+      'Add a panel with a matching value for each item. The current panel stays visible during a drag and switches on release. Set keepMounted to false to reset a panel on exit.',
+    ],
+  },
+  {
+    component: 'button',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['单独显示的按钮可复用现有着色器', 'Reuse an existing shader for a standalone button'],
+    description: [
+      '页面上只有一个可融合的按钮时，按钮可以复用已有的玻璃着色器，减少首次显示前的编译。多个按钮靠近时仍会绘制融合效果。',
+      'When only one button can participate in the melting effect, it can reuse a compatible glass shader to reduce startup work. Nearby buttons still blend together.',
+    ],
+  },
+  {
+    component: 'slide-to-confirm',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['滑动确认按需加载玻璃着色器', 'Load the confirmation slider shader on demand'],
+    description: [
+      '滑动确认可与同页控件共用兼容的玻璃着色器，保留轨道局部更新，省去初始化时多余的编译。',
+      'Slide to Confirm can share a compatible glass shader with other controls on the page, keeping partial track updates while avoiding an extra compilation at startup.',
+    ],
+  },
+  {
+    component: 'checkbox',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['同步勾选时共享玻璃绘制结果', 'Share glass rendering for synchronized checkboxes'],
+    description: [
+      '同时勾选多个复选框时，外观和动画进度一致的复选框可以共用一次玻璃绘制。按压中的复选框仍独立响应。',
+      'Checkboxes with matching appearance and animation progress can share a glass draw when toggled together. Pressed controls still respond independently.',
+    ],
+  },
+  {
+    component: 'slider',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['减少联动滑块的重复绘制', 'Reduce repeated rendering for linked sliders'],
+    description: [
+      '多个滑块同步移动时，轨道和透镜一致的滑块可共用一帧的绘制结果。单独拖动时会更新各自的轨道。',
+      'Linked sliders with matching tracks and lenses can share a draw within a frame. Each track updates independently when dragged separately.',
+    ],
+  },
+  {
+    component: 'switch',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['分组绘制联动开关', 'Group synchronized switches for rendering'],
+    description: [
+      '同时切换多个开关时，即使中间穿插了其他样式的开关，外观一致的开关也可以成组绘制。',
+      'Matching switches can render together when toggled in sync, even when switches with other styles appear between them.',
+    ],
+  },
+  {
+    component: 'select',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['减少选择器动画中的背景处理', 'Reduce background work during Select animations'],
+    description: [
+      '选择器展开和收起时，背景未变化的画面可直接复用已有纹理，减少临时画布清空和重复的样式读取。',
+      'Select reuses the existing texture when the background stays unchanged during opening and closing, reducing canvas clears and repeated style reads.',
+    ],
+  },
+  {
+    component: 'menu',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['复用菜单背景和边缘反射的布局信息', 'Share layout measurements for Menu backgrounds and reflections'],
+    description: [
+      '菜单在同一次绘制中为背景和边缘反射共用布局测量结果。滚动或背景更新时仍会重新检查采样区域。',
+      'Menu shares layout measurements between its background and rim reflection in the same draw. Scrolling or background updates still trigger a check of the sampled region.',
+    ],
+  },
+  {
+    component: 'card',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['多张玻璃卡片复用磨砂效果', 'Reuse frosted backgrounds across card interactions'],
+    description: [
+      '交替按下多张卡片时，背景稳定的卡片可以各自保留磨砂效果。只有高光变化时可跳过重复计算，背景或尺寸改变后会重新绘制。卡片持续离屏后释放额外缓存。',
+      'When you press different cards in turn, each can keep its own frosted background. Changes to the highlight alone can reuse it. The card redraws when its background or size changes and releases its extra cache after it stays offscreen.',
+    ],
+  },
+  {
+    component: 'select',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['自定义选项和搜索无结果提示', 'Customize options and empty search results'],
+    description: [
+      '用 #option 在选项中展示头像、图标或副标题，用 #empty 自定义搜索无结果时的提示。搜索和默认触发器仍使用选项的 label。',
+      'Use #option to show avatars, icons or subtitles in the list and #empty to customize the no-results message. Search and the default trigger still use each option’s label.',
+    ],
+  },
+  {
+    component: 'slider',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['按滑块的模糊范围生成纹理', 'Limit slider textures to the blur range'],
+    description: [
+      '轨道根据透镜的模糊强度限制纹理层数，减少拖动时的重复计算。提高模糊强度或显示分辨率后会补齐所需层级。',
+      'The track limits texture levels based on lens blur to reduce repeated work while dragging. Stronger blur or a higher display resolution can expand the range.',
+    ],
+  },
+  {
+    component: 'menu',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['在窄屏上查看子菜单', 'Keep nested menus within narrow screens'],
+    description: [
+      '父菜单两侧都放不下完整子菜单时，子菜单向屏内移动，方便阅读和选择。空间充足时沿用原有方向。',
+      'When neither side of a menu has enough room for a submenu, its options move into view. The usual placement is kept when space permits.',
+    ],
+  },
+  {
+    component: 'dropdown-menu',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['避免下拉子菜单被屏幕边缘截断', 'Keep dropdown submenus in view'],
+    description: [
+      '下拉菜单中的嵌套选项会根据屏幕剩余空间调整位置。在手机上也能看清选项开头的文字。',
+      'Nested dropdown options adjust to the available space so the start of each label stays readable on narrow screens.',
+    ],
+  },
+  {
+    component: 'search',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['同步搜索结果的展开状态', 'Announce when search results are open'],
+    description: [
+      '搜索框使用结果列表的实际展开状态。清空查询并关闭列表后，辅助技术能读到已收起。窄屏示例也不再撑宽页面。',
+      'The search input now reports whether its results are open. Assistive technology can detect when clearing the query closes the list. The example also fits narrow screens.',
+    ],
+  },
+  {
+    component: 'card',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['释放反射纹理，保留磨砂后备绘制', 'Release reflections and keep the fallback for frosted cards'],
+    description: [
+      '卡片释放反射画面时，同时解除共享缓冲对该纹理的引用。无法建立磨砂预处理缓冲时，继续用主着色器绘制。',
+      'When a card releases its reflections, the shared framebuffer also drops its texture reference. The main shader still draws the card if the frost prepass buffer cannot be created.',
+    ],
+  },
+  {
+    component: 'select',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['按分组搜索紧凑型列表', 'Filter compact lists by group'],
+    description: [
+      '搜索组名后，紧凑型选择框只显示匹配的选项。即使不同组中有同名选项，键盘和触摸操作也会选中对应的值。',
+      'Searching by group in a compact select shows only matching options. Keyboard and touch selection use the matching value even when two groups contain the same label.',
+    ],
+  },
+  {
+    component: 'checkbox',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['缩小复选框动画的重绘范围', 'Redraw less of each checkbox during animation'],
+    description: [
+      '勾选或取消时，尽量只重绘发生变化的区域及其阴影。首次显示或尺寸变化时仍会完整刷新。',
+      'Checking or clearing a box can redraw just the changing area and its shadows. The first paint and size changes still trigger a full refresh.',
+    ],
+  },
+  {
+    component: 'tabs',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['清理标签图标的加载回调', 'Release tab icon callbacks after loading'],
+    description: [
+      '图标加载结束后及时释放旧的绘制回调。重复切换材质时，图标仍会跟随文字颜色变化。',
+      'Tab icons release their drawing callbacks after loading and continue to follow the text color as you switch materials.',
+    ],
+  },
+  {
+    component: 'tab-bar',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['释放导航图标的旧绘制回调', 'Release completed navigation icon callbacks'],
+    description: [
+      '导航图标加载完成或失败后会释放绘制回调，切换主题时继续复用已加载的图标。',
+      'Navigation icons release callbacks after loading or failing. The tab bar keeps reusing loaded icons across theme changes.',
+    ],
+  },
+  {
+    component: 'select',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['同步选项改名，恢复下拉列表操作', 'Keep selection labels current and lists usable'],
+    description: [
+      '选中项改名后，收起的选择框会显示新文字，并保留自定义标签格式。展开长列表时减少样式计算。即使 WebGL 在展开前中断，仍能选择选项并再次打开列表。',
+      'The closed trigger reflects renamed options and respects custom label formatting. Opening a long list requires fewer style calculations. Options remain selectable and the list can reopen if WebGL is lost before opening.',
+    ],
+  },
+  {
+    component: 'switch',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['减少多个开关同步变化时的重复绘制', 'Reuse identical draws when switches change together'],
+    description: [
+      '同一帧里相邻开关的大小、颜色、光照和动画进度一致时，可以复用刚绘制的画面。单独按下、改变颜色或切换一个开关时，其他开关仍保持自己的状态。',
+      'Consecutive switches with matching size, color, lighting and animation state can reuse a draw within the same frame. Pressing, recoloring or toggling one switch keeps the others independent.',
+    ],
+  },
+  {
+    component: 'card',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['复用静态背景和磨砂结果', 'Reuse static backdrops and frost passes'],
+    description: [
+      '重复采样得到相同的简单背景时，卡片可以跳过纹理上传。只有光照变化时也可复用上一次磨砂结果。动态背景仍按 live 设置刷新。',
+      'Cards can skip texture uploads when repeated sampling yields the same simple background. Light changes alone can reuse the last frost pass. Live backgrounds still follow the live setting.',
+    ],
+  },
+  {
+    component: 'menu',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['图形上下文中断后仍能操作菜单', 'Keep menus usable after a graphics context loss'],
+    description: [
+      '渲染中断时，菜单文字和选项仍可显示和操作。再次打开时，菜单和触发器会一起尝试恢复玻璃效果。',
+      'Menu text and actions remain available after a rendering interruption. The menu and trigger try to restore their glass together on reopening.',
+    ],
+  },
+  {
+    component: 'dropdown-menu',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['恢复下拉菜单的选项和焦点', 'Preserve dropdown actions and focus'],
+    description: [
+      'WebGL 中断后，仍可展开下拉菜单、执行操作，并在关闭时回到触发按钮。',
+      'If WebGL is lost, you can still open the dropdown, choose an action and return focus to the trigger on close.',
+    ],
+  },
+  {
+    component: 'popover',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['保留气泡内的操作', 'Keep popover actions available'],
+    description: [
+      '图形上下文中断后，气泡可以使用后备样式显示内容，内部按钮仍可点击。',
+      'Popovers can show fallback styling after a graphics context loss so actions inside the panel stay available.',
+    ],
+  },
+  {
+    component: 'menu',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['主菜单和子菜单沿用同一深色底色', 'Match dark menu and submenu panels'],
+    description: [
+      '深色背景下，hybrid 和 frosted 菜单面板默认使用 #333333，色罩强度为 70%。子菜单跟随主菜单的 surface，可在 GlassMenu 上指定 liquid 保留原来的黑色底色。',
+      'On dark backgrounds, hybrid and frosted menus use a 70% #333333 tint. Submenus follow the parent menu. Set surface="liquid" on GlassMenu to keep the original black tint.',
+    ],
+  },
+  {
+    component: 'select',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['下拉面板按材质选用深色底色', 'Use the selected surface for dark dropdown panels'],
+    description: [
+      '选择框使用 hybrid 或 frosted 时，深色背景上的选项面板采用 70% 的 #333333 色罩。GlassSelect 的 surface 优先于父级设置，默认的 liquid 保持原样。',
+      'On dark backgrounds, the option panel uses a 70% #333333 tint for hybrid and frosted surfaces. The surface on GlassSelect overrides its provider. The liquid default is unchanged.',
+    ],
+  },
+  {
+    component: 'dialog',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['对话框读取父级材质的深色底色', 'Use the provider surface for dark dialogs'],
+    description: [
+      '父级 GlassSurfaceProvider 选用 hybrid 或 frosted 时，深色对话框和警告框默认使用 70% 的 #333333 色罩。仍可用 tint 和 optics.dark 自定义面板。liquid 和浅色外观不变。',
+      'With a hybrid or frosted GlassSurfaceProvider, dark dialogs and alerts default to a 70% #333333 tint. You can override it with tint and optics.dark. Liquid and light panels are unchanged.',
+    ],
+  },
+  {
+    component: 'dropdown-menu',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['下拉菜单支持深灰色面板', 'Use dark gray dropdown menu panels'],
+    description: [
+      '深色背景下，hybrid 和 frosted 下拉菜单使用 70% 的 #333333 色罩。可以在 GlassDropdownMenu 上单独指定 surface="liquid"，保留黑色底色。',
+      'On dark backgrounds, hybrid and frosted dropdown menus use a 70% #333333 tint. Set surface="liquid" on GlassDropdownMenu to keep the black tint for that menu.',
+    ],
+  },
+  {
+    component: 'popover',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['气泡面板跟随材质切换深色底色', 'Match the dark popover tint to its surface'],
+    description: [
+      '气泡使用 hybrid 或 frosted 时，深色面板采用 70% 的 #333333 色罩。可通过 GlassPopover 的 surface 覆盖父级材质。默认 liquid 和浅色面板保持原样。',
+      'Hybrid and frosted popovers use a 70% #333333 tint on dark backgrounds. Set surface on GlassPopover to override the provider. The default liquid surface and light panels are unchanged.',
+    ],
+  },
+  {
+    component: 'toast',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['按通知区域设置深色卡片底色', 'Set the dark tint for a toast region'],
+    description: [
+      '将 GlassToaster 放在 hybrid 或 frosted 的 GlassSurfaceProvider 内，深色通知卡片默认使用 70% 的 #333333 色罩。仍可在 GlassToaster 上指定 tint 和 optics.dark。默认 liquid 不变。',
+      'Wrap GlassToaster in a hybrid or frosted GlassSurfaceProvider to give dark toasts a 70% #333333 tint. You can still set tint and optics.dark on GlassToaster. The liquid default is unchanged.',
+    ],
+  },
+  {
+    component: 'accordion',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['手风琴面板沿用父级的深色配色', 'Use the provider surface for dark accordion panels'],
+    description: [
+      'GlassSurfaceProvider 选用 hybrid 或 frosted 时，深色手风琴面板默认使用 70% 的 #333333 色罩。可用 tint 和 optics.dark 覆盖默认值，liquid 和浅色面板不变。',
+      'With a hybrid or frosted GlassSurfaceProvider, dark accordion panels default to a 70% #333333 tint. Set tint and optics.dark to override it. Liquid and light panels are unchanged.',
+    ],
+  },
+  {
+    component: 'card',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['单独跳过无法采样的背景', 'Skip unreadable sources in card backdrops'],
+    description: [
+      '跨域图片、视频或画布无法读取时，卡片仍可采样其他背景内容。动态画布和视频恢复可读后，下次采样会重新纳入画面。',
+      'If the browser blocks access to an image, video or canvas, the card can still sample other sources. A video or canvas that becomes readable again can appear in the next snapshot.',
+    ],
+  },
+  {
+    component: 'action-button',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['快速滚动后恢复操作按钮的玻璃', 'Resume action button rendering after fast scrolling'],
+    description: [
+      '同一批通知中按钮先离开再进入视口时，玻璃按最后一次可见状态绘制。',
+      'When an action button leaves and reenters the viewport in one batch of notifications, its glass follows the last reported state.',
+    ],
+  },
+  {
+    component: 'button-group',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['回收离屏工具栏的背景', 'Release offscreen toolbar backdrops'],
+    description: [
+      '按钮组持续离屏约两秒后可释放背景快照。快速滚回时仍可复用原有缓存。',
+      'A button group can release its snapshot after about two seconds offscreen. Scrolling back sooner lets it reuse the cached backdrop.',
+    ],
+  },
+  {
+    component: 'swipe-list',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['回收长列表中离屏卡片的快照', 'Release offscreen snapshots in swipe lists'],
+    description: [
+      '仍挂载的列表卡片持续离屏后会释放背景快照。返回视口时保留上次画面，直到新背景就绪。',
+      'Mounted list cards release their snapshots after staying offscreen. On return, the last frame stays visible until the new backdrop is ready.',
+    ],
+  },
+  {
+    component: 'input',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['快速滚动后恢复输入框玻璃', 'Restore input glass after fast scrolling'],
+    description: [
+      '输入框短时间内反复进出视口时，按最新的可见状态恢复绘制，输入值保持不变。',
+      'When a field moves in and out of view quickly, the glass follows its latest visibility and the input keeps its value.',
+    ],
+  },
+  {
+    component: 'search',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['搜索框返回视口后重新采样背景', 'Refresh search backdrops on return'],
+    description: [
+      '搜索框持续离屏后可释放玻璃纹理，返回时重新采样背景，保留当前关键词。',
+      'Search fields can release glass textures while offscreen and sample the backdrop again on return while keeping the query.',
+    ],
+  },
+  {
+    component: 'sheet',
+    version: 'unreleased',
+    date: '2026-12-27',
+    title: ['底部抽屉跳过无法读取的媒体', 'Skip unreadable media behind a sheet'],
+    description: [
+      '抽屉采样页面背景时，浏览器禁止读取的图片、视频或画布不会中断其他背景内容的绘制。',
+      'When a sheet samples the page, a browser restriction on one image, video or canvas no longer interrupts rendering of the rest of the backdrop.',
+    ],
+  },
+  {
+    component: 'radio',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['稳定缩放后的单选框边缘', 'Keep radio edges stable after resizing'],
+    description: [
+      '修复分数像素比下，同页其他控件变大后重新挂载单选框时，玻璃边缘的抗锯齿可能变化的问题。',
+      'Radio buttons retain the same edge smoothing when remounted after another control grows at a fractional pixel ratio.',
+    ],
+  },
+  {
+    component: 'switch',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['固定开关的绘制原点', 'Keep the switch drawing origin stable'],
+    description: [
+      '开关与不同尺寸的控件共用画布时，其他控件调整大小不会移动开关的绘制原点。',
+      'Resizing another control on the shared canvas keeps the switch rendering origin fixed.',
+    ],
+  },
+  {
+    component: 'checkbox',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['稳定复选框的绘制原点', 'Keep checkbox redraws aligned'],
+    description: [
+      '复选框局部上传填充和勾号的变化。其他控件改变尺寸时，复选框的绘制原点保持不变。',
+      'Checkboxes upload changes to the fill and checkmark. The rendering origin stays fixed when another control changes size.',
+    ],
+  },
+  {
+    component: 'select',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['减少下拉面板展开时的重复绘制', 'Reduce redundant drawing while opening Select'],
+    description: [
+      '面板和选择框共享同一帧的颜色与位置读取，着色器编译期间减少样式查询，背景不变时直接复用已有纹理。',
+      'The dropdown and trigger share colour and layout reads within each frame. Select avoids repeated style checks during shader compilation and reuses unchanged backdrop textures.',
+    ],
+  },
+  {
+    component: 'slider',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['减少拖动时的重复计算', 'Reduce work during slider drags'],
+    description: [
+      '拖动时复用轨道尺寸和透镜参数，同页静止的滑块可跳过弹簧计算。保留原有拖动曲线和键盘步进。',
+      'Dragging reuses track geometry and lens settings. Settled sliders skip spring calculations while preserving the drag curve and keyboard steps.',
+    ],
+  },
+  {
+    component: 'button',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['按钮离屏后释放背景快照', 'Release offscreen button snapshots'],
+    description: [
+      '按钮持续离屏后会释放背景和反射纹理。快速滚回时可复用缓存，长时间离开后保留最后一帧直到新画面就绪。',
+      'Buttons release backdrop and reflection textures after staying offscreen. A quick return reuses the cache, and the last frame stays visible until the next draw.',
+    ],
+  },
+  {
+    component: 'select',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['释放隐藏的下拉面板快照', 'Release hidden select snapshots'],
+    description: [
+      '下拉面板收起后可回收隐藏图层，选择框和面板分别管理背景，保留收起动画。',
+      'The trigger and panel manage their own backdrops. Hidden layers can be released after the closing animation.',
+    ],
+  },
+  {
+    component: 'menu',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['收起后回收菜单背景', 'Release hidden menu backdrops'],
+    description: [
+      '菜单首次绘制时按需创建背景，关闭动画结束后可释放隐藏的快照。',
+      'The menu creates its backdrop on first draw and can release hidden snapshots after the exit animation.',
+    ],
+  },
+  {
+    component: 'dropdown-menu',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['按需分配下拉菜单画布', 'Allocate dropdown canvases on demand'],
+    description: [
+      '尚未绘制的下拉菜单不占用默认画布尺寸。持续隐藏后，下次打开会重新采集背景。',
+      'The dropdown starts with an empty canvas and refreshes its backdrop when reopened after a prolonged absence.',
+    ],
+  },
+  {
+    component: 'popover',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['回收隐藏的气泡背景', 'Release hidden popover backgrounds'],
+    description: [
+      '气泡隐藏后可释放背景纹理，触发按钮仍保留自己的画面。',
+      'Hidden popovers can release their textures while the trigger retains its own frame.',
+    ],
+  },
+  {
+    component: 'slider',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['释放离屏滑块的轨道缓存', 'Release offscreen slider track caches'],
+    description: [
+      '滑块长时间离屏后会释放轨道画布和纹理，返回时根据当前值重新绘制。',
+      'After a slider stays offscreen, the track canvas and texture are released and rebuilt from the current value on return.',
+    ],
+  },
+  {
+    component: 'switch',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['回收离屏开关的背景纹理', 'Release offscreen switch textures'],
+    description: [
+      '开关持续离屏后释放私有背景，返回时按当前开关状态重建。',
+      'A switch can release its private backdrop offscreen and rebuild it from the current state on return.',
+    ],
+  },
+  {
+    component: 'checkbox',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['回收离屏复选框的绘制缓存', 'Release offscreen checkbox caches'],
+    description: [
+      '持续离屏的复选框会释放填充和勾号缓存，保留选中状态。',
+      'Checkboxes release cached fill and checkmark layers while offscreen and keep their checked state.',
+    ],
+  },
+  {
+    component: 'radio',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['回收离屏单选框的绘制缓存', 'Release offscreen radio caches'],
+    description: [
+      '单选框持续离屏后释放私有画布和纹理，不改变选中项。',
+      'Radio controls release private canvases and textures after staying offscreen and retain their selection.',
+    ],
+  },
+  {
+    component: 'tabs',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['释放离屏标签透镜的快照', 'Release offscreen tab lens snapshots'],
+    description: [
+      '标签持续离屏后回收透镜背景，返回后再次切换会读取当前内容。',
+      'The lens discards its backdrop after the tabs stay offscreen and reads current content on the next switch.',
+    ],
+  },
+  {
+    component: 'tab-bar',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['回收离屏导航栏的图层', 'Release offscreen navigation layers'],
+    description: [
+      '导航栏离开视口一段时间后，透镜可以释放背景和文字图层。',
+      'The navigation lens can discard its backdrop and label layers after the bar stays offscreen.',
+    ],
+  },
+  {
+    component: 'badge',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['释放离屏徽标的背景缓存', 'Release offscreen badge backdrops'],
+    description: [
+      '徽标长时间离屏后释放背景快照，再次显示时重新采集。',
+      'Badges release their background snapshots after staying offscreen and refresh them on return.',
+    ],
+  },
+  {
+    component: 'slide-to-confirm',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['释放离屏滑动确认的高光缓存', 'Release offscreen confirmation highlights'],
+    description: [
+      '滑动确认持续离屏后释放文字高光缓存，保留确认状态。',
+      'The slider releases cached label highlights offscreen and preserves the confirmation state.',
+    ],
+  },
+  {
+    component: 'button',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['快速滚动后正常显示玻璃', 'Show glass after fast scrolling'],
+    description: [
+      '按钮按最后一次可见状态绘制。背景画布变为跨域不可读时会跳过该画布，其他玻璃仍能更新。',
+      'Buttons draw using their latest visibility. If a background canvas becomes unreadable, other glass can keep updating.',
+    ],
+  },
+  {
+    component: 'select',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['滚动后恢复选择框玻璃', 'Restore select glass after scrolling'],
+    description: [
+      '选择框和选项重新进入视口时，按最终可见状态更新玻璃。',
+      'The trigger and options use their final visibility when returning to the viewport.',
+    ],
+  },
+  {
+    component: 'menu',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['恢复菜单玻璃绘制', 'Resume menu rendering'],
+    description: [
+      '快速滚动后，菜单按最新的可见状态绘制。',
+      'The menu uses the latest visibility after rapid scrolling.',
+    ],
+  },
+  {
+    component: 'dropdown-menu',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['恢复下拉菜单玻璃绘制', 'Resume dropdown rendering'],
+    description: [
+      '菜单在同一帧内离开并返回视口时仍可显示玻璃。',
+      'Dropdown glass can render after leaving and returning to the viewport within a frame.',
+    ],
+  },
+  {
+    component: 'popover',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['恢复气泡玻璃绘制', 'Resume popover rendering'],
+    description: [
+      '触发器快速移出再移入视口后，气泡按最新可见状态绘制。',
+      'Popovers follow the latest visibility when the trigger quickly leaves and reenters the viewport.',
+    ],
+  },
+  {
+    component: 'tabs',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['滚动后恢复标签透镜', 'Restore the tab lens after scrolling'],
+    description: [
+      '快速滚动后，标签透镜按最终可见状态响应切换。',
+      'The lens uses the final visibility when switching tabs after a fast scroll.',
+    ],
+  },
+  {
+    component: 'tab-bar',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['滚动后恢复导航透镜', 'Restore the navigation lens after scrolling'],
+    description: [
+      '导航栏快速回到视口后，拖动仍可显示透镜。',
+      'The drag lens remains available when the bar quickly returns to view.',
+    ],
+  },
+  {
+    component: 'badge',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['恢复徽标绘制', 'Resume badge rendering'],
+    description: [
+      '快速滚动后可见的徽标继续绘制玻璃。',
+      'Visible badges keep rendering after rapid scrolling.',
+    ],
+  },
+  {
+    component: 'slide-to-confirm',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['滚动后恢复确认滑块', 'Resume the confirmation thumb'],
+    description: [
+      '滑块离开并快速返回视口时可恢复玻璃效果。',
+      'The thumb resumes drawing glass when it quickly returns to view.',
+    ],
+  },
+  {
+    component: 'carousel',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['显示重新进入视口的轮播控件', 'Reveal carousel controls on reentry'],
+    description: [
+      '轮播快速移回视口后，仍能显示操作控件。',
+      'Controls appear even if the carousel returns to view in the same visibility update.',
+    ],
+  },
+  {
+    component: 'thinking-orbs',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['按最新可见状态播放粒子动画', 'Follow the latest orb visibility'],
+    description: [
+      '快速滚动后，可见的思考球恢复动画，离屏时暂停。',
+      'After rapid scrolling, visible orbs animate and offscreen orbs pause.',
+    ],
+  },
+  {
+    component: 'slider',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['按最新可见状态更新滚动数字', 'Follow visibility when rolling digits'],
+    description: [
+      '开启数值滚动时，计数器按最后一次可见状态决定是否播放动画。',
+      'When rolling values are enabled, the counter uses the latest visibility to decide whether to animate.',
+    ],
+  },
+  {
+    component: 'tabs',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['切换标签时复用未变化的纹理', 'Reuse unchanged textures while switching tabs'],
+    description: [
+      '移动透镜分别检查底图和标签，只上传变化的图层。拖动时修改文字、图标或样式，透镜中的内容也会更新。',
+      'The moving lens checks the backdrop and labels separately and uploads only changed layers. Text, icon and style changes remain visible during a drag.',
+    ],
+  },
+  {
+    component: 'tab-bar',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['减少导航栏拖动时的纹理上传', 'Fewer texture uploads while dragging the tab bar'],
+    description: [
+      '透镜移动时复用未变化的图标和文字，背景仍跟随导航栏的拉伸和回弹。更新内容或改变尺寸时会重新绘制。',
+      'The lens reuses unchanged icons and labels as the background follows the bar through stretch and rebound. Content and size changes trigger a redraw.',
+    ],
+  },
+  {
+    component: 'sweep',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['减少首次扫幕的主线程等待', 'Less blocking on the first sweep'],
+    description: [
+      '波纹的四个着色程序一起提交，波纹和备用色带都在动画帧中检查链接进度。若转场已接手但着色器准备失败，任务成功后仍会更新页面一次。',
+      'The wave submits all four programs together. Both the wave and fallback band check link progress on animation frames. If preparation fails after a sweep starts, successful work still updates the page once.',
+    ],
+  },
+  {
+    component: 'toast',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['异步准备轻提示的聚拢效果', 'Prepare the toast gather effect asynchronously'],
+    description: [
+      '首次触发时，页面聚拢效果在动画帧中等待着色器就绪。就绪后跟随轻提示当前的入场进度，连续触发时复用同一程序。',
+      'The gather effect checks shader readiness on animation frames, joins the toast at its current entrance progress and reuses the program for subsequent notifications.',
+    ],
+  },
+  {
+    component: 'slider',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['减少滑块拖动时的重绘', 'Smaller redraws while dragging'],
+    description: [
+      '拖动时只更新轨道填充变化的区域，重绘范围覆盖滑块移动前后的位置和阴影。松手回弹时可复用已绘制的轨道。',
+      'Dragging updates just the changed part of the track and redraws the thumb and its shadow across their old and new positions. The release animation reuses the track once its fill settles.',
+    ],
+  },
+  {
+    component: 'switch',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['缩小开关切换时的绘制范围', 'Smaller redraws when toggling'],
+    description: [
+      '切换和拖动时只重绘滑块、阴影和轨道发生变化的区域。轨道颜色稳定后，滑块继续运动时无需重复上传背景。',
+      'Toggling and dragging redraw only the affected parts of the thumb, shadow and track. Once the track color settles, the thumb can keep moving without uploading the background again.',
+    ],
+  },
+  {
+    component: 'checkbox',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['减少勾选动画的纹理上传', 'Fewer texture uploads when checking a box'],
+    description: [
+      '填充和勾号变化时只上传方框所在的区域。按压和回弹时可复用未变化的背景，保留原有的玻璃和阴影效果。',
+      'Changes to the fill and check mark upload just the box area. Press and release animations reuse unchanged backgrounds while preserving the glass and shadows.',
+    ],
+  },
+  {
+    component: 'radio',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['单选按钮跟随分组样式更新', 'Radio buttons reflect group style changes'],
+    description: [
+      '运行时调整分组的强调色或膨胀幅度，单选按钮会立即刷新，无需再次切换选项。',
+      'Changing the group accent or swell now refreshes radio buttons without waiting for another selection.',
+    ],
+  },
+  {
+    component: 'select',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['缩短首次展开的玻璃等待时间', 'Faster glass on first open'],
+    description: [
+      '选择框和下拉面板按需编译更精简的渲染程序，首次展开时更早看到玻璃效果。长列表中同时出现的选项共享动画样式，减少等候滚动的时间。',
+      'The trigger and dropdown compile smaller shaders on demand so glass appears sooner. Options that appear together in long lists share animation styles, reducing the wait to scroll.',
+    ],
+  },
+  {
+    component: 'button',
+    version: 'unreleased',
+    date: '2026-12-26',
+    title: ['更早显示按钮玻璃', 'Earlier glass on buttons'],
+    description: [
+      '普通按钮首次绘制时只编译所需的玻璃效果，保留按压反馈和相邻按钮的融合效果。使用特殊光学参数时仍可使用完整的渲染程序。',
+      'Standard buttons compile a smaller shader for the first draw while retaining press feedback and blending between neighbors. Custom optics can still use the full shader.',
+    ],
+  },
   {
     component: 'tabs',
     version: '0.9.0',

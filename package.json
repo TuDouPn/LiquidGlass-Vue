@@ -23,7 +23,10 @@
       "types": "./dist-lib/index.d.ts",
       "import": "./dist-lib/liquidglass-vue.js"
     },
-    "./style.css": "./dist-lib/liquidglass-vue.css"
+    "./style.css": {
+      "types": "./dist-lib/style.css.d.ts",
+      "default": "./dist-lib/liquidglass-vue.css"
+    }
   },
   "sideEffects": [
     "**/*.css"
@@ -42,7 +45,7 @@
     "perf:env": "node perf/kit/env.mjs",
     "perf:gpu": "node perf/kit/gpu.mjs",
     "check": "vue-tsc --noEmit",
-    "build:lib": "vite build --config vite.lib.config.ts && vue-tsc -p tsconfig.lib.json",
+    "build:lib": "vite build --config vite.lib.config.ts && vue-tsc -p tsconfig.lib.json && node scripts/prepare-library-types.mjs",
     "preview": "vite preview"
   },
   "peerDependencies": {

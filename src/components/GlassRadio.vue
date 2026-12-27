@@ -71,7 +71,9 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
       const c = stepSpring(s.press, pressed ? 1 : 0, PRESS.omega, PRESS.zeta, dt)
       return a || b || c
     },
-    draw(bg, tokens) {
+    draw(begin, tokens) {
+      // The custom ring can depend on computed CSS, and the dot has its own spring.
+      const bg = begin()!
       const { box, radius, unit } = dimensions.value
       const s = sim
       const x = MARGIN.x * unit
@@ -135,7 +137,7 @@ function press(value: boolean) {
   pressed = value
   invalidate()
 }
-watch(on, () => invalidate())
+watch([on, color, swell], () => invalidate())
 </script>
 
 <template>
@@ -150,7 +152,7 @@ watch(on, () => invalidate())
         :style="on ? { color, backgroundColor: 'currentColor' } : undefined">
         <span v-if="on" class="h-[47%] w-[47%] rounded-full bg-white" />
       </span>
-      <canvas ref="canvasRef" aria-hidden="true" class="pointer-events-none absolute"
+      <canvas ref="canvasRef" width="0" height="0" aria-hidden="true" class="pointer-events-none absolute"
         :style="{ color, left: -MARGIN.x * dimensions.unit + 'px', top: -MARGIN.top * dimensions.unit + 'px',
           width: dimensions.width + 'px', height: dimensions.height + 'px' }" />
     </Radio>

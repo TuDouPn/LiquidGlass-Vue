@@ -18,6 +18,7 @@
     <script>
       // Apply the saved theme before the stylesheet and Vue app load.
       try {
+        if (localStorage.getItem('liquidglass-vue-language') === 'en') document.documentElement.lang = 'en'
         if (localStorage.getItem('liquidglass-vue-theme') === 'dark') {
           document.documentElement.classList.add('dark')
           document.querySelector('meta[name="color-scheme"]').content = 'dark'

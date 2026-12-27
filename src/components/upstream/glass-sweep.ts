@@ -97,6 +97,7 @@
 import { drawDom } from './dom-snapshot'
 import { clamp, getGlassEngine, surfaceColorOf } from './engine'
 import { GATHER, leanPage, transitionScale, warmLean, type PageLean } from './glass-gather'
+import { linkTransition } from './glass-gpu'
 import { COVER_ZONE, defaultStyle, duration, lightStyle, makeParticles, newFront, particleAt, rimLumps, waveFront, type Palette, type Rect, type RGB, type WaveStyle, type WaveType } from './glass-wave-model'
 import { WaveRenderer, type DotBuffer } from './glass-wave-renderer'
 
@@ -420,6 +421,7 @@ void main() {
 type Band = {
   canvas: HTMLCanvasElement
   gl: WebGLRenderingContext
+  poll: (() => boolean | null) | null
   at: Record<string, WebGLUniformLocation | null>
   hue: number
   born: number
@@ -444,22 +446,35 @@ function bandOf(): Band | null {
   const vs = compile(gl.VERTEX_SHADER, VERTEX)
   const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT)
   const program = gl.createProgram()
-  if (!vs || !fs || !program) return null
-  gl.attachShader(program, vs)
-  gl.attachShader(program, fs)
-  gl.linkProgram(program)
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    console.warn('[sweep] the band shader failed to compile', gl.getShaderInfoLog(fs))
+  if (!vs || !fs || !program) {
+    gl.deleteShader(vs)
+    gl.deleteShader(fs)
+    gl.deleteProgram(program)
     return null
   }
-  gl.useProgram(program)
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
-  const attr = gl.getAttribLocation(program, 'a')
-  gl.enableVertexAttribArray(attr)
-  gl.vertexAttribPointer(attr, 2, gl.FLOAT, false, 0, 0)
+  gl.attachShader(program, vs)
+  gl.attachShader(program, fs)
+  const link = linkTransition(gl, program)
+  gl.deleteShader(vs)
+  gl.deleteShader(fs)
   const at: Band['at'] = {}
-  for (const name of ['uRes', 'uTime', 'uProgress', 'uAlpha', 'uTight', 'uTravel', 'uHue', 'uBrightness', 'uSwell', 'uCurve', 'uCenter', 'uFrom', 'uOrigin', 'uEdge', 'uWake', 'uLine', 'uDots', 'uDpr', 'uLinger', 'uUnder', 'uUnderR', 'uUnderA', 'uDusk', 'uTones', 'uStops', 'uC0', 'uC1', 'uC2', 'uC3', 'uPalA', 'uPalB', 'uPalC', 'uPalD']) at[name] = gl.getUniformLocation(program, name)
+  const poll = () => {
+    const status = link.poll()
+    if (status === null) return null
+    if (!status) {
+      gl.deleteProgram(program)
+      if (band?.canvas === canvas) band = undefined
+      return false
+    }
+    gl.useProgram(program)
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
+    const attr = gl.getAttribLocation(program, 'a')
+    gl.enableVertexAttribArray(attr)
+    gl.vertexAttribPointer(attr, 2, gl.FLOAT, false, 0, 0)
+    for (const name of ['uRes', 'uTime', 'uProgress', 'uAlpha', 'uTight', 'uTravel', 'uHue', 'uBrightness', 'uSwell', 'uCurve', 'uCenter', 'uFrom', 'uOrigin', 'uEdge', 'uWake', 'uLine', 'uDots', 'uDpr', 'uLinger', 'uUnder', 'uUnderR', 'uUnderA', 'uDusk', 'uTones', 'uStops', 'uC0', 'uC1', 'uC2', 'uC3', 'uPalA', 'uPalB', 'uPalC', 'uPalD']) at[name] = gl.getUniformLocation(program, name)
+    return true
+  }
   // Over the whole screen and over everything; it takes no press, and no glass pictures it.
   canvas.setAttribute('aria-hidden', 'true')
   canvas.setAttribute('data-glass-skip', '')
@@ -467,11 +482,12 @@ function bandOf(): Band | null {
   canvas.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;margin:0'
   // A context the GPU took back is made again on the next sweep.
   canvas.addEventListener('webglcontextlost', () => {
+    link.cancel()
     canvas.remove()
-    band = undefined
+    if (band?.canvas === canvas) band = undefined
   })
   bringCss()
-  band = { canvas, gl, at, hue: Math.random() * 0.4, born: performance.now() }
+  band = { canvas, gl, at, poll, hue: Math.random() * 0.4, born: performance.now() }
   return band
 }
 
@@ -566,7 +582,12 @@ function waveOf(): Wave | null {
   if (wave !== undefined) return wave
   wave = null
   const canvas = document.createElement('canvas')
-  const renderer = new WaveRenderer(canvas, { alpha: true })
+  let renderer: WaveRenderer
+  try {
+    renderer = new WaveRenderer(canvas, { alpha: true })
+  } catch {
+    return null
+  }
   if (!renderer.ok) return null
   canvas.setAttribute('aria-hidden', 'true')
   canvas.setAttribute('data-glass-skip', '')
@@ -584,7 +605,8 @@ function waveOf(): Wave | null {
   canvas.addEventListener('webglcontextlost', () => {
     canvas.remove()
     picture.remove()
-    wave = undefined
+    made.cut?.[0].parentStyleSheet?.ownerNode?.remove()
+    if (wave === made) wave = undefined
   })
   bringCss()
   // Where the old page is cut, written every frame: the old page's picture, and the lean's, which is a picture of it too.
@@ -655,9 +677,17 @@ type WaveTurn = Pick<SweepOptions, 'keep' | 'under' | 'work' | 'change'> & {
   w: Wave
 }
 
+// Once a sweep returns true the caller will not turn the page itself.
+// A failed link drops the effect, but the request still owns the update.
+function turnWithoutEffect(work: SweepOptions['work'], change: SweepOptions['change']) {
+  void work.then(() => change()).catch(() => {})
+}
+
 /** A wave gathers at the control or edge unless a slider has already pulled the page. */
 function turnBehindWave({ point, keep, under, work, change, S, from, colors, taken, finishOnInput, engine, w }: WaveTurn) {
   playing = true
+  let ended = false
+  let linked = false
   // What was pressed takes no second press until the page has turned. (It gets the focus back if it had it.)
   const pressed = keep instanceof HTMLElement ? keep : null
   const focused = pressed?.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null
@@ -851,7 +881,7 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
   /** The wave over the page that is there, with no old page to carry: the new one took too long, or the browser gave no transition. */
   const alone = (changed: Promise<unknown>) =>
     changed.catch(() => {}).then(() => {
-      if (!playing) return
+      if (ended) return
       leave()
       two = false
       take('content')
@@ -876,7 +906,7 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
       void (async () => {
         changed = Promise.resolve().then(change)
         late = !(await Promise.race([changed.then(() => true, () => true), wait(FREEZE).then(() => false)]))
-        if (!playing) return
+        if (ended) return
         if (late) {
           releasePicture()
           void alone(changed)
@@ -900,7 +930,7 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
       changed = Promise.resolve().then(change)
       late = !(await Promise.race([changed.then(() => true, () => true), wait(FREEZE).then(() => false)]))
       // The new page is there, under the browser's picture of the old one: its own picture is taken now.
-      if (!late) {
+      if (!late && !ended) {
         two = take('revealed')
         releasePicture()
         unname(unnamed)
@@ -910,6 +940,7 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
     vt.finished.catch(() => {}).then(settle)
     vt.ready.then(
       () => {
+        if (ended) return
         if (late) {
           vt.skipTransition()
           releasePicture()
@@ -935,6 +966,8 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
   }
 
   const finish = () => {
+    if (ended) return
+    ended = true
     lean?.end()
     lean = null
     sunk.end()
@@ -966,7 +999,21 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
   const farthest = over ? Math.max(...[over.left, over.right].flatMap((x) => [over.top, over.bottom].map((y) => Math.hypot(x - (over.left + over.width / 2), y - (over.top + over.height / 2))))) : 0
 
   engine.drive(() => {
-    if (!playing) return false
+    if (ended) return false
+    if (!linked || renderer.lost) {
+      const status = renderer.poll()
+      if (status === null) return true
+      if (!status) {
+        finish()
+        window.clearTimeout(w.release)
+        renderer.dispose()
+        w.cut?.[0].parentStyleSheet?.ownerNode?.remove()
+        if (wave === w) wave = undefined
+        if (phase === 'waiting' || phase === 'snap') turnWithoutEffect(work, change)
+        return false
+      }
+      linked = true
+    }
     const time = performance.now()
     let { gather, haze } = now
     if (plain && phase === 'snap') {
@@ -997,10 +1044,6 @@ function turnBehindWave({ point, keep, under, work, change, S, from, colors, tak
         }
       }
     } else if (phase === 'run') {
-      if (renderer.lost) {
-        finish()
-        return false
-      }
       const since = time - runAt
       const p = clamp(since / (total * 1000))
       // The wave leaves and the page is let go: what the blow drew in springs back as the front opens.
@@ -1240,6 +1283,7 @@ function startSweep({ at: point, keep, under = keep, span, above, tune, work, ch
     return false
   }
   playing = true
+  let ended = false
   // What was pressed takes no second press until the turn is over. (It gets the focus back if it had it.)
   const pressed = keep instanceof HTMLElement ? keep : null
   const focused = pressed?.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null
@@ -1322,24 +1366,6 @@ function startSweep({ at: point, keep, under = keep, span, above, tune, work, ch
   // out): a band squeezed into less would stand a few pixels off everything measured on the page.
   canvas.style.width = `${W}px`
   canvas.style.height = `${H}px`
-  gl.viewport(0, 0, canvas.width, canvas.height)
-  gl.uniform2f(at.uRes, canvas.width, canvas.height)
-  gl.uniform1f(at.uTight, S.tight)
-  gl.uniform2f(at.uTravel, travel.start, travel.end)
-  gl.uniform1f(at.uHue, b.hue)
-  gl.uniform1f(at.uBrightness, root.getAttribute('data-theme') === 'dark' ? S.dim : S.brightness)
-  gl.uniform1f(at.uSwell, S.swell)
-  gl.uniform1f(at.uCurve, S.curve)
-  gl.uniform1f(at.uCenter, center)
-  gl.uniform1f(at.uFrom, FROM.indexOf(from))
-  gl.uniform2f(at.uOrigin, point.x * dpr, point.y * dpr)
-  gl.uniform1f(at.uEdge, S.edge * dpr)
-  gl.uniform1f(at.uTones, S.tones)
-  gl.uniform1f(at.uWake, S.wake * dpr)
-  gl.uniform1f(at.uLine, Math.max(0.5, S.line) * dpr)
-  gl.uniform1f(at.uDots, S.dots)
-  gl.uniform1f(at.uDpr, dpr)
-  gl.uniform1f(at.uLinger, linger)
   // A ring comes out from under what was pressed. That one is kept clear of the band until the
   // ring's front is well past it: from `passed[0]` to `passed[1]` of the travel, it goes.
   const over = ring && under ? under.getBoundingClientRect() : null
@@ -1351,20 +1377,42 @@ function startSweep({ at: point, keep, under = keep, span, above, tune, work, ch
     gl.uniform4f(at.uUnder, (box.left + box.width / 2) * dpr, (box.top + box.height / 2) * dpr, (box.width / 2) * dpr, (box.height / 2) * dpr)
     gl.uniform1f(at.uUnderR, corner * dpr)
   }
-  gl.uniform4f(at.uUnder, 0, 0, 0, 0)
-  if (over) clear()
   const farthest = over ? Math.max(Math.hypot(over.left - point.x, over.top - point.y), Math.hypot(over.right - point.x, over.top - point.y), Math.hypot(over.left - point.x, over.bottom - point.y), Math.hypot(over.right - point.x, over.bottom - point.y)) : 0
   const passed = [(farthest + 24) / (travel.end * H), (farthest + 24) / (travel.end * H) + 0.3 / travel.end].map((v) => clamp(v, 0, 0.98))
   const kept = (progress: number) => 1 - ease(clamp((progress - passed[0]) / Math.max(0.001, passed[1] - passed[0])))
-  gl.uniform1f(at.uStops, colors ? 1 : 0)
-  if (colors) for (let i = 0; i < 4; i++) gl.uniform3f(at[`uC${i}`], ...rgb(colors[i % colors.length]))
-  const { a, b: pb, c, d } = S.palette
-  gl.uniform3f(at.uPalA, a[0], a[1], a[2])
-  gl.uniform3f(at.uPalB, pb[0], pb[1], pb[2])
-  gl.uniform3f(at.uPalC, c[0], c[1], c[2])
-  gl.uniform3f(at.uPalD, d[0], d[1], d[2])
-  gl.clearColor(0, 0, 0, 0)
-  gl.clear(gl.COLOR_BUFFER_BIT)
+  const configure = () => {
+    gl.viewport(0, 0, canvas.width, canvas.height)
+    gl.uniform2f(at.uRes, canvas.width, canvas.height)
+    gl.uniform1f(at.uTight, S.tight)
+    gl.uniform2f(at.uTravel, travel.start, travel.end)
+    gl.uniform1f(at.uHue, b.hue)
+    gl.uniform1f(at.uBrightness, root.getAttribute('data-theme') === 'dark' ? S.dim : S.brightness)
+    gl.uniform1f(at.uSwell, S.swell)
+    gl.uniform1f(at.uCurve, S.curve)
+    gl.uniform1f(at.uCenter, center)
+    gl.uniform1f(at.uFrom, FROM.indexOf(from))
+    gl.uniform2f(at.uOrigin, point.x * dpr, point.y * dpr)
+    gl.uniform1f(at.uEdge, S.edge * dpr)
+    gl.uniform1f(at.uTones, S.tones)
+    gl.uniform1f(at.uWake, S.wake * dpr)
+    gl.uniform1f(at.uLine, Math.max(0.5, S.line) * dpr)
+    gl.uniform1f(at.uDots, S.dots)
+    gl.uniform1f(at.uDpr, dpr)
+    gl.uniform1f(at.uLinger, linger)
+    gl.uniform4f(at.uUnder, 0, 0, 0, 0)
+    if (over) clear()
+    gl.uniform1f(at.uStops, colors ? 1 : 0)
+    if (colors) for (let i = 0; i < 4; i++) gl.uniform3f(at[`uC${i}`], ...rgb(colors[i % colors.length]))
+    const { a, b: pb, c, d } = S.palette
+    gl.uniform3f(at.uPalA, a[0], a[1], a[2])
+    gl.uniform3f(at.uPalB, pb[0], pb[1], pb[2])
+    gl.uniform3f(at.uPalC, c[0], c[1], c[2])
+    gl.uniform3f(at.uPalD, d[0], d[1], d[2])
+    gl.clearColor(0, 0, 0, 0)
+    gl.clear(gl.COLOR_BUFFER_BIT)
+  }
+  // A reused program can take the new turn's uniforms immediately.
+  if (!b.poll) configure()
   document.body.appendChild(canvas)
 
   /**
@@ -1434,12 +1482,13 @@ function startSweep({ at: point, keep, under = keep, span, above, tune, work, ch
     const vt = document.startViewTransition(async () => {
       changed = Promise.resolve().then(change)
       late = !(await Promise.race([changed.then(() => true, () => true), wait(FREEZE).then(() => false)]))
-      if (!late) unname(unnamed)
+      if (!late && !ended) unname(unnamed)
     })
     transition = vt
     vt.finished.catch(() => {}).then(settle)
     vt.ready.then(
       () => {
+        if (ended) return
         // A page that took too long is not waited for under a still picture: the band runs over it
         // once it is there, with no pictures to cut, so the lean goes as the page comes.
         if (late) {
@@ -1507,6 +1556,8 @@ function startSweep({ at: point, keep, under = keep, span, above, tune, work, ch
   }
 
   const finish = () => {
+    if (ended) return
+    ended = true
     lean?.end()
     lean = null
     sunk.end()
@@ -1531,7 +1582,18 @@ function startSweep({ at: point, keep, under = keep, span, above, tune, work, ch
   )
 
   engine.drive(() => {
-    if (!playing) return false
+    if (ended) return false
+    if (b.poll || gl.isContextLost()) {
+      const status = b.poll ? b.poll() : false
+      if (status === null) return true
+      if (!status) {
+        finish()
+        if (phase === 'waiting' || phase === 'snap') turnWithoutEffect(work, change)
+        return false
+      }
+      b.poll = null
+      configure()
+    }
     const time = performance.now()
     let { gather, haze, progress, strength } = now
     /** The crest that leaves the slide: how far out it is, as a share of the lean's field, and how strong. */

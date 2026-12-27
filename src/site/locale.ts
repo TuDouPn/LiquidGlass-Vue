@@ -10,9 +10,9 @@ function savedLocale(): SiteLocale {
   return 'zh-CN'
 }
 
-export const locale = ref<SiteLocale>(savedLocale())
+export const locale = ref<SiteLocale>(import.meta.env.SSR ? 'zh-CN' : savedLocale())
 
-watch(locale, value => {
+if (!import.meta.env.SSR) watch(locale, value => {
   document.documentElement.lang = value
   try { localStorage.setItem(storageKey, value) } catch {}
 }, { immediate: true, flush: 'sync' })

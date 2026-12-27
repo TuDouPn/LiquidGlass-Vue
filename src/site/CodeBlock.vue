@@ -9,15 +9,20 @@ const props = withDefaults(defineProps<{
   language?: CodeLanguage | 'text'
   label?: string
   iconOnly?: boolean
+  highlights?: Record<string, HighlightedToken[]>
 }>(), { language: 'vue' })
 const labels = { vue: 'Vue', typescript: 'TypeScript' }
 const status = ref<'idle' | 'copied' | 'failed'>('idle')
 const tokens = shallowRef<HighlightedToken[]>()
 let timer: ReturnType<typeof setTimeout> | undefined
 
-watch([() => props.code, () => props.language], async ([code, language], _, onCleanup) => {
+watch([() => props.code, () => props.language, () => props.highlights], async ([code, language, highlights], _, onCleanup) => {
   tokens.value = undefined
-  if (language === 'text') return
+  if (import.meta.env.SSR || language === 'text') return
+  if (highlights?.[code]) {
+    tokens.value = highlights[code]
+    return
+  }
   let current = true
   onCleanup(() => { current = false })
   try {

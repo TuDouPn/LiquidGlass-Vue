@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useGlassSurface, type GlassSurface } from './upstream/glass-surface'
-import { computed, nextTick, onMounted, onUnmounted, ref, watch, type VNode } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, provide, ref, useId, watch, watchEffect, type FunctionalComponent, type VNode } from 'vue'
+import { tabBarKey } from './tab-bar-context'
 import type { GlassOptics } from './upstream/layer'
 import GlassLayer from './upstream/GlassLayer.vue'
 import { bindTabBar, tabGeometry } from './upstream/tab-bar'
@@ -16,7 +17,8 @@ export type GlassTabBarMode = 'both' | 'icon' | 'text'
 export interface GlassTabBarProps {
   surface?: GlassSurface
   lens?: 'liquid' | 'frosted'
-  modelValue: string | null
+  modelValue?: string | null
+  defaultValue?: string
   items: readonly GlassTabBarItem[]
   label?: string
   /** By default, 'both' collapses to 'icon'. Missing icons fall back to labels. */
@@ -32,29 +34,59 @@ export interface GlassTabBarProps {
   live?: boolean
 }
 
+defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<GlassTabBarProps>(), {
   label: 'Navigation', mode: 'both', collapseOnScroll: true,
 })
 const kind = useGlassSurface(() => props.surface)
 const emit = defineEmits<{ 'update:modelValue': [value: string]; search: [] }>()
 defineSlots<{
+  default?(): VNode[]
   icon?(props: { item: GlassTabBarItem; index: number; active: boolean }): VNode[]
   search?(): VNode[]
 }>()
+// Render panel VNodes in the parent so lens previews only update the nav.
+// Without panels, keep a single root for scoped styles and transitions.
+const Layout: FunctionalComponent<{ panels?: VNode[] }> = ({ panels }, { slots }) => {
+  const nav = slots.default!()[0]
+  return panels ? [panels, nav] : nav
+}
+const initial = props.defaultValue
+const local = ref<string>()
+const selected = computed(() => props.modelValue === undefined ? local.value ?? null : props.modelValue)
+const indexOf = (value: string | null) => props.items.findIndex(item => item.value === value)
+const current = () => indexOf(selected.value)
+const firstEnabled = () => props.items.findIndex(item => !item.disabled)
+const focused = ref<string | null>(null)
+const tabStop = computed(() => {
+  const index = indexOf(focused.value ?? selected.value)
+  return index >= 0 && !props.items[index].disabled ? index : firstEnabled()
+})
+const id = useId()
+const tabId = (index: number) => id + '-tab-' + index
+const panelId = (index: number) => id + '-panel-' + index
+provide(tabBarKey, { selected, indexOf, tabId, panelId })
+// Explicit null means no selection. A controlled parent can reject a change.
+watchEffect(() => {
+  if (props.modelValue !== undefined) local.value = props.modelValue ?? undefined
+  else if (!props.items.some(item => !item.disabled && item.value === local.value)) {
+    const preferred = local.value === undefined && props.items.find(item => item.value === initial && !item.disabled)
+    local.value = preferred ? preferred.value : props.items[firstEnabled()]?.value
+  }
+})
 const bar = ref<HTMLElement>()
 const track = ref<HTMLElement>()
 const pill = ref<HTMLElement>()
 const canvas = ref<HTMLCanvasElement>()
 let motion: ReturnType<typeof bindTabBar>
 const lensKind = computed(() => props.lens ?? (kind.value === 'liquid' ? 'liquid' : 'frosted'))
-const current = () => props.items.findIndex(item => item.value === props.modelValue)
 watch(current, index => motion?.select(index), { flush: 'post' })
 watch(() => props.items.map(item => [item.value, item.disabled]), () => motion?.resize(), { flush: 'post' })
 watch([kind, lensKind, () => props.live], () => motion?.invalidate(), { flush: 'post' })
 onUnmounted(() => motion?.dispose())
 // Only the lens follows the press. The current page stays put until release.
 const preview = ref<string | null>(null)
-const highlighted = computed(() => preview.value ?? props.modelValue)
+const highlighted = computed(() => preview.value ?? selected.value)
 // The lens skips disabled items, but releasing over one must not choose its neighbour.
 let overDisabled = false
 // Measure once before stretching to keep the pull distance independent of the animation.
@@ -83,7 +115,7 @@ const optics = computed(() => ({ pointerLight: false, ...props.optics }))
 function refresh() {
   bar.value?.dispatchEvent(new Event('glass-refresh'))
 }
-watch([() => props.modelValue, () => props.searchActive], refresh, { flush: 'post' })
+watch([selected, () => props.searchActive], refresh, { flush: 'post' })
 
 onMounted(() => {
   // Register after the layer so the lens samples the bar drawn on this frame.
@@ -132,7 +164,9 @@ onMounted(() => {
 })
 
 function select(item: GlassTabBarItem) {
-  if (!item.disabled && item.value !== props.modelValue) emit('update:modelValue', item.value)
+  if (item.disabled || item.value === selected.value) return
+  if (props.modelValue === undefined) local.value = item.value
+  emit('update:modelValue', item.value)
 }
 
 // Let the track own the click after capture. This prevents the original button from
@@ -189,7 +223,7 @@ function release(event: PointerEvent) {
   // Move focus before navigation so a page that sets focus has the last word.
   const button = destination
     ? track.value?.querySelectorAll<HTMLButtonElement>('[data-glass-option]')[index]
-    : track.value?.querySelector<HTMLButtonElement>('[aria-current]:enabled')
+    : track.value?.querySelector<HTMLButtonElement>('[aria-current]:enabled, [aria-selected="true"]:enabled')
   if (button && (destination || track.value?.contains(document.activeElement))) {
     button.focus({ preventScroll: true })
     pointerFocus.value = document.activeElement === button
@@ -217,35 +251,42 @@ function navigate(event: KeyboardEvent) {
 </script>
 
 <template>
-  <nav ref="bar" class="glass-tab-bar" data-glass-host :data-surface="kind" :aria-label="label"
-    :data-mode="$slots.icon ? displayMode : 'text'"
-    :style="{ '--bar-tint': tint ?? 0.7, '--bar-blur': Math.max(0, blur ?? 12) + 'px' }"
-    :data-inline="inline || undefined" :data-compact="compact || undefined" :data-narrow="narrow || undefined"
-    :data-split="!!searchLabel && !joined || undefined">
-    <GlassLayer :surface="kind" floating :flash="0.25" :slack="{ x: 40, y: 40, fixedWidth: true }" :swell="false" :pull="false" :optics="optics" :tint="tint" :blur="blur" :live="live"
-      :droplet="!searchLabel ? 'none' : joined ? 'merged' : 'apart'" />
-    <div ref="track" class="bar-track" data-glass-tab-track :data-glass-preview="preview ?? undefined"
-      :data-pointer-focus="pointerFocus || undefined" @focusout="pointerFocus = false"
-      @keydown="navigate" @pointermove="move" @pointerup="release" @pointercancel="release" @lostpointercapture="release">
-      <span ref="pill" aria-hidden="true" data-glass-highlight class="bar-pill" />
-      <canvas ref="canvas" aria-hidden="true" class="bar-lens" />
-      <button v-for="(item, index) in items" :key="item.value" class="bar-item" type="button" data-glass-option
-        :disabled="item.disabled" :aria-label="item.label" :aria-current="modelValue === item.value ? 'page' : undefined"
-        :data-active="highlighted === item.value || undefined" @pointerdown="press($event, item, index)" @click="select(item)">
-        <span v-if="highlighted === item.value" class="bar-highlight" data-glass-highlight aria-hidden="true" />
-        <span v-if="$slots.icon && displayMode !== 'text'" class="bar-icon" aria-hidden="true"><slot name="icon" :item="item" :index="index" :active="highlighted === item.value" /></span>
-        <span class="bar-label">{{ item.label }}</span>
+  <Layout :panels="$slots.default?.()">
+    <nav ref="bar" v-bind="$attrs" class="glass-tab-bar" data-glass-host :data-surface="kind" :aria-label="label"
+      :data-mode="$slots.icon ? displayMode : 'text'"
+      :style="{ '--bar-tint': tint ?? 0.7, '--bar-blur': Math.max(0, blur ?? 12) + 'px' }"
+      :data-inline="inline || undefined" :data-compact="compact || undefined" :data-narrow="narrow || undefined"
+      :data-split="!!searchLabel && !joined || undefined">
+      <GlassLayer :surface="kind" floating :flash="0.25" :slack="{ x: 40, y: 40, fixedWidth: true }" :swell="false" :pull="false" :optics="optics" :tint="tint" :blur="blur" :live="live"
+        :droplet="!searchLabel ? 'none' : joined ? 'merged' : 'apart'" />
+      <div ref="track" class="bar-track" data-glass-tab-track :data-glass-preview="preview ?? undefined"
+        :role="$slots.default ? 'tablist' : undefined" :aria-label="$slots.default ? label : undefined"
+        :data-pointer-focus="pointerFocus || undefined" @focusout="pointerFocus = false; focused = null"
+        @keydown="navigate" @pointermove="move" @pointerup="release" @pointercancel="release" @lostpointercapture="release">
+        <span ref="pill" aria-hidden="true" data-glass-highlight class="bar-pill" />
+        <canvas ref="canvas" width="0" height="0" aria-hidden="true" class="bar-lens" />
+        <button v-for="(item, index) in items" :key="item.value" class="bar-item" type="button" data-glass-option
+          :disabled="item.disabled" :aria-label="item.label" :aria-current="!$slots.default && selected === item.value ? 'page' : undefined"
+          :role="$slots.default ? 'tab' : undefined" :id="$slots.default ? tabId(index) : undefined"
+          :aria-controls="$slots.default ? panelId(index) : undefined" :aria-selected="$slots.default ? selected === item.value : undefined"
+          :tabindex="$slots.default ? (tabStop === index ? 0 : -1) : undefined"
+          :data-active="highlighted === item.value || undefined" @focus="focused = item.value"
+          @pointerdown="press($event, item, index)" @click="select(item)">
+          <span v-if="highlighted === item.value" class="bar-highlight" data-glass-highlight aria-hidden="true" />
+          <span v-if="$slots.icon && displayMode !== 'text'" class="bar-icon" aria-hidden="true"><slot name="icon" :item="item" :index="index" :active="highlighted === item.value" /></span>
+          <span class="bar-label">{{ item.label }}</span>
+        </button>
+      </div>
+      <button v-if="searchLabel" class="bar-search" type="button" data-glass-drop
+        :aria-label="searchLabel" :aria-pressed="searchActive" @click="emit('search')">
+        <slot name="search">
+          <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <circle cx="10" cy="10" r="7" /><path d="m15.5 15.5 5.5 5.5" />
+          </svg>
+        </slot>
       </button>
-    </div>
-    <button v-if="searchLabel" class="bar-search" type="button" data-glass-drop
-      :aria-label="searchLabel" :aria-pressed="searchActive" @click="emit('search')">
-      <slot name="search">
-        <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-          <circle cx="10" cy="10" r="7" /><path d="m15.5 15.5 5.5 5.5" />
-        </svg>
-      </slot>
-    </button>
-  </nav>
+    </nav>
+  </Layout>
 </template>
 
 <style scoped>

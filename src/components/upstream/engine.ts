@@ -17,6 +17,7 @@
 // from the exact constants below. MIT — https://github.com/bilalgursen/liquid-glass
 
 import { afterGpuWork, linkWhenReady } from './glass-gpu'
+import { emptyCanvas, offscreenQueue } from './offscreen'
 
 export type Rgb = [number, number, number]
 export type Rgba = [number, number, number, number]
@@ -170,9 +171,14 @@ export type GlassLens = {
     /**
      * Return `false` when both layers came out exactly as the last time, colours included: they
      * are not uploaded again, not even on a frame that re-read sizes and colours.
+     * A two-layer painter can instead name the only layer that changed.
      * A painter that declares only `back` has no front layer (none is cleared or uploaded).
+     * If `reuse` is true and the picture is unchanged, the painter may skip
+     * composing the scratch layers and immediately return false.
      */
-    paint: (back: CanvasRenderingContext2D, front: CanvasRenderingContext2D) => void | boolean
+    paint: (back: CanvasRenderingContext2D, front: CanvasRenderingContext2D, reuse?: boolean) => void | boolean | 'back' | 'front'
+    /** @internal A single-layer painter may keep its valid texture before we clear a scratch canvas. */
+    reuseBack?: (width: number, height: number, now: number) => boolean
     /** @internal A translating panel reads its backdrop and rim from one viewport
      * picture. x/y locate the glass canvas inside that picture, in CSS px. */
     viewport?: { x: number; y: number; width: number; height: number; stale: boolean }
@@ -294,6 +300,10 @@ export type GlassView = {
    * itself has not, as on scroll: the layers are painted again, sizes and colours are not re-read.
    */
   repaint?: boolean
+  /** The view invalidates its own layout. A pending program alone does not change it. */
+  reuseWhileLinking?: boolean
+  /** A visible popup trigger can start the shared surface shader after its first draw. */
+  preparePopup?: boolean
   /**
    * What surrounds the glass, when it changes and neither the glass nor what lies behind it
    * does, as a box that scrolls beside it. `'moving'` while it changes: the picture the rim
@@ -305,8 +315,10 @@ export type GlassView = {
    */
   around?: 'moving' | 'changed'
   visible: boolean
-  /** Advance springs; return true while anything still moves. */
-  step: (dt: number, reducedMotion: boolean) => boolean
+  /** Drop private, reconstructible snapshots after a sustained absence. Keep the displayed frame. */
+  releaseOffscreen?: () => void
+  /** Advance springs with a bounded step. Timed fades can also use the actual frame interval. */
+  step: (dt: number, reducedMotion: boolean, elapsed?: number) => boolean
   /** The shape to draw, or null to clear. `refresh`: re-read sizes and colours. */
   lens: (refresh: boolean) => GlassLens | null
   /** The first frame reached the canvas. */
@@ -1046,22 +1058,33 @@ void main() {
 const FRAGMENT = `#version 300 es
 precision highp float;
 uniform vec2 uSize, uCenter, uHalf, uLightDir, uRoom;
-uniform float uUnit, uDevicePx, uRadius, uBevel, uBodyX, uBand, uFieldRadius;
+uniform float uUnit, uDevicePx, uRadius, uBevel, uBodyX, uFieldRadius;
+#ifdef PANEL
+const float uBand = 0.0;
+#else
+uniform float uBand;
+#endif
 // The body's four corners, where they differ (GlassLens.corners): top left, top right, bottom
 // right, bottom left. uCorners is their radius, uFieldCorners the radius the bend follows at each
 // (as uRadius and uFieldRadius, which all four equal on every other glass).
 uniform vec4 uCorners, uFieldCorners;
-// An isolated lens has no neighbouring surfaces, blobs or droplets. Resolve
-// these conditions at compile time in every normal, shadow and reflection tap.
-#ifdef SINGLE
+// Resolve unused shapes at compile time. The driver otherwise expands the
+// distance field again for each normal, shadow and radial blur sample.
+#ifndef DROPS
 const vec3 uDrop = vec3(0.0);
 const float uDropCount = 0.0;
-const vec2 uBlobShape = vec2(0.0);
-const float uNearCount = 0.0;
 #else
 uniform vec3 uDrop;
 uniform float uDropCount;
+#endif
+#ifndef BLOB
+const vec2 uBlobShape = vec2(0.0);
+#else
 uniform vec2 uBlobShape;
+#endif
+#ifndef NEARBY
+const float uNearCount = 0.0;
+#else
 uniform float uNearCount;
 #endif
 // More droplets (GlassLens.droplets), four at most: centre, radius, bridge softness.
@@ -1080,11 +1103,20 @@ uniform float uOutlineWidth;
 uniform sampler2D uBack, uFront;
 uniform float uTextured, uRefract, uMag, uDisp, uBlurCenter, uBlurEdge, uBlurShift, uFrost, uFrostBlur, uFrostMix;
 uniform float uFrostEdge, uSaturation, uBendCurve, uEdgeBand;
+#ifndef BEND
+const vec2 uRadial = vec2(0.0);
+const vec4 uBezel = vec4(0.0);
+#else
 uniform vec2 uRadial;
 uniform vec4 uBezel;
+#endif
 uniform float uBezelShine;
 #ifdef FACE
+#ifndef TAB
+const vec4 uTab = vec4(0.0);
+#else
 uniform vec4 uTab;
+#endif
 uniform vec4 uFace, uFaceBend, uFaceLight, uFaceCast;
 // How much its light leans to the pointer's side; under 0, the light is the kit's own.
 uniform float uFaceAim;
@@ -1419,7 +1451,12 @@ float shape(vec2 p) {
 }
 // What casts the drop shadow: the body alone once a blob has a glass of its own.
 float caster(vec2 p) {
+#ifdef PANEL
+  float body = bodyShape(p);
+  return uBlobShape.y > 0.0 && uBlobLine.z <= 0.5 ? melt(blobRect(p), body, blobSoft(p)) : body;
+#else
   return uBlobShape.y > 0.0 && uBlobLine.z > 0.5 ? bodyShape(p) : shape(p);
+#endif
 }
 // The body with corners at least as round as the bend is deep (see uBand in main).
 float field(vec2 p) {
@@ -1434,8 +1471,8 @@ float field(vec2 p) {
 // The reference darkens linear colour; on sRGB values the same factor is k^(1/2.2).
 float dim(float k) { return pow(clamp(k, 0.0, 1.0), 1.0 / 2.2); }
 vec3 dim(vec3 k) { return pow(clamp(k, 0.0, 1.0), vec3(1.0 / 2.2)); }
-float height(vec2 p, float bevel) {
-  float t = pow(clamp(-shape(p) / bevel, 0.0, 1.0), 1.0 / 1.4);
+float height(float d, float bevel) {
+  float t = pow(clamp(-d / bevel, 0.0, 1.0), 1.0 / 1.4);
   return sqrt(1.0 - (1.0 - t) * (1.0 - t));
 }
 // Radial bend (the SVG card's): towards the centre, strongest at the rim, fading over the
@@ -1557,11 +1594,29 @@ void main() {
   float frostReach = pre ? 1.0 + 2.0 * uFrostPass.y * uDevicePx : 1.0;
   vec2 px = vec2(fc.x, uSize.y - fc.y);
   vec2 local = px / uUnit - uCenter;
+  // Several lights follow the body alone even while the popup is attached.
+  float bodyDistance = bodyRect(local - vec2(uBodyX, 0.0), uCorners);
+#ifdef PANEL
+  float dist = uBlobShape.y > 0.0 ? melt(blobRect(local), bodyDistance, blobSoft(local)) : bodyDistance;
+#else
   float dist = shape(local);
+#endif
 #ifdef FACE
+#ifdef CARD_FACE
+  // An isolated card with its own complete face never falls through to
+  // the liquid bend and kit lighting below.
+  const bool faced = true;
+  const bool blends = false;
+#elif defined(CARD_FRAME)
+  // Only the frame is present. Keep its rounded corners, radial bend and
+  // lighting, including the shared normal used by the outer hairline.
+  const bool faced = false;
+  const bool blends = false;
+#else
   bool faced = uFaceBend.x > 0.0;
   // Laid over the lens's own glass: that one is drawn too, and has the frost's own pass to itself.
   bool blends = faced && uFaceMore.x < 1.0;
+#endif
   if (faced && uTab.x > 0.0) {
     outColor = pre ? vec4(0.0) : tabFace((local - vec2(uBodyX, 0.0)) / uCssPx);
     return;
@@ -1711,24 +1766,31 @@ void main() {
   }
   vec4 outsideCol = vec4(0.0, 0.0, 0.0, 1.0 - dim(1.0 - sh));
 #ifdef FACE
+  // The outer hairline, frame and face sample the same half-pixel offsets.
+  vec2 forward = vec2(0.0);
+  vec2 central = vec2(0.0);
+  if (faced || (uFrameOn.y > 0.0 && dist > -18.0 * uCssPx && dist < 2.5 * uCssPx)) {
+    float stepPx = 0.5 * uCssPx;
+    vec2 plus = vec2(shape(local + vec2(stepPx, 0.0)), shape(local + vec2(0.0, stepPx)));
+    vec2 minus = vec2(shape(local - vec2(stepPx, 0.0)), shape(local - vec2(0.0, stepPx)));
+    forward = normalize(plus - dist + 1e-6);
+    central = normalize(plus - minus + 1e-6);
+  }
   if (faced) {
     float shade = uFaceCast.z * (1.0 - faceEdge(caster(local - vec2(0.0, uFaceCast.x * uCssPx)) / (uFaceCast.y * uCssPx)));
     float d = dist / uCssPx;
     if (d < 2.5) {
-      float e = 0.5 * uCssPx;
-      vec2 n = normalize(vec2(shape(local + vec2(e, 0.0)) - dist, shape(local + vec2(0.0, e)) - dist) + 1e-6);
-      shade += (1.0 - shade) * faceHairline(backdrop(toUv(uCenter + local), 0.0), n, d, uDevicePx / uCssPx, uFaceLight.zw);
+      shade += (1.0 - shade) * faceHairline(backdrop(toUv(uCenter + local), 0.0), forward, d, uDevicePx / uCssPx, uFaceLight.zw);
     }
     outsideCol = mix(outsideCol, vec4(0.0, 0.0, 0.0, shade), uFaceMore.x);
   }
 #endif
 #ifdef SHAPED
   // Where the frame of a Card goes: all of the shape, or what came out of the body.
-  float frameHere = uFrameOn.y > 0.0 ? max(uFrameOn.x, uBlobShape.y > 0.0 ? smoothstep(-2.0, 8.0, bodyRect(local - vec2(uBodyX, 0.0), uCorners)) : 0.0) : 0.0;
+  float frameHere = uFrameOn.y > 0.0 ? max(uFrameOn.x, uBlobShape.y > 0.0 ? smoothstep(-2.0, 8.0, bodyDistance) : 0.0) : 0.0;
   vec2 frameOut = vec2(0.0, -1.0);
   if (frameHere > 0.0 && dist > -18.0 * uCssPx && dist < 2.5 * uCssPx) {
-    float e = 0.5 * uCssPx;
-    frameOut = normalize(vec2(shape(local + vec2(e, 0.0)) - shape(local - vec2(e, 0.0)), shape(local + vec2(0.0, e)) - shape(local - vec2(0.0, e))) + 1e-6);
+    frameOut = central;
     float line = frameHere * faceHairline(backdrop(toUv(uCenter + local), 0.0), frameOut, dist / uCssPx, uDevicePx / uCssPx, uFrame.zw);
     outsideCol = vec4(0.0, 0.0, 0.0, line) + outsideCol * (1.0 - line);
   }
@@ -1743,7 +1805,7 @@ void main() {
     if (uGlowHalo.x > 0.5) {
       // Past that edge it brightens the page the same way: the page's own colour at its
       // brightest, laid over just thick enough to lift the surface colour to L^(1 / (1 + halo)).
-      float edgeDist = uGlowHalo.x > 1.5 ? roundRect(local - uBlob.xy, uBlob.zw, uBlobShape.x) : bodyRect(local - vec2(uBodyX, 0.0), uCorners);
+      float edgeDist = uGlowHalo.x > 1.5 ? roundRect(local - uBlob.xy, uBlob.zw, uBlobShape.x) : bodyDistance;
       float halo = glowAt * uGlowHalo.y * exp(-max(edgeDist, 0.0) / 28.0) * smoothstep(0.0, 14.0, border);
       float pageL = max(dot(uSurface, vec3(0.2126, 0.7152, 0.0722)), 1e-4);
       float pageMax = max(max(uSurface.r, uSurface.g), uSurface.b);
@@ -1787,10 +1849,9 @@ void main() {
 
 #ifdef FACE
   vec3 faceBody = vec3(0.0);
-  float faceShare = blends ? uFaceMore.x * (uBlobShape.y > 0.0 ? 1.0 - smoothstep(-2.0, uFaceMore.z, bodyRect(local - vec2(uBodyX, 0.0), uCorners)) : 1.0) : 1.0;
+  float faceShare = blends ? uFaceMore.x * (uBlobShape.y > 0.0 ? 1.0 - smoothstep(-2.0, uFaceMore.z, bodyDistance) : 1.0) : 1.0;
   if (faced && faceShare > 0.0 && !(pre && blends)) {
-    float e = 0.5 * uCssPx;
-    vec2 n = normalize(vec2(shape(local + vec2(e, 0.0)) - shape(local - vec2(e, 0.0)), shape(local + vec2(0.0, e)) - shape(local - vec2(0.0, e))) + 1e-6);
+    vec2 n = central;
     float halfMin = min(uHalf.x, uHalf.y);
     float pull = halfMin * uFaceBend.y * tabProfile(max(-dist, 0.0), clamp(uFaceBend.x * uCssPx, uCssPx, halfMin));
     float deep = pre || blends ? 0.0 : frostDeep(dist);
@@ -1813,7 +1874,11 @@ void main() {
     }
     vec3 face = faceGlass(frost * (1.0 - uFaceBend.z), local, n, dist);
     faceBody = face;
+#ifdef CARD_FACE
+    {
+#else
     if (uFaceAim >= 0.0) {
+#endif
       // The light of a press is the kit's own (GLOW, LIGHT).
       float glow = glowAt;
       if (uNearCount > 0.0) glow = glow * ownLight + glowNear;
@@ -1834,7 +1899,7 @@ void main() {
   // The lighting belongs to the body. A melted blob takes none of it (no reflection, inner
   // shading, rim light or caustic): its face stays flat, and the light fades out where it begins.
   float lit = 1.0;
-  if (uBlobShape.y > 0.0) lit = 1.0 - smoothstep(-2.0, 8.0, bodyRect(local - vec2(uBodyX, 0.0), uCorners));
+  if (uBlobShape.y > 0.0) lit = 1.0 - smoothstep(-2.0, 8.0, bodyDistance);
   // A blob with a glass of its own: its tint, frost and bend take over where the light leaves.
   float own = (1.0 - lit) * uBlobLine.z;
   float frostCover = mix(uFrost, uBlobMat.x, own);
@@ -1844,12 +1909,13 @@ void main() {
 
   // Surface normal from the bevel height field.
   float e = 1.25 * scale;
-  float h = height(local, bevel);
-  vec2 grad = vec2(height(local + vec2(e, 0.0), bevel) - h, height(local + vec2(0.0, e), bevel) - h) / e;
+  float h = height(dist, bevel);
+  vec2 offsets = vec2(shape(local + vec2(e, 0.0)), shape(local + vec2(0.0, e)));
+  vec2 grad = vec2(height(offsets.x, bevel) - h, height(offsets.y, bevel) - h) / e;
   vec3 normal = normalize(vec3(-grad * 42.0 * scale, 1.0));
   float depth = clamp(1.0 - h, 0.0, 1.0);
   float edge = 1.0 - smoothstep(0.0, bevel * edgeBand, -dist);
-  vec2 dir = normalize(vec2(shape(local + vec2(e, 0.0)) - dist, shape(local + vec2(0.0, e)) - dist) + 1e-6);
+  vec2 dir = normalize(offsets - dist + 1e-6);
 
   vec3 glass;
 #ifdef FACE
@@ -2232,7 +2298,14 @@ function createEngine(): Engine | null {
       }
       return (result = init(program))
     }
-    return { start, poll, disable: () => { result = null } }
+    // For an optional parallel link, submit the completion query even if
+    // the page is about to become idle. Do not initialize or bind it here.
+    const submit = () => {
+      if (result !== undefined || !program) return
+      complete()
+      gl.flush()
+    }
+    return { start, poll, submit, ready: () => !!result, failed: () => result === null, disable: () => { result = null } }
   }
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
@@ -2241,8 +2314,12 @@ function createEngine(): Engine | null {
 
   // Shared canvases for textured lenses: what lies beneath, and what rides on top.
   // Each view keeps its own pair of textures, so a frame that only moves the light re-uses them.
-  const layer = () => {
+  const layer = (width = 0, height = 0) => {
+    // Size once, before acquiring a context. Pooled layers already know
+    // their final dimensions, even when first created during a gesture.
     const canvas = document.createElement('canvas')
+    canvas.width = width
+    canvas.height = height
     return { canvas, ctx: canvas.getContext('2d') }
   }
   const filters = (mipmapped: boolean) => {
@@ -2260,14 +2337,14 @@ function createEngine(): Engine | null {
     return tex
   }
   /** A picture on the GPU, and the size its storage was made for (0 = none yet). */
-  type Picture = { tex: WebGLTexture | null; w: number; h: number }
+  type Picture = { tex: WebGLTexture | null; w: number; h: number; mipmapped?: boolean; blocked?: boolean }
   /** A part of a picture, in its px, the top row first. */
   type Part = { x: number; y: number; w: number; h: number }
   /** The part to upload, copied out of its canvas pixel for pixel (see `upload`). */
   const strip = layer()
   /** Binds a picture on the texture unit that is active, with storage for this size: true when that storage is new (and empty). */
   const room = (to: Picture, w: number, h: number, mipmapped: boolean) => {
-    if (to.tex && to.w === w && to.h === h) {
+    if (to.tex && to.w === w && to.h === h && to.mipmapped === mipmapped) {
       gl.bindTexture(gl.TEXTURE_2D, to.tex)
       return false
     }
@@ -2278,6 +2355,7 @@ function createEngine(): Engine | null {
     gl.texStorage2D(gl.TEXTURE_2D, mipmapped ? Math.floor(Math.log2(Math.max(w, h))) + 1 : 1, gl.RGBA8, w, h)
     to.w = w
     to.h = h
+    to.mipmapped = mipmapped
     return true
   }
   /**
@@ -2290,10 +2368,10 @@ function createEngine(): Engine | null {
    * that one is uploaded: browsers do not agree on which part of a canvas a sub-rectangle upload
    * takes once it is flipped, as these are.)
    */
-  const upload = (to: Picture, from: HTMLCanvasElement, mipmapped: boolean, part?: Part | null): Part | null => {
+  const upload = (to: Picture, from: HTMLCanvasElement, mipmapped: boolean, part?: Part | null, levels = mipmapped): Part | null => {
     const w = from.width
     const h = from.height
-    if (room(to, w, h, mipmapped)) part = null
+    if (room(to, w, h, mipmapped) || to.blocked) part = null
     if (part && strip.ctx) {
       // The canvas it is copied into only grows (a canvas given a new size is made anew): a part
       // smaller than it is widened to its size, more of the picture and never less.
@@ -2308,18 +2386,30 @@ function createEngine(): Engine | null {
       c.globalCompositeOperation = 'copy'
       c.imageSmoothingEnabled = false
       c.drawImage(from, part.x, part.y, part.w, part.h, 0, 0, part.w, part.h)
+    } else part = null
+    try {
       // Flipped, the part's bottom row lands as many rows up as there are beneath it.
-      gl.texSubImage2D(gl.TEXTURE_2D, 0, part.x, h - part.y - part.h, gl.RGBA, gl.UNSIGNED_BYTE, strip.canvas)
-    } else {
+      const source = part ? strip.canvas : from
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, part?.x ?? 0, part ? h - part.y - part.h : 0, gl.RGBA, gl.UNSIGNED_BYTE, source)
+      to.blocked = false
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === 'SecurityError')) throw error
+      // A custom painter can bypass the DOM probe. Reset the shared staging
+      // canvases and replace this layer with transparent pixels, even for a
+      // partial update. Other views in the frame can still draw normally.
+      if (part) strip.canvas.width = strip.canvas.width
+      from.width = w
       part = null
+      // The transparent fallback cannot stand in for the painter's pixels.
+      // Retry a full upload on the next draw without reallocating storage.
+      to.blocked = true
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, from)
     }
-    if (mipmapped) gl.generateMipmap(gl.TEXTURE_2D)
+    if (levels) gl.generateMipmap(gl.TEXTURE_2D)
     return part ?? null
   }
-  const back = layer()
   const front = layer()
-  if (!back.ctx || !front.ctx) return null
+  if (!front.ctx) return null
   // The pair is kept per size, for the sizes last drawn: one pair sized to every view in turn was
   // given a new backing store for each of them, on every frame. The front canvas is made when a
   // painter first asks for one.
@@ -2328,12 +2418,6 @@ function createEngine(): Engine | null {
   const LAYER_SIZES = 12
   const layersOf = new Map<string, Layers>()
   let layerUse = 0
-  const sized = (w: number, h: number) => {
-    const l = layer()
-    l.canvas.width = w
-    l.canvas.height = h
-    return l
-  }
   const layersFor = (w: number, h: number, fw: number, fh: number) => {
     const key = `${w}x${h}|${fw}x${fh}`
     let l = layersOf.get(key)
@@ -2347,9 +2431,9 @@ function createEngine(): Engine | null {
         for (const o of gone ? [gone.back, gone.front] : []) if (o) o.canvas.width = o.canvas.height = 0
         layersOf.delete(oldest)
       }
-      layersOf.set(key, (l = { back: sized(w, h), front: null, used: 0 }))
+      layersOf.set(key, (l = { back: layer(w, h), front: null, used: 0 }))
     }
-    if (fw && !l.front) l.front = sized(fw, fh)
+    if (fw && !l.front) l.front = layer(fw, fh)
     l.used = ++layerUse
     return l
   }
@@ -2370,7 +2454,7 @@ function createEngine(): Engine | null {
     return soft > 0 ? clamp(Math.floor(Math.log2(soft * 0.8) - 0.5), 0, BACK_SKIP.most) : 0
   }
   /** `held`: what of the page's picture its texture holds (refraction.part), null = all of it. */
-  type Painted = { back: Picture; front: Picture; w: number; h: number; skip: number; at: number; held: Part | null; near: number }
+  type Painted = { back: Picture; front: Picture; w: number; h: number; skip: number; at: number; held: Part | null; near: number; levels?: boolean }
   const painted = new Map<GlassView, Painted>()
   // A third, small one for what surrounds a lens (its reflection), and each view's own texture of it:
   // where the picture was taken (the canvas's box then, CSS px) and how far past it it reaches.
@@ -2420,7 +2504,7 @@ function createEngine(): Engine | null {
    */
   const GLANCE = 0.25
   const GLANCE_APART = 2
-  const glance = document.createElement('canvas')
+  const glance = emptyCanvas()
   const glanceCtx = glance.getContext('2d', { willReadFrequently: true })
   const glanceOf = (from: HTMLCanvasElement) => {
     if (!glanceCtx) return null
@@ -2434,7 +2518,13 @@ function createEngine(): Engine | null {
     glanceCtx.imageSmoothingQuality = 'high'
     // ('copy' clears the whole canvas first: what is read is this picture alone.)
     glanceCtx.drawImage(from, 0, 0, from.width, from.height, 0, 0, w, h)
-    return glanceCtx.getImageData(0, 0, w, h).data
+    try {
+      return glanceCtx.getImageData(0, 0, w, h).data
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === 'SecurityError')) throw error
+      glance.width = w
+      return null
+    }
   }
   const unlike = (a: Uint8ClampedArray, b: Uint8ClampedArray) => {
     if (a.length !== b.length) return true
@@ -2460,6 +2550,8 @@ function createEngine(): Engine | null {
     ;[a.pic, a.next] = [a.next, a.pic]
     a.since = 0
   }
+  // settle swaps the pictures. Track their owner, not the current texture slot.
+  let mixed: Mirrored | undefined
   /**
    * Draws the picture the glass reads as its two mixed, `share` of the new one in it, and leaves
    * it bound on the texture unit of the surroundings. The pictures are a few thousand texels:
@@ -2481,10 +2573,12 @@ function createEngine(): Engine | null {
       m.sure = true
       if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
         gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+        gl.deleteFramebuffer(m.fbo)
         mixer.disable()
         return settle(a)
       }
     }
+    mixed = a
     gl.viewport(0, 0, a.w, a.h)
     gl.useProgram(m.program)
     gl.uniform4f(m.at, a.dx, a.dy, share, 0)
@@ -2534,28 +2628,93 @@ function createEngine(): Engine | null {
    * frosts by a different amount at every point, and keeps the one pass too.
    */
   const FROST_PASS = { area: 150_000, sigma: 5, texel: 2.5, most: 3 }
-  const frostPic = { tex: null as WebGLTexture | null, fbo: null as WebGLFramebuffer | null, w: 0, h: 0, broken: false }
-  /** Makes room in the frost's picture for w × h texels (it only grows). False where this GPU cannot draw into it. */
-  const frostRoom = (w: number, h: number) => {
-    if (frostPic.broken) return false
-    if (frostPic.tex && frostPic.w >= w && frostPic.h >= h) return true
-    const tw = Math.max(frostPic.w, w)
-    const th = Math.max(frostPic.h, h)
-    if (frostPic.tex) gl.deleteTexture(frostPic.tex)
-    frostPic.tex = gl.createTexture()
+  type FrostPicture = {
+    tex: WebGLTexture; fbo: WebGLFramebuffer; w: number; h: number
+    input?: number[]; program?: Drawing; step: number; frame: number
+  }
+  // One shared target for first paints and changing inputs. Only contenders
+  // with stable inputs earn private targets. Extra RGBA8 storage <= 4 MiB.
+  const extraFrost = new Map<GlassView, FrostPicture>()
+  const FROST_CACHE = { pixels: 1_048_576, slots: 3, idleFrames: 120 }
+  let sharedFrost: FrostPicture | undefined
+  let frostBroken = false
+  let extrasFailed = false
+  const deleteFrost = (pic: FrostPicture) => {
+    gl.deleteFramebuffer(pic.fbo)
+    gl.deleteTexture(pic.tex)
+    // Even non-frosted draws need a complete sampler on unit 3.
     gl.activeTexture(gl.TEXTURE3)
-    gl.bindTexture(gl.TEXTURE_2D, frostPic.tex)
+    gl.bindTexture(gl.TEXTURE_2D, blank.front)
+  }
+  const dropFrost = (v: GlassView) => {
+    const pic = extraFrost.get(v)
+    if (pic) {
+      extraFrost.delete(v)
+      deleteFrost(pic)
+    }
+  }
+  const freeFrost = () => {
+    if (sharedFrost) deleteFrost(sharedFrost)
+    sharedFrost = undefined
+    for (const pic of extraFrost.values()) deleteFrost(pic)
+    extraFrost.clear()
+    extrasFailed = false
+  }
+  const makeFrost = (w: number, h: number): FrostPicture | undefined => {
+    const tex = gl.createTexture()
+    if (!tex) return
+    const fbo = gl.createFramebuffer()
+    if (!fbo) {
+      gl.deleteTexture(tex)
+      return
+    }
+    const pic = { tex, fbo, w, h, step: 0, frame: frameId }
+    gl.activeTexture(gl.TEXTURE3)
+    gl.bindTexture(gl.TEXTURE_2D, tex)
     filters(false)
-    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, tw, th)
-    frostPic.fbo ??= gl.createFramebuffer()
-    gl.bindFramebuffer(gl.FRAMEBUFFER, frostPic.fbo)
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, frostPic.tex, 0)
-    // Asked once for each size the picture grows to: the answer waits for the GPU.
-    frostPic.broken = gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, w, h)
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo)
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0)
+    const complete = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE
     gl.bindFramebuffer(gl.FRAMEBUFFER, null)
-    frostPic.w = tw
-    frostPic.h = th
-    return !frostPic.broken
+    if (complete) return pic
+    deleteFrost(pic)
+  }
+  const frostRoom = (v: GlassView, w: number, h: number, previous: number[], stable: boolean) => {
+    if (frostBroken) return
+    if (!sharedFrost || sharedFrost.w < w || sharedFrost.h < h) {
+      // All slots must sample with the original shared target's UV scale,
+      // including after a larger card appears.
+      const tw = Math.max(sharedFrost?.w ?? 0, w)
+      const th = Math.max(sharedFrost?.h ?? 0, h)
+      freeFrost()
+      sharedFrost = makeFrost(tw, th)
+      if (!sharedFrost) frostBroken = true
+      return sharedFrost
+    }
+    const own = extraFrost.get(v)
+    if (own) return own
+    if (!stable || !sharedFrost.input || sharedFrost.input === previous || extrasFailed) return sharedFrost
+    const area = sharedFrost.w * sharedFrost.h
+    if (extraFrost.size < FROST_CACHE.slots && (extraFrost.size + 1) * area <= FROST_CACHE.pixels) {
+      const pic = makeFrost(sharedFrost.w, sharedFrost.h)
+      if (pic) {
+        extraFrost.set(v, pic)
+        return pic
+      }
+      // A failed optional allocation must not disable the shared pass.
+      extrasFailed = true
+    } else {
+      // Reassign a cold slot without reallocating or evicting an active peer.
+      for (const [owner, pic] of extraFrost) {
+        if (frameId - pic.frame < FROST_CACHE.idleFrames) continue
+        extraFrost.delete(owner)
+        pic.input = undefined
+        extraFrost.set(v, pic)
+        return pic
+      }
+    }
+    return sharedFrost
   }
   /** Puts a program that has linked in use, and tells it once which texture unit holds what. */
   const drawingOf = (of: WebGLProgram): Drawing => {
@@ -2568,12 +2727,82 @@ function createEngine(): Engine | null {
   }
   /** The kit's own glass, and the one in use now (it, or the one below). */
   let drawing: Drawing
-  const plain = programFor(FRAGMENT, drawingOf)
-  const faceSource = FRAGMENT.replace('\n', '\n#define FACE\n')
-  const faced = programFor(faceSource, drawingOf)
-  const shaped = programFor(faceSource.replace('\n', '\n#define SHAPED\n'), drawingOf)
-  const single = programFor(faceSource.replace('\n', '\n#define SINGLE\n'), drawingOf)
-  const prepare = single.start
+  // A separate bit for each independent shader feature. Keep the FACE
+  // family stable even when a liquid control temporarily has no face:
+  // switching families can change rounding on the rim.
+  const FACE = 1, TAB = 2, BEND = 4, DROPS = 8, BLOB = 16, NEARBY = 32
+  const SHAPED = 64, PANEL = 128, CARD_FACE = 256, CARD_FRAME = 512
+  const defines = ['FACE', 'TAB', 'BEND', 'DROPS', 'BLOB', 'NEARBY', 'SHAPED', 'PANEL', 'CARD_FACE', 'CARD_FRAME']
+  const family = FACE | SHAPED | PANEL | CARD_FACE | CARD_FRAME
+  const expensive = DROPS | BLOB | NEARBY
+  const bits = (value: number) => {
+    let count = 0
+    for (; value; value &= value - 1) count++
+    return count
+  }
+  const makeProgram = (parts: number) => {
+    const flags = defines.map((name, i) => parts & (1 << i) ? `#define ${name}\n` : '').join('')
+    const job = programFor(FRAGMENT.replace('\n', '\n' + flags), drawingOf)
+    return { parts, ...job }
+  }
+  type Variant = ReturnType<typeof makeProgram>
+  const programs = new Map<number, Variant>()
+  const chosen = new Map<number, Variant>()
+  const programForParts = (need: number) => {
+    const known = chosen.get(need)
+    if (known && !known.failed()) return known
+    // Never poll a candidate just to inspect it: poll can bind a program.
+    // Prefer a matching job that has linked, then the smallest
+    // superset. Never cross a specialised shape or face boundary.
+    let best: Variant | undefined
+    let cost = Infinity
+    for (const p of programs.values()) {
+      if ((p.parts & need) !== need || ((p.parts ^ need) & family) || p.failed()) continue
+      const extra = p.parts ^ need
+      const score = (p.ready() ? 0 : 64) + bits(extra & expensive) * 8 + bits(extra)
+      if (score < cost) {
+        best = p
+        cost = score
+      }
+    }
+    if (!best) {
+      // Bound unusual custom combinations. After the first nine jobs use
+      // one general shader per family; the three dedicated paths stay exact.
+      const parts = programs.size < 9 || (need & (PANEL | CARD_FACE | CARD_FRAME))
+        ? need : (need & family) | expensive | BEND | (need & FACE ? TAB : 0)
+      best = programs.get(parts) ?? makeProgram(parts)
+      programs.set(parts, best)
+      best.start()
+    }
+    chosen.set(need, best)
+    return best
+  }
+  const partsOf = (v: GlassView, m: GlassLens) => {
+    const r = m.refraction
+    const drops = m.droplet || m.droplets?.length
+    const face = m.face
+    // Specialised card lighting assumes a complete face or a bare frame.
+    if (face?.squircle && !v.button && !m.blob && !m.frame && !drops && !r?.tab && !r?.part &&
+      face.bezel >= 0.25 && (face.share ?? 1) >= 1 && face.kitLight === undefined && (face.follow ?? 0) >= 0)
+      return FACE | SHAPED | CARD_FACE
+    if (m.frame?.body === 1 && !face && v.button === false && !v.near?.length && !m.lightOf &&
+      !m.blob && !drops && (r?.radial ?? 0) > 0 && !r?.bezel && !r?.tab && !r?.part && !r?.viewport)
+      return FACE | SHAPED | CARD_FRAME | BEND
+
+    const shaped = m.frame || face?.squircle
+    const bend = r?.radial || r?.bezel
+    const basic = !drops && !r?.part && !bend && !r?.tab
+    // Keep the bridge available throughout the popup's entire animation.
+    if (basic && m.frame && !m.band && !v.button) return FACE | SHAPED | PANEL | BLOB
+
+    const faced = shaped || face || r?.tab || (!drops && !m.blob && (basic || !v.button))
+    // Cohesion is measured before the buttons draw. A lone button cannot
+    // melt, but retain neighbours through a group press or separation.
+    const near = v.button && COHESION.on && (shownButtons.size > 1 || nears.get(v)?.length)
+    return (faced ? FACE : 0) | (shaped ? SHAPED : 0) | (r?.tab ? TAB : 0) |
+      (bend ? BEND : 0) | (drops ? DROPS : 0) | (m.blob ? BLOB : 0) | (near ? NEARBY : 0)
+  }
+  const prepare = () => { programForParts(FACE | TAB) }
   // A driver's first draw can still compile native code after a successful
   // link. Let it finish before resizing its buffer or reading another canvas.
   const started = new Set<Drawing>()
@@ -2620,11 +2849,71 @@ function createEngine(): Engine | null {
     }
   }
   /** What a view's canvas shows now: its uniforms (empty = nothing usable) and its CSS box. */
-  const shown = new WeakMap<GlassView, { sent: number[]; box: string }>()
+  const shown = new WeakMap<GlassView, { sent: number[]; box: string; refreshPending?: boolean }>()
 
   const views = new Set<GlassView>()
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
   let dead = false
+
+  // Only intermediate pictures are disposable. The output canvas may still
+  // be composited during an exit, or scroll back before the next animation frame.
+  const forgetPictures = (v: GlassView) => {
+    if (sharedFrost && sharedFrost.input === shown.get(v)?.sent) sharedFrost.input = undefined
+    dropFrost(v)
+    shown.delete(v)
+    const a = mirrored.get(v)
+    if (a) {
+      mirrored.delete(v)
+      turning.delete(v)
+      clearTimeout(a.timer)
+      // Deleting a texture does not detach it from an unbound framebuffer.
+      if (mixed === a) {
+        mixed = undefined
+        const target = mixer.poll()
+        if (target) {
+          gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo)
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, null, 0)
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+        }
+      }
+      gl.deleteTexture(a.pic.tex)
+      gl.deleteTexture(a.was.tex)
+      gl.deleteTexture(a.next.tex)
+    }
+    const p = painted.get(v)
+    if (p) {
+      painted.delete(v)
+      gl.deleteTexture(p.back.tex)
+      gl.deleteTexture(p.front.tex)
+    }
+  }
+
+  const releaseShared = () => {
+    for (const l of layersOf.values()) {
+      l.back.canvas.width = 0
+      if (l.front) l.front.canvas.width = 0
+    }
+    layersOf.clear()
+    for (const c of [strip.canvas, around.canvas, glance]) c.width = c.height = 0
+    if (dead) return
+    freeFrost()
+    initialW = initialH = 0
+    glCanvas.width = glCanvas.height = 1
+  }
+  // A null entry checks shared storage after a removal. Unpainted hidden
+  // views can stay mounted indefinitely, without needing any of these buffers.
+  const offscreen = offscreenQueue<GlassView | null>((v) => {
+    if (dead) return
+    if (v) {
+      if (!views.has(v) || v.visible) return
+      forgetPictures(v)
+      v.dirty = true
+      v.releaseOffscreen?.()
+    }
+    if (painted.size || mirrored.size) return
+    for (const other of views) if (other.visible) return
+    releaseShared()
+  })
 
   // Colour resolving: paint any CSS colour into a 1×1 canvas and read it back.
   const probeCanvas = document.createElement('canvas')
@@ -3132,13 +3421,16 @@ function createEngine(): Engine | null {
    * rounded box is never nearer than the box around it). So only that much of the canvas is asked
    * of the GPU and copied out: on a canvas much larger than its glass (a thumb that travels along
    * a track) the rest was worked out pixel by pixel to come out empty.
-   * Not bounded this way: a halo (light past the edge), a blob or droplets (more than the body),
-   * glass melted into another.
+   * A field's single clear droplet is included below. A halo, a blob, a
+   * chain of droplets or neighbouring glass still requires the full canvas.
    */
   const SHOWN = { pad: 3, most: 0.85 }
   type Shown = { x: number; y: number; w: number; h: number }
   const shownOf = (m: GlassLens, dpr: number, devW: number, devH: number, melted: number, halo: boolean): Shown | null => {
-    if (melted || halo || m.blob || (m.droplet && m.droplet.r > 0) || m.droplets?.length) return null
+    if (melted || halo || m.blob || m.droplets?.length) return null
+    const drop = m.droplet && m.droplet.r > 0 ? m.droplet : null
+    if (drop && (!m.face || (m.face.share ?? 1) < 1 || m.face.squircle || m.frame || m.refraction?.tab ||
+      m.face.shadow.alpha > 0.012 || m.face.shadow.y < 0)) return null
     const unit = m.unit
     // (Design units, as the shader has them: uHalf, uShadowSoft, uShadowOffset.)
     const hx = Math.max(m.hx / unit, 0.5)
@@ -3164,8 +3456,20 @@ function createEngine(): Engine | null {
     const k = unit * dpr
     const cx = (m.cx + m.bodyX) / unit
     const cy = m.cy / unit
-    const x0 = Math.max(0, Math.floor((cx - side) * k) - SHOWN.pad)
-    const x1 = Math.min(devW, Math.ceil((cx + side) * k) + SHOWN.pad)
+    let left = cx - side, right = cx + side
+    if (drop) {
+      // bodyShape uses a smooth union. Its distance can fall below the
+      // smaller of the two distances by at most k*h*(1-h) <= k/4.
+      const bridge = Math.max(drop.k / unit, 1e-3) / 4
+      const center = (m.cx + drop.x) / unit
+      const radius = drop.r / unit + (side - hx)
+      left = Math.min(left, center - radius) - bridge
+      right = Math.max(right, center + radius) + bridge
+      up = Math.max(up, radius) + bridge
+      down = Math.max(down, radius) + bridge
+    }
+    const x0 = Math.max(0, Math.floor(left * k) - SHOWN.pad)
+    const x1 = Math.min(devW, Math.ceil(right * k) + SHOWN.pad)
     const y0 = Math.max(0, Math.floor((cy - up) * k) - SHOWN.pad)
     const y1 = Math.min(devH, Math.ceil((cy + down) * k) + SHOWN.pad)
     if (!(x1 > x0 && y1 > y0)) return null
@@ -3185,9 +3489,11 @@ function createEngine(): Engine | null {
       on.sent.length = 0
       return
     }
-    const isolated = !v.button && !m.blob && !m.droplet && !m.droplets?.length
-    const variant = m.frame || m.face?.squircle ? shaped : isolated ? single : m.face || m.refraction?.tab ? faced : plain
-    variant.start()
+    // An empty field can paint with the ordinary face program. Prepare
+    // its clear-button variant after the first copy, before typing starts.
+    const need = partsOf(v, m)
+    const dormant = m.droplet?.r === 0 && !m.droplets?.length && !v.button && m.face && !m.face.squircle
+    const variant = programForParts(dormant ? need & ~DROPS : need)
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     const devW = Math.max(2, Math.round(m.width * dpr))
     const devH = Math.max(2, Math.round(m.height * dpr))
@@ -3199,7 +3505,13 @@ function createEngine(): Engine | null {
     const wanted = sizingFrame !== frameId && !pending ? variant.poll() : undefined
     if (wanted === undefined) {
       // Keep CSS or the previous canvas until this view can actually paint.
-      v.dirty = true
+      // Retry without reading the same host styles on every compiler poll.
+      // Retain any pending reflection refresh until a draw can consume it.
+      if (v.reuseWhileLinking) {
+        if (refresh) on.refreshPending = true
+        v.repaint = true
+      } else if (variant.parts & PANEL) v.repaint = true
+      else v.dirty = true
       wake()
       return
     }
@@ -3212,6 +3524,10 @@ function createEngine(): Engine | null {
     if (drawing !== wanted) {
       drawing = wanted
       gl.useProgram(wanted.program)
+    }
+    if (on.refreshPending) {
+      refresh = true
+      on.refreshPending = false
     }
     // The canvas's box is written only when it changes.
     const box = `${m.left}|${m.top}|${m.width}|${m.height}`
@@ -3240,6 +3556,11 @@ function createEngine(): Engine | null {
     let layers: Layers | undefined
     // A painter that takes only `back` has no front layer: none is cleared or uploaded.
     const fronted = !!r && r.paint.length > 1
+    // tabFace and tabLens sample only LOD 0. Reflections still have their
+    // own mip chain. A viewport also supplies the rim, so it must keep one.
+    const mipmapped = !((r?.tab?.lift ?? 0) > 0 && !r?.viewport && !r?.blur && !m.frame && !m.blob)
+    let uploadBack = true
+    let uploadFront = fronted
     const skip = backSkipOf(m, dpr)
     const viewport = r?.viewport
     // Keep the finer of the two inputs. The final glass still draws at device resolution.
@@ -3250,7 +3571,8 @@ function createEngine(): Engine | null {
       p = painted.get(v)
       if (!p) painted.set(v, (p = { back: { tex: null, w: 0, h: 0 }, front: { tex: null, w: 0, h: 0 }, w: 0, h: 0, skip: 0, at: 0, held: null, near: -Infinity }))
       const now = performance.now()
-      const sized = p.w === devW && p.h === devH && p.skip === skip
+      const sized = p.w === devW && p.h === devH && p.skip === skip && p.back.mipmapped === mipmapped
+        && !p.back.blocked && (!fronted || !p.front.blocked)
       // (A texture that holds only a part of the picture is painted again once the glass reads past it.)
       const held = holds(p.held, part)
       if (pointer.active && Math.abs(pointer.x - m.screenX) <= m.width / 2 + POINTER_NEAR.reach && Math.abs(pointer.y - m.screenY) <= m.height / 2 + POINTER_NEAR.reach) p.near = now
@@ -3259,7 +3581,7 @@ function createEngine(): Engine | null {
       if (viewport) {
         const bw = Math.ceil(viewport.width * density)
         const bh = Math.ceil(viewport.height * density)
-        fresh = !viewport.stale && p.back.w === bw && p.back.h === bh
+        fresh = !viewport.stale && !p.back.blocked && p.back.w === bw && p.back.h === bh
         if (!fresh) {
           layers = layersFor(bw, bh, 0, 0)
           const ctx = layers.back.ctx!
@@ -3268,6 +3590,8 @@ function createEngine(): Engine | null {
           ctx.setTransform(bw / viewport.width, 0, 0, bh / viewport.height, 0, 0)
           r.paint(ctx, front.ctx!)
         }
+      } else if (!fresh && !fronted && sized && held && p.back.tex && r.reuseBack?.(p.back.w, p.back.h, now)) {
+        fresh = true
       } else if (!fresh) {
         // The page's picture, smaller where the frost never reads it at full size (BACK_SKIP),
         // and fitted to its canvas, so that it covers the glass's canvas exactly as before.
@@ -3283,8 +3607,13 @@ function createEngine(): Engine | null {
           l.front.ctx!.clearRect(0, 0, devW, devH)
           l.front.ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
         }
-        // A painter that says nothing changed keeps the textures it already has.
-        fresh = r.paint(l.back.ctx!, (l.front ?? front).ctx!) === false && sized && held
+        // Scratch canvases are shared between views. Only reuse the view's
+        // own textures, and never across a resize or a missing partial region.
+        const reuse = sized && held && !!p.back.tex
+        const changed = r.paint(l.back.ctx!, (l.front ?? front).ctx!, reuse && (!fronted || !!p.front.tex))
+        uploadBack = !reuse || (changed !== false && changed !== 'front')
+        uploadFront = fronted && (!reuse || !p.front.tex || (changed !== false && changed !== 'back'))
+        fresh = !uploadBack && !uploadFront
         if (!fresh) {
           layers = l
           p.w = devW
@@ -3447,7 +3776,8 @@ function createEngine(): Engine | null {
     set('uBlurCenter', r?.blurCenter ?? 0)
     set('uBlurEdge', r?.blurEdge ?? 0)
     // Blur level follows screen density (reference: 2.27 device px per design unit).
-    set('uBlurShift', Math.log2(Math.max((unit * dpr) / 2.27, 1e-3)))
+    const blurShift = Math.log2(Math.max((unit * dpr) / 2.27, 1e-3))
+    set('uBlurShift', blurShift)
     set('uFrost', r?.frost ?? 0)
     if (viewport) {
       // WebGL uploads are flipped. Translate only the texture coordinates,
@@ -3466,7 +3796,7 @@ function createEngine(): Engine | null {
     set('uBezel', bezel ? bezel.depth / unit : 0, bezel ? bezel.bend / unit : 0, bezel ? clamp(bezel.zoom ?? 1, 0.25, 8) : 1, bezel ? Math.max(0, bezel.split ?? 0) : 0)
     set('uBezelShine', bezel ? clamp(bezel.shine ?? 0) : 0)
     const face = m.face
-    if (variant !== plain) {
+    if (variant.parts & FACE) {
       // Reset face and tab uniforms too when an isolated liquid lens follows a frosted one.
       const frame = m.frame
       set('uFrame', frame?.shine ?? 0, frame?.sheen ?? 0, frame?.hairline ?? 0, frame?.hairlineCap ?? 0)
@@ -3610,8 +3940,15 @@ function createEngine(): Engine | null {
       }
       set(NEAR_PAIR[i], near![i * NEAR_VALUES + NEAR_VALUES - 2], near![i * NEAR_VALUES + NEAR_VALUES - 1])
     }
-    // The same layers and the same uniforms as the frame on the canvas: nothing to draw.
-    if (fresh && on.sent.length === sent.length && sent.every((value, i) => value === on.sent[i])) return
+    // Compare each uniform once. If the first difference is a light, only
+    // the remaining uniforms can invalidate the cached frost below.
+    const previous = on.sent
+    const comparable = fresh && previous.length === sent.length
+    let changed = 0
+    if (comparable) {
+      while (changed < sent.length && sent[changed] === previous[changed]) changed++
+      if (changed === sent.length) return
+    }
     on.sent = sent.slice()
     // Allocate the frost target before the backdrop upload. Its one-time
     // framebuffer check would otherwise wait for that upload and its mipmaps.
@@ -3619,7 +3956,21 @@ function createEngine(): Engine | null {
     const texel = sigma >= FROST_PASS.sigma && 4 * m.hx * m.hy * dpr * dpr >= FROST_PASS.area ? Math.min(FROST_PASS.most, Math.floor(sigma / FROST_PASS.texel)) : 0
     const fw = texel >= 2 ? Math.ceil(devW / texel) + 1 : 0
     const fh = texel >= 2 ? Math.ceil(devH / texel) + 1 : 0
-    const useFrost = texel >= 2 && frostRoom(fw, fh)
+    // The pointer and rim lights only affect the final pass. The fixed
+    // uniform layout excludes drops, neighbours, foreground labels and tabs.
+    let stableFrost = texel >= 2 && comparable && !count && !dropCount && !fronted && !viewport && !r?.tab
+    if (stableFrost) {
+      for (let i = changed; i < sent.length; i++) {
+        if (sent[i] === previous[i]) continue
+        const key = names[i >> 2]
+        if (key !== 'uLight' && key !== 'uLightDir' && key !== 'uLightMix' && key !== 'uFaceAim') {
+          stableFrost = false
+          break
+        }
+      }
+    }
+    if (texel < 2 && extraFrost.size) dropFrost(v)
+    const frostPic = texel >= 2 ? frostRoom(v, fw, fh, previous, stableFrost) : undefined
     // The shared GL canvas only grows; each view is drawn into its bottom-left corner.
     if (glCanvas.width < devW || glCanvas.width < initialW) glCanvas.width = Math.max(devW, initialW)
     if (glCanvas.height < devH || glCanvas.height < initialH) glCanvas.height = Math.max(devH, initialH)
@@ -3627,10 +3978,23 @@ function createEngine(): Engine | null {
     // What lies beneath, what rides on top and what surrounds the glass: the pictures taken on
     // this frame are uploaded, the others are the ones this view already has.
     gl.activeTexture(gl.TEXTURE0)
-    if (p && layers) p.held = upload(p.back, layers.back.canvas, true, part)
-    else gl.bindTexture(gl.TEXTURE_2D, p?.back.tex ?? blank.back)
+    // As in upstream's sharp path, a lens sampling only LOD 0 needs no
+    // mip build. Keep storage so the lens can grow into a blur mid-gesture.
+    const sharp = r && !viewport && !count && !m.face && !m.frame && !m.blob && !m.droplet && !m.droplets?.length &&
+      !r.blur && !r.radial && !r.bezel && !r.tab && Math.max(r.blurCenter ?? 0, r.blurEdge ?? 0) + blurShift < -0.01
+    const levels = mipmapped && !sharp
+    if (p && layers && uploadBack) {
+      p.held = upload(p.back, layers.back.canvas, mipmapped, part, levels)
+      p.levels = levels
+    } else {
+      gl.bindTexture(gl.TEXTURE_2D, p?.back.tex ?? blank.back)
+      if (p && levels && !p.levels && p.back.tex) {
+        gl.generateMipmap(gl.TEXTURE_2D)
+        p.levels = true
+      }
+    }
     gl.activeTexture(gl.TEXTURE1)
-    if (p && layers?.front && fronted) upload(p.front, layers.front.canvas, false)
+    if (p && layers?.front && uploadFront) upload(p.front, layers.front.canvas, false)
     else gl.bindTexture(gl.TEXTURE_2D, (fronted && p?.front.tex) || blank.front)
     // A new picture of the surroundings that shows what the last one did takes its place; one
     // that shows something new is mixed into what the glass reads, a little more on every frame.
@@ -3657,20 +4021,25 @@ function createEngine(): Engine | null {
     send()
     // The frost's own pass (FROST_PASS): on large, softly frosted glass the frost is drawn first,
     // into a smaller picture that the glass then reads.
-    if (useFrost) {
+    if (frostPic) {
       const sx = 1 / (texel * frostPic.w)
       const sy = 1 / (texel * frostPic.h)
-      // The picture is not bound while it is drawn into.
+      const reusable = stableFrost && previous === frostPic.input && drawing === frostPic.program && texel === frostPic.step
       gl.activeTexture(gl.TEXTURE3)
-      gl.bindTexture(gl.TEXTURE_2D, blank.front)
-      gl.bindFramebuffer(gl.FRAMEBUFFER, frostPic.fbo)
-      // Nothing of what it held is kept: a GPU that draws in tiles need not load it back.
-      gl.invalidateFramebuffer(gl.FRAMEBUFFER, [gl.COLOR_ATTACHMENT0])
-      gl.viewport(0, 0, fw, fh)
-      gl.uniform4f(drawing.frostPassAt, 1, texel, sx, sy)
-      gl.drawArrays(gl.TRIANGLES, 0, 3)
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null)
-      gl.viewport(0, 0, devW, devH)
+      if (!reusable) {
+        gl.bindTexture(gl.TEXTURE_2D, blank.front)
+        gl.bindFramebuffer(gl.FRAMEBUFFER, frostPic.fbo)
+        gl.invalidateFramebuffer(gl.FRAMEBUFFER, [gl.COLOR_ATTACHMENT0])
+        gl.viewport(0, 0, fw, fh)
+        gl.uniform4f(drawing.frostPassAt, 1, texel, sx, sy)
+        gl.drawArrays(gl.TRIANGLES, 0, 3)
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+        gl.viewport(0, 0, devW, devH)
+      }
+      frostPic.input = on.sent
+      frostPic.program = drawing
+      frostPic.step = texel
+      frostPic.frame = frameId
       gl.bindTexture(gl.TEXTURE_2D, frostPic.tex)
       gl.uniform4f(drawing.frostPassAt, 2, texel, sx, sy)
       drawing.frostPassHeld = 2
@@ -3698,6 +4067,14 @@ function createEngine(): Engine | null {
       pending = afterGpuWork(gl)
     }
     v.drawn?.()
+    if (v.preparePopup) {
+      v.preparePopup = false
+      const panel = FACE | SHAPED | PANEL | BLOB
+      if (!chosen.has(panel) && gl.getExtension('KHR_parallel_shader_compile')) programForParts(panel).submit()
+    }
+    if (dormant && !chosen.has(need) && gl.getExtension('KHR_parallel_shader_compile')) {
+      programForParts(need).submit()
+    }
   }
 
   /** Motion handed over from outside (see `drive` on GlassEngine): stepped first on every frame, until it rests. */
@@ -3734,7 +4111,8 @@ function createEngine(): Engine | null {
     if (dead) return
     frameId++
     if (pending?.()) pending = undefined
-    const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60
+    const elapsed = last ? (now - last) / 1000 : 1 / 60
+    const dt = Math.min(elapsed, 1 / 30)
     last = now
     const still = reduced.matches
     const target = pointer.active && !still ? 1 : 0
@@ -3764,7 +4142,7 @@ function createEngine(): Engine | null {
     let regroup = meltsChanged
     meltsChanged = false
     for (const v of views) {
-      const stepped = v.step(dt, still)
+      const stepped = v.step(dt, still, elapsed)
       // After the view's own springs: its `grow` is this frame's.
       const pulled = stepPull(v, dt, still)
       const moving = stepped || pulled
@@ -3779,7 +4157,11 @@ function createEngine(): Engine | null {
       // this frame too, and puts itself back for as long as that lasts. (Glass out of sight is
       // not drawn: its fade is over by the time it is seen again.)
       let fading = turning.delete(v)
-      if (!v.visible) continue
+      if (!v.visible) {
+        if (shown.has(v)) offscreen.defer(v)
+        continue
+      }
+      offscreen.cancel(v)
       const again = v.repaint === true
       // What surrounds it has changed (`around`): its picture of that is due, and the glass is
       // drawn for it as for a fade, with the layers it has. Glass that mirrors nothing has none.
@@ -3881,6 +4263,12 @@ function createEngine(): Engine | null {
     scrolling.beside.clear()
     if (any) wake()
   }
+  // The next context gets its own input and theme listeners. The lost
+  // engine may still drive CSS motion, but must not react to new input.
+  const listeners = new AbortController()
+  const { signal } = listeners
+  const capture = { capture: true, signal }
+  const passiveCapture = { ...capture, passive: true }
   window.addEventListener(
     'scroll',
     (e) => {
@@ -3902,7 +4290,7 @@ function createEngine(): Engine | null {
       scrolling.at = e.timeStamp
       if (!scrolling.timer) scrolling.timer = window.setTimeout(rested, AROUND_REST)
     },
-    { passive: true, capture: true },
+    passiveCapture,
   )
 
   window.addEventListener(
@@ -3915,13 +4303,13 @@ function createEngine(): Engine | null {
       pointer.moved = true
       wake()
     },
-    { passive: true },
+    { passive: true, signal },
   )
   document.documentElement.addEventListener('pointerleave', () => {
     pointer.active = false
     pointer.moved = true
     wake()
-  })
+  }, { signal })
   // Pull (PULL): a press holds the innermost glass under it that asks to be pulled, and it is
   // followed over the whole window until it lets go.
   window.addEventListener(
@@ -3952,7 +4340,7 @@ function createEngine(): Engine | null {
       held.held = true
       wake()
     },
-    { passive: true, capture: true },
+    passiveCapture,
   )
   window.addEventListener(
     'pointermove',
@@ -3964,7 +4352,7 @@ function createEngine(): Engine | null {
         wake()
       }
     },
-    { passive: true, capture: true },
+    passiveCapture,
   )
   const unhold = (e: PointerEvent) => {
     for (const [v, p] of pulls) {
@@ -3973,8 +4361,8 @@ function createEngine(): Engine | null {
       wake()
     }
   }
-  window.addEventListener('pointerup', unhold, { passive: true, capture: true })
-  window.addEventListener('pointercancel', unhold, { passive: true, capture: true })
+  window.addEventListener('pointerup', unhold, passiveCapture)
+  window.addEventListener('pointercancel', unhold, passiveCapture)
   // Pointer light (LIGHT): where the lighting pointer is, what it is over and whether it is held.
   // Which glass that lights is decided when each glass is drawn, so every change asks for a frame.
   const lightMoved = () => {
@@ -3991,7 +4379,7 @@ function createEngine(): Engine | null {
       beam.over = e.target
       lightMoved()
     },
-    { passive: true, capture: true },
+    passiveCapture,
   )
   window.addEventListener(
     'pointerdown',
@@ -4003,16 +4391,17 @@ function createEngine(): Engine | null {
       beam.id = e.pointerId
       lightMoved()
     },
-    { passive: true, capture: true },
+    passiveCapture,
   )
   const lift = (e: PointerEvent) => {
     if (e.pointerId !== beam.id) return
     beam.id = -1
+    beam.over = null
     for (const s of lights.values()) s.press = false
     lightMoved()
   }
-  window.addEventListener('pointerup', lift, { passive: true, capture: true })
-  window.addEventListener('pointercancel', lift, { passive: true, capture: true })
+  window.addEventListener('pointerup', lift, passiveCapture)
+  window.addEventListener('pointercancel', lift, passiveCapture)
   // A button's flash (GLOW): a press lights the innermost button under it where it lands, and
   // holds it until that pointer lets go; Space or Enter lights the focused button's centre.
   window.addEventListener(
@@ -4037,7 +4426,7 @@ function createEngine(): Engine | null {
       const f = hit && flash(hit, e.clientX, e.clientY, hit.button === true || hit.flash ? undefined : (chosen ?? undefined))
       if (f) f.by = e.pointerId
     },
-    { passive: true, capture: true },
+    passiveCapture,
   )
   const unflash = (e: PointerEvent) => {
     for (const f of flashes.values()) {
@@ -4046,8 +4435,8 @@ function createEngine(): Engine | null {
       wake()
     }
   }
-  window.addEventListener('pointerup', unflash, { passive: true, capture: true })
-  window.addEventListener('pointercancel', unflash, { passive: true, capture: true })
+  window.addEventListener('pointerup', unflash, passiveCapture)
+  window.addEventListener('pointercancel', unflash, passiveCapture)
   const flashKey = (e: KeyboardEvent) => {
     if (e.key !== ' ' && e.key !== 'Enter') return
     const down = e.type === 'keydown'
@@ -4082,15 +4471,15 @@ function createEngine(): Engine | null {
     }
     wake()
   }
-  window.addEventListener('keydown', flashKey, true)
-  window.addEventListener('keyup', flashKey, true)
+  window.addEventListener('keydown', flashKey, capture)
+  window.addEventListener('keyup', flashKey, capture)
   window.addEventListener(
     'focusout',
     () => {
       for (const f of flashes.values()) f.key = false
       wake()
     },
-    true,
+    capture,
   )
   // Space or Enter on the focused control lights the middle of its glass while the key is down.
   const key = (e: KeyboardEvent) => {
@@ -4108,28 +4497,48 @@ function createEngine(): Engine | null {
     }
     wake()
   }
-  window.addEventListener('keydown', key, true)
-  window.addEventListener('keyup', key, true)
+  window.addEventListener('keydown', key, capture)
+  window.addEventListener('keyup', key, capture)
   window.addEventListener(
     'focusout',
     () => {
       for (const s of lights.values()) s.key = false
       wake()
     },
-    true,
+    capture,
   )
   // Theme switches (class="dark", data-theme, color-scheme) re-read every colour.
-  new MutationObserver(invalidateAll).observe(document.documentElement, {
+  const themeObserver = new MutationObserver(invalidateAll)
+  themeObserver.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ['class', 'data-theme', 'style'],
   })
-  new MutationObserver(invalidateAll).observe(document.body, { attributes: true, attributeFilter: ['data-theme'], subtree: true })
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', invalidateAll)
+  themeObserver.observe(document.body, { attributes: true, attributeFilter: ['data-theme'], subtree: true })
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', invalidateAll, { signal })
   // A radial bend scales with the viewport.
-  window.addEventListener('resize', invalidateAll, { passive: true })
+  window.addEventListener('resize', invalidateAll, { passive: true, signal })
   glCanvas.addEventListener('webglcontextlost', () => {
     dead = true
+    // This engine will never receive a pending pointerup after retirement.
+    beam.id = -1
+    beam.over = null
+    listeners.abort()
+    themeObserver.disconnect()
+    clearTimeout(scrolling.timer)
+    scrolling.beside.clear()
+    scrolling.boxes.clear()
+    if (raf) cancelAnimationFrame(raf)
+    sharedFrost = undefined
+    extraFrost.clear()
+    offscreen.clear()
+    for (const a of mirrored.values()) clearTimeout(a.timer)
+    mixed = undefined
+    mirrored.clear()
+    painted.clear()
+    turning.clear()
+    releaseShared()
     for (const v of views) {
+      if (shown.has(v)) v.releaseOffscreen?.()
       v.lost()
       v.ctx.clearRect(0, 0, v.canvas.width, v.canvas.height)
     }
@@ -4141,14 +4550,19 @@ function createEngine(): Engine | null {
       if (host && p.scaled) host.style.scale = ''
     }
     pulls.clear()
+    views.clear()
+    lights.clear()
+    flashes.clear()
+    nears.clear()
+    shownButtons.clear()
     startCoast()
     engine = undefined
-  })
+  }, { once: true })
 
   return {
     prepare,
     prepareButtons: () => {
-      if (!dead && gl.getExtension('KHR_parallel_shader_compile')) faced.start()
+      if (!dead && gl.getExtension('KHR_parallel_shader_compile')) programForParts(FACE | NEARBY)
     },
     add: (v) => {
       views.add(v)
@@ -4157,6 +4571,7 @@ function createEngine(): Engine | null {
     },
     remove: (v) => {
       views.delete(v)
+      offscreen.cancel(v)
       lights.delete(v)
       flashes.delete(v)
       // The glass that melted into it lets go.
@@ -4175,20 +4590,8 @@ function createEngine(): Engine | null {
         if (host && pulled.moved) host.style.translate = ''
         if (host && pulled.scaled) host.style.scale = ''
       }
-      const a = mirrored.get(v)
-      if (a) {
-        mirrored.delete(v)
-        turning.delete(v)
-        clearTimeout(a.timer)
-        gl.deleteTexture(a.pic.tex)
-        gl.deleteTexture(a.was.tex)
-        gl.deleteTexture(a.next.tex)
-      }
-      const p = painted.get(v)
-      if (!p) return
-      painted.delete(v)
-      gl.deleteTexture(p.back.tex)
-      gl.deleteTexture(p.front.tex)
+      forgetPictures(v)
+      if (!dead && !painted.size && !mirrored.size) offscreen.defer(null)
     },
     wake,
     light: (v, how) => {
