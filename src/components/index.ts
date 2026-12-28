@@ -32,7 +32,7 @@ export {
 } from './menu-parts'
 export { default as GlassPopover } from './GlassPopover.vue'
 export { default as GlassSearch, type GlassSearchItem, type GlassSearchLayer } from './GlassSearch.vue'
-export { default as GlassSelect } from './GlassSelect.vue'
+export { GlassSelect } from './glass-select'
 export { default as GlassSheet, type GlassSheetProps } from './GlassSheet.vue'
 export { default as GlassSlider } from './GlassSlider.vue'
 export { default as GlassSlideToConfirm } from './GlassSlideToConfirm.vue'

@@ -16,6 +16,16 @@ export function componentUpdateKey(update: ComponentUpdate) {
 // One record per component change, shared by the component docs and the site changelog.
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
+    component: 'select',
+    version: '0.10.0',
+    date: '2026-12-28',
+    title: ['保留选择框的实例类型', 'Keep Select instance types compatible'],
+    description: [
+      '选项插槽可以推断自定义字段，已有项目仍可用 InstanceType<typeof GlassSelect> 获取实例类型。',
+      'Option slots infer custom fields. Existing projects can still use InstanceType<typeof GlassSelect> for template refs.',
+    ],
+  },
+  {
     component: 'slider',
     version: '0.10.0',
     date: '2026-12-28',

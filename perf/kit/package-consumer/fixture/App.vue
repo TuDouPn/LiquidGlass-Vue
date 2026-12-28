@@ -8,7 +8,7 @@ import {
 const surface: GlassSurface = 'hybrid'
 const value = ref(40)
 const option = ref<string | null>('one')
-const options = [{ value: 'one', label: 'Alpha' }, { value: 'two', label: 'Beta' }]
+const options = [{ value: 'one', label: 'Alpha', note: 'First' }, { value: 'two', label: 'Beta', note: 'Second' }]
 const items = [{ value: 'first', title: 'Panel', content: 'Open content' }]
 const tint = computed(() => 1 - value.value / 100)
 </script>
@@ -20,7 +20,9 @@ const tint = computed(() => 1 - value.value / 100)
       <GlassCard class="demo" surface="liquid" :tint="tint" :blur="3 * tint">
         <GlassSlider v-model="value" label="Opacity" :max="100" />
       </GlassCard>
-      <GlassSelect v-model="option" :options="options" label="Choice" />
+      <GlassSelect v-model="option" :options="options" label="Choice">
+        <template #option="{ option: item }">{{ item.label }} {{ item.note.toUpperCase() }}</template>
+      </GlassSelect>
       <GlassAccordion :items="items" />
     </GlassSurfaceProvider>
     <output>{{ value }}-{{ option }}</output>
