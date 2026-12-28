@@ -71,7 +71,7 @@ const tint = computed(() => 1 - transparency.value / 100)
 - **调透明度**时，液态卡片用 `tint` 控制底色、`blur` 控制模糊。磨砂卡片用 `tintAmount` 调整磨砂强度。可在[玻璃实验室](https://www.liquidglass-vue.cn/playground)选择本地图片对比效果。
 - **背景持续变化**时，给需要跟随背景的每层玻璃分别开启 `live`。从 [v0.9.0](https://github.com/TuDouPn/LiquidGlass-Vue/releases/tag/v0.9.0) 起，卡片里的磨砂或混合 [GlassTabs](https://www.liquidglass-vue.cn/components/tabs#api) 也支持实时采样。静态背景保持默认关闭即可。
 
-### 深色面板（待发布）
+### 深色面板（v0.10.0）
 
 在深色背景上，`hybrid` 和 `frosted` 面板的默认色罩为 `#333333`，强度为 70%。组件库的默认材质仍为 `liquid`，深色面板沿用黑色底色。浅色面板保持原样。
 
@@ -107,7 +107,7 @@ const tint = computed(() => 1 - transparency.value / 100)
 - [底部抽屉](src/site/examples/sheet.vue)用 `v-model:snap` 控制高度，`#footer` 固定底部操作。[通知中心](src/site/examples/sheet-variants.vue)将抽屉与滑动列表组合，支持五种退场动画。
 - [单选表单](src/site/examples/radio.vue)用 `v-model` 绑定选中值，设为 `null` 即可清空。可传入 `options`，也可在[默认插槽](src/site/examples/radio-variants.vue)中使用 `GlassRadio`。
 
-### 默认选项与富内容搜索（待发布）
+### 默认选项与富内容搜索（v0.10.0）
 
 省略 `v-model` 时，`GlassSelect` 自行管理选中值。用 `default-value="weekly"` 设置初始选项，[表单重置示例](src/site/examples/select-uncontrolled.vue)会恢复此值。绑定 `v-model` 时由父组件决定选择，传入 `null` 表示未选。两种用法都可监听 `@update:model-value`。
 
@@ -128,13 +128,15 @@ const tint = computed(() => 1 - transparency.value / 100)
 
 玻璃折射依赖 WebGL2。不可用时，`GlassCard` 使用 CSS 磨砂样式。滑杆、开关、单选框和复选框在等待玻璃绘制时仍可操作。扫幕转场依赖 View Transition API，若 `sweepPage()` 返回 `false`，请自行执行一次页面更新。
 
+v0.10.0 优先更新正在拖动的滑块，减少多个滑块联动时的 GPU 复制。共享渲染器会隔离单个视图的绘制异常。官网按页面和语言加载文档，提供预渲染的中英文页面。[滑块对照与测量限制](https://github.com/TuDouPn/LiquidGlass-Vue/blob/v0.10.0/perf/results/slider-gpu-20261228/README.md)
+
 v0.9.0 优化了着色器加载和滚动时的背景采样。可在[交互测试页](https://www.liquidglass-vue.cn/perf)查看测试场景，或查阅[冷启动对照](perf/results/cold-start-20261225/README.md)和[运行时对照](perf/results/runtime-20261225/README.md)。报告列出了设备、浏览器、各轮数据和测量限制。
 
-### 背景采样与离屏回收（待发布）
+### 背景采样与离屏回收（v0.10.0）
 
-内置背景快照会跳过浏览器禁止读取的图片、视频和画布，继续绘制其他来源。动态画布和视频恢复可读后，下次采样会重新纳入画面。需要采样跨域媒体时，请让资源服务器允许跨域读取，并在设置媒体地址前配置对应的 `crossorigin` 属性。[跨域与恢复测试](perf/results/visibility-20261226/README.md)
+内置背景快照会跳过浏览器禁止读取的图片、视频和画布，继续绘制其他来源。动态画布和视频恢复可读后，下次采样会重新纳入画面。需要采样跨域媒体时，请让资源服务器允许跨域读取，并在设置媒体地址前配置对应的 `crossorigin` 属性。[跨域与恢复测试](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/visibility-20261226/README.md)
 
-玻璃视图短暂离屏时仍可复用缓存。已绘制的视图持续离屏约两秒后可释放中间纹理，返回时保留最后一帧直到新画面就绪。[离屏与返屏测试](perf/results/offscreen-20261226/README.md)
+玻璃视图短暂离屏时仍可复用缓存。已绘制的视图持续离屏约两秒后可释放中间纹理，返回时保留最后一帧直到新画面就绪。[离屏与返屏测试](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/offscreen-20261226/README.md)
 
 <details>
 <summary>自定义动画玻璃体（实验性 API）</summary>

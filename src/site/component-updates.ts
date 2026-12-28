@@ -17,7 +17,57 @@ export function componentUpdateKey(update: ComponentUpdate) {
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
     component: 'slider',
-    version: 'unreleased',
+    version: '0.10.0',
+    date: '2026-12-28',
+    title: ['优先更新正在拖动的滑块', 'Update the dragged slider first'],
+    description: [
+      '拖动联动组里的任意滑块时，优先绘制手指下的滑块。其他滑块可共用采样坐标，减少重复的画面复制并保留各自的高光。',
+      'When linked sliders move together, the one under your finger draws first. The others can share sampling coordinates to avoid extra copies while keeping their individual highlights.',
+    ],
+  },
+  {
+    component: 'slider',
+    version: '0.10.0',
+    date: '2026-12-28',
+    title: ['减少拖动和多滑块联动时的重复绘制', 'Reduce work while dragging linked sliders'],
+    description: [
+      '滑块直接同步原生范围输入和表单值。多个滑块一起移动时，可将不同光照下变化的区域合并复制，保留各自的高光和阴影。',
+      'Sliders sync the native range and form value directly. Linked sliders can copy changed areas together while keeping their individual highlights and shadows.',
+    ],
+  },
+  {
+    component: 'checkbox',
+    version: '0.10.0',
+    date: '2026-12-28',
+    title: ['减少复选框联动时的绘制工作', 'Less rendering work for linked checkboxes'],
+    description: [
+      '勾选动画只生成当前尺寸和像素密度需要的纹理层级。多个复选框同时切换时，仍可共用相同的背景。',
+      'Checkbox animations generate only the texture levels needed for their size and pixel density. Linked checkboxes can still share matching backgrounds.',
+    ],
+  },
+  {
+    component: 'slider',
+    version: '0.10.0',
+    date: '2026-12-28',
+    title: ['简化滑块按压判断', 'Simpler hit testing for resting sliders'],
+    description: [
+      '按下静止的滑块时，直接按滑块的范围判断是否开始拖动。回弹途中再次按下时，仍跟随移动中的玻璃位置。',
+      'A resting slider uses its thumb bounds to start a drag. Pressing again during a rebound still follows the moving glass.',
+    ],
+  },
+  {
+    component: 'badge',
+    version: '0.10.0',
+    date: '2026-12-28',
+    title: ['滚动徽章复用背景画布', 'Reuse the scrolling badge backdrop'],
+    description: [
+      '尺寸不变时，徽章刷新背景会复用原有画布。长时间离屏后仍会释放缩略图，回到屏幕时重新绘制。',
+      'A badge reuses its backdrop canvas while its size stays the same. After a long absence it releases the thumbnail and draws a new one on return.',
+    ],
+  },
+  {
+    component: 'slider',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['提前显示滑块按压反馈', 'Show slider press feedback sooner'],
     description: [
@@ -27,7 +77,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'switch',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['优化开关动画的画布复制', 'Optimize canvas copies during switch animations'],
     description: [
@@ -37,7 +87,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'checkbox',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['优化勾选动画的画面传递', 'Optimize frame transfers during checkbox animations'],
     description: [
@@ -47,7 +97,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'radio',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['单选框适配离屏位图', 'Support offscreen bitmaps for radio buttons'],
     description: [
@@ -57,7 +107,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'slider',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['减少批量挂载滑块时的布局工作', 'Reduce layout work when mounting sliders together'],
     description: [
@@ -67,7 +117,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'switch',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['缩小开关动画的画布复制范围', 'Copy a smaller region during switch animations'],
     description: [
@@ -77,7 +127,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'checkbox',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['复选框填充动画复用静止阴影', 'Keep stationary shadows during checkbox fills'],
     description: [
@@ -87,7 +137,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'slider',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['联动滑块共用轨道纹理', 'Share track textures across linked sliders'],
     description: [
@@ -97,7 +147,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'switch',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['多个开关复用首次绘制结果', 'Reuse the first render of matching switches'],
     description: [
@@ -107,7 +157,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'checkbox',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['减少成组复选框的重复绘制', 'Reduce repeated drawing in checkbox groups'],
     description: [
@@ -117,7 +167,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'slider',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['减少拖动滑块时的布局和绘制开销', 'Reduce layout and drawing work during slider drags'],
     description: [
@@ -127,7 +177,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'select',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['减少下拉列表展开后的滚动等待', 'Scroll sooner after opening a list'],
     description: [
@@ -137,7 +187,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'menu',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['长菜单适应可用高度，保留每项的点击区域', 'Keep long menus within the available space'],
     description: [
@@ -147,7 +197,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'input',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['输入框可按校验类型显示错误并设置停留时间', 'Match input errors and set how long they stay visible'],
     description: [
@@ -157,7 +207,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'carousel',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['轮播两端支持可调的玻璃折射与色散', 'Adjust refraction and color separation at carousel edges'],
     description: [
@@ -167,7 +217,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'accordion',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['手风琴支持本地化按钮名称和键盘导航', 'Localized accordion controls and keyboard navigation'],
     description: [
@@ -177,7 +227,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'toast',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['通知区域支持本地化名称、等待播报和快捷键', 'Localize toast regions and pending announcements'],
     description: [
@@ -187,7 +237,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'dialog',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['弹窗可等待异步操作，失败后原地重试', 'Wait for dialog actions and retry on failure'],
     description: [
@@ -197,7 +247,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'dialog',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['GlassDialogFooter 支持自适应多按钮布局', 'Adaptive action layouts with GlassDialogFooter'],
     description: [
@@ -207,7 +257,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'dialog',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['GlassDialogClose 支持独立操作和危险操作样式', 'Custom and destructive actions with GlassDialogClose'],
     description: [
@@ -217,7 +267,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'select',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['选择框支持默认值和富内容搜索', 'Default selections and rich option search'],
     description: [
@@ -227,7 +277,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'input',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['输入框支持原生属性和事件', 'Native attributes and events for GlassInput'],
     description: [
@@ -237,7 +287,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'tab-bar',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['底部导航栏可以自行管理选中项', 'Let the tab bar manage its selection'],
     description: [
@@ -247,7 +297,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'tab-bar',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['GlassTabBarPanel 保留每页的输入和滚动位置', 'GlassTabBarPanel preserves inputs and scroll positions'],
     description: [
@@ -257,7 +307,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'button',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['单独显示的按钮可复用现有着色器', 'Reuse an existing shader for a standalone button'],
     description: [
@@ -267,7 +317,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'slide-to-confirm',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['滑动确认按需加载玻璃着色器', 'Load the confirmation slider shader on demand'],
     description: [
@@ -277,7 +327,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'checkbox',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['同步勾选时共享玻璃绘制结果', 'Share glass rendering for synchronized checkboxes'],
     description: [
@@ -287,7 +337,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'slider',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['减少联动滑块的重复绘制', 'Reduce repeated rendering for linked sliders'],
     description: [
@@ -297,7 +347,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'switch',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['分组绘制联动开关', 'Group synchronized switches for rendering'],
     description: [
@@ -307,7 +357,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'select',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['减少选择器动画中的背景处理', 'Reduce background work during Select animations'],
     description: [
@@ -317,7 +367,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'menu',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['复用菜单背景和边缘反射的布局信息', 'Share layout measurements for Menu backgrounds and reflections'],
     description: [
@@ -327,7 +377,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'card',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['多张玻璃卡片复用磨砂效果', 'Reuse frosted backgrounds across card interactions'],
     description: [
@@ -337,7 +387,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'select',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['自定义选项和搜索无结果提示', 'Customize options and empty search results'],
     description: [
@@ -347,7 +397,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'slider',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['按滑块的模糊范围生成纹理', 'Limit slider textures to the blur range'],
     description: [
@@ -357,7 +407,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'menu',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['在窄屏上查看子菜单', 'Keep nested menus within narrow screens'],
     description: [
@@ -367,7 +417,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'dropdown-menu',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['避免下拉子菜单被屏幕边缘截断', 'Keep dropdown submenus in view'],
     description: [
@@ -377,7 +427,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'search',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['同步搜索结果的展开状态', 'Announce when search results are open'],
     description: [
@@ -387,7 +437,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'card',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['释放反射纹理，保留磨砂后备绘制', 'Release reflections and keep the fallback for frosted cards'],
     description: [
@@ -397,7 +447,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'select',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['按分组搜索紧凑型列表', 'Filter compact lists by group'],
     description: [
@@ -407,7 +457,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'checkbox',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['缩小复选框动画的重绘范围', 'Redraw less of each checkbox during animation'],
     description: [
@@ -417,7 +467,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'tabs',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['清理标签图标的加载回调', 'Release tab icon callbacks after loading'],
     description: [
@@ -427,7 +477,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'tab-bar',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['释放导航图标的旧绘制回调', 'Release completed navigation icon callbacks'],
     description: [
@@ -437,7 +487,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'select',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['同步选项改名，恢复下拉列表操作', 'Keep selection labels current and lists usable'],
     description: [
@@ -447,7 +497,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'switch',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['减少多个开关同步变化时的重复绘制', 'Reuse identical draws when switches change together'],
     description: [
@@ -457,7 +507,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'card',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['复用静态背景和磨砂结果', 'Reuse static backdrops and frost passes'],
     description: [
@@ -467,7 +517,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'menu',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['图形上下文中断后仍能操作菜单', 'Keep menus usable after a graphics context loss'],
     description: [
@@ -477,7 +527,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'dropdown-menu',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['恢复下拉菜单的选项和焦点', 'Preserve dropdown actions and focus'],
     description: [
@@ -487,7 +537,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'popover',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['保留气泡内的操作', 'Keep popover actions available'],
     description: [
@@ -497,7 +547,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'menu',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['主菜单和子菜单沿用同一深色底色', 'Match dark menu and submenu panels'],
     description: [
@@ -507,7 +557,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'select',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['下拉面板按材质选用深色底色', 'Use the selected surface for dark dropdown panels'],
     description: [
@@ -517,7 +567,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'dialog',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['对话框读取父级材质的深色底色', 'Use the provider surface for dark dialogs'],
     description: [
@@ -527,7 +577,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'dropdown-menu',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['下拉菜单支持深灰色面板', 'Use dark gray dropdown menu panels'],
     description: [
@@ -537,7 +587,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'popover',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['气泡面板跟随材质切换深色底色', 'Match the dark popover tint to its surface'],
     description: [
@@ -547,7 +597,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'toast',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['按通知区域设置深色卡片底色', 'Set the dark tint for a toast region'],
     description: [
@@ -557,7 +607,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'accordion',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['手风琴面板沿用父级的深色配色', 'Use the provider surface for dark accordion panels'],
     description: [
@@ -567,7 +617,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'card',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['单独跳过无法采样的背景', 'Skip unreadable sources in card backdrops'],
     description: [
@@ -577,7 +627,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'action-button',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['快速滚动后恢复操作按钮的玻璃', 'Resume action button rendering after fast scrolling'],
     description: [
@@ -587,7 +637,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'button-group',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['回收离屏工具栏的背景', 'Release offscreen toolbar backdrops'],
     description: [
@@ -597,7 +647,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'swipe-list',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['回收长列表中离屏卡片的快照', 'Release offscreen snapshots in swipe lists'],
     description: [
@@ -607,7 +657,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'input',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['快速滚动后恢复输入框玻璃', 'Restore input glass after fast scrolling'],
     description: [
@@ -617,7 +667,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'search',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['搜索框返回视口后重新采样背景', 'Refresh search backdrops on return'],
     description: [
@@ -627,7 +677,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'sheet',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-27',
     title: ['底部抽屉跳过无法读取的媒体', 'Skip unreadable media behind a sheet'],
     description: [
@@ -637,7 +687,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'radio',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['稳定缩放后的单选框边缘', 'Keep radio edges stable after resizing'],
     description: [
@@ -647,7 +697,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'switch',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['固定开关的绘制原点', 'Keep the switch drawing origin stable'],
     description: [
@@ -657,7 +707,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'checkbox',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['稳定复选框的绘制原点', 'Keep checkbox redraws aligned'],
     description: [
@@ -667,7 +717,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'select',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['减少下拉面板展开时的重复绘制', 'Reduce redundant drawing while opening Select'],
     description: [
@@ -677,7 +727,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'slider',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['减少拖动时的重复计算', 'Reduce work during slider drags'],
     description: [
@@ -687,7 +737,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'button',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['按钮离屏后释放背景快照', 'Release offscreen button snapshots'],
     description: [
@@ -697,7 +747,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'select',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['释放隐藏的下拉面板快照', 'Release hidden select snapshots'],
     description: [
@@ -707,7 +757,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'menu',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['收起后回收菜单背景', 'Release hidden menu backdrops'],
     description: [
@@ -717,7 +767,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'dropdown-menu',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['按需分配下拉菜单画布', 'Allocate dropdown canvases on demand'],
     description: [
@@ -727,7 +777,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'popover',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['回收隐藏的气泡背景', 'Release hidden popover backgrounds'],
     description: [
@@ -737,7 +787,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'slider',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['释放离屏滑块的轨道缓存', 'Release offscreen slider track caches'],
     description: [
@@ -747,7 +797,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'switch',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['回收离屏开关的背景纹理', 'Release offscreen switch textures'],
     description: [
@@ -757,7 +807,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'checkbox',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['回收离屏复选框的绘制缓存', 'Release offscreen checkbox caches'],
     description: [
@@ -767,7 +817,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'radio',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['回收离屏单选框的绘制缓存', 'Release offscreen radio caches'],
     description: [
@@ -777,7 +827,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'tabs',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['释放离屏标签透镜的快照', 'Release offscreen tab lens snapshots'],
     description: [
@@ -787,7 +837,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'tab-bar',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['回收离屏导航栏的图层', 'Release offscreen navigation layers'],
     description: [
@@ -797,7 +847,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'badge',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['释放离屏徽标的背景缓存', 'Release offscreen badge backdrops'],
     description: [
@@ -807,7 +857,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'slide-to-confirm',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['释放离屏滑动确认的高光缓存', 'Release offscreen confirmation highlights'],
     description: [
@@ -817,7 +867,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'button',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['快速滚动后正常显示玻璃', 'Show glass after fast scrolling'],
     description: [
@@ -827,7 +877,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'select',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['滚动后恢复选择框玻璃', 'Restore select glass after scrolling'],
     description: [
@@ -837,7 +887,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'menu',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['恢复菜单玻璃绘制', 'Resume menu rendering'],
     description: [
@@ -847,7 +897,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'dropdown-menu',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['恢复下拉菜单玻璃绘制', 'Resume dropdown rendering'],
     description: [
@@ -857,7 +907,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'popover',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['恢复气泡玻璃绘制', 'Resume popover rendering'],
     description: [
@@ -867,7 +917,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'tabs',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['滚动后恢复标签透镜', 'Restore the tab lens after scrolling'],
     description: [
@@ -877,7 +927,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'tab-bar',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['滚动后恢复导航透镜', 'Restore the navigation lens after scrolling'],
     description: [
@@ -887,7 +937,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'badge',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['恢复徽标绘制', 'Resume badge rendering'],
     description: [
@@ -897,7 +947,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'slide-to-confirm',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['滚动后恢复确认滑块', 'Resume the confirmation thumb'],
     description: [
@@ -907,7 +957,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'carousel',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['显示重新进入视口的轮播控件', 'Reveal carousel controls on reentry'],
     description: [
@@ -917,7 +967,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'thinking-orbs',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['按最新可见状态播放粒子动画', 'Follow the latest orb visibility'],
     description: [
@@ -927,7 +977,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'slider',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['按最新可见状态更新滚动数字', 'Follow visibility when rolling digits'],
     description: [
@@ -937,7 +987,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'tabs',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['切换标签时复用未变化的纹理', 'Reuse unchanged textures while switching tabs'],
     description: [
@@ -947,7 +997,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'tab-bar',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['减少导航栏拖动时的纹理上传', 'Fewer texture uploads while dragging the tab bar'],
     description: [
@@ -957,7 +1007,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'sweep',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['减少首次扫幕的主线程等待', 'Less blocking on the first sweep'],
     description: [
@@ -967,7 +1017,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'toast',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['异步准备轻提示的聚拢效果', 'Prepare the toast gather effect asynchronously'],
     description: [
@@ -977,7 +1027,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'slider',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['减少滑块拖动时的重绘', 'Smaller redraws while dragging'],
     description: [
@@ -987,7 +1037,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'switch',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['缩小开关切换时的绘制范围', 'Smaller redraws when toggling'],
     description: [
@@ -997,7 +1047,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'checkbox',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['减少勾选动画的纹理上传', 'Fewer texture uploads when checking a box'],
     description: [
@@ -1007,7 +1057,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'radio',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['单选按钮跟随分组样式更新', 'Radio buttons reflect group style changes'],
     description: [
@@ -1017,7 +1067,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'select',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['缩短首次展开的玻璃等待时间', 'Faster glass on first open'],
     description: [
@@ -1027,7 +1077,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'button',
-    version: 'unreleased',
+    version: '0.10.0',
     date: '2026-12-26',
     title: ['更早显示按钮玻璃', 'Earlier glass on buttons'],
     description: [

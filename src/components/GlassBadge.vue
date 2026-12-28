@@ -110,10 +110,13 @@ watch(() => [canvasRef.value, props.text, props.dotColor, props.speed, props.tin
                 snap.at = now
                 const sw = Math.max(1, Math.round(W / 4))
                 const sh = Math.max(1, Math.round(H / 4))
-                snap.small.width = sw
-                snap.small.height = sh
+                if (snap.small.width !== sw) snap.small.width = sw
+                if (snap.small.height !== sh) snap.small.height = sh
                 const sc = snap.small.getContext('2d')
                 if (sc) {
+                  // Reuse the thumbnail without carrying over clipping or stale pixels.
+                  if (sc.reset) sc.reset()
+                  else snap.small.width = sw
                   sc.setTransform(dpr / 4, 0, 0, dpr / 4, (padX * dpr) / 4, (padTop * dpr) / 4)
                   sc.fillStyle = rgbCss(surface)
                   sc.fillRect(-padX, -padTop, W, H)

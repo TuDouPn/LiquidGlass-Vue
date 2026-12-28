@@ -71,7 +71,7 @@ Wrap a group of components in `<GlassSurfaceProvider surface="hybrid">` to give 
 - **Transparency.** On liquid cards, `tint` controls the amount of color and `blur` softens the backdrop. Use `tintAmount` to adjust the frost on frosted cards. Try your own image in the [Playground](https://www.liquidglass-vue.cn/playground).
 - **Moving backdrops.** Enable `live` on each layer that needs to follow the background. Since [v0.9.0](https://github.com/TuDouPn/LiquidGlass-Vue/releases/tag/v0.9.0), frosted and hybrid [GlassTabs](https://www.liquidglass-vue.cn/components/tabs#api) can sample the changing backdrop inside a card. Leave `live` off for static backgrounds.
 
-### Dark panels (unreleased)
+### Dark panels (v0.10.0)
 
 On dark backgrounds, `hybrid` and `frosted` panels default to a 70% `#333333` tint. The library still defaults to `liquid`, which keeps its black tint on dark backgrounds. Light panels are unchanged.
 
@@ -107,7 +107,7 @@ The [catalog](https://www.liquidglass-vue.cn/components) covers 26 component gro
 - [Bottom sheet](src/site/examples/sheet.vue) uses `v-model:snap` to control height and `#footer` to pin actions. The [notification center](src/site/examples/sheet-variants.vue) combines a sheet with a swipe list and five exit animations.
 - [Radio group](src/site/examples/radio.vue) binds the selection with `v-model`. Set it to `null` to clear it. Pass `options` or place `GlassRadio` components in the [default slot](src/site/examples/radio-variants.vue).
 
-### Default selections and rich option search (unreleased)
+### Default selections and rich option search (v0.10.0)
 
 Omit `v-model` to let `GlassSelect` manage its selection. Set `default-value="weekly"` to choose the initial option and restore it on [form reset](src/site/examples/select-uncontrolled.vue). With `v-model`, the parent controls the value and `null` means no selection. Both modes support `@update:model-value`.
 
@@ -128,13 +128,15 @@ The [GlassSelect example](src/site/examples/select-variants.vue) shows how to cu
 
 Refraction uses WebGL2. When it’s unavailable, `GlassCard` falls back to CSS frosting. Sliders, switches, radio buttons, and checkboxes remain usable while the glass renderer starts. Sweep transitions use the View Transition API. If `sweepPage()` returns `false`, run the page update once yourself.
 
+v0.10.0 draws the active slider first and reduces GPU copies for linked sliders. The shared renderer isolates a failed view so others can keep drawing. The site prerenders Chinese and English pages and loads documentation by route and language. [Slider measurements and limitations](https://github.com/TuDouPn/LiquidGlass-Vue/blob/v0.10.0/perf/results/slider-gpu-20261228/README.md)
+
 v0.9.0 improves shader loading and background sampling during scrolling. Explore the [interaction tests](https://www.liquidglass-vue.cn/perf) or read the [cold start](perf/results/cold-start-20261225/README.md) and [runtime](perf/results/runtime-20261225/README.md) comparisons. Each report identifies the hardware, browser, individual runs, and measurement limits.
 
-### Backdrop sampling and offscreen cleanup (unreleased)
+### Backdrop sampling and offscreen cleanup (v0.10.0)
 
-Built-in snapshots skip images, videos, and canvases the browser blocks while continuing to draw other sources. A video or canvas that becomes readable again can appear in the next snapshot. To sample cross-origin media, enable CORS on the media server and set the appropriate `crossorigin` attribute before assigning the source URL. [Cross-origin and recovery tests](perf/results/visibility-20261226/README.md)
+Built-in snapshots skip images, videos, and canvases the browser blocks while continuing to draw other sources. A video or canvas that becomes readable again can appear in the next snapshot. To sample cross-origin media, enable CORS on the media server and set the appropriate `crossorigin` attribute before assigning the source URL. [Cross-origin and recovery tests](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/visibility-20261226/README.md)
 
-Views can reuse cached textures after a brief scroll out of view. After about two seconds offscreen, a rendered view can release intermediate textures. The last frame stays visible on return until the next draw. [Offscreen and reentry tests](perf/results/offscreen-20261226/README.md)
+Views can reuse cached textures after a brief scroll out of view. After about two seconds offscreen, a rendered view can release intermediate textures. The last frame stays visible on return until the next draw. [Offscreen and reentry tests](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/offscreen-20261226/README.md)
 
 <details>
 <summary>Custom animated glass (experimental API)</summary>

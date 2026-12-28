@@ -1,9 +1,7 @@
 <script setup lang="ts">
 // Liquid Glass UI, MIT. Original track, lens and physics from RangeSlider.tsx at 476bd84.
-import { Field, FieldLabel } from '@ui-sdk/vue/field'
-import { Slider, SliderThumb } from '@ui-sdk/vue/slider'
-import { scrubTo } from '@ui-sdk/core/number'
-import { computed, ref, watch, type FunctionalComponent } from 'vue'
+import { clamp, decimalsOf, maxOnGrid, numberFormatter, scrubTo, stepBy, stepFromKey } from '@ui-sdk/core/number'
+import { computed, nextTick, ref, useId, watch, type FunctionalComponent } from 'vue'
 import GlassCounter from './GlassCounter.vue'
 import { drawTrack, scaleOptics } from './upstream/controls/glass/draw'
 import { PRESS, pressedLens, sliderOptics, stepSpring, saturate, type Spring } from './upstream/controls/glass/physics'
@@ -33,6 +31,35 @@ const props = withDefaults(defineProps<{
   pressSpeed: PRESS.omega, pressBounce: 1 - PRESS.zeta,
 })
 const current = defineModel<number>({ required: true })
+// A single thumb needs one native range. Keep the SDK's numeric rules,
+// but don't re-render its multi-thumb state tree on every pointer move.
+const inputId = useId()
+const range = computed(() => ({
+  min: props.min, max: props.max, step: props.step > 0 ? props.step : 1,
+  largeStep: (props.max - props.min) / 10,
+}))
+const upper = computed(() => maxOnGrid(range.value))
+const formatter = computed(() => numberFormatter(undefined, {
+  maximumFractionDigits: Math.max(3, decimalsOf(range.value.step)),
+}))
+const bounded = computed(() => clamp(current.value, props.min, props.max))
+function onKeyDown(event: KeyboardEvent) {
+  if (props.disabled || event.defaultPrevented) return
+  const input = event.currentTarget as HTMLInputElement
+  const move = stepFromKey(event, {
+    orientation: 'horizontal',
+    dir: getComputedStyle(input).direction === 'rtl' ? 'rtl' : 'ltr',
+  })
+  if (!move) return
+  event.preventDefault()
+  current.value = stepBy(bounded.value, move, range.value)
+}
+function onInput(event: Event) {
+  const input = event.currentTarget as HTMLInputElement
+  if (!props.disabled) current.value = scrubTo(input.valueAsNumber, range.value).value
+  // Also reconcile a rejected or transformed screen-reader adjustment.
+  void nextTick(() => { input.value = String(bounded.value) })
+}
 const displayValue = computed(() => current.value === 0 ? 0 : current.value)
 // Dragging changes the spring target, not the track geometry or lens optics.
 // Keep it outside layout so useGlassCanvas can retain the view callbacks.
@@ -74,7 +101,7 @@ let drag: { id: number; startX: number; startFraction: number; before: number; m
 function glassCenter() {
   const { length, scale, optics, held } = layout.value
   const lens = pressedLens(sim.press.x, REST, held, props.restFrost, optics)
-  // Without a running renderer the springs do not advance. Hit-test the visible thumb.
+  // Without WebGL, the fallback follows the bound value directly.
   if (!ready.value) return { lens, x: Math.min(length - REST.w / 2, Math.max(REST.w / 2, fraction.value * length)) }
   const pc = saturate(sim.press.x)
   const inset = lens.hx * (1 - 0.44 * pc)
@@ -159,32 +186,38 @@ watch(canvasRef, (canvas, _, cleanup) => {
   })
   observer.observe(track)
   cleanup(() => {
+    endSampling()
     observer.disconnect()
     width.value = undefined
   })
 }, { flush: 'post' })
 
 const setFraction = (f: number, move?: PointerEvent) => {
-  const { min, max, step } = props
+  const { min, max } = range.value
   const raw = min + saturate(f) * (max - min)
   invalidate(move)
-  current.value = scrubTo(raw, { min, max, step }).value
+  current.value = scrubTo(raw, range.value).value
 }
 const localX = (e: PointerEvent) => e.clientX - (e.currentTarget as HTMLElement).getBoundingClientRect().left
 
 const onPointerDown = (e: PointerEvent) => {
   if (props.disabled || e.button !== 0 || drag) return
-  const { areaW, unit } = layout.value
+  const { areaW, unit, length } = layout.value
   if (!areaW) return
   const before = current.value
   const track = e.currentTarget as HTMLElement
   track.setPointerCapture(e.pointerId)
   sim.pressed = true
   const x = localX(e)
-  const { lens, x: gx } = glassCenter()
+  // At rest only the thumb bounds matter. Compute the full optics once,
+  // when painting. During a reversal hit-test the moving glass instead.
+  const moving = ready.value && sim.press.x !== 0 ? glassCenter() : null
+  const half = moving?.lens.hx ?? REST.w / 2
+  const position = ready.value ? sim.value.x : fraction.value
+  const gx = moving?.x ?? Math.min(length - half, Math.max(half, position * length))
   let start = fraction.value
   // Clicked the track rather than the glass: jump there, then drag relative to it.
-  const jump = Math.abs(x / unit - gx) > lens.hx + 8
+  const jump = Math.abs(x / unit - gx) > half + 8
   if (jump) {
     start = x / areaW
     setFraction(start)
@@ -193,7 +226,36 @@ const onPointerDown = (e: PointerEvent) => {
   e.preventDefault()
   if (!jump) invalidate(e)
 }
-const onPointerMove = (e: PointerEvent) => {
+// Start after the first horizontal move. Some touch devices deliver a
+// sample before pointermove, giving Vue time to commit the new value before
+// the animation frame. Process at most one early sample per move.
+let sampling: HTMLElement | undefined
+let pending: PointerEvent | undefined
+function endSampling() {
+  sampling?.removeEventListener('pointerrawupdate', onRawMove)
+  sampling = pending = undefined
+}
+function onRawMove(event: Event) {
+  const e = event as PointerEvent
+  if (!drag?.moved || pending || e.pointerType !== 'touch' || drag.id !== e.pointerId) return
+  pending = e
+  moveThumb(e)
+}
+function onPointerMove(e: PointerEvent) {
+  if (e.pointerId !== drag?.id) return
+  const raw = pending
+  pending = undefined
+  if (raw && raw.clientX === e.clientX && raw.timeStamp === e.timeStamp) {
+    invalidate(e)
+    return
+  }
+  moveThumb(e)
+  if (!sampling && drag?.moved && e.pointerType === 'touch' && 'onpointerrawupdate' in window) {
+    sampling = e.currentTarget as HTMLElement
+    sampling.addEventListener('pointerrawupdate', onRawMove, { passive: true })
+  }
+}
+function moveThumb(e: PointerEvent) {
   const d = drag
   if (!d || e.pointerId !== d.id) return
   const { areaW } = layout.value
@@ -206,6 +268,7 @@ const onPointerUp = (e: PointerEvent) => {
   if (d && e.pointerId !== d.id) return
   // A touch the page took for a scroll leaves the value as it found it.
   if (d && e.type === 'pointercancel' && !d.moved) current.value = d.before
+  endSampling()
   drag = null
   sim.pressed = false
   invalidate()
@@ -213,6 +276,7 @@ const onPointerUp = (e: PointerEvent) => {
 
 watch(() => props.disabled, disabled => {
   if (!disabled || !drag) return
+  endSampling()
   drag = null
   sim.pressed = false
   invalidate()
@@ -220,22 +284,18 @@ watch(() => props.disabled, disabled => {
 </script>
 
 <template>
-  <Field :data-theme="theme" class="flex w-full max-w-md flex-col gap-2">
+  <div data-slot="field" :data-theme="theme" class="flex w-full max-w-md flex-col gap-2">
     <div v-if="label || showValue" class="flex items-center px-1 text-[13px] font-medium" :class="label ? 'justify-between' : 'justify-end'">
-      <FieldLabel v-if="label" class="text-neutral-900 dark:text-white">{{ label }}</FieldLabel>
+      <label v-if="label" :for="inputId" class="text-neutral-900 dark:text-white">{{ label }}</label>
       <GlassCounter v-if="showValue && rollValue" :value="displayValue" follow
         :format="valueFormat" class="text-neutral-600 dark:text-neutral-400" />
       <span v-else-if="showValue" class="text-neutral-600 dark:text-neutral-400 tabular-nums">{{ displayValue }}</span>
     </div>
-    <Slider v-slot="{ state }" :value="current" :min="min" :max="max" :step="step" :large-step="(max - min) / 10" :name="name" :disabled="disabled"
-      class="flex items-center gap-4 text-neutral-600 dark:text-neutral-400" @value-change="current = Number($event)">
+    <div role="group" data-slot="slider" data-orientation="horizontal" :data-disabled="disabled ? '' : undefined"
+      class="flex items-center gap-4 text-neutral-600 dark:text-neutral-400">
       <slot name="start-icon" />
-      <!-- Pointer input belongs to our track. Keep the native range,
-           keyboard handling and form binding on the SDK thumb. -->
-      <div data-slot="slider-track" :data-orientation="state.orientation"
-        :data-disabled="state.disabled ? '' : undefined" :data-dragging="state.dragging ? '' : undefined"
-        v-memo="[trackUnit, state.disabled, state.dragging, state.orientation]"
-        @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp"
+      <div data-slot="slider-track" data-orientation="horizontal" :data-disabled="disabled ? '' : undefined"
+        @pointerdown="onPointerDown" @pointermove.passive="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp"
         class="relative flex-1 cursor-grab touch-pan-y [-webkit-tap-highlight-color:transparent] rounded-full select-none active:cursor-grabbing has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#3291FF]"
         :style="{ height: areaH + 'px' }">
         <Fallback>
@@ -249,12 +309,21 @@ watch(() => props.disabled, disabled => {
               :style="fallbackThumb" />
           </span>
         </Fallback>
-        <canvas ref="canvasRef" width="0" height="0" aria-hidden="true" class="pointer-events-none absolute"
+        <canvas v-memo="[trackUnit]" ref="canvasRef" width="0" height="0" aria-hidden="true" class="pointer-events-none absolute"
           :style="{ left: -MARGIN.x * trackUnit + 'px', top: areaH / 2 - MARGIN.top * trackUnit + 'px',
             height: (MARGIN.top + MARGIN.bottom) * trackUnit + 'px' }" />
-        <SliderThumb class="pointer-events-none size-px" />
+        <div data-slot="slider-thumb" data-index="0" data-orientation="horizontal" class="pointer-events-none absolute size-px"
+          style="top:50%;margin-inline-start:-0.5px;translate:0 -50%"
+          :style="{ insetInlineStart: fraction * 100 + '%' }">
+          <input :id="inputId" data-slot="slider-thumb-input" role="slider" type="range" aria-orientation="horizontal"
+            :min="min" :max="upper" :step="range.step" :disabled="disabled" :value="bounded"
+            :defaultValue="bounded" :aria-valuetext="formatter.format(bounded)"
+            style="position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;pointer-events:none"
+            @keydown="onKeyDown" @input="onInput" />
+        </div>
       </div>
       <slot name="end-icon" />
-    </Slider>
-  </Field>
+      <input v-if="name" type="hidden" :name="name" :disabled="disabled" :value="bounded" />
+    </div>
+  </div>
 </template>

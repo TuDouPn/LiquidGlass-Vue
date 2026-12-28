@@ -47,11 +47,21 @@ function instrument(slug) {
       return upload.apply(this, args)
     }
   }
+  const sources = new WeakMap()
+  if (window.OffscreenCanvas?.prototype.transferToImageBitmap) {
+    const transfer = OffscreenCanvas.prototype.transferToImageBitmap
+    OffscreenCanvas.prototype.transferToImageBitmap = function () {
+      const image = transfer.call(this)
+      sources.set(image, this)
+      return image
+    }
+  }
   const ctx = CanvasRenderingContext2D.prototype
   const draw = ctx.drawImage
   ctx.drawImage = function (source, ...args) {
     const result = draw.call(this, source, ...args)
-    if (!(source instanceof HTMLCanvasElement)) return result
+    source = sources.get(source) ?? source
+    if (!(source instanceof HTMLCanvasElement) && !(window.OffscreenCanvas && source instanceof OffscreenCanvas)) return result
     if (!this.canvas.isConnected) {
       // GlassLayer copies page.canvas into the staging layer at (ox, oy).
       if (args.length === 2 && !source.isConnected) copied.set(this.canvas, identify(source))

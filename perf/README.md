@@ -26,7 +26,7 @@ save the per-run records. Review both the outcomes and the input events before i
 the timing data. Run `node perf/kit/check-catalog.mjs --url http://127.0.0.1:5222 --theme light --out perf/out/catalog-light`
 separately to exercise intermediate states such as a switch toggled twice.
 
-For the [Button and Select cold-start comparison](results/first-glass-20261226/README.md),
+For the [Button and Select cold-start comparison](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/first-glass-20261226/README.md),
 run the commands below from the repository root. The optional revision pins only
 `upstream/engine.ts`, `upstream/GlassLayer.vue`, `upstream/popup.ts` and `GlassSelect.vue`.
 Keep other sources and dependencies identical.
@@ -42,7 +42,7 @@ node perf/kit/first-glass.mjs ab perf/out/first/results button select select40 s
 For visual checks only, pass `--wait-shaders` to `perf:frames` on both sides. This waits for
 linking while the animation clock is frozen. Measure real compilation delays separately.
 
-For the [visibility and cross-origin regression checks](results/visibility-20261226/README.md),
+For the [visibility and cross-origin regression checks](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/visibility-20261226/README.md),
 serve the pre-fix site on 5221 and the current production build on 5222. The first command
 expects the old failures. The second can run on its own against the current site. Both use
 a temporary loopback server to supply images with and without CORS permission. They also
@@ -175,7 +175,7 @@ npm run perf:frames -- --url http://127.0.0.1:5222 --dir perf/out/controls/frame
 npm run perf:pixels -- perf/out/controls/frames-a perf/out/controls/frames-b --json perf/out/control-results/pixels.json
 ```
 
-See the [control renderer comparison](results/controls-20261226/README.md).
+See the [control renderer comparison](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/controls-20261226/README.md).
 
 ### Sweep and Gather
 
@@ -209,7 +209,7 @@ npm run perf:frames -- --url http://127.0.0.1:5222 --dir perf/out/transitions/fr
 npm run perf:pixels -- perf/out/transitions/frames-a perf/out/transitions/frames-b --json perf/out/transition-results/pixels.json
 ```
 
-See the [transition comparison](results/transitions-20261226/README.md).
+See the [transition comparison](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/transitions-20261226/README.md).
 
 ## Tabs and TabBar
 
@@ -217,7 +217,7 @@ Use the same fixture and styles for both production builds. The last argument of
 `build` accepts a revision or a source snapshot containing `src/components/`.
 Omit it to build the working tree. For the comparison below, A was a snapshot
 taken immediately before editing the travel lens and engine. The
-[report](results/tabs-20261226/README.md) includes steps to recreate it.
+[report](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/tabs-20261226/README.md) includes steps to recreate it.
 
 ```sh
 node perf/kit/tabs.mjs build perf/out/tabs/a perf/out/tabs/baseline
@@ -286,7 +286,7 @@ npm run perf:frames -- --url http://127.0.0.1:5222 --site-routes --dir perf/out/
 npm run perf:pixels -- perf/out/routes/frames-a perf/out/routes/frames-b --also perf/out/routes/repeat-a --json perf/out/routes/results/pixels.json
 ```
 
-See the [website comparison](results/site-routes-20261226/README.md).
+See the [website comparison](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/site-routes-20261226/README.md).
 
 ## Offscreen canvas and texture lifetime
 
@@ -322,7 +322,7 @@ For a dedicated return test, repeat both recordings with `--reentry` and
 separate directories. Each sequence includes a reference frame, a 2600 ms
 virtual clock advance offscreen, the first returning frame before the next
 animation callback, and six more frames. Compare these recordings separately.
-See the [resource and timing results](results/offscreen-20261226/README.md).
+See the [resource and timing results](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/offscreen-20261226/README.md).
 
 ## Select long frames and Slider input
 
@@ -347,15 +347,15 @@ of when the screen displayed the pixels. The probe checks the value, live
 contexts and errors for every run. It compares per-run medians and P95s with
 the same paired thresholds used by `perf:ab`.
 
-See the [Select and Slider comparison](results/latency-20261226/README.md).
+See the [Select and Slider comparison](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/latency-20261226/README.md).
 
 ## Integrated comparisons and release checks
 
-The [three-build comparison](results/overall-vue-090-react-404-20261226/README.md)
+The [three-build comparison](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/overall-vue-090-react-404-20261226/README.md)
 pins the original Vue release, the working tree after phase 8 and the comparable
-React revision. The [follow-up report](results/stages-10-15-20261227/README.md)
+React revision. The [follow-up report](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/stages-10-15-20261227/README.md)
 records the experiments, accepted changes and remaining limitations. See the
-[method](results/stages-10-15-20261227/METHOD.md) for units, noise handling and
+[method](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/stages-10-15-20261227/METHOD.md) for units, noise handling and
 the distinction between generic page measurements and component-specific probes.
 
 Run these commands from the repository root after `npm run build`. Substitute a

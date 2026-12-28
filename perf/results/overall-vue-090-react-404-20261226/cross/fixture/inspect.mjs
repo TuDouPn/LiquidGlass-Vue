@@ -39,4 +39,3 @@ export function inspectPanel() {
     copies:window.popupCopies, opaque, slow:window.slowQueries
   }
 }
-

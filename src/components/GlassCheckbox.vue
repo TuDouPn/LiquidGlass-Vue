@@ -57,7 +57,12 @@ function drawMark(ctx: CanvasRenderingContext2D, progress: number, cx: number, c
     }
 
 const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
-  const { width, height, unit } = dimensions.value
+  const { width, height, unit, radius } = dimensions.value
+  const { swell } = props
+  const rest = { w: BOX * CAP, h: BOX * CAP }
+  const held = { w: rest.w * swell, h: rest.h * swell }
+  const scaled = scaleOptics(sliderOptics, held.w / 120)
+  const optics = { ...scaled, restRefraction: scaled.refraction * REST_BEND, cornerRadius: radius * CAP * swell }
   return {
     width, height, unit, cursorLight: true,
     step(dt, reduced) {
@@ -72,8 +77,8 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
       return a || b
     },
     draw(begin, tokens) {
-      const { box, radius, unit } = dimensions.value
-      const { color, swell } = props
+      const { box } = dimensions.value
+      const { color } = props
       const s = sim
       const x = MARGIN.x * unit
       const y = MARGIN.top * unit
@@ -96,9 +101,7 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
         drawMark(bg, p, x + box / 2, y + box / 2, box)
         bg.restore()
       }
-      const scaled = scaleOptics(sliderOptics, (BOX * CAP * swell) / 120)
-      const o = { ...scaled, restRefraction: scaled.refraction * REST_BEND, cornerRadius: radius * CAP * swell }
-      const lens = pressedLens(s.press.x, { w: BOX * CAP, h: BOX * CAP }, { w: BOX * CAP * swell, h: BOX * CAP * swell }, 0, o)
+      const lens = pressedLens(s.press.x, rest, held, 0, optics)
       lens.radius = radius * (lens.hy / (BOX / 2))
       return { ...lens, x: MARGIN.x + BOX / 2, y: MARGIN.top + BOX / 2, stretchX: 1, stretchY: 1, shiftX: 0 }
     },

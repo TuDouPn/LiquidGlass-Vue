@@ -2888,13 +2888,16 @@ function createEngine(): Engine | null {
     }
   }
 
-  const releaseShared = () => {
+  const resetLayers = () => {
     for (const l of layersOf.values()) {
       l.back.canvas.width = 0
       if (l.front) l.front.canvas.width = 0
     }
     layersOf.clear()
-    for (const c of [strip.canvas, around.canvas, glance]) c.width = c.height = 0
+    for (const c of [strip.canvas, front.canvas, around.canvas, glance]) c.width = c.height = 0
+  }
+  const releaseShared = () => {
+    resetLayers()
     if (dead) return
     freeFrost()
     initialW = initialH = 0
@@ -3311,6 +3314,25 @@ function createEngine(): Engine | null {
     const [under, over] = [stackOf(a.host), stackOf(b.host)]
     out.push((under !== over ? over > under : a.host.compareDocumentPosition(b.host) & Node.DOCUMENT_POSITION_FOLLOWING) ? 1 : 0, join)
   }
+  // A broken view must not abort the shared frame. Retry on the next
+  // invalidation, without scheduling a loop for a permanently broken painter.
+  const failures = new WeakMap<GlassView, number>()
+  const failed = (v: GlassView, error: unknown) => {
+    if (!failures.has(v)) console.error('[liquid-glass] Could not draw a glass view', error)
+    failures.set(v, frameId)
+    forgetPictures(v)
+  }
+  // Buttons are measured together before drawing. A failed measurement
+  // excludes this button from cohesion without clearing its displayed frame.
+  const buttonLens = (v: GlassView, refresh: boolean) => {
+    if (failures.get(v) === frameId) return null
+    try {
+      return v.lens(refresh)
+    } catch (error) {
+      failed(v, error)
+      return null
+    }
+  }
   /**
    * Measures every button on screen and works out each one's neighbours. `lensOf` holds the lenses
    * already read this frame; any other is read now. Returns the views whose neighbours (as their
@@ -3323,7 +3345,7 @@ function createEngine(): Engine | null {
       if (v.button !== true || !v.visible) continue
       showing.add(v)
       let m = lensOf.get(v)
-      if (m === undefined) lensOf.set(v, (m = v.lens(false)))
+      if (m === undefined) lensOf.set(v, (m = buttonLens(v, false)))
       const at = measure(v, m)
       if (at) pool.push(at)
     }
@@ -3481,6 +3503,19 @@ function createEngine(): Engine | null {
    * `lightOnly`: only the light moved; the page's picture is kept too while the pointer is not near (POINTER_NEAR).
    */
   const draw = (v: GlassView, refresh: boolean, repaint: boolean, read?: GlassLens | null, kept = false, lightOnly = false) => {
+    if (failures.get(v) === frameId) return
+    try {
+      paintView(v, refresh, repaint, read, kept, lightOnly)
+    } catch (error) {
+      // A painter may have left clipping, transforms or unreadable pixels
+      // in a shared layer. Reset scratch storage only, not healthy views.
+      gl.disable(gl.SCISSOR_TEST)
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+      resetLayers()
+      failed(v, error)
+    }
+  }
+  const paintView = (v: GlassView, refresh: boolean, repaint: boolean, read?: GlassLens | null, kept = false, lightOnly = false) => {
     const m = read !== undefined ? read : v.lens(refresh)
     let on = shown.get(v)
     if (!on) shown.set(v, (on = { sent: [], box: '' }))
@@ -4142,7 +4177,13 @@ function createEngine(): Engine | null {
     let regroup = meltsChanged
     meltsChanged = false
     for (const v of views) {
-      const stepped = v.step(dt, still, elapsed)
+      let stepped: boolean
+      try {
+        stepped = v.step(dt, still, elapsed)
+      } catch (error) {
+        failed(v, error)
+        continue
+      }
       // After the view's own springs: its `grow` is this frame's.
       const pulled = stepPull(v, dt, still)
       const moving = stepped || pulled
@@ -4190,7 +4231,7 @@ function createEngine(): Engine | null {
     }
     if (melting && (due.length || regroup)) {
       const lensOf = new Map<GlassView, GlassLens | null>()
-      for (const d of due) lensOf.set(d.v, d.v.lens(d.refresh))
+      for (const d of due) lensOf.set(d.v, buttonLens(d.v, d.refresh))
       const { changed, regrouped } = cohere(lensOf)
       // A button whose neighbours moved is drawn again too; one that melts into other glass now (or
       // no longer) paints what lies behind it again, leaving that glass out (or taking it back in).

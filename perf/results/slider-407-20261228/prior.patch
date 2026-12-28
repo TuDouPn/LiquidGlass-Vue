@@ -1,0 +1,284 @@
+--- a/src/components/GlassBadge.vue
++++ b/src/components/GlassBadge.vue
+@@ -110,10 +110,13 @@
+                 snap.at = now
+                 const sw = Math.max(1, Math.round(W / 4))
+                 const sh = Math.max(1, Math.round(H / 4))
+-                snap.small.width = sw
+-                snap.small.height = sh
++                if (snap.small.width !== sw) snap.small.width = sw
++                if (snap.small.height !== sh) snap.small.height = sh
+                 const sc = snap.small.getContext('2d')
+                 if (sc) {
++                  // Reuse the thumbnail without carrying over clipping or stale pixels.
++                  if (sc.reset) sc.reset()
++                  else snap.small.width = sw
+                   sc.setTransform(dpr / 4, 0, 0, dpr / 4, (padX * dpr) / 4, (padTop * dpr) / 4)
+                   sc.fillStyle = rgbCss(surface)
+                   sc.fillRect(-padX, -padTop, W, H)
+--- a/src/components/GlassCheckbox.vue
++++ b/src/components/GlassCheckbox.vue
+@@ -57,7 +57,12 @@
+     }
+
+ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
+-  const { width, height, unit } = dimensions.value
++  const { width, height, unit, radius } = dimensions.value
++  const { swell } = props
++  const rest = { w: BOX * CAP, h: BOX * CAP }
++  const held = { w: rest.w * swell, h: rest.h * swell }
++  const scaled = scaleOptics(sliderOptics, held.w / 120)
++  const optics = { ...scaled, restRefraction: scaled.refraction * REST_BEND, cornerRadius: radius * CAP * swell }
+   return {
+     width, height, unit, cursorLight: true,
+     step(dt, reduced) {
+@@ -72,8 +77,8 @@
+       return a || b
+     },
+     draw(begin, tokens) {
+-      const { box, radius, unit } = dimensions.value
+-      const { color, swell } = props
++      const { box } = dimensions.value
++      const { color } = props
+       const s = sim
+       const x = MARGIN.x * unit
+       const y = MARGIN.top * unit
+@@ -96,9 +101,7 @@
+         drawMark(bg, p, x + box / 2, y + box / 2, box)
+         bg.restore()
+       }
+-      const scaled = scaleOptics(sliderOptics, (BOX * CAP * swell) / 120)
+-      const o = { ...scaled, restRefraction: scaled.refraction * REST_BEND, cornerRadius: radius * CAP * swell }
+-      const lens = pressedLens(s.press.x, { w: BOX * CAP, h: BOX * CAP }, { w: BOX * CAP * swell, h: BOX * CAP * swell }, 0, o)
++      const lens = pressedLens(s.press.x, rest, held, 0, optics)
+       lens.radius = radius * (lens.hy / (BOX / 2))
+       return { ...lens, x: MARGIN.x + BOX / 2, y: MARGIN.top + BOX / 2, stretchX: 1, stretchY: 1, shiftX: 0 }
+     },
+--- a/src/components/GlassSlider.vue
++++ b/src/components/GlassSlider.vue
+@@ -74,7 +74,6 @@
+ function glassCenter() {
+   const { length, scale, optics, held } = layout.value
+   const lens = pressedLens(sim.press.x, REST, held, props.restFrost, optics)
+-  // Without a running renderer the springs do not advance. Hit-test the visible thumb.
+   if (!ready.value) return { lens, x: Math.min(length - REST.w / 2, Math.max(REST.w / 2, fraction.value * length)) }
+   const pc = saturate(sim.press.x)
+   const inset = lens.hx * (1 - 0.44 * pc)
+@@ -174,17 +173,22 @@
+
+ const onPointerDown = (e: PointerEvent) => {
+   if (props.disabled || e.button !== 0 || drag) return
+-  const { areaW, unit } = layout.value
++  const { areaW, unit, length } = layout.value
+   if (!areaW) return
+   const before = current.value
+   const track = e.currentTarget as HTMLElement
+   track.setPointerCapture(e.pointerId)
+   sim.pressed = true
+   const x = localX(e)
+-  const { lens, x: gx } = glassCenter()
++  // At rest only the thumb bounds matter. Compute the full optics once,
++  // when painting. During a reversal hit-test the moving glass instead.
++  const moving = ready.value && sim.press.x !== 0 ? glassCenter() : null
++  const half = moving?.lens.hx ?? REST.w / 2
++  const position = ready.value ? sim.value.x : fraction.value
++  const gx = moving?.x ?? Math.min(length - half, Math.max(half, position * length))
+   let start = fraction.value
+   // Clicked the track rather than the glass: jump there, then drag relative to it.
+-  const jump = Math.abs(x / unit - gx) > lens.hx + 8
++  const jump = Math.abs(x / unit - gx) > half + 8
+   if (jump) {
+     start = x / areaW
+     setFraction(start)
+--- a/src/components/upstream/controls/glass/runtime.ts
++++ b/src/components/upstream/controls/glass/runtime.ts
+@@ -479,7 +479,11 @@
+   return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+ }
+
+-function setVec3(u: Vec3, hex: string) {
++// Each uniform owns its color vector. Avoid parsing three unchanged CSS
++// colors on every spring step without retaining an unbounded color palette.
++function setVec3(u: Vec3 & { hex?: string }, hex: string) {
++  if (u.hex === hex) return
++  u.hex = hex
+   const [r, g, b] = hexToRgb(hex)
+   u[0] = r
+   u[1] = g
+@@ -965,7 +969,9 @@
+     const area = redrawArea(v, change, fixedShadow)
+     const track = v.backdrop
+     let limit = 1000
+-    if (track?.kind === 'slider') {
++    // The check mark and its fill share a level-zero background at common
++    // sizes. Larger boxes and higher DPRs still need the sampled mip levels.
++    if (track?.kind === 'slider' || track?.kind === 'checkbox') {
+       const lod = Math.max(u.blurC, u.blurE) + u.blurShift
+       if (Number.isFinite(lod)) limit = Math.min(1000, Math.max(0, Math.ceil(lod + 0.001)))
+     }
+@@ -974,7 +980,7 @@
+     if (entry) {
+       const first = 'view' in entry ? entry.view : entry
+       if (!first.bgTex || !first.bgCanvas) return
+-      if (track?.kind === 'slider') first.sharedMipLimit = Math.max(first.sharedMipLimit ?? 0, limit)
++      if (limit !== 1000) first.sharedMipLimit = Math.max(first.sharedMipLimit ?? 0, limit)
+       if ((first.mipLimit ?? 1000) < limit) {
+         // A resting slider can need a deeper blur than the pressed owner.
+         updateBackdrop(first.bgTex, first.bgCanvas, null, limit, first.mipLimit ?? 1000)
+--- a/src/components/upstream/engine.ts
++++ b/src/components/upstream/engine.ts
+@@ -2888,13 +2888,16 @@
+     }
+   }
+
+-  const releaseShared = () => {
++  const resetLayers = () => {
+     for (const l of layersOf.values()) {
+       l.back.canvas.width = 0
+       if (l.front) l.front.canvas.width = 0
+     }
+     layersOf.clear()
+-    for (const c of [strip.canvas, around.canvas, glance]) c.width = c.height = 0
++    for (const c of [strip.canvas, front.canvas, around.canvas, glance]) c.width = c.height = 0
++  }
++  const releaseShared = () => {
++    resetLayers()
+     if (dead) return
+     freeFrost()
+     initialW = initialH = 0
+@@ -3311,6 +3314,25 @@
+     const [under, over] = [stackOf(a.host), stackOf(b.host)]
+     out.push((under !== over ? over > under : a.host.compareDocumentPosition(b.host) & Node.DOCUMENT_POSITION_FOLLOWING) ? 1 : 0, join)
+   }
++  // A broken view must not abort the shared frame. Retry on the next
++  // invalidation, without scheduling a loop for a permanently broken painter.
++  const failures = new WeakMap<GlassView, number>()
++  const failed = (v: GlassView, error: unknown) => {
++    if (!failures.has(v)) console.error('[liquid-glass] Could not draw a glass view', error)
++    failures.set(v, frameId)
++    forgetPictures(v)
++  }
++  // Buttons are measured together before drawing. A failed measurement
++  // excludes this button from cohesion without clearing its displayed frame.
++  const buttonLens = (v: GlassView, refresh: boolean) => {
++    if (failures.get(v) === frameId) return null
++    try {
++      return v.lens(refresh)
++    } catch (error) {
++      failed(v, error)
++      return null
++    }
++  }
+   /**
+    * Measures every button on screen and works out each one's neighbours. `lensOf` holds the lenses
+    * already read this frame; any other is read now. Returns the views whose neighbours (as their
+@@ -3323,7 +3345,7 @@
+       if (v.button !== true || !v.visible) continue
+       showing.add(v)
+       let m = lensOf.get(v)
+-      if (m === undefined) lensOf.set(v, (m = v.lens(false)))
++      if (m === undefined) lensOf.set(v, (m = buttonLens(v, false)))
+       const at = measure(v, m)
+       if (at) pool.push(at)
+     }
+@@ -3481,6 +3503,19 @@
+    * `lightOnly`: only the light moved; the page's picture is kept too while the pointer is not near (POINTER_NEAR).
+    */
+   const draw = (v: GlassView, refresh: boolean, repaint: boolean, read?: GlassLens | null, kept = false, lightOnly = false) => {
++    if (failures.get(v) === frameId) return
++    try {
++      paintView(v, refresh, repaint, read, kept, lightOnly)
++    } catch (error) {
++      // A painter may have left clipping, transforms or unreadable pixels
++      // in a shared layer. Reset scratch storage only, not healthy views.
++      gl.disable(gl.SCISSOR_TEST)
++      gl.bindFramebuffer(gl.FRAMEBUFFER, null)
++      resetLayers()
++      failed(v, error)
++    }
++  }
++  const paintView = (v: GlassView, refresh: boolean, repaint: boolean, read?: GlassLens | null, kept = false, lightOnly = false) => {
+     const m = read !== undefined ? read : v.lens(refresh)
+     let on = shown.get(v)
+     if (!on) shown.set(v, (on = { sent: [], box: '' }))
+@@ -4142,7 +4177,13 @@
+     let regroup = meltsChanged
+     meltsChanged = false
+     for (const v of views) {
+-      const stepped = v.step(dt, still, elapsed)
++      let stepped: boolean
++      try {
++        stepped = v.step(dt, still, elapsed)
++      } catch (error) {
++        failed(v, error)
++        continue
++      }
+       // After the view's own springs: its `grow` is this frame's.
+       const pulled = stepPull(v, dt, still)
+       const moving = stepped || pulled
+@@ -4190,7 +4231,7 @@
+     }
+     if (melting && (due.length || regroup)) {
+       const lensOf = new Map<GlassView, GlassLens | null>()
+-      for (const d of due) lensOf.set(d.v, d.v.lens(d.refresh))
++      for (const d of due) lensOf.set(d.v, buttonLens(d.v, d.refresh))
+       const { changed, regrouped } = cohere(lensOf)
+       // A button whose neighbours moved is drawn again too; one that melts into other glass now (or
+       // no longer) paints what lies behind it again, leaving that glass out (or taking it back in).
+--- a/src/site/ChangelogView.vue
++++ b/src/site/ChangelogView.vue
+@@ -53,6 +53,15 @@
+       { path: '/components/accordion#examples', label: ['查看手风琴示例', 'View Accordion examples'] },
+     ] : [],
+   })),
++  {
++    date: '2026-12-28',
++    title: ['待发布 · 隔离单个玻璃视图的绘制异常', 'Upcoming · Isolate glass rendering errors'],
++    description: [
++      '共享渲染器中，一个视图的动画更新或绘制出错时，其他视图可以继续更新。出错的视图在下次需要重绘时重试。',
++      'If one view fails during animation or drawing, the shared renderer continues updating other views. The affected view retries on its next redraw.',
++    ],
++    link: { path: '/components/button', label: ['查看玻璃按钮', 'View glass buttons'] },
++  },
+   {
+     date: '2026-12-27',
+     title: ['待发布 · 官网首屏预渲染', 'Upcoming · Prerendered website pages'],
+--- a/src/site/component-updates.ts
++++ b/src/site/component-updates.ts
+@@ -16,6 +16,36 @@
+ // One record per component change, shared by the component docs and the site changelog.
+ export const componentUpdates: readonly ComponentUpdate[] = [
+   {
++    component: 'checkbox',
++    version: 'unreleased',
++    date: '2026-12-28',
++    title: ['减少复选框联动时的绘制工作', 'Less rendering work for linked checkboxes'],
++    description: [
++      '勾选动画只生成当前尺寸和像素密度需要的纹理层级。多个复选框同时切换时，仍可共用相同的背景。',
++      'Checkbox animations generate only the texture levels needed for their size and pixel density. Linked checkboxes can still share matching backgrounds.',
++    ],
++  },
++  {
++    component: 'slider',
++    version: 'unreleased',
++    date: '2026-12-28',
++    title: ['简化滑块按压判断', 'Simpler hit testing for resting sliders'],
++    description: [
++      '按下静止的滑块时，直接按滑块的范围判断是否开始拖动。回弹途中再次按下时，仍跟随移动中的玻璃位置。',
++      'A resting slider uses its thumb bounds to start a drag. Pressing again during a rebound still follows the moving glass.',
++    ],
++  },
++  {
++    component: 'badge',
++    version: 'unreleased',
++    date: '2026-12-28',
++    title: ['滚动徽章复用背景画布', 'Reuse the scrolling badge backdrop'],
++    description: [
++      '尺寸不变时，徽章刷新背景会复用原有画布。长时间离屏后仍会释放缩略图，回到屏幕时重新绘制。',
++      'A badge reuses its backdrop canvas while its size stays the same. After a long absence it releases the thumbnail and draws a new one on return.',
++    ],
++  },
++  {
+     component: 'slider',
+     version: 'unreleased',
+     date: '2026-12-27',

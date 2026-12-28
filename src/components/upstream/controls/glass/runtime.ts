@@ -290,6 +290,8 @@ layout( std140 ) uniform Lens {
 uniform sampler2D uBack;
 uniform sampler2D uFront;
 
+uniform highp usampler2D uGrid;
+uniform ivec2 uOrigin;
 in vec2 vUv;
 out vec4 outColor;
 
@@ -355,9 +357,10 @@ float keep;
 vec4 col;
 
 void main() {
-  px = ( vec2( vUv.x, ( 1.0 - vUv.y ) ) * uSize );
+  vec2 uv = uOrigin == ivec2(0) ? vUv : uintBitsToFloat(texelFetch(uGrid, ivec2(gl_FragCoord.xy) - uOrigin, 0).xy);
+  px = ( vec2( uv.x, ( 1.0 - uv.y ) ) * uSize );
   p = ( px / vec2( uUnit ) );
-  st = vec2( vUv.x, vUv.y );
+  st = uv;
   stBack = st;
   baseTexel = texture( uBack, stBack );
   base = baseTexel;
@@ -446,7 +449,7 @@ void main() {
   mask = ( smoothstep( aa, ( - aa ), dist ) * uLensOn );
 
   // Foreground layer on top (optionally hidden inside the clear lens)
-  stFg = vec2( vUv.x, vUv.y );
+  stFg = uv;
   stFront = stFg;
   fgTexel = texture( uFront, stFront );
   fg = ( fgTexel * vec4( ( 1.0 - ( ( mask * ( 1.0 - uFrost ) ) * uFgHide ) ) ) );
@@ -479,7 +482,11 @@ function themeOf(el: HTMLElement): GlassThemeName {
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 }
 
-function setVec3(u: Vec3, hex: string) {
+// Each uniform owns its color vector. Avoid parsing three unchanged CSS
+// colors on every spring step without retaining an unbounded color palette.
+function setVec3(u: Vec3 & { hex?: string }, hex: string) {
+  if (u.hex === hex) return
+  u.hex = hex
   const [r, g, b] = hexToRgb(hex)
   u[0] = r
   u[1] = g
@@ -515,6 +522,16 @@ async function createRuntime() {
   const maxTransfers = 2
   let draws = 0
   let busy = false
+  // The grid stores the exact UV interpolants of the original two triangles.
+  // Calculating them from gl_FragCoord instead changes rounding at the rim.
+  let gridProgram: WebGLProgram | null = null
+  let gridReady: ReturnType<typeof linkWhenReady> | undefined
+  let gridDisabled = false
+  let gridUsed = false
+  let shifted = false
+  let activeProgram: WebGLProgram
+  let grid: { texture: WebGLTexture; w: number; h: number } | undefined
+  let origin: WebGLUniformLocation | null
   let glW = 0
   let glH = 0
   /** Where each member of the Lens block starts, in floats, and the block as it is sent. */
@@ -529,17 +546,25 @@ async function createRuntime() {
   /** False between a lost context and its return: nothing is drawn. */
   let alive = false
 
-  /** The program, the quad and the state every draw shares. Again after a lost context comes back. */
-  function setUp() {
-    const compile = (type: number, src: string) => {
-      const sh = gl.createShader(type)!
+  function compile(type: number, src: string) {
+    const sh = gl.createShader(type)
+    if (sh) {
       gl.shaderSource(sh, src)
       gl.compileShader(sh)
-      return sh
     }
+    return sh
+  }
+
+  function setUp() {
     const vs = compile(gl.VERTEX_SHADER, VERTEX)
     const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT)
-    const program = gl.createProgram()!
+    const program = gl.createProgram()
+    if (!vs || !fs || !program) {
+      gl.deleteShader(vs)
+      gl.deleteShader(fs)
+      gl.deleteProgram(program)
+      return () => null
+    }
     gl.attachShader(program, vs)
     gl.attachShader(program, fs)
     gl.bindAttribLocation(program, 0, 'aPos')
@@ -559,6 +584,9 @@ async function createRuntime() {
       return null
     }
     gl.useProgram(program)
+    activeProgram = program
+    gl.uniform1i(gl.getUniformLocation(program, 'uGrid'), 2)
+    origin = gl.getUniformLocation(program, 'uOrigin')
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
     gl.bufferData(gl.ARRAY_BUFFER, QUAD, gl.STATIC_DRAW)
     gl.enableVertexAttribArray(0)
@@ -643,6 +671,12 @@ async function createRuntime() {
     e.preventDefault()
     dragOrigin = undefined
     linking = null
+    grid = undefined
+    gridUsed = shifted = gridDisabled = false
+    gridReady = undefined
+    gridProgram = null
+    retire.clear()
+    queued.length = batchX = batchY = rowHeight = 0
     alive = false
     clearTimeout(goneTimer)
     goneTimer = window.setTimeout(showFallback, GONE_AFTER)
@@ -742,7 +776,7 @@ async function createRuntime() {
   // A captured drag already measures the track before updating the model.
   // Sample the light in the same coordinate space, before thumb and label
   // updates invalidate layout. Never reuse the sample on a later tick.
-  let dragOrigin: { canvas: HTMLCanvasElement; rect: DOMRect } | undefined
+  let dragOrigin: { view: View; canvas: HTMLCanvasElement; rect: DOMRect } | undefined
   const lightRect = (v: View) => dragOrigin?.canvas === v.canvas ? dragOrigin.rect : v.canvas.getBoundingClientRect()
   window.addEventListener(
     'pointermove',
@@ -965,7 +999,9 @@ async function createRuntime() {
     const area = redrawArea(v, change, fixedShadow)
     const track = v.backdrop
     let limit = 1000
-    if (track?.kind === 'slider') {
+    // The check mark and its fill share a level-zero background at common
+    // sizes. Larger boxes and higher DPRs still need the sampled mip levels.
+    if (track?.kind === 'slider' || track?.kind === 'checkbox') {
       const lod = Math.max(u.blurC, u.blurE) + u.blurShift
       if (Number.isFinite(lod)) limit = Math.min(1000, Math.max(0, Math.ceil(lod + 0.001)))
     }
@@ -974,7 +1010,7 @@ async function createRuntime() {
     if (entry) {
       const first = 'view' in entry ? entry.view : entry
       if (!first.bgTex || !first.bgCanvas) return
-      if (track?.kind === 'slider') first.sharedMipLimit = Math.max(first.sharedMipLimit ?? 0, limit)
+      if (limit !== 1000) first.sharedMipLimit = Math.max(first.sharedMipLimit ?? 0, limit)
       if ((first.mipLimit ?? 1000) < limit) {
         // A resting slider can need a deeper blur than the pressed owner.
         updateBackdrop(first.bgTex, first.bgCanvas, null, limit, first.mipLimit ?? 1000)
@@ -982,9 +1018,10 @@ async function createRuntime() {
       }
       if ('view' in entry && sameLens(entry.uniforms, block, u.lightMix === 0 ? at.uLightDir : undefined)) {
         // The source canvas is complete, even after a partial update.
-        copy(v, entry.output, 0, area)
+        if (queued.length && queued.some(q => q.view.canvas === entry.output)) flushBatch()
+        copy(v, entry.output, area)
       } else {
-        draw(v, first.bgTex, area)
+        draw(v, first.bgTex, area, track?.kind === 'slider')
         // If the first control is pressed, the other controls can still
         // share their unlit output. The texture owner does not change.
         if ('view' in entry && u.lightMix === 0 && u.light[3] === 0) {
@@ -1015,7 +1052,7 @@ async function createRuntime() {
     }
   }
 
-  function copy(v: View, source: CanvasImageSource, offset: number, area?: Rect) {
+  function copy(v: View, source: CanvasImageSource, area?: Rect, sourceX?: number, sourceY?: number) {
     const x = area?.left ?? 0
     const y = area?.top ?? 0
     const width = (area?.right ?? v.devW) - x
@@ -1023,10 +1060,103 @@ async function createRuntime() {
     // Discard the old image only when the patch covers all its content.
     if (area?.coversContent) v.ctx.clearRect(0, 0, v.devW, v.devH)
     else v.ctx.clearRect(x, y, width, height)
-    v.ctx.drawImage(source, x, offset + y, width, height, x, y, width, height)
+    v.ctx.drawImage(source, sourceX ?? x, sourceY ?? y, width, height, x, y, width, height)
   }
 
-  function draw(v: View, texture: WebGLTexture, area?: Rect) {
+  // Relocate only the changed rectangle. Align viewport offsets to even
+  // pixels to preserve the fragment pairs used for lens edge derivatives.
+  const queued: { view: View; area: Rect; x: number; y: number }[] = []
+  let batchX = 0, batchY = 0, rowHeight = 0
+
+  // Only linked sliders pay for the grid, and only when the batch is
+  // busy. Leave the normal path live while this tiny pass links.
+  function prepareGrid() {
+    const vs = compile(gl.VERTEX_SHADER, VERTEX)
+    const fs = compile(gl.FRAGMENT_SHADER, `#version 300 es
+precision highp float;
+in vec2 vUv;
+layout(location = 0) out highp uvec2 coords;
+void main() { coords = floatBitsToUint(vUv); }
+`)
+    const program = gl.createProgram()
+    if (vs && fs && program) {
+      gl.attachShader(program, vs)
+      gl.attachShader(program, fs)
+      gl.bindAttribLocation(program, 0, 'aPos')
+      gl.bindAttribLocation(program, 1, 'aUv')
+      gridReady = linkWhenReady(gl, program)
+      gridProgram = program
+    } else {
+      gl.deleteProgram(program)
+      gridDisabled = true
+    }
+    gl.deleteShader(vs)
+    gl.deleteShader(fs)
+  }
+
+  function releaseGrid() {
+    if (grid) gl.deleteTexture(grid.texture)
+    grid = undefined
+  }
+  const retire = offscreenQueue<null>(releaseGrid)
+  function coordinates(v: View) {
+    // RG32UI uses twice as much space per pixel as RGBA8. Keep the same
+    // 2 MiB ceiling and never allocate a second grid for a different size.
+    const { devW: w, devH: h } = v
+    if (gridDisabled || w * h > pixelBudget / 2) return false
+    if (grid) return grid.w === w && grid.h === h
+    if (!gridProgram) {
+      prepareGrid()
+      return false
+    }
+    if (gridReady && !gridReady()) return false
+    if (gridReady) {
+      gridReady = undefined
+      if (!gl.getProgramParameter(gridProgram, gl.LINK_STATUS)) {
+        gl.deleteProgram(gridProgram)
+        gridProgram = null
+        gridDisabled = true
+        return false
+      }
+    }
+    const texture = gl.createTexture()
+    const frame = gl.createFramebuffer()
+    if (frame && texture) {
+      gl.activeTexture(gl.TEXTURE2)
+      gl.bindTexture(gl.TEXTURE_2D, texture)
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RG32UI, w, h)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST)
+      gl.activeTexture(gl.TEXTURE0)
+      gl.bindFramebuffer(gl.FRAMEBUFFER, frame)
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0)
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE) {
+        gl.viewport(0, 0, w, h)
+        gl.useProgram(gridProgram)
+        gl.drawArrays(gl.TRIANGLES, 0, 6)
+        gl.useProgram(activeProgram)
+        grid = { texture, w, h }
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+    }
+    gl.deleteFramebuffer(frame)
+    if (!grid) {
+      gl.deleteTexture(texture)
+      gridDisabled = true
+      return false
+    }
+    return true
+  }
+
+  function flushBatch() {
+    for (const q of queued) copy(q.view, glCanvas, q.area, q.x, glH - q.y - (q.area.bottom - q.area.top))
+    queued.length = batchX = batchY = rowHeight = 0
+  }
+
+  function draw(v: View, texture: WebGLTexture, area?: Rect, linked = false) {
+    const batch = linked && area && busy && views.size >= 3 && dragOrigin?.canvas !== v.canvas &&
+      v.devW <= glW && v.devH <= glH && coordinates(v)
+    if (!batch && queued.length) flushBatch()
     // The shared buffer only grows. Keep the GL origin fixed when another
     // control grows it by an odd number of rows: moving the viewport by one
     // row changes the fragment pairs used for fwidth at the glass edge.
@@ -1034,13 +1164,38 @@ async function createRuntime() {
       if (glW < v.devW) glW = glCanvas.width = v.devW
       if (glH < v.devH) glH = glCanvas.height = v.devH
     }
-    gl.viewport(0, 0, v.devW, v.devH)
+    let dx = 0, dy = 0
+    if (batch && area) {
+      const left = area.left, bottom = v.devH - area.bottom
+      const w = area.right - left, h = area.bottom - area.top
+      const align = (n: number, origin: number) => n + ((origin - n) & 1)
+      if (align(batchX, left) + w > glW) {
+        batchY += rowHeight
+        batchX = rowHeight = 0
+      }
+      if (align(batchY, bottom) + h > glH) flushBatch()
+      const x = align(batchX, left), y = align(batchY, bottom)
+      dx = x - left
+      dy = y - bottom
+      gridUsed = true
+      queued.push({ view: v, area, x, y })
+      batchX = x + w
+      rowHeight = Math.max(rowHeight, y - batchY + h)
+    }
+    if (batch || shifted) {
+      gl.uniform2i(origin, dx, dy)
+      shifted = dx !== 0 || dy !== 0
+    }
+    gl.viewport(dx, dy, v.devW, v.devH)
     gl.activeTexture(gl.TEXTURE0)
     gl.bindTexture(gl.TEXTURE_2D, texture)
-    gl.bufferSubData(gl.UNIFORM_BUFFER, 0, block)
+    // Several draws now share a single render pass. Give each packed
+    // draw its own uniform storage or later lights can leak into its rim.
+    if (batch) gl.bufferData(gl.UNIFORM_BUFFER, block, gl.STREAM_DRAW)
+    else gl.bufferSubData(gl.UNIFORM_BUFFER, 0, block)
     if (area) {
       gl.enable(gl.SCISSOR_TEST)
-      gl.scissor(area.left, v.devH - area.bottom, area.right - area.left, area.bottom - area.top)
+      gl.scissor(dx + area.left, dy + v.devH - area.bottom, area.right - area.left, area.bottom - area.top)
     }
     gl.drawArrays(gl.TRIANGLES, 0, 6)
     if (area) gl.disable(gl.SCISSOR_TEST)
@@ -1048,6 +1203,7 @@ async function createRuntime() {
     // overwritten. The scissor covers every pixel read from the new buffer.
     let image: ImageBitmap | undefined
     draws++
+    if (batch) return
     if (transfer && !busy && draws <= maxTransfers && glW * glH <= remaining && 'transferToImageBitmap' in glCanvas) {
       try {
         image = glCanvas.transferToImageBitmap()
@@ -1057,7 +1213,7 @@ async function createRuntime() {
       }
     }
     try {
-      copy(v, image ?? glCanvas, glH - v.devH, area)
+      copy(v, image ?? glCanvas, area, undefined, glH - v.devH + (area?.top ?? 0))
     } finally {
       image?.close()
     }
@@ -1191,7 +1347,11 @@ async function createRuntime() {
     let running = pointer.mix !== mixTarget
     tracks.length = 0
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    for (const v of views) {
+    // A captured drag gets the first draw, even when the active thumb
+    // is the last member of a linked group. Keep Set order for the rest.
+    const first = dragOrigin?.view
+    for (let pass = first ? 0 : 1; pass < 2; pass++) for (const v of views) {
+      if (pass === 0 ? v !== first : v === first) continue
       if (v.pressPainted) {
         v.pressPainted = false
         // This frame's first step was already copied by paintPress.
@@ -1224,6 +1384,12 @@ async function createRuntime() {
     for (const v of highlights) {
       const spec = v.spec()
       if (aimLight(v, spec)) relightView(v, spec)
+    }
+    if (queued.length) flushBatch()
+    if (grid) {
+      if (running && gridUsed) retire.cancel(null)
+      else retire.defer(null)
+      gridUsed = false
     }
     highlights.length = 0
     dragOrigin = undefined
@@ -1278,7 +1444,7 @@ async function createRuntime() {
               wake()
               return
             }
-            if (event.type === 'pointermove') dragOrigin = { canvas, rect: canvas.getBoundingClientRect() }
+            if (event.type === 'pointermove') dragOrigin = { view, canvas, rect: canvas.getBoundingClientRect() }
           }
           view.dirty = true
           wake()
@@ -1287,6 +1453,10 @@ async function createRuntime() {
         dispose: () => {
           if (dragOrigin?.canvas === canvas) dragOrigin = undefined
           views.delete(view)
+          if (!views.size) {
+            retire.clear()
+            releaseGrid()
+          }
           io.unobserve(canvas)
           offscreen.cancel(view)
           releaseBackdrop(view)
