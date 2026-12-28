@@ -1,34 +1,46 @@
-// Fail the site build when the Vite output cannot be opened as a single-page app.
-//
-// The server serves this index at each site route. The base URL keeps relative assets
-// resolvable there, including when visitors open or reload a nested route.
-import { existsSync, readFileSync } from 'node:fs'
-import { join, dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
+// The independently generated Markdown files enumerate every catalog entry.
+// Checking only the HTML that happened to be emitted would miss absent pages.
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
-const indexPath = join(root, 'index.html')
-if (!existsSync(indexPath)) {
-  console.error(`[verify-static-build] No dist/index.html. The site build did not emit a page.`)
+const root = join(import.meta.dirname, '..', 'dist')
+const components = readdirSync(join(root, 'agent/components')).filter(file => file.endsWith('.md'))
+if (!components.length) throw new Error('[verify-static-build] Missing component documentation.')
+const routes = [
+  '/', '/components', '/playground', '/perf', '/guide', '/guide/introduction', '/guide/ai', '/guide/changelog',
+  ...components.map(file => '/components/' + file.slice(0, -3)),
+]
+const assets = new Set()
+const errors = []
+const hasHeading = body => body.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, '').trim()
+for (const route of routes) {
+  const file = (route === '/' ? 'index' : route.slice(1)) + '.html'
+  const path = join(root, file)
+  const fail = message => errors.push(`dist/${file} — ${message}`)
+  if (!statSync(path, { throwIfNoEntry: false })?.isFile()) {
+    fail('missing page')
+    continue
+  }
+  const html = readFileSync(path, 'utf8')
+  const english = html.match(/<template id="prerender-en"[^>]*>([\s\S]*?)<\/template>/)
+  const app = html.replace(english?.[0] ?? '', '').match(/<div id="app" data-prerender="([^"]+)"[^>]*>([\s\S]*)/)
+  if (app?.[1] !== route || !hasHeading(app[2])) fail('missing or incorrect prerendered route')
+  if (!english || !hasHeading(english[1])) fail('missing English heading')
+  if (!html.includes('<base href="/"')) fail('missing root base URL')
+
+  // The release process prefixes assets with the version directory. The
+  // contents of that directory correspond to the same local dist/ tree.
+  const refs = [...html.matchAll(/<(\w+)\b[^>]*?\s(?:src|href)="((?:\.\/|\/liquidglass-vue\/)[^"]+)"/g)]
+  if (!refs.some(([, tag, ref]) => tag === 'script' && /\.js(?:[?#]|$)/.test(ref))) fail('missing entry script')
+  if (!refs.some(([, tag, ref]) => tag === 'link' && /\.css(?:[?#]|$)/.test(ref))) fail('missing stylesheet')
+  for (const [, , ref] of refs) {
+    const asset = decodeURIComponent(ref.split(/[?#]/)[0]).replace(/^(?:\.\/|\/liquidglass-vue\/[^/]+\/)/, '')
+    if (!statSync(join(root, asset), { throwIfNoEntry: false })?.isFile()) fail(`missing asset ${ref}`)
+    assets.add(asset)
+  }
+}
+if (errors.length) {
+  console.error('[verify-static-build]\n' + errors.join('\n'))
   process.exit(1)
 }
-const html = readFileSync(indexPath, 'utf8')
-if (!html.includes('id="app"')) {
-  console.error('[verify-static-build] dist/index.html has no #app root.')
-  process.exit(1)
-}
-if (!html.includes('<base href="/"')) {
-  console.error('[verify-static-build] Built HTML must resolve relative assets from the site root.')
-  process.exit(1)
-}
-const refs = [...html.matchAll(/\b(?:src|href)="(\.\/[^"]+)"/g)].map((match) => match[1])
-const missing = refs.filter((ref) => !existsSync(join(root, decodeURIComponent(ref.replace(/^\.\//, '').split('?')[0]))))
-if (!refs.some((ref) => ref.endsWith('.js') || ref.includes('.js?'))) {
-  console.error('[verify-static-build] dist/index.html does not reference a built script.')
-  process.exit(1)
-}
-if (missing.length) {
-  console.error('[verify-static-build] Built HTML points at files that were not emitted:\n' + missing.map((ref) => `  - ${ref}`).join('\n'))
-  process.exit(1)
-}
-console.log(`[verify-static-build] index.html and ${refs.length} local asset(s) OK.`)
+console.log(`[verify-static-build] ${routes.length} bilingual pages and ${assets.size} local assets OK.`)

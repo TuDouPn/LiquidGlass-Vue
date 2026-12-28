@@ -1,0 +1,300 @@
+--- a/src/components/GlassSlider.vue
++++ b/src/components/GlassSlider.vue
+@@ -1,9 +1,7 @@
+ <script setup lang="ts">
+ // Liquid Glass UI, MIT. Original track, lens and physics from RangeSlider.tsx at 476bd84.
+-import { Field, FieldLabel } from '@ui-sdk/vue/field'
+-import { Slider, SliderThumb } from '@ui-sdk/vue/slider'
+-import { scrubTo } from '@ui-sdk/core/number'
+-import { computed, ref, watch, type FunctionalComponent } from 'vue'
++import { clamp, decimalsOf, maxOnGrid, numberFormatter, scrubTo, stepBy, stepFromKey } from '@ui-sdk/core/number'
++import { computed, nextTick, ref, useId, watch, type FunctionalComponent } from 'vue'
+ import GlassCounter from './GlassCounter.vue'
+ import { drawTrack, scaleOptics } from './upstream/controls/glass/draw'
+ import { PRESS, pressedLens, sliderOptics, stepSpring, saturate, type Spring } from './upstream/controls/glass/physics'
+@@ -33,6 +31,35 @@
+   pressSpeed: PRESS.omega, pressBounce: 1 - PRESS.zeta,
+ })
+ const current = defineModel<number>({ required: true })
++// A single thumb needs one native range. Keep the SDK's numeric rules,
++// but don't re-render its multi-thumb state tree on every pointer move.
++const inputId = useId()
++const range = computed(() => ({
++  min: props.min, max: props.max, step: props.step > 0 ? props.step : 1,
++  largeStep: (props.max - props.min) / 10,
++}))
++const upper = computed(() => maxOnGrid(range.value))
++const formatter = computed(() => numberFormatter(undefined, {
++  maximumFractionDigits: Math.max(3, decimalsOf(range.value.step)),
++}))
++const bounded = computed(() => clamp(current.value, props.min, props.max))
++function onKeyDown(event: KeyboardEvent) {
++  if (props.disabled || event.defaultPrevented) return
++  const input = event.currentTarget as HTMLInputElement
++  const move = stepFromKey(event, {
++    orientation: 'horizontal',
++    dir: getComputedStyle(input).direction === 'rtl' ? 'rtl' : 'ltr',
++  })
++  if (!move) return
++  event.preventDefault()
++  current.value = stepBy(bounded.value, move, range.value)
++}
++function onInput(event: Event) {
++  const input = event.currentTarget as HTMLInputElement
++  if (!props.disabled) current.value = scrubTo(input.valueAsNumber, range.value).value
++  // Also reconcile a rejected or transformed screen-reader adjustment.
++  void nextTick(() => { input.value = String(bounded.value) })
++}
+ const displayValue = computed(() => current.value === 0 ? 0 : current.value)
+ // Dragging changes the spring target, not the track geometry or lens optics.
+ // Keep it outside layout so useGlassCanvas can retain the view callbacks.
+@@ -74,6 +101,7 @@
+ function glassCenter() {
+   const { length, scale, optics, held } = layout.value
+   const lens = pressedLens(sim.press.x, REST, held, props.restFrost, optics)
++  // Without WebGL, the fallback follows the bound value directly.
+   if (!ready.value) return { lens, x: Math.min(length - REST.w / 2, Math.max(REST.w / 2, fraction.value * length)) }
+   const pc = saturate(sim.press.x)
+   const inset = lens.hx * (1 - 0.44 * pc)
+@@ -164,10 +192,10 @@
+ }, { flush: 'post' })
+
+ const setFraction = (f: number, move?: PointerEvent) => {
+-  const { min, max, step } = props
++  const { min, max } = range.value
+   const raw = min + saturate(f) * (max - min)
+   invalidate(move)
+-  current.value = scrubTo(raw, { min, max, step }).value
++  current.value = scrubTo(raw, range.value).value
+ }
+ const localX = (e: PointerEvent) => e.clientX - (e.currentTarget as HTMLElement).getBoundingClientRect().left
+
+@@ -224,21 +252,17 @@
+ </script>
+
+ <template>
+-  <Field :data-theme="theme" class="flex w-full max-w-md flex-col gap-2">
++  <div data-slot="field" :data-theme="theme" class="flex w-full max-w-md flex-col gap-2">
+     <div v-if="label || showValue" class="flex items-center px-1 text-[13px] font-medium" :class="label ? 'justify-between' : 'justify-end'">
+-      <FieldLabel v-if="label" class="text-neutral-900 dark:text-white">{{ label }}</FieldLabel>
++      <label v-if="label" :for="inputId" class="text-neutral-900 dark:text-white">{{ label }}</label>
+       <GlassCounter v-if="showValue && rollValue" :value="displayValue" follow
+         :format="valueFormat" class="text-neutral-600 dark:text-neutral-400" />
+       <span v-else-if="showValue" class="text-neutral-600 dark:text-neutral-400 tabular-nums">{{ displayValue }}</span>
+     </div>
+-    <Slider v-slot="{ state }" :value="current" :min="min" :max="max" :step="step" :large-step="(max - min) / 10" :name="name" :disabled="disabled"
+-      class="flex items-center gap-4 text-neutral-600 dark:text-neutral-400" @value-change="current = Number($event)">
++    <div role="group" data-slot="slider" data-orientation="horizontal" :data-disabled="disabled ? '' : undefined"
++      class="flex items-center gap-4 text-neutral-600 dark:text-neutral-400">
+       <slot name="start-icon" />
+-      <!-- Pointer input belongs to our track. Keep the native range,
+-           keyboard handling and form binding on the SDK thumb. -->
+-      <div data-slot="slider-track" :data-orientation="state.orientation"
+-        :data-disabled="state.disabled ? '' : undefined" :data-dragging="state.dragging ? '' : undefined"
+-        v-memo="[trackUnit, state.disabled, state.dragging, state.orientation]"
++      <div data-slot="slider-track" data-orientation="horizontal" :data-disabled="disabled ? '' : undefined"
+         @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp"
+         class="relative flex-1 cursor-grab touch-pan-y [-webkit-tap-highlight-color:transparent] rounded-full select-none active:cursor-grabbing has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#3291FF]"
+         :style="{ height: areaH + 'px' }">
+@@ -256,9 +280,17 @@
+         <canvas ref="canvasRef" width="0" height="0" aria-hidden="true" class="pointer-events-none absolute"
+           :style="{ left: -MARGIN.x * trackUnit + 'px', top: areaH / 2 - MARGIN.top * trackUnit + 'px',
+             height: (MARGIN.top + MARGIN.bottom) * trackUnit + 'px' }" />
+-        <SliderThumb class="pointer-events-none size-px" />
++        <div data-slot="slider-thumb" data-index="0" data-orientation="horizontal" class="pointer-events-none absolute size-px"
++          :style="{ insetInline: `calc(${fraction * 100}% - 50%) calc(50% - ${fraction * 100}%)`, marginInline: 'auto', top: '50%', translate: '0 -50%' }">
++          <input :id="inputId" data-slot="slider-thumb-input" role="slider" type="range" aria-orientation="horizontal"
++            :min="min" :max="upper" :step="range.step" :disabled="disabled" :value="bounded"
++            :defaultValue="bounded" :aria-valuetext="formatter.format(bounded)"
++            style="position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;pointer-events:none"
++            @keydown="onKeyDown" @input="onInput" />
++        </div>
+       </div>
+       <slot name="end-icon" />
+-    </Slider>
+-  </Field>
++      <input v-if="name" type="hidden" :name="name" :disabled="disabled" :value="bounded" />
++    </div>
++  </div>
+ </template>
+--- a/src/components/upstream/controls/glass/runtime.ts
++++ b/src/components/upstream/controls/glass/runtime.ts
+@@ -647,6 +647,7 @@
+     e.preventDefault()
+     dragOrigin = undefined
+     linking = null
++    clearBatch()
+     alive = false
+     clearTimeout(goneTimer)
+     goneTimer = window.setTimeout(showFallback, GONE_AFTER)
+@@ -658,6 +659,7 @@
+       v.backdrop = v.privateBackdrop = v.previousLens = undefined
+       v.dirty = true
+     }
++    batchDisabled = false
+     glW = glCanvas.width
+     glH = glCanvas.height
+     clearTimeout(goneTimer)
+@@ -988,9 +990,10 @@
+       }
+       if ('view' in entry && sameLens(entry.uniforms, block, u.lightMix === 0 ? at.uLightDir : undefined)) {
+         // The source canvas is complete, even after a partial update.
+-        copy(v, entry.output, 0, area)
++        if (queued.length && queued.some(q => q.view.canvas === entry.output)) flushBatch()
++        copy(v, entry.output, area)
+       } else {
+-        draw(v, first.bgTex, area)
++        draw(v, first.bgTex, area, track?.kind === 'slider')
+         // If the first control is pressed, the other controls can still
+         // share their unlit output. The texture owner does not change.
+         if ('view' in entry && u.lightMix === 0 && u.light[3] === 0) {
+@@ -1021,7 +1024,7 @@
+     }
+   }
+
+-  function copy(v: View, source: CanvasImageSource, offset: number, area?: Rect) {
++  function copy(v: View, source: CanvasImageSource, area?: Rect, sourceX?: number, sourceY?: number) {
+     const x = area?.left ?? 0
+     const y = area?.top ?? 0
+     const width = (area?.right ?? v.devW) - x
+@@ -1029,10 +1032,65 @@
+     // Discard the old image only when the patch covers all its content.
+     if (area?.coversContent) v.ctx.clearRect(0, 0, v.devW, v.devH)
+     else v.ctx.clearRect(x, y, width, height)
+-    v.ctx.drawImage(source, x, offset + y, width, height, x, y, width, height)
+-  }
+-
+-  function draw(v: View, texture: WebGLTexture, area?: Rect) {
++    v.ctx.drawImage(source, sourceX ?? x, sourceY ?? y, width, height, x, y, width, height)
++  }
++
++  // Pack linked sliders' dirty regions into one source image. As in
++  // upstream 4.0.7, draw at the original origin first: moving the viewport
++  // can change edge derivatives. The first slider still presents immediately.
++  const queued: { view: View; area: Rect; x: number; y: number }[] = []
++  let scratch: { frame: WebGLFramebuffer; color: WebGLRenderbuffer; w: number; h: number } | undefined
++  let batchX = 0, batchY = 0, rowHeight = 0
++  let batchDisabled = false
++  const retire = offscreenQueue<null>(clearBatch)
++  let batchUsed = false
++  function clearBatch() {
++    if (scratch) {
++      gl.deleteFramebuffer(scratch.frame)
++      gl.deleteRenderbuffer(scratch.color)
++      scratch = undefined
++    }
++    queued.length = batchX = batchY = rowHeight = 0
++    batchUsed = false
++  }
++
++  function beginBatch() {
++    if (batchDisabled || glW * glH > pixelBudget) return false
++    if (!scratch || scratch.w !== glW || scratch.h !== glH) {
++      clearBatch()
++      const frame = gl.createFramebuffer()
++      const color = gl.createRenderbuffer()
++      if (frame && color) {
++        gl.bindFramebuffer(gl.FRAMEBUFFER, frame)
++        gl.bindRenderbuffer(gl.RENDERBUFFER, color)
++        gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA8, glW, glH)
++        gl.bindRenderbuffer(gl.RENDERBUFFER, null)
++        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, color)
++        if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE) {
++          scratch = { frame, color, w: glW, h: glH }
++          return true
++        }
++        gl.bindFramebuffer(gl.FRAMEBUFFER, null)
++      }
++      gl.deleteFramebuffer(frame)
++      gl.deleteRenderbuffer(color)
++      batchDisabled = true
++      return false
++    }
++    gl.bindFramebuffer(gl.FRAMEBUFFER, scratch.frame)
++    return true
++  }
++
++  function flushBatch() {
++    for (const q of queued) copy(q.view, glCanvas, q.area, q.x, glH - q.y - (q.area.bottom - q.area.top))
++    queued.length = batchX = batchY = rowHeight = 0
++  }
++
++  function draw(v: View, texture: WebGLTexture, area?: Rect, linked = false) {
++    const batch = linked && area && busy && views.size >= 3 && dragOrigin?.canvas !== v.canvas &&
++      v.devW <= glW && v.devH <= glH
++    if (!batch && queued.length) flushBatch()
++    const packed = batch && beginBatch()
+     // The shared buffer only grows. Keep the GL origin fixed when another
+     // control grows it by an odd number of rows: moving the viewport by one
+     // row changes the fragment pairs used for fwidth at the glass edge.
+@@ -1049,6 +1107,29 @@
+       gl.scissor(area.left, v.devH - area.bottom, area.right - area.left, area.bottom - area.top)
+     }
+     gl.drawArrays(gl.TRIANGLES, 0, 6)
++    if (packed && area) {
++      const w = area.right - area.left, h = area.bottom - area.top
++      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null)
++      if (batchX + w > glW) {
++        batchY += rowHeight
++        batchX = rowHeight = 0
++      }
++      if (batchY + h > glH) flushBatch()
++      gl.scissor(batchX, batchY, w, h)
++      // A clear invalidates the browser's cached canvas snapshot even
++      // where a blit alone would not invalidate it.
++      if (!queued.length) gl.clear(gl.COLOR_BUFFER_BIT)
++      gl.blitFramebuffer(area.left, v.devH - area.bottom, area.right, v.devH - area.top,
++        batchX, batchY, batchX + w, batchY + h, gl.COLOR_BUFFER_BIT, gl.NEAREST)
++      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, null)
++      gl.disable(gl.SCISSOR_TEST)
++      batchUsed = true
++      queued.push({ view: v, area, x: batchX, y: batchY })
++      batchX += w
++      rowHeight = Math.max(rowHeight, h)
++      draws++
++      return
++    }
+     if (area) gl.disable(gl.SCISSOR_TEST)
+     // A view needs its own immutable frame before the shared surface is
+     // overwritten. The scissor covers every pixel read from the new buffer.
+@@ -1063,7 +1144,7 @@
+       }
+     }
+     try {
+-      copy(v, image ?? glCanvas, glH - v.devH, area)
++      copy(v, image ?? glCanvas, area, undefined, glH - v.devH + (area?.top ?? 0))
+     } finally {
+       image?.close()
+     }
+@@ -1231,6 +1312,12 @@
+       const spec = v.spec()
+       if (aimLight(v, spec)) relightView(v, spec)
+     }
++    if (queued.length) flushBatch()
++    if (scratch) {
++      if (batchUsed && running) retire.cancel(null)
++      else retire.defer(null)
++      batchUsed = false
++    }
+     highlights.length = 0
+     dragOrigin = undefined
+     tracks.length = 0
+--- a/src/site/component-updates.ts
++++ b/src/site/component-updates.ts
+@@ -16,6 +16,16 @@
+ // One record per component change, shared by the component docs and the site changelog.
+ export const componentUpdates: readonly ComponentUpdate[] = [
+   {
++    component: 'slider',
++    version: 'unreleased',
++    date: '2026-12-28',
++    title: ['减少拖动和多滑块联动时的重复绘制', 'Reduce work while dragging linked sliders'],
++    description: [
++      '滑块直接同步原生范围输入和表单值。多个滑块一起移动时，可将不同光照下变化的区域合并复制，保留各自的高光和阴影。',
++      'Sliders sync the native range and form value directly. Linked sliders can copy changed areas together while keeping their individual highlights and shadows.',
++    ],
++  },
++  {
+     component: 'checkbox',
+     version: 'unreleased',
+     date: '2026-12-28',

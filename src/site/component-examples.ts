@@ -1,16 +1,14 @@
 import { defineAsyncComponent, type Component } from 'vue'
-import { formatExample } from './example-code'
-import { locale } from './locale'
 
 const previews = import.meta.glob<Component>('./examples/*.vue', { import: 'default' })
-const sources = import.meta.glob<string>('./examples/*.vue', { query: '?raw', import: 'default', eager: true })
+const sources = import.meta.glob<string>('./examples/*.vue', { query: '?raw', import: 'default' })
 
 // Register individual examples rather than every variant on a component page.
 const surfaceExamples = new Set([
   'button', 'action-button', 'tab-bar', 'tabs', 'thinking-orbs', 'slide-to-confirm',
   'swipe-list', 'card', 'carousel', 'select', 'button-group', 'dropdown-menu',
   'popover', 'menu', 'search', 'input', 'sheet', 'accordion', 'toast',
-  'select-variants', 'button-group-variants', 'swipe-list-variants', 'tab-bar-variants',
+  'select-variants', 'select-uncontrolled', 'input-variants', 'button-group-variants', 'swipe-list-variants', 'tab-bar-variants',
 ])
 
 export const componentExamples = Object.fromEntries(Object.entries(previews).map(([path, load]) => {
@@ -18,8 +16,6 @@ export const componentExamples = Object.fromEntries(Object.entries(previews).map
   return [name, {
     hasSurface: surfaceExamples.has(name),
     view: defineAsyncComponent(load),
-    get code() {
-      return formatExample(sources[path], locale.value === 'en')
-    },
+    loadSource: sources[path],
   }] as const
 }))

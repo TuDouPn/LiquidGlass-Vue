@@ -145,7 +145,8 @@ function sweep(event: MouseEvent) {
       <GlassButton @click="dialog = true">{{ t('打开对话框', 'Open dialog') }}</GlassButton>
       <GlassDialog v-model="dialog" :title="t('保存更改', 'Save changes')" :description="t('你的更改将保存在当前设备。', 'Your changes will be saved on this device.')" :cancel-label="t('取消', 'Cancel')" :confirm-label="t('完成', 'Done')" />
     </template>
-    <GlassAccordion v-else-if="slug === 'accordion'" v-model="open" :items="sections" />
+    <GlassAccordion v-else-if="slug === 'accordion'" v-model="open" :items="sections"
+      :labels="{ previous: t('上一项', 'Previous item'), next: t('下一项', 'Next item'), close: t('关闭回答', 'Close answer') }" />
     <GlassButton v-else-if="slug === 'toast'" @click="toast.success(t('已保存', 'Saved'), { description: t('你的更改已同步。', 'Your changes are synced.') })">{{ t('显示提示', 'Show toast') }}</GlassButton>
     <GlassDateReel v-else-if="slug === 'date-reel'" v-model="date" mode="date" :locale="t('zh-CN', 'en-US')" :label="t('到访日期', 'Visit date')" :start-year="2020" :end-year="2040" />
     <div v-else-if="slug === 'sweep'" class="demo-stack">

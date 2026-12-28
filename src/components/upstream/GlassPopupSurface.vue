@@ -12,7 +12,7 @@ watch(() => [canvas.value, hold.value, shadow.value, props.popup] as const, ([el
 </script>
 
 <template>
-  <canvas ref="canvas" aria-hidden="true" style="position:absolute;z-index:-1;max-width:none;pointer-events:none;width:0;height:0" />
+  <canvas ref="canvas" width="0" height="0" aria-hidden="true" style="position:absolute;z-index:-1;max-width:none;pointer-events:none;width:0;height:0" />
   <span ref="hold" aria-hidden="true" data-glass-hold="" />
   <span ref="shadow" aria-hidden="true" data-glass-card-shadow="" />
 </template>

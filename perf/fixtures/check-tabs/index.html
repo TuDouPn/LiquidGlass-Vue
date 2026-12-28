@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<canvas id="scene" width="120" height="160" hidden></canvas>
+<main></main>
+<script type="module">
+  import { createApp, h, reactive } from 'vue'
+  import GlassTabs from '../../../src/components/GlassTabs.vue'
+  import GlassTabBar from '../../../src/components/GlassTabBar.vue'
+  import './style.css'
+
+  const state = window.tabs = reactive({
+    mounted: true, live: false, surface: 'frosted', size: 'md', orientation: 'horizontal',
+    first: 'Day', icon: 'M1 1H19V19H1Z', selection: 'a', destination: 'a',
+  })
+  const icon = () => h('svg', { width: 20, height: 20, viewBox: '0 0 20 20', fill: 'currentColor' },
+    [h('path', { d: state.icon })])
+  const items = () => [
+    { value: 'a', label: state.first },
+    { value: 'b', label: 'Week' },
+    { value: 'c', label: 'Year' },
+  ]
+  createApp({
+    render: () => state.mounted && [
+      h(GlassTabs, {
+        id: 'tabs', options: items(), size: state.size, orientation: state.orientation,
+        modelValue: state.selection, surface: state.surface, live: state.live,
+        'onUpdate:modelValue': value => { state.selection = value },
+      }, { icon }),
+      h(GlassTabBar, {
+        id: 'bar', items: items().map(item => ({ ...item, disabled: item.value === 'b' })),
+        inline: true, modelValue: state.destination, surface: state.surface, live: state.live,
+        'onUpdate:modelValue': value => { state.destination = value },
+      }, { icon }),
+    ],
+  }).mount('main')
+</script>
+</html>

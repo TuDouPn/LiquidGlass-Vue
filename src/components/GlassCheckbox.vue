@@ -57,7 +57,12 @@ function drawMark(ctx: CanvasRenderingContext2D, progress: number, cx: number, c
     }
 
 const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
-  const { width, height, unit } = dimensions.value
+  const { width, height, unit, radius } = dimensions.value
+  const { swell } = props
+  const rest = { w: BOX * CAP, h: BOX * CAP }
+  const held = { w: rest.w * swell, h: rest.h * swell }
+  const scaled = scaleOptics(sliderOptics, held.w / 120)
+  const optics = { ...scaled, restRefraction: scaled.refraction * REST_BEND, cornerRadius: radius * CAP * swell }
   return {
     width, height, unit, cursorLight: true,
     step(dt, reduced) {
@@ -71,30 +76,32 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
       const b = stepSpring(s.press, pressed ? 1 : 0, PRESS.omega, PRESS.zeta, dt)
       return a || b
     },
-    draw(bg, tokens) {
-      const { box, radius, unit } = dimensions.value
-      const { color, swell } = props
+    draw(begin, tokens) {
+      const { box } = dimensions.value
+      const { color } = props
       const s = sim
       const x = MARGIN.x * unit
       const y = MARGIN.top * unit
       const r = (radius / BOX) * box
       // Recessed box, accent fill, then the mark — all beneath the glass.
-      roundRect(bg, x, y, box, box, r)
-      bg.fillStyle = tokens.well
-      bg.fill()
       const p = saturate(s.fill.x)
-      if (p > 0) {
+      const accent = color ?? tokens.accent
+      const bg = begin({ kind: 'checkbox', x, y, width: box, height: box, radius: r, base: tokens.well, accent, fill: p })
+      if (bg) {
+        roundRect(bg, x, y, box, box, r)
+        bg.fillStyle = tokens.well
+        bg.fill()
+      }
+      if (bg && p > 0) {
         bg.save()
         bg.globalAlpha = p
         roundRect(bg, x, y, box, box, r)
-        bg.fillStyle = color ?? tokens.accent
+        bg.fillStyle = accent
         bg.fill()
         drawMark(bg, p, x + box / 2, y + box / 2, box)
         bg.restore()
       }
-      const scaled = scaleOptics(sliderOptics, (BOX * CAP * swell) / 120)
-      const o = { ...scaled, restRefraction: scaled.refraction * REST_BEND, cornerRadius: radius * CAP * swell }
-      const lens = pressedLens(s.press.x, { w: BOX * CAP, h: BOX * CAP }, { w: BOX * CAP * swell, h: BOX * CAP * swell }, 0, o)
+      const lens = pressedLens(s.press.x, rest, held, 0, optics)
       lens.radius = radius * (lens.hy / (BOX / 2))
       return { ...lens, x: MARGIN.x + BOX / 2, y: MARGIN.top + BOX / 2, stretchX: 1, stretchY: 1, shiftX: 0 }
     },
@@ -120,7 +127,7 @@ function press(value: boolean) {
         <svg v-if="on" viewBox="0 0 100 100" width="100%" height="100%" fill="none" stroke="currentColor"
           stroke-linejoin="round" stroke-linecap="round" stroke-width="13"><path d="M23 52 42 70 79 30" /></svg>
       </span>
-      <canvas ref="canvasRef" aria-hidden="true" class="pointer-events-none absolute"
+      <canvas ref="canvasRef" width="0" height="0" aria-hidden="true" class="pointer-events-none absolute"
         :style="{ left: -MARGIN.x * dimensions.unit + 'px', top: -MARGIN.top * dimensions.unit + 'px',
           width: dimensions.width + 'px', height: dimensions.height + 'px' }" />
     </CheckboxControl>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Liquid Glass UI, MIT. Original error pill curves from glass-input.tsx.
 import { onMounted, onUnmounted, shallowRef, watch } from 'vue'
-import { INPUT_ERROR, now, reduced, springCurve } from './input-motion'
+import { INPUT_ERROR, inputErrorCurve, now, reduced } from './input-motion'
 
 const props = defineProps<{ content: string; leaving: boolean }>()
 const emit = defineEmits<{ gone: [] }>()
@@ -10,14 +10,16 @@ let arrival: Animation | undefined
 onMounted(() => {
   const node = element.value
   if (!node) return
-  const { from, spring } = INPUT_ERROR
-  const curve = springCurve(spring)
-  arrival = reduced()
-    ? node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' })
-    : now(node.animate([
-      { opacity: 0, transform: `translateY(${from.y}px) scale(${from.scale})`, filter: `blur(${from.blur}px)` },
-      { opacity: 1, transform: 'translateY(0px) scale(1)', filter: 'blur(0px)' },
-    ], { duration: curve.ms, easing: curve.easing }))
+  if (reduced()) {
+    arrival = node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' })
+    return
+  }
+  const { from } = INPUT_ERROR
+  const curve = inputErrorCurve()
+  arrival = now(node.animate([
+    { opacity: 0, transform: `translateY(${from.y}px) scale(${from.scale})`, filter: `blur(${from.blur}px)` },
+    { opacity: 1, transform: 'translateY(0px) scale(1)', filter: 'blur(0px)' },
+  ], { duration: curve.ms, easing: curve.easing }))
 })
 onUnmounted(() => arrival?.cancel())
 
@@ -36,5 +38,5 @@ watch(() => props.leaving, (leaving, _, cleanup) => {
 }, { flush: 'post' })
 </script>
 <template>
-  <span ref="element" class="[grid-area:1/1] rounded-full bg-[#CE2C3C1F] px-3.5 py-1.5 text-sm leading-5 tracking-[0.02em] whitespace-nowrap text-[#A12D39] backdrop-blur-[3px] dark:bg-[#FF5C6C29] dark:text-[#FFA3AC]">{{ content }}</span>
+  <span ref="element" class="[grid-area:1/1] min-w-0 max-w-full rounded-2xl bg-[#CE2C3C1F] px-3.5 py-1.5 text-center text-sm leading-5 tracking-[0.02em] [overflow-wrap:anywhere] text-[#A12D39] backdrop-blur-[3px] dark:bg-[#FF5C6C29] dark:text-[#FFA3AC]">{{ content }}</span>
 </template>

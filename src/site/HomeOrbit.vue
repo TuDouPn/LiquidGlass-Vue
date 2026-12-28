@@ -111,6 +111,7 @@ onMounted(() => {
   }
   function prepareBatch() {
     idle = 0
+    if (heroCovered.value) return
     if (mountedCount.value === names.length) return
     if (!mountedCount.value) prepareFrostedButtons()
     mountedCount.value = Math.min(names.length, mountedCount.value + 3)
@@ -122,8 +123,8 @@ onMounted(() => {
   }, { immediate: true })
 
   const resize = new ResizeObserver(measure)
-  const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
+  const observer = new IntersectionObserver(entries => {
+    visible = entries[entries.length - 1].isIntersecting
     if (visible) {
       mountAll()
       if (!isStatic.value) measure()
@@ -187,7 +188,7 @@ onUnmounted(() => cleanup?.())
                   <div class="color-band"><span></span><span></span></div>
                   <div class="color-band"><span></span><span></span></div>
                 </div>
-                <GlassCard class="volume-card rounded-[20px]" :live="animateColors">
+                <GlassCard surface="frosted" class="volume-card rounded-[20px]" :live="animateColors">
                   <component :is="volume ? Volume2 : VolumeX" :size="24" aria-hidden="true" />
                   <div>{{ t('音量', 'Volume') }}<strong>{{ volume }}%</strong></div>
                 </GlassCard>

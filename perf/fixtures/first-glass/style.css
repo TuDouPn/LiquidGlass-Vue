@@ -1,0 +1,7 @@
+@import "tailwindcss" source(none);
+@import "../../../src/components/upstream-utilities.css";
+@source "../../../src/components";
+html, body { background: #dde6f3; overflow-x: clip; font-family: Arial, sans-serif; }
+html.dark, .dark body { background: #191b23; color-scheme: dark; }
+body { display: grid; place-items: center; min-height: 100vh; }
+main { width: 350px; display: grid; justify-items: center; touch-action: pan-y; }

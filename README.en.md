@@ -66,10 +66,18 @@ const tint = computed(() => 1 - transparency.value / 100)
 | `frosted` | A softened background that keeps text and icons readable | Menus, segmented controls |
 | `hybrid` | Frosted glass with brighter edge highlights | Buttons, draggable controls |
 
-Wrap a group of components in `<GlassSurfaceProvider surface="hybrid">` to give them the same surface. A component’s own `surface` takes precedence over the nearest provider. The component demos start in hybrid mode. [GlassCard](https://www.liquidglass-vue.cn/components/card#api) also supports a transparent `clear` surface.
+Wrap a group of components in `<GlassSurfaceProvider surface="hybrid">` to give them the same surface. A component’s own `surface` takes precedence over the nearest provider. The homepage and most component demos start in hybrid mode. The [GlassCard](https://www.liquidglass-vue.cn/components/card#api) demo starts in frosted mode. Cards also support a transparent `clear` surface.
 
 - **Transparency.** On liquid cards, `tint` controls the amount of color and `blur` softens the backdrop. Use `tintAmount` to adjust the frost on frosted cards. Try your own image in the [Playground](https://www.liquidglass-vue.cn/playground).
 - **Moving backdrops.** Enable `live` on each layer that needs to follow the background. Since [v0.9.0](https://github.com/TuDouPn/LiquidGlass-Vue/releases/tag/v0.9.0), frosted and hybrid [GlassTabs](https://www.liquidglass-vue.cn/components/tabs#api) can sample the changing backdrop inside a card. Leave `live` off for static backgrounds.
+
+### Dark panels (v0.10.0)
+
+On dark backgrounds, `hybrid` and `frosted` panels default to a 70% `#333333` tint. The library still defaults to `liquid`, which keeps its black tint on dark backgrounds. Light panels are unchanged.
+
+- Set `surface` directly on `GlassMenu`, `GlassDropdownMenu`, `GlassPopover`, or `GlassSelect`. Submenus follow the parent menu. To keep one dropdown black on a page using hybrid glass, set `surface="liquid"` on [GlassSelect](src/site/examples/select.vue).
+- `GlassDialog`, `GlassToaster`, and `GlassAccordion` use the nearest `GlassSurfaceProvider`. Set the strength with `tint`. On dark backgrounds, `hybrid` and `frosted` prefer `optics.dark.tint`. Set it to `0` to remove the tint. Liquid still selects optical settings by the brightness of the tint color. [Toast example](src/site/examples/toast.vue)
+- Set the dark color with `optics.dark.tintColor`. An explicit `optics.tintColor` or the host's inherited `--glass-tint` takes priority. Browsers without both WebGL2 and relative color syntax use the default gray with the specified strength.
 
 ## Components
 
@@ -89,22 +97,59 @@ The [catalog](https://www.liquidglass-vue.cn/components) covers 26 component gro
 
 ### Examples
 
-- [Draggable tab bar](src/site/examples/tab-bar.vue) supports icons, text, or both. Drag across the tabs to preview a selection and release to switch views.
+- [Carousel edge refraction](src/site/examples/carousel-variants.vue) works in both orientations. Enable `bend` for WebGL2 or set `:bend="{ push: 2, split: 0.8 }"` to tune displacement and color separation. Use `:fade="{ edge: '16%', blur: 2 }"` for fade width and blur. Only fading is on by default. Video, canvas, more than 16 slides or unavailable WebGL2 use fixed SVG displacement.
+- [Accordion](src/site/examples/accordion.vue) accepts `labels` with `previous`, `next` and `close`. Use Up, Down, Home and End to move focus. Escape closes the open pill and returns to its heading.
+- Name the [toast region](src/site/examples/toast.vue) with `aria-label` and localize `labels.close`, `labels.less`, `labels.clear` and `pendingAnnouncement`. F6 enters or leaves the region by default. Give separate queues distinct shortcuts such as `shortcut="F8"`.
+- [Async dialogs](src/site/examples/dialog-variants.vue) use `:confirm-action="save"` to close when a Promise resolves. Rejection keeps the input and shows `errorLabel`. Two buttons stack when space runs out. Use `GlassDialogFooter` and `GlassDialogClose` in `#actions` to add a third action and mark destructive choices with `variant="destructive"`.
+- The [email input](src/site/examples/input.vue) accepts native attributes such as `autocomplete`, `inputmode`, `maxlength` and `aria-*`. Listen for native events with `@focus`, `@input` or `@keydown` and bind the value with `v-model`. Use `class` for the glass and `inputClass` for the input.
+- [Input errors](src/site/examples/input-variants.vue) use `errorMessages` to match native validity flags. An external `error` takes priority. The pill hides after two seconds by default. Set `:error-hide-after="0"` to keep it visible, style it with `errorClass`, and listen for `@error-shown-change` to make room for it.
+- [Draggable tab bar](src/site/examples/tab-bar.vue) supports icons, text, or both. Drag to preview and release to switch views. Control selection with `v-model` or set an initial `defaultValue`. Add a matching [GlassTabBarPanel](src/site/examples/tab-bar-variants.vue) for each item in the default slot. Panels retain drafts and scroll positions by default. Use `:keep-mounted="false"` to unmount content on exit.
 - [Bottom sheet](src/site/examples/sheet.vue) uses `v-model:snap` to control height and `#footer` to pin actions. The [notification center](src/site/examples/sheet-variants.vue) combines a sheet with a swipe list and five exit animations.
 - [Radio group](src/site/examples/radio.vue) binds the selection with `v-model`. Set it to `null` to clear it. Pass `options` or place `GlassRadio` components in the [default slot](src/site/examples/radio-variants.vue).
+
+### Default selections and rich option search (v0.10.0)
+
+Omit `v-model` to let `GlassSelect` manage its selection. Set `default-value="weekly"` to choose the initial option and restore it on [form reset](src/site/examples/select-uncontrolled.vue). With `v-model`, the parent controls the value and `null` means no selection. Both modes support `@update:model-value`.
+
+The [GlassSelect example](src/site/examples/select-variants.vue) shows how to customize rows and empty search results. The `#option` slot infers custom fields from `options`. Here, each entry in `people` has a `value`, a `label` and a `role`.
+
+```vue
+<GlassSelect v-model="person" label="Assignee" :options="people" search="Search names or roles">
+  <template #option="{ option, selected }">
+    <span>{{ option.label }} · {{ option.role }} <strong v-if="selected">Selected</strong></span>
+  </template>
+  <template #empty="{ query }">No match for “{{ query }}”. Try another name.</template>
+</GlassSelect>
+```
+
+`#option` also exposes the zero-based `index` in the original array and the current search text as `query`. Search matches labels, groups and rendered text such as the role. Add aliases with `keywords: ['zhangsan', 'zs']` on an option. The default trigger and accessible name use `option.label`. Forms submit `value`. The select handles row interaction, so avoid nesting buttons or links. Omit `#empty` to use the message from the `empty` prop.
 
 ## Rendering and performance
 
 Refraction uses WebGL2. When it’s unavailable, `GlassCard` falls back to CSS frosting. Sliders, switches, radio buttons, and checkboxes remain usable while the glass renderer starts. Sweep transitions use the View Transition API. If `sweepPage()` returns `false`, run the page update once yourself.
 
+v0.10.0 draws the active slider first and reduces GPU copies for linked sliders. The shared renderer isolates a failed view so others can keep drawing. The site prerenders Chinese and English pages and loads documentation by route and language. [Slider measurements and limitations](https://github.com/TuDouPn/LiquidGlass-Vue/blob/v0.10.0/perf/results/slider-gpu-20261228/README.md)
+
 v0.9.0 improves shader loading and background sampling during scrolling. Explore the [interaction tests](https://www.liquidglass-vue.cn/perf) or read the [cold start](perf/results/cold-start-20261225/README.md) and [runtime](perf/results/runtime-20261225/README.md) comparisons. Each report identifies the hardware, browser, individual runs, and measurement limits.
+
+### Backdrop sampling and offscreen cleanup (v0.10.0)
+
+Built-in snapshots skip images, videos, and canvases the browser blocks while continuing to draw other sources. A video or canvas that becomes readable again can appear in the next snapshot. To sample cross-origin media, enable CORS on the media server and set the appropriate `crossorigin` attribute before assigning the source URL. [Cross-origin and recovery tests](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/visibility-20261226/README.md)
+
+Views can reuse cached textures after a brief scroll out of view. After about two seconds offscreen, a rendered view can release intermediate textures. The last frame stays visible on return until the next draw. [Offscreen and reentry tests](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/offscreen-20261226/README.md)
 
 <details>
 <summary>Custom animated glass (experimental API)</summary>
 
 Call `getGlassEngine()` in `onMounted`, register a `GlassView` with `engine.add(view)`, and call `engine.remove(view)` in `onUnmounted`. The engine returns `null` during SSR or when WebGL2 is unavailable. Keep a static fallback and restore it in `view.lost()`.
 
+Update `view.visible` and call `engine.wake()` when visibility changes. If a batch contains multiple entries for one view, use the last entry for that view. Implement the optional `view.releaseOffscreen()` callback to discard private snapshots and rebuild them on the next draw.
+
 For continuous motion, update the view in `step(dt, reducedMotion)`. Return `false` when offscreen or when the user prefers reduced motion. For an external clock, set `view.repaint = true` and call `engine.wake()`. [Custom glass example](src/site/HeroGlass.vue)
+
+The engine shares scratch canvases across views. In a custom `refraction.paint(back, front, reuse?)`, draw all required layers on first use, after resizing, or after texture eviction. For a single background layer, use `paint(back, _front = back, reuse = false)`.
+
+When `reuse === true` and all layers are unchanged, return `false` immediately to skip composition and uploads. For a two-layer lens, return `'back'` or `'front'` to identify the only changed layer. By default, the engine uploads both layers.
 
 </details>
 

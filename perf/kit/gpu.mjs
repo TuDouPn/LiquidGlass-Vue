@@ -5,26 +5,18 @@
 // as a phone's milliseconds: slowing the processor does not slow the GPU, and this GPU is not a
 // phone's. Queries cannot nest, so every call is its own query; a query costs a little itself, the
 // same for every call. Only WebGL2 contexts are timed (the band of Sweep's fallback is WebGL1).
+import { fileURLToPath } from 'node:url'
 import { needWebSocket } from '../lib/cdp.mjs'
 import { pagesOf } from './pages.mjs'
 import { runOnce } from './measure.mjs'
 import { median, mad } from './stats.mjs'
-needWebSocket()
-
-const args = process.argv.slice(2)
-const opt = (name, fallback) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : fallback)
-const url = opt('url', 'http://127.0.0.1:5221').replace(/\/$/, '')
-const dpr = Number(opt('dpr', 2))
-const runs = Number(opt('runs', 3))
 const CALLS = ['drawArrays', 'generateMipmap', 'texSubImage2D', 'texImage2D', 'clear', 'blitFramebuffer']
 
-const PROBE = `(() => {
+export const GPU_PROBE = `(() => {
   const G = (window.__gpu = { ctx: [], win: 'load', frames: {} })
   const mark = performance.mark.bind(performance)
   performance.mark = (name, ...rest) => { if (String(name).startsWith('kit:')) G.win = String(name).slice(4); return mark(name, ...rest) }
-  const get = HTMLCanvasElement.prototype.getContext
-  HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
-    const gl = get.call(this, type, ...rest)
+  function timeContext(gl, type) {
     if (gl && type === 'webgl2' && !gl.__timed) {
       gl.__timed = true
       const ext = gl.getExtension('EXT_disjoint_timer_query_webgl2')
@@ -62,16 +54,33 @@ const PROBE = `(() => {
     }
     return gl
   }
+  for (const Canvas of [HTMLCanvasElement, window.OffscreenCanvas]) {
+    if (!Canvas) continue
+    const get = Canvas.prototype.getContext
+    Canvas.prototype.getContext = function (type, ...rest) {
+      return timeContext.call(this, get.call(this, type, ...rest), type)
+    }
+  }
   const tick = () => { G.frames[G.win] = (G.frames[G.win] ?? 0) + 1; for (const c of G.ctx) c.poll?.(); requestAnimationFrame(tick) }
   requestAnimationFrame(tick)
   G.dump = () => ({ frames: G.frames, ctx: G.ctx.map((c) => ({ id: c.id, ext: c.ext, size: c.canvas.width + 'x' + c.canvas.height, left: c.pending.length, disjoint: c.disjoint, sums: c.sums, counts: c.counts, px: c.px })) })
 })()`
 
-for (const page of pagesOf(opt('pages', 'slide-to-confirm'))) {
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  needWebSocket()
+  const args = process.argv.slice(2)
+  const opt = (name, fallback) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : fallback)
+  const url = opt('url', 'http://127.0.0.1:5221').replace(/\/$/, '')
+  const dpr = Number(opt('dpr', 2))
+  const runs = Number(opt('runs', 3))
+  for (const page of pagesOf(opt('pages', 'slide-to-confirm'))) await measureGpu(page, url, dpr, runs)
+}
+
+async function measureGpu(page, url, dpr, runs) {
   const seen = {}
   let note = ''
   for (let i = 0; i < runs; i++) {
-    const run = await runOnce({ url, page, dpr, inject: [PROBE], extra: `new Promise((r) => setTimeout(() => r(__gpu.dump()), 400))` })
+    const run = await runOnce({ url, page, dpr, inject: [GPU_PROBE], extra: `new Promise((r) => setTimeout(() => r(__gpu.dump()), 400))` })
     const d = run.extra
     note = `contexts ${d.ctx.map((c) => `${c.size}${c.ext ? '' : ' (no timer)'}`).join(', ')}; unread ${d.ctx.reduce((s, c) => s + c.left, 0)}; disjoint ${d.ctx.reduce((s, c) => s + c.disjoint, 0)}; motion frames ${d.frames.motion ?? 0}`
     const total = {}

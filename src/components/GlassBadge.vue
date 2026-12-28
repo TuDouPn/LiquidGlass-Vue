@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Liquid Glass UI, MIT. Original scrolling badge effect from glass-badge.tsx, 476bd84.
 import { onMounted, shallowRef, watch } from 'vue'
-import { drawAround, drawDom } from './upstream/dom-snapshot'
+import { cancelSnapshots, drawAround, drawDom } from './upstream/dom-snapshot'
+import { emptyCanvas } from './upstream/offscreen'
 import { installGlassStyles } from './upstream/layer'
 import { getGlassEngine, rgbCss, surfaceColorOf, type GlassView, type Rgb } from './upstream/engine'
 
@@ -33,7 +34,7 @@ watch(() => [canvasRef.value, props.text, props.dotColor, props.speed, props.tin
     let still = false
     let rate = 1
     let hovered = false
-    const snap = { canvas: document.createElement('canvas'), small: document.createElement('canvas'), stale: true, at: 0 }
+    const snap = { small: emptyCanvas(), stale: true, at: 0 }
 
     const measure = () => {
       w = host.offsetWidth
@@ -57,6 +58,11 @@ watch(() => [canvasRef.value, props.text, props.dotColor, props.speed, props.tin
       ctx,
       dirty: true,
       visible: false,
+      releaseOffscreen: () => {
+        cancelSnapshots(invalidatePage, dirty)
+        snap.stale = true
+        snap.small.width = snap.small.height = 0
+      },
       step: (dt, reduced) => {
         still = reduced
         if (reduced || !view.visible) return false
@@ -104,10 +110,13 @@ watch(() => [canvasRef.value, props.text, props.dotColor, props.speed, props.tin
                 snap.at = now
                 const sw = Math.max(1, Math.round(W / 4))
                 const sh = Math.max(1, Math.round(H / 4))
-                snap.small.width = sw
-                snap.small.height = sh
+                if (snap.small.width !== sw) snap.small.width = sw
+                if (snap.small.height !== sh) snap.small.height = sh
                 const sc = snap.small.getContext('2d')
                 if (sc) {
+                  // Reuse the thumbnail without carrying over clipping or stale pixels.
+                  if (sc.reset) sc.reset()
+                  else snap.small.width = sw
                   sc.setTransform(dpr / 4, 0, 0, dpr / 4, (padX * dpr) / 4, (padTop * dpr) / 4)
                   sc.fillStyle = rgbCss(surface)
                   sc.fillRect(-padX, -padTop, W, H)
@@ -116,11 +125,7 @@ watch(() => [canvasRef.value, props.text, props.dotColor, props.speed, props.tin
                     origin: { left: box.left, top: box.top },
                     region: { left: box.left - padX, top: box.top - padTop, right: box.right + padX, bottom: box.bottom + padBottom },
                     skip: (el) => el === host,
-                    onStale: () => {
-                      snap.stale = true
-                      view.dirty = true
-                      engine.wake()
-                    },
+                    onStale: invalidatePage,
                   })
                 }
               }
@@ -190,8 +195,9 @@ watch(() => [canvasRef.value, props.text, props.dotColor, props.speed, props.tin
       view.dirty = true
       engine.wake()
     }
-    const io = new IntersectionObserver(([entry]) => {
-      view.visible = entry.isIntersecting
+    const invalidatePage = () => { snap.stale = true; dirty() }
+    const io = new IntersectionObserver((entries) => {
+      view.visible = entries[entries.length - 1].isIntersecting
       dirty()
     })
     io.observe(host)
@@ -209,6 +215,7 @@ watch(() => [canvasRef.value, props.text, props.dotColor, props.speed, props.tin
     parent?.addEventListener('pointerleave', leave)
     engine.add(view)
     onCleanup(() => {
+      cancelSnapshots(invalidatePage, dirty)
       engine.remove(view)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       io.disconnect()
@@ -222,7 +229,7 @@ watch(() => [canvasRef.value, props.text, props.dotColor, props.speed, props.tin
 
 <template>
   <span data-glass-host="" class="pointer-events-none inline-flex h-[22px] w-16 items-center overflow-visible rounded-full bg-[#3291FF] text-xs leading-none font-semibold tracking-[-0.01em] [:where(&)]:text-white">
-    <canvas ref="canvasRef" aria-hidden="true" style="position:absolute;max-width:none;pointer-events:none;width:0;height:0" />
+    <canvas ref="canvasRef" width="0" height="0" aria-hidden="true" style="position:absolute;max-width:none;pointer-events:none;width:0;height:0" />
     <span class="sr-only">{{ text }}</span>
     <span aria-hidden="true" data-glass-fallback
       class="flex w-full overflow-hidden rounded-full [mask-image:linear-gradient(to_right,transparent,#000_18%,#000_82%,transparent)] motion-reduce:hidden">

@@ -81,6 +81,10 @@ function componentMarkdown(entry: Entry, language: (typeof languages)[number], d
     source: new URL('slider-counter.vue', exampleDirectory),
     title: language.translate('独立数字滚轮', 'Standalone number reel'),
   })
+  if (entry.slug === 'select') examples.push({
+    source: new URL('select-uncontrolled.vue', exampleDirectory),
+    title: language.translate('不绑定 v-model，重置时恢复默认选项', 'Reset to a default option without v-model'),
+  })
   if (entry.slug === 'menu') examples.push({
     source: new URL('menu-toolbar.vue', exampleDirectory),
     title: language.translate('从按钮组展开', 'Open from a button group'),

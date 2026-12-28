@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Mountain, Waves, CloudSun, Sunset, Sparkles, Layers, Droplets } from 'lucide-vue-next'
 import { GlassCard, GlassSlider, GlassTabBar, GlassTabs, type GlassSurface } from '../components'
+import { DEMO_SURFACE } from './example-code'
 import { t } from './locale'
 import { heroCovered, heroLive, heroRevealing, heroVisible } from './brand-intro'
 import lake from './scenes/lake.webp'
@@ -77,31 +78,32 @@ const materials = computed(() => [
   { value: 'liquid', label: t('液态', 'Liquid') },
   { value: 'hybrid', label: t('混合', 'Hybrid') },
 ])
-const surface = ref<GlassSurface>('liquid')
+const surface = ref<GlassSurface>(DEMO_SURFACE)
 const transparency = ref(50)
 // Keep the refracted image intact. Only the tint and blur fade on liquid glass.
 const liquid = computed(() => surface.value === 'liquid')
 const tint = computed(() => (100 - transparency.value) / 100)
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const interactive = !import.meta.env.SSR
+const reduced = interactive ? matchMedia('(prefers-reduced-motion: reduce)') : null
 let observer: IntersectionObserver | undefined
 
 function syncMotion() {
-  heroLive.value = heroVisible.value && (!heroCovered.value || heroRevealing.value) && !reduced.matches && !document.hidden
+  heroLive.value = heroVisible.value && (!heroCovered.value || heroRevealing.value) && !reduced?.matches && !document.hidden
 }
 onMounted(() => {
   heroVisible.value = true
-  observer = new IntersectionObserver(([entry]) => {
-    heroVisible.value = entry.isIntersecting
+  observer = new IntersectionObserver(entries => {
+    heroVisible.value = entries[entries.length - 1].isIntersecting
     syncMotion()
   }, { rootMargin: '-64px 0px 0px' })
   observer.observe(root.value!)
-  reduced.addEventListener('change', syncMotion)
+  reduced?.addEventListener('change', syncMotion)
   document.addEventListener('visibilitychange', syncMotion)
   syncMotion()
 })
 onUnmounted(() => {
   observer?.disconnect()
-  reduced.removeEventListener('change', syncMotion)
+  reduced?.removeEventListener('change', syncMotion)
   document.removeEventListener('visibilitychange', syncMotion)
   heroVisible.value = heroLive.value = false
 })
@@ -142,13 +144,13 @@ function refreshGlass() {
     <div class="shade" aria-hidden="true" />
     <div class="page-wrap hero-layout">
       <slot />
-      <GlassCard class="scene-controls" :class="{ liquid, clear: transparency === 100, 'high-clarity': transparency > 55 }"
+      <GlassCard v-if="interactive" class="scene-controls" :class="{ liquid, clear: transparency === 100, 'high-clarity': transparency > 55 }"
         :surface="surface" :live="heroLive && (liquid || transparency < 100)" :adaptive="false"
         :tint="liquid ? tint : undefined" :blur="liquid ? 3 * tint : undefined"
         :style="{ '--clarity': transparency / 100 }">
         <div class="material-title"><Layers :size="17" aria-hidden="true" />{{ t('玻璃材质', 'Glass material') }}</div>
         <GlassTabs v-model="surface" class="materials" :options="materials" :label="t('玻璃材质', 'Glass material')"
-          surface="frosted" :live="heroLive" />
+          :live="heroLive" />
         <div class="clarity">
           <Droplets :size="17" aria-hidden="true" />
           <GlassSlider v-model="transparency" :label="t('透明度', 'Transparency')" :show-value="false" :max="100" size="sm" />
@@ -156,7 +158,7 @@ function refreshGlass() {
         </div>
       </GlassCard>
     </div>
-    <GlassTabBar v-model="scene" class="scenes" inline :items="scenes" :live="heroLive" :surface="surface"
+    <GlassTabBar v-if="interactive" v-model="scene" class="scenes" inline :items="scenes" :live="heroLive" :surface="surface"
       @pointerdown="onScenePress" @lostpointercapture="dragging = false"
       :label="t('切换风景', 'Choose scenery')" :collapse-on-scroll="false">
       <template #icon="{ index }"><component :is="scenes[index].icon" :size="22" /></template>

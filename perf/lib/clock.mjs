@@ -69,6 +69,9 @@ export const CLOCK = `(() => {
     syncing = true
     if (window.__probe) window.__probe.inClock = true
     for (const a of document.getAnimations()) {
+      // Scroll and view timelines take a percentage, not milliseconds. Their
+      // progress follows the scroll steps issued by the recorder itself.
+      if (typeof ScrollTimeline !== 'undefined' && a.timeline instanceof ScrollTimeline) continue
       if (hand.has(a) || done.has(a) || a.playState === 'finished' || a.playState === 'idle') continue
       if (!born.has(a)) born.set(a, vt - (Number(a.currentTime) || 0))
       if (a.playState !== 'paused') a.pause()

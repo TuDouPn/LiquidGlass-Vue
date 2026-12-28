@@ -38,8 +38,9 @@
 // first gather. Nothing happens under reduced motion, or without WebGL2.
 // COPY THIS FILE VERBATIM. MIT — https://github.com/bilalgursen/liquid-glass
 
-import { drawDom } from './dom-snapshot'
+import { cancelSnapshots, drawDom } from './dom-snapshot'
 import { clamp, getGlassEngine, surfaceColorOf } from './engine'
+import { linkTransition } from './glass-gpu'
 
 /**
  * The lean and the ripple. `span` is the length the field is measured by, in CSS px (glimm: the
@@ -219,6 +220,8 @@ function shownWithin(a: number, b: number, l: number, reach: number): number {
 type Field = {
   canvas: HTMLCanvasElement
   gl: WebGL2RenderingContext
+  program: WebGLProgram
+  linking: ReturnType<typeof linkTransition> | null
   at: Record<string, WebGLUniformLocation | null>
   tex: WebGLTexture | null
   /** The size the texture's storage was made for. */
@@ -250,13 +253,47 @@ function fieldOf(): Field | null {
   const vs = compile(gl.VERTEX_SHADER, VERTEX)
   const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT)
   const program = gl.createProgram()
-  if (!vs || !fs || !program) return null
+  if (!vs || !fs || !program) {
+    gl.deleteShader(vs)
+    gl.deleteShader(fs)
+    gl.deleteProgram(program)
+    return null
+  }
   gl.attachShader(program, vs)
   gl.attachShader(program, fs)
-  gl.linkProgram(program)
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    for (const s of [vs, fs]) if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn('[liquid-glass] gather shader failed to compile', gl.getShaderInfoLog(s))
-    return null
+  const linking = linkTransition(gl, program)
+  gl.deleteShader(vs)
+  gl.deleteShader(fs)
+  // Over the page and under everything that opens over it; it takes no press, and no glass pictures it.
+  canvas.setAttribute('aria-hidden', 'true')
+  canvas.setAttribute('data-glass-skip', '')
+  canvas.setAttribute('data-glass-gather', '')
+  canvas.style.cssText = 'position:fixed;z-index:2147482999;pointer-events:none;margin:0'
+  // A context the GPU took back draws nothing, and gets no second try.
+  canvas.addEventListener('webglcontextlost', () => {
+    if (field?.canvas !== canvas) return
+    field.linking?.cancel()
+    running?.end()
+    prepared?.drop()
+    prepared = null
+    field = null
+  })
+  field = { canvas, gl, program, linking, at: {}, tex: null, tw: 0, th: 0, picture, ctx }
+  return field
+}
+
+// The program belongs to the field, not a particular gesture. A cancelled pull
+// stops polling, and the next one can pick up the same link, even after warming.
+function finishLink(f: Field) {
+  const { gl, program, at, linking } = f
+  if (!linking) return true
+  const ready = linking.poll()
+  if (ready === null) return null
+  f.linking = null
+  if (!ready) {
+    gl.deleteProgram(program)
+    field = null
+    return false
   }
   gl.useProgram(program)
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
@@ -265,22 +302,8 @@ function fieldOf(): Field | null {
   gl.enableVertexAttribArray(attr)
   gl.vertexAttribPointer(attr, 2, gl.FLOAT, false, 0, 0)
   gl.uniform1i(gl.getUniformLocation(program, 'uPage'), 0)
-  const at: Field['at'] = {}
   for (const name of ['uRes', 'uDpr', 'uO', 'uSpan', 'uReach', 'uScale', 'uGather', 'uHaze', 'uFront', 'uWidth', 'uRing', 'uLean', 'uWave', 'uSplit', 'uKeep', 'uKeepR', 'uKeepSoft']) at[name] = gl.getUniformLocation(program, name)
-  // Over the page and under everything that opens over it; it takes no press, and no glass pictures it.
-  canvas.setAttribute('aria-hidden', 'true')
-  canvas.setAttribute('data-glass-skip', '')
-  canvas.setAttribute('data-glass-gather', '')
-  canvas.style.cssText = 'position:fixed;z-index:2147482999;pointer-events:none;margin:0'
-  // A context the GPU took back draws nothing, and gets no second try.
-  canvas.addEventListener('webglcontextlost', () => {
-    running?.end()
-    prepared?.drop()
-    prepared = null
-    field = null
-  })
-  field = { canvas, gl, at, tex: null, tw: 0, th: 0, picture, ctx }
-  return field
+  return true
 }
 
 type Run = { end: () => void; gather: number }
@@ -365,6 +388,8 @@ function play(
   const key = [left, top, w, h, dpr, scrollX, scrollY, surfaceColorOf(document.body)].join(',')
   /** An icon or an image that was missing has loaded since capture. */
   let stale = false
+  // A warm capture can outlive its initial run, until warmLean drops it.
+  const onStale = warming?.invalidate ?? (() => { stale = true })
   const take = () => {
     stale = false
     if (picture.width !== widthPx) picture.width = widthPx
@@ -372,12 +397,7 @@ function play(
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.fillStyle = surfaceColorOf(document.body)
     ctx.fillRect(0, 0, w, h)
-    drawDom(ctx, document.body, { origin: { left, top }, region: { left, top, right, bottom }, skip,
-      onStale: () => {
-        stale = true
-        warming?.invalidate()
-      },
-    })
+    drawDom(ctx, document.body, { origin: { left, top }, region: { left, top, right, bottom }, skip, onStale })
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, picture)
     gl.generateMipmap(gl.TEXTURE_2D)
     // Keep small staging buffers ready for a live page's first retake.
@@ -431,40 +451,52 @@ function play(
 
   const scale = clamp(span / 600, 0.25, 1)
   const width = (0.5 * reach) / Math.sqrt(GATHER.tight)
-  gl.uniform2f(at.uRes, w, h)
-  gl.uniform1f(at.uDpr, dpr)
-  gl.uniform2f(at.uO, point.x - left, point.y - top)
-  gl.uniform1f(at.uSpan, span)
-  gl.uniform1f(at.uReach, reach)
-  gl.uniform1f(at.uScale, scale)
-  gl.uniform1f(at.uWidth, width)
   // (Kept as they were sent: what the field can show is worked out from them, see `shownWithin`.)
-  const pull = GATHER.pull
-  const fades = GATHER.falloff * span
-  const hazePx = (options.haze ?? GATHER.haze) * scale
-  gl.uniform2f(at.uLean, pull, GATHER.falloff)
-  gl.uniform4f(at.uWave, options.haze ?? GATHER.haze, GATHER.crest, GATHER.trough, GATHER.wake)
-  gl.uniform1f(at.uSplit, GATHER.split)
+  const { pull, falloff, crest, trough, wake, split } = GATHER
+  const haze = options.haze ?? GATHER.haze
+  const fades = falloff * span
+  const hazePx = haze * scale
   // What is left as it is, is followed for as long as the picture is taken: a button that was
   // pressed changes its size as its label does (GlassActionButton), and the page must not cover it.
+  // Remember its box with the picture, even if still() freezes it before the link completes.
   const keepRadius = options.keep ? parseFloat(getComputedStyle(options.keep).borderTopLeftRadius) || 0 : 0
   const keepSoft = Math.max(0, options.soft ?? 0)
-  let keptAt = ''
+  let kept: DOMRect | undefined
+  let drawn = 1
   const keepWhere = () => {
-    const kept = options.keep?.getBoundingClientRect()
-    const where = kept ? `${kept.left},${kept.top},${kept.width},${kept.height}` : ''
-    if (!kept || where === keptAt) return
-    keptAt = where
+    const box = options.keep?.getBoundingClientRect()
+    if (!box || (kept && box.left === kept.left && box.top === kept.top && box.width === kept.width && box.height === kept.height)) return false
+    kept = box
+    // Its room is as much smaller as it is drawn smaller (a slide that goes in with the page).
+    drawn = options.keep instanceof HTMLElement && options.keep.offsetWidth ? kept.width / options.keep.offsetWidth : 1
+    return true
+  }
+  const sendKeep = () => {
+    if (!kept) {
+      gl.uniform4f(at.uKeep, 0, 0, 0, 0)
+      gl.uniform1f(at.uKeepR, 0)
+      gl.uniform1f(at.uKeepSoft, 0)
+      return
+    }
     gl.uniform4f(at.uKeep, kept.left + kept.width / 2 - left, kept.top + kept.height / 2 - top, kept.width / 2, kept.height / 2)
     gl.uniform1f(at.uKeepR, Math.min(kept.width / 2, kept.height / 2, keepRadius))
-    // Its room is as much smaller as it is drawn smaller (a slide that goes in with the page).
-    const drawn = options.keep instanceof HTMLElement && options.keep.offsetWidth ? kept.width / options.keep.offsetWidth : 1
     gl.uniform1f(at.uKeepSoft, keepSoft * drawn)
   }
-  gl.uniform4f(at.uKeep, 0, 0, 0, 0)
-  gl.uniform1f(at.uKeepR, 0)
-  gl.uniform1f(at.uKeepSoft, 0)
+  const setUniforms = () => {
+    gl.uniform2f(at.uRes, w, h)
+    gl.uniform1f(at.uDpr, dpr)
+    gl.uniform2f(at.uO, point.x - left, point.y - top)
+    gl.uniform1f(at.uSpan, span)
+    gl.uniform1f(at.uReach, reach)
+    gl.uniform1f(at.uScale, scale)
+    gl.uniform1f(at.uWidth, width)
+    gl.uniform2f(at.uLean, pull, falloff)
+    gl.uniform4f(at.uWave, haze, crest, trough, wake)
+    gl.uniform1f(at.uSplit, split)
+    sendKeep()
+  }
   keepWhere()
+  if (!f.linking) setUniforms()
 
   // On the clock, not on the engine's count of frames (which never takes a frame for longer than
   // a thirtieth of a second): what arrives is timed by CSS, and the two keep step on a slow frame.
@@ -474,6 +506,7 @@ function play(
   const end = () => {
     if (ended) return
     ended = true
+    if (!warming) cancelSnapshots(onStale)
     release()
     removeEventListener('scroll', scrolled, { capture: true })
     removeEventListener('resize', end)
@@ -504,13 +537,24 @@ function play(
         if (moving()) take()
       }
     }
-    if (options.keep?.isConnected && !fixed?.()) keepWhere()
+    if (options.keep?.isConnected && !fixed?.() && keepWhere() && !f.linking) sendKeep()
     const page = frame(now - began, from, reach)
     if (!page) {
       end()
       return false
     }
     run.gather = page.gather
+    // Stay on the toast's CSS clock or the caller's live gesture. Never start a
+    // second animation when the shader arrives, or revive a run that has ended.
+    if (f.linking) {
+      const ready = finishLink(f)
+      if (ready === null) return true
+      if (!ready) {
+        end()
+        return false
+      }
+      setUniforms()
+    }
     // How far out of the point this frame can show anything: all of the field while a ripple runs.
     const far = page.ring > 0 ? reach : shownWithin(Math.abs(page.gather) * pull, Math.abs(page.haze) * hazePx, fades, reach)
     if (far <= 0) {
@@ -617,6 +661,7 @@ export function warmLean(point: { x: number; y: number }, options: GatherOptions
   const observer = new MutationObserver(records => { if (changed(records)) discard() })
   const fresh = () => !dynamic && !changed(observer.takeRecords())
   const drop = () => {
+    cancelSnapshots(invalidate)
     observer.disconnect()
     off.abort()
   }

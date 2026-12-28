@@ -34,8 +34,8 @@ const CORNER = 18
 
 /**
  * The accordion's own glass: that of every surface that opens over the page (Dialog's pane and
- * GlassPopup's surfaces have the same values). Card's saturation under a 60% tint (white, or
- * black on a dark page), a 10.25 px frost that lets 11% of the sharp page through and is a
+ * GlassPopup's surfaces have the same values). Card's saturation under a 60% white tint on
+ * a light page (PANEL_DARK on a dark one), a 10.25 px frost that lets 11% of the sharp page through and is a
  * little heavier at the rim, a bend that stays close to the edge, and a 0.3 px line: black at
  * 8% on light glass, white at 79% on dark. No light of its own: a pill, a card and a tile are
  * surfaces. (The up, down and close buttons are the kit's GlassButton, with its own glass.)
@@ -59,7 +59,7 @@ const OPTICS: GlassOptics = {
   cursorLight: false,
   shadow: 0,
 }
-const DARK = { tintColor: '#000000', borderColor: '#ffffff', borderAlpha: 0.79 }
+const DARK = { borderColor: '#ffffff', borderAlpha: 0.79 }
 /**
  * The tiles travel over a page that stays where it is. Each takes its picture of that page this
  * many px taller than itself, above and below (a tile only goes up and down), and reads from it

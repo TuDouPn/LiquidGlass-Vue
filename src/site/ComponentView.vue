@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { locale, t } from './locale'
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, onServerPrefetch, reactive, ref, shallowRef, watch } from 'vue'
 import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, ChevronRight, FileText, Github } from 'lucide-vue-next'
 import { useRoute } from 'vue-router'
 import { componentGroups, categoryLabel, componentMarkdownPath } from './catalog'
-import { getComponentDocs } from './component-docs'
+import { loadPageDocs } from './page-docs'
 import { componentExamples } from './component-examples'
-import { componentUpdates } from './component-updates'
 import Contributors from './Contributors.vue'
 import CodeBlock from './CodeBlock.vue'
 import ExamplePanel from './ExamplePanel.vue'
 import InstallCommand from './InstallCommand.vue'
-import { packageName } from './install'
+import highlights from 'virtual:component-highlights'
+import { componentImport } from './component-snippets'
 import { repositoryUrl } from './repository'
 import { GlassSwitch } from '../components'
 
@@ -20,8 +20,28 @@ const base = import.meta.env.BASE_URL
 const catalog = componentGroups.flatMap(group => group.items)
 const index = computed(() => catalog.findIndex(item => item.slug === route.params.slug))
 const entry = computed(() => catalog[index.value])
-const componentDocs = computed(() => getComponentDocs(t))
-const docs = computed(() => entry.value && componentDocs.value[entry.value.slug])
+const docs = shallowRef<Awaited<ReturnType<typeof loadPageDocs>>>()
+const docsFailed = ref(false)
+function reload() { location.reload() }
+if (import.meta.env.SSR) {
+  onServerPrefetch(async () => { docs.value = await loadPageDocs(entry.value.slug) })
+} else watch([entry, locale], async ([item, language], [previous], cleanup) => {
+  let current = true
+  cleanup(() => { current = false })
+  // Keep the current page height during a language switch.
+  if (item !== previous) docs.value = undefined
+  docsFailed.value = false
+  if (!item) return
+  try {
+    const page = await loadPageDocs(item.slug, language)
+    if (current) docs.value = page
+  } catch {
+    if (current) {
+      docs.value = undefined
+      docsFailed.value = true
+    }
+  }
+}, { immediate: true })
 const sourceUrl = computed(() => {
   if (!entry.value) return undefined
   const file = entry.value.slug === 'sweep' ? 'upstream/glass-sweep.ts' : `${entry.value.component}.vue`
@@ -43,7 +63,7 @@ const examples = computed(() => {
   const slug = entry.value.slug
   const variant = {
     slug: slug + '-variants',
-    title: docs.value && 'example' in docs.value ? docs.value.example : undefined,
+    title: docs.value?.example,
   }
   if (slug === 'menu') return [
     { slug: 'menu-sides', title: t('从四个方向展开', 'Open on any side') },
@@ -54,13 +74,15 @@ const examples = computed(() => {
     variant,
     { slug: 'slider-counter', title: t('独立数字滚轮', 'Standalone number reel') },
   ]
+  if (slug === 'select') return [
+    variant,
+    { slug: 'select-uncontrolled', title: t('不绑定 v-model，重置时恢复默认选项', 'Reset to a default option without v-model') },
+  ]
   return componentExamples[variant.slug] ? [variant] : []
 })
 const previous = computed(() => catalog[index.value - 1])
 const next = computed(() => catalog[index.value + 1])
-const updates = computed(() => componentUpdates
-  .filter(update => update.component === entry.value?.slug)
-  .sort((a, b) => b.date.localeCompare(a.date)))
+const updates = computed(() => docs.value?.updates ?? [])
 const allSections = computed(() => [
   { id: 'installation', label: t('安装', 'Installation') },
   { id: 'usage', label: t('用途', 'Usage') },
@@ -79,14 +101,7 @@ const article = ref<HTMLElement>()
 let frame = 0
 let resizeObserver: ResizeObserver | undefined
 
-const importCode = computed(() => {
-  const names = entry.value?.slug === 'sweep' ? 'sweepPage, sweepFrom'
-    : entry.value?.slug === 'toast' ? 'GlassToaster, toast'
-    : entry.value?.slug === 'menu' ? 'GlassMenu, GlassMenuTrigger, GlassMenuContent, GlassMenuItem'
-    : entry.value?.slug === 'radio' ? 'GlassRadioGroup, GlassRadio'
-    : entry.value?.component
-  return `import { ${names} } from '${packageName}'\nimport '${packageName}/style.css'`
-})
+const importCode = computed(() => entry.value ? componentImport(entry.value) : '')
 
 function measureSection() {
   if (frame) return
@@ -125,7 +140,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <article v-if="entry && docs && primary" id="component-top" ref="article" class="docs-article">
+  <article v-if="entry && primary" id="component-top" ref="article" class="docs-article">
     <header class="docs-heading">
       <div class="breadcrumb"><RouterLink to="/components">{{ t('组件', 'Components') }}</RouterLink><ChevronRight :size="14" aria-hidden="true" /><span>{{ categoryLabel(entry.category, locale === 'en') }}</span></div>
       <div class="page-head">
@@ -174,21 +189,26 @@ onBeforeUnmount(() => {
       <section id="installation" class="docs-section">
         <h2>{{ t('安装', 'Installation') }}</h2>
         <p>{{ t('在 Vue 项目中运行以下命令安装 LiquidGlass-Vue。', 'Run this command in your Vue project to install LiquidGlass-Vue.') }}</p>
-        <InstallCommand />
+        <InstallCommand :highlights="highlights" />
       </section>
       <section id="usage" class="docs-section">
         <h2>{{ t('用途', 'Usage') }}</h2>
-        <p>{{ docs.use }}</p>
+        <p v-if="docs">{{ docs.use }}</p>
+        <button v-else-if="docsFailed" type="button" class="text-link" @click="reload">
+          {{ t('文档加载失败，重新加载', 'Documentation failed to load. Reload') }}
+        </button>
+        <p v-else role="status">{{ t('正在加载文档…', 'Loading documentation…') }}</p>
         <RouterLink v-if="entry.slug === 'sheet' || entry.slug === 'card'" class="text-link" to="/playground">
           {{ t('在玻璃实验室调节材质', 'Tune the material in the playground') }}
         </RouterLink>
-        <CodeBlock :code="importCode" language="typescript" />
+        <CodeBlock :code="importCode" language="typescript" :highlights="highlights" />
       </section>
       <section v-if="examples.length" id="examples" class="docs-section">
         <h2>{{ t('例子', 'Examples') }}</h2>
         <div v-for="demo in examples" :key="demo.slug" class="docs-example">
           <h3 v-if="demo.title" class="docs-example-title">{{ demo.title }}</h3>
-          <ExamplePanel v-bind="componentExamples[demo.slug]" :slug="entry.slug" :label="demo.title ?? t('例子预览', 'Example preview')" />
+          <ExamplePanel v-bind="componentExamples[demo.slug]" :slug="entry.slug" :label="demo.title ?? t('例子预览', 'Example preview')"
+            :defer-preview="demo.slug === 'input-variants'" />
         </div>
         <p v-if="entry.slug === 'button'">{{ t('每行对比一个属性。按住一枚开启拉动的按钮，再移向同一行的相邻按钮，可以观察玻璃形变。', 'Each row compares one property. Hold a draggable button and move it toward its neighbor to see the glass deform.') }}</p>
         <a v-if="entry.slug === 'radio'" class="docs-source" :href="repositoryUrl + '/pull/7'">
@@ -202,23 +222,23 @@ onBeforeUnmount(() => {
         <h2>{{ t('API 参考', 'API reference') }}</h2>
         <div class="api-table">
           <table><thead><tr><th scope="col">{{ t('名称', 'Name') }}</th><th scope="col">{{ t('类型', 'Type') }}</th><th scope="col">{{ t('说明', 'Description') }}</th></tr></thead>
-            <tbody><tr v-for="row in docs.api" :key="row[0]"><th scope="row"><code>{{ row[0] }}</code></th><td><code>{{ row[1] }}</code></td><td>{{ row[2] }}</td></tr></tbody>
+            <tbody><tr v-for="row in docs?.api" :key="row[0]"><th scope="row"><code>{{ row[0] }}</code></th><td><code>{{ row[1] }}</code></td><td>{{ row[2] }}</td></tr></tbody>
           </table>
         </div>
       </section>
       <section id="accessibility" class="docs-section">
         <h2>{{ t('可达性', 'Accessibility') }}</h2>
         <ul class="docs-accessibility">
-          <li v-for="note in docs.accessibility" :key="note">{{ note }}</li>
+          <li v-for="note in docs?.accessibility" :key="note">{{ note }}</li>
         </ul>
       </section>
       <section v-if="updates.length" id="changelog" class="docs-section">
         <h2>{{ t('更新日志', 'Changelog') }}</h2>
         <ol class="component-updates">
-          <li v-for="update in updates" :key="update.date + update.title[0]">
+          <li v-for="update in updates" :key="update.key">
             <time :datetime="update.date">{{ new Date(update.date).toLocaleDateString(locale, { dateStyle: 'medium', timeZone: 'UTC' }) }}</time>
-            <h3>{{ update.version === 'unreleased' ? t('待发布', 'Upcoming') : 'v' + update.version }} {{ t(...update.title) }}</h3>
-            <p>{{ t(...update.description) }}</p>
+            <h3>{{ update.version === 'unreleased' ? t('待发布', 'Upcoming') : 'v' + update.version }} {{ update.title }}</h3>
+            <p>{{ update.description }}</p>
           </li>
         </ol>
         <RouterLink class="text-link" to="/guide/changelog">

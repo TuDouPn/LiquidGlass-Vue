@@ -13,6 +13,7 @@ import { needWebSocket } from '../lib/cdp.mjs'
 import { HEADLINE, measuresOf, nameOf, runOnce } from './measure.mjs'
 import { catalogEntry } from './catalog-entry.mjs'
 import { pagesOf } from './pages.mjs'
+import { endStateExpression } from './outcomes.mjs'
 import { compare } from './stats.mjs'
 
 needWebSocket()
@@ -25,6 +26,7 @@ const dprs = opt('dpr', '1,2').split(',').map(Number)
 const rounds = Number(opt('rounds', 10))
 const out = opt('out', null)
 const all = args.includes('--all')
+const outcomes = args.includes('--outcomes')
 if (out) for (const side of ['a', 'b']) mkdirSync(path.join(out, side), { recursive: true })
 
 const result = {}
@@ -38,7 +40,7 @@ for (const page of pages) {
         let run
         for (let attempt = 0; attempt < 3 && !run; attempt++) {
           try {
-            run = await runOnce({ url: urls[side], page, dpr })
+            run = await runOnce({ url: urls[side], page, dpr, extra: outcomes ? endStateExpression(page) : null })
           } catch (e) {
             console.error(`${nameOf(page, dpr, i)} ${side}: ${e.message}`)
           }

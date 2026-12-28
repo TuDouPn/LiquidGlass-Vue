@@ -5,6 +5,7 @@ import ownerAvatar from './contributors/TuDouPn.jpg'
 import radioAvatar from './contributors/zhl2360074342.png'
 
 // Keep the avatars available when visitors cannot reach GitHub.
+const interactive = !import.meta.env.SSR
 const contributors = [
   { login: 'TuDouPn', name: 'TheGW', avatar: ownerAvatar },
   { login: 'zhl2360074342', name: '十万', avatar: radioAvatar },
@@ -17,7 +18,7 @@ const contributors = [
     <a v-for="person in contributors" :key="person.login" :href="'https://github.com/' + person.login"
       target="_blank" rel="noopener noreferrer" :title="'GitHub · @' + person.login"
       :aria-label="person.name + ' · GitHub @' + person.login">
-      <img :src="person.avatar" alt="" width="36" height="36" />
+      <img v-if="interactive" :src="person.avatar" alt="" width="36" height="36" />
       {{ person.name }}
       <ArrowUpRight :size="14" aria-hidden="true" />
     </a>

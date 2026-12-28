@@ -1,5 +1,5 @@
 /* Liquid Glass UI, MIT. Adapted to Vue from glass-layer.tsx at 476bd84. */
-import type { GlassLook, GlassSurface } from './glass-surface'
+import { PANEL_DARK, type GlassLook, type GlassSurface } from './glass-surface'
 import { onMounted, onScopeDispose, shallowRef, type MaybeRefOrGetter, toValue } from 'vue'
 import { drawAround, drawDom } from './dom-snapshot'
 import {
@@ -116,7 +116,22 @@ export function panelOptics(base: GlassOptics, dark: GlassOptics['dark'], custom
     ...(custom?.borderColor !== undefined ? { borderColor: custom.borderColor } : null),
     ...(custom?.borderAlpha !== undefined ? { borderAlpha: custom.borderAlpha } : null),
   })
-  return { ...base, ...line(0.08), ...custom, dark: { ...dark, ...line(0.79), ...custom?.dark } }
+  return {
+    ...base, ...line(0.08), ...custom,
+    dark: {
+      ...dark, ...line(0.79), ...custom?.dark,
+      tintColor: custom?.dark?.tintColor ?? dark?.tintColor,
+      tint: custom?.dark?.tint ?? dark?.tint,
+    },
+  }
+}
+
+// Resolve --glass-tint on the host. Both renderers emit the same variables.
+export function panelTintStyle(optics: GlassOptics) {
+  return {
+    '--glass-panel-color': optics.tintColor || `var(--glass-tint, ${optics.dark?.tintColor ?? '#000000'})`,
+    '--glass-panel-tint': clamp(optics.dark?.tint ?? PANEL_DARK.controls.tint) * 100 + '%',
+  }
 }
 
 export type GlassLayerProps = {

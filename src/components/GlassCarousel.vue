@@ -7,6 +7,7 @@ import {
 import GlassButton from './GlassButton.vue'
 import GlassCarouselIndicator from './upstream/GlassCarouselIndicator.vue'
 import GlassLayer from './upstream/GlassLayer.vue'
+import type { GlassCarouselBend, GlassCarouselFade } from './upstream/carousel-edges'
 
 const props = withDefaults(defineProps<{
   items: readonly Slide[]
@@ -16,8 +17,8 @@ const props = withDefaults(defineProps<{
   height?: number | string
   slideSize?: number | string
   loop?: boolean
-  fade?: boolean
-  bend?: boolean
+  fade?: boolean | GlassCarouselFade
+  bend?: boolean | GlassCarouselBend
   interval?: number
   autoplay?: boolean
   labels?: { previous?: string; next?: string; pages?: string; page?: string; play?: string; pause?: string }
@@ -35,6 +36,35 @@ let observer: IntersectionObserver | undefined
 const vertical = computed(() => props.orientation === 'vertical')
 const multiple = computed(() => props.items.length > 1)
 const bent = computed(() => props.bend && multiple.value)
+const optics = ref<HTMLElement>()
+const start = ref<HTMLCanvasElement>()
+const end = ref<HTMLCanvasElement>()
+const fadeEdge = computed(() => {
+  const edge = typeof props.fade === 'object' && props.fade?.edge
+  if (typeof edge === 'number') return Number.isFinite(edge) ? Math.max(0, edge) + 'px' : undefined
+  return edge || undefined
+})
+const blur = computed(() => {
+  const amount = typeof props.fade === 'object' ? props.fade?.blur : undefined
+  return amount && Number.isFinite(amount) ? Math.min(32, Math.max(0, amount)) : 0
+})
+// Keep the default fade-only carousel free of WebGL edge resources. Changing
+// the tuning of a running lens must not recompile or recapture its slides.
+const tuning = computed(() => typeof props.bend === 'object' ? { ...props.bend } : {})
+let updateEdges: ((options: GlassCarouselBend) => void) | undefined
+watch(tuning, value => updateEdges?.(value))
+watch([optics, start, end, vertical], ([host, first, last, upright], _, cleanup) => {
+  if (!host || !first || !last || typeof ResizeObserver === 'undefined') return
+  let disposed = false
+  let release: (() => void) | undefined
+  cleanup(() => { disposed = true; updateEdges = undefined; release?.() })
+  void import('./upstream/carousel-edges').then(({ bindCarouselEdges }) => {
+    if (disposed) return
+    const edges = bindCarouselEdges(host, [first, last], upright, tuning.value)
+    release = edges.dispose
+    updateEdges = edges.update
+  }).catch(() => { /* The SVG fallback remains active if the optional chunk fails. */ })
+}, { flush: 'post' })
 const bendId = `glass-carousel-bend-${useId()}`
 // Displace only along the scroll axis. Neutral grey in the middle leaves the active slide sharp.
 const bendMap = computed(() => {
@@ -77,8 +107,8 @@ watch(controls, element => {
     revealControls()
     return
   }
-  observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return
+  observer = new IntersectionObserver((entries) => {
+    if (!entries[entries.length - 1].isIntersecting) return
     observer?.disconnect()
     revealControls()
   })
@@ -99,11 +129,13 @@ onUnmounted(() => {
     v-model:playing="playing"
     class="glass-carousel"
     :data-vertical="vertical || undefined"
-    :data-fade="fade && multiple || undefined"
+    :data-fade="!!fade && multiple || undefined"
     :data-arrived="arrived || undefined"
     :style="{
       '--glass-carousel-height': cssLength(height),
       '--glass-carousel-slide-size': slideSize === undefined ? undefined : cssLength(slideSize),
+      '--carousel-edge': fadeEdge,
+      '--carousel-blur': blur + 'px',
     }"
     :orientation="orientation"
     :aria-label="label"
@@ -121,9 +153,9 @@ onUnmounted(() => {
       </filter>
     </svg>
 
-    <div class="glass-carousel-frame">
+    <div class="glass-carousel-frame" :data-glass-share-layout="bent ? '' : undefined">
       <div class="glass-carousel-screen">
-        <div class="glass-carousel-optics" :style="bent ? { filter: `url(#${bendId})` } : undefined">
+        <div ref="optics" class="glass-carousel-optics" :style="bent ? { filter: `url(#${bendId})` } : undefined">
           <CarouselViewport class="glass-carousel-viewport">
             <CarouselContent class="glass-carousel-track" data-glass-snapshot-overflow>
               <CarouselItem v-for="(item, index) in items" :key="item.id" :aria-label="item.label" class="glass-carousel-item">
@@ -133,6 +165,15 @@ onUnmounted(() => {
               </CarouselItem>
             </CarouselContent>
           </CarouselViewport>
+          <template v-if="bent">
+            <span class="glass-carousel-measure" :hidden="!!blur" aria-hidden="true" />
+            <canvas ref="start" class="glass-carousel-edge is-start" aria-hidden="true" width="0" height="0" />
+            <canvas ref="end" class="glass-carousel-edge is-end" aria-hidden="true" width="0" height="0" />
+          </template>
+          <template v-if="multiple && blur">
+            <span class="glass-carousel-blur is-start" aria-hidden="true" />
+            <span class="glass-carousel-blur is-end" aria-hidden="true" />
+          </template>
         </div>
       </div>
 
@@ -205,14 +246,52 @@ onUnmounted(() => {
 
 .glass-carousel-frame { position: relative; min-width: 0; }
 .glass-carousel-filter { position: absolute; pointer-events: none; }
+.glass-carousel-optics { position: relative; --carousel-axis: to right; }
+.glass-carousel[data-vertical] .glass-carousel-optics { --carousel-axis: to bottom; }
+.glass-carousel-optics[data-glass-bent] { filter: none !important; }
+.glass-carousel-measure { position: absolute; inset: 0 auto auto 0; visibility: hidden; pointer-events: none; }
+.glass-carousel[data-fade] .glass-carousel-measure { width: var(--carousel-edge); height: var(--carousel-edge); }
+.glass-carousel-optics[data-glass-bent] > .glass-carousel-viewport {
+  mask-image: linear-gradient(var(--carousel-axis), transparent var(--bend-depth), #000 var(--bend-end),
+    #000 calc(100% - var(--bend-end)), transparent calc(100% - var(--bend-depth)));
+}
+.glass-carousel-track[data-glass-capture] > .glass-carousel-item > .glass-carousel-face {
+  transform: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+}
+.glass-carousel-edge, .glass-carousel-blur {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: var(--edge-size);
+  max-width: none;
+  pointer-events: none;
+}
+.glass-carousel-edge { --edge-size: var(--bend-end); visibility: hidden; }
+[data-glass-bent] > .glass-carousel-edge { visibility: visible; }
+.glass-carousel-blur {
+  --edge-size: min(50%, var(--carousel-edge));
+  -webkit-backdrop-filter: blur(var(--carousel-blur));
+  backdrop-filter: blur(var(--carousel-blur));
+  mask-image: linear-gradient(var(--carousel-axis), #000, transparent);
+}
+.glass-carousel-blur.is-end { mask-image: linear-gradient(var(--carousel-axis), transparent, #000); }
+.glass-carousel-optics > .is-start { left: 0; }
+.glass-carousel-optics > .is-end { right: 0; }
+.glass-carousel[data-vertical] .glass-carousel-optics > :is(.is-start,.is-end) {
+  width: 100%;
+  height: var(--edge-size);
+}
+.glass-carousel[data-vertical] .glass-carousel-optics > .is-end { top: auto; bottom: 0; }
 .glass-carousel[data-vertical] .glass-carousel-frame { padding-inline: calc(var(--carousel-arrow) + 8px); }
 .glass-carousel-viewport { min-width: 0; scrollbar-width: none; }
 .glass-carousel-viewport::-webkit-scrollbar { display: none; }
 .glass-carousel[data-vertical] .glass-carousel-viewport { height: var(--glass-carousel-height); }
-.glass-carousel[data-fade] .glass-carousel-optics {
+.glass-carousel[data-fade] .glass-carousel-optics:not([data-edge-fade]) {
   mask-image: linear-gradient(to right, transparent, #000 var(--carousel-edge), #000 calc(100% - var(--carousel-edge)), transparent);
 }
-.glass-carousel[data-fade][data-vertical] .glass-carousel-optics {
+.glass-carousel[data-fade][data-vertical] .glass-carousel-optics:not([data-edge-fade]) {
   mask-image: linear-gradient(to bottom, transparent, #000 var(--carousel-edge), #000 calc(100% - var(--carousel-edge)), transparent);
 }
 

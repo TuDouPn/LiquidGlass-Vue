@@ -1,0 +1,9 @@
+@import "tailwindcss" source(none);
+@import "../../../src/components/upstream-utilities.css";
+@source "../../../src/components";
+
+body { margin: 0; background: #f71619; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; }
+main { display: grid; position: relative; width: 330px; margin: 110px auto; justify-items: center; gap: 130px; }
+/* Keep geometry fixed on text/icon changes. */
+#tabs [role="radio"] { width: 100px; }

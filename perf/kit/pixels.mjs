@@ -19,6 +19,8 @@
 // Exit 1 when anything differs; with --expect-difference (the control: a constant broken on
 // purpose) exit 1 when nothing does. --prune deletes the other folder's PNGs that match a
 // reference (the hashes stay in its frames.json), so a recording that proved equal costs no disk.
+// --details adds the exact differing frames and pixel bounds to the --json report.
+import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { decodePng } from '../lib/png.mjs'
@@ -28,6 +30,13 @@ const alsos = args.flatMap((x, i) => (x === '--also' ? [args[i + 1]] : []))
 const [a, b] = args.filter((x, i) => !x.startsWith('--') && args[i - 1] !== '--also' && args[i - 1] !== '--json')
 const expectDifference = args.includes('--expect-difference')
 const prune = args.includes('--prune')
+const details = args.includes('--details') ? [] : undefined
+// Opt in only when removing default canvas allocations. Accept a zero-size
+// candidate in place of a byte-for-byte transparent 300x150 reference at the
+// same index. Never relax the screenshot check or compare fewer canvases.
+const checkPlaceholders = args.includes('--empty-placeholders')
+const empty = '300x150:' + createHash('sha256').update(Buffer.alloc(300 * 150 * 4)).digest('hex').slice(0, 32)
+let placeholderFrames = 0
 if (!a || !b) throw new Error('two folders: the reference and the one to compare')
 const refs = [a, ...alsos]
 
@@ -83,24 +92,33 @@ for (const name of names) {
     const y = rb.frames[f]
     const xs = rr.map((r) => r.rec.frames[f]).filter(Boolean)
     if (!xs.length || !y) {
+      details?.push({ name, f, missing: true })
       p.bad++
       p.first ??= `f${f} missing`
       continue
     }
     const key = y.canvases.join('|')
-    const canvasesDiffer = !xs.some((u) => u.canvases.join('|') === key)
+    let canvasesDiffer = !xs.some((u) => u.canvases.join('|') === key)
+    if (checkPlaceholders && canvasesDiffer && xs.some(u =>
+      u.canvases.length === y.canvases.length && u.canvases.every((c, i) =>
+        c === y.canvases[i] || (c === empty && y.canvases[i] === '0')))) {
+      placeholderFrames++
+      canvasesDiffer = false
+    }
     if (canvasesDiffer) p.canvases++
     const file = `f${String(f).padStart(4, '0')}.png`
     if (!xs.some((u) => u.png === y.png)) {
       const d = diffPng(rr.map((r) => path.join(r.dir, name, file)), path.join(b, name, file))
       p.noise += d.noise
       if (d.pixels || canvasesDiffer) {
+        details?.push({ name, f, ...d, canvasesDiffer })
         p.bad++
         p.pixels += d.pixels
         p.most = Math.max(p.most, d.most)
         p.first ??= `f${f} ${d.pixels}px ≤${d.most} @${d.box}`
       }
     } else if (canvasesDiffer) {
+      details?.push({ name, f, pixels: 0, most: 0, canvasesDiffer })
       p.bad++
       p.first ??= `f${f} canvas only`
     } else if (prune) rmSync(path.join(b, name, file), { force: true })
@@ -120,9 +138,11 @@ if (only.length) console.log(`\nin one folder only: ${[...new Set(only)].join(',
 const frames = rows.reduce((s, [, p]) => s + p.rest.frames + p.motion.frames, 0)
 console.log(`\n${rows.length} page(s), ${frames} frames: ${different ? `${different} DIFFER` : 'all the same'}; noise px (where the references disagree with each other) ${noiseAll}${late ? `; pictures that never loaded: ${late}` : ''}${again ? `; launches made again: ${again}` : ''}`)
 const jsonAt = args.indexOf('--json')
+if (checkPlaceholders) console.log('Frames with only empty canvas size changes in their canvas list:', placeholderFrames)
 if (jsonAt !== -1) {
   writeFileSync(args[jsonAt + 1], JSON.stringify({
-    different, noiseAll, late, again,
+    different, noiseAll, late, again, details,
+    ...(checkPlaceholders ? { placeholderFrames } : {}),
     pages: rows.map(([name, part]) => ({ name, rest: part.rest, motion: part.motion, problems: part.problems ?? [] })),
   }, null, 2))
 }

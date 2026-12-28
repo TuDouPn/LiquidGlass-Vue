@@ -86,15 +86,15 @@ watch(() => route.path, () => {
   if (activeGroup.value) collapsed.value.delete(activeGroup.value.id)
 })
 watch([() => route.path, mobileOpen, term, locale], revealCurrentPage, { flush: 'post' })
-const narrowScreen = window.matchMedia('(max-width: 900px)')
+const narrowScreen = import.meta.env.SSR ? null : window.matchMedia('(max-width: 900px)')
 let observer: ResizeObserver | undefined
 onMounted(() => {
-  narrowScreen.addEventListener('change', resetMenu)
+  narrowScreen?.addEventListener('change', resetMenu)
   observer = new ResizeObserver(revealCurrentPage)
   observer.observe(links.value!)
 })
 onUnmounted(() => {
-  narrowScreen.removeEventListener('change', resetMenu)
+  narrowScreen?.removeEventListener('change', resetMenu)
   observer?.disconnect()
 })
 </script>

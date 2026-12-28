@@ -50,7 +50,9 @@ export function readLevels(picture: HTMLCanvasElement, box: { x: number; y: numb
   try {
     data = reader.getImageData(0, 0, w, h).data
   } catch {
-    return null // (An image from another site: the page may draw it, not read it.)
+    // Reset the shared reader so the next clean picture can be sampled.
+    reader.canvas.width = w
+    return null
   }
   const at = (x: number, y: number) => {
     const i = (Math.min(h - 1, y) * w + Math.min(w - 1, x)) * 4

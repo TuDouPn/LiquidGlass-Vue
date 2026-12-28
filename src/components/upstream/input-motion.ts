@@ -76,6 +76,10 @@ export function springCurve({ bounce, visualDuration }: { bounce: number; visual
   return { ms: Math.round(seconds * 1000), easing: `linear(${points.join(', ')})` }
 }
 
+// A validation pill always uses the same spring. Keep the first use lazy.
+let errorCurve: ReturnType<typeof springCurve> | undefined
+export const inputErrorCurve = () => errorCurve ??= springCurve(INPUT_ERROR.spring)
+
 export const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**

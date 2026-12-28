@@ -188,8 +188,8 @@ onMounted(() => {
     view.dirty = true
     if (gpuAvailable) engine?.wake()
   }
-  const visibility = new IntersectionObserver(([entry]) => {
-    view.visible = entry.isIntersecting
+  const visibility = new IntersectionObserver(entries => {
+    view.visible = entries[entries.length - 1].isIntersecting
     if (view.visible) invalidate()
     syncAnimation()
   })

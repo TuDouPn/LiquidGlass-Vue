@@ -1,0 +1,24 @@
+/* Only the static home document includes this stylesheet. Match the hero's
+   grid tracks before the scene controls and the tab bar are mounted. */
+html[data-intro] #app[data-prerender] main {
+  visibility: hidden;
+  content-visibility: hidden;
+  contain-intrinsic-block-size: 100vh;
+}
+#app[data-prerender] .hero::after { content: ""; height: 64px; }
+#app[data-prerender] .hero-layout::after { content: ""; height: 200px; }
+#app[data-prerender] .hero-entrance > a:first-child {
+  width: 232px;
+  height: var(--hero-slide-height);
+  justify-content: center;
+  border-radius: 100px;
+  background: #ffffff30;
+}
+@media (max-width: 820px) {
+  #app[data-prerender] .hero-layout::after { height: 180px; }
+  #app[data-prerender] .hero-entrance > a:first-child { width: 204px; }
+}
+@media (max-height: 600px) {
+  #app[data-prerender] .hero::after { height: 56px; }
+  #app[data-prerender] .hero-layout::after { height: 164px; }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<form></form>
+<script type="module">
+  import { createApp, h, reactive } from 'vue'
+  import GlassSlider from '../../../src/components/GlassSlider.vue'
+  import GlassSwitch from '../../../src/components/GlassSwitch.vue'
+  import GlassCheckbox from '../../../src/components/GlassCheckbox.vue'
+  import GlassRadioGroup from '../../../src/components/GlassRadioGroup.vue'
+  import './style.css'
+
+  const options = ['first', 'second'].map(value => ({ value, label: value }))
+  const state = window.controls = reactive({
+    slider: 25, toggle: false, box: false, choice: 'first',
+    theme: 'light', color: '#007acc', size: 'md', shape: 'rounded',
+    disabled: false, mounted: true,
+  })
+  function control(component, name, props = {}) {
+    return h(component, {
+      name, label: name, modelValue: state[name],
+      'onUpdate:modelValue': value => { state[name] = value },
+      disabled: state.disabled, size: state.size, theme: state.theme, color: state.color,
+      ...props,
+    })
+  }
+  createApp({
+    render: () => state.mounted && [
+      control(GlassSlider, 'slider'),
+      control(GlassSwitch, 'toggle'),
+      control(GlassCheckbox, 'box', { shape: state.shape }),
+      control(GlassRadioGroup, 'choice', { options }),
+    ],
+  }).mount('form')
+</script>
+</html>

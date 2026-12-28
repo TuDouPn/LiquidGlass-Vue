@@ -3,6 +3,44 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @custom-variant dark (&:where(.dark, .dark *));
 
+@layer components {
+  /* The SDK flips submenus and reports the room after the gap and collision
+     padding. If neither side fits it can still place a wide menu off-screen.
+     Use its final physical side (including RTL) and leave its measured insets,
+     the list's translate and the card's scale animation alone. */
+  :where([data-glass-host][role=menu][data-nested]:not([data-presentation=sheet])) {
+    max-width: calc(100dvw - 16px);
+    &[data-side=left] { transform: translateX(max(0px, 100% - var(--available-width, 100%))); }
+    &[data-side=right] { transform: translateX(min(0px, var(--available-width, 100%) - 100%)); }
+    &[data-side=top] { transform: translateY(max(0px, 100% - var(--available-height, 100%))); }
+    &[data-side=bottom] { transform: translateY(min(0px, var(--available-height, 100%) - 100%)); }
+
+    /* Keep the glass and its shadow outside the scrolling rows. */
+    & > .flex-col {
+      max-height: calc(100dvh - 18px - 0.75rem);
+      overflow: auto;
+      & > * { flex-shrink: 0; }
+    }
+  }
+}
+
+@layer utilities {
+  [data-glass-host][data-glass-panel-gray]:not([data-glass-ready]):where(.dark, .dark *) {
+    background-color: color-mix(in srgb, #333333 var(--glass-panel-tint), transparent);
+    /* Match the shader by replacing any alpha in the custom colour. */
+    @supports (color: rgb(from red r g b / 50%)) {
+      background-color: rgb(from var(--glass-panel-color) r g b / var(--glass-panel-tint));
+      /* Without WebGL there is no sampled tone. Estimate the visible fill on
+         a dark surface, including the case of a fully transparent tint. */
+      --glass-panel-fill: color-mix(in srgb, rgb(from var(--glass-panel-color) r g b / 1) var(--glass-panel-tint), #111);
+      color: oklch(from var(--glass-panel-fill) clamp(0.205, (0.58 - l) * 1000, 1) 0 0);
+      @supports (color: contrast-color(white)) {
+        color: contrast-color(var(--glass-panel-fill));
+      }
+    }
+  }
+}
+
 @layer base {
   .glass-native {
     font: inherit;

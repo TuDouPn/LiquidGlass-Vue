@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { t } from '../locale'
-import { GlassCarousel, GlassSurfaceProvider } from '../../components'
+import { GlassCarousel, GlassSlider, GlassSurfaceProvider, GlassSwitch } from '../../components'
 
+const glass = ref(true)
+const strength = ref(60)
+const dispersion = ref(45)
 const sessions = computed(() => [
   { id: 'water', label: t('沿河晨跑', 'Run along the river'), time: '07:30', color: '#27657a' },
   { id: 'paper', label: t('纸张与墨色', 'Paper and ink'), time: '11:00', color: '#64547e' },
@@ -20,7 +23,10 @@ const labels = computed(() => ({
 <template>
   <GlassSurfaceProvider surface="hybrid">
     <div class="reel-sample">
-      <GlassCarousel :items="sessions" :label="t('周末日程', 'Weekend schedule')" :labels="labels" orientation="vertical" :height="300" :default-page="2" bend>
+      <GlassCarousel :items="sessions" :label="t('周末日程', 'Weekend schedule')" :labels="labels"
+        orientation="vertical" :height="300" :default-page="2"
+        :fade="{ edge: '16%', blur: 2 }"
+        :bend="glass && { push: strength / 25, swell: strength / 500, split: dispersion / 50 }">
         <template #default="{ item }">
           <div class="session" :style="{ backgroundColor: item.color }">
             <time :datetime="item.time">{{ item.time }}</time>
@@ -28,12 +34,18 @@ const labels = computed(() => ({
           </div>
         </template>
       </GlassCarousel>
+      <div class="edge-controls">
+        <GlassSwitch v-model="glass" :label="t('边缘折射', 'Edge refraction')" size="sm" />
+        <GlassSlider v-model="strength" :disabled="!glass" size="sm" :label="t('折射强度', 'Bend strength')" />
+        <GlassSlider v-model="dispersion" :disabled="!glass" size="sm" :label="t('色散', 'Color separation')" />
+      </div>
     </div>
   </GlassSurfaceProvider>
 </template>
 
 <style scoped>
 .reel-sample { width: min(100%, 430px); }
+.edge-controls { display: grid; gap: 14px; margin: 22px auto 0; width: min(100%, 320px); }
 .session {
   display: grid;
   align-content: end;

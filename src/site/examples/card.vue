@@ -52,7 +52,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { t } from '../locale'
 import { GlassCard, type GlassSurface } from '../../components'
 
-withDefaults(defineProps<{ compact?: boolean; surface?: GlassSurface }>(), { surface: 'hybrid' })
+withDefaults(defineProps<{ compact?: boolean; surface?: GlassSurface }>(), { surface: 'frosted' })
 
 const scene = ref<HTMLElement>()
 const weather = ref<LuoyangWeather>()
@@ -81,8 +81,8 @@ async function refreshWeather() {
 
 onMounted(() => {
   if (scene.value && typeof IntersectionObserver !== 'undefined') {
-    observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
+    observer = new IntersectionObserver(entries => {
+      visible = entries[entries.length - 1].isIntersecting
       void refreshWeather()
     })
     observer.observe(scene.value)

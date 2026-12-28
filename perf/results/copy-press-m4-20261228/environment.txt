@@ -1,0 +1,29 @@
+Chrome/159.0.8154.113   darwin arm64
+model: Mac 16.8
+SystemInfo.getInfo           Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Version 27.4 (Build 26D5036l)) (driver Apple 27.4)
+chrome://gpu                 :	ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Version 27.4 (Build 26D5036l))
+WEBGL_debug_renderer_info    Google Inc. (Apple) / ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)
+
+feature status (SystemInfo.getInfo):
+  2d_canvas                          enabled
+  direct_rendering_display_compositor disabled_off_ok
+  gpu_compositing                    enabled
+  multiple_raster_threads            enabled_on
+  opengl                             enabled_on
+  rasterization                      enabled
+  skia_graphite                      enabled_on
+  trees_in_viz                       disabled_off
+  video_decode                       enabled
+  video_encode                       enabled
+  webgl                              enabled
+  webgpu                             enabled
+  webnn                              disabled_off
+
+default WebGL2 context attributes: {"alpha":true,"antialias":true,"depth":true,"desynchronized":false,"failIfMajorPerformanceCaveat":false,"powerPreference":"default","premultipliedAlpha":true,"preserveDrawingBuffer":false,"stencil":false,"xrCompatible":false}
+timer queries: EXT_disjoint_timer_query_webgl2 present   parallel compile: KHR_parallel_shader_compile present
+
+limits: the processor is slowed by Emulation.setCPUThrottlingRate, which slows the renderer main thread only;
+        the GPU process and the GPU run at full speed, and this GPU is not a phone's. GPU numbers are
+        to be read as counts (pixels, texels, calls) and as ratios between two builds, never as a phone's milliseconds.
+
+hardware GPU: all three answers agree.

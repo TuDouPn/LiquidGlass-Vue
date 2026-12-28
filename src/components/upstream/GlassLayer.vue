@@ -2,8 +2,10 @@
 // Liquid Glass UI, MIT. The drawing, geometry and event handling come from glass-layer.tsx at 476bd84.
 import { computed, onMounted, shallowRef, watch } from 'vue'
 import { createAdapting, readLevels } from './glass-adapt'
-import { FROSTED, faceOf, frameOf, labelsOn, useGlassSurface } from './glass-surface'
-import { drawAround, drawDom } from './dom-snapshot'
+import { FROSTED, PANEL_DARK, faceOf, frameOf, labelsOn, useGlassSurface } from './glass-surface'
+import { cancelSnapshots, drawAround, drawDom } from './dom-snapshot'
+import { SnapshotRecord } from './snapshot-record'
+import { emptyCanvas } from './offscreen'
 import {
   BUD, DESIGN_HEIGHT, MIRROR, PULL, SPRINGS, clamp, cohesionSoftness, getGlassEngine,
   lerp, mixRgb, rgbCss, smooth, stepSpring, surfaceColorOf, tempoOf,
@@ -48,7 +50,8 @@ watch(() => [
     const engine = disabled ? null : getGlassEngine()
     if (!canvas || !host || !ctx || !engine) return
 
-    const shareLayout = !!host.closest('[data-glass-share-layout]')
+    const group = host.closest('[data-glass-share-layout]')
+    const shareLayout = group?.getAttribute('data-glass-share-layout') === 'live-styles' ? group : !!group
     const clear = material === 'clear'
     let followedRect: DOMRect | undefined
     const tracksViewport = clear && !live && host.hasAttribute('data-glass-viewport')
@@ -71,8 +74,11 @@ watch(() => [
     let borderAlpha = 1
     /** Clear glass: the optional outline on its very edge (GlassOptics). */
     let outline: { color: Rgb; alpha: number } | null = null
-    /** Clear glass: the tint ended up dark (optics.dark applies). */
+    /** Text contrast follows the resolved colour. Panel defaults follow the page. */
     let darkGlass = false
+    let darkOptics = false
+    /** Only the new panel defaults follow page brightness. Other cards use their tint. */
+    let darkPanel: boolean | undefined
     let colorT = 1
     let unpaintable = false
     let sampled = false
@@ -80,8 +86,9 @@ watch(() => [
     let hovered = false
     let ready = false
     const page = {
-      canvas: document.createElement('canvas'),
+      canvas: emptyCanvas(),
       ctx: null as CanvasRenderingContext2D | null,
+      record: undefined as SnapshotRecord | undefined,
       key: '',
       at: 0,
       stale: true,
@@ -242,7 +249,23 @@ watch(() => [
       canvas,
       ctx,
       dirty: true,
+      reuseWhileLinking: true,
       visible: false,
+      releaseOffscreen: () => {
+        cancelSnapshots(invalidatePage, dirty, refreshWhenStill)
+        clearTimeout(readLater)
+        clearTimeout(page.timer)
+        clearTimeout(page.followTimer)
+        page.timer = page.followTimer = page.under = 0
+        page.stale = true
+        page.key = page.size = page.read = ''
+        page.record = undefined
+        page.near = view.near = undefined
+        page.pinned = []
+        page.painted = []
+        page.pins = []
+        page.canvas.width = page.canvas.height = 0
+      },
       // What this glass is, for the light of a press (see GLOW in engine.ts): one that swells is a
       // button and takes the flash of a press; one that holds still (a card) is a surface.
       button: swell,
@@ -324,6 +347,12 @@ watch(() => [
         return a || b || c || d || e || greeting || nodding || nodDue || bend > 0 || fading || veiling || answering || (clear && live && view.visible)
       },
       lens: (refresh) => {
+        if (page.record?.waiting) {
+          // The preceding walk ended without a completed draw.
+          page.record = undefined
+          page.read = ''
+          page.stale = true
+        }
         if (refresh) {
           w = host.offsetWidth
           h = host.offsetHeight
@@ -362,8 +391,15 @@ watch(() => [
             const t = custom ? engine.resolveColor(custom) : null
             const tc: Rgb = t ? [t[0], t[1], t[2]] : luminance > 0.5 ? [1, 1, 1] : [0, 0, 0]
             // Light or dark glass: lets the host pick a readable text colour (data-[glass-tone=…]:).
-            const tone = 0.2126 * tc[0] + 0.7152 * tc[1] + 0.0722 * tc[2] > 0.5 ? 'light' : 'dark'
-            darkGlass = tone === 'dark'
+            darkPanel = host.hasAttribute('data-glass-panel-gray') ? luminance <= 0.5 : undefined
+            const tintLuminance = 0.2126 * tc[0] + 0.7152 * tc[1] + 0.0722 * tc[2]
+            // Keep the original dark-colour overrides on light pages. A custom
+            // dark tint there must not switch a frosted face to a clear one.
+            darkOptics = darkPanel === true || tintLuminance <= 0.5
+            // A transparent white tint on a dark panel still needs light ink.
+            darkGlass = darkPanel
+              ? lerp(luminance, tintLuminance, clamp(o?.dark?.tint ?? PANEL_DARK.controls.tint)) <= 0.5
+              : tintLuminance <= 0.5
             const appearance = look.value
             const c = appearance?.color ? engine.resolveColor(appearance.color) : null
             dyed = c ? { color: [c[0], c[1], c[2]], alpha: c[3] } : undefined
@@ -377,7 +413,7 @@ watch(() => [
             setTone()
             color = [tc, tc]
             // An optional line just inside the rim.
-            const line = darkGlass ? { ...o, ...o?.dark } : o
+            const line = darkOptics ? { ...o, ...o?.dark } : o
             const bc = line?.borderColor && (line.borderAlpha ?? 0) > 0 ? engine.resolveColor(line.borderColor) : null
             border = bc ? [[bc[0], bc[1], bc[2]], [bc[0], bc[1], bc[2]]] : null
             borderAlpha = bc ? clamp((line?.borderAlpha ?? 0) * bc[3]) : 1
@@ -455,14 +491,14 @@ watch(() => [
         // A drop shadow tuned softer or further than the kit's own (GlassOptics) needs more room
         // below and beside the glass; the kit's own keeps the room it always had.
         const tuned = props.optics
-        const surfaceKind = darkGlass ? props.darkSurface ?? kind.value : kind.value
+        const surfaceKind = (darkPanel ?? darkGlass) ? props.darkSurface ?? kind.value : kind.value
         const face = surfaceKind === 'liquid' ? undefined : faceOf(surfaceKind, w, sh, darkGlass, props.floating, look.value?.amount)
         if (face && look.value) {
           face.squircle = true
           face.tint = dyed
           adapting?.apply(face, dyed && labelsOn(dyed.color, dyed.alpha))
         }
-        const frame = !face && tuned?.frame ? frameOf(darkGlass) : undefined
+        const frame = !face && tuned?.frame ? frameOf(darkOptics) : undefined
         const room = face ? Math.ceil(2.5 * Math.max(FROSTED.frost, face.frost ?? 0, face.shadow.sigma)) + 2 : frame ? (fixedWidth ? 14 : 26) : 0
         const cast = (tuned?.shadow ?? 1) > 0
         const softly = (swell ? 34 : 34 * 0.6) * Math.max(0.05, tuned?.shadowSoftness ?? 1) * 1.5
@@ -512,7 +548,7 @@ watch(() => [
         const over = covers.value || face?.kitLight !== undefined ? cover : 0
         const tint = lerp(baseTint, Math.max(baseTint, OVER_TEXT.tint), over)
         const blur = lerp(baseBlur, Math.max(baseBlur, OVER_TEXT.blur), over)
-        const own = clamp(darkGlass ? (o?.dark?.tint ?? tint) : tint)
+        const own = clamp(darkOptics ? (o?.dark?.tint ?? (darkPanel ? PANEL_DARK.controls.tint : tint)) : tint)
         if (face?.kitLight !== undefined) face.kitLight = own
         // The engine scales the shadow with the light too; divide it back out, so they tune apart.
         const strength = Math.max(clamp(o?.light ?? 1, 0, 3), 1e-4)
@@ -560,7 +596,9 @@ watch(() => [
                   r: hy * py,
                   k: lerp(bridge, Math.min(bridge, 4 * dip), closing),
                 }
-              : undefined,
+              // A contracted droplet has zero radius. Keep its shader while it
+              // is tucked in so the next press needs no new program.
+              : hasDroplet && (swell || (face && !row)) && !droplets?.length ? { x: 0, r: 0, k: 0 } : undefined,
           // Shading bands deeper than a square corner would meet in diagonal seams: the bevel
           // stays within the corner, and the bend keeps the depth it has on a pill.
           bevel: (corner === null ? bevel : Math.min(bevel, (radius / unit) * 1.2)) * Math.max(0.05, o?.bevel ?? 1),
@@ -610,7 +648,8 @@ watch(() => [
           refraction: clear
             ? {
                 viewport,
-                paint: (back) => {
+                // The default second parameter keeps this a single-layer painter.
+                paint: (back, _front = back, reuse = false) => {
                   if (viewport) {
                     clearTimeout(page.timer)
                     page.stale = false
@@ -640,6 +679,7 @@ watch(() => [
                   const key = `${target.width}:${target.height}:${Math.round(lx * 2)}:${Math.round(ly * 2)}:${Math.round(scrollX)}:${Math.round(scrollY)}`
                   const now = performance.now()
                   if (!page.ctx) page.ctx = page.canvas.getContext('2d')
+                  if (!page.ctx) return true
                   const region = { left: lx - padX, top: ly - padTop, right: lx + w + padX, bottom: ly + h + padBottom }
                   // How far the glass has gone over the page since the picture was taken.
                   const dx = lx - page.lx + scrollX - page.sx
@@ -701,6 +741,7 @@ watch(() => [
                   // Room to spare only covers glass that moved over a still page. Content moving
                   // under it has left that picture, so the spare room is not reused.
                   const again = !!page.ctx && (page.stale || ((holds && !following) ? recoloured : (moved && !rides) || (aged && !carried)))
+                  let record: SnapshotRecord | undefined
                   clearTimeout(page.timer)
                   page.timer = 0
                   if (page.ctx && again) {
@@ -732,19 +773,22 @@ watch(() => [
                     pc2.setTransform(1, 0, 0, 1, 0, 0)
                     pc2.clearRect(0, 0, page.canvas.width, page.canvas.height)
                     pc2.setTransform(at.a, at.b, at.c, at.d, at.e + ex, at.f + ey)
+                    // No recorder on the first paint, after a texture resize, on
+                    // live media, or during the cooldown of a changing picture.
+                    if (reuse && !live && !following) {
+                      record = (page.record ??= new SnapshotRecord(pc2)).start()
+                      record?.command(page.canvas.width, page.canvas.height, at.a, at.b, at.c, at.d, at.e, at.f, ex, ey,
+                        padX, padTop, w + 2 * padX + spare, h + padTop + padBottom, document.documentElement.className)
+                    } else page.record = undefined
                     const found = { pinned: [] as Element[], touched: false, loose: false, text: false, within: { left: lx, top: ly, right: lx + w, bottom: ly + h } }
-                    drawDom(pc2, snapshotRoot(r), {
+                    drawDom(record?.context ?? pc2, snapshotRoot(r), {
                       shareLayout,
                       origin: { left: lx, top: ly },
                       region: reach,
                       // (What is pinned to the viewport is pictured where the glass itself is, not in the room around it.)
                       pinnedIn: region,
                       skip: (el) => el === host || el.hasAttribute('data-glass-skip') || !!view.near?.includes(el) || (!!except && el.matches(except)),
-                      onStale: () => {
-                        page.stale = true
-                        view.dirty = true
-                        engine.wake()
-                      },
+                      onStale: invalidatePage,
                       found,
                     })
                     if (covers.value || kind.value === 'hybrid') overText(found.text)
@@ -769,7 +813,12 @@ watch(() => [
                   // on that resize, so the painter must still supply the pixels.
                   const read = `${target.width}:${target.height}:${canvas.width}:${canvas.height}:${ox}:${oy}`
                   const shifted = read !== page.read
-                  if (again || recoloured || shifted) {
+                  const carriedBack = reuse && !recoloured && !shifted
+                  const unchanged = record?.finish(back, read, fill, carriedBack)
+                  const changed = !carriedBack || (again && !unchanged)
+                  if (changed) {
+                    // A shifted read from the old page is a new texture, too.
+                    if (!again) page.record = undefined
                     back.save()
                     back.setTransform(1, 0, 0, 1, 0, 0)
                     back.drawImage(page.canvas, ox, oy)
@@ -793,7 +842,7 @@ watch(() => [
                   // The same picture of the page, read from the same place as last time: the engine keeps its texture.
                   page.read = read
                   if (kept && shifted) layerMotion.markMoved(now)
-                  return again || recoloured || shifted
+                  return changed
                 },
                 refract: lerp(44, 37, pc) * Math.max(0, o?.refraction ?? 1),
                 magnify: Math.max(0, o?.magnify ?? 0),
@@ -814,14 +863,19 @@ watch(() => [
         }
       },
       drawn: () => {
+        page.record?.drawn()
         layerRedraws.get(canvas)?.()
         if (ready) return
         ready = true
         host.dataset.glassReady = ''
       },
       lost: () => {
+        page.record = undefined
+        page.stale = true
         ready = false
         delete host.dataset.glassReady
+        // A lost engine cannot update its sampled tone on a later theme change.
+        delete host.dataset.glassTone
         view.grow = 1
       },
     }
@@ -831,7 +885,8 @@ watch(() => [
       view.dirty = true
       engine.wake()
     }
-    poke = () => { page.stale = true; dirty() }
+    const invalidatePage = () => { page.stale = true; dirty() }
+    poke = invalidatePage
     // The nod: a hover's swell alone, for PULSE seconds. A droplet melting in swells once it is
     // in: pushed while it is still out, its end would stick out past the body's.
     nodLayer = () => {
@@ -903,8 +958,8 @@ watch(() => [
       view.visible = intersecting && panel?.getAttribute('data-glass-frozen') !== 'true'
       dirty()
     }
-    const io = new IntersectionObserver(([entry]) => {
-      intersecting = entry.isIntersecting
+    const io = new IntersectionObserver((entries) => {
+      intersecting = entries[entries.length - 1].isIntersecting
       updateVisibility()
     })
     io.observe(host)
@@ -997,6 +1052,7 @@ watch(() => [
     engine.add(view)
 
     onCleanup(() => {
+      cancelSnapshots(invalidatePage, dirty, refreshWhenStill)
       clearTimeout(letGo)
       clearTimeout(readLater)
       engine.remove(view)
@@ -1033,6 +1089,6 @@ watch(() => [
 </script>
 
 <template>
-  <canvas ref="canvasRef" aria-hidden="true"
+  <canvas ref="canvasRef" width="0" height="0" aria-hidden="true"
     style="position: absolute; z-index: -1; max-width: none; pointer-events: none; width: 0; height: 0" />
 </template>
