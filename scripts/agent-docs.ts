@@ -1,9 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
-import { name as packageName, peerDependencies } from '../package.json'
-import { catalog, componentMarkdownPath } from '../src/site/catalog'
+import { name as packageName, peerDependencies, homepage, version, license } from '../package.json'
+import { catalog, categoryLabel, componentMarkdownPath } from '../src/site/catalog'
 import { getComponentDocs } from '../src/site/component-docs'
 import { formatExample } from '../src/site/example-code'
+import { repositoryUrl } from '../src/site/repository'
+import { guides } from '../src/site/guide-index'
+import { sections } from '../src/site/guide-content'
 
 type Entry = (typeof catalog)[number]
 
@@ -27,6 +30,47 @@ const languages = [
   },
 ] as const
 
+function agentPath(slug: string, english: boolean) {
+  const key = slug === 'vue-liquid-glass' ? 'quickstart' : slug === 'mobile-performance' ? 'compatibility' : slug
+  return (english ? 'agent/' : 'agent/zh-CN/') + key + '.md'
+}
+
+const pageUrl = (path: string, english: boolean) => new URL((english ? '/en' : '') + path, homepage).href
+
+function manifest() {
+  return JSON.stringify({
+    name: 'LiquidGlass-Vue', package: packageName, version, license, homepage, repository: repositoryUrl,
+    framework: 'Vue 3', peerDependencies, rendering: ['WebGL2', 'CSS fallback'],
+    install: 'npm install ' + packageName, stylesheet: packageName + '/style.css',
+    components: catalog.map(entry => ({
+      name: entry.component, slug: entry.slug, category: categoryLabel(entry.category, true),
+      description: entry.descriptionEn, descriptionZh: entry.description,
+      docs: homepage + componentMarkdownPath(entry.slug, true),
+      docsZh: homepage + componentMarkdownPath(entry.slug, false),
+      demo: pageUrl('/components/' + entry.slug, true), demoZh: pageUrl('/components/' + entry.slug, false),
+    })),
+    guides: guides.map(({ slug, title }) => ({
+      title: title[1], titleZh: title[0], docs: homepage + agentPath(slug, true),
+      docsZh: homepage + agentPath(slug, false), url: pageUrl('/guide/' + slug, true), urlZh: pageUrl('/guide/' + slug, false),
+    })),
+  }, null, 2) + '\n'
+}
+
+function guideMarkdown(guide: (typeof guides)[number], english: boolean) {
+  const i = english ? 1 : 0
+  const lines = ['# ' + guide.title[i], '', guide.summary[i], '', pageUrl('/guide/' + guide.slug, english)]
+  for (const section of sections(guide.slug, english)) {
+    lines.push('', '## ' + section.title, '', section.body)
+    if (section.code) {
+      const language = section.code.startsWith('npm ') ? 'sh' : section.code.startsWith('import ') ? 'ts' : 'vue'
+      lines.push('', '```' + language, section.code, '```')
+    }
+    if (section.action) lines.push('', '[' + section.action[1] + '](' + pageUrl(section.action[0], english) + ')')
+  }
+  if (guide.slug === 'mobile-performance') lines.push('', repositoryUrl + '/tree/v0.10.0/perf/results/slider-gpu-20261228')
+  return lines.join('\n') + '\n'
+}
+
 function indexMarkdown() {
   const lines = [
     '# LiquidGlass-Vue',
@@ -35,16 +79,26 @@ function indexMarkdown() {
     '',
     `Install with \`npm install ${packageName}\`. Import named components from \`${packageName}\` and import \`${packageName}/style.css\` once in the app entry point.`,
     '',
+    `LiquidGlass-Vue v${version} · [GitHub](${repositoryUrl}) · [npm](https://www.npmjs.com/package/${packageName}) · ${license}`,
+    '',
     '## Coding agents',
     '',
-    `- [LiquidGlass-Vue SKILL.md](${skillPath}): Instructions for installing the library, choosing components, and checking APIs against the installed version.`,
+    `- [Machine-readable index](${homepage}agent/index.json)`,
+    `- [Complete bilingual reference](${homepage}llms-full.txt)`,
+    '',
+    `- [LiquidGlass-Vue SKILL.md](${homepage}${skillPath}): Instructions for installing the library, choosing components, and checking APIs against the installed version.`,
   ]
   for (const language of languages) {
+    const i = language.english ? 1 : 0
+    lines.push('', language.english ? '## Technical guides' : '## 技术指南', '')
+    for (const guide of guides) {
+      lines.push(`- [${guide.title[i]}](${homepage}${agentPath(guide.slug, language.english)}): ${guide.summary[i]}`)
+    }
     lines.push('', `## ${language.heading}`, '')
     for (const entry of catalog) {
       const label = language.english ? entry.component : `${entry.name} (${entry.component})`
       const description = language.translate(entry.description, entry.descriptionEn)
-      lines.push(`- [${label}](${componentMarkdownPath(entry.slug, language.english)}): ${description}`)
+      lines.push(`- [${label}](${homepage}${componentMarkdownPath(entry.slug, language.english)}): ${description}`)
     }
   }
   return lines.join('\n') + '\n'
@@ -54,6 +108,8 @@ function componentMarkdown(entry: Entry, language: (typeof languages)[number], d
   const doc = docs[entry.slug]
   const lines = [
     `# ${entry.component}`,
+    '',
+    `LiquidGlass-Vue v${version} · ${pageUrl('/components/' + entry.slug, language.english)}`,
     '',
     language.translate(entry.description, entry.descriptionEn),
     '',
@@ -102,9 +158,13 @@ function componentMarkdown(entry: Entry, language: (typeof languages)[number], d
 export function agentDocs(): Plugin {
   const files = new Map<string, () => string>([
     [indexPath, indexMarkdown],
+    ['agent/index.json', manifest],
     [skillPreviewPath, () => readFileSync(skillFile, 'utf8')],
   ])
   for (const language of languages) {
+    for (const guide of guides) {
+      files.set(agentPath(guide.slug, language.english), () => guideMarkdown(guide, language.english))
+    }
     const docs = getComponentDocs(language.translate)
     for (const entry of catalog) {
       const render = () => componentMarkdown(entry, language, docs)
@@ -114,6 +174,9 @@ export function agentDocs(): Plugin {
     }
   }
 
+  files.set('llms-full.txt', () => [indexMarkdown(), ...Array.from(files)
+    .filter(([path]) => path.endsWith('.md')).map(([, render]) => render())].join('\n---\n\n'))
+
   return {
     name: 'liquidglass-agent-docs',
     configureServer({ middlewares, config }) {
@@ -122,14 +185,14 @@ export function agentDocs(): Plugin {
         if (!path?.startsWith(config.base) || (request.method !== 'GET' && request.method !== 'HEAD')) return next()
         const render = files.get(path.slice(config.base.length))
         if (!render) return next()
-        response.setHeader('Content-Type', path.endsWith('.md') ? 'text/markdown; charset=utf-8' : 'text/plain; charset=utf-8')
+        response.setHeader('Content-Type', path.endsWith('.json') ? 'application/json; charset=utf-8' : path.endsWith('.md') ? 'text/markdown; charset=utf-8' : 'text/plain; charset=utf-8')
         response.end(request.method === 'HEAD' ? undefined : render())
       })
     },
     generateBundle() {
       for (const [fileName, render] of files) {
         // Standalone previews must identify UTF-8 even if a static host omits the charset.
-        const preview = fileName.endsWith('.txt') && fileName !== indexPath
+        const preview = fileName.endsWith('.txt') && (fileName.startsWith('agent/') || fileName === skillPreviewPath)
         const content = render()
         this.emitFile({ type: 'asset', fileName, source: preview ? '\uFEFF' + content : content })
       }

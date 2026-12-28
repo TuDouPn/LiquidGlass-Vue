@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t } from './locale'
+import { t, pagePath, sitePath } from './locale'
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { ArrowRight } from 'lucide-vue-next'
 import { useRouter } from 'vue-router'
@@ -43,8 +43,8 @@ function preloadCatalogDemos() {
 function explore() {
   const slider = sliderElement()
   const change = async () => {
-    if (router.currentRoute.value.path !== '/' || (slider && !slider.isConnected)) return
-    await router.push('/components')
+    if (pagePath(router.currentRoute.value.path) !== '/' || (slider && !slider.isConnected)) return
+    await router.push(sitePath('/components'))
     await nextTick()
     document.getElementById('main')?.focus({ preventScroll: true })
   }
@@ -60,7 +60,7 @@ function explore() {
       <h1 id="hero-title"><span>LiquidGlass</span> <span>Vue</span></h1>
       <p>{{ t('为 Vue 3 打造的液态玻璃组件库。', 'Liquid glass components for Vue 3.') }}</p>
       <div ref="entrance" class="hero-entrance" @pointerdown.once.passive="preloadCatalogDemos" @focusin.once="preloadCatalogDemos">
-        <RouterLink v-if="!interactive" class="hero-guide" to="/components">{{ t('浏览组件', 'Explore components') }}</RouterLink>
+        <RouterLink v-if="!interactive" class="hero-guide" :to="sitePath('/components')">{{ t('浏览组件', 'Explore components') }}</RouterLink>
         <div v-else data-sweep-keep>
           <GlassSlideToConfirm
             :label="t('滑动浏览组件', 'Slide to explore')"
@@ -73,7 +73,7 @@ function explore() {
             :on-confirm="explore"
           />
         </div>
-        <RouterLink class="hero-guide" to="/guide">{{ t('快速开始', 'Quick start') }} <ArrowRight :size="17" aria-hidden="true" /></RouterLink>
+        <RouterLink class="hero-guide" :to="sitePath('/guide')">{{ t('快速开始', 'Quick start') }} <ArrowRight :size="17" aria-hidden="true" /></RouterLink>
       </div>
     </div>
   </HeroScene>
@@ -86,10 +86,10 @@ function explore() {
       <nav :aria-label="t('首页组件索引', 'Homepage component index')">
         <ul>
           <li v-for="entry in catalog" :key="entry.slug">
-            <RouterLink :to="'/components/' + entry.slug">{{ t(entry.name, entry.englishName) }}</RouterLink>
+            <RouterLink :to="sitePath('/components/' + entry.slug)">{{ t(entry.name, entry.englishName) }}</RouterLink>
           </li>
           <li>
-            <RouterLink class="home-index-all" to="/components">{{ t('全部组件', 'All components') }} <ArrowRight :size="15" aria-hidden="true" /></RouterLink>
+            <RouterLink class="home-index-all" :to="sitePath('/components')">{{ t('全部组件', 'All components') }} <ArrowRight :size="15" aria-hidden="true" /></RouterLink>
           </li>
         </ul>
       </nav>

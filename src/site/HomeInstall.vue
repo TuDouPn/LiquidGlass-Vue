@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t } from './locale'
+import { t, sitePath } from './locale'
 import { onMounted, onUnmounted, ref } from 'vue'
 import { ArrowRight } from 'lucide-vue-next'
 import CodeBlock from './CodeBlock.vue'
@@ -31,7 +31,7 @@ onUnmounted(() => observer?.disconnect())
         <div class="home-install-columns">
           <div class="home-install-command">
             <InstallCommand :highlight="highlight" />
-            <RouterLink class="text-link" to="/guide">
+            <RouterLink class="text-link" :to="sitePath('/guide')">
               {{ t('查看安装步骤', 'View installation steps') }} <ArrowRight :size="15" aria-hidden="true" />
             </RouterLink>
           </div>

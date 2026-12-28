@@ -8,7 +8,7 @@ import { ArrowUpRight } from 'lucide-vue-next'
 import type { catalog } from './catalog'
 import CatalogDemoPreview from './CatalogDemoPreview.vue'
 import ComponentDemo from './ComponentDemo.vue'
-import { locale, t } from './locale'
+import { locale, t, sitePath } from './locale'
 
 defineProps<{ entry: (typeof catalog)[number]; featured?: boolean; showDemo: boolean; showAllPreviews?: boolean }>()
 </script>
@@ -18,7 +18,7 @@ defineProps<{ entry: (typeof catalog)[number]; featured?: boolean; showDemo: boo
     <div class="showcase-caption">
       <code v-if="featured" class="showcase-identifier">{{ entry.component }}</code>
       <h2>
-        <RouterLink class="showcase-link" :to="'/components/' + entry.slug">
+        <RouterLink class="showcase-link" :to="sitePath('/components/' + entry.slug)">
           <span>{{ t(entry.name, entry.englishName) }}</span>
           <span class="showcase-arrow"><ArrowUpRight :size="17" aria-hidden="true" /></span>
         </RouterLink>

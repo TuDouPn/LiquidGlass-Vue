@@ -1,21 +1,21 @@
-import { ref, watch } from 'vue'
+import { ref } from 'vue'
 
-type SiteLocale = 'zh-CN' | 'en'
-const storageKey = 'liquidglass-vue-language'
+export type SiteLocale = 'zh-CN' | 'en'
 
-function savedLocale(): SiteLocale {
-  try {
-    if (localStorage.getItem(storageKey) === 'en') return 'en'
-  } catch {}
-  return 'zh-CN'
+// Shared links and reloads always open in the language of the URL.
+export function languageOf(path: string): SiteLocale {
+  return /^\/en(?:\/|$)/.test(path) ? 'en' : 'zh-CN'
 }
 
-export const locale = ref<SiteLocale>(import.meta.env.SSR ? 'zh-CN' : savedLocale())
+export function pagePath(path: string) {
+  return path.replace(/^\/en(?=\/|$)/, '').replace(/\/+$/, '') || '/'
+}
 
-if (!import.meta.env.SSR) watch(locale, value => {
-  document.documentElement.lang = value
-  try { localStorage.setItem(storageKey, value) } catch {}
-}, { immediate: true, flush: 'sync' })
+export const locale = ref<SiteLocale>(import.meta.env.SSR ? 'zh-CN' : languageOf(location.pathname))
+
+export function sitePath(path: string, language = locale.value) {
+  return language === 'en' ? '/en' + path : path
+}
 
 export function t(chinese: string, english: string) {
   return locale.value === 'en' ? english : chinese
