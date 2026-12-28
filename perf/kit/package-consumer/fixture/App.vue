@@ -21,7 +21,7 @@ const tint = computed(() => 1 - value.value / 100)
         <GlassSlider v-model="value" label="Opacity" :max="100" />
       </GlassCard>
       <GlassSelect v-model="option" :options="options" label="Choice">
-        <template #option="{ option: item }">{{ item.label }} {{ item.note.toUpperCase() }}</template>
+        <template #option="{ option: item }"><span :title="item.note.toUpperCase()">{{ item.label }}</span></template>
       </GlassSelect>
       <GlassAccordion :items="items" />
     </GlassSurfaceProvider>

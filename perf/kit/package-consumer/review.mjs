@@ -141,9 +141,12 @@ async function checkBuild() {
 async function hydrate(browser, url, fallback) {
   const name = fallback ? 'css' : 'webgl'
   const disable = `(() => {
-    const get = HTMLCanvasElement.prototype.getContext
-    HTMLCanvasElement.prototype.getContext = function(kind,...args) {
-      return kind === 'webgl2' || kind === 'webgl' ? null : get.call(this,kind,...args)
+    for (const Canvas of [HTMLCanvasElement, window.OffscreenCanvas]) {
+      if (!Canvas) continue
+      const get = Canvas.prototype.getContext
+      Canvas.prototype.getContext = function(kind,...args) {
+        return kind === 'webgl2' || kind === 'webgl' ? null : get.call(this,kind,...args)
+      }
     }
   })()`
   const tab = await openTab(browser,{ phone:{...PHONE,dpr:2}, theme:'dark', inject: fallback ? [disable] : [] })
@@ -201,7 +204,7 @@ async function hydrate(browser, url, fallback) {
     }
     await waitFor('document.querySelector("output").textContent==="42-one"')
     await tap('[data-slot=select-trigger]')
-    await waitFor(`[...document.querySelectorAll('[role=option]')].some(el=>el.getClientRects().length && el.textContent.trim()==='Beta' && Number(getComputedStyle(el).opacity)===1)`)
+    await waitFor(`[...document.querySelectorAll('[role=option]')].some(el=>el.getClientRects().length && el.textContent.trim()==='Beta' && el.querySelector('[title="SECOND"]') && Number(getComputedStyle(el).opacity)===1)`)
     await evaluate(`[...document.querySelectorAll('[role=option]')].find(el=>el.getClientRects().length && el.textContent.trim()==='Beta').click()`)
     await waitFor('document.querySelector("output").textContent==="42-two"')
     state.after = await evaluate('({output:document.querySelector("output").textContent,warnings:hydration.warnings})')
