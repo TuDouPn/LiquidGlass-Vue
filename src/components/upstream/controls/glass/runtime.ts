@@ -570,6 +570,8 @@ async function createRuntime() {
     gl.bindAttribLocation(program, 0, 'aPos')
     gl.bindAttribLocation(program, 1, 'aUv')
     const complete = linkWhenReady(gl, program)
+    // Issue the pending link before waiting for the next animation frame.
+    gl.flush()
     gl.deleteShader(vs)
     gl.deleteShader(fs)
     return () => {
@@ -710,7 +712,7 @@ async function createRuntime() {
   const io = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       for (const v of views) {
-        if (v.canvas === entry.target) {
+        if (v.canvas === entry.target && v.visible !== entry.isIntersecting) {
           v.visible = entry.isIntersecting
           if (v.visible) {
             offscreen.cancel(v)
@@ -777,6 +779,7 @@ async function createRuntime() {
   // Sample the light in the same coordinate space, before thumb and label
   // updates invalidate layout. Never reuse the sample on a later tick.
   let dragOrigin: { view: View; canvas: HTMLCanvasElement; rect: DOMRect } | undefined
+  let sampled: PointerEvent | undefined
   const lightRect = (v: View) => dragOrigin?.canvas === v.canvas ? dragOrigin.rect : v.canvas.getBoundingClientRect()
   window.addEventListener(
     'pointermove',
@@ -785,6 +788,20 @@ async function createRuntime() {
       pointer.y = e.clientY
       pointer.active = true
       pointer.moved = true
+      const raw = sampled
+      sampled = undefined
+      // Vue has already received this touch through pointerrawupdate. An
+      // isolated thumb can use that committed value at delivery, without
+      // interrupting linked views or stepping twice for a single frame.
+      if (raw && raw.timeStamp === e.timeStamp && raw.pointerId === e.pointerId && raw.clientX === e.clientX &&
+          dragOrigin && views.size === 1 && raf && last && alive && !reducedMotion.matches) {
+        const now = performance.now()
+        if (now - last >= 8) {
+          cancelAnimationFrame(raf)
+          tick(now)
+          return
+        }
+      }
       wake()
     },
     { passive: true },
@@ -838,6 +855,7 @@ async function createRuntime() {
     { passive: true, capture: true },
   )
   const lift = (e: PointerEvent) => {
+    sampled = undefined
     dragOrigin = undefined
     if (e.pointerId !== beam.id) return
     beam.id = -1
@@ -1336,6 +1354,8 @@ void main() { coords = floatBitsToUint(vUv); }
       if (!alive) showFallback()
     }
     if (!alive) return
+    // A compositor frame timestamp can precede a just-delivered input.
+    if (last && now <= last) return wake()
     const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60
     last = now
     const mixTarget = pointer.active ? 1 : 0
@@ -1444,6 +1464,7 @@ void main() { coords = floatBitsToUint(vUv); }
               wake()
               return
             }
+            if (event.type === 'pointerrawupdate' && views.size === 1) sampled = event
             if (event.type === 'pointermove') dragOrigin = { view, canvas, rect: canvas.getBoundingClientRect() }
           }
           view.dirty = true
@@ -1452,6 +1473,7 @@ void main() { coords = floatBitsToUint(vUv); }
         stats: () => ({ renders: view.renders, ms: view.renderMs }),
         dispose: () => {
           if (dragOrigin?.canvas === canvas) dragOrigin = undefined
+          sampled = undefined
           views.delete(view)
           if (!views.size) {
             retire.clear()

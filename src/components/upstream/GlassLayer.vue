@@ -914,6 +914,7 @@ watch(() => [
       dirty()
     })
     if (props.floating) stretchOf.set(host, (sx, sy, most) => {
+      if (stretchRoom === most && view.pulled?.sx === sx && view.pulled.sy === sy) return
       if (stretchRoom !== most) view.dirty = true
       stretchRoom = most
       view.pulled = { x: 0, y: 0, sx, sy }

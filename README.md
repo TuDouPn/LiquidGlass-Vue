@@ -132,6 +132,12 @@ v0.10.0 优先更新正在拖动的滑块，减少多个滑块联动时的 GPU �
 
 v0.9.0 优化了着色器加载和滚动时的背景采样。可在[交互测试页](https://www.liquidglass-vue.cn/perf)查看测试场景，或查阅[冷启动对照](perf/results/cold-start-20261225/README.md)和[运行时对照](perf/results/runtime-20261225/README.md)。报告列出了设备、浏览器、各轮数据和测量限制。
 
+### 触屏和低配设备
+
+浏览器不支持并行编译着色器，且主要指针为触摸或逻辑处理器不超过 4 个时，共享玻璃层自动使用轻量着色器。它减少模糊采样并省略边缘环境倒影，保留背景折射。滑块、开关和复选框仍使用独立的 WebGL 渲染器。要覆盖自动选择，在创建第一个玻璃组件前给 `<html>` 设置 `data-glass-quality="full"` 或 `data-glass-quality="light"`。
+
+轻量模式下，触屏滚动页面时静态卡片保留上一帧，新进入视口的卡片可以先显示 CSS 样式。停滚约 140 ms 后，逐帧恢复待绘制卡片。在 `<html>` 上设置 `data-glass-scroll="defer"` 可让完整模式也采用这个策略，设置 `data-glass-scroll="live"` 可关闭延迟。使用 `live` 或 `swell` 的卡片、滑块和弹窗继续正常更新。
+
 ### 背景采样与离屏回收（v0.10.0）
 
 内置背景快照会跳过浏览器禁止读取的图片、视频和画布，继续绘制其他来源。动态画布和视频恢复可读后，下次采样会重新纳入画面。需要采样跨域媒体时，请让资源服务器允许跨域读取，并在设置媒体地址前配置对应的 `crossorigin` 属性。[跨域与恢复测试](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/visibility-20261226/README.md)
@@ -177,3 +183,5 @@ npm run dev
 ## 上游与许可
 
 LiquidGlass-Vue 是 Bilal Abdullah Gürşen 的 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) 的 Vue 3 移植版，基于[上游提交 `476bd84`](https://github.com/bilalgursen/liquid-glass/commit/476bd84cf60d344ce76c76625bfde2ece43bfe4b)。本项目采用 [MIT 许可](LICENSE)，源码和安装包保留[上游许可与版权声明](LICENSE.upstream)。
+
+轻量着色器改编自 [NegarHoldings 的 Vue 移植版](https://github.com/NegarHoldings/vue-liquid-glass/blob/35432195b81536bf9498770d2377032d13c5c646/src/components/liquid-glass/engine.ts)（MIT）。

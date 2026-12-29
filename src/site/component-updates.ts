@@ -17,6 +17,76 @@ export function componentUpdateKey(update: ComponentUpdate) {
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
     component: 'select',
+    version: 'unreleased',
+    date: '2026-12-29',
+    title: ['提前准备可见选择框', 'Prepare visible selects ahead of time'],
+    description: [
+      '浏览器空闲时分批准备最多 96 项的普通列表，开始操作时补齐选项。支持并行编译时，触发器首次绘制后会准备面板着色器。',
+      'Visible plain lists of up to 96 options prepare in small idle batches. Interaction makes all rows available. Parallel compilation starts for the panel after the trigger paints.',
+    ],
+  },
+  {
+    component: 'tabs',
+    version: 'unreleased',
+    date: '2026-12-29',
+    title: ['减少轨道的重复绘制', 'Reduce repeated track redraws'],
+    description: [
+      '触屏切换分段时，静态轨道直接采用新倒影，保留滑动透镜的弹性动画。',
+      'On touch screens, the static track updates its reflection directly while the lens keeps its spring motion.',
+    ],
+  },
+  {
+    component: 'tab-bar',
+    version: 'unreleased',
+    date: '2026-12-29',
+    title: ['复用底部导航的背景', 'Reuse the navigation backdrop'],
+    description: [
+      '拖动时，导航栏与背景共用相同的拉伸精度，拉伸停止变化后不再重复请求相同的背景。',
+      'The bar and its backdrop use the same scale precision. A settled stretch stops requesting identical background updates.',
+    ],
+  },
+  {
+    component: 'button',
+    version: 'unreleased',
+    date: '2026-12-29',
+    title: ['提前准备按钮折射', 'Start button refraction earlier'],
+    description: [
+      '支持并行编译时，独立按钮可在挂载期间开始链接玻璃着色器。等待期间仍可点击。',
+      'A standalone button starts linking its glass shader during mount when parallel compilation is available. It remains clickable while waiting.',
+    ],
+  },
+  {
+    component: 'checkbox',
+    version: 'unreleased',
+    date: '2026-12-29',
+    title: ['提前加载复选框渲染器', 'Load the checkbox renderer earlier'],
+    description: [
+      '在客户端挂载前启动共享渲染器的加载，减少首次可见时的重复刷新。',
+      'The client starts loading the shared renderer before mounting and skips duplicate visibility updates.',
+    ],
+  },
+  {
+    component: 'slider',
+    version: 'unreleased',
+    date: '2026-12-29',
+    title: ['复用同一次触摸的位置测量', 'Reuse geometry for matching touch samples'],
+    description: [
+      '拖动时提前读取滑块画布位置，同一帧内对应的常规移动事件可复用测量结果。',
+      'During a drag, an early touch sample measures the slider canvas so its matching pointer move can reuse that geometry within the frame.',
+    ],
+  },
+  {
+    component: 'card',
+    version: 'unreleased',
+    date: '2026-12-29',
+    title: ['轻量折射和停滚后恢复', 'Lightweight refraction and scroll recovery'],
+    description: [
+      '轻量模式下，触屏滚动期间静态卡片保留上帧或 CSS 外观，停滚后逐帧恢复。实时卡片继续刷新。',
+      'In light mode, static cards retain their last frame or CSS appearance while the page scrolls on touch screens. They resume in stages. Live cards keep refreshing.',
+    ],
+  },
+  {
+    component: 'select',
     version: '0.10.0',
     date: '2026-12-28',
     title: ['保留选择框的实例类型', 'Keep Select instance types compatible'],

@@ -132,6 +132,12 @@ v0.10.0 draws the active slider first and reduces GPU copies for linked sliders.
 
 v0.9.0 improves shader loading and background sampling during scrolling. Explore the [interaction tests](https://www.liquidglass-vue.cn/perf) or read the [cold start](perf/results/cold-start-20261225/README.md) and [runtime](perf/results/runtime-20261225/README.md) comparisons. Each report identifies the hardware, browser, individual runs, and measurement limits.
 
+### Touch and lower-powered devices
+
+When parallel shader compilation is unavailable and the primary pointer is coarse or the device reports at most four logical processors, the shared layer uses a lighter shader. It reduces blur samples and skips environmental rim reflections while retaining refraction. Sliders, switches and checkboxes keep their dedicated WebGL renderer. To override the automatic choice, set `data-glass-quality="full"` or `data-glass-quality="light"` on `<html>` before the first glass component mounts.
+
+In light mode, static cards can hold the previous frame while the document scrolls on touch devices. Newly visible cards may show CSS until rendering resumes about 140 ms after scrolling stops, one waiting card per frame. Set `data-glass-scroll="defer"` on `<html>` to opt in with the full shader or `data-glass-scroll="live"` to opt out. Cards with `live` or `swell`, sliders and popups continue updating.
+
 ### Backdrop sampling and offscreen cleanup (v0.10.0)
 
 Built-in snapshots skip images, videos, and canvases the browser blocks while continuing to draw other sources. A video or canvas that becomes readable again can appear in the next snapshot. To sample cross-origin media, enable CORS on the media server and set the appropriate `crossorigin` attribute before assigning the source URL. [Cross-origin and recovery tests](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/visibility-20261226/README.md)
@@ -177,3 +183,5 @@ Pull requests are welcome. When [reporting a bug](https://github.com/TuDouPn/Liq
 ## Upstream and license
 
 LiquidGlass-Vue is a Vue 3 port of Bilal Abdullah Gürşen’s [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass), based on [commit `476bd84`](https://github.com/bilalgursen/liquid-glass/commit/476bd84cf60d344ce76c76625bfde2ece43bfe4b). The project uses the [MIT license](LICENSE). The source and npm package retain the [upstream license and copyright notice](LICENSE.upstream).
+
+The lightweight shader adapts the [NegarHoldings Vue port](https://github.com/NegarHoldings/vue-liquid-glass/blob/35432195b81536bf9498770d2377032d13c5c646/src/components/liquid-glass/engine.ts) (MIT).

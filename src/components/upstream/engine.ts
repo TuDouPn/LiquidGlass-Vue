@@ -16,6 +16,7 @@
 // COPY THIS FILE VERBATIM. Do not rewrite or "simplify" the shader: the look comes
 // from the exact constants below. MIT — https://github.com/bilalgursen/liquid-glass
 
+import { LIGHT_FRAGMENT } from './light-shader'
 import { afterGpuWork, linkWhenReady } from './glass-gpu'
 import { emptyCanvas, offscreenQueue } from './offscreen'
 
@@ -2251,6 +2252,13 @@ function createEngine(): Engine | null {
   const glCanvas = document.createElement('canvas')
   const gl = glCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false })
   if (!gl) return null
+  const touch = window.matchMedia('(pointer: coarse)')
+  const parallel = gl.getExtension('KHR_parallel_shader_compile')
+  // Keep high-end touch devices on the full path. Only the shared layer
+  // shader changes. The independent control renderer retains real glass.
+  const quality = document.documentElement.dataset.glassQuality
+  const lightShader = quality === 'light' ||
+    (quality !== 'full' && !parallel && (touch.matches || navigator.hardwareConcurrency <= 4))
   const compile = (type: number, src: string) => {
     const s = gl.createShader(type)
     if (!s) return null
@@ -2742,13 +2750,17 @@ function createEngine(): Engine | null {
   }
   const makeProgram = (parts: number) => {
     const flags = defines.map((name, i) => parts & (1 << i) ? `#define ${name}\n` : '').join('')
-    const job = programFor(FRAGMENT.replace('\n', '\n' + flags), drawingOf)
+    const source = lightShader ? LIGHT_FRAGMENT : FRAGMENT
+    const job = programFor(source.replace('\n', '\n' + flags), drawingOf)
     return { parts, ...job }
   }
   type Variant = ReturnType<typeof makeProgram>
   const programs = new Map<number, Variant>()
   const chosen = new Map<number, Variant>()
   const programForParts = (need: number) => {
+    // Three optional feature groups in the full shader share one distance
+    // function in the light version. Map them before looking in the cache.
+    if (lightShader) need = FACE | (need & TAB) | (need & (BLOB | DROPS | NEARBY) ? BLOB : 0)
     const known = chosen.get(need)
     if (known && !known.failed()) return known
     // Never poll a candidate just to inspect it: poll can bind a program.
@@ -3537,7 +3549,7 @@ function createEngine(): Engine | null {
       initialW = Math.max(initialW, devW)
       initialH = Math.max(initialH, devH)
     }
-    const wanted = sizingFrame !== frameId && !pending ? variant.poll() : undefined
+    const wanted = (sizingFrame !== frameId || views.size === 1) && !pending ? variant.poll() : undefined
     if (wanted === undefined) {
       // Keep CSS or the previous canvas until this view can actually paint.
       // Retry without reading the same host styles on every compiler poll.
@@ -3674,7 +3686,7 @@ function createEngine(): Engine | null {
     const mirror = m.strength * Math.max(0, m.tune?.mirror ?? 1) * clear
     /** The face's own light reads the surroundings, further out than the kit's. */
     const faceLit = !!m.face && m.face.kitLight === undefined
-    const f = faceLit || mirror > 1e-3 ? m.reflection : undefined
+    const f = !lightShader && (faceLit || mirror > 1e-3) ? m.reflection : undefined
     if (refresh && m.reflection && !f) {
       const idle = mirrored.get(v)
       if (idle) idle.due = true
@@ -3763,15 +3775,19 @@ function createEngine(): Engine | null {
         // goes on from what it shows on this frame. `live` glass takes one picture after another,
         // and goes from each to the next at an even pace, in the time between two.
         if (a.since && now - a.since >= a.over) settle(a)
-        const over = Math.max(0, f.live ? Math.min(MIRROR.fade, AROUND_EVERY) : MIRROR.fade)
+        // The moving lens already interpolates its position. On touch,
+        // show the current track immediately instead of animating a second
+        // reflection after the selection has settled.
+        const track = !f.live && (r?.tab || v.canvas.parentElement?.hasAttribute('data-glass-track'))
+        const over = track && touch.matches ? 0 : Math.max(0, f.live ? Math.min(MIRROR.fade, AROUND_EVERY) : MIRROR.fade)
         const same = a.pic.tex !== null && a.w === aw && a.h === ah && a.reach === reach
         // Show the actual rim during a page reveal. Reading pixels back to compare
         // two reflection textures for a crossfade can wait until navigation settles.
         const compareReflections = document.documentElement.getAttribute('data-sweep') !== 'navigation'
-        // There is no previous picture at first paint. On the next update
-        // crossfade without comparing, then compare subsequent pairs.
-        const glanced = same && over > 0 && compareReflections ? glanceOf(around.canvas) : null
-        if (glanced && (!a.glance || unlike(glanced, a.glance)) && mixer.poll()) {
+        // A prepared list can invalidate its trigger without changing the
+        // pixels. Retain its first thumbnail to skip that redundant fade.
+        const glanced = (same || track || v.preparePopup) && over > 0 && compareReflections ? glanceOf(around.canvas) : null
+        if (same && glanced && (!a.glance || unlike(glanced, a.glance)) && mixer.poll()) {
           begun = true
           a.since = now
           a.over = over
@@ -3988,7 +4004,7 @@ function createEngine(): Engine | null {
     // Allocate the frost target before the backdrop upload. Its one-time
     // framebuffer check would otherwise wait for that upload and its mipmaps.
     const sigma = r && !blob?.material ? Math.max(0, r.blur ?? 0) * Math.min(1, Math.max(0.05, k.frostEdge ?? 1)) * dpr : 0
-    const texel = sigma >= FROST_PASS.sigma && 4 * m.hx * m.hy * dpr * dpr >= FROST_PASS.area ? Math.min(FROST_PASS.most, Math.floor(sigma / FROST_PASS.texel)) : 0
+    const texel = !lightShader && sigma >= FROST_PASS.sigma && 4 * m.hx * m.hy * dpr * dpr >= FROST_PASS.area ? Math.min(FROST_PASS.most, Math.floor(sigma / FROST_PASS.texel)) : 0
     const fw = texel >= 2 ? Math.ceil(devW / texel) + 1 : 0
     const fh = texel >= 2 ? Math.ceil(devH / texel) + 1 : 0
     // The pointer and rim lights only affect the final pass. The fixed
@@ -4105,9 +4121,9 @@ function createEngine(): Engine | null {
     if (v.preparePopup) {
       v.preparePopup = false
       const panel = FACE | SHAPED | PANEL | BLOB
-      if (!chosen.has(panel) && gl.getExtension('KHR_parallel_shader_compile')) programForParts(panel).submit()
+      if (!chosen.has(panel) && parallel) programForParts(panel).submit()
     }
-    if (dormant && !chosen.has(need) && gl.getExtension('KHR_parallel_shader_compile')) {
+    if (dormant && !chosen.has(need) && parallel) {
       programForParts(need).submit()
     }
   }
@@ -4141,9 +4157,14 @@ function createEngine(): Engine | null {
 
   let raf = 0
   let last = 0
+  // During a touch scroll a static card may keep its last frame (or CSS
+  // until its first one). Interactive views and live backgrounds stay active.
+  let scrollTimer = 0
+  const deferred = new Set<GlassView>()
   const frame = (now: number) => {
     raf = 0
     if (dead) return
+    let resumed = false
     frameId++
     if (pending?.()) pending = undefined
     const elapsed = last ? (now - last) / 1000 : 1 / 60
@@ -4199,10 +4220,23 @@ function createEngine(): Engine | null {
       // not drawn: its fade is over by the time it is seen again.)
       let fading = turning.delete(v)
       if (!v.visible) {
+        deferred.delete(v)
         if (shown.has(v)) offscreen.defer(v)
         continue
       }
       offscreen.cancel(v)
+      if (scrollTimer || deferred.has(v)) {
+        const passive = !glowing && !v.held && !still && v.canvas.parentElement?.hasAttribute('data-glass-static-card')
+        if (passive && (scrollTimer || resumed)) {
+          if (moving || v.dirty || v.repaint || v.around || fading || relight || deferred.has(v)) {
+            deferred.add(v)
+            v.dirty = true
+            if (!scrollTimer) waiting = true
+          }
+          continue
+        }
+        if (deferred.delete(v) && passive) resumed = true
+      }
       const again = v.repaint === true
       // What surrounds it has changed (`around`): its picture of that is due, and the glass is
       // drawn for it as for a fade, with the layers it has. Glass that mirrors nothing has none.
@@ -4313,6 +4347,16 @@ function createEngine(): Engine | null {
   window.addEventListener(
     'scroll',
     (e) => {
+      if (e.target === document && touch.matches) {
+        const mode = document.documentElement.dataset.glassScroll
+        if (mode === 'defer' || (lightShader && mode !== 'live')) {
+          clearTimeout(scrollTimer)
+          scrollTimer = window.setTimeout(() => {
+            scrollTimer = 0
+            if (deferred.size) wake()
+          }, 140)
+        }
+      }
       const box = e.target instanceof Element ? e.target : null
       if (!box || !mirrored.size) return
       if (!scrolling.boxes.has(box)) {
@@ -4564,6 +4608,8 @@ function createEngine(): Engine | null {
     beam.id = -1
     beam.over = null
     listeners.abort()
+    clearTimeout(scrollTimer)
+    deferred.clear()
     themeObserver.disconnect()
     clearTimeout(scrolling.timer)
     scrolling.beside.clear()
@@ -4603,15 +4649,19 @@ function createEngine(): Engine | null {
   return {
     prepare,
     prepareButtons: () => {
-      if (!dead && gl.getExtension('KHR_parallel_shader_compile')) programForParts(FACE | NEARBY)
+      if (!dead && parallel) programForParts(FACE | NEARBY)
     },
     add: (v) => {
+      // Link the common single-button program while Vue finishes mounting.
+      // Unusual shapes and neighbouring buttons are resolved at measurement.
+      if (v.button && parallel && !views.size && !programs.size) programForParts(FACE).submit()
       views.add(v)
       meltsChanged = true
       wake()
     },
     remove: (v) => {
       views.delete(v)
+      deferred.delete(v)
       offscreen.cancel(v)
       lights.delete(v)
       flashes.delete(v)

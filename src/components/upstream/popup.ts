@@ -1382,10 +1382,9 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       ctx,
       dirty: true,
       reuseWhileLinking: selectTrigger || menuTrigger,
-      // Early linking competes with the first tap on short lists. Only
-      // speculate for a data menu likely to fill the viewport, based on
-      // the default 40px rows. Actual scrolling follows the SDK's layout.
-      preparePopup: menuTrigger && grows && menuRows > 0 && menuRows * 40 > window.innerHeight,
+      // Submit the panel variant once the visible select has painted. The
+      // first tap then has only layout and animation work left to start.
+      preparePopup: selectTrigger || (menuTrigger && grows && menuRows * 40 > window.innerHeight),
       visible: false,
       releaseOffscreen: () => releasePage(page),
       // The light around a choice is the engine's on a growing surface; the others bring their own (see `light`).
