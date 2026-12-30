@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t } from './locale'
+import { t, sitePath } from './locale'
 import { ArrowRight } from 'lucide-vue-next'
 import Contributors from './Contributors.vue'
 import { catalog } from './catalog'
@@ -17,14 +17,14 @@ import { catalog } from './catalog'
       <h2>{{ t('设计与实现', 'Design and implementation') }}</h2>
       <p>{{ t('每个组件围绕一个交互动作设计。Button 按下时会轻微变形，Tabs 的玻璃选中项会滑到新位置，Slide to Confirm 则要把滑块拉到末端才会确认，提前松手会弹回。', 'Each component is designed around an interaction. Buttons deform slightly when pressed. The selected tab slides into place. Slide to Confirm completes when the handle reaches the end and springs back if released early.') }}</p>
       <p>{{ t('玻璃效果由引擎绘制，组件状态通过 Vue 的属性、事件和双向绑定管理。组件页提供可操作的预览、可复制的代码和 API 说明。LiquidGlass-Vue 采用 MIT 许可。', 'The engine renders the glass while Vue props, events, and bindings manage state. Component pages include interactive previews, copyable code, and API details. LiquidGlass-Vue is released under the MIT license.') }}</p>
-      <RouterLink class="text-link" to="/guide">{{ t('安装与引入', 'Installation') }} <ArrowRight :size="16" aria-hidden="true" /></RouterLink>
+      <RouterLink class="text-link" :to="sitePath('/guide')">{{ t('安装与引入', 'Installation') }} <ArrowRight :size="16" aria-hidden="true" /></RouterLink>
     </section>
     <aside class="docs-rail"><Contributors /></aside>
     <section class="docs-section">
       <h2>{{ t('全部', 'All') }} {{ catalog.length }} {{ t('个组件', 'components') }}</h2>
       <ul class="intro-components">
         <li v-for="entry in catalog" :key="entry.slug">
-          <RouterLink :to="'/components/' + entry.slug">
+          <RouterLink :to="sitePath('/components/' + entry.slug)">
             <h3>{{ t(entry.name, entry.englishName) }}</h3>
             <ArrowRight :size="16" aria-hidden="true" />
             <p>{{ t(entry.description, entry.descriptionEn) }}</p>

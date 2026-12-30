@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { locale, t } from './locale'
+import { locale, t, sitePath } from './locale'
 import { computed, onBeforeUnmount, onMounted, onServerPrefetch, reactive, ref, shallowRef, watch } from 'vue'
 import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, ChevronRight, FileText, Github } from 'lucide-vue-next'
 import { useRoute } from 'vue-router'
@@ -145,7 +145,7 @@ onBeforeUnmount(() => {
 <template>
   <article v-if="entry && primary" id="component-top" ref="article" class="docs-article">
     <header class="docs-heading">
-      <div class="breadcrumb"><RouterLink to="/components">{{ t('组件', 'Components') }}</RouterLink><ChevronRight :size="14" aria-hidden="true" /><span>{{ categoryLabel(entry.category, locale === 'en') }}</span></div>
+      <div class="breadcrumb"><RouterLink :to="sitePath('/components')">{{ t('组件', 'Components') }}</RouterLink><ChevronRight :size="14" aria-hidden="true" /><span>{{ categoryLabel(entry.category, locale === 'en') }}</span></div>
       <div class="page-head">
         <h1>{{ t(entry.name, entry.englishName) }}</h1>
         <code class="component-name">{{ entry.component }}</code>
@@ -201,7 +201,7 @@ onBeforeUnmount(() => {
           {{ t('文档加载失败，重新加载', 'Documentation failed to load. Reload') }}
         </button>
         <p v-else role="status">{{ t('正在加载文档…', 'Loading documentation…') }}</p>
-        <RouterLink v-if="entry.slug === 'sheet' || entry.slug === 'card'" class="text-link" to="/playground">
+        <RouterLink v-if="entry.slug === 'sheet' || entry.slug === 'card'" class="text-link" :to="sitePath('/playground')">
           {{ t('在玻璃实验室调节材质', 'Tune the material in the playground') }}
         </RouterLink>
         <CodeBlock :code="importCode" language="typescript" :highlights="highlights" />
@@ -244,19 +244,19 @@ onBeforeUnmount(() => {
             <p>{{ update.description }}</p>
           </li>
         </ol>
-        <RouterLink class="text-link" to="/guide/changelog">
+        <RouterLink class="text-link" :to="sitePath('/guide/changelog')">
           {{ t('查看全部更新', 'View all updates') }} <ArrowRight :size="16" aria-hidden="true" />
         </RouterLink>
       </section>
       <nav class="docs-neighbors" :aria-label="t('相邻组件', 'Adjacent components')">
-        <RouterLink v-if="previous" :to="'/components/' + previous.slug"><ArrowLeft :size="16" aria-hidden="true" /> {{ t(previous.name, previous.englishName) }}</RouterLink>
-        <RouterLink v-if="next" :to="'/components/' + next.slug">{{ t(next.name, next.englishName) }} <ArrowRight :size="16" aria-hidden="true" /></RouterLink>
+        <RouterLink v-if="previous" :to="sitePath('/components/' + previous.slug)"><ArrowLeft :size="16" aria-hidden="true" /> {{ t(previous.name, previous.englishName) }}</RouterLink>
+        <RouterLink v-if="next" :to="sitePath('/components/' + next.slug)">{{ t(next.name, next.englishName) }} <ArrowRight :size="16" aria-hidden="true" /></RouterLink>
       </nav>
     </div>
   </article>
   <section v-else class="listing">
     <header class="page-head"><h1>{{ t('组件不存在', 'Component not found') }}</h1><p>{{ t('你可以回到组件目录查找。', 'Browse the component catalog to find what you need.') }}</p></header>
-    <RouterLink to="/components" class="site-button button-primary">{{ t('查看全部组件', 'View all components') }}</RouterLink>
+    <RouterLink :to="sitePath('/components')" class="site-button button-primary">{{ t('查看全部组件', 'View all components') }}</RouterLink>
   </section>
 </template>
 

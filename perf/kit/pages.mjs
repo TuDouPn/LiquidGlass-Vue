@@ -2,7 +2,7 @@
 //
 // Adapted from the React kit: routes are the Vue site's paths, and the motion stays inside
 // the component page's main preview (`.docs-primary .demo-stage`). Labels are the English copy.
-// The measuring browser sets that language before the page starts (see lib/cdp.mjs).
+// Open the English component URL so the interaction labels match on a fresh visit.
 //
 // A step is one of:
 //   ['tap', target]                         a touch down and up on the target's centre
@@ -26,7 +26,7 @@ import { flingOnCatalogEntry, watchCatalogEntry } from './catalog-entry.mjs'
 const tap = (sel, extra = {}) => ['tap', { sel, ...extra }]
 const preview = (slug, extra) => ({
   slug,
-  path: `/components/${slug}`,
+  path: `/en/components/${slug}`,
   settle: 2800,
   after: 1800,
   ...extra,
@@ -122,14 +122,14 @@ function verifySheet(stage) {
 }
 
 const sheetOpen = preview('sheet-open', {
-  path: '/components/sheet',
+  path: '/en/components/sheet',
   steps: [tap('.album')],
   after: 2400, frameAfter: 900,
   verify: verifySheet, expectedSnap: 0.6,
 })
 const raiseSheet = ['drag', { sel: '.glass-sheet-handle', page: true }, [0.5, 0.5], [0.5, -7.2], 18, 16]
 const sheetDrag = preview('sheet-drag', {
-  path: '/components/sheet', prepare: openSheet,
+  path: '/en/components/sheet', prepare: openSheet,
   steps: [raiseSheet],
   frameSteps: [tap('.album'), ['wait', 850], raiseSheet],
   frameInputClock: true,
@@ -137,7 +137,7 @@ const sheetDrag = preview('sheet-drag', {
   verify: verifySheet, expectedSnap: 0.9,
 })
 const sheetClose = preview('sheet-close', {
-  path: '/components/sheet', prepare: openSheet,
+  path: '/en/components/sheet', prepare: openSheet,
   steps: [tap('.glass-sheet-close', { page: true })],
   frameSteps: [tap('.album'), ['wait', 850], tap('.glass-sheet-close', { page: true })],
   after: 900,

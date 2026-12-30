@@ -65,7 +65,7 @@ async function check(browser, mobile) {
     assert.deepEqual(errors, [])
   }
   const click = selector => evaluate(q(selector) + '.click()')
-  const link = path => click(`#docs-nav-links a[href="${path}"]`)
+  const link = path => click(`#docs-nav-links a[href="/en${path}"]`)
   const mouseClick = async selector => {
     await waitFor(q(selector) + '?.getClientRects().length')
     const point = await evaluate(`(() => {
@@ -89,7 +89,7 @@ async function check(browser, mobile) {
   }
   try {
     if (mobile) {
-      await tab.goto(url + '/components/select')
+      await tab.goto(url + '/en/components/select')
       await waitFor(q('.docs-primary [role=combobox]'))
       assert.ok(await evaluate('document.documentElement.classList.contains("dark")'))
       const [x, y] = await evaluate(`(() => {
@@ -111,7 +111,10 @@ async function check(browser, mobile) {
     await waitFor(q('.docs-primary button[aria-pressed]'))
     await waitFor('scrollY > 0 && document.querySelector("#usage").getBoundingClientRect().top < innerHeight')
     assert.equal(await evaluate('location.pathname + location.search + location.hash'), '/components/button?same=in&outer=1#usage')
-    assert.equal(await evaluate('document.title'), 'Button · LiquidGlass-Vue')
+    assert.equal(await evaluate('document.title'), 'GlassButton · Vue 3 玻璃按钮 | LiquidGlass-Vue')
+    await changeLanguage('en')
+    assert.equal(await evaluate('location.pathname + location.search + location.hash'), '/en/components/button?same=in&outer=1#usage')
+    assert.equal(await evaluate('document.title'), 'GlassButton · Vue 3 Liquid Glass Button | LiquidGlass-Vue')
     await click('.docs-primary button[aria-pressed]')
     await waitFor(q('.docs-primary button[aria-pressed=true]'))
     await evaluate(q(primary + previewTab) + '.focus()')
@@ -119,7 +122,7 @@ async function check(browser, mobile) {
     await waitFor('document.activeElement === ' + q(primary + codeTab))
     await copy(expected('button', true))
     await changeLanguage('zh-CN')
-    assert.equal(await evaluate('document.title'), '玻璃按钮 · LiquidGlass-Vue')
+    assert.equal(await evaluate('document.title'), 'GlassButton · Vue 3 玻璃按钮 | LiquidGlass-Vue')
     await copy(expected('button', false))
     await changeLanguage('en')
     await click(primary + previewTab)
@@ -145,7 +148,7 @@ async function check(browser, mobile) {
     }
     await link('/components/select')
     await waitFor(q('.docs-primary [data-stage=select] [role=combobox]'))
-    assert.equal(await evaluate('document.title'), 'Select · LiquidGlass-Vue')
+    assert.equal(await evaluate('document.title'), 'GlassSelect · Vue 3 Liquid Glass Select | LiquidGlass-Vue')
     await click('.docs-primary .example-quick-switch [role=switch]')
     await waitFor(q('.docs-primary .example-quick-switch [role=switch][aria-checked=true]'))
     await click(primary + codeTab)
@@ -166,6 +169,8 @@ async function check(browser, mobile) {
     console.log('Rapid navigation, independent examples, quick setting and restored variant OK')
 
     for (const [path, selector] of [
+      ['/en/', '#hero-title'], ['/en/guide/faq', '.technical-guide h1'],
+      ['/guide/vue-liquid-glass', '.technical-guide pre code'], ['/en/components/button', '.docs-primary button'],
       ['/guide', '.guide #usage pre code'], ['/guide/introduction', '.introduction h1'],
       ['/guide/ai', '.agent-prompt pre code'], ['/guide/changelog', '.changelog-title h1'],
       ['/perf', '.perf-page h1'], ['/playground', '.playground h1'],
@@ -174,6 +179,9 @@ async function check(browser, mobile) {
       await tab.goto(url + path)
       await waitFor(q('#app[data-v-app] ' + selector))
       assert.equal(await evaluate('location.pathname'), path)
+      assert.equal(await evaluate('document.documentElement.lang'), path.startsWith('/en/') ? 'en' : 'zh-CN')
+      assert.equal(await evaluate('document.querySelector("link[rel=canonical]").href'), 'https://www.liquidglass-vue.cn' + path)
+      assert.equal(await evaluate('JSON.parse(document.querySelector("script[type=\\"application/ld+json\\"]").textContent)["@graph"][1].url'), 'https://www.liquidglass-vue.cn' + path)
       await clean()
       if (path === '/guide') {
         await send('Page.reload', { ignoreCache: true })

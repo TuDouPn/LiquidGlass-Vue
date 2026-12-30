@@ -23,6 +23,7 @@ export const signatures = {
   'dialog-variants':['button',2,null,['填写发布说明','Write release notes']],
   'dropdown-menu':['button',1,null,['选项','Options']],
   'dropdown-menu-variants':['button',2,null,['拉伸展开','Stretch to open']],
+  'input-variants':['form input',1,null,['用户名','Username']],
   input:['form input[type=email]',1],
   menu:['button',1,null,['更多操作','More actions']],
   'menu-variants':['button',1,null,['视图','View']],
@@ -35,6 +36,7 @@ export const signatures = {
   search:['input',1,null,['搜索应用和文件','Search apps and files']],
   'search-variants':['input',1,null,['分层检索','Search by category']],
   select:['[role=combobox]',1,null,['配送方式','Delivery method']],
+  'select-uncontrolled':['[role=combobox]',1,null,['摘要频率','Digest frequency']],
   'select-variants':['[role=combobox]',1,null,['主题选项','Theme options']],
   sheet:['.album',1],
   'sheet-variants':['.sheet-settings',1],
@@ -61,7 +63,6 @@ export const signatures = {
 
 export function instrument() {
   try {
-    localStorage.setItem('liquidglass-vue-language','zh-CN')
     localStorage.setItem('liquidglass-vue-theme','light')
     performance.setResourceTimingBufferSize(3000)
   } catch {}
@@ -97,7 +98,6 @@ export function instrument() {
       return {
         url:location.pathname+location.hash,lang:root.lang,theme:root.classList.contains('dark')?'dark':'light',
         themeSaved:localStorage.getItem('liquidglass-vue-theme'),
-        langSaved:localStorage.getItem('liquidglass-vue-language'),
         contextCount:contexts.size,
         title:document.title,heading:text(document,'h1'),component:text(document,'.page-head .component-name'),
       }

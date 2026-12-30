@@ -51,7 +51,7 @@ try {
   const page=html.replaceAll('="./assets/','="'+cdn+prefix)
   assert.ok(page.includes('src="'+cdn+prefix))
   const site=await start((path,res)=>{
-    if(/^\/(?:(?:components|guide)(?:\/[^./]+)?|perf|playground)?\/?$/.test(path)){
+    if(/^\/(?:en\/)?(?:(?:components|guide)(?:\/[^./]+)?|perf|playground)?\/?$/.test(path)){
       report.documents.push(path)
       return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}).end(page)
     }

@@ -209,7 +209,7 @@ async function check(browser, theme) {
     }
     const expectedErrors = errors.splice(0).map(e => e.split('\n')[0])
     const page = pageOf('select')
-    await tab.goto(base + page.path)
+    await tab.goto(base + (baseline ? page.path.replace(/^\/en\//, '/') : page.path))
     await waitFor("!!document.querySelector('.docs-primary [role=combobox]')")
     await centre(tab)
     await sleep(900)

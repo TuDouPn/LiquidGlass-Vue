@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t } from './locale'
+import { t, sitePath } from './locale'
 import { computed } from 'vue'
 import { ArrowRight } from 'lucide-vue-next'
 import CodeBlock from './CodeBlock.vue'
@@ -32,7 +32,7 @@ import { GlassButton } from '${packageName}'
       <h2>{{ t('使用 Vue 组件', 'Use a Vue component') }}</h2>
       <CodeBlock :code="buttonExample" />
       <p>{{ t('浏览组件文档了解', 'Check the component docs for') }} <code>v-model</code>{{ t('、事件和插槽，或者直接复制在线演示的用法。', ', events, and slots, or copy code from a live example.') }}</p>
-      <RouterLink class="text-link" to="/components">{{ t('查看组件目录', 'Browse components') }} <ArrowRight :size="16" aria-hidden="true" /></RouterLink>
+      <RouterLink class="text-link" :to="sitePath('/components')">{{ t('查看组件目录', 'Browse components') }} <ArrowRight :size="16" aria-hidden="true" /></RouterLink>
     </section>
     <section id="pack" class="docs-section">
       <h2>{{ t('构建本地安装包', 'Build a local package') }}</h2>

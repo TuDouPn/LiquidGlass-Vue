@@ -291,7 +291,7 @@ const motion = (...steps) => perform(tab, { slug: phase, steps })
 const tap = (sel, more = {}) => motion(['tap', { sel, ...more }])
 const current = () => evaluate('({url:location.href,origin:performance.timeOrigin,hidden:document.hidden})')
 async function navigate(slug, selector, cold = false) {
-  const path = '/components/' + slug
+  const path = '/en/components/' + slug
   step('route-' + slug)
   if (cold) await tab.goto(base + path)
   else {
@@ -443,7 +443,7 @@ async function checkpoint() {
   const row = { cycle, ...stamp(), page, before, after }
   save('checkpoint-' + String(cycle).padStart(3, '0') + '.json', row)
   assert.equal(page.timeOrigin, timeOrigin)
-  assert.equal(page.path, '/components/button')
+  assert.equal(page.path, '/en/components/button')
   assert.equal(page.theme, 'light')
   assert.equal(page.lang, 'en')
   assert.equal(page.hidden, false)
