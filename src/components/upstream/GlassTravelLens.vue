@@ -269,8 +269,7 @@ watch(() => [canvasRef.value, props.disabled, props.orientation, glass.value] as
         wasTraveling = traveling
         // Glass apart from the selection stays clear, on its way out too.
         const open = pressed || traveling || apart
-        if (!open || leaving) delete root.dataset.glassTraveling
-        else if ('glassMoving' in root.dataset) root.dataset.glassTraveling = ''
+        root.toggleAttribute('data-glass-traveling', open && !leaving && 'glassMoving' in root.dataset)
         const e = stepSpring(press, open ? 1 : 0, SPRINGS.press, dt)
         const g = stepSpring(bud, leaving ? 0 : 1, SPRINGS.press, dt)
         if (leaving && bud.x < 0.02) {

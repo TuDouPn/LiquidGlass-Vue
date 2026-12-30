@@ -107,6 +107,12 @@ const tint = computed(() => 1 - transparency.value / 100)
 - [底部抽屉](src/site/examples/sheet.vue)用 `v-model:snap` 控制高度，`#footer` 固定底部操作。[通知中心](src/site/examples/sheet-variants.vue)将抽屉与滑动列表组合，支持五种退场动画。
 - [单选表单](src/site/examples/radio.vue)用 `v-model` 绑定选中值，设为 `null` 即可清空。可传入 `options`，也可在[默认插槽](src/site/examples/radio-variants.vue)中使用 `GlassRadio`。
 
+### 搜索和选择框尺寸
+
+[GlassSearch](src/site/examples/search-sizes.vue) 和 [GlassSelect](src/site/examples/select-sizes.vue) 接受 `size="sm"`、`size="md"` 或 `size="lg"`，高度分别为 36、48、56 px。默认使用 `md`。结果行、选项和图标随尺寸调整。可导入 `GlassSearchSize` 和 `GlassSelectSize` 类型。
+
+选择框优先使用可见的 `label`。工具栏中可省略或留空，标签行不会占位。此时请提供 `aria-label` 或有意义的 `placeholder`，选中后仍会保留该名称。
+
 ### 默认选项与富内容搜索（v0.10.0）
 
 省略 `v-model` 时，`GlassSelect` 自行管理选中值。用 `default-value="weekly"` 设置初始选项，[表单重置示例](src/site/examples/select-uncontrolled.vue)会恢复此值。绑定 `v-model` 时由父组件决定选择，传入 `null` 表示未选。两种用法都可监听 `@update:model-value`。
@@ -128,9 +134,17 @@ const tint = computed(() => 1 - transparency.value / 100)
 
 玻璃折射依赖 WebGL2。不可用时，`GlassCard` 使用 CSS 磨砂样式。滑杆、开关、单选框和复选框在等待玻璃绘制时仍可操作。扫幕转场依赖 View Transition API，若 `sweepPage()` 返回 `false`，请自行执行一次页面更新。
 
+v0.11.0 让单独可见的滑块利用提前到达的触摸事件，并减少加载选择框时的同步查询。选择框和搜索框支持三种尺寸。生产构建精简了着色器源码。[性能对照和测量范围](https://github.com/TuDouPn/LiquidGlass-Vue/blob/v0.11.0/perf/results/pr18-tuning-20261230/README.md)
+
 v0.10.0 优先更新正在拖动的滑块，减少多个滑块联动时的 GPU 复制。共享渲染器会隔离单个视图的绘制异常。官网按页面和语言加载文档，提供预渲染的中英文页面。[滑块对照与测量限制](https://github.com/TuDouPn/LiquidGlass-Vue/blob/v0.10.0/perf/results/slider-gpu-20261228/README.md)
 
 v0.9.0 优化了着色器加载和滚动时的背景采样。可在[交互测试页](https://www.liquidglass-vue.cn/perf)查看测试场景，或查阅[冷启动对照](perf/results/cold-start-20261225/README.md)和[运行时对照](perf/results/runtime-20261225/README.md)。报告列出了设备、浏览器、各轮数据和测量限制。
+
+### 触屏和低配设备
+
+浏览器不支持并行编译着色器，且主要指针为触摸或逻辑处理器不超过 4 个时，共享玻璃层自动使用轻量着色器。它减少模糊采样并省略边缘环境倒影，保留背景折射。滑块、开关和复选框仍使用独立的 WebGL 渲染器。要覆盖自动选择，在创建第一个玻璃组件前给 `<html>` 设置 `data-glass-quality="full"` 或 `data-glass-quality="light"`。
+
+轻量模式下，触屏滚动页面时静态卡片保留上一帧，新进入视口的卡片可以先显示 CSS 样式。停滚约 140 ms 后，逐帧恢复待绘制卡片。在 `<html>` 上设置 `data-glass-scroll="defer"` 可让完整模式也采用这个策略，设置 `data-glass-scroll="live"` 可关闭延迟。使用 `live` 或 `swell` 的卡片、滑块和弹窗继续正常更新。
 
 ### 背景采样与离屏回收（v0.10.0）
 
@@ -177,3 +191,5 @@ npm run dev
 ## 上游与许可
 
 LiquidGlass-Vue 是 Bilal Abdullah Gürşen 的 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) 的 Vue 3 移植版，基于[上游提交 `476bd84`](https://github.com/bilalgursen/liquid-glass/commit/476bd84cf60d344ce76c76625bfde2ece43bfe4b)。本项目采用 [MIT 许可](LICENSE)，源码和安装包保留[上游许可与版权声明](LICENSE.upstream)。
+
+轻量着色器改编自 [NegarHoldings 的 Vue 移植版](https://github.com/NegarHoldings/vue-liquid-glass/blob/35432195b81536bf9498770d2377032d13c5c646/src/components/liquid-glass/engine.ts)（MIT）。

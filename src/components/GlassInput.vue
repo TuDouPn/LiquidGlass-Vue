@@ -42,6 +42,7 @@ const isReadOnly = computed(() => props.readOnly || props.readonly)
 const layout = computed(() => sizes[props.size])
 const glass = computed(() => ({ ...OPTICS, ...props.optics, dark: { ...OPTICS.dark, ...props.optics?.dark } }))
 const out = computed(() => props.clearable && model.value !== '' && !props.disabled && !isReadOnly.value)
+const dropSpace = computed(() => out.value ? layout.value.h * APART : 0)
 const host = shallowRef<HTMLElement>()
 const field = createInputController()
 // Native validation stays quiet until the first failed check. Keep the
@@ -172,7 +173,8 @@ watch([host, () => props.shake], ([element, shake], _, cleanup) => {
         </template>
         {{ label }}
       </FieldLabel>
-      <InputGroup data-glass-host="" :style="{ height: layout.h + 'px', paddingInline: layout.pad + 'px' }"
+      <InputGroup data-glass-host="" :data-glass-input="material"
+        :style="{ height: layout.h + 'px', paddingInline: layout.pad + 'px', '--glass-input-drop': dropSpace + 'px' }"
         class="group/glass relative inline-flex shrink-0 cursor-text items-center gap-2 rounded-full has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-40"
         :class="[layout.text, layout.icon, /(^|\s)!?(w-|max-w-full)/.test(String(attrs.class ?? '')) ? '' : 'w-72 max-w-full', fallback[material], attrs.class]">
         <GlassLayer :surface="surface" :material="material" :tint="tint ?? 0.74" :blur="blur ?? 3.5" :swell="false"
@@ -183,7 +185,7 @@ watch([host, () => props.shake], ([element, shake], _, cleanup) => {
           class="glass-native glass-input-native h-full min-w-0 flex-1 bg-transparent font-medium placeholder:font-normal placeholder:text-current/50 disabled:cursor-not-allowed" :class="inputClass" />
         <span v-if="$slots.end" class="flex shrink-0 items-center whitespace-nowrap opacity-60 select-none"><slot name="end" /></span>
         <template v-if="clearable">
-          <span aria-hidden="true" class="-ml-2 shrink-0 transition-[width] duration-300" :class="ease" :style="{ width: (out ? layout.h * APART - layout.pad / 2 : 0) + 'px' }" />
+          <span aria-hidden="true" class="-ml-2 shrink-0 transition-[width] duration-300" :class="ease" :style="{ width: (out ? dropSpace - layout.pad / 2 : 0) + 'px' }" />
           <button type="button" data-glass-drop="" :aria-label="clearLabel" :aria-hidden="!out || undefined" :tabindex="out ? 0 : -1" @click="clear"
             :style="{ width: layout.h + 'px', height: layout.h + 'px' }"
             class="glass-native absolute top-1/2 -translate-y-1/2 grid cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF]"
@@ -212,9 +214,38 @@ watch([host, () => props.shake], ([element, shake], _, cleanup) => {
 [data-glass-tone='dark'] > .glass-input-native { --glass-input-autofill-ink: #fff; }
 
 .glass-input-native { outline: none; }
-.glass-input-native:is(:autofill, :-webkit-autofill) {
-  background-clip: text;
-  -webkit-text-fill-color: var(--glass-input-autofill-ink);
+/* Keep native autofill in forced-colors mode or without :has(). Paint the
+   field, including its icons, but leave the detached clear button alone. */
+@supports selector(:has(> input)) {
+  @media (forced-colors: none) {
+    [data-glass-input][data-glass-tone="light"] { --fill-scheme: light; }
+    [data-glass-input][data-glass-tone="dark"] {
+      --fill-scheme: dark;
+      --fill-bg: rgb(100 166 255 / 20%);
+      --fill-ring: rgb(162 204 255 / 48%);
+    }
+    [data-glass-input="tinted"][data-glass-tone="dark"] { --fill-bg: rgb(8 43 100 / 38%); }
+    [data-glass-input="tinted"][data-glass-tone="light"] { --fill-bg: rgb(182 215 255 / 24%); }
+    [data-glass-input][data-glass-ready] { --fill-end: var(--glass-input-drop); }
+    /* Until a custom tint has been sampled, keep the browser's own color pair. */
+    [data-glass-input="clear"], [data-glass-input="tinted"][data-glass-ready] {
+      & > .glass-input-native:is(:autofill, :-webkit-autofill) {
+        background-clip: text;
+        color-scheme: var(--fill-scheme, inherit);
+        -webkit-text-fill-color: var(--glass-input-autofill-ink);
+      }
+      &:has(> .glass-input-native:is(:autofill, :-webkit-autofill):not(:invalid, [aria-invalid="true"]))::after {
+        content: "";
+        position: absolute;
+        inset: 0 var(--fill-end, 0px) 0 0;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: -1;
+        background: var(--fill-bg, rgb(44 126 246 / 11.5%));
+        box-shadow: inset 0 0 0 2px var(--fill-ring, rgb(66 107 157 / 32%));
+      }
+    }
+  }
 }
 .glass-input-native:focus { caret-color: var(--glass-input-focus); }
 .glass-input-field:has(.glass-input-native:focus) .glass-input-label { color: var(--glass-input-focus); }

@@ -277,7 +277,7 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
     example: t('搜索选项副标题和关键词', 'Search option subtitles and keywords'),
     accessibility: [
       t('聚焦触发按钮后可用 Enter 或空格展开，方向键移动，Enter 确认，Esc 关闭。', 'Focus the trigger and press Enter or Space to open it. Use the arrow keys to move, Enter to select, or Escape to close.'),
-      t('为字段提供 label。禁选项在 options 中设置 disabled。', 'Provide a label for the field and set disabled on unavailable options.'),
+      t('优先使用可见的 label。省略或留空时，用 aria-label 或有意义的 placeholder 命名；选中后这个名称仍会保留。', 'Prefer a visible label. If it is omitted or blank, use aria-label or a descriptive placeholder. The accessible name stays the same after selection.'),
       t('自定义选项时，用 option.label 提供完整的可访问名称。选择框负责整行的交互，避免在选项内放置按钮或链接。', 'Give each custom option a complete accessible name in option.label. The select handles interaction for the row, so keep buttons and links out of it.'),
     ],
     api: [
@@ -291,7 +291,8 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
       ['itemToLabel', '(value: string) => string', t('自定义选中值的显示文字。默认显示 option.label，不附带副标题或关键词。', 'Customize the text of the selected value. The default is option.label without subtitles or keywords.')],
       ['#option', '{ option, index, selected, query }', t('自定义列表行内容，例如头像和副标题。index 是选项在原始 options 中从 0 开始的位置，selected 表示是否已选中，query 是当前搜索文字。', 'Customize the row with an avatar or subtitle. The index is zero-based in the original options array. The selected flag indicates the current choice and query holds the current search text.')],
       ['#empty', '{ query }', t('自定义搜索无结果时的提示，query 是当前搜索文字。省略插槽时显示 empty 属性指定的文字，默认显示 No results。', 'Customize the no-results message using the current search text in query. Without this slot, the empty prop supplies the text and defaults to No results.')],
-      ['label / placeholder / name', 'string', t('字段标签、未选择的占位文案及表单字段名。', 'Field label, placeholder for an empty selection, and form field name.')],
+      ['label / aria-label / placeholder / name', 'string', t('空白标签不占位。没有可见标签时，aria-label 优先于 placeholder。name 用于提交表单。', 'Blank labels take no space. Without a label, aria-label takes precedence over placeholder. Use name for form submission.')],
+      ['size', 'sm | md | lg', t('触发器高 36、48 或 56 px，默认为 md。选项、分组标题和搜索栏同步调整。', 'The trigger is 36, 48 or 56 px high. Options, group headings and the filter resize with it. Defaults to md.')],
       ['required / disabled / tempo', 'boolean / boolean / GlassTempo', t('表单必填、禁用及玻璃动效节奏。', 'Form-required state, disabled state, and glass animation tempo.')],
     ],
   },
@@ -363,6 +364,7 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
     api: [
       surfaceRow(t),
       ['v-model / label / placeholder', 'string', t('搜索词、名称与占位文字。', 'Query, accessible name, and placeholder.')],
+      ['size', 'sm | md | lg', t('搜索栏高 36、48 或 56 px，默认为 md。分层按钮、标签和结果行同步调整。', 'The field is 36, 48 or 56 px high. Layer buttons, chips and result rows scale with it. Defaults to md.')],
       ['layers / items', 'GlassSearchLayer[] / GlassSearchItem[]', t('分层来源或单组结果。', 'Multiple source layers or a single group of results.')],
       ['onAction / @select', '(item, layer) => unknown / (value: string) => void', t('选中结果时调用 onAction，成功后触发 select。等待期间输入的新关键词会保留。', 'Choosing a result calls onAction. On success, select fires and any newer query is preserved.')],
       ['defaultLayer / layersAfter / arrive', 'string | null / number / boolean', t('初始层、层按钮延时与入场效果。', 'Initial layer, layer button delay, and entrance effect.')],
@@ -379,7 +381,7 @@ export const getComponentDocs = (t: (chinese: string, english: string) => string
       surfaceRow(t),
       ['v-model / label / placeholder / name', 'string', t('输入值、标签、占位文案和表单字段名。', 'Input value, label, placeholder, and form field name.')],
       ['type', 'text | email | password | search | tel | url', t('原生文本输入类型，默认 text。', 'Native text input type. Defaults to text.')],
-      ['id / autocomplete / inputmode / maxlength / pattern', 'InputHTMLAttributes', t('原生属性直接传给 input，包括 aria-*、data-* 和 style。class 仍作用于玻璃外层，inputClass 设置输入框样式。值由 v-model 管理。', 'Native attributes go to the input, including aria-*, data-* and style. class styles the glass and inputClass styles the input. Bind the value with v-model.')],
+      ['id / autocomplete / inputmode / maxlength / pattern', 'InputHTMLAttributes', t('自动填充时高亮覆盖圆角输入区域，避开独立的清空按钮。原生属性直接传给 input，包括 aria-*、data-* 和 style。class 仍作用于玻璃外层，inputClass 设置输入框样式。值由 v-model 管理。', 'Autofill highlights the rounded field and leaves the detached clear button outside. Native attributes go to the input, including aria-*, data-* and style. class styles the glass and inputClass styles the input. Bind the value with v-model.')],
       ['@input / @change / @focus / @blur / @keydown', 'DOM events', t('监听器绑定到原生 input，接收浏览器事件。要跟踪清空按钮等引起的值变化，请监听 update:modelValue。', 'Listeners receive browser events from the input. Use update:modelValue for value changes including the clear button.')],
       ['error / shake', 'string / boolean', t('error 立即显示外部错误，优先于原生提示。由调用方清除，不改变原生表单的有效性。shake 默认开启，减少动态效果时不抖动。', 'An external error appears immediately and takes priority. Clear it in your app. It leaves native form validity unchanged. Shake is on by default and respects reduced motion.')],
       ['errorMessages', 'GlassInputErrorMessages', t('按原生校验标志提供文案，如 valueMissing、typeMismatch、patternMismatch 和 customError。校验失败后按对象键顺序取首条匹配文案，未命中时使用浏览器提示。', 'Provide messages for native validity flags such as valueMissing, typeMismatch, patternMismatch and customError. After validation fails, the first match in key order wins. Otherwise the browser supplies the message.')],

@@ -107,6 +107,12 @@ The [catalog](https://www.liquidglass-vue.cn/components) covers 26 component gro
 - [Bottom sheet](src/site/examples/sheet.vue) uses `v-model:snap` to control height and `#footer` to pin actions. The [notification center](src/site/examples/sheet-variants.vue) combines a sheet with a swipe list and five exit animations.
 - [Radio group](src/site/examples/radio.vue) binds the selection with `v-model`. Set it to `null` to clear it. Pass `options` or place `GlassRadio` components in the [default slot](src/site/examples/radio-variants.vue).
 
+### Search and select sizes
+
+[GlassSearch](src/site/examples/search-sizes.vue) and [GlassSelect](src/site/examples/select-sizes.vue) accept `size="sm"`, `size="md"` or `size="lg"` for heights of 36, 48 and 56 px. The default is `md`. Rows, options and icons resize with the control. Both `GlassSearchSize` and `GlassSelectSize` are exported.
+
+Prefer a visible `label` on a select. In a toolbar, an omitted or blank label takes no space. Provide `aria-label` or a descriptive `placeholder` to keep a stable accessible name after selection.
+
 ### Default selections and rich option search (v0.10.0)
 
 Omit `v-model` to let `GlassSelect` manage its selection. Set `default-value="weekly"` to choose the initial option and restore it on [form reset](src/site/examples/select-uncontrolled.vue). With `v-model`, the parent controls the value and `null` means no selection. Both modes support `@update:model-value`.
@@ -128,9 +134,17 @@ The [GlassSelect example](src/site/examples/select-variants.vue) shows how to cu
 
 Refraction uses WebGL2. When it’s unavailable, `GlassCard` falls back to CSS frosting. Sliders, switches, radio buttons, and checkboxes remain usable while the glass renderer starts. Sweep transitions use the View Transition API. If `sweepPage()` returns `false`, run the page update once yourself.
 
+v0.11.0 uses early touch samples when only one slider is visible and reduces synchronous queries while loading selects. Select and Search support three sizes. Production builds ship more compact shader sources. [Benchmarks and test conditions](https://github.com/TuDouPn/LiquidGlass-Vue/blob/v0.11.0/perf/results/pr18-tuning-20261230/README.md)
+
 v0.10.0 draws the active slider first and reduces GPU copies for linked sliders. The shared renderer isolates a failed view so others can keep drawing. The site prerenders Chinese and English pages and loads documentation by route and language. [Slider measurements and limitations](https://github.com/TuDouPn/LiquidGlass-Vue/blob/v0.10.0/perf/results/slider-gpu-20261228/README.md)
 
 v0.9.0 improves shader loading and background sampling during scrolling. Explore the [interaction tests](https://www.liquidglass-vue.cn/perf) or read the [cold start](perf/results/cold-start-20261225/README.md) and [runtime](perf/results/runtime-20261225/README.md) comparisons. Each report identifies the hardware, browser, individual runs, and measurement limits.
+
+### Touch and lower-powered devices
+
+When parallel shader compilation is unavailable and the primary pointer is coarse or the device reports at most four logical processors, the shared layer uses a lighter shader. It reduces blur samples and skips environmental rim reflections while retaining refraction. Sliders, switches and checkboxes keep their dedicated WebGL renderer. To override the automatic choice, set `data-glass-quality="full"` or `data-glass-quality="light"` on `<html>` before the first glass component mounts.
+
+In light mode, static cards can hold the previous frame while the document scrolls on touch devices. Newly visible cards may show CSS until rendering resumes about 140 ms after scrolling stops, one waiting card per frame. Set `data-glass-scroll="defer"` on `<html>` to opt in with the full shader or `data-glass-scroll="live"` to opt out. Cards with `live` or `swell`, sliders and popups continue updating.
 
 ### Backdrop sampling and offscreen cleanup (v0.10.0)
 
@@ -177,3 +191,5 @@ Pull requests are welcome. When [reporting a bug](https://github.com/TuDouPn/Liq
 ## Upstream and license
 
 LiquidGlass-Vue is a Vue 3 port of Bilal Abdullah Gürşen’s [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass), based on [commit `476bd84`](https://github.com/bilalgursen/liquid-glass/commit/476bd84cf60d344ce76c76625bfde2ece43bfe4b). The project uses the [MIT license](LICENSE). The source and npm package retain the [upstream license and copyright notice](LICENSE.upstream).
+
+The lightweight shader adapts the [NegarHoldings Vue port](https://github.com/NegarHoldings/vue-liquid-glass/blob/35432195b81536bf9498770d2377032d13c5c646/src/components/liquid-glass/engine.ts) (MIT).

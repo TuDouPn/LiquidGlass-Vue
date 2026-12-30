@@ -74,7 +74,7 @@ const glass = computed<GlassOptics>(() => ({
 </script>
 
 <template>
-  <div data-glass-host="" :class="[corners(), fallback[material]]" :style="look">
+  <div data-glass-host="" :data-glass-static-card="!live && !swell ? '' : undefined" :class="[corners(), fallback[material]]" :style="look">
     <GlassLayer :surface="kind" :dark-surface="kind === 'hybrid' && material === 'clear' ? 'liquid' : undefined" :look="faceLook" :material="material" :tint="tint ?? TINT" :blur="blur ?? BLUR" :live="live" :swell="swell" :pull="false" :optics="glass" :except="except" />
     <span v-if="kind === 'liquid' || kind === 'hybrid' || material !== 'clear'" aria-hidden="true"
       class="pointer-events-none absolute inset-0 rounded-[inherit]"

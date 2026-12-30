@@ -108,7 +108,7 @@ function glassCenter() {
   return { lens, x: Math.min(length - inset, Math.max(inset, sim.value.x * length - PRESS_LEAD * scale * pc)) }
 }
 
-const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
+const { canvasRef, ready, invalidate, flushDrag } = useGlassCanvas(() => {
   const { areaW, unit, length } = layout.value
   const { motionSmoothing, motionStretch, pressBounce, pressSpeed } = props
   const smoothing = Math.max(motionSmoothing, 0.01)
@@ -240,15 +240,18 @@ function onRawMove(event: Event) {
   if (!drag?.moved || pending || e.pointerType !== 'touch' || drag.id !== e.pointerId) return
   pending = e
   moveThumb(e)
+  // A controlled slider can clamp or reject the sample. Wait for its owner
+  // and drop the early paint if the drag ended or a regular move arrived.
+  void nextTick(() => {
+    if (pending === e) flushDrag(e)
+  })
 }
 function onPointerMove(e: PointerEvent) {
   if (e.pointerId !== drag?.id) return
   const raw = pending
   pending = undefined
-  if (raw && raw.clientX === e.clientX && raw.timeStamp === e.timeStamp) {
-    invalidate(e)
-    return
-  }
+  // The raw sample already marked this view dirty or painted it.
+  if (raw && raw.clientX === e.clientX && raw.timeStamp === e.timeStamp) return
   moveThumb(e)
   if (!sampling && drag?.moved && e.pointerType === 'touch' && 'onpointerrawupdate' in window) {
     sampling = e.currentTarget as HTMLElement

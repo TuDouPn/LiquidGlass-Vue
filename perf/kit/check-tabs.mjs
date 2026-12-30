@@ -172,12 +172,15 @@ async function run(browser, url) {
   await evaluate('document.documentElement.classList.add("dark"); document.querySelector("main").style.width = "285px"')
   await waitFor(ready)
   await waitFor(pair + '.then(a => a.every((v,i) => v && v.split(":")[0] !== ' + JSON.stringify(green.map(key => key.split(':')[0])) + '[i]))')
+  const sceneSize = () => evaluate('(() => { const r = document.querySelector("#scene").getBoundingClientRect(); return [r.width, r.height] })()')
   const resized = await sample()
+  assert.deepEqual(await sceneSize(), [PHONE.width, PHONE.height])
   const remount = async () => {
     await update({ mounted: false })
     await waitFor('!document.querySelector("main canvas")')
     await update({ mounted: true })
     await waitFor(ready, 60000)
+    assert.deepEqual(await sceneSize(), [PHONE.width, PHONE.height])
     assert.deepEqual(await sample(), resized, 'Background textures must match a fresh mount')
   }
   await remount()

@@ -17,8 +17,11 @@ export function afterGpuWork(gl: WebGL2RenderingContext) {
 
 type LinkCheck = (() => boolean) & { cancel?: () => void }
 
-export function linkWhenReady(gl: WebGLRenderingContext | WebGL2RenderingContext, program: WebGLProgram): LinkCheck {
-  const parallel = gl.getExtension('KHR_parallel_shader_compile')
+export function linkWhenReady(
+  gl: WebGLRenderingContext | WebGL2RenderingContext,
+  program: WebGLProgram,
+  parallel = gl.getExtension('KHR_parallel_shader_compile'),
+): LinkCheck {
   gl.linkProgram(program)
   if (parallel) return () => !!gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)
   if ('fenceSync' in gl) return afterGpuWork(gl)

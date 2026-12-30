@@ -2,6 +2,9 @@
 @import "../../../src/components/upstream-utilities.css";
 @source "../../../src/components";
 
+/* Lens padding can expand the mobile layout viewport during a resize.
+   Compare textures against the same fixed backdrop before and after mount. */
+html, body { overflow-x: clip; }
 body { margin: 0; background: #f71619; }
 #scene { position: fixed; inset: 0; width: 100%; height: 100%; }
 main { display: grid; position: relative; width: 330px; margin: 110px auto; justify-items: center; gap: 130px; }

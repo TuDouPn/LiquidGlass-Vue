@@ -50,9 +50,15 @@ report.installed = Object.fromEntries([pkg.name, 'vue', ...Object.keys(pkg.depen
 }))
 const sample = `
 import '@thegw/liquidglass-vue/style.css'
-import { GlassButton, GlassSlider, GlassSelect, getGlassEngine, type GlassView, type GlassSurface } from '@thegw/liquidglass-vue'
+import { GlassButton, GlassSlider, GlassSelect, GlassSearch, getGlassEngine, type GlassView, type GlassSurface, type GlassSelectSize, type GlassSearchSize } from '@thegw/liquidglass-vue'
 const surface: GlassSurface = 'hybrid'
 const select: InstanceType<typeof GlassSelect>['$props'] = {label:'Which', options:[{label:'One',value:'one'}], modelValue:'one', surface}
+const selectSize: GlassSelectSize = 'sm'
+const searchSize: GlassSearchSize = 'lg'
+const toolbarSelect: InstanceType<typeof GlassSelect>['$props'] = {options:[], placeholder:'City', size:selectSize}
+const search: InstanceType<typeof GlassSearch>['$props'] = {label:'Search', size:searchSize}
+// @ts-expect-error Search accepts only the three field sizes.
+const wrongSize: GlassSearchSize = 'xl'
 const slider: InstanceType<typeof GlassSlider>['$props'] = {label:'Slide', modelValue:7}
 const click: InstanceType<typeof GlassButton>['$props'] = {surface}
 const engine: ReturnType<typeof getGlassEngine> = null

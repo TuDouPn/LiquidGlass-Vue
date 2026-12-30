@@ -37,6 +37,7 @@ export type GlassViewStats = { renders: number; ms: number }
 
 export type GlassViewHandle = {
   invalidate: (event?: PointerEvent) => void
+  flushDrag: (event: PointerEvent) => void
   dispose: () => void
   stats: () => GlassViewStats
 }
@@ -570,6 +571,8 @@ async function createRuntime() {
     gl.bindAttribLocation(program, 0, 'aPos')
     gl.bindAttribLocation(program, 1, 'aUv')
     const complete = linkWhenReady(gl, program)
+    // Issue the pending link before waiting for the next animation frame.
+    gl.flush()
     gl.deleteShader(vs)
     gl.deleteShader(fs)
     return () => {
@@ -710,7 +713,7 @@ async function createRuntime() {
   const io = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       for (const v of views) {
-        if (v.canvas === entry.target) {
+        if (v.canvas === entry.target && v.visible !== entry.isIntersecting) {
           v.visible = entry.isIntersecting
           if (v.visible) {
             offscreen.cancel(v)
@@ -818,7 +821,8 @@ async function createRuntime() {
   window.addEventListener(
     'pointermove',
     (e) => {
-      dragOrigin = undefined
+      // Keep a raw sample's measurement for its matching move until tick.
+      if (dragOrigin && dragOrigin.canvas.parentElement !== e.target) dragOrigin = undefined
       if (!LIGHT.on || e.pointerId !== beam.id) return
       beam.x = e.clientX
       beam.y = e.clientY
@@ -1310,13 +1314,17 @@ void main() { coords = floatBitsToUint(vUv); }
   }
 
   let last = 0
+  function isolated(view: View) {
+    for (const other of views) if (other !== view && other.visible) return false
+    return true
+  }
   // A stationary thumb press has no pending model update. Use the first
   // spring sample immediately, then let the regular clock take over.
   function paintPress(v: View) {
     // Multiple controls share textures in tick. Do not interrupt their
     // batching or extend event dispatch to perform a separate GL pass.
-    if (views.size > 1 || last || v.dirty || v.pressPainted || pointer.moved || reducedMotion.matches ||
-        v.backdrop?.kind !== 'slider' || !v.canvas.isConnected) return false
+    if (last || v.dirty || v.pressPainted || pointer.moved || reducedMotion.matches ||
+        v.backdrop?.kind !== 'slider' || !v.canvas.isConnected || !isolated(v)) return false
     const spec = v.spec()
     spec.step?.(1 / 60, false)
     pointerLight(v, spec, 1 / 60, false)
@@ -1326,7 +1334,14 @@ void main() { coords = floatBitsToUint(vUv); }
     return true
   }
 
-  function tick(now: number) {
+  // A raw touch can arrive just before the browser runs its frame callbacks.
+  // Don't submit a second spring sample within half a 60 Hz frame.
+  function resumeDrag(now: number) {
+    if (now - last < 8) raf = requestAnimationFrame(tick)
+    else tick(now)
+  }
+
+  function tick(now: number, early = false) {
     raf = 0
     if (linking && views.size) {
       const complete = linking()
@@ -1336,6 +1351,8 @@ void main() { coords = floatBitsToUint(vUv); }
       if (!alive) showFallback()
     }
     if (!alive) return
+    // A compositor frame timestamp can precede a just-delivered input.
+    if (last && now <= last) return wake()
     const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60
     last = now
     const mixTarget = pointer.active ? 1 : 0
@@ -1402,7 +1419,7 @@ void main() { coords = floatBitsToUint(vUv); }
     // need distinct draws. Use direct copies until the group settles.
     busy = running && draws > maxTransfers
     draws = 0
-    if (running) raf = requestAnimationFrame(tick)
+    if (running) raf = requestAnimationFrame(early ? resumeDrag : tick)
     else last = 0
   }
   wake()
@@ -1444,10 +1461,26 @@ void main() { coords = floatBitsToUint(vUv); }
               wake()
               return
             }
-            if (event.type === 'pointermove') dragOrigin = { view, canvas, rect: canvas.getBoundingClientRect() }
+            if (event.type === 'pointerrawupdate' || event.type === 'pointermove') {
+              dragOrigin = { view, canvas, rect: canvas.getBoundingClientRect() }
+            }
           }
           view.dirty = true
           wake()
+        },
+        // Vue has committed the raw touch sample. Replace the pending frame
+        // only for an isolated visible slider. Linked controls still batch.
+        flushDrag: event => {
+          if (dragOrigin?.view !== view || !view.visible || !alive || !raf || !last || reducedMotion.matches) return
+          const now = performance.now()
+          // A touch may arrive soon after the previous animation callback.
+          // Allow it through after a quarter frame, then coalesce the next RAF.
+          if (now - last < 4 || !isolated(view)) return
+          pointer.x = event.clientX
+          pointer.y = event.clientY
+          pointer.active = pointer.moved = true
+          cancelAnimationFrame(raf)
+          tick(now, true)
         },
         stats: () => ({ renders: view.renders, ms: view.renderMs }),
         dispose: () => {

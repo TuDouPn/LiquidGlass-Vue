@@ -74,8 +74,11 @@ const examples = computed(() => {
     variant,
     { slug: 'slider-counter', title: t('独立数字滚轮', 'Standalone number reel') },
   ]
+  const sizes = { slug: slug + '-sizes', title: t('小、中、大三种尺寸', 'Small, medium and large sizes') }
+  if (slug === 'search') return [variant, sizes]
   if (slug === 'select') return [
     variant,
+    sizes,
     { slug: 'select-uncontrolled', title: t('不绑定 v-model，重置时恢复默认选项', 'Reset to a default option without v-model') },
   ]
   return componentExamples[variant.slug] ? [variant] : []

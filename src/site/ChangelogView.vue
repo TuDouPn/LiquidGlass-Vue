@@ -27,6 +27,7 @@ const updates = [
   ...Array.from(releases, ([release, changes]) => ({
     date: changes[0].date,
     title: release === 'unreleased' ? ['待发布组件更新', 'Upcoming component updates']
+      : release === '0.11.0' ? ['v0.11.0 滑块触摸响应、选择框和搜索框尺寸、轻量渲染', 'v0.11.0 Slider touch response, Select and Search sizes, and lightweight rendering']
       : release === '0.10.0' ? ['v0.10.0 异步弹窗、表单与导航增强，优化玻璃渲染', 'v0.10.0 Async dialogs, forms, navigation and glass rendering']
       : release === '0.9.0' ? ['v0.9.0 优化玻璃首次绘制与滚动，分段控件支持实时采样', 'v0.9.0 Glass startup and scrolling improvements, live backgrounds for Tabs']
       : release === '0.8.0' ? ['v0.8.0 新增磨砂和混合玻璃、弹性导航与分组搜索', 'v0.8.0 Frosted and hybrid glass, elastic navigation and grouped search']
@@ -39,7 +40,11 @@ const updates = [
       : release === '0.6.1' ? ['v0.6.1 手风琴布局修复', 'v0.6.1 Accordion layout fix']
       : [`v${release} 组件交互修复`, `v${release} Component interaction fixes`],
     groups: releaseGroups(changes),
-    links: release === '0.10.0' ? [
+    links: release === '0.11.0' ? [
+      { path: '/components/slider#examples', label: ['体验触摸拖动', 'Try touch dragging'] },
+      { path: '/components/select#examples', label: ['查看选择框尺寸', 'Explore Select sizes'] },
+      { path: '/components/search#examples', label: ['查看搜索框尺寸', 'Explore Search sizes'] },
+    ] : release === '0.10.0' ? [
       { path: '/components/slider#examples', label: ['体验滑块', 'Try the slider'] },
       { path: '/components/tab-bar#examples', label: ['查看导航面板', 'Explore tab panels'] },
       { path: '/components/select#api', label: ['查看面板材质', 'View panel surfaces'] },

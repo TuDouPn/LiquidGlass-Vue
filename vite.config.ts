@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
+import { compactShaders } from './scripts/compact-shaders'
 import { agentDocs } from './scripts/agent-docs'
 import { componentPages } from './scripts/component-pages'
 import { prerender } from './scripts/prerender'
@@ -10,7 +11,7 @@ export default defineConfig({
   // Only the website is a dev entry. Benchmark HTML under perf/ has
   // separate dependencies and aliases, including React comparison builds.
   optimizeDeps: { entries: ['index.html'] },
-  plugins: [vue(), tailwindcss(), agentDocs(), componentPages(), prerender()],
+  plugins: [vue(), tailwindcss(), compactShaders(), agentDocs(), componentPages(), prerender()],
   build: {
     rollupOptions: {
       output: {

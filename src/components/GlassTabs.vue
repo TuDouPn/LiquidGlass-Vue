@@ -57,7 +57,7 @@ const itemClass = (selected: boolean) => `relative inline-flex cursor-pointer it
 
 <template>
   <SegmentedControl v-model="value" :aria-label="label" :orientation="orientation" :name="name"
-    data-glass-host="" :class="rootClass()">
+    data-glass-host="" data-glass-track="" :class="rootClass()">
     <GlassLayer v-if="overGlass()" :surface="trackSurface" :live="live" :optics="TRACK" :swell="false" />
     <GlassTravelLens :surface="trackSurface" :value="value" :orientation="orientation" />
     <SegmentedControlItem v-for="option in options" :key="option.value" class="glass-native"

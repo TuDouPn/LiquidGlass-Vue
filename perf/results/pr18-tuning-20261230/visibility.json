@@ -1,0 +1,164 @@
+[
+  {
+    "theme": "light",
+    "first": true,
+    "stages": {
+      "clean": {
+        "probes": 3,
+        "painted": 3,
+        "sibling": 3,
+        "video": 0,
+        "output": 15,
+        "rejected": 0,
+        "readable": true
+      },
+      "taint": {
+        "probes": 4,
+        "painted": 0,
+        "sibling": 4,
+        "video": 0,
+        "output": 17,
+        "rejected": 0,
+        "readable": false
+      },
+      "reset": {
+        "probes": 3,
+        "painted": 3,
+        "sibling": 3,
+        "video": 0,
+        "output": 10,
+        "rejected": 0,
+        "readable": true
+      },
+      "upload": {
+        "probes": 4,
+        "painted": 4,
+        "sibling": 4,
+        "video": 0,
+        "output": 18,
+        "rejected": 1,
+        "readable": true
+      },
+      "after": {
+        "probes": 3,
+        "painted": 3,
+        "sibling": 3,
+        "video": 0,
+        "output": 10,
+        "rejected": 0,
+        "readable": true
+      },
+      "cors": {
+        "probes": 4,
+        "painted": 4,
+        "sibling": 4,
+        "video": 4,
+        "output": 16,
+        "rejected": 0,
+        "readable": true
+      },
+      "opaque": {
+        "probes": 3,
+        "painted": 3,
+        "sibling": 3,
+        "video": 0,
+        "output": 10,
+        "rejected": 0,
+        "readable": true
+      },
+      "restored": {
+        "probes": 4,
+        "painted": 4,
+        "sibling": 4,
+        "video": 4,
+        "output": 16,
+        "rejected": 0,
+        "readable": true
+      }
+    },
+    "expectedErrors": [],
+    "select": "express",
+    "touchAndKeyboard": true
+  },
+  {
+    "theme": "dark",
+    "first": true,
+    "stages": {
+      "clean": {
+        "probes": 3,
+        "painted": 3,
+        "sibling": 3,
+        "video": 0,
+        "output": 14,
+        "rejected": 0,
+        "readable": true
+      },
+      "taint": {
+        "probes": 4,
+        "painted": 0,
+        "sibling": 4,
+        "video": 0,
+        "output": 17,
+        "rejected": 0,
+        "readable": false
+      },
+      "reset": {
+        "probes": 3,
+        "painted": 3,
+        "sibling": 3,
+        "video": 0,
+        "output": 10,
+        "rejected": 0,
+        "readable": true
+      },
+      "upload": {
+        "probes": 4,
+        "painted": 4,
+        "sibling": 4,
+        "video": 0,
+        "output": 18,
+        "rejected": 1,
+        "readable": true
+      },
+      "after": {
+        "probes": 3,
+        "painted": 3,
+        "sibling": 3,
+        "video": 0,
+        "output": 10,
+        "rejected": 0,
+        "readable": true
+      },
+      "cors": {
+        "probes": 4,
+        "painted": 4,
+        "sibling": 4,
+        "video": 4,
+        "output": 16,
+        "rejected": 0,
+        "readable": true
+      },
+      "opaque": {
+        "probes": 3,
+        "painted": 3,
+        "sibling": 3,
+        "video": 0,
+        "output": 11,
+        "rejected": 0,
+        "readable": true
+      },
+      "restored": {
+        "probes": 4,
+        "painted": 4,
+        "sibling": 4,
+        "video": 4,
+        "output": 16,
+        "rejected": 0,
+        "readable": true
+      }
+    },
+    "expectedErrors": [],
+    "select": "express",
+    "touchAndKeyboard": true
+  }
+]

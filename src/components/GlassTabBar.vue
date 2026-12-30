@@ -252,7 +252,7 @@ function navigate(event: KeyboardEvent) {
 
 <template>
   <Layout :panels="$slots.default?.()">
-    <nav ref="bar" v-bind="$attrs" class="glass-tab-bar" data-glass-host :data-surface="kind" :aria-label="label"
+    <nav ref="bar" v-bind="$attrs" class="glass-tab-bar" data-glass-host data-glass-track :data-surface="kind" :aria-label="label"
       :data-mode="$slots.icon ? displayMode : 'text'"
       :style="{ '--bar-tint': tint ?? 0.7, '--bar-blur': Math.max(0, blur ?? 12) + 'px' }"
       :data-inline="inline || undefined" :data-compact="compact || undefined" :data-narrow="narrow || undefined"

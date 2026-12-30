@@ -16,6 +16,126 @@ export function componentUpdateKey(update: ComponentUpdate) {
 // One record per component change, shared by the component docs and the site changelog.
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
+    component: 'slider',
+    version: '0.11.0',
+    date: '2026-12-30',
+    title: ['提前绘制触摸拖动的滑块', 'Paint touch drags earlier'],
+    description: [
+      '浏览器提供提前触摸采样时，单独可见的滑块可在绑定值更新后提前绘制。屏幕外的控件不再阻止这次更新。',
+      'When early touch samples are available, a slider can paint after its bound value updates, even with other controls mounted offscreen.',
+    ],
+  },
+  {
+    component: 'select',
+    version: '0.11.0',
+    date: '2026-12-30',
+    title: ['减少选择框加载时的背景读取', 'Reduce background readbacks while loading selects'],
+    description: [
+      '首次检查背景图片和画布能否用于玻璃效果时，复用小画布检查来源，避免读取实际背景像素。跨域内容仍会逐项检查。',
+      'The first check for background images and canvases uses a shared probe without reading their pixels back. Cross-origin sources are still checked individually.',
+    ],
+  },
+  {
+    component: 'select',
+    version: '0.11.0',
+    date: '2026-12-30',
+    title: ['让无标签选择框与工具栏对齐', 'Align unlabeled selects with toolbar controls'],
+    description: [
+      '空标签和纯空格不再占用一行。没有标签时，触发器使用 aria-label 或 placeholder 保留名称。可用 size 调整触发器、搜索栏和选项。',
+      'Empty and whitespace-only labels no longer occupy a row. An aria-label or placeholder keeps the trigger named after selection. The size prop scales the trigger, filter and rows.',
+    ],
+  },
+  {
+    component: 'search',
+    version: '0.11.0',
+    date: '2026-12-30',
+    title: ['同步调整搜索栏与分层按钮大小', 'Resize the search field and layer buttons together'],
+    description: [
+      'size 支持 sm、md 和 lg，搜索栏分别高 36、48 和 56 px。展开和收起时，结果行、标签与分层按钮使用同一档尺寸。',
+      'Choose sm, md or lg for a 36, 48 or 56 px field. Result rows, chips and layer buttons follow the selected size during expansion and collapse.',
+    ],
+  },
+  {
+    component: 'input',
+    version: '0.11.0',
+    date: '2026-12-30',
+    title: ['让自动填充高亮贴合输入框', 'Fit the autofill highlight to the field'],
+    description: [
+      '支持的浏览器会将高亮延伸到圆角和图标区域，并避开分离的清空按钮。无效输入不会显示这层高亮，强制颜色模式保留浏览器样式。',
+      'Supported browsers highlight the rounded field and its icons while excluding the detached clear button. Invalid values skip the overlay and forced colors retain native styling.',
+    ],
+  },
+  {
+    component: 'select',
+    version: '0.11.0',
+    date: '2026-12-29',
+    title: ['提前准备可见选择框', 'Prepare visible selects ahead of time'],
+    description: [
+      '浏览器空闲时分批准备最多 96 项的普通列表，开始操作时补齐选项。支持并行编译时，触发器首次绘制后会准备面板着色器。',
+      'Visible plain lists of up to 96 options prepare in small idle batches. Interaction makes all rows available. Parallel compilation starts for the panel after the trigger paints.',
+    ],
+  },
+  {
+    component: 'tabs',
+    version: '0.11.0',
+    date: '2026-12-29',
+    title: ['减少轨道的重复绘制', 'Reduce repeated track redraws'],
+    description: [
+      '触屏切换分段时，静态轨道直接采用新倒影，保留滑动透镜的弹性动画。',
+      'On touch screens, the static track updates its reflection directly while the lens keeps its spring motion.',
+    ],
+  },
+  {
+    component: 'tab-bar',
+    version: '0.11.0',
+    date: '2026-12-29',
+    title: ['复用底部导航的背景', 'Reuse the navigation backdrop'],
+    description: [
+      '拖动时，导航栏与背景共用相同的拉伸精度，拉伸停止变化后不再重复请求相同的背景。',
+      'The bar and its backdrop use the same scale precision. A settled stretch stops requesting identical background updates.',
+    ],
+  },
+  {
+    component: 'button',
+    version: '0.11.0',
+    date: '2026-12-29',
+    title: ['提前准备按钮折射', 'Start button refraction earlier'],
+    description: [
+      '支持并行编译时，独立按钮可在挂载期间开始链接玻璃着色器。等待期间仍可点击。',
+      'A standalone button starts linking its glass shader during mount when parallel compilation is available. It remains clickable while waiting.',
+    ],
+  },
+  {
+    component: 'checkbox',
+    version: '0.11.0',
+    date: '2026-12-29',
+    title: ['提前加载复选框渲染器', 'Load the checkbox renderer earlier'],
+    description: [
+      '在客户端挂载前启动共享渲染器的加载，减少首次可见时的重复刷新。',
+      'The client starts loading the shared renderer before mounting and skips duplicate visibility updates.',
+    ],
+  },
+  {
+    component: 'slider',
+    version: '0.11.0',
+    date: '2026-12-29',
+    title: ['复用同一次触摸的位置测量', 'Reuse geometry for matching touch samples'],
+    description: [
+      '拖动时提前读取滑块画布位置，同一帧内对应的常规移动事件可复用测量结果。',
+      'During a drag, an early touch sample measures the slider canvas so its matching pointer move can reuse that geometry within the frame.',
+    ],
+  },
+  {
+    component: 'card',
+    version: '0.11.0',
+    date: '2026-12-29',
+    title: ['轻量折射和停滚后恢复', 'Lightweight refraction and scroll recovery'],
+    description: [
+      '轻量模式下，触屏滚动期间静态卡片保留上帧或 CSS 外观，停滚后逐帧恢复。实时卡片继续刷新。',
+      'In light mode, static cards retain their last frame or CSS appearance while the page scrolls on touch screens. They resume in stages. Live cards keep refreshing.',
+    ],
+  },
+  {
     component: 'select',
     version: '0.10.0',
     date: '2026-12-28',

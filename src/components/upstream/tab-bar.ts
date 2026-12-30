@@ -144,8 +144,14 @@ export function bindTabBar(host: HTMLElement, track: HTMLElement, pill: HTMLElem
     now = f
     const { bar, lens, up } = f
     host.style.translate = `${bar.x.toFixed(3)}px ${bar.y.toFixed(3)}px`
-    host.style.scale = `${bar.sx.toFixed(5)} ${bar.sy.toFixed(5)}`
-    stretchGlass(host, bar.sx, bar.sy, STRETCH)
+    // The host and its backing layer use the same rounded transform. Once
+    // the remaining stretch is subpixel, the lens alone needs to move.
+    const sx = Math.round(bar.sx * 10000) / 10000
+    const sy = Math.round(bar.sy * 10000) / 10000
+    bar.sx = sx
+    bar.sy = sy
+    host.style.scale = `${sx} ${sy}`
+    stretchGlass(host, sx, sy, STRETCH)
     const h = pillHeight(f)
     pill.style.left = `${(lens.x - lens.w / 2).toFixed(2)}px`
     pill.style.right = 'auto'
