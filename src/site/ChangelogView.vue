@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-vue-next'
 import { version } from '../../package.json'
 import { catalog } from './catalog'
-import { locale, t } from './locale'
+import { locale, t, sitePath } from './locale'
 import { componentUpdateKey, componentUpdates } from './component-updates'
 
 const releases = new Map<string, Array<(typeof componentUpdates)[number]>>()
@@ -361,7 +361,7 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
             <h2>{{ t(update.title[0], update.title[1]) }}</h2>
             <p v-if="'description' in update">{{ t(update.description[0], update.description[1]) }}</p>
             <RouterLink v-for="link in ('links' in update ? update.links : 'link' in update ? [update.link] : [])"
-              :key="link.path" class="text-link" :to="link.path">
+              :key="link.path" class="text-link" :to="sitePath(link.path)">
               {{ t(link.label[0], link.label[1]) }}
               <ArrowRight :size="16" aria-hidden="true" />
             </RouterLink>
@@ -374,7 +374,7 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, {
                 </summary>
                 <ul role="list">
                   <li v-for="change in group" :key="componentUpdateKey(change)">
-                    <RouterLink :to="`/components/${change.component}`" class="component-link">
+                    <RouterLink :to="sitePath(`/components/${change.component}`)" class="component-link">
                       {{ t(change.entry.name, change.entry.englishName) }}
                       <ArrowUpRight :size="14" aria-hidden="true" />
                     </RouterLink>

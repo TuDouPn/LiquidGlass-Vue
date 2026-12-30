@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t } from './locale'
+import { t, sitePath } from './locale'
 import { nextTick, ref } from 'vue'
 import { ArrowUpRight, AudioLines, BookOpen, Box, Ellipsis, Sparkles } from 'lucide-vue-next'
 import {
@@ -138,7 +138,7 @@ function sweep(event: MouseEvent) {
       <GlassSheet v-model="sheet" :title="t('底部抽屉', 'Sheet')" :close-label="t('关闭', 'Close')" :handle-label="t('调整高度', 'Resize sheet')"
         :snap-points="[0.32, 0.6, 0.9]">
         <p>{{ t('向上拖动把手展开，向下快速滑动关闭。', 'Drag the handle up to expand or flick down to close.') }}</p>
-        <RouterLink class="text-link" to="/components/sheet" @click="sheet = false">{{ t('体验音乐播放器', 'Try the music player') }}</RouterLink>
+        <RouterLink class="text-link" :to="sitePath('/components/sheet')" @click="sheet = false">{{ t('体验音乐播放器', 'Try the music player') }}</RouterLink>
       </GlassSheet>
     </template>
     <template v-else-if="slug === 'dialog'">

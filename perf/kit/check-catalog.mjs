@@ -19,7 +19,7 @@ const url = values.url.replace(/\/+$/, '')
 if (!/^https?:$/.test(new URL(url).protocol)) throw new Error('Expected --url http(s)://host:port')
 const out = resolve(values.out ?? 'perf/out/catalog-check/' + theme)
 const sheets = ['sheet-open', 'sheet-drag', 'sheet-close']
-const all = [...PAGES.filter(p => p.path.startsWith('/components/')).map(p => p.slug), 'tab-bar', 'swipe-list', 'thinking-orbs', ...sheets]
+const all = [...PAGES.filter(p => p.path.startsWith('/en/components/')).map(p => p.slug), 'tab-bar', 'swipe-list', 'thinking-orbs', ...sheets]
 const requested = values.pages.split(',').map(s => s.trim()).flatMap(s => s === 'all' ? all : s === 'sheet' ? sheets : [s])
 if (requested.some(slug => !all.includes(slug))) throw new Error('Choose --pages all, sheet or a comma-separated subset of ' + all.join(','))
 const pages = pagesOf([...new Set(requested)].join(','))

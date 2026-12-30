@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { locale, t } from './locale'
+import { locale, t, sitePath } from './locale'
 import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { Box, Search } from 'lucide-vue-next'
 import { GlassSearch, GlassTabs } from '../components'
@@ -163,7 +163,7 @@ if (enteringWithSweep) {
       <div v-if="toolsReady" class="catalog-tools">
         <GlassTabs v-model="category" :options="categoryOptions" :label="t('组件分类', 'Component categories')" class="category-tabs" />
         <GlassSearch v-model="query" :layers="searchLayers" :label="t('按名称筛选组件', 'Filter components by name')" :placeholder="t('按名称筛选', 'Filter by name')"
-          :empty="t('没有找到匹配的组件', 'No matching components')" class="catalog-search" :on-action="item => $router.push('/components/' + item.value)" />
+          :empty="t('没有找到匹配的组件', 'No matching components')" class="catalog-search" :on-action="item => $router.push(sitePath('/components/' + item.value))" />
       </div>
       <div v-else class="catalog-tools" aria-hidden="true">
         <div class="category-tabs catalog-tab-preview">

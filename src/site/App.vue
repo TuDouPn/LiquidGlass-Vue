@@ -7,7 +7,7 @@ import { DEMO_SURFACE } from './example-code'
 import { GlassSurfaceProvider, GlassTabBar, GlassToaster, sweepFrom, sweepPage } from '../components'
 import { catalog, matchesComponent } from './catalog'
 import GitHubLink from './GitHubLink.vue'
-import { locale, t } from './locale'
+import { locale, t, pagePath, sitePath } from './locale'
 import SiteFooter from './SiteFooter.vue'
 import SiteBrand from './SiteBrand.vue'
 import SiteLight from './SiteLight.vue'
@@ -20,12 +20,12 @@ const brand = ref<HTMLElement>()
 const curtain = ref<HTMLElement>()
 let stopIntro: (() => void) | undefined
 const navItems = computed(() => [
-  { section: 'home', value: '/', label: t('首页', 'Home') },
-  { section: 'components', value: '/components', label: t('组件', 'Components') },
-  { section: 'guide', value: '/guide', label: t('快速开始', 'Quick start') },
-  { section: 'playground', value: '/playground', label: t('实验室', 'Playground') },
+  { section: 'home', value: sitePath('/'), label: t('首页', 'Home') },
+  { section: 'components', value: sitePath('/components'), label: t('组件', 'Components') },
+  { section: 'guide', value: sitePath('/guide'), label: t('快速开始', 'Quick start') },
+  { section: 'playground', value: sitePath('/playground'), label: t('实验室', 'Playground') },
 ])
-const activeNav = computed(() => route.path === '/' ? 'home' : route.meta.section)
+const activeNav = computed(() => pagePath(route.path) === '/' ? 'home' : route.meta.section)
 const currentTab = computed(() => navItems.value.find(item => item.section === activeNav.value)?.value ?? null)
 const searchDialog = ref<HTMLDialogElement>()
 const searchInput = ref<HTMLInputElement>()
@@ -91,7 +91,9 @@ function toggleTheme(event: MouseEvent) {
 }
 
 function changeLocale(value: string | null) {
-  if (value === 'zh-CN' || value === 'en') locale.value = value
+  if ((value === 'zh-CN' || value === 'en') && value !== locale.value) {
+    void router.push({ path: sitePath(pagePath(route.path), value), query: route.query, hash: route.hash })
+  }
 }
 
 const results = computed(() => {
@@ -111,7 +113,7 @@ function openSearch() {
 function closeSearch() { searchDialog.value?.close() }
 function selectResult(slug: string) {
   closeSearch()
-  void router.push('/components/' + slug)
+  void router.push(sitePath('/components/' + slug))
 }
 async function searchKeys(event: KeyboardEvent) {
   const count = results.value.length
@@ -140,7 +142,7 @@ watch(() => route.path, () => {
   mobileOpen.value = false
 })
 onMounted(() => {
-  if (location.pathname === '/' && !location.hash && brand.value && curtain.value) {
+  if (pagePath(location.pathname) === '/' && !location.hash && brand.value && curtain.value) {
     stopIntro = playBrandIntro(brand.value, curtain.value)
   }
   window.addEventListener('keydown', shortcuts)
@@ -155,7 +157,7 @@ onUnmounted(() => {
   <header class="site-header" :class="{ 'home-header': activeNav === 'home', 'over-hero': heroVisible }" data-sweep-above>
     <div class="page-wrap header-inner">
       <div ref="curtain" class="brand-curtain" data-glass-skip aria-hidden="true" />
-      <RouterLink class="wordmark" to="/" :aria-label="t('LiquidGlass-Vue 首页', 'LiquidGlass-Vue home')">
+      <RouterLink class="wordmark" :to="sitePath('/')" :aria-label="t('LiquidGlass-Vue 首页', 'LiquidGlass-Vue home')">
         <span ref="brand" class="brand">
           <SiteBrand />
         </span>
@@ -219,7 +221,7 @@ onUnmounted(() => {
       </div>
       <ul v-if="results.length" class="search-results">
         <li v-for="(entry, index) in results" :id="'search-result-' + index" :key="entry.slug">
-          <RouterLink :to="'/components/' + entry.slug" :class="{ 'search-highlight': index === highlighted }"
+          <RouterLink :to="sitePath('/components/' + entry.slug)" :class="{ 'search-highlight': index === highlighted }"
             @mouseenter="highlighted = index" @click="closeSearch">
             <Box :size="17" aria-hidden="true" /><span>{{ t(entry.name, entry.englishName) }}</span><code>{{ entry.component }}</code>
           </RouterLink>

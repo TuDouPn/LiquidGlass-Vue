@@ -1,9 +1,10 @@
-import { createApp, nextTick, watch } from 'vue'
+import { createApp, nextTick } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
-import { routes, pageTitle } from './routes'
+import { routes } from './routes'
+import { updateHead } from './seo'
 import App from './App.vue'
 import { catalog } from './catalog'
-import { locale, t } from './locale'
+import { languageOf, locale, pagePath, t } from './locale'
 import '../components/upstream-utilities.css'
 import './site.css'
 
@@ -40,8 +41,10 @@ const router = createRouter({
   },
 })
 
-watch([router.currentRoute, locale], ([route]) => {
-  document.title = pageTitle(route)
+router.afterEach((to, from, failure) => {
+  if (failure) return
+  locale.value = languageOf(to.path)
+  if (!from.matched.length || to.path !== from.path) updateHead(to.path)
 })
 
 // Mount with the resolved route so the intro can measure the hero and deep
@@ -49,7 +52,7 @@ watch([router.currentRoute, locale], ([route]) => {
 const app = createApp(App).use(router)
 const root = document.getElementById('app')!
 function clearPreview() {
-  if (root.dataset.prerender === '/') window.dispatchEvent(new Event('site-mount'))
+  if (root.dataset.prerender && pagePath(root.dataset.prerender) === '/') window.dispatchEvent(new Event('site-mount'))
   root.removeAttribute('data-prerender')
   root.removeAttribute('lang')
   document.documentElement.removeAttribute('data-skip-preview')

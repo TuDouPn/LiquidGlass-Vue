@@ -2,8 +2,9 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { BookOpen, ChevronDown, Layers, MessagesSquare, MousePointerClick, Search, SlidersHorizontal } from 'lucide-vue-next'
 import { useRoute } from 'vue-router'
+import { guides as articles } from './guide-index'
 import { categoryLabel, componentGroups, matchesComponent } from './catalog'
-import { locale, t } from './locale'
+import { locale, pagePath, t, sitePath } from './locale'
 
 const route = useRoute()
 const links = ref<HTMLElement>()
@@ -26,6 +27,11 @@ const groups = computed(() => [
     items: guides.filter(item => item.name.toLowerCase().includes(term.value) || item.englishName.toLowerCase().includes(term.value))
       .map(item => ({ to: item.to, label: t(item.name, item.englishName), isNew: false })),
   },
+  {
+    id: 'tech', label: t('技术指南', 'Technical guides'), icon: BookOpen,
+    items: articles.filter(item => [...item.label, ...item.title, item.slug].some(text => text.toLowerCase().includes(term.value)))
+      .map(item => ({ to: '/guide/' + item.slug, label: t(item.label[0], item.label[1]), isNew: false })),
+  },
   ...componentGroups.map(({ category, items }) => ({
     id: category, label: categoryLabel(category, locale.value === 'en'), icon: icons[category],
     items: items.filter(item => matchesComponent(item, term.value)).map(item => ({
@@ -33,7 +39,7 @@ const groups = computed(() => [
     })),
   })),
 ].filter(group => group.items.length))
-const activeGroup = computed(() => groups.value.find(group => group.items.some(item => item.to === route.path)))
+const activeGroup = computed(() => groups.value.find(group => group.items.some(item => item.to === pagePath(route.path))))
 const collapsed = ref(new Set<string>())
 
 function toggleGroup(id: string) {
@@ -124,7 +130,7 @@ onUnmounted(() => {
               @transitionend.self="activeGroup === group && revealCurrentPage()">
               <ul>
                 <li v-for="item in group.items" :key="item.to">
-                  <RouterLink :to="item.to" @click="collapsed.delete(group.id); resetMenu()">
+                  <RouterLink :to="sitePath(item.to)" @click="collapsed.delete(group.id); resetMenu()">
                     {{ item.label }}
                     <small v-if="item.isNew">{{ t('新', 'New') }}</small>
                   </RouterLink>

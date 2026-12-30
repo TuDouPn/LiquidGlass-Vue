@@ -66,11 +66,12 @@ const save=()=>{
   writeFileSync(file,JSON.stringify(report,null,2)+'\n')
 }
 
+const localized=(path,lang)=>lang==='en'?'/en'+path:path
 function detailExpected(page,lang){
   const changes=page.updates
   return {
     exists:!!changes.length,heading:changes.length?(lang==='en'?'Changelog':'更新日志'):null,
-    toc:changes.length?'/components/'+page.slug+'#changelog':null,more:changes.length?'/guide/changelog':null,
+    toc:changes.length?localized('/components/'+page.slug+'#changelog',lang):null,more:changes.length?localized('/guide/changelog',lang):null,
     entries:changes.map(c=>({
       date:c.date,
       title:(c.version==='unreleased'?(lang==='en'?'Upcoming':'待发布'):'v'+c.version)+' '+local(c.title,lang),
@@ -81,9 +82,9 @@ function detailExpected(page,lang){
 function guideExpected(lang){
   return meta.timeline.map(n=>({
     date:n.date,title:local(n.title,lang),description:n.description?local(n.description,lang):null,
-    links:(n.links??(n.link?[n.link]:[])).map(l=>({path:l.path,label:local(l.label,lang)})),
+    links:(n.links??(n.link?[n.link]:[])).map(l=>({path:localized(l.path,lang),label:local(l.label,lang)})),
     groups:(n.groups??[]).map(g=>g.map(c=>({
-      path:'/components/'+c.component,label:nameOf(c.entry,lang),title:local(c.title,lang),
+      path:localized('/components/'+c.component,lang),label:nameOf(c.entry,lang),title:local(c.title,lang),
       description:local(c.description,lang),visible:true,
     }))),
   }))
@@ -148,7 +149,7 @@ async function exercise(browser,cdp,page){
       const heading=page.headings[state.lang][i]
       const expected=heading??(state.lang==='en'?'Example preview':'例子预览')
       const ok=r.stage===page.slug&&r.primary===(i===0)&&r.heading===normal(heading)&&r.label===expected&&r.match&&r.tabsOK&&
-        r.surface===(e.surface?3:0)&&(!e.surface||r.active===(state.lang==='en'?'Hybrid':'混合'))&&r.toggle===(e.control?'false':null)
+        r.surface===(e.surface?3:0)&&(!e.surface||r.active===local(e.name==='card'?['磨砂','Frosted']:['混合','Hybrid'],state.lang))&&r.toggle===(e.control?'false':null)
       state.previews.push({name:e.name,...r,ok})
       check(ok,'preview identity, toolbar or tabs',{example:e.name,actual:r,expected})
     }
@@ -247,8 +248,8 @@ async function exercise(browser,cdp,page){
       const actual=state.ui=await call('state')
       const check=checks(rec,step)
       const heading=page.guide?(lang==='en'?'Changelog':'更新日志'):nameOf(page,lang)
-      check(actual.lang===lang&&actual.langSaved===lang&&actual.theme===theme&&actual.themeSaved===theme&&
-        actual.url===path&&actual.title===heading+' · LiquidGlass-Vue'&&actual.heading===heading&&
+      check(actual.lang===lang&&actual.theme===theme&&actual.themeSaved===theme&&
+        actual.url===localized(path,lang)&&actual.title.includes(page.guide&&lang==='en'?'Releases':page.guide?'版本更新':heading)&&actual.title.endsWith(' | LiquidGlass-Vue')&&actual.heading===heading&&
         (page.guide||actual.component===page.component),'wrong page, title or locale',{actual,path,heading})
       await timeline(state)
       if(n){

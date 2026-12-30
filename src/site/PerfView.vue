@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { ArrowDown, ArrowRight, ChevronDown, GalleryHorizontal, Monitor, Search, SlidersHorizontal } from 'lucide-vue-next'
 import { catalog } from './catalog'
-import { locale, t } from './locale'
+import { locale, t, sitePath } from './locale'
 import { perfReport } from './perf-report'
 import type { PerfPage, PerfPixel } from './perf-types'
 
@@ -87,7 +87,7 @@ function showResults() {
         </header>
         <div class="perf-highlights">
           <RouterLink v-for="{ slug, icon, label, color, page } in featured" :key="slug"
-            :to="'/components/' + slug" class="perf-highlight" :data-color="color">
+            :to="sitePath('/components/' + slug)" class="perf-highlight" :data-color="color">
             <div class="perf-highlight-head">
               <component :is="icon" :size="23" aria-hidden="true" />
               <ArrowRight :size="18" aria-hidden="true" />
@@ -123,7 +123,7 @@ function showResults() {
             <tbody>
               <tr v-for="page in shown" :key="page.slug">
                 <th scope="row">
-                  <RouterLink :to="page.path">{{ nameOf(page.slug) }}</RouterLink>
+                  <RouterLink :to="sitePath(page.path)">{{ nameOf(page.slug) }}</RouterLink>
                   <small v-if="page.verified && page.samples">{{ t(`${page.samples} 次验证的中位数`, `Median of ${page.samples} verified runs`) }}</small>
                 </th>
                 <td v-if="page.ok && page.gapP95 !== null" class="perf-gap">

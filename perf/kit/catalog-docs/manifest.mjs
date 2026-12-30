@@ -65,7 +65,7 @@ export function expectedCode(file,lang,packageName,settings={}) {
   lines[pos]=lines[pos].slice(0,-"'../../components'".length)+"'"+packageName+"'"
   lines.splice(pos+1,0,"import '"+packageName+"/style.css'")
   let code=lines.join('\n').trim()
-  if (settings.surface) code=code.replace("surface: 'hybrid'","surface: '"+settings.surface+"'")
+  if (settings.surface) code=code.replace(/surface: '(hybrid|frosted)'/,"surface: '"+settings.surface+"'")
   for (const key of ['quick','animatedBackground']) if (settings[key]) code=code.replace(key+': false',key+': true')
   assert.ok(!code.includes("from '../locale'") && !code.includes("from '../../components'") && !/\bt\(/.test(code),file.name+' leaked a private import or translation')
   assert.ok(code.includes('<template>')&&code.includes('</template>')&&code.includes('<script setup'),file.name+' incomplete SFC')
@@ -87,7 +87,6 @@ export function metadata(src) {
   unique(components,c=>c.slug,'Duplicate component slug')
   unique(components,c=>c.component,'Duplicate component export')
   unique(updates,c=>c.key,'Duplicate componentUpdateKey')
-  assert.ok(pending.length,'No upcoming component updates found')
   for (const c of updates) {
     assert.ok(slugs.has(c.component),'Invalid update component '+c.component)
     assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(c.date) && new Date(c.date).toISOString().slice(0,10)===c.date,'Invalid date '+c.date)
@@ -95,11 +94,11 @@ export function metadata(src) {
   }
   const page=read('ComponentView.vue')
   const guide=read('ChangelogView.vue')
-  assert.match(page,/:key="componentUpdateKey\(update\)"/)
+  assert.match(page,/:key="update\.key"/)
   assert.match(guide,/:key="componentUpdateKey\(change\)"/)
   assert.match(guide,/:key="update\.title\[0\]"/)
   const records=guide.slice(guide.indexOf('const releases ='),guide.indexOf('const updatesByDate ='))
-  const timeline=structuredClone(load(records+'\nexport { updates }','timeline.ts',{
+  const timeline=structuredClone(load(records.replaceAll('import.meta.env.SSR','false')+'\nexport { updates }','timeline.ts',{
     catalog:components,componentUpdates:updates,version:pkg.version,
   }).updates)
   // Use actual legacy release groups and historical link/link(s) forms.
@@ -107,10 +106,10 @@ export function metadata(src) {
   unique(timeline,n=>n.date+'/'+n.title[0],'Duplicate timeline title key within one day')
   for(const n of timeline)unique(n.links??(n.link?[n.link]:[]),l=>l.path,'Duplicate link in '+n.title[1])
   const upcoming=timeline.filter(n=>n.groups?.flat().some(c=>c.version==='unreleased'))
-  assert.equal(upcoming.length,1,'Expected exactly one upcoming component section')
-  assert.deepEqual(upcoming[0].groups.flat().map(c=>c.key),pending.map(c=>c.key))
-  const siteNotes=timeline.filter(n=>!n.groups&&(/待发布/.test(n.title[0])||/Upcoming/i.test(n.title[1])))
-  assert.ok(siteNotes.length && siteNotes.every(n=>n.description?.every(x=>x.trim())&&n.title.every(x=>x.trim())),'Missing upcoming site copy')
+  assert.equal(upcoming.length,pending.length ? 1 : 0,'Unexpected upcoming component section count')
+  assert.deepEqual(upcoming.flatMap(n=>n.groups.flat()).map(c=>c.key),pending.map(c=>c.key))
+  const siteNotes=timeline.filter(n=>!n.groups&&(/待发布/.test(n.title[0])||/Upcoming/i.test(n.title[1])||n.title[0].startsWith('v'+pkg.version+' · ')))
+  assert.ok(siteNotes.length && siteNotes.every(n=>n.description?.every(x=>x.trim())&&n.title.every(x=>x.trim())),'Missing site copy for this release')
   const set=read('component-examples.ts').match(/const surfaceExamples\s*=\s*new Set\(\[([\s\S]*?)\]\)/)
   assert.ok(set,'Missing surface example allow-list')
   const surface=new Set(Array.from(set[1].matchAll(/'([^']+)'/g),m=>m[1]))
@@ -119,7 +118,7 @@ export function metadata(src) {
   for(const name of files){
     const source=read('examples/'+name+'.vue')
     const file={name,source,surface:surface.has(name)}
-    assert.equal(file.surface,/surface:\s*'hybrid'/.test(source),'Surface toolbar mismatch for '+name)
+    assert.equal(file.surface,/surface:\s*'(hybrid|frosted)'/.test(source),'Surface toolbar mismatch for '+name)
     file.control=['menu','sheet','select'].includes(name)?'quick':name==='swipe-list'?'animatedBackground':undefined
     file.localized=Object.fromEntries(['zh-CN','en'].map(lang=>[lang,expectedCode(file,lang,pkg.name)]))
     if(file.surface) {
@@ -129,7 +128,7 @@ export function metadata(src) {
     }
     byName.set(name,file)
   }
-  const extras={menu:['menu-sides','menu-variants','menu-toolbar'],slider:['slider-variants','slider-counter']}
+  const extras={select:['select-variants','select-uncontrolled'],menu:['menu-sides','menu-variants','menu-toolbar'],slider:['slider-variants','slider-counter']}
   const pages=components.map(c=>{
     const { slug }=c
     assert.ok(byName.has(slug),'Missing primary '+slug)
@@ -140,7 +139,7 @@ export function metadata(src) {
     const headings=Object.fromEntries(['zh-CN','en'].map(lang=>[lang,names.map(name=>{
       if(name===slug)return lang==='en'?'Main preview':'主要预览'
       if(name===variant)return docs[lang][slug].example??null
-      const special={'menu-sides':['从四个方向展开','Open on any side'],'menu-toolbar':['从按钮组展开','Open from a button group'],'slider-counter':['独立数字滚轮','Standalone number reel']}
+      const special={'select-uncontrolled':['不绑定 v-model，重置时恢复默认选项','Reset to a default option without v-model'],'menu-sides':['从四个方向展开','Open on any side'],'menu-toolbar':['从按钮组展开','Open from a button group'],'slider-counter':['独立数字滚轮','Standalone number reel']}
       return i18n(special[name],lang)
     })]))
     return {...c,examples,updates:changes,headings}

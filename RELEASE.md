@@ -103,18 +103,33 @@ git push --atomic origin main "refs/tags/$release_tag"
 
 ## 官网路由
 
-`npm run build` 为官网路由生成独立的双语 HTML。首页是 `dist/index.html`，目录是 `dist/components.html`，详情页使用 `dist/components/button.html` 这样的路径。上传整个 `dist/`，保留子目录结构。
+`npm run build` 分别生成中文和英文 HTML。中文首页和按钮文档在 `dist/index.html`、`dist/components/button.html`，英文版在 `dist/en/index.html`、`dist/en/components/button.html`。上传整个 `dist/`，保留子目录结构。
 
 发布前，按现有部署流程将**全部 HTML** 中以 `./` 开头的资源 `src` 和 `href` 改用 `/liquidglass-vue/<提交 SHA 前 12 位>/` 前缀。保留 `<base href="/">` 和以 `/` 开头的站内路由链接。改写后在本地再次运行 `node scripts/verify-static-build.mjs`，核对每页的中英文标题、路径标记和静态资源。
 
 在 OpenResty 中将原来统一重写到 `/index.html` 的页面规则替换为下例。将 `root` 换成本次上传的实际版本目录，与首页同步切换。无论地址末尾是否带 `/`，均优先返回本页 HTML，保留浏览器中的原路径和查询参数。旧别名等没有对应文件的路由继续交给 Vue Router。
 
 ```nginx
-location ~ ^(?<page>/(?:(?:guide|components)(?:/[^/.]+)?|perf|playground))/?$ {
+location = /en { return 301 /en/$is_args$args; }
+location = /en/ {
+    root /srv/www/liquidglass-vue/<sha12>;
+    try_files /en/index.html =404;
+    expires -1;
+}
+location ~ ^(?<page>/(?:en/)?(?:(?:guide|components)(?:/[^/.]+)?|perf|playground))/?$ {
     root /srv/www/liquidglass-vue/<sha12>;
     try_files $page.html /index.html;
     expires -1;
 }
+location ~ ^/(?:robots\.txt|llms-full\.txt|sitemap\.xml|social/home-(?:zh-CN|en)\.jpg)$ {
+    root /srv/www/liquidglass-vue/<sha12>;
+    types { text/plain txt; application/xml xml; image/jpeg jpg; }
+    charset utf-8;
+    try_files $uri =404;
+    expires -1;
+}
 ```
 
-保留现有首页、版本化静态资源、`/agent/`、`/skills/liquidglass-vue/` 和 404 规则。切换后先检查 `/guide`、`/components/button`、`/perf`、`/playground` 的原始响应，确认 `data-prerender` 等于请求路径，脚本和样式来自本次发布。再用浏览器直接访问并刷新，验证切换语言、`/#/guide` 跳转到 `/guide`、`/components/agent-orb` 跳转到 `/components/thinking-orbs`。
+保留现有首页、版本化静态资源、`/llms.txt`、`/agent/`、`/skills/liquidglass-vue/` 和 404 规则。若 `/agent/` 限制文件类型，允许 `index.json` 并为 `json` 配置 `application/json`。检查 `/robots.txt`、`/sitemap.xml`、`/llms-full.txt`、`/agent/index.json` 和两张分享图片能从官网的固定路径读取。
+
+切换后检查 `/guide`、`/components/button`、`/perf`、`/playground` 和对应的 `/en/` 页面原始响应，确认 `data-prerender` 等于请求路径，脚本和样式来自本次发布。再用浏览器直接访问并刷新，验证切换语言时保留查询参数和锚点、`/#/guide` 跳转到 `/guide`、`/components/agent-orb` 跳转到 `/components/thinking-orbs`。
