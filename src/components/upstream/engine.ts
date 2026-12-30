@@ -2279,6 +2279,7 @@ function createEngine(): Engine | null {
     let result: T | null | undefined
     let complete: () => boolean
     let checked = -1
+    let finished = false
     const start = () => {
       if (program || result !== undefined) return
       const shader = compile(gl.FRAGMENT_SHADER, source)
@@ -2293,12 +2294,19 @@ function createEngine(): Engine | null {
       complete = linkWhenReady(gl, program)
       gl.deleteShader(shader)
     }
+    // Completion can be tested without binding the program or reading
+    // LINK_STATUS. Share one query per frame between selection and drawing.
+    const finishedLink = () => {
+      if (!finished && program && checked !== frameId) {
+        checked = frameId
+        finished = complete()
+      }
+      return finished
+    }
     const poll = () => {
       start()
       if (result !== undefined || !program) return result
-      if (checked === frameId) return
-      checked = frameId
-      if (!complete()) return
+      if (!finishedLink()) return
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
         if (!gl.isContextLost()) console.warn('[liquid-glass] shader failed to link', gl.getProgramInfoLog(program))
         gl.deleteProgram(program)
@@ -2310,10 +2318,10 @@ function createEngine(): Engine | null {
     // the page is about to become idle. Do not initialize or bind it here.
     const submit = () => {
       if (result !== undefined || !program) return
-      complete()
+      finishedLink()
       gl.flush()
     }
-    return { start, poll, submit, ready: () => !!result, failed: () => result === null, disable: () => { result = null } }
+    return { start, poll, submit, finishedLink, ready: () => !!result, failed: () => result === null, disable: () => { result = null } }
   }
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
@@ -2762,22 +2770,25 @@ function createEngine(): Engine | null {
     // function in the light version. Map them before looking in the cache.
     if (lightShader) need = FACE | (need & TAB) | (need & (BLOB | DROPS | NEARBY) ? BLOB : 0)
     const known = chosen.get(need)
-    if (known && !known.failed()) return known
-    // Never poll a candidate just to inspect it: poll can bind a program.
-    // Prefer a matching job that has linked, then the smallest
-    // superset. Never cross a specialised shape or face boundary.
+    if (known && !known.failed() && (known.ready() || !parallel || programs.size === 1)) return known
+    // A speculative superset can still be busy when a smaller program
+    // finishes first. Reconsider the choice until one has actually drawn.
+    // Never call poll() here: initializing a program changes GL state.
     let best: Variant | undefined
     let cost = Infinity
     for (const p of programs.values()) {
       if ((p.parts & need) !== need || ((p.parts ^ need) & family) || p.failed()) continue
       const extra = p.parts ^ need
-      const score = (p.ready() ? 0 : 64) + bits(extra & expensive) * 8 + bits(extra)
+      const score = (p.ready() ? 0 : parallel && p.finishedLink() ? 32 : 64) + bits(extra & expensive) * 8 + bits(extra)
       if (score < cost) {
         best = p
         cost = score
       }
     }
-    if (!best) {
+    // Only race a still-pending broader shader. Keep the existing cap on
+    // compilation jobs and never resubmit a failed variant.
+    const race = parallel && best && !best.finishedLink() && !programs.has(need) && programs.size < 9
+    if (!best || race) {
       // Bound unusual custom combinations. After the first nine jobs use
       // one general shader per family; the three dedicated paths stay exact.
       const parts = programs.size < 9 || (need & (PANEL | CARD_FACE | CARD_FRAME))
@@ -2785,6 +2796,7 @@ function createEngine(): Engine | null {
       best = programs.get(parts) ?? makeProgram(parts)
       programs.set(parts, best)
       best.start()
+      if (race) best.submit()
     }
     chosen.set(need, best)
     return best
@@ -3540,7 +3552,8 @@ function createEngine(): Engine | null {
     // its clear-button variant after the first copy, before typing starts.
     const need = partsOf(v, m)
     const dormant = m.droplet?.r === 0 && !m.droplets?.length && !v.button && m.face && !m.face.squircle
-    const variant = programForParts(dormant ? need & ~DROPS : need)
+    const required = dormant ? need & ~DROPS : need
+    const variant = programForParts(required)
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     const devW = Math.max(2, Math.round(m.width * dpr))
     const devH = Math.max(2, Math.round(m.height * dpr))
@@ -3550,7 +3563,9 @@ function createEngine(): Engine | null {
       initialH = Math.max(initialH, devH)
     }
     const wanted = (sizingFrame !== frameId || views.size === 1) && !pending ? variant.poll() : undefined
-    if (wanted === undefined) {
+    // A failed speculative link need not discard the displayed canvas if
+    // another compatible job can supply it on a later frame.
+    if (wanted === undefined || (wanted === null && !programForParts(required).failed())) {
       // Keep CSS or the previous canvas until this view can actually paint.
       // Retry without reading the same host styles on every compiler poll.
       // Retain any pending reflection refresh until a draw can consume it.
@@ -4662,6 +4677,7 @@ function createEngine(): Engine | null {
     remove: (v) => {
       views.delete(v)
       deferred.delete(v)
+      scrolling.beside.delete(v)
       offscreen.cancel(v)
       lights.delete(v)
       flashes.delete(v)

@@ -1,7 +1,6 @@
 /* Liquid Glass UI, MIT. Search timing and optical settings from 476bd84. */
 import type { CSSProperties } from 'vue'
 import type { GlassMaterial, GlassOptics } from './layer'
-const HEIGHT = 48
 const DROPLETS = 4
 
 /**
@@ -21,10 +20,6 @@ export const SEARCH_QUICK = {
 }
 
 export const SEARCH = {
-  /** The gap between droplets, and between the field and the first one (px). */
-  gap: 8,
-  /** The field keeps at least this much of itself (px) when its droplets are out: fewer come out of a narrow one. */
-  bodyMin: 120,
   /**
    * The field growing into its results, and shutting over them: its height rides a spring with
    * some weight. More `mass` makes it slower to start and to stop (and, past what `damping`
@@ -100,4 +95,4 @@ const fallback: Record<GlassMaterial, string> = {
 }
 
 const svg = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
-export { HEIGHT, DROPLETS, FLOW_MASK, ARRIVE_CSS, OPTICS, fallback, svg }
+export { DROPLETS, FLOW_MASK, ARRIVE_CSS, OPTICS, fallback, svg }

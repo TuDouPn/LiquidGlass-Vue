@@ -8,14 +8,16 @@ import GlassPopupAnchor from './upstream/GlassPopupAnchor.vue'
 import GlassPopupSurface from './upstream/GlassPopupSurface.vue'
 import type { GlassTempo } from './upstream/engine'
 import { LAST_STAGGERED_PLACE, useGlassPopup } from './upstream/popup'
+import { selectSizes, type FieldSize } from './upstream/field-sizes'
 import { PlainOption, optionStyle } from './upstream/popup-rows'
 
 const props = defineProps<{
   surface?: GlassSurface
+  size?: FieldSize
   modelValue?: string | null
   defaultValue?: string | null
   itemToLabel?: (value: string) => string
-  label: string; options: readonly Option[]; search?: string; empty?: string; placeholder?: string;
+  label?: string; ariaLabel?: string; options: readonly Option[]; search?: string; empty?: string; placeholder?: string;
   name?: string; disabled?: boolean; required?: boolean; tempo?: GlassTempo; compact?: boolean;
 }>()
 const emit = defineEmits<{ 'update:modelValue': [value: string | null] }>()
@@ -24,6 +26,10 @@ const slots = defineSlots<{
   option?(props: { option: Option; index: number; selected: boolean; query: string }): VNode[]
   empty?(props: { query: string }): VNode[]
 }>()
+const layout = computed(() => selectSizes[props.size ?? 'md'])
+const rowClass = computed(() => layout.value.row + ' ' + layout.value.item)
+const hasLabel = computed(() => !!props.label?.trim())
+const triggerName = computed(() => hasLabel.value ? undefined : props.ariaLabel?.trim() || props.placeholder?.trim() || undefined)
 const runs = computed(() => {
   const rows: { group?: string; from: number; items: Option[] }[] = []
   props.options.forEach((item, index) => {
@@ -129,59 +135,59 @@ const popup = useGlassPopup(() => ({
     <div ref="anchor" @pointerenter.capture="deferTouchHover" @pointerdown.capture="finishPreparing"
       @focusin.capture="finishPreparing" @keydown.capture="finishPreparing"
       class="flex max-w-full flex-col" :class="compact ? 'items-start' : 'w-64 gap-2'">
-      <SelectLabel :class="compact ? 'sr-only' : 'text-sm font-medium text-neutral-900 dark:text-white'">{{ label }}</SelectLabel>
-      <SelectTrigger data-glass-host=""
-        class="glass-native relative flex h-12 cursor-pointer items-center rounded-full border border-black/10 bg-white/60 text-[15px] font-medium text-neutral-900 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
-        :class="compact ? 'justify-center gap-1.5 px-3' : 'w-full justify-between pr-4 pl-5'">
+      <SelectLabel v-if="hasLabel" :class="compact ? 'sr-only' : 'text-sm font-medium text-neutral-900 dark:text-white'">{{ label }}</SelectLabel>
+      <SelectTrigger data-glass-host="" :aria-label="triggerName"
+        class="glass-native relative flex cursor-pointer items-center rounded-full border border-black/10 bg-white/60 font-medium text-neutral-900 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
+        :class="[layout.trigger, compact ? ['justify-center', layout.compact] : ['w-full justify-between', layout.pad]]">
         <GlassPopupAnchor :popup="popup" />
         <SelectValue class="min-w-0 truncate" :class="{ 'sr-only': $slots.trigger }" />
         <slot name="trigger">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 opacity-60"><path d="m6 9 6 6 6-6" /></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 opacity-60" :class="layout.icon"><path d="m6 9 6 6 6-6" /></svg>
         </slot>
       </SelectTrigger>
     </div>
     <SelectContent :keep-mounted="prepared > 0" data-glass-popup="" data-glass-skip="" :side-offset="12"
-      class="rounded-3xl p-1.5 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
-      :class="{ 'min-w-36': compact }">
+      class="text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
+      :class="[layout.panel, { 'min-w-36': compact }]">
       <GlassPopupSurface :popup="popup" />
       <!-- Keep the SDK's changing anchor measurements on the popup. The
            list only needs its own reveal and motion properties. -->
       <div :data-glass-list="search ? '' : undefined"
         style="--anchor-height: initial; --anchor-width: initial; --available-height: initial; --available-width: initial; --transform-origin: initial; --arrow-offset: initial">
-        <div v-if="search" data-glass-item class="m-1 flex items-center gap-2 rounded-2xl bg-current/5 px-3 focus-within:ring-1 focus-within:ring-[#3291FF]">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 opacity-60">
+        <div v-if="search" data-glass-item class="m-1 flex items-center gap-2 bg-current/5 focus-within:ring-1 focus-within:ring-[#3291FF]" :class="layout.row">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 opacity-60" :class="layout.icon">
             <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
           </svg>
           <SelectInput :aria-label="search" :placeholder="search" autocomplete="off" autocorrect="off" :spellcheck="false"
-            class="glass-native h-10 min-w-0 flex-1 text-base outline-none! placeholder:text-current/60" />
+            :class="layout.filter" class="glass-native min-w-0 flex-1 outline-none! placeholder:text-current/60" />
         </div>
-        <SelectList class="max-h-72 overflow-y-auto rounded-[18px] outline-none" :class="{ 'overscroll-contain': search }">
+        <SelectList class="overflow-y-auto outline-none" :class="[layout.list, { 'overscroll-contain': search }]">
           <component v-for="run in runs" :key="run.items[0].value" :is="run.group ? SelectGroup : 'div'">
             <SelectGroupLabel v-if="run.group" data-glass-reveal
               :style="{ '--glass-i': revealIndex(run.from), '--glass-base': 0.7 }"
-              class="px-3.5 pt-2 pb-1 text-xs font-semibold opacity-70">{{ run.group }}</SelectGroupLabel>
+              class="font-semibold opacity-70" :class="layout.group">{{ run.group }}</SelectGroupLabel>
             <template v-if="!search && !compact && !$slots.option && !run.group">
-              <PlainOption v-for="(option, index) in prepared && canPrepare ? run.items.slice(0, prepared) : run.items" :key="option.value" :option="option" :index="run.from + index" />
+              <PlainOption v-for="(option, index) in prepared && canPrepare ? run.items.slice(0, prepared) : run.items" :key="option.value" :option="option" :index="run.from + index" :row-class="rowClass" />
             </template>
             <template v-else>
               <SelectItem v-for="(option, index) in run.items" :key="option.value" :value="option.value" v-slot="{ state }"
                 :label="$slots.option && search ? undefined : option.label" :disabled="option.disabled"
                 :aria-label="$slots.option ? option.label : undefined"
                 :style="{ '--glass-i': revealIndex(run.from + index) }"
-                :class="[optionStyle, $slots.option ? 'min-h-10 py-2' : 'h-10']">
+                :class="[optionStyle, layout.row, $slots.option ? layout.rich : layout.item]">
                 <slot v-if="$slots.option" name="option" :option="option" :index="run.from + index" :selected="isSelected(option.value, state)" :query="query" />
                 <span v-else-if="search && query" class="min-w-0 truncate">
                   <span v-for="(part, i) in segments(option.label)" :key="i" :class="{ 'opacity-60': !part.match }">{{ part.text }}</span>
                 </span>
                 <span v-else class="min-w-0 truncate">{{ option.label }}</span>
                 <svg v-if="(compact || search) && isSelected(option.value, state)" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0"><path d="m5 12 4 4L19 6" /></svg>
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" :class="layout.icon"><path d="m5 12 4 4L19 6" /></svg>
               </SelectItem>
             </template>
           </component>
         </SelectList>
         <SelectEmpty v-if="search" data-glass-reveal style="--glass-base: 0.7"
-          class="text-center text-sm opacity-70 not-empty:p-4">
+          class="text-center opacity-70" :class="layout.empty">
           <slot name="empty" :query="query">{{ empty ?? 'No results' }}</slot>
         </SelectEmpty>
       </div>

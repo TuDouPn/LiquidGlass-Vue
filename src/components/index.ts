@@ -32,6 +32,7 @@ export {
 } from './menu-parts'
 export { default as GlassPopover } from './GlassPopover.vue'
 export { default as GlassSearch, type GlassSearchItem, type GlassSearchLayer } from './GlassSearch.vue'
+export type { FieldSize as GlassSearchSize, FieldSize as GlassSelectSize } from './upstream/field-sizes'
 export { GlassSelect } from './glass-select'
 export { default as GlassSheet, type GlassSheetProps } from './GlassSheet.vue'
 export { default as GlassSlider } from './GlassSlider.vue'

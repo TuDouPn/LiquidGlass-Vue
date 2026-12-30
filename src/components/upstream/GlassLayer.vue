@@ -438,6 +438,11 @@ watch(() => [
             }
             host.style.transition = transition
             const next = mixRgb(surface, [fill[0], fill[1], fill[2]], fill[3])
+            // A tinted input can be dark on a light page and vice versa.
+            if (host.hasAttribute('data-glass-input')) {
+              const tone = labelsOn(next, 1) === 'light' ? 'dark' : 'light'
+              if (host.dataset.glassTone !== tone) host.dataset.glassTone = tone
+            }
             const nextBorder: Rgb | null = bw > 0 && bc[3] > 0.02 ? mixRgb(next, [bc[0], bc[1], bc[2]], bc[3]) : null
             unpaintable = cannot || (fill[3] < 0.02 && !nextBorder)
             const now = sampled ? mixRgb(color[0], color[1], colorT) : next

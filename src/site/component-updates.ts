@@ -18,6 +18,36 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   {
     component: 'select',
     version: 'unreleased',
+    date: '2026-12-30',
+    title: ['让无标签选择框与工具栏对齐', 'Align unlabeled selects with toolbar controls'],
+    description: [
+      '空标签和纯空格不再占用一行。没有标签时，触发器使用 aria-label 或 placeholder 保留名称。可用 size 调整触发器、搜索栏和选项。',
+      'Empty and whitespace-only labels no longer occupy a row. An aria-label or placeholder keeps the trigger named after selection. The size prop scales the trigger, filter and rows.',
+    ],
+  },
+  {
+    component: 'search',
+    version: 'unreleased',
+    date: '2026-12-30',
+    title: ['同步调整搜索栏与分层按钮大小', 'Resize the search field and layer buttons together'],
+    description: [
+      'size 支持 sm、md 和 lg，搜索栏分别高 36、48 和 56 px。展开和收起时，结果行、标签与分层按钮使用同一档尺寸。',
+      'Choose sm, md or lg for a 36, 48 or 56 px field. Result rows, chips and layer buttons follow the selected size during expansion and collapse.',
+    ],
+  },
+  {
+    component: 'input',
+    version: 'unreleased',
+    date: '2026-12-30',
+    title: ['让自动填充高亮贴合输入框', 'Fit the autofill highlight to the field'],
+    description: [
+      '支持的浏览器会将高亮延伸到圆角和图标区域，并避开分离的清空按钮。无效输入不会显示这层高亮，强制颜色模式保留浏览器样式。',
+      'Supported browsers highlight the rounded field and its icons while excluding the detached clear button. Invalid values skip the overlay and forced colors retain native styling.',
+    ],
+  },
+  {
+    component: 'select',
+    version: 'unreleased',
     date: '2026-12-29',
     title: ['提前准备可见选择框', 'Prepare visible selects ahead of time'],
     description: [

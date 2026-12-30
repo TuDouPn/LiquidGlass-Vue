@@ -107,6 +107,12 @@ const tint = computed(() => 1 - transparency.value / 100)
 - [底部抽屉](src/site/examples/sheet.vue)用 `v-model:snap` 控制高度，`#footer` 固定底部操作。[通知中心](src/site/examples/sheet-variants.vue)将抽屉与滑动列表组合，支持五种退场动画。
 - [单选表单](src/site/examples/radio.vue)用 `v-model` 绑定选中值，设为 `null` 即可清空。可传入 `options`，也可在[默认插槽](src/site/examples/radio-variants.vue)中使用 `GlassRadio`。
 
+### 搜索和选择框尺寸
+
+[GlassSearch](src/site/examples/search-sizes.vue) 和 [GlassSelect](src/site/examples/select-sizes.vue) 接受 `size="sm"`、`size="md"` 或 `size="lg"`，高度分别为 36、48、56 px。默认使用 `md`。结果行、选项和图标随尺寸调整。可导入 `GlassSearchSize` 和 `GlassSelectSize` 类型。
+
+选择框优先使用可见的 `label`。工具栏中可省略或留空，标签行不会占位。此时请提供 `aria-label` 或有意义的 `placeholder`，选中后仍会保留该名称。
+
 ### 默认选项与富内容搜索（v0.10.0）
 
 省略 `v-model` 时，`GlassSelect` 自行管理选中值。用 `default-value="weekly"` 设置初始选项，[表单重置示例](src/site/examples/select-uncontrolled.vue)会恢复此值。绑定 `v-model` 时由父组件决定选择，传入 `null` 表示未选。两种用法都可监听 `@update:model-value`。

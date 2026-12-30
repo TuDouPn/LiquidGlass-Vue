@@ -107,6 +107,12 @@ The [catalog](https://www.liquidglass-vue.cn/components) covers 26 component gro
 - [Bottom sheet](src/site/examples/sheet.vue) uses `v-model:snap` to control height and `#footer` to pin actions. The [notification center](src/site/examples/sheet-variants.vue) combines a sheet with a swipe list and five exit animations.
 - [Radio group](src/site/examples/radio.vue) binds the selection with `v-model`. Set it to `null` to clear it. Pass `options` or place `GlassRadio` components in the [default slot](src/site/examples/radio-variants.vue).
 
+### Search and select sizes
+
+[GlassSearch](src/site/examples/search-sizes.vue) and [GlassSelect](src/site/examples/select-sizes.vue) accept `size="sm"`, `size="md"` or `size="lg"` for heights of 36, 48 and 56 px. The default is `md`. Rows, options and icons resize with the control. Both `GlassSearchSize` and `GlassSelectSize` are exported.
+
+Prefer a visible `label` on a select. In a toolbar, an omitted or blank label takes no space. Provide `aria-label` or a descriptive `placeholder` to keep a stable accessible name after selection.
+
 ### Default selections and rich option search (v0.10.0)
 
 Omit `v-model` to let `GlassSelect` manage its selection. Set `default-value="weekly"` to choose the initial option and restore it on [form reset](src/site/examples/select-uncontrolled.vue). With `v-model`, the parent controls the value and `null` means no selection. Both modes support `@update:model-value`.
