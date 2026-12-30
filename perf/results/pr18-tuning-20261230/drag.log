@@ -1,0 +1,101 @@
+a 0 24 83 {
+  sampleToCopy: 32.80000000074506,
+  sampleToCopyP95: 47.139999999478455,
+  sampleToCaptureP95: 30.63999999947846,
+  captureToSampleCopyP95: 16.5,
+  downToCopy: 19.800000000745058,
+  moveToCopy: 32.80000000074506,
+  moveToCopyP95: 47.139999999478455,
+  moveToCapture: 29.850000001490116,
+  captureToCopy: 2.75
+}
+b 0 24 83 {
+  sampleToCopy: 13.099999999627471,
+  sampleToCopyP95: 17.264999998733398,
+  sampleToCaptureP95: 13.984999999776482,
+  captureToSampleCopyP95: 3.5850000012665983,
+  downToCopy: 16.700000002980232,
+  moveToCopy: 39.84999999962747,
+  moveToCopyP95: 43.83500000033527,
+  moveToCapture: 22.450000001117587,
+  captureToCopy: 17.199999999254942
+}
+b 1 24 83 {
+  sampleToCopy: 30.749999998137355,
+  sampleToCopyP95: 36.38499999884516,
+  sampleToCaptureP95: 32.42000000104308,
+  captureToSampleCopyP95: 5.225000000745057,
+  downToCopy: 23.300000000745058,
+  moveToCopy: 46.55000000074506,
+  moveToCopyP95: 62.81000000145286,
+  moveToCapture: 31.450000001117587,
+  captureToCopy: 15.599999999627471
+}
+a 1 24 83 {
+  sampleToCopy: 33.84999999962747,
+  sampleToCopyP95: 46.78500000052154,
+  sampleToCaptureP95: 32.840000001899895,
+  captureToSampleCopyP95: 14.95499999988824,
+  downToCopy: 21.200000002980232,
+  moveToCopy: 33.84999999962747,
+  moveToCopyP95: 46.78500000052154,
+  moveToCapture: 30.350000001490116,
+  captureToCopy: 3.25
+}
+a 2 24 83 {
+  sampleToCopy: 32.80000000074506,
+  sampleToCopyP95: 46.24000000040978,
+  sampleToCaptureP95: 31.924999999999997,
+  captureToSampleCopyP95: 15.78500000052154,
+  downToCopy: 25,
+  moveToCopy: 32.80000000074506,
+  moveToCopyP95: 46.24000000040978,
+  moveToCapture: 29.34999999962747,
+  captureToCopy: 3.099999997764826
+}
+b 2 24 83 {
+  sampleToCopy: 31.59999999962747,
+  sampleToCopyP95: 37.24999999906868,
+  sampleToCaptureP95: 32.04000000115484,
+  captureToSampleCopyP95: 6.28500000052154,
+  downToCopy: 22.399999998509884,
+  moveToCopy: 46.69999999925494,
+  moveToCopyP95: 63.39500000011176,
+  moveToCapture: 33.04999999888241,
+  captureToCopy: 14.449999999254942
+}
+b 3 24 83 {
+  sampleToCopy: 13.099999997764826,
+  sampleToCopyP95: 18.43500000201165,
+  sampleToCaptureP95: 13.725000000745057,
+  captureToSampleCopyP95: 4.815000001154836,
+  downToCopy: 23.300000000745058,
+  moveToCopy: 39.25,
+  moveToCopyP95: 44.01500000040978,
+  moveToCapture: 22.65000000037253,
+  captureToCopy: 17.25
+}
+a 3 24 83 {
+  sampleToCopy: 34.40000000037253,
+  sampleToCopyP95: 47.600000000931324,
+  sampleToCaptureP95: 32.97999999821186,
+  captureToSampleCopyP95: 17.279999998956917,
+  downToCopy: 26.5,
+  moveToCopy: 34.40000000037253,
+  moveToCopyP95: 47.600000000931324,
+  moveToCapture: 30,
+  captureToCopy: 3.600000001490116
+}
+┌────────────────────────┬────────┬───────┬────────┬───────┬─────────┬───────┬──────┬────┬───┬─────────┐
+│ (index)                │ a      │ aMad  │ b      │ bMad  │ delta   │ bar   │ down │ up │ n │ verdict │
+├────────────────────────┼────────┼───────┼────────┼───────┼─────────┼───────┼──────┼────┼───┼─────────┤
+│ sampleToCopy           │ 33.325 │ 0.525 │ 21.925 │ 8.825 │ -11.4   │ 1.666 │ 4    │ 0  │ 4 │ 'gain'  │
+│ sampleToCopyP95        │ 46.962 │ 0.408 │ 27.41  │ 9.407 │ -19.552 │ 2.348 │ 4    │ 0  │ 4 │ 'gain'  │
+│ sampleToCaptureP95     │ 32.383 │ 0.527 │ 23.013 │ 9.158 │ -9.37   │ 1.619 │ 3    │ 1  │ 4 │ 'same'  │
+│ captureToSampleCopyP95 │ 16.143 │ 0.747 │ 5.02   │ 0.735 │ -11.122 │ 2.242 │ 4    │ 0  │ 4 │ 'gain'  │
+│ downToCopy             │ 23.1   │ 2.6   │ 22.85  │ 0.45  │ -0.25   │ 7.8   │ 3    │ 1  │ 4 │ 'same'  │
+│ moveToCopy             │ 33.325 │ 0.525 │ 43.2   │ 3.425 │ 9.875   │ 1.666 │ 0    │ 4  │ 4 │ 'loss'  │
+│ moveToCopyP95          │ 46.962 │ 0.408 │ 53.413 │ 9.488 │ 6.45    │ 2.348 │ 2    │ 2  │ 4 │ 'same'  │
+│ moveToCapture          │ 29.925 │ 0.25  │ 27.05  │ 4.5   │ -2.875  │ 1.496 │ 2    │ 2  │ 4 │ 'same'  │
+│ captureToCopy          │ 3.175  │ 0.25  │ 16.4   │ 0.825 │ 13.225  │ 0.75  │ 0    │ 4  │ 4 │ 'loss'  │
+└────────────────────────┴────────┴───────┴────────┴───────┴─────────┴───────┴──────┴────┴───┴─────────┘
