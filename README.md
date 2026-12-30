@@ -134,6 +134,8 @@ const tint = computed(() => 1 - transparency.value / 100)
 
 玻璃折射依赖 WebGL2。不可用时，`GlassCard` 使用 CSS 磨砂样式。滑杆、开关、单选框和复选框在等待玻璃绘制时仍可操作。扫幕转场依赖 View Transition API，若 `sweepPage()` 返回 `false`，请自行执行一次页面更新。
 
+v0.11.0 让单独可见的滑块利用提前到达的触摸事件，并减少加载选择框时的同步查询。选择框和搜索框支持三种尺寸。生产构建精简了着色器源码。[性能对照和测量范围](https://github.com/TuDouPn/LiquidGlass-Vue/blob/v0.11.0/perf/results/pr18-tuning-20261230/README.md)
+
 v0.10.0 优先更新正在拖动的滑块，减少多个滑块联动时的 GPU 复制。共享渲染器会隔离单个视图的绘制异常。官网按页面和语言加载文档，提供预渲染的中英文页面。[滑块对照与测量限制](https://github.com/TuDouPn/LiquidGlass-Vue/blob/v0.10.0/perf/results/slider-gpu-20261228/README.md)
 
 v0.9.0 优化了着色器加载和滚动时的背景采样。可在[交互测试页](https://www.liquidglass-vue.cn/perf)查看测试场景，或查阅[冷启动对照](perf/results/cold-start-20261225/README.md)和[运行时对照](perf/results/runtime-20261225/README.md)。报告列出了设备、浏览器、各轮数据和测量限制。

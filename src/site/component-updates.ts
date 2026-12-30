@@ -17,7 +17,7 @@ export function componentUpdateKey(update: ComponentUpdate) {
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
     component: 'slider',
-    version: 'unreleased',
+    version: '0.11.0',
     date: '2026-12-30',
     title: ['提前绘制触摸拖动的滑块', 'Paint touch drags earlier'],
     description: [
@@ -27,7 +27,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'select',
-    version: 'unreleased',
+    version: '0.11.0',
     date: '2026-12-30',
     title: ['减少选择框加载时的背景读取', 'Reduce background readbacks while loading selects'],
     description: [
@@ -37,7 +37,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'select',
-    version: 'unreleased',
+    version: '0.11.0',
     date: '2026-12-30',
     title: ['让无标签选择框与工具栏对齐', 'Align unlabeled selects with toolbar controls'],
     description: [
@@ -47,7 +47,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'search',
-    version: 'unreleased',
+    version: '0.11.0',
     date: '2026-12-30',
     title: ['同步调整搜索栏与分层按钮大小', 'Resize the search field and layer buttons together'],
     description: [
@@ -57,7 +57,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'input',
-    version: 'unreleased',
+    version: '0.11.0',
     date: '2026-12-30',
     title: ['让自动填充高亮贴合输入框', 'Fit the autofill highlight to the field'],
     description: [
@@ -67,7 +67,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'select',
-    version: 'unreleased',
+    version: '0.11.0',
     date: '2026-12-29',
     title: ['提前准备可见选择框', 'Prepare visible selects ahead of time'],
     description: [
@@ -77,7 +77,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'tabs',
-    version: 'unreleased',
+    version: '0.11.0',
     date: '2026-12-29',
     title: ['减少轨道的重复绘制', 'Reduce repeated track redraws'],
     description: [
@@ -87,7 +87,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'tab-bar',
-    version: 'unreleased',
+    version: '0.11.0',
     date: '2026-12-29',
     title: ['复用底部导航的背景', 'Reuse the navigation backdrop'],
     description: [
@@ -97,7 +97,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'button',
-    version: 'unreleased',
+    version: '0.11.0',
     date: '2026-12-29',
     title: ['提前准备按钮折射', 'Start button refraction earlier'],
     description: [
@@ -107,7 +107,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'checkbox',
-    version: 'unreleased',
+    version: '0.11.0',
     date: '2026-12-29',
     title: ['提前加载复选框渲染器', 'Load the checkbox renderer earlier'],
     description: [
@@ -117,7 +117,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'slider',
-    version: 'unreleased',
+    version: '0.11.0',
     date: '2026-12-29',
     title: ['复用同一次触摸的位置测量', 'Reuse geometry for matching touch samples'],
     description: [
@@ -127,7 +127,7 @@ export const componentUpdates: readonly ComponentUpdate[] = [
   },
   {
     component: 'card',
-    version: 'unreleased',
+    version: '0.11.0',
     date: '2026-12-29',
     title: ['轻量折射和停滚后恢复', 'Lightweight refraction and scroll recovery'],
     description: [

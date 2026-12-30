@@ -134,6 +134,8 @@ The [GlassSelect example](src/site/examples/select-variants.vue) shows how to cu
 
 Refraction uses WebGL2. When it’s unavailable, `GlassCard` falls back to CSS frosting. Sliders, switches, radio buttons, and checkboxes remain usable while the glass renderer starts. Sweep transitions use the View Transition API. If `sweepPage()` returns `false`, run the page update once yourself.
 
+v0.11.0 uses early touch samples when only one slider is visible and reduces synchronous queries while loading selects. Select and Search support three sizes. Production builds ship more compact shader sources. [Benchmarks and test conditions](https://github.com/TuDouPn/LiquidGlass-Vue/blob/v0.11.0/perf/results/pr18-tuning-20261230/README.md)
+
 v0.10.0 draws the active slider first and reduces GPU copies for linked sliders. The shared renderer isolates a failed view so others can keep drawing. The site prerenders Chinese and English pages and loads documentation by route and language. [Slider measurements and limitations](https://github.com/TuDouPn/LiquidGlass-Vue/blob/v0.10.0/perf/results/slider-gpu-20261228/README.md)
 
 v0.9.0 improves shader loading and background sampling during scrolling. Explore the [interaction tests](https://www.liquidglass-vue.cn/perf) or read the [cold start](perf/results/cold-start-20261225/README.md) and [runtime](perf/results/runtime-20261225/README.md) comparisons. Each report identifies the hardware, browser, individual runs, and measurement limits.
