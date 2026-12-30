@@ -16,6 +16,26 @@ export function componentUpdateKey(update: ComponentUpdate) {
 // One record per component change, shared by the component docs and the site changelog.
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
+    component: 'slider',
+    version: 'unreleased',
+    date: '2026-12-30',
+    title: ['提前绘制触摸拖动的滑块', 'Paint touch drags earlier'],
+    description: [
+      '浏览器提供提前触摸采样时，单独可见的滑块可在绑定值更新后提前绘制。屏幕外的控件不再阻止这次更新。',
+      'When early touch samples are available, a slider can paint after its bound value updates, even with other controls mounted offscreen.',
+    ],
+  },
+  {
+    component: 'select',
+    version: 'unreleased',
+    date: '2026-12-30',
+    title: ['减少选择框加载时的背景读取', 'Reduce background readbacks while loading selects'],
+    description: [
+      '首次检查背景图片和画布能否用于玻璃效果时，复用小画布检查来源，避免读取实际背景像素。跨域内容仍会逐项检查。',
+      'The first check for background images and canvases uses a shared probe without reading their pixels back. Cross-origin sources are still checked individually.',
+    ],
+  },
+  {
     component: 'select',
     version: 'unreleased',
     date: '2026-12-30',

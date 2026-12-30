@@ -90,8 +90,7 @@ function placeOf(position: string, freeX: number, freeY: number): [number, numbe
 // ── Sources: loading, and keeping the canvas readable ────────────────────────
 
 const verdicts = new WeakMap<HTMLImageElement, { key: string; cors: string | null; ok: boolean }>()
-let liveProbe: CanvasRenderingContext2D | null | undefined
-const sampled = new WeakSet<Drawable>()
+let originProbe: CanvasRenderingContext2D | null | undefined
 // A renderer can reuse its own private, origin-clean source when another
 // lens samples its output. Never trust the contents of a public canvas.
 export const snapshotStrips = new WeakMap<HTMLCanvasElement, { source: HTMLCanvasElement; x: number; y: number }>()
@@ -112,22 +111,18 @@ function isClean(source: Drawable, key = '') {
   const image = source instanceof HTMLImageElement ? source : null
   const known = image && verdicts.get(image)
   if (known && known.key === key && known.cors === image.crossOrigin) return known.ok
-  // Keep the original isolated first sample. For subsequent live frames
-  // check the origin flag on a separate probe without waiting for GPU pixels.
-  const recheck = !image && sampled.has(source)
-  const ctx = recheck ? (liveProbe ??= makeProbe()) : makeProbe()
+  const ctx = originProbe ??= makeProbe()
   if (!ctx) return false
   let ok = false
   try {
     ctx.drawImage(source, 0, 0, 1, 1)
-    // Padding is transparent but requires the same origin-clean flag.
-    const offset = recheck ? 1 : 0
-    ctx.getImageData(offset, offset, 1, 1)
-    if (!image && !recheck) sampled.add(source)
+    // The origin check applies to the whole bitmap, including transparent
+    // padding. No source pixels need to travel back from the GPU.
+    ctx.getImageData(1, 1, 1, 1)
     ok = true
   } catch {
     // clearRect cannot restore origin cleanliness. Reset only our own probe.
-    if (recheck) ctx.canvas.width = 1
+    ctx.canvas.width = 1
   }
   if (image) {
     if (!known) image.addEventListener('load', () => verdicts.delete(image), { once: true })

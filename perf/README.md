@@ -347,6 +347,15 @@ of when the screen displayed the pixels. The probe checks the value, live
 contexts and errors for every run. It compares per-run medians and P95s with
 the same paired thresholds used by `perf:ab`.
 
+For browsers that deliver early touch samples, use `sampleToCopyP95` to
+include a copy that preceded the matching pointermove. The probe matches
+pointer ID, timestamp, horizontal position and input value, keeping only
+the first raw event after each move. Each of 24 moves counts once. Without
+a matching early copy the regular submission is used. `moveToCopyP95`
+still measures the first copy after pointermove, even if the thumb was
+already painted. Dispatch and processing P95s are separate distributions
+and do not sum to the total P95.
+
 See the [Select and Slider comparison](https://github.com/TuDouPn/LiquidGlass-Vue/blob/8b9e135b8fd4fa91758f207d5c1af870e7e60791/perf/results/latency-20261226/README.md).
 
 ## Integrated comparisons and release checks

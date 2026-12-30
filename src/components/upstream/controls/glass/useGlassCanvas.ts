@@ -46,5 +46,6 @@ export function useGlassCanvas(spec: () => GlassViewSpec) {
 
   const invalidate = (event?: PointerEvent) => handle?.invalidate(event)
   onUpdated(invalidate)
-  return { canvasRef, ready, invalidate }
+  const flushDrag = (event: PointerEvent) => handle?.flushDrag(event)
+  return { canvasRef, ready, invalidate, flushDrag }
 }

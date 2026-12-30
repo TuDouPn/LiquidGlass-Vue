@@ -12,14 +12,27 @@ function observe() {
   const canvas = root.querySelector('[data-slot=slider-track] canvas')
   const input = root.querySelector('[role=slider]')
   const events = []
-  let id, next = 0
+  let id, raw, next = 0
+  // The slider subscribes after its first horizontal move. Match only the
+  // first raw sample per move, as the component does, including on baseline.
+  window.addEventListener('pointerrawupdate', e => {
+    if (e.isTrusted && e.pointerId === id && e.pointerType === 'touch' && events.length > 1 && !raw) {
+      raw = { stamp: e.timeStamp, x: e.clientX, received: performance.now() }
+    }
+  }, { capture: true, passive: true })
   const initial = Number(input.value)
   for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) {
     window.addEventListener(type, e => {
       if (!e.isTrusted) return
       if (type === 'pointerdown' && root.contains(e.target)) id = e.pointerId
       if (e.pointerId !== id) return
-      events.push({ type, stamp: e.timeStamp, received: performance.now() })
+      const event = { type, stamp: e.timeStamp, received: performance.now() }
+      if (type === 'pointermove' && raw && raw.stamp === event.stamp && raw.x === e.clientX) {
+        event.raw = raw
+        event.value = Number(input.value)
+      }
+      raw = undefined
+      events.push(event)
       if (type === 'pointerup' || type === 'pointercancel') id = undefined
     }, { capture: true, passive: true })
   }
@@ -27,6 +40,10 @@ function observe() {
   const draw = ctx.drawImage
   ctx.drawImage = function (...args) {
     const result = draw.apply(this, args)
+    if (raw && raw.submitted === undefined) {
+      raw.submitted = performance.now()
+      raw.value = Number(input.value)
+    }
     if (next < events.length) {
       const submitted = performance.now()
       while (next < events.length) events[next++].submitted = submitted
@@ -49,14 +66,31 @@ for (let i = 0; i < +rounds; i++) {
     assert.deepEqual(errors, [])
     assert.deepEqual(log, [])
     assert.ok(dump.contexts.length && dump.contexts.every(c => c.state === 'live'))
-    assert.ok(connected && initial === 40 && value > 60)
+    assert.ok(connected && initial === 40 && value === 83)
+    assert.deepEqual(dump.viewport.inner, [393, 780])
+    assert.ok(!dump.hidden && cpu === 6 && dpr === 2 && dump.dpr === 2)
+    assert.ok(dump.wins.find(w => w.name === 'motion').n['gl.drawArrays'] > 0)
     assert.equal(events[0]?.type, 'pointerdown')
     assert.equal(events.at(-1)?.type, 'pointerup')
     const moves = events.slice(1, -1)
-    assert.ok(moves.length && moves.every(e => e.type === 'pointermove'))
+    assert.equal(moves.length, page.steps[0][4])
+    assert.ok(moves.every(e => e.type === 'pointermove'))
     assert.ok(events.every(e => e.submitted >= e.received))
     const waits = moves.map(e => e.submitted - e.stamp)
+    // Keep the historical post-pointermove metrics. For the physical
+    // sample, also count matching copies already submitted before delivery.
+    const samples = moves.map(e => {
+      const early = e.raw?.submitted !== undefined && e.raw.value === e.value
+      const submitted = early ? e.raw.submitted : e.submitted
+      const received = e.raw?.received ?? e.received
+      assert.ok(submitted >= received && received >= e.stamp)
+      return { early, delay: submitted - e.stamp, dispatch: received - e.stamp, processing: submitted - received }
+    })
     const measures = {
+      sampleToCopy: median(samples.map(s => s.delay)),
+      sampleToCopyP95: quantile(samples.map(s => s.delay), 0.95),
+      sampleToCaptureP95: quantile(samples.map(s => s.dispatch), 0.95),
+      captureToSampleCopyP95: quantile(samples.map(s => s.processing), 0.95),
       downToCopy: events[0].submitted - events[0].stamp,
       moveToCopy: median(waits),
       moveToCopyP95: quantile(waits, 0.95),
@@ -64,7 +98,7 @@ for (let i = 0; i < +rounds; i++) {
       captureToCopy: median(moves.map(e => e.submitted - e.received)),
     }
     runs[side].push(measures)
-    writeFileSync(path.join(out, side + i + '.json'), JSON.stringify({ url, cpu, dpr, ...extra, measures, errors, log }, null, 2))
+    writeFileSync(path.join(out, side + i + '.json'), JSON.stringify({ url, cpu, dpr, ...extra, samples, measures, errors, log, viewport: dump.viewport, contexts: dump.contexts }, null, 2))
     console.log(side, i, moves.length, value, measures)
   }
 }

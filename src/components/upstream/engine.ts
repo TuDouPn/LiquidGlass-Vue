@@ -2291,7 +2291,7 @@ function createEngine(): Engine | null {
       gl.attachShader(program, vs)
       gl.attachShader(program, shader)
       gl.bindAttribLocation(program, attr, 'a')
-      complete = linkWhenReady(gl, program)
+      complete = linkWhenReady(gl, program, parallel)
       gl.deleteShader(shader)
     }
     // Completion can be tested without binding the program or reading
@@ -2863,9 +2863,13 @@ function createEngine(): Engine | null {
       const d = sent[at + 3]
       let h = held.get(names[i])
       if (h && h[0] === a && h[1] === b && h[2] === c && h[3] === d) continue
+      // WebGL initializes uniforms to zero at link time. Defer the location
+      // lookup until first use, but always reset a previously nonzero value.
+      if (!h && a === 0 && b === 0 && c === 0 && d === 0) continue
       if (!h) held.set(names[i], (h = [a, b, c, d]))
       else [h[0], h[1], h[2], h[3]] = [a, b, c, d]
       const to = u(names[i])
+      if (to === null) continue
       if (sizes[i] === 1) gl.uniform1f(to, a)
       else if (sizes[i] === 2) gl.uniform2f(to, a, b)
       else if (sizes[i] === 3) gl.uniform3f(to, a, b, c)
