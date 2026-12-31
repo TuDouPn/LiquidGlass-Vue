@@ -69,13 +69,17 @@ export async function connect({ port = 9222 } = {}) {
 
 export async function launch({ port = 9390 + Math.floor(Math.random() * 400), flags = [] } = {}) {
   const profile = mkdtempSync(path.join(os.tmpdir(), 'lg-perf-'))
+  // Only opt in for functional checks on runners without a hardware GPU.
+  const graphics = process.env.GLASS_SWIFTSHADER === '1'
+    ? ['--use-gl=angle', '--use-angle=swiftshader']
+    : [`--use-angle=${process.platform === 'darwin' ? 'metal' : process.platform === 'win32' ? 'd3d11' : 'vulkan'}`]
   const chrome = spawn(
     CHROME,
     [
       '--headless=new',
       `--remote-debugging-port=${port}`,
       `--user-data-dir=${profile}`,
-      `--use-angle=${process.platform === 'darwin' ? 'metal' : process.platform === 'win32' ? 'd3d11' : 'vulkan'}`,
+      ...graphics,
       '--enable-gpu',
       '--ignore-gpu-blocklist',
       '--hide-scrollbars',

@@ -1,11 +1,14 @@
 // node perf/kit/check-site-routes.mjs --url http://127.0.0.1:5222
+// Use --dist to serve the local production build on a free port instead.
 // Add --eager for the original build, which has no source request to delay.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { DESKTOP, PHONE, launch, openTab, sleep } from '../lib/cdp.mjs'
 
 const args = process.argv.slice(2)
-const url = new URL(args.includes('--url') ? args[args.indexOf('--url') + 1] : 'http://127.0.0.1:5222').origin
+const local = args.includes('--dist')
+assert.ok(!local || !args.includes('--url'), 'Choose either --dist or --url')
+let url = new URL(args.includes('--url') ? args[args.indexOf('--url') + 1] : 'http://127.0.0.1:5222').origin
 const eager = args.includes('--eager')
 const { name } = JSON.parse(readFileSync('package.json', 'utf8'))
 const primary = '.docs-primary'
@@ -233,10 +236,18 @@ async function checkRecovery(browser) {
   }
 }
 
-const browser = await launch()
+let server, browser
 try {
+  if (local) {
+    const { preview } = await import('vite')
+    server = await preview({ configFile: false, preview: { host: '127.0.0.1', port: 0 } })
+    url = new URL(server.resolvedUrls.local[0]).origin
+  }
+  console.log('Checking site at', url)
+  browser = await launch()
   for (const mobile of [false, true]) await check(browser, mobile)
   if (!eager) await checkRecovery(browser)
 } finally {
-  await browser.close()
+  await browser?.close()
+  await server?.close()
 }

@@ -3,7 +3,7 @@
 // dependency tree in an isolated directory outside this repository.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -25,7 +25,8 @@ const pkg = JSON.parse(read(join(source, 'package.json')))
 assert.equal(pkg.name, '@thegw/liquidglass-vue')
 assert.ok(!existsSync(join(out, 'review.json')), 'Use a fresh report directory')
 mkdirSync(out, { recursive: true })
-const temp = resolve(tmpdir())
+// Vite resolves symlinks in HTML entry paths, including macOS's /var -> /private/var.
+const temp = realpathSync(tmpdir())
 const root = mkdtempSync(join(temp, 'glass-consumer-'))
 const installed = join(root, 'node_modules', pkg.name)
 const result = { version: pkg.version, node: process.version, installedFrom: args.consumer, issues: [] }
