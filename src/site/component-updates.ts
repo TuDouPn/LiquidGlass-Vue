@@ -16,6 +16,16 @@ export function componentUpdateKey(update: ComponentUpdate) {
 // One record per component change, shared by the component docs and the site changelog.
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
+    component: 'switch',
+    version: 'unreleased',
+    date: '2026-12-31',
+    title: ['修复拖出开关后首次操作失效的问题', 'Fix the first activation after dragging outside the switch'],
+    description: [
+      '拖动开关并在控件外松手后，点击标签、按空格键或调用 click() 都能在第一次操作时切换状态。',
+      'After you drag the switch and release outside it, the next label click, Space press or call to click() toggles it on the first try.',
+    ],
+  },
+  {
     component: 'slider',
     version: '0.11.0',
     date: '2026-12-30',

@@ -137,9 +137,11 @@ watch(() => props.disabled, disabled => {
   invalidate()
 }, { flush: 'sync' })
 
-function onCheckedChange(next: boolean, details: { cancel: () => void }) {
-  if (props.disabled || pointerToggled) {
-    pointerToggled = false
+function onCheckedChange(next: boolean, details: { event?: Event; cancel: () => void }) {
+  // A drag may end without a click. Space and click() have a click count of zero.
+  const pairedClick = pointerToggled && details.event instanceof MouseEvent && details.event.detail > 0
+  pointerToggled = false
+  if (props.disabled || pairedClick) {
     details.cancel()
     return
   }
@@ -167,7 +169,8 @@ function onCheckedChange(next: boolean, details: { cancel: () => void }) {
           width: (TRACK.w + MARGIN.x * 2) * dimensions.unit + 'px',
           height: (TRACK.h + MARGIN.top + MARGIN.bottom) * dimensions.unit + 'px' }" />
     </SwitchControl>
-    <label v-if="label" :for="id" :class="disabled ? 'cursor-not-allowed opacity-40' : 'cursor-pointer'" class="relative flex flex-col select-none">
+    <label v-if="label" :for="id" @click="pointerToggled = false"
+      :class="disabled ? 'cursor-not-allowed opacity-40' : 'cursor-pointer'" class="relative flex flex-col select-none">
       <span class="text-[13px] font-medium text-neutral-900 dark:text-white">{{ label }}</span>
       <span v-if="description" class="text-[12px] text-neutral-600 dark:text-neutral-400">{{ description }}</span>
     </label>

@@ -85,6 +85,25 @@ async function run(browser, url) {
   await touch('touchMove', ...await point('[role=switch]', 0.1))
   await touch('touchEnd')
   assert.deepEqual(await evaluate(model), [75, false, true, 'second'])
+  const toggle = '[role=switch]'
+  for (const [action, activate] of [
+    ['label', () => tap('[role=switch] ~ label')],
+    ['Space', () => key(toggle, ' ', 32)],
+    ['click()', () => evaluate('document.querySelector("[role=switch]").click()')],
+  ]) {
+    // A drag beyond the track can end with pointerup but no paired click.
+    await touch('touchStart', ...await point(toggle, 0.15))
+    await touch('touchMove', ...await point(toggle, 1.6))
+    await touch('touchEnd')
+    assert.equal(await evaluate('controls.toggle'), true, 'Drag outside the switch')
+    await activate()
+    assert.equal(await evaluate('controls.toggle'), false, action + ' after dragging outside the switch')
+  }
+  await tap(toggle)
+  assert.equal(await evaluate('controls.toggle'), true, 'Tap toggles once')
+  await tap(toggle)
+  assert.equal(await evaluate('controls.toggle'), false, 'Second tap toggles back')
+  console.log('Switch drag followed by label, Space or click() and consecutive taps OK')
   await key('[role=slider]', 'End', 35)
   await key('[role=checkbox]', ' ', 32)
   await key('[role=radio][aria-checked=true]', 'Home', 36)
