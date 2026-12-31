@@ -1,0 +1,339 @@
+{
+  "url": "http://127.0.0.1:5221",
+  "browser": "Chrome/159.0.8154.113",
+  "viewport": [
+    393,
+    780
+  ],
+  "dpr": 2,
+  "cpu": 6,
+  "ok": true,
+  "rows": [
+    {
+      "slug": "slider",
+      "console": [],
+      "before": {
+        "visible": 1,
+        "target": 1,
+        "pixels": [
+          17632
+        ],
+        "glCopies": [
+          1
+        ]
+      },
+      "outcome": {
+        "ok": true,
+        "state": {
+          "value": "83",
+          "counter": "83"
+        },
+        "path": "/en/components/slider",
+        "slug": "slider"
+      },
+      "after": {
+        "visible": 1,
+        "target": 1,
+        "pixels": [
+          17632
+        ],
+        "glCopies": [
+          118
+        ]
+      },
+      "contexts": 2,
+      "glErrors": [],
+      "ok": true
+    },
+    {
+      "slug": "switch",
+      "console": [],
+      "before": {
+        "visible": 1,
+        "target": 1,
+        "pixels": [
+          6605
+        ],
+        "glCopies": [
+          1
+        ]
+      },
+      "unchecked": true,
+      "firstTap": {
+        "visible": 1,
+        "target": 1,
+        "pixels": [
+          6605
+        ],
+        "glCopies": [
+          59
+        ]
+      },
+      "outcome": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/en/components/switch",
+        "slug": "switch"
+      },
+      "after": {
+        "visible": 1,
+        "target": 1,
+        "pixels": [
+          6605
+        ],
+        "glCopies": [
+          116
+        ]
+      },
+      "contexts": 1,
+      "glErrors": [],
+      "ok": true
+    },
+    {
+      "slug": "checkbox",
+      "console": [],
+      "before": {
+        "visible": 1,
+        "target": 1,
+        "pixels": [
+          4525
+        ],
+        "glCopies": [
+          2
+        ]
+      },
+      "unchecked": true,
+      "firstTap": {
+        "visible": 1,
+        "target": 1,
+        "pixels": [
+          4524
+        ],
+        "glCopies": [
+          50
+        ]
+      },
+      "outcome": {
+        "ok": true,
+        "state": {
+          "checked": "true"
+        },
+        "path": "/en/components/checkbox",
+        "slug": "checkbox"
+      },
+      "after": {
+        "visible": 1,
+        "target": 1,
+        "pixels": [
+          4524
+        ],
+        "glCopies": [
+          98
+        ]
+      },
+      "contexts": 1,
+      "glErrors": [],
+      "ok": true
+    },
+    {
+      "slug": "radio",
+      "console": [],
+      "before": {
+        "visible": 3,
+        "target": 3,
+        "pixels": [
+          4075,
+          4075,
+          4075
+        ],
+        "glCopies": [
+          1,
+          1,
+          1
+        ]
+      },
+      "outcome": {
+        "ok": true,
+        "checked": [
+          false,
+          false,
+          true
+        ],
+        "ready": true
+      },
+      "after": {
+        "visible": 3,
+        "target": 3,
+        "pixels": [
+          4075,
+          4075,
+          4075
+        ],
+        "glCopies": [
+          85,
+          37,
+          49
+        ]
+      },
+      "contexts": 1,
+      "glErrors": [],
+      "ok": true
+    },
+    {
+      "slug": "slide-to-confirm",
+      "console": [],
+      "before": {
+        "visible": 2,
+        "target": 1,
+        "pixels": [
+          7147
+        ],
+        "glCopies": [
+          1
+        ]
+      },
+      "outcome": {
+        "ok": true,
+        "state": {
+          "message": "Alarm stopped"
+        },
+        "path": "/en/components/slide-to-confirm",
+        "slug": "slide-to-confirm"
+      },
+      "after": {
+        "visible": 2,
+        "target": 1,
+        "pixels": [
+          7076
+        ],
+        "glCopies": [
+          217
+        ]
+      },
+      "contexts": 1,
+      "glErrors": [],
+      "ok": true
+    },
+    {
+      "slug": "dialog",
+      "console": [],
+      "before": {
+        "visible": 1,
+        "target": 1,
+        "pixels": [
+          26944
+        ],
+        "glCopies": [
+          1
+        ]
+      },
+      "openDialog": {
+        "visible": 1,
+        "target": 1,
+        "pixels": [
+          230964
+        ],
+        "glCopies": [
+          1
+        ]
+      },
+      "outcome": {
+        "ok": true,
+        "state": {
+          "expanded": null,
+          "open": false,
+          "focus": true
+        },
+        "path": "/en/components/dialog",
+        "slug": "dialog"
+      },
+      "after": {
+        "visible": 1,
+        "target": 1,
+        "pixels": [
+          26944
+        ],
+        "glCopies": [
+          127
+        ]
+      },
+      "contexts": 1,
+      "glErrors": [],
+      "ok": true
+    },
+    {
+      "slug": "search",
+      "console": [],
+      "before": {
+        "visible": 1,
+        "target": 1,
+        "pixels": [
+          72878
+        ],
+        "glCopies": [
+          1
+        ]
+      },
+      "outcome": {
+        "ok": true,
+        "query": "cal",
+        "expanded": true,
+        "calendar": true
+      },
+      "after": {
+        "visible": 1,
+        "target": 1,
+        "pixels": [
+          146654
+        ],
+        "glCopies": [
+          43
+        ]
+      },
+      "contexts": 1,
+      "glErrors": [],
+      "ok": true
+    },
+    {
+      "slug": "carousel",
+      "console": [],
+      "before": {
+        "visible": 6,
+        "target": 2,
+        "pixels": [
+          15724,
+          15392
+        ],
+        "glCopies": [
+          1,
+          1
+        ]
+      },
+      "outcome": {
+        "ok": true,
+        "state": {
+          "selected": "3"
+        },
+        "path": "/en/components/carousel",
+        "slug": "carousel"
+      },
+      "after": {
+        "visible": 6,
+        "target": 2,
+        "pixels": [
+          15419,
+          15704
+        ],
+        "glCopies": [
+          58,
+          58
+        ]
+      },
+      "contexts": 3,
+      "glErrors": [],
+      "ok": true
+    }
+  ]
+}

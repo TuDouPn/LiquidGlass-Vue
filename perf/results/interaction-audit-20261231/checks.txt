@@ -1,0 +1,68 @@
+npm run build (includes npm run check)
+[plugin site-prerender] Prerendered 84 localized pages
+(!) Some chunks are larger than 500 kB after minification. Consider:
+[verify-static-build] 84 localized pages and 118 local assets OK.
+
+node perf/kit/check-glass.mjs
+Long dialog and alert descriptions scroll without moving the actions OK
+Surface defaults, dynamic inheritance, overrides, dark cards and colored groups OK
+Form submissions, interrupted switch, grouped search and dialog button isolation OK
+Wrapped inline backgrounds and borders OK
+Painted button stretches and settles OK
+First pull reuses only a static texture, including same-task invalidation
+4096×6144 JPEG painted twice from a 3996768 pixel bitmap
+white center wave, rejected work and buffer cleanup OK
+black left wave, rejected work and buffer cleanup OK
+8 options, scroll unlocked after 471 ms
+40 options, scroll unlocked after 472 ms
+80 options, scroll unlocked after 477 ms
+Short mouse and touch swipes, release jitter and direction changes OK
+Swipe action shadow fades past the track edge OK
+Keyboard focus reveals the last action in a narrow swipe list OK
+Five swipe exits, focus, gap closure, reinsertion and reduced motion OK
+Carousel respects motion changes, late autoplay and explicit play/pause OK
+Keyboard focus stays visible on ready glass controls and Checkbox OK
+Search divider fades on clearing and returns on retyping OK
+Popup triggers stay centred through dialog entry, parent scaling and zero-scale reveal OK
+Sheet reopens during exit on the first click OK
+Tab Bar outside release, focus, drag and disabled destinations OK
+Date Reel wheel input and interrupted confirmation gestures OK
+Slider pointer, keyboard, readout and form values OK
+Late selection preserves the new search query OK
+Reset ignores late action success and failure, next action runs once OK
+Sheet default close button, hidden button, keyboard resize, Escape and focus return with reduced motion OK
+Reduced-motion confirmation holds and cancellation OK
+Tab Bar touch tracking, outside release and gesture cancellation OK
+Sheet footer button samples the frosted surface OK
+Sheet refraction tracks the backdrop during a drag and after snapping OK
+Sheet reopens during exit on the first tap OK
+Sheet handle, independent scrolling at each stop, pinned footer, dismissal and speed OK
+
+node perf/kit/check-controls.mjs
+Switch drag followed by label, Space or click() and consecutive taps OK
+Drag reversal, cancellation, touch, keyboard and disabled controls OK
+Slider effective values, stepped endpoints, fractional offset and parent rejection OK
+Literal, inherited and system theme colors match across controls
+Theme, accent, shape, size, DPR, reduced motion and remount pixels OK
+Context loss fallback and restoration OK
+Desktop resize, fractional DPR and full repaint OK
+Disabled fieldsets block mouse and touch input, including in-flight gestures
+
+node perf/kit/check-site-routes.mjs
+Old links, keyboard, language, surface and SFC copy OK
+Rapid navigation, independent examples, quick setting and restored variant OK
+Direct route loads, guide refresh, console and WebGL OK
+Mobile navigation focus, Escape, tab exit and search result visibility OK
+Dark touch preview, code and copy OK
+Source and initial route load failures recover on reload
+
+node perf/kit/check-catalog.mjs --theme dark
+PASS slider 3/3 7039ms warnings=0
+PASS switch 4/4 6876ms warnings=0
+PASS checkbox 4/4 6927ms warnings=0
+PASS radio 4/4 6835ms warnings=0
+PASS slide-to-confirm 4/4 7921ms warnings=0
+PASS dialog 4/4 7693ms warnings=0
+PASS search 4/4 7240ms warnings=0
+PASS carousel 3/3 7728ms warnings=0
+Passed 8/8 scenarios across 8 components. 30 checkpoints passed.
