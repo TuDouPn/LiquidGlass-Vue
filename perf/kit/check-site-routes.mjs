@@ -41,6 +41,43 @@ function probe() {
   window.glErrors = () => [...contexts].map(gl => gl.getError()).filter(Boolean)
 }
 
+async function checkHeader({ evaluate, send, waitFor }) {
+  async function press(key, keyCode) {
+    for (const type of ['rawKeyDown', 'keyUp']) {
+      await send('Input.dispatchKeyEvent', { type, key, code: key === ' ' ? 'Space' : key, windowsVirtualKeyCode: keyCode })
+    }
+  }
+  const menu = q('.mobile-menu')
+  await evaluate(menu + '.focus()')
+  await press(' ', 32)
+  await waitFor(menu + '.ariaExpanded==="true"')
+  await press('Tab', 9)
+  assert.ok(await evaluate('document.activeElement.matches(".mobile-nav a")'), 'Tab should enter the open navigation')
+  await press('Escape', 27)
+  assert.ok(await evaluate(menu + '.ariaExpanded==="false" && document.activeElement===' + menu))
+  await press(' ', 32)
+  for (let i = 0; i < 5; i++) await press('Tab', 9)
+  assert.equal(await evaluate(menu + '.ariaExpanded'), 'false', 'Leaving the menu should close it')
+
+  await evaluate(q('button[aria-label="Search components"]') + '.click()')
+  await send('Input.insertText', { text: 'glass' })
+  await press('ArrowUp', 38)
+  await waitFor(q('.search-results') + '.scrollTop > 0')
+  await press('Backspace', 8)
+  const highlighted = await evaluate(`(() => {
+    const input = document.querySelector('.site-search input')
+    const current = document.querySelector('.search-highlight')
+    const box = current.getBoundingClientRect()
+    const list = current.closest('ul').getBoundingClientRect()
+    return [box.top >= list.top && box.bottom <= list.bottom, current.pathname,
+      document.getElementById(input.getAttribute('aria-activedescendant')) === current]
+  })()`)
+  assert.deepEqual(highlighted, [true, '/en/components/button', true], 'The announced target must be visible after editing')
+  await press('Enter', 13)
+  await waitFor('location.pathname === "/en/components/button" && !document.querySelector(".site-search[open]")')
+  console.log('Mobile navigation focus, Escape, tab exit and search result visibility OK')
+}
+
 async function check(browser, mobile) {
   const tab = await openTab(browser, {
     phone: mobile ? { ...PHONE, dpr: 2 } : DESKTOP,
@@ -103,6 +140,7 @@ async function check(browser, mobile) {
       await copy(expected('select', true))
       await click(primary + previewTab)
       await waitFor(q('.docs-primary [role=combobox]') + '?.getClientRects().length')
+      await checkHeader(tab)
       await clean()
       console.log('Dark touch preview, code and copy OK')
       return

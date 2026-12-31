@@ -2,6 +2,7 @@
 // Liquid Glass UI, MIT. Canvas rendering and motion from upstream 476bd84.
 import { Switch as SwitchControl } from '@ui-sdk/vue/switch'
 import { computed, useId, watch } from 'vue'
+import { useFieldsetGuard } from './useFieldsetGuard'
 import { drawTrack, scaleOptics } from './upstream/controls/glass/draw'
 import { PRESS, pressedLens, saturate, sliderOptics, stepSpring, type Spring } from './upstream/controls/glass/physics'
 import { useGlassCanvas } from './upstream/controls/glass/useGlassCanvas'
@@ -31,9 +32,10 @@ const dimensions = computed(() => {
 const travel = TRACK.w - KNOB.w - PAD * 2
 const sim = { pos: { x: on.value ? 1 : 0, v: 0 } as Spring, press: { x: 0, v: 0 } as Spring, pressed: false, dragPos: null as number | null }
 let drag: { id: number; startX: number; startPos: number; moved: boolean; trail: { x: number; t: number }[] } | null = null
-let pointerToggled = false
+let suppressPointerClick = false
+const fieldsets = useFieldsetGuard(cancelDrag)
 
-const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
+const { canvasRef, ready, invalidate, canvasColor } = useGlassCanvas(() => {
   const { unit } = dimensions.value
   return {
     width: (TRACK.w + MARGIN.x * 2) * unit,
@@ -55,7 +57,7 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
       return a || b
     },
     draw(bg, tokens) {
-      const { lensScale, refraction, color } = props
+      const { lensScale, refraction } = props
       const { unit, w, h } = dimensions.value
       const s = sim
       drawTrack(bg, {
@@ -65,7 +67,7 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
         height: h,
         fillEnd: (MARGIN.x + TRACK.w) * unit,
         track: tokens.track,
-        accent: color ?? tokens.accent,
+        accent: canvasColor() ?? tokens.accent,
         fillOpacity: saturate(s.pos.x),
       })
       const k = (KNOB.h * lensScale) / 120
@@ -84,12 +86,16 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
       }
     },
   }
-})
+}, () => props.color)
 
   const localX = (e: PointerEvent) => e.clientX - (e.currentTarget as HTMLElement).getBoundingClientRect().left
   const onPointerDown = (e: PointerEvent) => {
-    if (props.disabled || e.button !== 0 || drag) return
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+    if (e.button !== 0 || drag) return
+    // A canceled press can still produce a click after the fieldset re-enables.
+    suppressPointerClick = true
+    const button = e.currentTarget as HTMLButtonElement
+    if (props.disabled || !fieldsets.start(button)) return
+    button.setPointerCapture(e.pointerId)
     sim.pressed = true
     drag = { id: e.pointerId, startX: localX(e), startPos: on.value ? 1 : 0, moved: false, trail: [{ x: localX(e), t: e.timeStamp }] }
     invalidate()
@@ -107,40 +113,38 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
   }
   const onPointerUp = (e: PointerEvent) => {
     const d = drag
-    if (d && e.pointerId !== d.id) return
+    if (!d || e.pointerId !== d.id) return
+    if (e.type !== 'pointerup') return cancelDrag()
+    fieldsets.stop()
     drag = null
     const s = sim
     s.pressed = false
-    invalidate()
-    if (!d) return
-    // Taken by the browser (a scroll, a system gesture): nothing is toggled.
-    if (e.type === 'pointercancel') {
-      s.dragPos = null
-      return
-    }
     const first = d.trail[0]
     const span = e.timeStamp - first.t
     const speed = span > 0 && span <= FLICK.window * 2 ? (localX(e) - first.x) / span : 0
     const next = !d.moved ? !on.value : Math.abs(speed) >= FLICK.speed ? speed > 0 : (s.dragPos ?? 0) > 0.5
     s.dragPos = null
-    pointerToggled = true
     on.value = next
     invalidate()
   }
 
 
-watch(() => props.disabled, disabled => {
-  if (!disabled) return
+function cancelDrag() {
+  fieldsets.stop()
   drag = null
   sim.dragPos = null
-  sim.pressed = pointerToggled = false
+  sim.pressed = false
   invalidate()
+}
+
+watch(() => props.disabled, disabled => {
+  if (disabled && drag) cancelDrag()
 }, { flush: 'sync' })
 
 function onCheckedChange(next: boolean, details: { event?: Event; cancel: () => void }) {
   // A drag may end without a click. Space and click() have a click count of zero.
-  const pairedClick = pointerToggled && details.event instanceof MouseEvent && details.event.detail > 0
-  pointerToggled = false
+  const pairedClick = suppressPointerClick && details.event instanceof MouseEvent && details.event.detail > 0
+  suppressPointerClick = false
   if (props.disabled || pairedClick) {
     details.cancel()
     return
@@ -154,7 +158,7 @@ function onCheckedChange(next: boolean, details: { event?: Event; cancel: () => 
   <div :data-theme="theme" class="inline-flex items-center" :class="[label ? 'gap-3' : '', labelSide === 'left' ? 'flex-row-reverse' : '']">
     <SwitchControl :id="id" :checked="on" :disabled="disabled" :name="name"
       @checked-change="onCheckedChange" @pointerdown="onPointerDown" @pointermove="onPointerMove"
-      @pointerup="onPointerUp" @pointercancel="onPointerUp"
+      @pointerup="onPointerUp" @pointercancel="onPointerUp" @lostpointercapture="onPointerUp"
       class="glass-native relative shrink-0 cursor-pointer touch-none rounded-full disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF]"
       :style="{ width: dimensions.w + 'px', height: dimensions.h + 'px' }">
       <span v-if="!ready" class="pointer-events-none absolute inset-0 rounded-full bg-[#c6c5c9] dark:bg-[#34353b]" aria-hidden="true"
@@ -169,7 +173,7 @@ function onCheckedChange(next: boolean, details: { event?: Event; cancel: () => 
           width: (TRACK.w + MARGIN.x * 2) * dimensions.unit + 'px',
           height: (TRACK.h + MARGIN.top + MARGIN.bottom) * dimensions.unit + 'px' }" />
     </SwitchControl>
-    <label v-if="label" :for="id" @click="pointerToggled = false"
+    <label v-if="label" :for="id" @click="suppressPointerClick = false"
       :class="disabled ? 'cursor-not-allowed opacity-40' : 'cursor-pointer'" class="relative flex flex-col select-none">
       <span class="text-[13px] font-medium text-neutral-900 dark:text-white">{{ label }}</span>
       <span v-if="description" class="text-[12px] text-neutral-600 dark:text-neutral-400">{{ description }}</span>

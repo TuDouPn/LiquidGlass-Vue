@@ -29,6 +29,9 @@ const activeNav = computed(() => pagePath(route.path) === '/' ? 'home' : route.m
 const currentTab = computed(() => navItems.value.find(item => item.section === activeNav.value)?.value ?? null)
 const searchDialog = ref<HTMLDialogElement>()
 const searchInput = ref<HTMLInputElement>()
+const searchList = ref<HTMLUListElement>()
+const menuButton = ref<HTMLButtonElement>()
+const mobileNav = ref<HTMLElement>()
 const mobileOpen = ref(false)
 const compactNav = ref(false)
 watch(locale, (lang, _, cleanup) => {
@@ -101,6 +104,14 @@ const results = computed(() => {
   if (!term) return catalog.slice(0, 6)
   return catalog.filter(entry => matchesComponent(entry, term))
 })
+const activeResult = computed(() => results.value.length ? 'search-result-' + highlighted.value : undefined)
+
+function leaveNavigation(event: FocusEvent) {
+  const next = event.relatedTarget
+  if (mobileOpen.value && next instanceof Node && next !== menuButton.value && !mobileNav.value?.contains(next)) {
+    mobileOpen.value = false
+  }
+}
 
 function openSearch() {
   if (searchDialog.value?.open) return
@@ -134,9 +145,15 @@ function shortcuts(event: KeyboardEvent) {
     event.preventDefault()
     openSearch()
   }
-  if (event.key === 'Escape') mobileOpen.value = false
+  if (event.key === 'Escape' && mobileOpen.value) {
+    mobileOpen.value = false
+    menuButton.value?.focus()
+  }
 }
-watch(query, () => { highlighted.value = 0 })
+watch(query, () => {
+  highlighted.value = 0
+  if (searchList.value) searchList.value.scrollTop = 0
+})
 watch(() => route.path, () => {
   stopIntro?.()
   mobileOpen.value = false
@@ -155,7 +172,7 @@ onUnmounted(() => {
 
 <template>
   <header class="site-header" :class="{ 'home-header': activeNav === 'home', 'over-hero': heroVisible }" data-sweep-above>
-    <div class="page-wrap header-inner">
+    <div class="page-wrap header-inner" @focusout="leaveNavigation">
       <div ref="curtain" class="brand-curtain" data-glass-skip aria-hidden="true" />
       <RouterLink class="wordmark" :to="sitePath('/')" :aria-label="t('LiquidGlass-Vue 首页', 'LiquidGlass-Vue home')">
         <span ref="brand" class="brand">
@@ -165,12 +182,6 @@ onUnmounted(() => {
       <GlassTabBar v-if="!compactNav" class="site-nav" inline mode="text" :collapse-on-scroll="false"
         :surface="DEMO_SURFACE" :live="heroLive" :items="navItems" :model-value="currentTab" :label="t('主导航', 'Main navigation')"
         @update:model-value="router.push($event)" @click="openSectionIndex" />
-      <nav v-else class="mobile-nav" :aria-label="t('主导航', 'Main navigation')" :data-open="mobileOpen">
-        <RouterLink v-for="item in navItems" :key="item.section" :to="item.value" custom v-slot="{ href, navigate, isExactActive }">
-          <a :href="href" :aria-current="activeNav === item.section ? (isExactActive ? 'page' : 'location') : undefined"
-            @click="mobileOpen = false; navigate($event)">{{ item.label }}</a>
-        </RouterLink>
-      </nav>
       <div class="header-actions">
         <Select :value="locale" :items="languageOptions" @value-change="changeLocale">
           <SelectLabel class="sr-only">{{ t('切换语言', 'Change language') }}</SelectLabel>
@@ -195,10 +206,17 @@ onUnmounted(() => {
           <Moon v-if="dark" :size="18" aria-hidden="true" /><Sun v-else :size="18" aria-hidden="true" />
         </button>
         <GitHubLink />
-        <button v-if="compactNav" class="header-button mobile-menu" type="button" :aria-expanded="mobileOpen" :aria-label="mobileOpen ? t('关闭导航', 'Close navigation') : t('打开导航', 'Open navigation')" @click="mobileOpen = !mobileOpen">
+        <button v-if="compactNav" ref="menuButton" class="header-button mobile-menu" type="button" aria-controls="mobile-nav"
+          :aria-expanded="mobileOpen" :aria-label="mobileOpen ? t('关闭导航', 'Close navigation') : t('打开导航', 'Open navigation')" @click="mobileOpen = !mobileOpen">
           <X v-if="mobileOpen" :size="21" aria-hidden="true" /><Menu v-else :size="21" aria-hidden="true" />
         </button>
       </div>
+      <nav v-if="compactNav" id="mobile-nav" ref="mobileNav" class="mobile-nav" :aria-label="t('主导航', 'Main navigation')" :data-open="mobileOpen">
+        <RouterLink v-for="item in navItems" :key="item.section" :to="item.value" custom v-slot="{ href, navigate, isExactActive }">
+          <a :href="href" :aria-current="activeNav === item.section ? (isExactActive ? 'page' : 'location') : undefined"
+            @click="mobileOpen = false; navigate($event)">{{ item.label }}</a>
+        </RouterLink>
+      </nav>
     </div>
   </header>
 
@@ -216,18 +234,21 @@ onUnmounted(() => {
     <div class="search-shell">
       <div class="search-head">
         <Search :size="21" aria-hidden="true" />
-        <input ref="searchInput" v-model="query" type="search" :placeholder="t('搜索名称，例如按钮、GlassCard…', 'Search by name, e.g. Button or GlassCard…')" :aria-label="t('组件名称', 'Component name')" @keydown="searchKeys" />
+        <input ref="searchInput" v-model="query" type="search" role="combobox" aria-autocomplete="list"
+          aria-controls="search-results" :aria-expanded="!!results.length" :aria-activedescendant="activeResult"
+          :placeholder="t('搜索名称，例如按钮、GlassCard…', 'Search by name, e.g. Button or GlassCard…')" :aria-label="t('组件名称', 'Component name')" @keydown="searchKeys" />
         <button type="button" :aria-label="t('关闭搜索', 'Close search')" @click="closeSearch"><X :size="19" aria-hidden="true" /></button>
       </div>
-      <ul v-if="results.length" class="search-results">
-        <li v-for="(entry, index) in results" :id="'search-result-' + index" :key="entry.slug">
-          <RouterLink :to="sitePath('/components/' + entry.slug)" :class="{ 'search-highlight': index === highlighted }"
-            @mouseenter="highlighted = index" @click="closeSearch">
+      <ul v-show="results.length" id="search-results" ref="searchList" class="search-results" role="listbox" :aria-label="t('搜索结果', 'Search results')">
+        <li v-for="(entry, index) in results" :key="entry.slug" role="presentation">
+          <RouterLink :id="'search-result-' + index" role="option" :aria-selected="index === highlighted" tabindex="-1"
+            :to="sitePath('/components/' + entry.slug)" :class="{ 'search-highlight': index === highlighted }"
+            @mousemove="highlighted = index" @click="closeSearch">
             <Box :size="17" aria-hidden="true" /><span>{{ t(entry.name, entry.englishName) }}</span><code>{{ entry.component }}</code>
           </RouterLink>
         </li>
       </ul>
-      <p v-else class="search-empty" role="status">{{ t('没有找到匹配的组件。', 'No matching components.') }}</p>
+      <p v-if="!results.length" class="search-empty" role="status">{{ t('没有找到匹配的组件。', 'No matching components.') }}</p>
       <div class="search-help"><span><kbd>↑</kbd> <kbd>↓</kbd> {{ t('切换', 'Navigate') }}</span><span><kbd>↵</kbd> {{ t('打开', 'Open') }}</span><span><kbd>Esc</kbd> {{ t('关闭', 'Close') }}</span></div>
     </div>
   </dialog>

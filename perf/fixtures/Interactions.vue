@@ -1,9 +1,10 @@
 <script setup>
 import { reactive } from 'vue'
-import { GlassActionButton, GlassButton, GlassDateReel, GlassSearch, GlassSheet, GlassSlideToConfirm, GlassSlider, GlassTabBar } from '../../src/components'
+import { GlassActionButton, GlassButton, GlassCarousel, GlassDateReel, GlassSearch, GlassSheet, GlassSlideToConfirm, GlassSlider, GlassTabBar } from '../../src/components'
 
-const sheetOnly = new URLSearchParams(location.search).has('sheet')
+const params = new URLSearchParams(location.search)
 const state = window.controls = reactive({
+  page: 1, autoplay: true,
   integer: 5, decimal: 0, time: '09:00', disabled: false, confirmations: 0,
   destination: 'notes', navigations: 0, barTint: 0, barMode: undefined, showIcons: true,
   reset: 0, changes: 0, errors: 0, query: '', selections: 0,
@@ -15,7 +16,9 @@ const items = [{ value: 'notes', label: 'Notes' }, { value: 'music', label: 'Mus
 </script>
 
 <template>
-  <main v-if="!sheetOnly" style="display:grid; gap:20px; width:360px">
+  <GlassCarousel v-if="params.has('carousel')" v-model="state.page" :autoplay="state.autoplay"
+    label="Slides" :items="[{ id: 1, label: 'First' }, { id: 2, label: 'Second' }, { id: 3, label: 'Third' }]" />
+  <main v-else-if="!params.has('sheet')" style="display:grid; gap:20px; width:360px">
     <form>
       <div id="integer"><GlassSlider v-model="state.integer" name="integer" :min="1" :max="11" :step="2" /></div>
       <div id="decimal"><GlassSlider v-model="state.decimal" name="decimal" :max="1" :step="0.1" /></div>

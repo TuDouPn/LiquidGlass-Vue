@@ -24,6 +24,15 @@ function releaseGroups(changes: typeof componentUpdates) {
 }
 
 const updates = [
+  {
+    date: '2026-12-31',
+    title: ['待发布 · 官网导航和搜索的键盘操作', 'Upcoming · Keyboard navigation and site search'],
+    description: [
+      '窄屏展开主导航后，Tab 可进入菜单，Esc 返回菜单按钮。编辑搜索词后，列表回到第一项，高亮与回车打开的目标保持一致。',
+      'On narrow screens, Tab enters the open navigation and Escape returns to the menu button. Editing a search brings the first match back into view so Enter opens the highlighted result.',
+    ],
+    link: { path: '/components', label: ['浏览组件', 'Browse components'] },
+  },
   ...Array.from(releases, ([release, changes]) => ({
     date: changes[0].date,
     title: release === 'unreleased' ? ['待发布组件更新', 'Upcoming component updates']

@@ -22,7 +22,7 @@ export type GlassSlideToConfirmProps = {
   successLabel?: string
   /** Replaces the instruction after a failure, until the next slide. */
   errorLabel?: string
-  /** Share of the track the thumb must pass before letting go confirms. The end itself confirms without letting go. */
+  /** Release threshold for a slow drag. A fast flick can confirm from halfway. Reaching the end confirms immediately. */
   threshold?: number
   /** Milliseconds after a success before the track opens again. `0` stays confirmed. */
   resetAfter?: number
@@ -89,8 +89,8 @@ const FILL_BULGE = 0.8
 const FILL_SHOWN = 6
 /** The track's and the fill's shape at rest: their boxes are 8 px taller on both sides, to leave the swell room. */
 const REST = 'inset(8px 0 round 999px)'
-/** Holding Space or Enter glides the thumb to the end in this many seconds. */
-const HOLD_SECONDS = 0.9
+/** The confirmation delay is independent of animation speed and reduced motion. */
+const HOLD_MS = 900
 /** Milliseconds between two idle nudges. */
 const HINT_EVERY = 4200
 /**
@@ -262,7 +262,8 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
     /** The one pointer a drag follows (a second finger changes nothing), and where it has been lately: for a flick. */
     let finger = -1
     let trail: { x: number; t: number }[] = []
-    let hold = 0
+    let holdStart = 0
+    let holdFrom = 0
     let keyValue = 0
     let nudged = false
     let lensOn = false
@@ -602,9 +603,9 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
       }
       else if (input === 'keys') goal = keyValue * travel
       else if (input === 'hold') {
-        hold = still ? 1 : Math.min(1, hold + dt / HOLD_SECONDS)
-        goal = hold * travel
-        if (hold >= 1) commit()
+        const progress = Math.min(1, (performance.now() - holdStart) / HOLD_MS)
+        goal = lerp(holdFrom, 1, progress) * travel
+        if (progress >= 1) commit()
       }
       let moving = false
       if (still) {
@@ -690,7 +691,7 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
       syncShimmer()
       // While the glass is clear over a shimmering label, its picture is taken on every frame: the band moves in it.
       const glinting = shimmering && lensOn && press.x > 0.05
-      return moving || closing || marking || freed || glinting || (input === 'hold' && !still)
+      return moving || closing || marking || freed || glinting || input === 'hold'
     }
 
     let raf = 0
@@ -888,7 +889,8 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
       nudged = true
       if (holds) {
         input = 'hold'
-        hold = clamp(x.x / travel)
+        holdStart = performance.now()
+        holdFrom = clamp(x.x / travel)
       } else {
         keyValue = k === 'Home' ? 0 : k === 'End' ? 1 : clamp((input === 'keys' ? keyValue : 0) + step)
         input = 'keys'
@@ -904,7 +906,12 @@ watch([rootRef, canvasRef], ([root, canvas], _, onCleanup) => {
       wake()
     }
     const onKeyUp = (e: KeyboardEvent) => {
-      if (input === 'hold' && (e.key === ' ' || e.key === 'Enter')) letGo()
+      if (input !== 'hold' || (e.key !== ' ' && e.key !== 'Enter')) return
+      // The deadline may pass between frames, before the last step can run.
+      if (usable() && performance.now() - holdStart >= HOLD_MS) {
+        commit()
+        wake()
+      } else letGo()
     }
 
     controller = {

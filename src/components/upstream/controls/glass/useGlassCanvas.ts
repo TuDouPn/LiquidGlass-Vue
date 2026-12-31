@@ -14,7 +14,7 @@ function preload() {
   })
 }
 
-export function useGlassCanvas(spec: () => GlassViewSpec) {
+export function useGlassCanvas(spec: () => GlassViewSpec, color: () => string | undefined) {
   const canvasRef = shallowRef<HTMLCanvasElement>()
   const ready = shallowRef(false)
   // A view is requested more than once per frame. Rebuild its callbacks only
@@ -45,7 +45,37 @@ export function useGlassCanvas(spec: () => GlassViewSpec) {
   }, { flush: 'post' })
 
   const invalidate = (event?: PointerEvent) => handle?.invalidate(event)
+  // The backing canvas is detached. Resolve inherited colors on the mounted
+  // canvas when the theme changes, outside the animation loop.
+  let resolved: string | undefined
+  watch([canvasRef, color], ([canvas, value], _, cleanup) => {
+    if (!canvas) return
+    if (!value || !/var\(|currentcolor/i.test(value)) {
+      resolved = value
+      invalidate()
+      return
+    }
+    canvas.style.color = value
+    const refresh = () => {
+      const next = getComputedStyle(canvas).color
+      if (next === resolved) return
+      resolved = next
+      invalidate()
+    }
+    const observer = new MutationObserver(refresh)
+    for (let el = canvas.parentElement; el; el = el.parentElement) {
+      observer.observe(el, { attributeFilter: ['class', 'style', 'data-theme'] })
+    }
+    const scheme = matchMedia('(prefers-color-scheme: dark)')
+    scheme.addEventListener('change', refresh)
+    refresh()
+    cleanup(() => {
+      observer.disconnect()
+      scheme.removeEventListener('change', refresh)
+      canvas.style.removeProperty('color')
+    })
+  }, { flush: 'post' })
   onUpdated(invalidate)
   const flushDrag = (event: PointerEvent) => handle?.flushDrag(event)
-  return { canvasRef, ready, invalidate, flushDrag }
+  return { canvasRef, ready, invalidate, flushDrag, canvasColor: () => resolved }
 }

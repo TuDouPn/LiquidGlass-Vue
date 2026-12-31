@@ -76,7 +76,7 @@ function type(next: string) {
 const remote = shallowRef<Record<string, GlassSearchItem[]>>({})
 const waiting = ref(0)
 watch([query, layer, active, layers], ([typed, selected, searching, sources], _, cleanup) => {
-  if (!searching) { remote.value = {}; return }
+  if (!searching) return
   const asked = sources.filter(entry => entry.search && (!selected || entry.value === selected))
   if (!asked.length) return
   const abort = new AbortController()
@@ -86,7 +86,12 @@ watch([query, layer, active, layers], ([typed, selected, searching, sources], _,
       if (!abort.signal.aborted) remote.value = { ...remote.value, [entry.value]: items }
     }, () => {}).finally(() => { if (!abort.signal.aborted) waiting.value-- })
   }
-  cleanup(() => { abort.abort(); waiting.value = 0 })
+  cleanup(() => {
+    abort.abort()
+    // Already resolved rows belong to this query too. They must not accept Enter while the next one loads.
+    remote.value = {}
+    waiting.value = 0
+  })
 })
 
 const results = computed(() => {

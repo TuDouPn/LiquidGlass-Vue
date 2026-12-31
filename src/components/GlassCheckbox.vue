@@ -56,7 +56,7 @@ function drawMark(ctx: CanvasRenderingContext2D, progress: number, cx: number, c
       ctx.restore()
     }
 
-const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
+const { canvasRef, ready, invalidate, canvasColor } = useGlassCanvas(() => {
   const { width, height, unit, radius } = dimensions.value
   const { swell } = props
   const rest = { w: BOX * CAP, h: BOX * CAP }
@@ -78,14 +78,13 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
     },
     draw(begin, tokens) {
       const { box } = dimensions.value
-      const { color } = props
       const s = sim
       const x = MARGIN.x * unit
       const y = MARGIN.top * unit
       const r = (radius / BOX) * box
       // Recessed box, accent fill, then the mark — all beneath the glass.
       const p = saturate(s.fill.x)
-      const accent = color ?? tokens.accent
+      const accent = canvasColor() ?? tokens.accent
       const bg = begin({ kind: 'checkbox', x, y, width: box, height: box, radius: r, base: tokens.well, accent, fill: p })
       if (bg) {
         roundRect(bg, x, y, box, box, r)
@@ -106,7 +105,7 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
       return { ...lens, x: MARGIN.x + BOX / 2, y: MARGIN.top + BOX / 2, stretchX: 1, stretchY: 1, shiftX: 0 }
     },
   }
-})
+}, () => props.color)
 function press(value: boolean) {
   pressed = value
   invalidate()
@@ -121,10 +120,10 @@ function press(value: boolean) {
       @pointerleave="press(false)" @pointercancel="press(false)"
       class="glass-native relative shrink-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF]"
       :style="{ width: dimensions.box + 'px', height: dimensions.box + 'px', borderRadius: dimensions.radius + '%' }">
-      <span v-if="!ready" aria-hidden="true" class="pointer-events-none absolute inset-0 grid place-items-center rounded-[inherit] border text-white"
+      <span v-if="!ready" aria-hidden="true" class="pointer-events-none absolute inset-0 grid place-items-center rounded-[inherit] border"
         :class="on ? 'border-transparent' : 'border-black/45 dark:border-white/45'"
         :style="{ backgroundColor: on ? color ?? glassTokens.light.accent : undefined }">
-        <svg v-if="on" viewBox="0 0 100 100" width="100%" height="100%" fill="none" stroke="currentColor"
+        <svg v-if="on" class="text-white" viewBox="0 0 100 100" width="100%" height="100%" fill="none" stroke="currentColor"
           stroke-linejoin="round" stroke-linecap="round" stroke-width="13"><path d="M23 52 42 70 79 30" /></svg>
       </span>
       <canvas ref="canvasRef" width="0" height="0" aria-hidden="true" class="pointer-events-none absolute"
