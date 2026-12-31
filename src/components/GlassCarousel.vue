@@ -32,6 +32,7 @@ const playing = ref(props.autoplay)
 const controls = ref<HTMLElement>()
 const arrived = ref(false)
 let observer: IntersectionObserver | undefined
+let reducedMotion: MediaQueryList | undefined
 
 const vertical = computed(() => props.orientation === 'vertical')
 const multiple = computed(() => props.items.length > 1)
@@ -94,7 +95,7 @@ const directions = ['previous', 'next'] as const
 watch(rotation, enabled => {
   if (!enabled) playing.value = false
 })
-watch(() => props.autoplay, enabled => { playing.value = enabled })
+watch(() => props.autoplay, enabled => { playing.value = enabled && !reducedMotion?.matches })
 
 function revealControls() {
   arrived.value = true
@@ -115,10 +116,17 @@ watch(controls, element => {
   observer.observe(element)
 }, { flush: 'post' })
 
+// Stop automatic rotation without overriding the user's Play or Pause choice.
+function stopForReducedMotion() {
+  if (reducedMotion?.matches) playing.value = false
+}
 onMounted(() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) playing.value = false
+  reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+  stopForReducedMotion()
+  reducedMotion.addEventListener('change', stopForReducedMotion)
 })
 onUnmounted(() => {
+  reducedMotion?.removeEventListener('change', stopForReducedMotion)
   observer?.disconnect()
 })
 </script>

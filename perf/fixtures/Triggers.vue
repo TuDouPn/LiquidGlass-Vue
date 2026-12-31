@@ -7,13 +7,17 @@ import {
 
 const params = new URLSearchParams(location.search)
 const dialog = params.has('dialog')
+const message = params.get('message')
+const open = ref(true)
 const selected = ref('notes')
 const checked = ref(false)
 const items = [{ value: 'notes', label: 'Notes' }, { value: 'music', label: 'Music' }]
 </script>
 
 <template>
-  <component :is="dialog ? GlassDialog : 'main'" v-bind="dialog ? { modelValue: true, title: 'Controls' } : {}">
+  <GlassDialog v-if="message" v-model="open" title="Review" :description="message" :alert="params.has('alert')"
+    cancel-label="Cancel" confirm-label="Confirm" />
+  <component v-else :is="dialog ? GlassDialog : 'main'" v-bind="dialog ? { modelValue: true, title: 'Controls' } : {}">
     <div id="triggers" :style="{ scale: params.get('scale') }" style="display:grid; justify-items:start; gap:14px; width:320px">
       <GlassButton>Button</GlassButton>
       <GlassActionButton label="Action" />

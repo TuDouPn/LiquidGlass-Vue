@@ -1,0 +1,33 @@
+> @thegw/liquidglass-vue@0.11.0 perf:ab
+> node perf/kit/ab.mjs --a http://127.0.0.1:5221 --b http://127.0.0.1:5222 --pages slider,switch,checkbox,radio,slide-to-confirm,dialog,search,carousel --dpr 2 --rounds 4 --outcomes --out <interrupted>/ab
+
+
+slider @2x   4 pairs
+  load.lcp               a       802 ± 168     b       780 ± 84      Δ       -22  bar 504     ↓3 ↑1
+  load.tbt               a     164.5 ± 125.5   b     308.5 ± 45      Δ       144  bar 376.5   ↓1 ↑3
+  load.firstGlass        a    1070.5 ± 225.1   b    1136.9 ± 129.95  Δ      66.4  bar 675.3   ↓2 ↑2
+  load.shaderMs          a       1.8 ± 0.7     b      1.35 ± 0.2     Δ     -0.45  bar 2.1     ↓3 ↑1
+  ctx.live               a         2 ± 0       b         2 ± 0       Δ         0  bar 0.1     ↓0 ↑0
+  idle.raf               a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  idle.draws             a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  idle.dd                a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.gapMedian       a      16.7 ± 0       b      16.7 ± 0       Δ         0  bar 0.835   ↓0 ↑0
+  motion.gapP95          a     16.75 ± 0.05    b      16.7 ± 0       Δ     -0.05  bar 0.838   ↓1 ↑0
+  motion.gapP99          a      16.8 ± 0       b      16.8 ± 0       Δ         0  bar 0.84    ↓0 ↑0
+  motion.late            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.scriptP95       a      3.21 ± 0.64    b      3.85 ± 0.15    Δ      0.64  bar 1.92    ↓1 ↑3
+  motion.dd              a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.uploads         a        75 ± 0.5     b        75 ± 0.5     Δ         0  bar 3.75    ↓1 ↑2
+  motion.uploadMP        a     0.078 ± 0.001   b     0.078 ± 0.001   Δ         0  bar 0.004   ↓1 ↑2
+  motion.mips            a      76.5 ± 0.5     b        76 ± 0.5     Δ      -0.5  bar 3.825   ↓1 ↑1
+  motion.mipMP           a    13.082 ± 0.085   b    12.996 ± 0.085   Δ    -0.085  bar 0.654   ↓1 ↑1
+  motion.draws           a     132.5 ± 1       b       132 ± 0       Δ      -0.5  bar 6.625   ↓1 ↑1
+  motion.shadedMP        a     3.892 ± 0.042   b     3.872 ± 0.002   Δ     -0.02  bar 0.195   ↓2 ↑2
+  motion.copies          a     132.5 ± 1       b       132 ± 0       Δ      -0.5  bar 6.625   ↓1 ↑1
+  motion.rects           a     157.5 ± 1       b       157 ± 0       Δ      -0.5  bar 7.875   ↓1 ↑1
+  motion.styles          a        26 ± 0       b        26 ± 0       Δ         0  bar 1.3     ↓0 ↑0
+  motion.sync            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  input.toDraw           a      20.5 ± 3.2     b      18.5 ± 0.35    Δ        -2  bar 9.6     ↓3 ↑1
+  input.toFrame          a      23.8 ± 1.85    b     20.55 ± 0.65    Δ     -3.25  bar 5.55    ↓3 ↑1
+  errors.gl              a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  errors.console         a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0

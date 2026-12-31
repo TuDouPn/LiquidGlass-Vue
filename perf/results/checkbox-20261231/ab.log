@@ -1,0 +1,216 @@
+## repeat
+Now drawing from 'Battery Power'
+Thu Dec 31 19:53:29 CST 2026
+
+> @thegw/liquidglass-vue@0.11.0 perf:ab
+> node perf/kit/ab.mjs --a http://127.0.0.1:5221 --b http://127.0.0.1:5223 --pages checkbox --dpr 2 --rounds 4 --outcomes --out <run>/repeat
+
+
+checkbox @2x   4 pairs
+  load.lcp               a       462 ± 10      b       466 ± 4       Δ         4  bar 30      ↓1 ↑3
+  load.tbt               a     129.5 ± 7       b       133 ± 1.5     Δ       3.5  bar 21      ↓2 ↑2
+  load.firstGlass        a   3053.45 ± 5.85    b    3056.2 ± 6.45    Δ      2.75  bar 152.672 ↓1 ↑3
+  load.shaderMs          a      0.05 ± 0.05    b      0.55 ± 0.4     Δ       0.5  bar 0.15    ↓1 ↑3
+  ctx.live               a         1 ± 0       b         1 ± 0       Δ         0  bar 0.05    ↓0 ↑0
+  idle.raf               a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  idle.draws             a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  idle.dd                a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.gapMedian       a      16.7 ± 0       b      16.7 ± 0       Δ         0  bar 0.835   ↓0 ↑0
+  motion.gapP95          a      16.7 ± 0       b     16.73 ± 0.03    Δ      0.03  bar 0.835   ↓0 ↑1
+  motion.gapP99          a      16.8 ± 0       b      16.8 ± 0       Δ         0  bar 0.84    ↓0 ↑0
+  motion.late            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑1
+  motion.scriptP95       a     1.277 ± 0.073   b     0.955 ± 0.345   Δ    -0.322  bar 0.218   ↓2 ↑2
+  motion.dd              a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.uploads         a        72 ± 0       b        72 ± 0       Δ         0  bar 3.6     ↓1 ↑0
+  motion.uploadMP        a     0.187 ± 0       b     0.187 ± 0       Δ         0  bar 0.009   ↓1 ↑0
+  motion.mips            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.mipMP           a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.draws           a        96 ± 0       b        96 ± 0       Δ         0  bar 4.8     ↓1 ↑1
+  motion.shadedMP        a     0.672 ± 0       b     0.672 ± 0       Δ         0  bar 0.034   ↓1 ↑1
+  motion.copies          a        96 ± 0       b        96 ± 0       Δ         0  bar 4.8     ↓1 ↑1
+  motion.rects           a         4 ± 0       b         4 ± 0       Δ         0  bar 0.2     ↓0 ↑0
+  motion.styles          a         4 ± 0       b         4 ± 0       Δ         0  bar 0.2     ↓0 ↑0
+  motion.sync            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  input.toDraw           a        25 ± 1.55    b     28.55 ± 2.75    Δ      3.55  bar 4.65    ↓1 ↑3
+  input.toFrame          a     36.95 ± 2.05    b      43.3 ± 2.4     Δ      6.35  bar 6.15    ↓1 ↑3
+  errors.gl              a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  errors.console         a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+
+0 measure(s) cleared the bar
+Thu Dec 31 19:54:56 CST 2026
+Now drawing from 'Battery Power'
+Sample checks passed for 1 scenes × 4 pairs. Check target pixels and rendering mode separately.
+
+## optimized-vs-before
+Now drawing from 'Battery Power'
+Thu Dec 31 20:06:57 CST 2026
+
+> @thegw/liquidglass-vue@0.11.0 perf:ab
+> node perf/kit/ab.mjs --a http://127.0.0.1:5223 --b http://127.0.0.1:5222 --pages checkbox --dpr 2 --rounds 4 --outcomes --out <run>/optimized
+
+
+checkbox @2x   4 pairs
+  load.lcp               a       470 ± 2       b       450 ± 12      Δ       -20  bar 23.5    ↓3 ↑1
+  load.tbt               a       143 ± 4       b       117 ± 10.5    Δ       -26  bar 12      ↓4 ↑0  GAIN
+  load.firstGlass        a   3048.05 ± 4.6     b   3140.05 ± 86.15   Δ        92  bar 152.403 ↓1 ↑3
+  load.shaderMs          a      0.15 ± 0.15    b       0.1 ± 0.05    Δ     -0.05  bar 0.45    ↓1 ↑2
+  ctx.live               a         1 ± 0       b         1 ± 0       Δ         0  bar 0.05    ↓0 ↑0
+  idle.raf               a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  idle.draws             a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  idle.dd                a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.gapMedian       a      16.7 ± 0       b      16.7 ± 0       Δ         0  bar 0.835   ↓0 ↑0
+  motion.gapP95          a      16.7 ± 0       b    16.755 ± 0.023   Δ     0.055  bar 0.835   ↓0 ↑2
+  motion.gapP99          a      16.8 ± 0       b      16.8 ± 0       Δ         0  bar 0.84    ↓0 ↑0
+  motion.late            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.scriptP95       a      1.18 ± 0.3     b       0.8 ± 0.2     Δ     -0.38  bar 0.9     ↓3 ↑1
+  motion.dd              a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.uploads         a        72 ± 0       b        72 ± 0       Δ         0  bar 3.6     ↓0 ↑0
+  motion.uploadMP        a     0.187 ± 0       b     0.187 ± 0       Δ         0  bar 0.009   ↓0 ↑0
+  motion.mips            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.mipMP           a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.draws           a        96 ± 0       b        96 ± 0       Δ         0  bar 4.8     ↓0 ↑1
+  motion.shadedMP        a     0.672 ± 0       b     0.672 ± 0       Δ         0  bar 0.034   ↓0 ↑1
+  motion.copies          a        96 ± 0       b        96 ± 0       Δ         0  bar 4.8     ↓0 ↑1
+  motion.rects           a         4 ± 0       b         4 ± 0       Δ         0  bar 0.2     ↓0 ↑0
+  motion.styles          a         4 ± 0       b         4 ± 0       Δ         0  bar 0.2     ↓0 ↑0
+  motion.sync            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  input.toDraw           a     31.55 ± 2.25    b      11.5 ± 2.95    Δ    -20.05  bar 6.75    ↓4 ↑0  GAIN
+  input.toFrame          a     44.95 ± 0.8     b      20.8 ± 3.5     Δ    -24.15  bar 2.4     ↓4 ↑0  GAIN
+  errors.gl              a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  errors.console         a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  load.longest           a       193 ± 4       b       170 ± 3       Δ       -23  bar 12      ↓4 ↑0  GAIN
+
+4 measure(s) cleared the bar
+Thu Dec 31 20:08:24 CST 2026
+Now drawing from 'Battery Power'
+Sample checks passed for 1 scenes × 4 pairs. Check target pixels and rendering mode separately.
+
+## final-vs-pr
+Now drawing from 'Battery Power'
+Thu Dec 31 20:08:24 CST 2026
+
+> @thegw/liquidglass-vue@0.11.0 perf:ab
+> node perf/kit/ab.mjs --a http://127.0.0.1:5221 --b http://127.0.0.1:5222 --pages checkbox --dpr 2 --rounds 4 --outcomes --out <run>/final
+
+
+checkbox @2x   4 pairs
+  load.lcp               a       470 ± 18      b       460 ± 10      Δ       -10  bar 54      ↓2 ↑0
+  load.tbt               a     137.5 ± 10      b       120 ± 6       Δ     -17.5  bar 30      ↓4 ↑0
+  load.firstGlass        a   1856.15 ± 1196.05 b    1796.6 ± 1254.35 Δ    -59.55  bar 3588.15 ↓2 ↑2
+  load.shaderMs          a       0.4 ± 0.25    b      0.85 ± 0.4     Δ      0.45  bar 0.75    ↓2 ↑2
+  ctx.live               a         1 ± 0       b         1 ± 0       Δ         0  bar 0.05    ↓0 ↑0
+  idle.raf               a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  idle.draws             a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  idle.dd                a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.gapMedian       a      16.7 ± 0       b      16.7 ± 0       Δ         0  bar 0.835   ↓0 ↑0
+  motion.gapP95          a    16.725 ± 0.025   b    16.727 ± 0.027   Δ     0.002  bar 0.836   ↓1 ↑1
+  motion.gapP99          a      16.8 ± 0       b      16.8 ± 0       Δ         0  bar 0.84    ↓0 ↑0
+  motion.late            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓1 ↑0
+  motion.scriptP95       a      0.74 ± 0.26    b     0.728 ± 0.35    Δ    -0.012  bar 0.78    ↓3 ↑1
+  motion.dd              a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.uploads         a        72 ± 0       b        72 ± 0       Δ         0  bar 3.6     ↓0 ↑0
+  motion.uploadMP        a     0.187 ± 0       b     0.187 ± 0       Δ         0  bar 0.009   ↓0 ↑0
+  motion.mips            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.mipMP           a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.draws           a      95.5 ± 0.5     b        96 ± 0       Δ       0.5  bar 4.775   ↓0 ↑2
+  motion.shadedMP        a     0.667 ± 0.005   b     0.672 ± 0       Δ     0.005  bar 0.033   ↓0 ↑2
+  motion.copies          a      95.5 ± 0.5     b        96 ± 0       Δ       0.5  bar 4.775   ↓0 ↑2
+  motion.rects           a         4 ± 0       b         4 ± 0       Δ         0  bar 0.2     ↓0 ↑0
+  motion.styles          a         4 ± 0       b         4 ± 0       Δ         0  bar 0.2     ↓0 ↑0
+  motion.sync            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  input.toDraw           a      27.2 ± 5.55    b     12.15 ± 3.7     Δ    -15.05  bar 16.65   ↓4 ↑0
+  input.toFrame          a      39.6 ± 6.15    b     19.85 ± 3.6     Δ    -19.75  bar 18.45   ↓4 ↑0  GAIN
+  errors.gl              a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  errors.console         a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+
+1 measure(s) cleared the bar
+Thu Dec 31 20:09:51 CST 2026
+Now drawing from 'Battery Power'
+Sample checks passed for 1 scenes × 4 pairs. Check target pixels and rendering mode separately.
+
+## idle
+Now drawing from 'Battery Power'
+Thu Dec 31 20:11:47 CST 2026
+
+> @thegw/liquidglass-vue@0.11.0 perf:ab
+> node perf/kit/ab.mjs --a http://127.0.0.1:5223 --b http://127.0.0.1:5222 --pages checkbox --dpr 2 --rounds 4 --outcomes --out <run>/idle
+
+
+checkbox @2x   4 pairs
+  load.lcp               a       454 ± 2       b       470 ± 20      Δ        16  bar 22.7    ↓1 ↑2
+  load.tbt               a       125 ± 0       b       122 ± 15      Δ        -3  bar 6.25    ↓2 ↑2
+  load.firstGlass        a   3051.35 ± 0.55    b      3069 ± 11.25   Δ     17.65  bar 152.567 ↓0 ↑4
+  load.shaderMs          a         0 ± 0       b       0.1 ± 0.05    Δ       0.1  bar 0       ↓0 ↑3
+  ctx.live               a         1 ± 0       b         1 ± 0       Δ         0  bar 0.05    ↓0 ↑0
+  idle.raf               a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  idle.draws             a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  idle.dd                a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.gapMedian       a      16.7 ± 0       b      16.7 ± 0       Δ         0  bar 0.835   ↓0 ↑0
+  motion.gapP95          a    16.777 ± 0.023   b      16.8 ± 0       Δ     0.023  bar 0.839   ↓0 ↑2
+  motion.gapP99          a      16.8 ± 0       b      16.8 ± 0       Δ         0  bar 0.84    ↓0 ↑0
+  motion.late            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.scriptP95       a     0.755 ± 0.105   b      0.45 ± 0.15    Δ    -0.305  bar 0.315   ↓3 ↑1
+  motion.dd              a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.uploads         a        72 ± 0       b        72 ± 0       Δ         0  bar 3.6     ↓0 ↑0
+  motion.uploadMP        a     0.187 ± 0       b     0.187 ± 0       Δ         0  bar 0.009   ↓0 ↑0
+  motion.mips            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.mipMP           a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.draws           a        96 ± 0       b        96 ± 0       Δ         0  bar 4.8     ↓0 ↑1
+  motion.shadedMP        a     0.672 ± 0       b     0.672 ± 0       Δ         0  bar 0.034   ↓0 ↑1
+  motion.copies          a        96 ± 0       b        96 ± 0       Δ         0  bar 4.8     ↓0 ↑1
+  motion.rects           a         4 ± 0       b         4 ± 0       Δ         0  bar 0.2     ↓0 ↑0
+  motion.styles          a         4 ± 0       b         4 ± 0       Δ         0  bar 0.2     ↓0 ↑0
+  motion.sync            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  input.toDraw           a     23.55 ± 3.3     b     15.25 ± 3.7     Δ      -8.3  bar 9.9     ↓4 ↑0
+  input.toFrame          a     37.15 ± 2.65    b     24.05 ± 4.35    Δ     -13.1  bar 7.95    ↓4 ↑0  GAIN
+  errors.gl              a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  errors.console         a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  load.fcp               a       192 ± 0       b       216 ± 16      Δ        24  bar 9.6     ↓0 ↑4  LOSS
+
+2 measure(s) cleared the bar
+Thu Dec 31 20:13:14 CST 2026
+Now drawing from 'Battery Power'
+Sample checks passed for 1 scenes × 4 pairs. Check target pixels and rendering mode separately.
+
+## pr
+Now drawing from 'Battery Power'
+Thu Dec 31 20:13:14 CST 2026
+
+> @thegw/liquidglass-vue@0.11.0 perf:ab
+> node perf/kit/ab.mjs --a http://127.0.0.1:5221 --b http://127.0.0.1:5222 --pages checkbox --dpr 2 --rounds 4 --outcomes --out <run>/pr
+
+
+checkbox @2x   4 pairs
+  load.lcp               a       440 ± 4       b       444 ± 2       Δ         4  bar 22      ↓2 ↑2
+  load.tbt               a     122.5 ± 1       b       116 ± 1       Δ      -6.5  bar 6.125   ↓4 ↑0  GAIN
+  load.firstGlass        a   3050.95 ± 89.85   b   3045.05 ± 5.6     Δ      -5.9  bar 269.55  ↓3 ↑1
+  load.shaderMs          a       0.4 ± 0.35    b      0.15 ± 0.1     Δ     -0.25  bar 1.05    ↓1 ↑3
+  ctx.live               a         1 ± 0       b         1 ± 0       Δ         0  bar 0.05    ↓0 ↑0
+  idle.raf               a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  idle.draws             a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  idle.dd                a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.gapMedian       a      16.7 ± 0       b      16.7 ± 0       Δ         0  bar 0.835   ↓0 ↑0
+  motion.gapP95          a    16.727 ± 0.027   b     16.75 ± 0.05    Δ     0.023  bar 0.836   ↓1 ↑1
+  motion.gapP99          a      16.8 ± 0       b      16.8 ± 0       Δ         0  bar 0.84    ↓0 ↑0
+  motion.late            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.scriptP95       a      0.65 ± 0.15    b     0.927 ± 0.372   Δ     0.277  bar 0.45    ↓2 ↑2
+  motion.dd              a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.uploads         a        72 ± 0       b        72 ± 0       Δ         0  bar 3.6     ↓0 ↑0
+  motion.uploadMP        a     0.187 ± 0       b     0.187 ± 0       Δ         0  bar 0.009   ↓0 ↑0
+  motion.mips            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.mipMP           a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  motion.draws           a        96 ± 0       b        96 ± 0       Δ         0  bar 4.8     ↓0 ↑0
+  motion.shadedMP        a     0.672 ± 0       b     0.672 ± 0       Δ         0  bar 0.034   ↓0 ↑0
+  motion.copies          a        96 ± 0       b        96 ± 0       Δ         0  bar 4.8     ↓0 ↑0
+  motion.rects           a         4 ± 0       b         4 ± 0       Δ         0  bar 0.2     ↓0 ↑0
+  motion.styles          a         4 ± 0       b         4 ± 0       Δ         0  bar 0.2     ↓0 ↑0
+  motion.sync            a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  input.toDraw           a      27.1 ± 3.3     b     11.55 ± 1.65    Δ    -15.55  bar 9.9     ↓4 ↑0  GAIN
+  input.toFrame          a      39.5 ± 2.8     b     19.35 ± 2.3     Δ    -20.15  bar 8.4     ↓4 ↑0  GAIN
+  errors.gl              a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+  errors.console         a         0 ± 0       b         0 ± 0       Δ         0  bar 0       ↓0 ↑0
+
+3 measure(s) cleared the bar
+Thu Dec 31 20:14:41 CST 2026
+Now drawing from 'Battery Power'
+Sample checks passed for 1 scenes × 4 pairs. Check target pixels and rendering mode separately.

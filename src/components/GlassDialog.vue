@@ -113,10 +113,7 @@ function commandPeriod(event: KeyboardEvent) {
       </template>
       <template #default="{ state }">
         <span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-[3] rounded-[inherit] shadow-[0_28px_70px_rgb(0_0_0/0.16)]" />
-        <!-- Give forms their own scroll area. Plain messages keep the original flex layout. -->
-        <div class="[overflow-wrap:anywhere]" :class="$slots.default || failure
-          ? '-mx-[22px] -my-1 flex min-h-0 flex-col gap-4 overflow-auto px-[22px] py-1'
-          : 'contents'">
+        <div class="-mx-[22px] -my-1 flex min-h-0 flex-col gap-4 overflow-auto px-[22px] py-1 [overflow-wrap:anywhere]">
           <component :is="parts.title" class="text-[17px] leading-[22px] font-semibold text-pretty">{{ title }}</component>
           <component :is="parts.description" v-if="description" class="-mt-2.5 text-[15px] leading-5 text-pretty opacity-70">{{ description }}</component>
           <slot :pending="state.pending" />

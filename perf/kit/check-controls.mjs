@@ -34,6 +34,51 @@ function probe() {
   }
 }
 
+async function checkFieldset({ evaluate, touch, mouse }, mobile) {
+  const track = '[data-slot=slider-track]'
+  const toggle = '[role=switch]'
+  const disabled = value => evaluate('document.querySelector("fieldset").disabled = ' + value)
+  const point = async (selector, fraction) => {
+    return evaluate(`(() => {
+      const r = document.querySelector('${selector}').getBoundingClientRect()
+      return [r.left + r.width * ${fraction}, r.top + r.height / 2]
+    })()`)
+  }
+  const press = mobile ? touch.bind(null, 'touchStart') : mouse.bind(null, 'mousePressed')
+  const move = mobile ? touch.bind(null, 'touchMove') : mouse.bind(null, 'mouseMoved')
+  const release = mobile ? touch.bind(null, 'touchEnd') : mouse.bind(null, 'mouseReleased')
+  const model = '[controls.slider, controls.toggle]'
+  const submitted = 'Object.fromEntries(new FormData(document.querySelector("form")))'
+  await disabled(true)
+  for (const selector of [track, toggle]) {
+    await press(...await point(selector, 0.8))
+    await release(...await point(selector, 0.8))
+  }
+  assert.deepEqual(await evaluate(model), [25, false], 'A disabled fieldset must block pointer input')
+  assert.deepEqual(await evaluate(submitted), {})
+  await disabled(false)
+  for (const selector of [track, toggle]) {
+    await press(...await point(selector, 0.25))
+    await move(...await point(selector, 0.6))
+    await disabled(true)
+    await disabled(false)
+    await move(...await point(selector, 0.9))
+    await release(...await point(selector, 0.9))
+  }
+  assert.deepEqual(await evaluate(model), [60, false], 'Re-enabling must not resume a canceled drag')
+  await press(...await point(toggle, 0.5))
+  await disabled(true)
+  await disabled(false)
+  await release(...await point(toggle, 0.5))
+  assert.equal(await evaluate('controls.toggle'), false, 'A canceled switch press must ignore its paired click')
+  for (const selector of [track, toggle]) {
+    await press(...await point(selector, 0.8))
+    await release(...await point(selector, 0.8))
+  }
+  assert.deepEqual(await evaluate(submitted), { slider: '80', toggle: 'on', choice: 'first' })
+  await evaluate('controls.slider = 25; controls.toggle = false')
+}
+
 async function run(browser, url) {
   const tab = await openTab(browser, { phone: { ...PHONE, dpr: 2 }, inject: ['(' + probe + ')()'] })
   const { send, evaluate, waitFor, touch } = tab
@@ -68,6 +113,7 @@ async function run(browser, url) {
   await tab.goto(url)
   await waitFor(ready, 60000)
   assert.equal((await evaluate('pixels()')).length, 5)
+  await checkFieldset(tab, true)
   await key('[role=switch]', ' ', 32)
   assert.equal(await evaluate('controls.toggle'), true)
   await tap('[role=checkbox]')
@@ -85,6 +131,25 @@ async function run(browser, url) {
   await touch('touchMove', ...await point('[role=switch]', 0.1))
   await touch('touchEnd')
   assert.deepEqual(await evaluate(model), [75, false, true, 'second'])
+  const toggle = '[role=switch]'
+  for (const [action, activate] of [
+    ['label', () => tap('[role=switch] ~ label')],
+    ['Space', () => key(toggle, ' ', 32)],
+    ['click()', () => evaluate('document.querySelector("[role=switch]").click()')],
+  ]) {
+    // A drag beyond the track can end with pointerup but no paired click.
+    await touch('touchStart', ...await point(toggle, 0.15))
+    await touch('touchMove', ...await point(toggle, 1.6))
+    await touch('touchEnd')
+    assert.equal(await evaluate('controls.toggle'), true, 'Drag outside the switch')
+    await activate()
+    assert.equal(await evaluate('controls.toggle'), false, action + ' after dragging outside the switch')
+  }
+  await tap(toggle)
+  assert.equal(await evaluate('controls.toggle'), true, 'Tap toggles once')
+  await tap(toggle)
+  assert.equal(await evaluate('controls.toggle'), false, 'Second tap toggles back')
+  console.log('Switch drag followed by label, Space or click() and consecutive taps OK')
   await key('[role=slider]', 'End', 35)
   await key('[role=checkbox]', ' ', 32)
   await key('[role=radio][aria-checked=true]', 'Home', 36)
@@ -107,6 +172,46 @@ async function run(browser, url) {
     return rows
   }
   const initial = await read({ disabled: false, slider: 50 })
+  const checkSlider = async (bound, effective, position) => {
+    const actual = await evaluate(`(() => {
+      const input = document.querySelector('[role=slider]')
+      const label = input.labels[0].nextElementSibling
+      const track = input.closest('[data-slot=slider-track]').getBoundingClientRect()
+      const thumb = input.getBoundingClientRect()
+      return [controls.slider, input.valueAsNumber, input.getAttribute('aria-valuetext'),
+        (label.querySelector('.sr-only') || label).textContent, new FormData(input.form).get('slider'),
+        Math.round(100 * (thumb.left + thumb.width / 2 - track.left) / track.width)]
+    })()`)
+    const text = String(effective)
+    assert.deepEqual(actual, [bound, effective, text, text, text, position], 'Slider model, range, ARIA, readout, form and thumb')
+  }
+  const capped = await read({ sliderProps: { max: 20 } })
+  await checkSlider(50, 20, 100)
+  const stepped = await read({ slider: 10, sliderProps: { max: 10, step: 3, rollValue: true } })
+  await checkSlider(10, 9, 100)
+  assert.deepEqual(stepped[0], capped[0], 'The last reachable step should fill the track')
+  await touch('touchStart', ...await point(track, 0.47))
+  await touch('touchEnd')
+  await checkSlider(3, 3, 33)
+  await update({ slider: 5 })
+  await checkSlider(5, 6, 67)
+  await key('[role=slider]', 'ArrowRight', 39)
+  await checkSlider(9, 9, 100)
+  await update({ slider: 0.26, sliderProps: { min: 0.0001, max: 0.7, step: 0.2 } })
+  await checkSlider(0.26, 0.2001, 33)
+  await update({ rejectSlider: true })
+  await evaluate(`{
+    const input = document.querySelector('[role=slider]')
+    input.value = '0.4001'
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+  }`)
+  await checkSlider(0.26, 0.2001, 33)
+  await update({ slider: -5, sliderProps: { min: -1, max: 1 } })
+  await checkSlider(-5, -1, 0)
+  await update({ slider: 1e-16 })
+  await checkSlider(1e-16, 0, 50)
+  await update({ sliderProps: {}, rejectSlider: false })
+  console.log('Slider effective values, stepped endpoints, fractional offset and parent rejection OK')
   // A cropped redraw must erase the previous thumb, track and shadow.
   const end = await read({ slider: 100, toggle: true, box: true, choice: 'second' })
   const start = await read({ slider: 0, toggle: false, box: false, choice: 'first' })
@@ -117,6 +222,23 @@ async function run(browser, url) {
   const filled = await read({ toggle: true, box: true })
   const accent = await read({ color: '#e72450' })
   for (const i of [0, 1, 2, 3]) assert.notEqual(filled[i][2], accent[i][2], 'color ' + i)
+  await evaluate("document.documentElement.style.setProperty('--accent', '#e72450')")
+  assert.deepEqual(await read({ color: 'var(--accent)' }), accent, 'A CSS variable must draw the same color as its literal')
+  await evaluate("document.querySelector('form').style.setProperty('--accent', '#007acc')")
+  assert.deepEqual(await read({}), filled, 'An inherited color change must repaint idle controls')
+  await send('Emulation.setEmulatedMedia', { features: [
+    { name: 'prefers-reduced-motion', value: 'reduce' }, { name: 'prefers-color-scheme', value: 'light' },
+  ] })
+  await evaluate(`document.head.appendChild(document.createElement('style')).textContent =
+    '@media(prefers-color-scheme:dark){fieldset{--accent:#e72450}}'`)
+  await waitFor("getComputedStyle(canvases()[0]).color==='rgb(0, 122, 204)'")
+  await send('Emulation.setEmulatedMedia', { features: [
+    { name: 'prefers-reduced-motion', value: 'reduce' }, { name: 'prefers-color-scheme', value: 'dark' },
+  ] })
+  await waitFor("getComputedStyle(canvases()[0]).color==='rgb(231, 36, 80)'")
+  assert.deepEqual(await read({}), accent, 'Media changes must repaint inherited colors')
+  console.log('Literal, inherited and system theme colors match across controls')
+  await read({ color: '#e72450' })
   const circle = await read({ shape: 'circle' })
   assert.notEqual(circle[2][2], accent[2][2])
   const large = await read({ size: 'lg' })
@@ -139,6 +261,14 @@ async function run(browser, url) {
   if (await evaluate('!!(window.loss = gl.getExtension("WEBGL_lose_context"))')) {
     await evaluate('loss.loseContext()')
     await waitFor('canvases().every(c => c.style.visibility === "hidden")')
+    await evaluate("document.querySelector('[role=checkbox]').style.color = '#007acc'")
+    await update({ color: 'var(--missing, currentColor)' })
+    assert.ok(await evaluate(`(() => {
+      const mark = document.querySelector('[role=checkbox] svg')
+      return getComputedStyle(mark.parentElement).backgroundColor === 'rgb(0, 122, 204)' &&
+        getComputedStyle(mark).stroke !== getComputedStyle(mark.parentElement).backgroundColor
+    })()`), 'Fallback checkmark must remain visible on an inherited fill')
+    await update({ color: '#e72450' })
     await evaluate('loss.restoreContext()')
     await waitFor(ready)
     assert.deepEqual(await read({}), changed, 'Restored pixels')
@@ -174,6 +304,11 @@ async function checkDesktop(browser, url) {
   assert.deepEqual(await read(1, true), wide, 'Full repaint after resizing')
   assert.equal(await tab.evaluate('gl.getError()'), 0)
   console.log('Desktop resize, fractional DPR and full repaint OK')
+  // Mouse movement changes the specular highlights in the pixel comparisons above.
+  await tab.goto(url)
+  await tab.waitFor(ready)
+  await checkFieldset(tab, false)
+  console.log('Disabled fieldsets block mouse and touch input, including in-flight gestures')
 }
 
 const outDir = mkdtempSync(join(tmpdir(), 'controls-check-'))

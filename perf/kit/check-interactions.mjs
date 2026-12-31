@@ -63,6 +63,7 @@ async function checkTriggers(tab, url) {
 }
 
 export async function checkInteractions(browser, url) {
+  await checkCarouselMotion(browser, url)
   const tab = await openTab(browser, { phone: { ...DESKTOP, height: 1120, dpr: 1 } })
   await checkTriggers(tab, url)
   const { send, evaluate, waitFor } = tab
@@ -328,9 +329,36 @@ export async function checkInteractions(browser, url) {
   await waitFor("!controls.opened && document.activeElement.id === 'open-sheet'", 3000)
   console.log('Sheet default close button, hidden button, keyboard resize, Escape and focus return with reduced motion OK')
 
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: clockSource() })
+  // Reduced motion skips the spring, but a short press must not confirm.
+  await open(true)
+  await evaluate('__clock.freeze()')
+  const focusConfirm = () => evaluate("document.querySelector('#confirm [role=slider]').focus()")
+  for (const cancel of ['release', 'blur', 'disable']) {
+    await focusConfirm()
+    await key('keyDown', 'Enter', 13)
+    await evaluate('__clock.frame(5, 20)')
+    assert.equal(await evaluate('controls.confirmations'), 0, 'Short Enter press')
+    if (cancel === 'blur') await evaluate('document.activeElement.blur()')
+    if (cancel === 'disable') await evaluate('controls.disabled = true')
+    if (cancel === 'release') await key('keyUp', 'Enter', 13)
+    await evaluate('__clock.frame(1, 1000)')
+    if (cancel !== 'release') await key('keyUp', 'Enter', 13)
+    assert.deepEqual(await evaluate("[controls.confirmations, document.querySelector('#confirm [role=slider]').ariaValueNow]"),
+      [0, '0'], 'Interrupted hold: ' + cancel)
+    await evaluate('controls.disabled = false')
+  }
+  await focusConfirm()
+  await key('keyDown', ' ', 32)
+  await evaluate('__clock.frame(1, 899)')
+  assert.equal(await evaluate('controls.confirmations'), 0, 'Space must be held for 900 ms')
+  await evaluate('__clock.frame(1, 2)')
+  await key('keyUp', ' ', 32)
+  assert.equal(await evaluate('controls.confirmations'), 1, 'Completed hold confirms once')
+  console.log('Reduced-motion confirmation holds and cancellation OK')
+
   // Release mid-flight on the way back to the first tab. A slower spring on
   // release used to carry the left rim right through the edge of the canvas.
-  await send('Page.addScriptToEvaluateOnNewDocument', { source: clockSource() })
   await open(false)
   await evaluate('__clock.freeze()')
   const first = await point('#navigation', 0.17)
@@ -350,6 +378,34 @@ export async function checkInteractions(browser, url) {
   await tab.close()
   await checkTabTouch(browser, url)
   await checkSheet(browser, url)
+}
+
+async function checkCarouselMotion(browser, url) {
+  const tab = await openTab(browser, { phone: PHONE, inject: [clockSource()] })
+  const { evaluate, waitFor, send } = tab
+  const motion = value => send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value }] })
+  const tick = async () => {
+    await evaluate('__clock.frame(1, 5100)')
+    return evaluate('controls.page')
+  }
+  await tab.goto(url + '?interactions&carousel')
+  await waitFor("document.querySelector('[data-carousel-page=\"3\"]')")
+  await evaluate('__clock.freeze()')
+  assert.equal(await tick(), 2, 'Autoplay advances before the preference changes')
+  await motion('reduce')
+  const play = "document.querySelector('.glass-carousel-play')"
+  await waitFor(play + ".ariaLabel === 'Play slideshow'", 1500)
+  assert.equal(await tick(), 2, 'Enabling reduced motion stops rotation')
+  await evaluate('controls.autoplay = false')
+  await evaluate('controls.autoplay = true')
+  assert.equal(await tick(), 2, 'A delayed autoplay request respects reduced motion')
+  await evaluate(play + '.click()')
+  assert.equal(await tick(), 3, 'Explicit play still works')
+  await evaluate(play + '.click()')
+  await motion('no-preference')
+  assert.equal(await tick(), 3, 'Removing the preference must not resume a paused carousel')
+  await tab.close()
+  console.log('Carousel respects motion changes, late autoplay and explicit play/pause OK')
 }
 
 async function checkTabTouch(browser, url) {

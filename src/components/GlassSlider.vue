@@ -3,6 +3,7 @@
 import { clamp, decimalsOf, maxOnGrid, numberFormatter, scrubTo, stepBy, stepFromKey } from '@ui-sdk/core/number'
 import { computed, nextTick, ref, useId, watch, type FunctionalComponent } from 'vue'
 import GlassCounter from './GlassCounter.vue'
+import { useFieldsetGuard } from './useFieldsetGuard'
 import { drawTrack, scaleOptics } from './upstream/controls/glass/draw'
 import { PRESS, pressedLens, sliderOptics, stepSpring, saturate, type Spring } from './upstream/controls/glass/physics'
 import { useGlassCanvas } from './upstream/controls/glass/useGlassCanvas'
@@ -34,18 +35,27 @@ const current = defineModel<number>({ required: true })
 // A single thumb needs one native range. Keep the SDK's numeric rules,
 // but don't re-render its multi-thumb state tree on every pointer move.
 const inputId = useId()
+const rangeInput = ref<HTMLInputElement>()
 const range = computed(() => ({
   min: props.min, max: props.max, step: props.step > 0 ? props.step : 1,
   largeStep: (props.max - props.min) / 10,
 }))
 const upper = computed(() => maxOnGrid(range.value))
 const formatter = computed(() => numberFormatter(undefined, {
-  maximumFractionDigits: Math.max(3, decimalsOf(range.value.step)),
+  maximumFractionDigits: Math.max(3, decimalsOf(range.value.step), decimalsOf(range.value.min)),
 }))
-const bounded = computed(() => clamp(current.value, props.min, props.max))
+// Project the parent's value onto the native range without writing it back.
+const bounded = computed(() => {
+  const { min, step } = range.value
+  const value = clamp(current.value, min, upper.value)
+  // Avoid repeating SDK rounding for ordinary integer drag samples.
+  const aligned = Number.isInteger(value) && Number.isInteger(min) && Number.isInteger(step) && (value - min) % step === 0
+  const snapped = aligned ? value : scrubTo(value, range.value).value
+  return snapped === 0 ? 0 : snapped
+})
 function onKeyDown(event: KeyboardEvent) {
-  if (props.disabled || event.defaultPrevented) return
   const input = event.currentTarget as HTMLInputElement
+  if (event.defaultPrevented || input.matches(':disabled')) return
   const move = stepFromKey(event, {
     orientation: 'horizontal',
     dir: getComputedStyle(input).direction === 'rtl' ? 'rtl' : 'ltr',
@@ -56,16 +66,15 @@ function onKeyDown(event: KeyboardEvent) {
 }
 function onInput(event: Event) {
   const input = event.currentTarget as HTMLInputElement
-  if (!props.disabled) current.value = scrubTo(input.valueAsNumber, range.value).value
+  if (!input.matches(':disabled')) current.value = scrubTo(input.valueAsNumber, range.value).value
   // Also reconcile a rejected or transformed screen-reader adjustment.
   void nextTick(() => { input.value = String(bounded.value) })
 }
-const displayValue = computed(() => current.value === 0 ? 0 : current.value)
 // Dragging changes the spring target, not the track geometry or lens optics.
 // Keep it outside layout so useGlassCanvas can retain the view callbacks.
 const fraction = computed(() => {
-  const { min, max } = props
-  return max > min ? saturate((current.value - min) / (max - min)) : 0
+  const span = upper.value - props.min
+  return span > 0 ? (bounded.value - props.min) / span : 0
 })
 const width = ref<number>()
 const trackUnit = computed(() => trackHeights[props.size] / TRACK)
@@ -108,7 +117,7 @@ function glassCenter() {
   return { lens, x: Math.min(length - inset, Math.max(inset, sim.value.x * length - PRESS_LEAD * scale * pc)) }
 }
 
-const { canvasRef, ready, invalidate, flushDrag } = useGlassCanvas(() => {
+const { canvasRef, ready, invalidate, flushDrag, canvasColor } = useGlassCanvas(() => {
   const { areaW, unit, length } = layout.value
   const { motionSmoothing, motionStretch, pressBounce, pressSpeed } = props
   const smoothing = Math.max(motionSmoothing, 0.01)
@@ -142,7 +151,6 @@ const { canvasRef, ready, invalidate, flushDrag } = useGlassCanvas(() => {
       return moving || pressing || Math.abs(s.stretch) > 1e-4
     },
     draw(bg, tokens) {
-      const { color } = props
       const s = sim
       drawTrack(bg, {
         x: MARGIN.x * unit,
@@ -151,7 +159,7 @@ const { canvasRef, ready, invalidate, flushDrag } = useGlassCanvas(() => {
         height: TRACK * unit,
         fillEnd: (MARGIN.x + s.value.x * length) * unit,
         track: tokens.track,
-        accent: color ?? tokens.accent,
+        accent: canvasColor() ?? tokens.accent,
       })
       const { lens, x } = glassCenter()
       return {
@@ -167,7 +175,7 @@ const { canvasRef, ready, invalidate, flushDrag } = useGlassCanvas(() => {
       }
     },
   }
-})
+}, () => props.color)
 
 // Revealing the canvas only removes this slot. It does not require
 // patching the whole slider and its form bindings a second time.
@@ -193,17 +201,18 @@ watch(canvasRef, (canvas, _, cleanup) => {
 }, { flush: 'post' })
 
 const setFraction = (f: number, move?: PointerEvent) => {
-  const { min, max } = range.value
-  const raw = min + saturate(f) * (max - min)
+  const { min } = range.value
+  const raw = min + saturate(f) * (upper.value - min)
   invalidate(move)
   current.value = scrubTo(raw, range.value).value
 }
 const localX = (e: PointerEvent) => e.clientX - (e.currentTarget as HTMLElement).getBoundingClientRect().left
+const fieldsets = useFieldsetGuard(endDrag)
 
 const onPointerDown = (e: PointerEvent) => {
   if (props.disabled || e.button !== 0 || drag) return
   const { areaW, unit, length } = layout.value
-  if (!areaW) return
+  if (!areaW || !rangeInput.value || !fieldsets.start(rangeInput.value)) return
   const before = current.value
   const track = e.currentTarget as HTMLElement
   track.setPointerCapture(e.pointerId)
@@ -268,9 +277,13 @@ function moveThumb(e: PointerEvent) {
 }
 const onPointerUp = (e: PointerEvent) => {
   const d = drag
-  if (d && e.pointerId !== d.id) return
+  if (!d || e.pointerId !== d.id) return
   // A touch the page took for a scroll leaves the value as it found it.
-  if (d && e.type === 'pointercancel' && !d.moved) current.value = d.before
+  if (e.type === 'pointercancel' && !d.moved) current.value = d.before
+  endDrag()
+}
+function endDrag() {
+  fieldsets.stop()
   endSampling()
   drag = null
   sim.pressed = false
@@ -278,11 +291,7 @@ const onPointerUp = (e: PointerEvent) => {
 }
 
 watch(() => props.disabled, disabled => {
-  if (!disabled || !drag) return
-  endSampling()
-  drag = null
-  sim.pressed = false
-  invalidate()
+  if (disabled && drag) endDrag()
 }, { flush: 'sync' })
 </script>
 
@@ -290,15 +299,15 @@ watch(() => props.disabled, disabled => {
   <div data-slot="field" :data-theme="theme" class="flex w-full max-w-md flex-col gap-2">
     <div v-if="label || showValue" class="flex items-center px-1 text-[13px] font-medium" :class="label ? 'justify-between' : 'justify-end'">
       <label v-if="label" :for="inputId" class="text-neutral-900 dark:text-white">{{ label }}</label>
-      <GlassCounter v-if="showValue && rollValue" :value="displayValue" follow
+      <GlassCounter v-if="showValue && rollValue" :value="bounded" follow
         :format="valueFormat" class="text-neutral-600 dark:text-neutral-400" />
-      <span v-else-if="showValue" class="text-neutral-600 dark:text-neutral-400 tabular-nums">{{ displayValue }}</span>
+      <span v-else-if="showValue" class="text-neutral-600 dark:text-neutral-400 tabular-nums">{{ bounded }}</span>
     </div>
     <div role="group" data-slot="slider" data-orientation="horizontal" :data-disabled="disabled ? '' : undefined"
       class="flex items-center gap-4 text-neutral-600 dark:text-neutral-400">
       <slot name="start-icon" />
       <div data-slot="slider-track" data-orientation="horizontal" :data-disabled="disabled ? '' : undefined"
-        @pointerdown="onPointerDown" @pointermove.passive="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp"
+        @pointerdown="onPointerDown" @pointermove.passive="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp" @lostpointercapture="onPointerUp"
         class="relative flex-1 cursor-grab touch-pan-y [-webkit-tap-highlight-color:transparent] rounded-full select-none active:cursor-grabbing has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#3291FF]"
         :style="{ height: areaH + 'px' }">
         <Fallback>
@@ -318,7 +327,7 @@ watch(() => props.disabled, disabled => {
         <div data-slot="slider-thumb" data-index="0" data-orientation="horizontal" class="pointer-events-none absolute size-px"
           style="top:50%;margin-inline-start:-0.5px;translate:0 -50%"
           :style="{ insetInlineStart: fraction * 100 + '%' }">
-          <input :id="inputId" data-slot="slider-thumb-input" role="slider" type="range" aria-orientation="horizontal"
+          <input ref="rangeInput" :id="inputId" data-slot="slider-thumb-input" role="slider" type="range" aria-orientation="horizontal"
             :min="min" :max="upper" :step="range.step" :disabled="disabled" :value="bounded"
             :defaultValue="bounded" :aria-valuetext="formatter.format(bounded)"
             style="position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;pointer-events:none"

@@ -11,6 +11,32 @@ import { clockSource } from '../lib/clock.mjs'
 import { decodePng } from '../lib/png.mjs'
 import { checkInteractions } from './check-interactions.mjs'
 
+async function checkDialogMessages(browser, url) {
+  const tab = await openTab(browser, { phone: { ...PHONE, width: 780, height: 393, dpr: 2 } })
+  for (const alert of [true, false]) {
+    const message = 'Changes will apply to all devices. Check your backups before continuing. '.repeat(16)
+    await tab.goto(url + '?triggers&message=' + encodeURIComponent(message) + (alert ? '&alert' : ''))
+    const pane = `document.querySelector('[role=${alert ? 'alertdialog' : 'dialog'}]')`
+    await tab.waitFor(`${pane}?.getAnimations().length === 0`)
+    const actions = await tab.evaluate(`[...${pane}.querySelectorAll('button')].map(button => {
+      const r = button.getBoundingClientRect()
+      return [r.left + r.width / 2, r.top + r.height / 2, r.bottom]
+    })`)
+    assert.equal(actions.length, 2)
+    assert.ok(actions.every(([, , bottom]) => bottom <= 393), 'Dialog actions outside the viewport: ' + JSON.stringify(actions))
+    await tab.touch('touchStart', 390, 220)
+    await tab.touch('touchMove', 390, 100)
+    await tab.touch('touchEnd')
+    await tab.waitFor(`${pane}.querySelector('p').getBoundingClientRect().top < ${pane}.getBoundingClientRect().top`, 1500)
+    const [x, y] = actions[1]
+    await tab.touch('touchStart', x, y)
+    await tab.touch('touchEnd')
+    await tab.waitFor('!' + pane, 2000)
+  }
+  await tab.close()
+  console.log('Long dialog and alert descriptions scroll without moving the actions OK')
+}
+
 async function checkSurfaces(tab, url) {
   const { evaluate, waitFor, touch, send } = tab
   await tab.goto(url + '?surfaces')
@@ -124,6 +150,7 @@ try {
     await tab.goto(url + query)
     await tab.waitFor("window.drawDom && document.querySelector('button[data-glass-ready]')")
   }
+  await checkDialogMessages(browser, url)
   await checkSurfaces(tab, url)
   await open('')
   const lines = await check(() => {

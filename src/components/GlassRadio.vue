@@ -52,7 +52,7 @@ const optics = computed(() => {
 })
 // The ring is constant across the press and selection springs.
 let ring: { box: number; color: string | undefined; accent: string; deep: string; gradient: CanvasGradient } | undefined
-const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
+const { canvasRef, ready, invalidate, canvasColor } = useGlassCanvas(() => {
   const { width, height, unit } = dimensions.value
   return {
     width, height, unit, cursorLight: true,
@@ -100,12 +100,10 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
         bg.globalAlpha = p
         roundRect(bg, x, y, box, box, r)
         // The outer band of the fill deepens, so the rim of the glass cap keeps its contrast.
-        // Resolve CSS variables on the mounted canvas. The shared drawing layer
-        // is detached, and passing var() to addColorStop would abort the frame.
-        let custom = color.value
+        let custom = canvasColor()
         if (custom && !/^#[\da-f]{3}([\da-f]{3})?$/i.test(custom)) {
           bg.fillStyle = FALLBACK_ACCENT
-          if (canvasRef.value) bg.fillStyle = getComputedStyle(canvasRef.value).color
+          bg.fillStyle = custom
           custom = bg.fillStyle
         }
         const cx = x + box / 2
@@ -131,13 +129,13 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
       return { ...lens, x: MARGIN.x + BOX / 2, y: MARGIN.top + BOX / 2, stretchX: 1, stretchY: 1, shiftX: 0 }
     },
   }
-})
+}, () => color.value)
 
 function press(value: boolean) {
   pressed = value
   invalidate()
 }
-watch([on, color, swell], () => invalidate())
+watch([on, swell], () => invalidate())
 </script>
 
 <template>
@@ -153,7 +151,7 @@ watch([on, color, swell], () => invalidate())
         <span v-if="on" class="h-[47%] w-[47%] rounded-full bg-white" />
       </span>
       <canvas ref="canvasRef" width="0" height="0" aria-hidden="true" class="pointer-events-none absolute"
-        :style="{ color, left: -MARGIN.x * dimensions.unit + 'px', top: -MARGIN.top * dimensions.unit + 'px',
+        :style="{ left: -MARGIN.x * dimensions.unit + 'px', top: -MARGIN.top * dimensions.unit + 'px',
           width: dimensions.width + 'px', height: dimensions.height + 'px' }" />
     </Radio>
     <label v-if="label" :for="id" class="relative flex flex-col justify-center select-none"

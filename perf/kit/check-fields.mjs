@@ -55,7 +55,24 @@ async function check(browser, url, phone) {
     await update({ query: '' })
     await waitFor(box + '.offsetHeight===' + height, 5000)
   }
-  await update({ search: true })
+  const enter = async () => {
+    for (const type of ['rawKeyDown', 'keyUp']) {
+      await send('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 })
+    }
+  }
+  await update({ remote: true, query: 'Sh' })
+  await evaluate("document.querySelector('.search-input').focus(); reply()")
+  await waitFor(box + ".querySelector('[role=option]')?.textContent.includes('Shanghai')")
+  await update({ query: 'Be' })
+  await enter()
+  assert.deepEqual(await evaluate('[fields.query, fields.selected]'), ['Be', ''], 'Enter must not commit a previous query')
+  assert.equal(await evaluate(box + ".querySelectorAll('[role=option]').length"), 0)
+  await evaluate('reply()')
+  await waitFor(box + ".querySelector('[role=option]')?.textContent.includes('Beijing')")
+  await enter()
+  await waitFor("fields.selected==='bj' && fields.query===''")
+  console.log(phone.width, 'Async search ignores stale results and selects the current response OK')
+  await update({ search: true, remote: false })
   await evaluate(trigger + '.click()')
   await waitFor("document.querySelector('[data-glass-popup] input')?.offsetHeight===44")
   await update({ size: 'sm' })

@@ -295,6 +295,10 @@ async function navigate(slug, selector, cold = false) {
   step('route-' + slug)
   if (cold) await tab.goto(base + path)
   else {
+    await evaluate(`(() => {
+      const button = document.querySelector('.docs-nav-toggle')
+      if (button?.getClientRects().length && button.ariaExpanded === 'false') button.click()
+    })()`)
     const link = select('#docs-nav-links a[href="' + path + '"]')
     await wait('!!' + link)
     // Real Vue Router link handlers. Never replace documents or push a fake URL.

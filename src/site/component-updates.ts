@@ -17,6 +17,96 @@ export function componentUpdateKey(update: ComponentUpdate) {
 export const componentUpdates: readonly ComponentUpdate[] = [
   {
     component: 'slider',
+    version: 'unreleased',
+    date: '2026-12-31',
+    title: ['滑块显示和提交同一个有效值', 'Use the same slider value for display and submission'],
+    description: [
+      '范围或步长变化时，读数、滑块位置和表单值一起对齐到可选刻度。禁用外层 fieldset 会中止拖动。轨道填充支持 CSS 变量。',
+      'The readout, thumb and submitted value follow the same reachable step when the range changes. Disabling a fieldset stops the drag. Track colors accept CSS variables.',
+    ],
+  },
+  {
+    component: 'slide-to-confirm',
+    version: 'unreleased',
+    date: '2026-12-31',
+    title: ['减弱动效时保留长按确认', 'Keep the hold requirement with reduced motion'],
+    description: [
+      '从起点按住空格或 Enter 约 0.9 秒才会确认。开启减弱动效后，短按、失焦或中途禁用都会取消未完成的长按。',
+      'Hold Space or Enter for about 0.9 seconds to confirm from the start. With reduced motion, releasing early, losing focus or disabling the control cancels an unfinished hold.',
+    ],
+  },
+  {
+    component: 'search',
+    version: 'unreleased',
+    date: '2026-12-31',
+    title: ['切换查询时清除旧的异步选项', 'Clear stale results when the search changes'],
+    description: [
+      '更换关键词或搜索分层后，等待新结果时按回车或点击列表不会再选中上一次查询的异步结果。',
+      'When the query or layer changes, pressing Enter or clicking a result while waiting for a response can no longer select a previous remote match.',
+    ],
+  },
+  {
+    component: 'dialog',
+    version: 'unreleased',
+    date: '2026-12-31',
+    title: ['长消息弹窗保留操作按钮', 'Keep dialog actions visible with long messages'],
+    description: [
+      '在横屏或较矮的窗口中，普通弹窗和警告框的长描述可以单独滚动，确认和取消按钮保持可见。',
+      'Long descriptions scroll inside dialogs and alerts so the confirm and cancel buttons stay visible in landscape and short windows.',
+    ],
+  },
+  {
+    component: 'switch',
+    version: 'unreleased',
+    date: '2026-12-31',
+    title: ['开关遵循表单禁用状态和主题色', 'Switches respect disabled fieldsets and theme colors'],
+    description: [
+      '禁用外层 fieldset 会阻止切换并取消当前拖动。重新启用后松手不会误切换。开启颜色支持 CSS 变量。',
+      'Disabling a fieldset cancels the current drag. Re-enabling it before release no longer toggles the switch. Active colors accept CSS variables.',
+    ],
+  },
+  {
+    component: 'carousel',
+    version: 'unreleased',
+    date: '2026-12-31',
+    title: ['开启减弱动效时暂停轮播', 'Pause rotation when reduced motion is enabled'],
+    description: [
+      '页面打开后再开启减弱动效，轮播也会暂停。此时打开 autoplay 不会自动翻页，仍可手动播放。',
+      'Turning on reduced motion pauses an active carousel and prevents later autoplay requests. You can still start playback manually.',
+    ],
+  },
+  {
+    component: 'checkbox',
+    version: 'unreleased',
+    date: '2026-12-31',
+    title: ['提前显示复选框按压反馈，支持主题色变量', 'Show checkbox press feedback earlier and support CSS variables'],
+    description: [
+      '仅有一个画布控件可见且处于静止状态时，复选框按下即可开始绘制反馈，点击完成后才切换选中状态。选中颜色支持 CSS 变量。',
+      'A single visible, idle checkbox can draw its press feedback on pointer down. The checked state still changes on click. Checked colors accept CSS variables.',
+    ],
+  },
+  {
+    component: 'radio',
+    version: 'unreleased',
+    date: '2026-12-31',
+    title: ['单选框随主题变量更新', 'Refresh radio colors when theme variables change'],
+    description: [
+      '外层主题色发生变化时，已选中的单选框无需再次点击就会更新颜色。',
+      'A selected radio updates when the inherited theme color changes, without waiting for another click.',
+    ],
+  },
+  {
+    component: 'switch',
+    version: 'unreleased',
+    date: '2026-12-31',
+    title: ['修复拖出开关后首次操作失效的问题', 'Fix the first activation after dragging outside the switch'],
+    description: [
+      '拖动开关并在控件外松手后，点击标签、按空格键或调用 click() 都能在第一次操作时切换状态。',
+      'After you drag the switch and release outside it, the next label click, Space press or call to click() toggles it on the first try.',
+    ],
+  },
+  {
+    component: 'slider',
     version: '0.11.0',
     date: '2026-12-30',
     title: ['提前绘制触摸拖动的滑块', 'Paint touch drags earlier'],
