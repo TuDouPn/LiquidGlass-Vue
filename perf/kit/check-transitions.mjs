@@ -10,6 +10,10 @@ async function exercise(effect, test) {
   const { gatherPage, leanPage, pullPage, sweepFrom, sweepPage, sweepPageForNavigation } = window.effects
   const check = (ok, message) => { if (!ok) throw new Error(effect + ' ' + test + ' / ' + message) }
   const next = () => new Promise(requestAnimationFrame)
+  // Chrome can deliver the emulated viewport's initial resize after load.
+  // Let it paint once before starting a gesture that cancels on resize.
+  await next()
+  await next()
   const until = async (ready, message) => {
     const start = performance.now()
     while (!ready()) {

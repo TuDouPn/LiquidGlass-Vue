@@ -4,6 +4,41 @@ Rendering and performance checks for the Vue site. Nothing here is imported by t
 library build. It needs Chrome (`CHROME=` to point elsewhere) or Edge, and Node 22 or later.
 There are no extra packages: Chrome is driven over the DevTools protocol.
 
+## Regression checks
+
+The [Regression workflow](../.github/workflows/regression.yml) runs for pull requests,
+pushes to `main` and manual runs. It builds the site and library, installs a local
+npm tarball in a fresh project, and checks SSR, hydration, CSS fallback, controls,
+fields, transitions and site navigation. On failure, look at the first failed step.
+The `package-diagnostics` artifact keeps available package reports and hydration
+screenshots for seven days.
+
+To reproduce the browser checks from the repository root after `npm ci`, use Bash
+with Node 22.12+ and Chrome. On Linux run `export CHROME=google-chrome` or set
+`CHROME` to the browser executable.
+
+```bash
+(
+  set -e
+  npm run build
+  export GLASS_SWIFTSHADER=1
+  work=$(realpath "$(mktemp -d)")
+  trap 'rm -rf "$work"' EXIT
+  npm_execpath="$(realpath "$(command -v npm)")" node perf/kit/check-package.mjs . "$work/package" "$work/consumer"
+  node perf/kit/package-consumer/review.mjs --consumer "$work/consumer" --out "$work/hydration"
+  node perf/kit/check-controls.mjs
+  node perf/kit/check-fields.mjs
+  node perf/kit/check-transitions.mjs
+  node perf/kit/check-site-routes.mjs --dist
+)
+```
+
+`--dist` starts and stops an isolated preview of the built site. Use `--url` instead
+to check an existing server. The workflow uses SwiftShader for functional checks.
+Leave `GLASS_SWIFTSHADER` unset for hardware rendering checks and performance comparisons.
+
+## Performance measurements
+
 The pages and the finger motion on each one live in `kit/pages.mjs`. Each component motion stays
 inside the main preview. The browser is a phone profile
 (393 × 780, touch, the processor slowed six times). Slowing the processor does not slow the GPU,

@@ -1,0 +1,67 @@
+name: Regression
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    name: Build and browser checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CHROME: google-chrome
+      GLASS_SWIFTSHADER: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+
+      - name: Check types, build site and library, verify static assets
+        run: npm run build
+
+      - name: Install and test the local npm tarball
+        run: |
+          "$CHROME" --version
+          npm_execpath="$(realpath "$(command -v npm)")" node perf/kit/check-package.mjs \
+            . "$RUNNER_TEMP/reports/package" "$RUNNER_TEMP/consumer"
+
+      - name: Check Vue SSR, hydration, WebGL and CSS fallback
+        run: |
+          node perf/kit/package-consumer/review.mjs \
+            --consumer "$RUNNER_TEMP/consumer" --out "$RUNNER_TEMP/reports/hydration"
+
+      - name: Check switches, sliders, checkboxes and radios
+        run: node perf/kit/check-controls.mjs
+
+      - name: Check search, select and input
+        run: node perf/kit/check-fields.mjs
+
+      - name: Check transitions, context loss and reduced motion
+        run: node perf/kit/check-transitions.mjs
+
+      - name: Check production routes, language switching and recovery
+        run: node perf/kit/check-site-routes.mjs --dist
+
+      - name: Save package diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-diagnostics
+          path: ${{ runner.temp }}/reports
+          if-no-files-found: ignore
+          retention-days: 7
