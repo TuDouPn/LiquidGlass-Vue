@@ -72,7 +72,7 @@ watch(dark, value => {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content',
     getComputedStyle(document.documentElement).getPropertyValue('--page').trim())
   try { localStorage.setItem('liquidglass-vue-theme', theme) } catch {}
-}, { immediate: true })
+})
 
 function toggleTheme(event: MouseEvent) {
   if (themeChanging || document.documentElement.hasAttribute('data-sweep')) return

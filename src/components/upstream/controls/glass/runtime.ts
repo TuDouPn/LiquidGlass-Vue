@@ -1318,13 +1318,14 @@ void main() { coords = floatBitsToUint(vUv); }
     for (const other of views) if (other !== view && other.visible) return false
     return true
   }
-  // A stationary thumb press has no pending model update. Use the first
-  // spring sample immediately, then let the regular clock take over.
+  // A stationary thumb press and a checkbox press have no pending model
+  // update. Draw the first spring sample before the regular clock takes over.
   function paintPress(v: View) {
     // Multiple controls share textures in tick. Do not interrupt their
     // batching or extend event dispatch to perform a separate GL pass.
+    const kind = v.backdrop?.kind
     if (last || v.dirty || v.pressPainted || pointer.moved || reducedMotion.matches ||
-        v.backdrop?.kind !== 'slider' || !v.canvas.isConnected || !isolated(v)) return false
+        (kind !== 'slider' && kind !== 'checkbox') || !v.canvas.isConnected || !isolated(v)) return false
     const spec = v.spec()
     spec.step?.(1 / 60, false)
     pointerLight(v, spec, 1 / 60, false)

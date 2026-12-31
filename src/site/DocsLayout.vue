@@ -10,6 +10,10 @@ const route = useRoute()
 const links = ref<HTMLElement>()
 const toggle = ref<HTMLButtonElement>()
 const mobileOpen = ref(false)
+const narrowScreen = import.meta.env.SSR ? null : window.matchMedia('(max-width: 900px)')
+// Keep the full index in static HTML. On narrow screens prepare the interactive
+// links outside the initial mount, or immediately if opened first.
+const directoryReady = ref(!narrowScreen?.matches)
 const query = ref('')
 const term = computed(() => query.value.trim().toLowerCase())
 const newComponents = new Set(['radio', 'sheet', 'tab-bar', 'swipe-list', 'thinking-orbs'])
@@ -81,6 +85,17 @@ function resetMenu() {
   query.value = ''
 }
 
+function toggleMenu() {
+  if (mobileOpen.value) return resetMenu()
+  directoryReady.value = true
+  mobileOpen.value = true
+}
+
+function resizeMenu() {
+  if (!narrowScreen?.matches) directoryReady.value = true
+  resetMenu()
+}
+
 function closeMenu() {
   if (!mobileOpen.value) return
   resetMenu()
@@ -92,15 +107,19 @@ watch(() => route.path, () => {
   if (activeGroup.value) collapsed.value.delete(activeGroup.value.id)
 })
 watch([() => route.path, mobileOpen, term, locale], revealCurrentPage, { flush: 'post' })
-const narrowScreen = import.meta.env.SSR ? null : window.matchMedia('(max-width: 900px)')
 let observer: ResizeObserver | undefined
+let idle: number | undefined
 onMounted(() => {
-  narrowScreen?.addEventListener('change', resetMenu)
+  narrowScreen?.addEventListener('change', resizeMenu)
+  if (!directoryReady.value && window.requestIdleCallback) {
+    idle = window.requestIdleCallback(() => { directoryReady.value = true })
+  }
   observer = new ResizeObserver(revealCurrentPage)
   observer.observe(links.value!)
 })
 onUnmounted(() => {
-  narrowScreen?.removeEventListener('change', resetMenu)
+  narrowScreen?.removeEventListener('change', resizeMenu)
+  if (idle !== undefined) window.cancelIdleCallback(idle)
   observer?.disconnect()
 })
 </script>
@@ -109,7 +128,7 @@ onUnmounted(() => {
   <div class="page-wrap docs-layout">
     <nav class="docs-nav" :aria-label="t('文档目录', 'Documentation menu')" @keydown.esc="closeMenu">
       <button ref="toggle" class="docs-nav-toggle" type="button" :aria-expanded="mobileOpen" aria-controls="docs-nav-links"
-        @click="mobileOpen ? resetMenu() : mobileOpen = true">{{ t('文档目录', 'Documentation menu') }} <ChevronDown :size="16" aria-hidden="true" /></button>
+        @click="toggleMenu">{{ t('文档目录', 'Documentation menu') }} <ChevronDown :size="16" aria-hidden="true" /></button>
       <div id="docs-nav-links" class="docs-nav-links" :data-open="mobileOpen">
         <label class="docs-filter">
           <Search :size="16" aria-hidden="true" />
@@ -117,7 +136,7 @@ onUnmounted(() => {
             :placeholder="t('搜索文档或组件', 'Search docs')" @keydown="searchKeys" />
         </label>
         <div ref="links" class="sidebar-scroll">
-          <div v-for="group in groups" :key="group.id" class="sidebar-group" :class="{ 'is-current': activeGroup === group }">
+          <div v-for="group in directoryReady ? groups : []" :key="group.id" class="sidebar-group" :class="{ 'is-current': activeGroup === group }">
             <h2 v-if="term" class="sidebar-title">
               <component :is="group.icon" :size="17" aria-hidden="true" />{{ group.label }}
             </h2>
@@ -138,7 +157,7 @@ onUnmounted(() => {
               </ul>
             </div>
           </div>
-          <p v-if="!groups.length" role="status">{{ t('没有匹配的文档或组件', 'No matching pages') }}</p>
+          <p v-if="directoryReady && !groups.length" role="status">{{ t('没有匹配的文档或组件', 'No matching pages') }}</p>
         </div>
       </div>
     </nav>

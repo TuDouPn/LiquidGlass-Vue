@@ -106,8 +106,15 @@ const { canvasRef, ready, invalidate, canvasColor } = useGlassCanvas(() => {
     },
   }
 }, () => props.color)
-function press(value: boolean) {
-  pressed = value
+function press(event: PointerEvent) {
+  if (!event.isPrimary || event.button !== 0 || event.defaultPrevented || props.disabled ||
+      (event.currentTarget as HTMLElement).matches(':disabled, [aria-disabled=true]')) return
+  pressed = true
+  invalidate(event)
+}
+function release() {
+  if (!pressed) return
+  pressed = false
   invalidate()
 }
 
@@ -116,8 +123,8 @@ function press(value: boolean) {
 <template>
   <div :data-theme="theme" class="inline-flex items-start gap-3">
     <CheckboxControl :id="id" :checked="on" :disabled="disabled" :required="required" :name="name"
-      @checked-change="on = $event === true" @pointerdown="press(true)" @pointerup="press(false)"
-      @pointerleave="press(false)" @pointercancel="press(false)"
+      @checked-change="on = $event === true" @pointerdown="press" @pointerup="release"
+      @pointerleave="release" @pointercancel="release"
       class="glass-native relative shrink-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF]"
       :style="{ width: dimensions.box + 'px', height: dimensions.box + 'px', borderRadius: dimensions.radius + '%' }">
       <span v-if="!ready" aria-hidden="true" class="pointer-events-none absolute inset-0 grid place-items-center rounded-[inherit] border"

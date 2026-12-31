@@ -78,6 +78,58 @@ async function checkHeader({ evaluate, send, waitFor }) {
   console.log('Mobile navigation focus, Escape, tab exit and search result visibility OK')
 }
 
+async function checkMobileCheckbox(tab) {
+  const { evaluate, waitFor, send, touch } = tab
+  // Exercise first use without an idle callback, including browsers without one.
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: 'window.requestIdleCallback = undefined' })
+  await send('Emulation.setEmulatedMedia', { features: [
+    { name: 'prefers-reduced-motion', value: 'no-preference' },
+    { name: 'prefers-color-scheme', value: 'dark' },
+  ] })
+  await tab.goto(url + '/en/components/checkbox')
+  const box = q('.docs-primary [role=checkbox]')
+  await waitFor(box + '?.querySelector("canvas")')
+  await evaluate(box + ".scrollIntoView({block:'center', behavior:'instant'})")
+  await waitFor(box + '.querySelector("canvas").width > 0 && !' + box + '.querySelector("span[aria-hidden]")')
+  await sleep(300)
+  const [x, y] = await evaluate(`(() => {
+    const box = ${box}
+    const canvas = box.querySelector('canvas')
+    const before = canvas.toDataURL()
+    window.addEventListener('pointerdown', () => {
+      window.press = [canvas.toDataURL() !== before, box.ariaChecked]
+    }, { once: true })
+    const r = box.getBoundingClientRect()
+    return [r.x + r.width / 2, r.y + r.height / 2]
+  })()`)
+  await touch('touchStart', x, y)
+  assert.deepEqual(await evaluate('window.press'), [true, 'true'], 'Press feedback before the next frame, without toggling')
+  await send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] })
+  assert.equal(await evaluate(box + '.ariaChecked'), 'true')
+  await touch('touchStart', x, y)
+  await touch('touchEnd')
+  await waitFor(box + '.ariaChecked === "false"')
+  console.log('Checkbox press, cancel and single toggle OK')
+
+  const index = q('#docs-nav-links')
+  assert.equal(await evaluate(index + '.querySelectorAll("a").length'), 0)
+  await evaluate(q('.docs-nav-toggle') + '.click()')
+  await waitFor(index + `.querySelector('a[aria-current="page"]')?.pathname === '/en/components/checkbox'`)
+  await evaluate(q('.docs-filter input') + '.focus()')
+  await send('Input.insertText', { text: 'GlassSlider' })
+  await waitFor(index + `.querySelector('a')?.pathname === '/en/components/slider'`)
+  await evaluate(index + `.querySelector('a').click()`)
+  await waitFor(q('.docs-primary [role=slider]') + ' && ' + q('.docs-nav-toggle') + '.ariaExpanded==="false"')
+  console.log('Mobile documentation menu opens, filters, navigates and closes OK')
+
+  await tab.goto(url + '/components/checkbox')
+  await waitFor(box + '?.querySelector("canvas")')
+  await send('Emulation.setDeviceMetricsOverride', { width: 1100, height: 780, deviceScaleFactor: 2, mobile: true })
+  await waitFor(index + `.querySelector('a[aria-current="page"]')?.pathname === '/components/checkbox'`)
+  assert.ok(await evaluate(index + '.clientHeight > 0'))
+  console.log('Widening the screen reveals the current Chinese documentation link OK')
+}
+
 async function check(browser, mobile) {
   const tab = await openTab(browser, {
     phone: mobile ? { ...PHONE, dpr: 2 } : DESKTOP,
@@ -141,6 +193,7 @@ async function check(browser, mobile) {
       await click(primary + previewTab)
       await waitFor(q('.docs-primary [role=combobox]') + '?.getClientRects().length')
       await checkHeader(tab)
+      await checkMobileCheckbox(tab)
       await clean()
       console.log('Dark touch preview, code and copy OK')
       return

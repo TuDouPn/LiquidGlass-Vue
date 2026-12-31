@@ -79,10 +79,10 @@ export const componentUpdates: readonly ComponentUpdate[] = [
     component: 'checkbox',
     version: 'unreleased',
     date: '2026-12-31',
-    title: ['复选框选中颜色支持 CSS 变量', 'Use CSS variables for checked colors'],
+    title: ['提前显示复选框按压反馈，支持主题色变量', 'Show checkbox press feedback earlier and support CSS variables'],
     description: [
-      '通过 color 传入主题变量时，玻璃复选框会跟随外层主题色变化。',
-      'A checked box now follows inherited theme changes when its color is a CSS variable.',
+      '仅有一个画布控件可见且处于静止状态时，复选框按下即可开始绘制反馈，点击完成后才切换选中状态。选中颜色支持 CSS 变量。',
+      'A single visible, idle checkbox can draw its press feedback on pointer down. The checked state still changes on click. Checked colors accept CSS variables.',
     ],
   },
   {

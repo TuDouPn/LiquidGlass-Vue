@@ -26,10 +26,10 @@ function releaseGroups(changes: typeof componentUpdates) {
 const updates = [
   {
     date: '2026-12-31',
-    title: ['待发布 · 官网导航和搜索的键盘操作', 'Upcoming · Keyboard navigation and site search'],
+    title: ['待发布 · 窄屏文档目录、导航和搜索', 'Upcoming · Mobile documentation, navigation and search'],
     description: [
-      '窄屏展开主导航后，Tab 可进入菜单，Esc 返回菜单按钮。编辑搜索词后，列表回到第一项，高亮与回车打开的目标保持一致。',
-      'On narrow screens, Tab enters the open navigation and Escape returns to the menu button. Editing a search brings the first match back into view so Enter opens the highlighted result.',
+      '窄屏文档目录在浏览器空闲时或首次展开时准备。展开主导航后，Tab 可进入菜单，Esc 返回菜单按钮。编辑搜索词后，列表回到第一项，高亮与回车打开的目标保持一致。',
+      'On narrow screens, the documentation menu loads when the browser is idle or when opened, whichever comes first. Tab enters the open navigation and Escape returns to the menu button. Editing a search brings the first match back into view so Enter opens the highlighted result.',
     ],
     link: { path: '/components', label: ['浏览组件', 'Browse components'] },
   },
